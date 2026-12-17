@@ -1,0 +1,1879 @@
+//! The deterministic evaluator: `evaluate(plan, log, now) -> Trace`.
+//!
+//! Pure: no wall clock, no randomness, no I/O. The same plan, log and `now` give a byte-identical
+//! trace (and trace digest). It produces *intents*; it executes nothing. Evaluation replays from
+//! the start of the log every time, which is how a restart recovers.
+//!
+//! Decision rules (see the wiki page "Evidence and Trust"):
+//! - A node decides on evidence received in its own interval `[start, end)`; evidence received at
+//!   or after `end` never changes that decision (it is late for that node).
+//! - Entries received after `now` do not exist yet. An entry whose receive time is earlier than the
+//!   entry before it is refused as `non_monotonic`; an identical entry seen before is a duplicate.
+//! - Silence counts as an elapsed healthy observation only when channel health and completeness are
+//!   verified for the whole window; otherwise the window is `unknown`, and unknown pauses.
+//! - Activity, link fetches and malformed input are never confirmation.
+//! - An action needs (runtime invariant R1) a path through window→elapsed and quorum→met with no
+//!   unknown edge, then `threshold` matching coordinator acknowledgments bound to the plan digest,
+//!   cycle, action, round, evidence position and deadline, then a hold. A signed stand-down
+//!   (cancel) received at or before the end of the hold wins; one received after is recorded late.
+
+use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
+use gf_model::canonical::{hex, sha256_tagged, to_canonical};
+use gf_model::crypto::{response_code, verify_statement};
+use gf_model::time::{format_instant, format_span, parse_instant, parse_span, Instant, HOUR};
+use gf_model::validate::{validate, AuthState, Report};
+use gf_model::*;
+use serde::Serialize;
+use sha2::{Digest, Sha256};
+use std::collections::{BTreeMap, BTreeSet};
+
+pub const TRACE_SCHEMA: &str = "grand-finale.trace/v1";
+pub const MAX_CYCLES: u32 = 520;
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Event {
+    pub at: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cycle: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub node: Option<String>,
+    /// `cycle`, `outcome`, `accepted`, `rejected`, `ignored`, `policy`, `request`, `intent`,
+    /// `violation`, `status`, `late`.
+    pub kind: String,
+    /// The rule that matched, e.g. `window.elapsed_healthy` or `evidence.rejected.wrong_nonce`.
+    pub rule: String,
+    pub detail: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evidence: Option<u64>,
+}
+
+/// What the runtime would do. Inert: the evaluator never executes it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Intent {
+    pub effect_id: String,
+    /// `simulated_challenge`, `simulated_escalation_notice`, `simulated_release`, `simulated_notify`.
+    pub kind: String,
+    pub cycle: u32,
+    pub node: String,
+    pub at: String,
+    pub recipients: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub document: Option<String>,
+    pub reason: String,
+}
+
+/// Public facts the runtime published that simulated parties respond to.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum Request {
+    Challenge {
+        cycle: u32,
+        node: String,
+        nonce: String,
+        purpose: String,
+        channels: Vec<String>,
+        opened_at: String,
+        expires_at: String,
+    },
+    Escalation {
+        cycle: u32,
+        node: String,
+        nonce: String,
+        friends: Vec<String>,
+        opened_at: String,
+        expires_at: String,
+    },
+    Round {
+        cycle: u32,
+        action: String,
+        round: u32,
+        evidence_position: u64,
+        opened_at: String,
+        deadline: String,
+    },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Step {
+    pub node: String,
+    pub kind: String,
+    pub outcome: String,
+    pub at: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct CycleSummary {
+    pub cycle: u32,
+    pub opened_at: String,
+    pub path: Vec<Step>,
+    /// `pending`, `confirmed`, `missed`, `cancelled`, `paused`, `effected`.
+    pub result: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub closed_at: Option<String>,
+    /// Deadlines in force for this cycle (window, escalation, rounds, hold).
+    pub deadlines: BTreeMap<String, String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Status {
+    /// `awaiting`, `paused`, `effected`, `invalid`.
+    pub state: String,
+    pub reason: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cycle: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub node: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub next_deadline: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Trace {
+    pub schema: String,
+    pub plan: String,
+    pub revision: u32,
+    pub plan_digest: String,
+    pub now: String,
+    pub status: Status,
+    pub cycles: Vec<CycleSummary>,
+    pub events: Vec<Event>,
+    pub intents: Vec<Intent>,
+    pub requests: Vec<Request>,
+    /// SHA-256 over GF-CJ1 of everything above: equal digests mean identical decisions.
+    pub trace_digest: String,
+}
+
+enum End {
+    Pending {
+        node: String,
+        deadline: Instant,
+        why: String,
+    },
+    Completed {
+        result: CycleResult,
+        at: Instant,
+    },
+    Cancelled {
+        at: Instant,
+    },
+    Paused {
+        node: String,
+        reason: String,
+    },
+    Effected {
+        at: Instant,
+    },
+}
+
+struct Entry<'a> {
+    seq: u64,
+    at: Instant,
+    ev: &'a Evidence,
+}
+
+struct ChallengeInfo {
+    nonce: String,
+    purpose: String,
+    channels: Vec<String>,
+    expires: Instant,
+}
+
+#[derive(Default)]
+struct AttestResult {
+    no_contact: BTreeSet<String>,
+    conflicted: BTreeSet<String>,
+}
+
+pub fn derive_nonce(digest: &str, cycle: u32, node: &str, purpose: &str) -> String {
+    hex(&Sha256::digest(
+        format!("gf-nonce/v1|{digest}|{cycle}|{node}|{purpose}").as_bytes(),
+    ))[..32]
+        .to_string()
+}
+
+pub fn effect_id(digest: &str, cycle: u32, node: &str, kind: &str) -> String {
+    format!(
+        "fx-{}",
+        &hex(&Sha256::digest(
+            format!("gf-effect/v1|{digest}|{cycle}|{node}|{kind}").as_bytes()
+        ))[..16]
+    )
+}
+
+struct Ev<'p> {
+    plan: &'p Plan,
+    digest: String,
+    policies: BTreeMap<String, Result<Policy, PolicyError>>,
+    log: Vec<Entry<'p>>,
+    /// All log positions received at or before an instant (raw log, refused entries included).
+    raw_times: Vec<Instant>,
+    events: Vec<Event>,
+    intents: Vec<Intent>,
+    requests: Vec<Request>,
+    now: Instant,
+    every: Instant,
+    first: Instant,
+    /// The last window's (healthy channels, channels, activity, rejected), read by a branch policy.
+    last_window: Option<(i64, i64, i64, i64)>,
+    /// Challenges issued in the cycle being evaluated.
+    challenges: BTreeMap<String, ChallengeInfo>,
+}
+
+impl<'p> Ev<'p> {
+    // One trace event is these seven fields; a struct literal at ~80 call sites would only move them.
+    #[allow(clippy::too_many_arguments)]
+    fn ev(
+        &mut self,
+        at: Instant,
+        cycle: Option<u32>,
+        node: Option<&str>,
+        kind: &str,
+        rule: &str,
+        detail: impl Into<String>,
+        evidence: Option<u64>,
+    ) {
+        self.events.push(Event {
+            at: format_instant(at),
+            cycle,
+            node: node.map(String::from),
+            kind: kind.into(),
+            rule: rule.into(),
+            detail: detail.into(),
+            evidence,
+        });
+    }
+
+    fn entries_in(&self, from: Instant, to: Instant) -> Vec<usize> {
+        (0..self.log.len())
+            .filter(|&i| self.log[i].at >= from && self.log[i].at < to)
+            .collect()
+    }
+
+    fn position_at(&self, t: Instant) -> u64 {
+        self.raw_times.iter().filter(|&&x| x <= t).count() as u64
+    }
+
+    fn policy(&self, id: &str) -> Result<&Policy, PolicyError> {
+        match self.policies.get(id) {
+            Some(Ok(p)) => Ok(p),
+            Some(Err(e)) => Err(e.clone()),
+            None => Err(PolicyError {
+                code: "missing_policy".into(),
+                message: format!("no policy '{id}'"),
+            }),
+        }
+    }
+
+    fn cancel_valid(&self, cycle: u32, ev: &Evidence) -> Option<Result<(), String>> {
+        let Evidence::Cancel {
+            cycle: c,
+            signature,
+        } = ev
+        else {
+            return None;
+        };
+        if *c != cycle {
+            return Some(Err("wrong_cycle".into()));
+        }
+        let pk = &self
+            .plan
+            .verifier(&self.plan.principal.verifier)
+            .expect("validated")
+            .public_key;
+        Some(
+            verify_statement(pk, &cancel_statement(&self.digest, cycle), signature)
+                .map_err(|e| e.code().into()),
+        )
+    }
+
+    /// A stand-down by the principal after the answer window: a valid signed cancel, or a valid
+    /// response to this cycle's challenge that arrived late. `Err` carries a rejection code for a
+    /// cancel that does not verify.
+    fn stand_down(
+        &self,
+        cycle: u32,
+        ev: &Evidence,
+    ) -> Option<Result<(&'static str, &'static str), String>> {
+        match ev {
+            Evidence::Cancel { .. } => Some(self.cancel_valid(cycle, ev)?.map(|_| {
+                (
+                    "cancel.stand_down",
+                    "the principal's signed stand-down for this cycle",
+                )
+            })),
+            Evidence::Response { .. } => {
+                let ok = self
+                    .challenges
+                    .values()
+                    .any(|ch| self.check_response(cycle, ch, ch.expires, ev).is_ok());
+                ok.then_some(Ok(("evidence.accepted.late_confirmation", "a valid response to this cycle's challenge arrived after the window: it stands the cycle down")))
+            }
+            _ => None,
+        }
+    }
+
+    /// Look for a stand-down in [from, to] (inclusive end: a tie goes to the stand-down).
+    fn find_cancel(
+        &mut self,
+        cycle: u32,
+        node: &str,
+        from: Instant,
+        to_inclusive: Instant,
+    ) -> Option<Instant> {
+        let idx: Vec<usize> = (0..self.log.len())
+            .filter(|&i| self.log[i].at >= from && self.log[i].at <= to_inclusive)
+            .collect();
+        for i in idx {
+            let (seq, at) = (self.log[i].seq, self.log[i].at);
+            match self.stand_down(cycle, self.log[i].ev) {
+                Some(Ok((rule, detail))) => {
+                    self.ev(
+                        at,
+                        Some(cycle),
+                        Some(node),
+                        "accepted",
+                        rule,
+                        detail,
+                        Some(seq),
+                    );
+                    return Some(at);
+                }
+                Some(Err(code)) => {
+                    let rule = format!("evidence.rejected.{code}");
+                    self.ev(
+                        at,
+                        Some(cycle),
+                        Some(node),
+                        "rejected",
+                        &rule,
+                        "cancellation does not verify for this cycle",
+                        Some(seq),
+                    );
+                }
+                None => {}
+            }
+        }
+        None
+    }
+
+    fn check_response(
+        &self,
+        cycle: u32,
+        ch: &ChallengeInfo,
+        expires: Instant,
+        ev: &Evidence,
+    ) -> Result<String, String> {
+        let Evidence::Response {
+            channel,
+            cycle: c,
+            nonce,
+            purpose,
+            verifier,
+            expires_at,
+            proof,
+        } = ev
+        else {
+            unreachable!()
+        };
+        if !ch.channels.contains(channel) {
+            return Err("channel_not_challenged".into());
+        }
+        if verifier != &self.plan.principal.verifier {
+            return Err("not_principal".into());
+        }
+        if *c != cycle {
+            return Err("wrong_cycle".into());
+        }
+        if nonce != &ch.nonce {
+            return Err("wrong_nonce".into());
+        }
+        if purpose != &ch.purpose {
+            return Err("wrong_purpose".into());
+        }
+        if expires_at != &format_instant(expires) {
+            return Err("wrong_expiry".into());
+        }
+        let st = response_statement(
+            &self.plan.id,
+            &self.digest,
+            cycle,
+            purpose,
+            nonce,
+            channel,
+            verifier,
+            expires_at,
+        );
+        let chan = self.plan.channel(channel).ok_or("unknown_channel")?;
+        match chan.proof {
+            ResponseProof::Code => {
+                if proof != &response_code(&st) {
+                    return Err("bad_code".into());
+                }
+            }
+            ResponseProof::Signature => {
+                let pk = &self
+                    .plan
+                    .verifier(verifier)
+                    .ok_or("unknown_verifier")?
+                    .public_key;
+                verify_statement(pk, &st, proof).map_err(|e| e.code().to_string())?;
+            }
+        }
+        Ok(channel.clone())
+    }
+
+    /// Channel `c` is verifiably healthy and complete for all of [from, to).
+    fn healthy(&self, c: &str, from: Instant, to: Instant, decided_at: Instant) -> bool {
+        let mut good: Vec<(Instant, Instant)> = Vec::new();
+        for e in &self.log {
+            if e.at >= decided_at {
+                continue;
+            }
+            if let Evidence::ChannelHealth {
+                channel,
+                from: f,
+                to: t,
+                status,
+                complete,
+            } = e.ev
+            {
+                if channel != c {
+                    continue;
+                }
+                let (Ok(f), Ok(t)) = (parse_instant(f), parse_instant(t)) else {
+                    continue;
+                };
+                if t <= from || f >= to {
+                    continue;
+                }
+                if *status != HealthStatus::Healthy || !complete {
+                    return false;
+                }
+                good.push((f, t));
+            }
+        }
+        good.sort();
+        let mut covered = from;
+        for (f, t) in good {
+            if f > covered {
+                break;
+            }
+            covered = covered.max(t);
+        }
+        covered >= to
+    }
+
+    fn run_cycle(&mut self, k: u32, open: Instant, missed: u32, summary: &mut CycleSummary) -> End {
+        let plan = self.plan;
+        let mut t = open;
+        let mut node = plan.schedule().expect("validated").id.clone();
+        self.challenges.clear();
+        let mut attests: BTreeMap<String, AttestResult> = BTreeMap::new();
+        let mut path: Vec<(String, String, String)> = Vec::new();
+        self.ev(
+            open,
+            Some(k),
+            Some(&node),
+            "cycle",
+            "schedule.due",
+            format!("cycle {k} opened"),
+            None,
+        );
+        for _ in 0..plan.nodes.len() + 1 {
+            let n = plan.node(&node).expect("edges are validated");
+            let kind = n.spec.kind();
+            let outcome: String = match &n.spec {
+                NodeSpec::Schedule { .. } => "due".into(),
+                NodeSpec::Challenge { channels, purpose } => {
+                    let down: Vec<&String> = channels
+                        .iter()
+                        .filter(|c| !self.channel_up_at(c, t))
+                        .collect();
+                    if down.len() == channels.len() {
+                        self.ev(
+                            t,
+                            Some(k),
+                            Some(&node),
+                            "outcome",
+                            "challenge.no_channel",
+                            "every challenge channel was reported down",
+                            None,
+                        );
+                        "unknown".into()
+                    } else {
+                        let nonce = derive_nonce(&self.digest, k, &node, purpose);
+                        // The window that follows sets the expiry; find it now so the request is complete.
+                        let expires = plan
+                            .nodes
+                            .iter()
+                            .find_map(|w| match &w.spec {
+                                NodeSpec::Window {
+                                    challenge,
+                                    duration,
+                                    ..
+                                } if challenge == &node => parse_span(duration).ok(),
+                                _ => None,
+                            })
+                            .map(|d| t + d)
+                            .unwrap_or(t);
+                        self.challenges.insert(
+                            node.clone(),
+                            ChallengeInfo {
+                                nonce: nonce.clone(),
+                                purpose: purpose.clone(),
+                                channels: channels.clone(),
+                                expires,
+                            },
+                        );
+                        self.requests.push(Request::Challenge {
+                            cycle: k,
+                            node: node.clone(),
+                            nonce,
+                            purpose: purpose.clone(),
+                            channels: channels.clone(),
+                            opened_at: format_instant(t),
+                            expires_at: format_instant(expires),
+                        });
+                        let id = effect_id(&self.digest, k, &node, "simulated_challenge");
+                        self.intents.push(Intent {
+                            effect_id: id,
+                            kind: "simulated_challenge".into(),
+                            cycle: k,
+                            node: node.clone(),
+                            at: format_instant(t),
+                            recipients: vec![plan.principal.verifier.clone()],
+                            document: None,
+                            reason: format!(
+                                "fresh challenge for cycle {k} on {}",
+                                channels.join(", ")
+                            ),
+                        });
+                        self.ev(
+                            t,
+                            Some(k),
+                            Some(&node),
+                            "request",
+                            "challenge.issued",
+                            format!("fresh nonce bound to plan, cycle {k} and purpose {purpose}"),
+                            None,
+                        );
+                        "issued".into()
+                    }
+                }
+                NodeSpec::Window {
+                    challenge,
+                    duration,
+                    required_confirmations,
+                    min_healthy_channels,
+                } => {
+                    let dur = parse_span(duration).expect("validated");
+                    let (ws, we) = (t, t + dur);
+                    summary
+                        .deadlines
+                        .insert(format!("{node}.window_end"), format_instant(we));
+                    let Some(ch) = self.challenges.get(challenge).map(|c| ChallengeInfo {
+                        nonce: c.nonce.clone(),
+                        purpose: c.purpose.clone(),
+                        channels: c.channels.clone(),
+                        expires: c.expires,
+                    }) else {
+                        self.ev(
+                            t,
+                            Some(k),
+                            Some(&node),
+                            "violation",
+                            "window.no_challenge",
+                            "the challenge was not issued on this path",
+                            None,
+                        );
+                        return self.route(k, &node, "unknown", t, &mut path, summary);
+                    };
+                    let ch = &ch;
+                    let mut confirmed_on: BTreeSet<String> = BTreeSet::new();
+                    let mut confirmed_at = None;
+                    let (mut activity, mut rejected) = (0i64, 0i64);
+                    for i in self.entries_in(ws, we) {
+                        let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
+                        if let Some(r) = self.cancel_valid(k, ev) {
+                            if r.is_ok() {
+                                self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "accepted",
+                                    "cancel.stand_down",
+                                    "the principal's signed stand-down for this cycle",
+                                    Some(seq),
+                                );
+                                return End::Cancelled { at };
+                            }
+                        }
+                        match ev {
+                            Evidence::Response { channel, .. } => {
+                                match self.check_response(k, ch, we, ev) {
+                                    Ok(c) => {
+                                        if confirmed_on.insert(c.clone()) {
+                                            self.ev(at, Some(k), Some(&node), "accepted", "evidence.accepted.deliberate_confirmation", format!("deliberate response on {c} answers this cycle's challenge"), Some(seq));
+                                        } else {
+                                            self.ev(
+                                                at,
+                                                Some(k),
+                                                Some(&node),
+                                                "ignored",
+                                                "evidence.counted_once",
+                                                format!("another response on {c} counts once"),
+                                                Some(seq),
+                                            );
+                                        }
+                                        if confirmed_on.len() as u32 >= *required_confirmations
+                                            && confirmed_at.is_none()
+                                        {
+                                            confirmed_at = Some(at);
+                                            break;
+                                        }
+                                    }
+                                    Err(code) => {
+                                        rejected += 1;
+                                        let rule = format!("evidence.rejected.{code}");
+                                        self.ev(
+                                            at,
+                                            Some(k),
+                                            Some(&node),
+                                            "rejected",
+                                            &rule,
+                                            format!("response on {channel} rejected: {code}"),
+                                            Some(seq),
+                                        );
+                                    }
+                                }
+                            }
+                            Evidence::LinkFetch { channel } => {
+                                rejected += 1;
+                                self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "rejected",
+                                    "evidence.rejected.automated_link_fetch",
+                                    format!(
+                                        "a link fetch on {channel} is automated, not deliberate"
+                                    ),
+                                    Some(seq),
+                                );
+                            }
+                            Evidence::Activity { source } => {
+                                activity += 1;
+                                self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "ignored",
+                                    "evidence.ignored.activity_is_not_confirmation",
+                                    format!("activity ({source}) does not answer a challenge"),
+                                    Some(seq),
+                                );
+                            }
+                            Evidence::Malformed { reason } => {
+                                rejected += 1;
+                                self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "rejected",
+                                    "evidence.rejected.malformed",
+                                    format!("malformed input: {reason}"),
+                                    Some(seq),
+                                );
+                            }
+                            _ => {}
+                        }
+                    }
+                    if let Some(at) = confirmed_at {
+                        t = at;
+                        self.ev(
+                            at,
+                            Some(k),
+                            Some(&node),
+                            "outcome",
+                            "window.confirmed",
+                            format!(
+                                "{} valid confirmation(s), {} required",
+                                confirmed_on.len(),
+                                required_confirmations
+                            ),
+                            None,
+                        );
+                        "confirmed".into()
+                    } else if we > self.now {
+                        return End::Pending {
+                            node: node.clone(),
+                            deadline: we,
+                            why: "waiting for a deliberate confirmation".into(),
+                        };
+                    } else {
+                        t = we;
+                        let healthy: Vec<String> = ch
+                            .channels
+                            .iter()
+                            .filter(|c| self.healthy(c, ws, we, we))
+                            .cloned()
+                            .collect();
+                        let need = *min_healthy_channels as usize;
+                        let detail = format!(
+                            "no confirmation; channels verified healthy and complete for the whole window: {}/{} ({} needed); activity {activity}, rejected {rejected}",
+                            healthy.len(),
+                            ch.channels.len(),
+                            need
+                        );
+                        self.last_window = Some((
+                            healthy.len() as i64,
+                            ch.channels.len() as i64,
+                            activity,
+                            rejected,
+                        ));
+                        if healthy.len() >= need {
+                            self.ev(
+                                we,
+                                Some(k),
+                                Some(&node),
+                                "outcome",
+                                "window.elapsed_healthy",
+                                detail,
+                                None,
+                            );
+                            "elapsed".into()
+                        } else {
+                            self.ev(
+                                we,
+                                Some(k),
+                                Some(&node),
+                                "outcome",
+                                "window.unknown_observation",
+                                detail,
+                                None,
+                            );
+                            "unknown".into()
+                        }
+                    }
+                }
+                NodeSpec::Branch { call, routes } => {
+                    let mut ctx = Ctx::new();
+                    let (h, total, act, rej) = self.last_window.unwrap_or((0, 0, 0, 0));
+                    ctx.insert("cycle".into(), CtxValue::Int(k as i64));
+                    ctx.insert("missed_cycles".into(), CtxValue::Int(missed as i64));
+                    ctx.insert("channels_healthy".into(), CtxValue::Int(h));
+                    ctx.insert("channels_total".into(), CtxValue::Int(total));
+                    ctx.insert("activity".into(), CtxValue::Int(act));
+                    ctx.insert("rejected".into(), CtxValue::Int(rej));
+                    let rule = format!("rhai.{}.{}", call.policy, call.function);
+                    let r = self
+                        .policy(&call.policy)
+                        .and_then(|p| p.call_str(&call.function, &ctx));
+                    match r {
+                        Ok(route) if routes.contains(&route) => {
+                            self.ev(t, Some(k), Some(&node), "policy", &rule, format!("policy chose route '{route}' (missed cycles {missed}, activity {act})"), None);
+                            route
+                        }
+                        Ok(route) => {
+                            self.ev(
+                                t,
+                                Some(k),
+                                Some(&node),
+                                "violation",
+                                &rule,
+                                format!("policy proposed undeclared route '{route}'; host refuses"),
+                                None,
+                            );
+                            "unknown".into()
+                        }
+                        Err(e) => {
+                            self.ev(
+                                t,
+                                Some(k),
+                                Some(&node),
+                                "violation",
+                                &format!("{rule}.{}", e.code),
+                                format!("policy failed ({}): indeterminate", e.code),
+                                None,
+                            );
+                            "unknown".into()
+                        }
+                    }
+                }
+                NodeSpec::Attestation {
+                    friends,
+                    duration,
+                    grace,
+                    min_grace,
+                    max_grace,
+                    contact_threshold,
+                } => {
+                    let mut dur = parse_span(duration).expect("validated");
+                    let (lo, hi) = (
+                        parse_span(min_grace).expect("validated"),
+                        parse_span(max_grace).expect("validated"),
+                    );
+                    if let Some(call) = grace {
+                        let mut ctx = Ctx::new();
+                        ctx.insert("cycle".into(), CtxValue::Int(k as i64));
+                        ctx.insert("missed_cycles".into(), CtxValue::Int(missed as i64));
+                        ctx.insert("friends".into(), CtxValue::Int(friends.len() as i64));
+                        ctx.insert("default_grace_hours".into(), CtxValue::Int(dur / HOUR));
+                        let rule = format!("rhai.{}.{}", call.policy, call.function);
+                        match self
+                            .policy(&call.policy)
+                            .and_then(|p| p.call_int(&call.function, &ctx))
+                        {
+                            Ok(h) if h * HOUR >= lo && h * HOUR <= hi => {
+                                dur = h * HOUR;
+                                self.ev(
+                                    t,
+                                    Some(k),
+                                    Some(&node),
+                                    "policy",
+                                    &rule,
+                                    format!(
+                                        "grace period {} (bounds {}..{})",
+                                        format_span(dur),
+                                        min_grace,
+                                        max_grace
+                                    ),
+                                    None,
+                                );
+                            }
+                            Ok(h) => {
+                                self.ev(t, Some(k), Some(&node), "violation", &rule, format!("policy proposed {h}h outside {min_grace}..{max_grace}; host refuses"), None);
+                                return self.route(k, &node, "unknown", t, &mut path, summary);
+                            }
+                            Err(e) => {
+                                self.ev(
+                                    t,
+                                    Some(k),
+                                    Some(&node),
+                                    "violation",
+                                    &format!("{rule}.{}", e.code),
+                                    format!("policy failed ({}): indeterminate", e.code),
+                                    None,
+                                );
+                                return self.route(k, &node, "unknown", t, &mut path, summary);
+                            }
+                        }
+                    }
+                    let (es, ee) = (t, t + dur);
+                    summary
+                        .deadlines
+                        .insert(format!("{node}.escalation_end"), format_instant(ee));
+                    let nonce = derive_nonce(&self.digest, k, &node, "escalation");
+                    if !self.requests.iter().any(|r| matches!(r, Request::Escalation { cycle, node: n2, .. } if *cycle == k && n2 == &node)) {
+                        self.requests.push(Request::Escalation { cycle: k, node: node.clone(), nonce: nonce.clone(), friends: friends.clone(), opened_at: format_instant(es), expires_at: format_instant(ee) });
+                        self.intents.push(Intent {
+                            effect_id: effect_id(&self.digest, k, &node, "simulated_escalation_notice"),
+                            kind: "simulated_escalation_notice".into(),
+                            cycle: k,
+                            node: node.clone(),
+                            at: format_instant(es),
+                            recipients: friends.clone(),
+                            document: None,
+                            reason: format!("escalation to {} registered friend(s) until {}", friends.len(), format_instant(ee)),
+                        });
+                        self.ev(es, Some(k), Some(&node), "request", "attestation.escalated", format!("registered friends asked to attest until {}", format_instant(ee)), None);
+                    }
+                    let mut seen: BTreeMap<String, Observation> = BTreeMap::new();
+                    let mut res = AttestResult::default();
+                    let mut contact_at = None;
+                    for i in self.entries_in(es, ee) {
+                        let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
+                        if let Some(Ok((rule, detail))) = self.stand_down(k, ev) {
+                            self.ev(
+                                at,
+                                Some(k),
+                                Some(&node),
+                                "accepted",
+                                rule,
+                                detail,
+                                Some(seq),
+                            );
+                            return End::Cancelled { at };
+                        }
+                        let Evidence::Attestation {
+                            friend,
+                            cycle,
+                            nonce: n,
+                            observation,
+                            basis_digest,
+                            expires_at,
+                            signature,
+                        } = ev
+                        else {
+                            continue;
+                        };
+                        let check = || -> Result<(), String> {
+                            if !friends.contains(friend) {
+                                return Err("not_registered_friend".into());
+                            }
+                            if *cycle != k {
+                                return Err("wrong_cycle".into());
+                            }
+                            if n != &nonce {
+                                return Err("wrong_nonce".into());
+                            }
+                            if expires_at != &format_instant(ee) {
+                                return Err("wrong_expiry".into());
+                            }
+                            let pk = &self
+                                .plan
+                                .verifier(friend)
+                                .ok_or("unknown_verifier")?
+                                .public_key;
+                            let st = attestation_statement(
+                                &self.digest,
+                                k,
+                                n,
+                                friend,
+                                *observation,
+                                basis_digest,
+                                expires_at,
+                            );
+                            verify_statement(pk, &st, signature).map_err(|e| e.code().to_string())
+                        };
+                        match check() {
+                            Err(code) => {
+                                let rule = format!("evidence.rejected.{code}");
+                                self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "rejected",
+                                    &rule,
+                                    format!("attestation by {friend} rejected: {code}"),
+                                    Some(seq),
+                                );
+                            }
+                            Ok(()) => match seen.get(friend) {
+                                Some(prev) if prev == observation => {
+                                    self.ev(
+                                        at,
+                                        Some(k),
+                                        Some(&node),
+                                        "ignored",
+                                        "evidence.counted_once",
+                                        format!("{friend} already attested; counted once"),
+                                        Some(seq),
+                                    );
+                                }
+                                Some(_) => {
+                                    res.conflicted.insert(friend.clone());
+                                    res.no_contact.remove(friend);
+                                    self.ev(at, Some(k), Some(&node), "rejected", "attestation.conflicting", format!("{friend} attested both contact and no contact; counted as abstention and flagged"), Some(seq));
+                                }
+                                None => {
+                                    seen.insert(friend.clone(), *observation);
+                                    match observation {
+                                        Observation::NoContact => {
+                                            res.no_contact.insert(friend.clone());
+                                            self.ev(at, Some(k), Some(&node), "accepted", "attestation.no_contact", format!("{friend} attests no contact (basis recorded as digest only)"), Some(seq));
+                                        }
+                                        Observation::Contact => {
+                                            self.ev(at, Some(k), Some(&node), "accepted", "attestation.contact", format!("{friend} attests deliberate contact with the principal"), Some(seq));
+                                            let contacts = seen
+                                                .iter()
+                                                .filter(|(f, o)| {
+                                                    **o == Observation::Contact
+                                                        && !res.conflicted.contains(*f)
+                                                })
+                                                .count();
+                                            if contacts as u32 >= *contact_threshold {
+                                                contact_at = Some(at);
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                        }
+                    }
+                    if let Some(at) = contact_at {
+                        t = at;
+                        self.ev(
+                            at,
+                            Some(k),
+                            Some(&node),
+                            "outcome",
+                            "attestation.contact_confirmed",
+                            format!(
+                                "{contact_threshold} friend contact attestation(s) close the cycle"
+                            ),
+                            None,
+                        );
+                        "contact".into()
+                    } else if ee > self.now {
+                        return End::Pending {
+                            node: node.clone(),
+                            deadline: ee,
+                            why: "waiting for friends' attestations".into(),
+                        };
+                    } else {
+                        t = ee;
+                        self.ev(
+                            ee,
+                            Some(k),
+                            Some(&node),
+                            "outcome",
+                            "attestation.collected",
+                            format!(
+                                "{} no-contact attestation(s), {} conflicted",
+                                res.no_contact.len(),
+                                res.conflicted.len()
+                            ),
+                            None,
+                        );
+                        attests.insert(node.clone(), res);
+                        "collected".into()
+                    }
+                }
+                NodeSpec::Quorum {
+                    attestation,
+                    threshold,
+                    raise,
+                } => {
+                    let friends = match plan.node(attestation).map(|a| &a.spec) {
+                        Some(NodeSpec::Attestation { friends, .. }) => friends.len() as i64,
+                        _ => 0,
+                    };
+                    let mut need = *threshold as i64;
+                    let mut indeterminate = None;
+                    if let Some(call) = raise {
+                        let mut ctx = Ctx::new();
+                        ctx.insert("cycle".into(), CtxValue::Int(k as i64));
+                        ctx.insert("friends".into(), CtxValue::Int(friends));
+                        ctx.insert("threshold".into(), CtxValue::Int(need));
+                        ctx.insert("missed_cycles".into(), CtxValue::Int(missed as i64));
+                        let rule = format!("rhai.{}.{}", call.policy, call.function);
+                        match self
+                            .policy(&call.policy)
+                            .and_then(|p| p.call_int(&call.function, &ctx))
+                        {
+                            Ok(v) if v >= need && v <= friends => {
+                                need = v;
+                                self.ev(
+                                    t,
+                                    Some(k),
+                                    Some(&node),
+                                    "policy",
+                                    &rule,
+                                    format!("threshold {v} of {friends}"),
+                                    None,
+                                );
+                            }
+                            Ok(v) => {
+                                self.ev(t, Some(k), Some(&node), "violation", &rule, format!("policy proposed threshold {v}; it may only raise {need}..={friends}; host refuses"), None);
+                                indeterminate = Some(());
+                            }
+                            Err(e) => {
+                                self.ev(
+                                    t,
+                                    Some(k),
+                                    Some(&node),
+                                    "violation",
+                                    &format!("{rule}.{}", e.code),
+                                    format!("policy failed ({})", e.code),
+                                    None,
+                                );
+                                indeterminate = Some(());
+                            }
+                        }
+                    }
+                    match (indeterminate, attests.get(attestation)) {
+                        (Some(()), _) | (_, None) => "unknown".into(),
+                        (None, Some(r)) if !r.conflicted.is_empty() => {
+                            self.ev(
+                                t,
+                                Some(k),
+                                Some(&node),
+                                "outcome",
+                                "quorum.conflict",
+                                "conflicting attestations make the quorum indeterminate",
+                                None,
+                            );
+                            "unknown".into()
+                        }
+                        (None, Some(r)) => {
+                            let keys: BTreeSet<&str> = r
+                                .no_contact
+                                .iter()
+                                .filter_map(|f| plan.verifier(f))
+                                .map(|v| v.public_key.as_str())
+                                .collect();
+                            let have = keys.len() as i64;
+                            if have >= need {
+                                self.ev(t, Some(k), Some(&node), "outcome", "quorum.met", format!("{have} distinct friends of {need} required attest no contact"), None);
+                                "met".into()
+                            } else {
+                                self.ev(t, Some(k), Some(&node), "outcome", "quorum.unmet", format!("{have} of {need} required; a missing quorum never authorizes"), None);
+                                "unmet".into()
+                            }
+                        }
+                    }
+                }
+                NodeSpec::Action {
+                    effect,
+                    coordination,
+                    hold,
+                } => {
+                    path.push((node.clone(), kind.into(), String::new()));
+                    return self.action(k, &node, effect, coordination, hold, t, &path, summary);
+                }
+                NodeSpec::Pause { reason } => {
+                    path.push((node.clone(), kind.into(), String::new()));
+                    summary.path.push(Step {
+                        node: node.clone(),
+                        kind: kind.into(),
+                        outcome: "paused".into(),
+                        at: format_instant(t),
+                    });
+                    self.ev(
+                        t,
+                        Some(k),
+                        Some(&node),
+                        "status",
+                        "pause.declared",
+                        reason.clone(),
+                        None,
+                    );
+                    return End::Paused {
+                        node: node.clone(),
+                        reason: reason.clone(),
+                    };
+                }
+                NodeSpec::Complete { result } => {
+                    summary.path.push(Step {
+                        node: node.clone(),
+                        kind: kind.into(),
+                        outcome: "closed".into(),
+                        at: format_instant(t),
+                    });
+                    let r = match result {
+                        CycleResult::Confirmed => "confirmed",
+                        CycleResult::Missed => "missed",
+                    };
+                    self.ev(
+                        t,
+                        Some(k),
+                        Some(&node),
+                        "outcome",
+                        &format!("cycle.{r}"),
+                        format!("cycle {k} closed as {r}"),
+                        None,
+                    );
+                    return End::Completed {
+                        result: *result,
+                        at: t,
+                    };
+                }
+            };
+            match self.next(k, &node, &outcome, t, &mut path, summary) {
+                Ok(next) => node = next,
+                Err(end) => return end,
+            }
+        }
+        End::Paused {
+            node,
+            reason: "evaluation exceeded the node count (host invariant)".into(),
+        }
+    }
+
+    fn channel_up_at(&self, c: &str, t: Instant) -> bool {
+        !self.log.iter().any(|e| {
+            e.at <= t
+                && matches!(e.ev, Evidence::ChannelHealth { channel, from, to, status: HealthStatus::Down, .. }
+                    if channel == c && parse_instant(from).map(|f| f <= t).unwrap_or(false) && parse_instant(to).map(|x| x > t).unwrap_or(false))
+        })
+    }
+
+    fn next(
+        &mut self,
+        k: u32,
+        node: &str,
+        outcome: &str,
+        t: Instant,
+        path: &mut Vec<(String, String, String)>,
+        summary: &mut CycleSummary,
+    ) -> Result<String, End> {
+        let kind = self.plan.node(node).map(|n| n.spec.kind()).unwrap_or("");
+        path.push((node.into(), kind.into(), outcome.into()));
+        summary.path.push(Step {
+            node: node.into(),
+            kind: kind.into(),
+            outcome: outcome.into(),
+            at: format_instant(t),
+        });
+        match self.plan.edge(node, outcome) {
+            Some(e) => Ok(e.to.clone()),
+            None => {
+                self.ev(
+                    t,
+                    Some(k),
+                    Some(node),
+                    "status",
+                    "pause.implicit_unknown",
+                    format!("outcome '{outcome}' of {node} has no edge: safe pause"),
+                    None,
+                );
+                Err(End::Paused {
+                    node: node.into(),
+                    reason: format!("{node}: {outcome} (implicit safe pause)"),
+                })
+            }
+        }
+    }
+
+    fn route(
+        &mut self,
+        k: u32,
+        node: &str,
+        outcome: &str,
+        t: Instant,
+        path: &mut Vec<(String, String, String)>,
+        summary: &mut CycleSummary,
+    ) -> End {
+        // Used only for `unknown` from a node that cannot continue normally: follow its edge if
+        // declared (validation guarantees it cannot lead to an action), else pause.
+        match self.next(k, node, outcome, t, path, summary) {
+            Err(end) => end,
+            Ok(to) => match self.plan.node(&to).map(|n| &n.spec) {
+                Some(NodeSpec::Pause { reason }) => {
+                    let reason = reason.clone();
+                    summary.path.push(Step {
+                        node: to.clone(),
+                        kind: "pause".into(),
+                        outcome: "paused".into(),
+                        at: format_instant(t),
+                    });
+                    self.ev(
+                        t,
+                        Some(k),
+                        Some(&to),
+                        "status",
+                        "pause.declared",
+                        reason.clone(),
+                        None,
+                    );
+                    End::Paused { node: to, reason }
+                }
+                _ => {
+                    self.ev(
+                        t,
+                        Some(k),
+                        Some(node),
+                        "status",
+                        "pause.unknown",
+                        "unknown is never routed onward from here: safe pause",
+                        None,
+                    );
+                    End::Paused {
+                        node: node.into(),
+                        reason: format!("{node}: unknown"),
+                    }
+                }
+            },
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn action(
+        &mut self,
+        k: u32,
+        node: &str,
+        effect: &Effect,
+        coord: &Coordination,
+        hold: &str,
+        t: Instant,
+        path: &[(String, String, String)],
+        summary: &mut CycleSummary,
+    ) -> End {
+        // Runtime invariant R1, re-checked on the path this cycle actually took.
+        let elapsed = path
+            .iter()
+            .any(|(_, kind, o)| kind == "window" && o == "elapsed");
+        let met = path
+            .iter()
+            .any(|(_, kind, o)| kind == "quorum" && o == "met");
+        let unknown = path.iter().any(|(_, _, o)| o == "unknown");
+        if !elapsed || !met || unknown {
+            self.ev(
+                t,
+                Some(k),
+                Some(node),
+                "violation",
+                "invariant.r1",
+                "an action needs window→elapsed and quorum→met with no unknown on its path",
+                None,
+            );
+            summary.path.push(Step {
+                node: node.into(),
+                kind: "action".into(),
+                outcome: "refused".into(),
+                at: format_instant(t),
+            });
+            return End::Paused {
+                node: node.into(),
+                reason: "invariant R1 refused the action".into(),
+            };
+        }
+        let ack = parse_span(&coord.ack_window).expect("validated");
+        let hold = parse_span(hold).expect("validated");
+        let mut agreed_at = None;
+        let mut why_failed = String::new();
+        for r in 0..coord.rounds {
+            let open = t + ack * r as i64;
+            let deadline = open + ack;
+            let pos = self.position_at(open);
+            summary.deadlines.insert(
+                format!("{node}.round{r}_deadline"),
+                format_instant(deadline),
+            );
+            self.requests.push(Request::Round {
+                cycle: k,
+                action: node.into(),
+                round: r,
+                evidence_position: pos,
+                opened_at: format_instant(open),
+                deadline: format_instant(deadline),
+            });
+            self.ev(
+                open,
+                Some(k),
+                Some(node),
+                "request",
+                "coordination.round_opened",
+                format!(
+                    "round {r}: coordinators must acknowledge evidence position {pos} by {}",
+                    format_instant(deadline)
+                ),
+                None,
+            );
+            let mut proceed: BTreeSet<String> = BTreeSet::new();
+            let mut disputed = None;
+            for i in self.entries_in(open, deadline) {
+                let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
+                if let Some(Ok((rule, detail))) = self.stand_down(k, ev) {
+                    self.ev(at, Some(k), Some(node), "accepted", rule, detail, Some(seq));
+                    return End::Cancelled { at };
+                }
+                let Evidence::Ack {
+                    coordinator,
+                    cycle,
+                    action,
+                    round,
+                    evidence_position,
+                    deadline: dl,
+                    vote,
+                    signature,
+                } = ev
+                else {
+                    continue;
+                };
+                if *cycle != k || action != node || *round != r {
+                    continue;
+                }
+                let sig = (|| {
+                    if !coord.coordinators.contains(coordinator) {
+                        return Err("not_registered_coordinator".to_string());
+                    }
+                    let pk = &self
+                        .plan
+                        .verifier(coordinator)
+                        .ok_or("unknown_verifier")?
+                        .public_key;
+                    let st = ack_statement(
+                        &self.digest,
+                        *cycle,
+                        action,
+                        *round,
+                        *evidence_position,
+                        dl,
+                        coordinator,
+                        *vote,
+                    );
+                    verify_statement(pk, &st, signature).map_err(|e| e.code().to_string())
+                })();
+                if let Err(code) = sig {
+                    let rule = format!("evidence.rejected.{code}");
+                    self.ev(
+                        at,
+                        Some(k),
+                        Some(node),
+                        "rejected",
+                        &rule,
+                        format!("acknowledgment by {coordinator} rejected: {code}"),
+                        Some(seq),
+                    );
+                    continue;
+                }
+                if *evidence_position != pos || dl != &format_instant(deadline) {
+                    self.ev(at, Some(k), Some(node), "rejected", "coordination.disagreement", format!("{coordinator} acknowledged position {evidence_position}, the host holds {pos}: views differ"), Some(seq));
+                    disputed = Some(format!("{coordinator} saw a different evidence position"));
+                    break;
+                }
+                if *vote == Vote::Hold {
+                    self.ev(
+                        at,
+                        Some(k),
+                        Some(node),
+                        "rejected",
+                        "coordination.hold",
+                        format!("{coordinator} votes hold"),
+                        Some(seq),
+                    );
+                    disputed = Some(format!("{coordinator} voted hold"));
+                    break;
+                }
+                if proceed.insert(coordinator.clone()) {
+                    self.ev(
+                        at,
+                        Some(k),
+                        Some(node),
+                        "accepted",
+                        "coordination.ack",
+                        format!(
+                            "{coordinator} acknowledges ({}/{})",
+                            proceed.len(),
+                            coord.threshold
+                        ),
+                        Some(seq),
+                    );
+                }
+                if proceed.len() as u32 >= coord.threshold {
+                    agreed_at = Some(at);
+                    break;
+                }
+            }
+            if agreed_at.is_some() {
+                break;
+            }
+            if let Some(d) = disputed {
+                why_failed = d;
+            } else if deadline > self.now {
+                return End::Pending {
+                    node: node.into(),
+                    deadline,
+                    why: format!(
+                        "coordination round {r}: {}/{} acknowledgments",
+                        proceed.len(),
+                        coord.threshold
+                    ),
+                };
+            } else {
+                why_failed = format!(
+                    "{}/{} acknowledgments by the deadline",
+                    proceed.len(),
+                    coord.threshold
+                );
+            }
+            self.ev(
+                deadline.min(self.now),
+                Some(k),
+                Some(node),
+                "outcome",
+                "coordination.round_failed",
+                format!("round {r} failed: {why_failed}"),
+                None,
+            );
+        }
+        let Some(agreed) = agreed_at else {
+            summary.path.push(Step {
+                node: node.into(),
+                kind: "action".into(),
+                outcome: "paused".into(),
+                at: format_instant(t),
+            });
+            self.ev(
+                t,
+                Some(k),
+                Some(node),
+                "status",
+                "coordination.pause",
+                format!(
+                    "no agreement after {} round(s): safe pause ({why_failed})",
+                    coord.rounds
+                ),
+                None,
+            );
+            return End::Paused {
+                node: node.into(),
+                reason: format!("coordination failed: {why_failed}"),
+            };
+        };
+        let he = agreed + hold;
+        summary
+            .deadlines
+            .insert(format!("{node}.hold_end"), format_instant(he));
+        self.ev(
+            agreed,
+            Some(k),
+            Some(node),
+            "outcome",
+            "coordination.agreed",
+            format!("coordinators agree; hold until {}", format_instant(he)),
+            None,
+        );
+        if let Some(at) = self.find_cancel(k, node, agreed, he) {
+            return End::Cancelled { at };
+        }
+        if he > self.now {
+            return End::Pending {
+                node: node.into(),
+                deadline: he,
+                why: "hold before the simulated effect".into(),
+            };
+        }
+        let (kind, recipients, document) = match effect {
+            Effect::SimulatedRelease {
+                document,
+                recipients,
+            } => (
+                "simulated_release",
+                recipients.clone(),
+                Some(document.clone()),
+            ),
+            Effect::SimulatedNotify { recipients, .. } => {
+                ("simulated_notify", recipients.clone(), None)
+            }
+        };
+        let id = effect_id(&self.digest, k, node, kind);
+        self.intents.push(Intent {
+            effect_id: id.clone(),
+            kind: kind.into(),
+            cycle: k,
+            node: node.into(),
+            at: format_instant(he),
+            recipients,
+            document,
+            reason: "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down".into(),
+        });
+        self.ev(
+            he,
+            Some(k),
+            Some(node),
+            "intent",
+            &format!("effect.{kind}"),
+            format!("{id}: simulated effect (inert)"),
+            None,
+        );
+        summary.path.push(Step {
+            node: node.into(),
+            kind: "action".into(),
+            outcome: "effected".into(),
+            at: format_instant(he),
+        });
+        // A stand-down received after the effect is recorded, never rewrites history.
+        let late: Vec<(u64, Instant)> = self
+            .log
+            .iter()
+            .filter(|e| e.at > he && matches!(self.stand_down(k, e.ev), Some(Ok(_))))
+            .map(|e| (e.seq, e.at))
+            .collect();
+        for (seq, at) in late {
+            self.ev(
+                at,
+                Some(k),
+                Some(node),
+                "late",
+                "cancel.after_effect",
+                "stand-down received after the simulated effect: recorded, the effect stands",
+                Some(seq),
+            );
+        }
+        End::Effected { at: he }
+    }
+}
+
+/// Evaluate a plan against an evidence log at virtual time `now`.
+pub fn evaluate(plan: &Plan, log: &[LogEntry], now: Instant) -> Trace {
+    let report = validate(plan);
+    evaluate_with(plan, &report, log, now)
+}
+
+pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instant) -> Trace {
+    let digest = report.digest.clone().unwrap_or_default();
+    let mut ev = Ev {
+        plan,
+        digest: digest.clone(),
+        policies: BTreeMap::new(),
+        log: Vec::new(),
+        raw_times: Vec::new(),
+        events: Vec::new(),
+        intents: Vec::new(),
+        requests: Vec::new(),
+        now,
+        every: 0,
+        first: 0,
+        last_window: None,
+        challenges: BTreeMap::new(),
+    };
+    let mut cycles: Vec<CycleSummary> = Vec::new();
+    let status = (|| {
+        if !report.ok {
+            let msg = report
+                .errors
+                .iter()
+                .map(|e| format!("{}: {}", e.code, e.message))
+                .collect::<Vec<_>>()
+                .join("; ");
+            ev.ev(now, None, None, "status", "plan.invalid", msg.clone(), None);
+            return Status {
+                state: "invalid".into(),
+                reason: msg,
+                cycle: None,
+                node: None,
+                next_deadline: None,
+            };
+        }
+        let NodeSpec::Schedule { every, first } = &plan.schedule().expect("validated").spec else {
+            unreachable!()
+        };
+        ev.every = parse_span(every).expect("validated");
+        ev.first = parse_instant(first).expect("validated");
+        if report.authorization != AuthState::Valid {
+            let why = match &report.authorization {
+                AuthState::Missing => "missing".to_string(),
+                AuthState::Invalid { reason } => reason.clone(),
+                AuthState::Valid => unreachable!(),
+            };
+            ev.ev(
+                ev.first.min(now),
+                None,
+                None,
+                "status",
+                "plan.unauthorized",
+                format!(
+                    "revision {} is not authorized by the principal ({why}): paused",
+                    plan.revision
+                ),
+                None,
+            );
+            return Status {
+                state: "paused".into(),
+                reason: format!("unauthorized revision: {why}"),
+                cycle: None,
+                node: None,
+                next_deadline: None,
+            };
+        }
+        for p in &plan.policies {
+            ev.policies
+                .insert(p.id.clone(), Policy::load(&p.id, &p.source));
+        }
+        // Ingest: positions, monotonic receive times, duplicates, future entries.
+        let mut last = i64::MIN;
+        let mut seen: BTreeSet<String> = BTreeSet::new();
+        for (i, e) in log.iter().enumerate() {
+            let at = match parse_instant(&e.at) {
+                Ok(a) => a,
+                Err(_) => {
+                    ev.ev(
+                        now,
+                        None,
+                        None,
+                        "rejected",
+                        "evidence.rejected.bad_time",
+                        format!("entry {} has no valid receive time", e.seq),
+                        Some(e.seq),
+                    );
+                    continue;
+                }
+            };
+            if at > now {
+                break;
+            }
+            ev.raw_times.push(at);
+            if e.seq != i as u64 {
+                ev.ev(
+                    at,
+                    None,
+                    None,
+                    "rejected",
+                    "evidence.rejected.bad_position",
+                    format!("entry claims position {} at index {i}", e.seq),
+                    Some(e.seq),
+                );
+                continue;
+            }
+            if at < last {
+                ev.ev(
+                    at,
+                    None,
+                    None,
+                    "rejected",
+                    "evidence.rejected.non_monotonic",
+                    "receive time earlier than the previous entry: refused",
+                    Some(e.seq),
+                );
+                continue;
+            }
+            last = at;
+            let key =
+                to_canonical(&serde_json::to_value(&e.evidence).expect("evidence serializes"))
+                    .unwrap_or_default();
+            if !seen.insert(key) {
+                ev.ev(
+                    at,
+                    None,
+                    None,
+                    "ignored",
+                    "evidence.duplicate",
+                    format!(
+                        "identical to an earlier entry ({}): counted once",
+                        e.evidence.kind()
+                    ),
+                    Some(e.seq),
+                );
+                continue;
+            }
+            ev.log.push(Entry {
+                seq: e.seq,
+                at,
+                ev: &e.evidence,
+            });
+        }
+        let mut k = 0u32;
+        let mut open = ev.first;
+        let mut missed = 0u32;
+        loop {
+            if k >= MAX_CYCLES {
+                return Status {
+                    state: "paused".into(),
+                    reason: format!("{MAX_CYCLES} cycles evaluated; split the log"),
+                    cycle: Some(k),
+                    node: None,
+                    next_deadline: None,
+                };
+            }
+            if open > now {
+                return Status {
+                    state: "awaiting".into(),
+                    reason: format!("next cycle {k} opens"),
+                    cycle: Some(k),
+                    node: None,
+                    next_deadline: Some(format_instant(open)),
+                };
+            }
+            let mut summary = CycleSummary {
+                cycle: k,
+                opened_at: format_instant(open),
+                path: vec![],
+                result: "pending".into(),
+                closed_at: None,
+                deadlines: BTreeMap::new(),
+            };
+            ev.last_window = None;
+            let end = ev.run_cycle(k, open, missed, &mut summary);
+            let st = match end {
+                End::Pending {
+                    node,
+                    deadline,
+                    why,
+                } => {
+                    cycles.push(summary);
+                    return Status {
+                        state: "awaiting".into(),
+                        reason: why,
+                        cycle: Some(k),
+                        node: Some(node),
+                        next_deadline: Some(format_instant(deadline)),
+                    };
+                }
+                End::Paused { node, reason } => {
+                    summary.result = "paused".into();
+                    cycles.push(summary);
+                    Some(Status {
+                        state: "paused".into(),
+                        reason,
+                        cycle: Some(k),
+                        node: Some(node),
+                        next_deadline: None,
+                    })
+                }
+                End::Effected { at } => {
+                    summary.result = "effected".into();
+                    summary.closed_at = Some(format_instant(at));
+                    cycles.push(summary);
+                    Some(Status {
+                        state: "effected".into(),
+                        reason: "the simulated effect was produced; the plan ends".into(),
+                        cycle: Some(k),
+                        node: None,
+                        next_deadline: None,
+                    })
+                }
+                End::Completed { result, at } => {
+                    summary.result = match result {
+                        CycleResult::Confirmed => "confirmed",
+                        CycleResult::Missed => "missed",
+                    }
+                    .into();
+                    summary.closed_at = Some(format_instant(at));
+                    missed = if result == CycleResult::Confirmed {
+                        0
+                    } else {
+                        missed + 1
+                    };
+                    cycles.push(summary);
+                    open = ev.next_open(open, at);
+                    None
+                }
+                End::Cancelled { at } => {
+                    summary.result = "cancelled".into();
+                    summary.closed_at = Some(format_instant(at));
+                    ev.ev(
+                        at,
+                        Some(k),
+                        None,
+                        "outcome",
+                        "cycle.stood_down",
+                        format!("cycle {k} stood down by the principal"),
+                        None,
+                    );
+                    missed = 0;
+                    cycles.push(summary);
+                    open = ev.next_open(open, at);
+                    None
+                }
+            };
+            if let Some(s) = st {
+                return s;
+            }
+            k += 1;
+        }
+    })();
+    let mut order: Vec<(usize, Event)> = ev.events.into_iter().enumerate().collect();
+    order.sort_by(|a, b| a.1.at.cmp(&b.1.at).then(a.0.cmp(&b.0)));
+    let events: Vec<Event> = order.into_iter().map(|(_, e)| e).collect();
+    let mut trace = Trace {
+        schema: TRACE_SCHEMA.into(),
+        plan: plan.id.clone(),
+        revision: plan.revision,
+        plan_digest: digest,
+        now: format_instant(now),
+        status,
+        cycles,
+        events,
+        intents: ev.intents,
+        requests: ev.requests,
+        trace_digest: String::new(),
+    };
+    let v = serde_json::to_value(&trace).expect("trace serializes");
+    trace.trace_digest = sha256_tagged(to_canonical(&v).expect("integers only").as_bytes());
+    trace
+}
+
+impl<'p> Ev<'p> {
+    /// The first schedule slot after `open` that is not before `closed`.
+    fn next_open(&self, open: Instant, closed: Instant) -> Instant {
+        let mut j = (open - self.first) / self.every + 1;
+        while self.first + j * self.every < closed {
+            j += 1;
+        }
+        self.first + j * self.every
+    }
+}

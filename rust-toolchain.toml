@@ -1,0 +1,6 @@
+# The one toolchain pin: CI, the wasm build and local checks read it (tested build = deployed build).
+[toolchain]
+channel = "1.98.1"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]
+profile = "minimal"

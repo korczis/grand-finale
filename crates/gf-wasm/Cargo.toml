@@ -1,0 +1,17 @@
+[package]
+name = "gf-wasm"
+description = "The Grand Finale engine for the browser: one JSON entry point over a raw C ABI (no wasm-bindgen)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+gf-model.workspace = true
+gf-engine.workspace = true
+serde_json.workspace = true

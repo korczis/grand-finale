@@ -128,10 +128,14 @@ MIT.
 
 | Folder | What it holds |
 |---|---|
+| [.cargo/](.cargo/README.md) | Cargo configuration of the workspace: the cargo xtask alias. |
 | [.githooks/](.githooks/README.md) | Git hooks of the repository (git config core.hooksPath .githooks): the gates policy.yaml enforcement wires to pre-commit and pre-push. |
 | [.github/](.github/README.md) | GitHub configuration: the Actions workflows. |
+| [crates/](crates/README.md) | The Rust crates of the engine: contracts, runtime, the command line and the browser build. |
+| [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, Rhai policies and scenarios. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |
 | [site/](site/README.md) | The Zola site: the README tree rendered as one page per folder, Flowbite 4, Alpine.js and ECharts, built by scripts/site-build.mjs. |
+| [xtask/](xtask/README.md) | Generation, drift checks, link checks, wasm build and publish previews. |
 | [.ai/](.ai/README.md) | Exempt: Majordomus owns the .ai/ layer: each directory carries a context/v1 README.md contract (schema/id/kind front matter) that `majordomus doctor` validates. |
 
 | File | What it is |
@@ -140,8 +144,11 @@ MIT.
 | [.zola-version](.zola-version) | — |
 | [AGENTS.md](AGENTS.md) | AGENTS.md |
 | [CLAUDE.md](CLAUDE.md) | CLAUDE.md |
+| [Cargo.lock](Cargo.lock) | Lockfile, written by its package manager. |
+| [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-cli, crates/gf-wasm, xtask. |
 | [GEMINI.md](GEMINI.md) | GEMINI.md |
 | [package-lock.json](package-lock.json) | — |
 | [package.json](package.json) | The Grand Finale documentation site: the README tree rendered by Zola with Flowbite 4, Alpine.js and ECharts. |
+| [rust-toolchain.toml](rust-toolchain.toml) | The one toolchain pin: CI, the wasm build and local checks read it (tested build = deployed build). |
 
 <!-- readme-index:end -->

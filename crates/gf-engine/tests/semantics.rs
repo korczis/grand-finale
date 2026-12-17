@@ -1,0 +1,540 @@
+//! End-to-end semantics over the versioned fixtures: every scenario, determinism, out-of-order
+//! input, restart and replay, authorization, the static and runtime safety invariants, policy
+//! bounds, cancellation ordering, export/reimport, and property tests over adversarial noise.
+
+use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
+use gf_engine::eval::{evaluate, evaluate_with, Trace};
+use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
+use gf_model::time::{parse_instant, parse_span, DAY, HOUR};
+use gf_model::validate::{parse_and_validate, validate, AuthState};
+use gf_model::*;
+use proptest::prelude::*;
+use std::path::PathBuf;
+
+fn root() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
+}
+
+fn plan(id: &str) -> Plan {
+    let text =
+        std::fs::read_to_string(root().join(format!("fixtures/plans/{id}.plan.json"))).unwrap();
+    let (p, r) = parse_and_validate(&text);
+    assert!(r.ok, "{id}: {:?}", r.errors);
+    assert_eq!(r.authorization, AuthState::Valid, "{id} must be signed");
+    p.unwrap()
+}
+
+fn scenario(id: &str) -> Scenario {
+    parse_scenario(
+        &std::fs::read_to_string(root().join(format!("fixtures/scenarios/{id}.scenario.json")))
+            .unwrap(),
+    )
+    .unwrap()
+}
+
+fn all_scenarios() -> Vec<Scenario> {
+    let mut v: Vec<_> = std::fs::read_dir(root().join("fixtures/scenarios"))
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .filter(|p| p.to_string_lossy().ends_with(".scenario.json"))
+        .collect();
+    v.sort();
+    v.iter()
+        .map(|p| parse_scenario(&std::fs::read_to_string(p).unwrap()).unwrap())
+        .collect()
+}
+
+fn first(p: &Plan) -> i64 {
+    match &p.schedule().unwrap().spec {
+        NodeSpec::Schedule { first, .. } => parse_instant(first).unwrap(),
+        _ => unreachable!(),
+    }
+}
+
+fn rules(t: &Trace) -> Vec<&str> {
+    t.events.iter().map(|e| e.rule.as_str()).collect()
+}
+
+#[test]
+fn every_fixture_scenario_meets_its_expectation() {
+    let all = all_scenarios();
+    assert!(all.len() >= 12, "the fixture set shrank");
+    for s in all {
+        assert!(s.expect.is_some(), "{} declares no expectation", s.id);
+        let r = run(&plan(&s.plan), &s);
+        assert!(r.failures.is_empty(), "{}: {:?}", s.id, r.failures);
+        assert!(
+            r.unmaterialized.iter().all(|u| !u.contains("tamper")),
+            "{}: {:?}",
+            s.id,
+            r.unmaterialized
+        );
+    }
+}
+
+#[test]
+fn evaluation_is_deterministic_and_replays_from_the_log() {
+    for s in all_scenarios() {
+        let p = plan(&s.plan);
+        let a = run(&p, &s);
+        let b = run(&p, &s);
+        assert_eq!(a.trace.trace_digest, b.trace.trace_digest, "{}", s.id);
+        // Replay: evaluating the recorded log alone gives the same trace.
+        let replay = evaluate(&p, &a.log, parse_instant(&a.trace.now).unwrap());
+        assert_eq!(replay, a.trace, "{}", s.id);
+    }
+}
+
+#[test]
+fn event_order_in_the_input_does_not_change_decisions() {
+    for id in [
+        "silent-release",
+        "forged-and-replayed",
+        "partition-recovery",
+    ] {
+        let s = scenario(id);
+        let p = plan(&s.plan);
+        let mut rev = s.clone();
+        rev.events.reverse();
+        assert_eq!(run(&p, &s).trace.events, run(&p, &rev).trace.events, "{id}");
+    }
+}
+
+#[test]
+fn restart_replays_the_log_and_runs_each_effect_once() {
+    let s = scenario("silent-release");
+    let p = plan(&s.plan);
+    let t0 = first(&p);
+    let straight = run_until(&p, &s, t0 + 12 * DAY);
+
+    let mut store = MemoryStore::default();
+    let mut sink = OutboxSink::default();
+    // Before the decision boundary: nothing released yet.
+    let early = run_until(&p, &s, t0 + 10 * DAY + 12 * HOUR);
+    sync_log(&mut store, &early.log).unwrap();
+    apply_intents(&early.trace.intents, &mut sink, &mut store).unwrap();
+    assert!(sink.outbox.iter().all(|i| i.kind != "simulated_release"));
+
+    // "Restart": a new process reads the stored log and continues.
+    let stored = store.log();
+    let resumed = evaluate(&p, &stored, t0 + 10 * DAY + 12 * HOUR);
+    assert_eq!(
+        resumed.trace_digest, early.trace.trace_digest,
+        "replay after restart"
+    );
+    let late = run_until(&p, &s, t0 + 12 * DAY);
+    assert_eq!(late.trace.trace_digest, straight.trace.trace_digest);
+    sync_log(&mut store, &late.log).expect("the stored log is a prefix");
+    let n = apply_intents(&late.trace.intents, &mut sink, &mut store).unwrap();
+    assert_eq!(n, 1, "only the release is new");
+    assert_eq!(
+        apply_intents(&late.trace.intents, &mut sink, &mut store).unwrap(),
+        0,
+        "a second apply executes nothing"
+    );
+    let releases: Vec<_> = sink
+        .outbox
+        .iter()
+        .filter(|i| i.kind == "simulated_release")
+        .collect();
+    assert_eq!(releases.len(), 1);
+    // The effect id is stable across runs.
+    assert_eq!(
+        releases[0].effect_id,
+        straight
+            .trace
+            .intents
+            .iter()
+            .find(|i| i.kind == "simulated_release")
+            .unwrap()
+            .effect_id
+    );
+}
+
+#[test]
+fn unauthorized_or_stale_revisions_pause() {
+    let s = scenario("silent-release");
+    let mut p = plan("journalist");
+    p.authorization = None;
+    let r = run(&p, &s);
+    assert_eq!(r.trace.status.state, "paused");
+    assert!(rules(&r.trace).contains(&"plan.unauthorized"));
+    assert!(r.trace.intents.is_empty());
+
+    // An edit after signing (a shorter window) makes the signature stale.
+    let mut p = plan("journalist");
+    for n in &mut p.nodes {
+        if let NodeSpec::Window { duration, .. } = &mut n.spec {
+            *duration = "1d".into();
+        }
+    }
+    assert!(matches!(
+        validate(&p).authorization,
+        AuthState::Invalid { .. }
+    ));
+    assert_eq!(run(&p, &s).trace.status.state, "paused");
+
+    // Moving a node in the editor does not.
+    let mut p = plan("journalist");
+    p.nodes[0].ui = Some(Ui { x: 999, y: 1 });
+    assert_eq!(validate(&p).authorization, AuthState::Valid);
+}
+
+type Mutation = Box<dyn Fn(&mut Plan)>;
+
+#[test]
+fn static_invariant_s1_refuses_unsafe_graphs() {
+    let base = plan("journalist");
+    let cases: Vec<(&str, Mutation)> = vec![
+        (
+            "unmet quorum to release",
+            Box::new(|p: &mut Plan| {
+                p.edges
+                    .iter_mut()
+                    .filter(|e| e.from == "quorum" && e.on == "unmet")
+                    .for_each(|e| e.to = "release".into())
+            }),
+        ),
+        (
+            "unknown window to release",
+            Box::new(|p: &mut Plan| {
+                p.edges
+                    .iter_mut()
+                    .filter(|e| e.from == "window" && e.on == "unknown")
+                    .for_each(|e| e.to = "release".into())
+            }),
+        ),
+        (
+            "policy route straight to release",
+            Box::new(|p: &mut Plan| {
+                p.edges
+                    .iter_mut()
+                    .filter(|e| e.from == "policy" && e.on == "escalate")
+                    .for_each(|e| e.to = "release".into())
+            }),
+        ),
+    ];
+    for (name, f) in cases {
+        let mut p = base.clone();
+        f(&mut p);
+        let r = validate(&p);
+        assert!(
+            r.errors.iter().any(|e| e.code == "unsafe_path"),
+            "{name}: {:?}",
+            r.errors
+        );
+    }
+    // A cycle in one cycle's graph is refused (through AlgoGlyph's topological order).
+    let mut p = base.clone();
+    p.edges
+        .iter_mut()
+        .filter(|e| e.from == "quorum" && e.on == "unmet")
+        .for_each(|e| e.to = "window".into());
+    assert!(validate(&p).errors.iter().any(|e| e.code == "cycle"));
+}
+
+#[test]
+fn runtime_invariant_r1_holds_even_if_validation_is_bypassed() {
+    let mut p = plan("journalist");
+    p.edges
+        .iter_mut()
+        .filter(|e| e.from == "quorum" && e.on == "unmet")
+        .for_each(|e| e.to = "release".into());
+    let mut report = validate(&p);
+    report.ok = true;
+    report.errors.clear();
+    report.authorization = AuthState::Valid;
+    let s = scenario("forged-attestations"); // quorum unmet
+    let r = run(&plan("journalist"), &s);
+    let trace = evaluate_with(&p, &report, &r.log, parse_instant(&r.trace.now).unwrap());
+    assert!(
+        rules(&trace).contains(&"invariant.r1"),
+        "{:?}",
+        rules(&trace)
+    );
+    assert!(trace.intents.iter().all(|i| i.kind != "simulated_release"));
+}
+
+fn with_policy(src: &str) -> Plan {
+    let mut p = plan("journalist");
+    for pol in &mut p.policies {
+        if pol.id == "policy.escalate" {
+            pol.source = src.into();
+        }
+    }
+    let key = gf_model::crypto::test_signing_key("key.principal");
+    gf_model::validate::authorize(p, &key)
+}
+
+#[test]
+fn policies_only_propose_and_the_host_enforces_bounds() {
+    let s = scenario("silent-release");
+    let cases = [
+        (
+            r#"fn route(ctx) { "release_now" } fn grace_hours(ctx) { 72 } fn threshold(ctx) { 2 }"#,
+            "rhai.policy.escalate.route",
+        ),
+        (
+            r#"fn route(ctx) { "escalate" } fn grace_hours(ctx) { 9999 } fn threshold(ctx) { 2 }"#,
+            "rhai.policy.escalate.grace_hours",
+        ),
+        (
+            r#"fn route(ctx) { "escalate" } fn grace_hours(ctx) { 72 } fn threshold(ctx) { 1 }"#,
+            "rhai.policy.escalate.threshold",
+        ),
+        (
+            r#"fn route(ctx) { loop {} } fn grace_hours(ctx) { 72 } fn threshold(ctx) { 2 }"#,
+            "rhai.policy.escalate.route.operation_limit",
+        ),
+        (
+            r#"fn route(ctx) { "escalate" } fn threshold(ctx) { 2 }"#,
+            "rhai.policy.escalate.grace_hours.missing_function",
+        ),
+    ];
+    for (src, rule) in cases {
+        let r = run(&with_policy(src), &s);
+        let v: Vec<_> = r
+            .trace
+            .events
+            .iter()
+            .filter(|e| e.kind == "violation")
+            .map(|e| e.rule.as_str())
+            .collect();
+        assert!(v.contains(&rule), "{rule}: {v:?}");
+        assert_eq!(r.trace.status.state, "paused", "{rule}");
+        assert!(
+            r.trace
+                .intents
+                .iter()
+                .all(|i| i.kind != "simulated_release"),
+            "{rule}"
+        );
+    }
+}
+
+#[test]
+fn two_policies_change_behavior_without_recompiling() {
+    let mut s = scenario("silent-release");
+    let a = run(&plan("journalist"), &s);
+    s.plan = "journalist-cautious".into();
+    let b = run(&plan("journalist-cautious"), &s);
+    assert_eq!(a.trace.status.state, "effected");
+    assert_ne!(b.trace.status.state, "effected");
+    assert_eq!(b.trace.cycles[0].result, "missed");
+}
+
+#[test]
+fn cancellation_versus_decision_ordering() {
+    let p = plan("journalist");
+    let base = scenario("silent-release");
+    let release = run(&p, &base);
+    let effect_at = parse_instant(
+        &release
+            .trace
+            .intents
+            .iter()
+            .find(|i| i.kind == "simulated_release")
+            .unwrap()
+            .at,
+    )
+    .unwrap();
+    let open = first(&p);
+    // (offset from the effect instant in seconds, expected state)
+    for (offset, expected) in [(-HOUR, "awaiting"), (0, "awaiting"), (60, "effected")] {
+        let mut s = base.clone();
+        let after = effect_at + offset - open;
+        s.events.push(SimEvent {
+            cycle: 0,
+            after: gf_model::time::format_span(after),
+            act: Act::Cancel { tamper: None },
+            repeat: 1,
+        });
+        s.until = "20d".into();
+        let r = run(&p, &s);
+        let st = if r.trace.cycles[0].result == "cancelled" {
+            "awaiting"
+        } else {
+            r.trace.status.state.as_str()
+        };
+        assert_eq!(st, expected, "cancel at effect{offset:+}s");
+        if expected == "effected" {
+            assert!(rules(&r.trace).contains(&"cancel.after_effect"));
+        }
+    }
+}
+
+#[test]
+fn export_and_reimport_keep_semantics() {
+    let p = plan("journalist");
+    let exported = serde_json::to_string_pretty(&p).unwrap();
+    let (back, report) = parse_and_validate(&exported);
+    let back = back.unwrap();
+    assert_eq!(report.authorization, AuthState::Valid);
+    assert_eq!(back, p);
+    let s = scenario("partition-recovery");
+    assert_eq!(
+        run(&p, &s).trace.trace_digest,
+        run(&back, &s).trace.trace_digest
+    );
+}
+
+#[test]
+fn unknown_fields_and_bad_inputs_are_refused() {
+    let p = plan("journalist");
+    let mut v = serde_json::to_value(&p).unwrap();
+    v["surprise"] = serde_json::json!(1);
+    assert!(!parse_and_validate(&v.to_string()).1.ok);
+    assert!(!parse_and_validate("{not json").1.ok);
+    let mut v = serde_json::to_value(&p).unwrap();
+    v["schema"] = serde_json::json!("grand-finale.plan/v0");
+    assert!(parse_and_validate(&v.to_string())
+        .1
+        .errors
+        .iter()
+        .any(|e| e.code == "schema_version"));
+}
+
+#[test]
+fn non_monotonic_and_misnumbered_entries_are_refused() {
+    let s = scenario("timely-confirmation");
+    let p = plan("journalist");
+    let r = run(&p, &s);
+    let mut log = r.log.clone();
+    let mut early = log[0].clone();
+    early.seq = log.len() as u64;
+    early.at = "2027-01-04T09:00:00Z".into();
+    early.evidence = Evidence::Activity {
+        source: "clock_skew".into(),
+    };
+    log.push(early);
+    let t = evaluate(&p, &log, parse_instant(&r.trace.now).unwrap());
+    assert!(rules(&t).contains(&"evidence.rejected.non_monotonic"));
+    let mut log = r.log.clone();
+    log[0].seq = 7;
+    assert!(
+        rules(&evaluate(&p, &log, parse_instant(&r.trace.now).unwrap()))
+            .contains(&"evidence.rejected.bad_position")
+    );
+}
+
+fn noise() -> impl Strategy<Value = SimEvent> {
+    let after = (0i64..(13 * 24)).prop_map(|h| gf_model::time::format_span(h * HOUR));
+    let channel =
+        prop_oneof![Just("ch.email"), Just("ch.sms"), Just("ch.git")].prop_map(String::from);
+    let friend = prop_oneof![
+        Just("friend.ana"),
+        Just("friend.ben"),
+        Just("friend.cyril"),
+        Just("friend.mallory")
+    ]
+    .prop_map(String::from);
+    let tamper = prop_oneof![
+        Just("wrong_nonce"),
+        Just("wrong_key"),
+        Just("bad_proof"),
+        Just("wrong_digest"),
+        Just("wrong_cycle"),
+        Just("wrong_expiry")
+    ]
+    .prop_map(String::from);
+    let act = prop_oneof![
+        Just(Act::Activity {
+            source: "git_commit".into()
+        }),
+        Just(Act::Activity {
+            source: "scheduled_social_post".into()
+        }),
+        channel.clone().prop_map(|c| Act::LinkFetch { channel: c }),
+        Just(Act::Malformed {
+            reason: "noise".into()
+        }),
+        (channel.clone(), tamper.clone()).prop_map(|(c, t)| Act::Confirm {
+            channel: c,
+            tamper: Some(t)
+        }),
+        (
+            channel.clone(),
+            prop_oneof![Just(HealthStatus::Healthy), Just(HealthStatus::Down)],
+            any::<bool>()
+        )
+            .prop_map(|(c, s, complete)| Act::Health {
+                channel: c,
+                span: "3d".into(),
+                status: s,
+                complete
+            }),
+        (
+            friend,
+            any::<bool>(),
+            proptest::option::of(
+                prop_oneof![Just("wrong_digest"), Just("wrong_key"), Just("wrong_nonce")]
+                    .prop_map(String::from)
+            )
+        )
+            .prop_map(|(f, nc, t)| Act::Attest {
+                friend: f,
+                observation: if nc {
+                    Observation::NoContact
+                } else {
+                    Observation::Contact
+                },
+                tamper: t
+            }),
+    ];
+    (after, act).prop_map(|(after, act)| SimEvent {
+        cycle: 0,
+        after,
+        act,
+        repeat: 1,
+    })
+}
+
+proptest! {
+    #![proptest_config(ProptestConfig { cases: 48, failure_persistence: None, ..ProptestConfig::default() })]
+
+    /// I1/I2/I3: whatever noise arrives, a release happens only on the full path, and invalid
+    /// evidence or activity never confirms.
+    #[test]
+    fn no_release_without_the_full_path(extra in proptest::collection::vec(noise(), 0..14), keep_base in any::<bool>()) {
+        let p = plan("journalist");
+        let mut s = scenario("silent-release");
+        if !keep_base {
+            s.events.clear();
+        }
+        s.events.extend(extra);
+        s.expect = None;
+        let r = run(&p, &s);
+        let rs = rules(&r.trace);
+        if r.trace.intents.iter().any(|i| i.kind == "simulated_release") {
+            prop_assert!(rs.contains(&"window.elapsed_healthy"));
+            prop_assert!(rs.contains(&"quorum.met"));
+            prop_assert!(rs.contains(&"coordination.agreed"));
+            prop_assert!(!rs.contains(&"window.unknown_observation"));
+        }
+        // Only untampered responses exist nowhere in the noise, so nothing may confirm.
+        prop_assert!(!rs.contains(&"window.confirmed"));
+        prop_assert!(!rs.contains(&"evidence.accepted.deliberate_confirmation"));
+        // Replay gives the same decision.
+        let again = evaluate(&p, &r.log, parse_instant(&r.trace.now).unwrap());
+        prop_assert_eq!(again.trace_digest, r.trace.trace_digest);
+    }
+
+    /// A time shift of the whole scenario's `until` never moves a past decision.
+    #[test]
+    fn past_decisions_are_stable_as_time_advances(h in 0i64..(6 * 24)) {
+        let p = plan("journalist");
+        let s = scenario("partition-recovery");
+        let t0 = first(&p);
+        let a = run_until(&p, &s, t0 + 13 * DAY);
+        let b = run_until(&p, &s, t0 + 13 * DAY + h * HOUR);
+        let cut = |t: &Trace| t.events.iter().filter(|e| parse_instant(&e.at).unwrap() <= t0 + 13 * DAY).cloned().collect::<Vec<_>>();
+        prop_assert_eq!(cut(&a.trace), cut(&b.trace));
+    }
+}
+
+#[test]
+fn spans_in_fixtures_parse() {
+    for s in all_scenarios() {
+        assert!(parse_span(&s.until).is_ok());
+    }
+}
