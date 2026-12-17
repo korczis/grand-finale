@@ -86,6 +86,54 @@ path = "pro-koho/"
 label = "Vyzkoušet simulaci"
 path = "simulace/"
 
+[[extra.demos]]
+chip = "Digitální pozůstalost, kterou máš pod kontrolou"
+data = "sim/silent-release.json"
+description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+image = "gen/audience-archive.svg"
+open = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.demos]]
+chip = "Co uvidí přítel, když ho požádáš o potvrzení"
+data = "sim/friend-confirms-contact.json"
+description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že principála zastihla."
+image = "gen/audience-friend.svg"
+open = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.demos]]
+chip = "Novinář bez signálu: zmeškaná výzva není výpadek"
+data = "sim/channel-outage.json"
+description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, Git monitor mlčí a okno vyprší jako neznámé."
+image = "gen/audience-outage.svg"
+open = "simulace/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.demos]]
+chip = "Důvěrný balík s vlastními podmínkami předání"
+data = "sim/cancel-during-hold.json"
+description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+image = "gen/audience-bundle.svg"
+open = "simulace/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.demos]]
+chip = "Když vypadne infrastruktura a pak se obnoví"
+data = "sim/partition-recovery.json"
+description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+image = "gen/audience-partition.svg"
+open = "simulace/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+
+[[extra.demos]]
+chip = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+data = "sim/no-agreement.json"
+description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+image = "gen/audience-nodes.svg"
+open = "simulace/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda uzlů vede na pauzu"
+
 [[extra.guide]]
 count = 10
 description = "Krátké lekce o principech, na kterých Grand Finale stojí: proč mlčení není důkaz, proč rozhoduje shoda a proč tvé odvolání vždy vyhrává."

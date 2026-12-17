@@ -55,3 +55,33 @@ test('every sidebar count and ring matches its page', async ({ page }) => {
     if (links.length) expect(links.length, e.href).toBe(total);
   }
 });
+
+for (const lang of ['cs', 'en']) {
+  test(`${lang}: the landing's live card runs each audience's scenario in the engine`, async ({ page }) => {
+    await page.goto(`${BASE}${lang === 'cs' ? '' : 'en/'}`);
+    const card = page.locator('[data-demo]');
+    const chips = card.locator('[data-demo-chip]');
+    const n = await chips.count();
+    expect(n).toBeGreaterThanOrEqual(6);
+    for (const i of [0, n - 1]) {
+      await chips.nth(i).click();
+      await expect(chips.nth(i)).toHaveAttribute('aria-pressed', 'true');
+      const data = await card.evaluate((el, k) => JSON.parse(el.getAttribute('x-data').slice(7, -1))[k], i);
+      const fixture = JSON.parse(fs.readFileSync(path.join(ROOT, 'site/static', data.data), 'utf8'));
+      await card.locator('[data-demo-run]').click();
+      await expect(card).toHaveAttribute('data-demo-digest', fixture.expect.trace_digest);
+      await expect(card.locator('[data-demo-status]')).toContainText(fixture.expect.state);
+      await expect(card.locator('canvas')).toBeVisible();
+      await expect(card.locator('[data-demo-open]')).toHaveAttribute('href', new RegExp(`${data.open}$`));
+    }
+  });
+}
+
+test('the live card reports an engine that fails to load', async ({ page }) => {
+  await page.route('**/gf_wasm.wasm', (r) => r.fulfill({ status: 404, body: '' }));
+  await page.goto(`${BASE}en/`);
+  const card = page.locator('[data-demo]');
+  await card.locator('[data-demo-run]').click();
+  await expect(card.locator('[data-demo-status]')).toContainText('HTTP 404');
+  await expect(card.locator('[data-demo-run]')).toBeEnabled();
+});

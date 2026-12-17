@@ -924,16 +924,31 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("timeline".into(), json!(timeline));
         extra.insert(
             "timeline_sim".into(),
-            json!(route(
-                Kind::Simulation,
-                lang,
-                Some(slug(
+            json!(reg
+                .use_cases
+                .iter()
+                .find(|u| u.scenario == reference)
+                .map(|u| route(
+                    Kind::Simulation,
                     lang,
-                    "predani-digitalniho-archivu",
-                    "digital-archive-handover"
+                    Some(slug(lang, &u.slug_cs, &u.slug_en))
                 ))
-            )),
+                .unwrap_or_default()),
         );
+        // The live demo card, as AlgoGlyph's hero: one chip per audience, each running its use
+        // case's scenario in the engine (gf-wasm, with the plan's Rhai policy) on Run.
+        let demos: Vec<Value> = reg
+            .audiences
+            .iter()
+            .filter_map(|a| {
+                let u = reg.use_cases.iter().find(|u| u.id == a.use_case)?;
+                let l = ctx.link_use_case(&u.id, lang);
+                Some(json!({"chip": a.get(lang).title, "title": l["title"], "description": l["description"],
+                            "data": format!("sim/{}.json", u.scenario), "open": l["sim"],
+                            "image": format!("gen/audience-{}.svg", a.motif)}))
+            })
+            .collect();
+        extra.insert("demos".into(), json!(demos));
         extra.insert("audiences_title".into(), json!(h.audiences_title));
         extra.insert("audiences".into(), json!(audiences));
         extra.insert("status_note".into(), json!(h.status_note));

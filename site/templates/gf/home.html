@@ -13,9 +13,32 @@
     </div>
     <p class="mt-6 text-sm text-body-subtle">{{ ex.not_death }}</p>
   </div>
-  <figure>
-    <img src="{{ base }}{{ ex.hero }}" alt="{{ ex.hero_alt }}" width="1200" height="600" class="w-full rounded-base border border-default" fetchpriority="high">
-  </figure>
+  {#- The live demo card (AlgoGlyph's hero): pick an audience, Run plays its scenario in the
+      engine (gf-wasm, the plan's Rhai policy included) and draws every trace event as a cell;
+      Open leads to the full, step-by-step simulation. -#}
+  <div class="flex flex-col gap-3" x-data="gfDemo({{ ex.demos | json_encode() }})" data-demo data-t-loading="{{ trans(key='demo_loading', lang=lang) }}" data-t-done="{{ trans(key='demo_done', lang=lang) }}" data-t-match="{{ trans(key='demo_match', lang=lang) }}" data-t-mismatch="{{ trans(key='demo_mismatch', lang=lang) }}">
+    <figure class="overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xl">
+      <div class="relative aspect-[2/1] bg-neutral-secondary-medium">
+        <img :src="base + demo.image" src="{{ base }}{{ ex.demos[0].image }}" alt="" width="1200" height="600" class="absolute inset-0 h-full w-full object-cover" x-show="!cells.length" fetchpriority="high">
+        <canvas x-ref="canvas" class="absolute inset-0 h-full w-full" x-show="cells.length" x-cloak aria-hidden="true"></canvas>
+      </div>
+      <figcaption class="flex flex-wrap items-center gap-3 p-4">
+        <span class="min-w-0 flex-1">
+          <span class="block text-xs font-semibold uppercase tracking-wide text-fg-brand" x-text="demo.chip">{{ ex.demos[0].chip }}</span>
+          <span class="block font-semibold text-heading" x-text="demo.title">{{ ex.demos[0].title }}</span>
+          <span class="mt-1 block text-sm text-body" role="status" aria-live="polite" data-demo-status x-text="status">{{ trans(key="demo_idle", lang=lang) }}</span>
+        </span>
+        <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-4 font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium disabled:opacity-60" @click="run()" :disabled="busy" data-demo-run>
+          <svg class="h-4 w-4" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>{{ trans(key="demo_run", lang=lang) }}</button>
+        <a :href="base + demo.open" href="{{ base }}{{ ex.demos[0].open }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 font-medium text-heading hover:bg-neutral-secondary-medium" data-demo-open>{{ trans(key="demo_open", lang=lang) }}</a>
+      </figcaption>
+    </figure>
+    <div class="flex flex-wrap gap-2" role="group" aria-label="{{ trans(key='nav_audiences', lang=lang) }}">
+      {%- for d in ex.demos %}
+      <button type="button" class="inline-flex min-h-11 max-w-[16rem] items-center rounded-full border px-3 text-sm" :class="i === {{ loop.index0 }} ? 'border-brand bg-brand-softer text-fg-brand' : 'border-default text-body hover:bg-neutral-secondary-soft'" :aria-pressed="(i === {{ loop.index0 }}).toString()" @click="pick({{ loop.index0 }})" title="{{ d.chip }}" data-demo-chip><span class="truncate">{{ d.chip }}</span></button>
+      {%- endfor %}
+    </div>
+  </div>
 </section>
 
 <section class="mt-8" aria-labelledby="timeline-h">

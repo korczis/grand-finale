@@ -86,6 +86,54 @@ path = "en/for/"
 label = "Try the simulation"
 path = "en/simulate/"
 
+[[extra.demos]]
+chip = "A digital legacy you stay in control of"
+data = "sim/silent-release.json"
+description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+image = "gen/audience-archive.svg"
+open = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.demos]]
+chip = "What a friend sees when asked to confirm"
+data = "sim/friend-confirms-contact.json"
+description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+image = "gen/audience-friend.svg"
+open = "en/simulate/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.demos]]
+chip = "A journalist off the grid: a missed check-in is not an outage"
+data = "sim/channel-outage.json"
+description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+image = "gen/audience-outage.svg"
+open = "en/simulate/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.demos]]
+chip = "A confidential bundle with its own release conditions"
+data = "sim/cancel-during-hold.json"
+description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+image = "gen/audience-bundle.svg"
+open = "en/simulate/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.demos]]
+chip = "When infrastructure fails and then comes back"
+data = "sim/partition-recovery.json"
+description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+image = "gen/audience-partition.svg"
+open = "en/simulate/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.demos]]
+chip = "For integrators and self-hosters: one plan, one decision"
+data = "sim/no-agreement.json"
+description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+image = "gen/audience-nodes.svg"
+open = "en/simulate/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
 [[extra.guide]]
 count = 10
 description = "Short lessons on the principles behind Grand Finale: why silence is not proof, why agreement decides, and why your stand-down always wins."

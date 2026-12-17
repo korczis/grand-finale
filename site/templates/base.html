@@ -65,7 +65,7 @@
   } catch (e) {}
 </script>
 <script defer src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
-{%- if ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate") %}
+{%- if ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate" or ex.kind == "home") %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 {%- endif %}
 <script defer src="{{ base }}vendor/alpine.min.js"></script>

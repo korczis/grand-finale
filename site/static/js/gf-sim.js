@@ -96,6 +96,56 @@
       },
     }));
 
+    // The landing's live demo (AlgoGlyph's hero card): one scenario per audience, run in the
+    // engine on Run, its trace drawn as a tapestry of cells, one per event, coloured by outcome.
+    Alpine.data('gfDemo', (demos) => ({
+      demos,
+      i: 0,
+      busy: false,
+      status: '',
+      cells: [],
+      base: base(),
+      get demo() { return this.demos[this.i]; },
+      pick(n) {
+        this.i = n;
+        this.cells = [];
+        this.status = '';
+      },
+      async run() {
+        const t = this.$root.dataset;
+        this.busy = true;
+        this.status = t.tLoading;
+        try {
+          const [call, fixture] = await Promise.all([load(), fetchJson(this.base + this.demo.data)]);
+          const r = call({ op: 'simulate', plan: fixture.plan, scenario: fixture.scenario });
+          const ok = r.trace.trace_digest === fixture.expect.trace_digest;
+          this.cells = r.trace.events.map((e) => e.kind);
+          this.status = t.tDone.replace('{n}', this.cells.length).replace('{state}', r.trace.status.state)
+            .replace('{match}', ok ? t.tMatch : t.tMismatch);
+          this.$root.dataset.demoDigest = r.trace.trace_digest;
+          this.$nextTick(() => this.draw());
+        } catch (e) {
+          this.status = String(e.message || e);
+        } finally {
+          this.busy = false;
+        }
+      },
+      draw() {
+        const c = this.$refs.canvas;
+        const w = (c.width = c.clientWidth * devicePixelRatio);
+        const h = (c.height = c.clientHeight * devicePixelRatio);
+        const css = getComputedStyle(document.documentElement);
+        const tone = { accepted: '--color-success', rejected: '--color-danger', outcome: '--color-brand' };
+        const g = c.getContext('2d');
+        const cols = Math.max(8, Math.ceil(Math.sqrt(this.cells.length * (w / h))));
+        const size = w / cols;
+        this.cells.forEach((k, n) => {
+          g.fillStyle = css.getPropertyValue(tone[k] || '--color-neutral-tertiary-medium').trim();
+          g.fillRect((n % cols) * size + 1, Math.floor(n / cols) * size + 1, size - 2, size - 2);
+        });
+      },
+    }));
+
     // The plan editor: edit, validate, re-sign with the public test key, save, reload, export,
     // import and simulate, all through the same engine.
     const KEY = 'grand-finale.editor.plan/v1';
