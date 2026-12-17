@@ -147,8 +147,8 @@ en = "The plan's servers agree; the hold runs"
 
 [[label]]
 id = "coordination.hold"
-cs = "Ochranná lhůta"
-en = "The hold"
+cs = "Koordinátor hlasuje pro odklad"
+en = "A coordinator votes hold"
 
 [[label]]
 id = "coordination.pause"
