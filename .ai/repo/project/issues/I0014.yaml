@@ -1,0 +1,23 @@
+id: I0014
+milestone: M003
+title: "Feedback and activity: every message and every recorded event explained"
+slug: feedback-and-activity
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Ten feedback messages and twelve events, each tied to the decision-trace records it explains."
+why: "Owner order of 2026-12-18 (the /loop request in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): every persona, action, feedback and activity as its own page, with motives, consequences and an academy."
+scope:
+  - "registry/catalog/feedback.toml"
+  - "registry/catalog/activity.toml"
+depends_on: [I0012]
+acceptance_criteria:
+  - "Every trace label id is explained by an activity or feedback entry"
+  - "No message claims more than the plan knows"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

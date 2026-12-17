@@ -1,0 +1,24 @@
+id: I0012
+milestone: M003
+title: "A generic catalogue: one module and one template for every kind"
+slug: catalogue-engine
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "registry/catalog/<kind>.toml declares a kind and its entries; xtask/src/catalog.rs checks and renders them with derived routes, inverse links, navigation and social cards."
+why: "Owner order of 2026-12-18 (the /loop request in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): every persona, action, feedback and activity as its own page, with motives, consequences and an academy."
+scope:
+  - "xtask/src/catalog.rs"
+  - "site/templates/gf/"
+  - "site/templates/partials/sidebar.html"
+depends_on: []
+acceptance_criteria:
+  - "A new kind needs only a TOML file"
+  - "The build refuses an unresolved link, a missing translation or an entry without two motives and two consequences"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

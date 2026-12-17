@@ -1,0 +1,23 @@
+id: I0013
+milestone: M003
+title: "People and actions: every role and every action on its own page"
+slug: people-and-actions
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Seven roles and ten actions, each with who, when, what it causes and what it never causes, in Czech and English."
+why: "Owner order of 2026-12-18 (the /loop request in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): every persona, action, feedback and activity as its own page, with motives, consequences and an academy."
+scope:
+  - "registry/catalog/people.toml"
+  - "registry/catalog/actions.toml"
+depends_on: [I0012]
+acceptance_criteria:
+  - "Every role links its actions, feedback and lessons"
+  - "Every action names the trace records it produces"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

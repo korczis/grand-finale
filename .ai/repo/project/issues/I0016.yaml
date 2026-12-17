@@ -1,0 +1,24 @@
+id: I0016
+milestone: M003
+title: "The guide is visible, social and tested"
+slug: guide-visible
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "Distinct social cards per kind, the guide on the landing page, connectors linked from the guide, and Playwright over every guide page."
+why: "Owner order of 2026-12-18 (the /loop request in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): every persona, action, feedback and activity as its own page, with motives, consequences and an academy."
+scope:
+  - "xtask/src/"
+  - "site/templates/"
+  - "tests/e2e/"
+depends_on: [I0013, I0014, I0015]
+acceptance_criteria:
+  - "Every guide page has its own card and passes the link gate"
+  - "Playwright walks every guide page in both languages"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

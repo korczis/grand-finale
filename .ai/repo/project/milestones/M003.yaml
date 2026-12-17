@@ -1,0 +1,26 @@
+id: M003
+title: "The guide: every person, action, feedback, event and lesson on its own derived page"
+slug: m003
+order: 30
+priority: p0
+problem: "The owner asked on 2026-12-18 that every feature, detector, connector, actuator, persona, action, feedback and activity be documented as its own page, bilingual, derived, SEO and social optimized, with motives, consequences, an academy and explanations, enforced by templates and checks."
+outcome: "A generic catalogue turns registry/catalog/*.toml into bilingual list and entry pages for people, actions, feedback, activity and an academy; every entry states its motives and consequences, links both ways to the rest of the site and to the decision-trace records it explains, has its own social card, and the build refuses an incomplete or unlinked entry. Detectors, connectors and actuators come from the connector atlas and link into the guide."
+scope:
+  - "registry/catalog/"
+  - "xtask/"
+  - "site/templates/"
+  - "tests/e2e/"
+acceptance_criteria:
+  - "Adding a kind or an entry is adding TOML: no template, route or Rust per kind"
+  - "Every entry has cs and en with the same shape, at least two motives and two consequences, and every link resolves"
+  - "Every trace label id is explained by at least one activity or feedback entry"
+  - "Every entry and list page has its own social card, canonical, hreflang and JSON-LD"
+  - "Playwright walks every guide page in both languages; site-audit exits 0 on production"
+validation:
+  - "majordomus plan validate"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and a real-browser check of it"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18
