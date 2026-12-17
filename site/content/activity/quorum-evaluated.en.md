@@ -69,7 +69,7 @@ key = "actions"
 title = "Actions"
 
 [[extra.related.items]]
-description = "A friend the plan asked signs that they did not reach the plan's owner this cycle. That alone sets nothing off: k distinct friends must agree first."
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
 id = "attest-no-contact"
 path = "en/actions/attest-no-contact/"
 title = "Attest no contact: a friend signs that they could not reach"

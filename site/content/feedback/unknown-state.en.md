@@ -83,7 +83,7 @@ title = "Operator: hosts the plan but does not decide"
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
 path = "en/people/you/"
-title = "You: the one who writes the plan and can stop it at any time"
+title = "The plan's author (you): writes it and can stop it any time"
 
 [[extra.related]]
 key = "actions"

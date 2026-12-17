@@ -40,7 +40,7 @@ a = "Platná odpověď na výzvu tohoto cyklu, která přijde po okně, funguje 
 q = "Co když odpovím pozdě?"
 
 [extra.next]
-description = "Přítel, kterého plán požádal, podepíše, že majitele plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+description = "Přítel, kterého plán požádal, podepíše, že autora plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
 id = "attest-no-contact"
 path = "akce/atestovat-nezastizeni/"
 title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
@@ -75,7 +75,7 @@ title = "Lidé a role"
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
 path = "lide/ty/"
-title = "Ty: ten, kdo plán píše a kdo ho může kdykoli zastavit"
+title = "Autor plánu (ty): píše plán a může ho kdykoli zastavit"
 
 [[extra.related]]
 key = "feedback"
@@ -212,7 +212,7 @@ label = "Záznam započten jednou"
 id = "window.confirmed"
 label = "Okno skončilo potvrzením"
 +++
-Potvrdit můžeš jen ty, majitel plánu. Odpověď nese tvůj podpis (nebo kód, který ti kanál poslal) a je vázaná na konkrétní plán, cyklus, účel a čerstvou výzvu. Proto ji nikdo nemůže zkopírovat z minulého měsíce a použít znovu.
+Potvrdit můžeš jen ty, autor plánu. Odpověď nese tvůj podpis (nebo kód, který ti kanál poslal) a je vázaná na konkrétní plán, cyklus, účel a čerstvou výzvu. Proto ji nikdo nemůže zkopírovat z minulého měsíce a použít znovu.
 
 Máš na to čas do konce okna, které sis v plánu nastavil. Když odpovíš včas, okno skončí potvrzením, počítadlo zmeškaných cyklů se vynuluje a nic dalšího se neděje. Pokud plán chce potvrzení na víc kanálech, počítá se každý kanál jen jednou.
 

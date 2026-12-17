@@ -65,7 +65,7 @@ title = "Lidé a role"
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
 path = "lide/koordinator/"
-title = "Koordinátor: nezávislá pojistka, že všichni vidí totéž"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [[extra.related]]
 key = "actions"

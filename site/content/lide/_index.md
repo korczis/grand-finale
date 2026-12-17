@@ -24,7 +24,7 @@ path = ""
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
 path = "lide/ty/"
-title = "Ty: ten, kdo plán píše a kdo ho může kdykoli zastavit"
+title = "Autor plánu (ty): píše plán a může ho kdykoli zastavit"
 
 [[extra.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
@@ -36,7 +36,7 @@ title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
 path = "lide/koordinator/"
-title = "Koordinátor: nezávislá pojistka, že všichni vidí totéž"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [[extra.items]]
 description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."

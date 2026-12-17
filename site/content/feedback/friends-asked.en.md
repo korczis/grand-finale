@@ -74,7 +74,7 @@ title = "Independent witness: attests, but receives nothing"
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
 path = "en/people/you/"
-title = "You: the one who writes the plan and can stop it at any time"
+title = "The plan's author (you): writes it and can stop it any time"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
@@ -87,13 +87,13 @@ key = "actions"
 title = "Actions"
 
 [[extra.related.items]]
-description = "A friend who really reached the plan's owner signs it. One valid contact attestation closes the cycle, and no effect happens."
+description = "A friend who really reached the plan's author signs it. One valid contact attestation closes the cycle, and no effect happens."
 id = "attest-contact"
 path = "en/actions/attest-contact/"
 title = "Attest contact: a friend's signature closes the cycle"
 
 [[extra.related.items]]
-description = "A friend the plan asked signs that they did not reach the plan's owner this cycle. That alone sets nothing off: k distinct friends must agree first."
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
 id = "attest-no-contact"
 path = "en/actions/attest-no-contact/"
 title = "Attest no contact: a friend signs that they could not reach"

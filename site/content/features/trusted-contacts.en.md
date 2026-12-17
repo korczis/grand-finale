@@ -94,13 +94,13 @@ key = "actions"
 title = "Actions"
 
 [[extra.guide.items]]
-description = "A friend the plan asked signs that they did not reach the plan's owner this cycle. That alone sets nothing off: k distinct friends must agree first."
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
 id = "attest-no-contact"
 path = "en/actions/attest-no-contact/"
 title = "Attest no contact: a friend signs that they could not reach"
 
 [[extra.guide.items]]
-description = "A friend who really reached the plan's owner signs it. One valid contact attestation closes the cycle, and no effect happens."
+description = "A friend who really reached the plan's author signs it. One valid contact attestation closes the cycle, and no effect happens."
 id = "attest-contact"
 path = "en/actions/attest-contact/"
 title = "Attest contact: a friend's signature closes the cycle"

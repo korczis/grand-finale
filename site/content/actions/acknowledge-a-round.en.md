@@ -8,7 +8,7 @@ title = "Acknowledge a round: a coordinator signs what it sees"
 alt = "akce/potvrdit-kolo-shody/"
 alt_lang = "cs"
 catalog_key = "actions"
-consequences = ["Enough matching acknowledgments open the hold, during which the plan's owner can still stand everything down.", 'A different view or a "hold" vote fails the round; with no agreement in any round, the plan pauses.', "An acknowledgment cannot be used for another cycle, action or round."]
+consequences = ["Enough matching acknowledgments open the hold, during which the plan's author can still stand everything down.", 'A different view or a "hold" vote fails the round; with no agreement in any round, the plan pauses.', "An acknowledgment cannot be used for another cycle, action or round."]
 example = """After Petra's friends reach their quorum, a round opens for the action "hand over the archive". Two of three simulated coordinators sign the same evidence position, the threshold is met, and a two-day hold begins."""
 faq = []
 kind = "entry"
@@ -39,7 +39,7 @@ path = "en/actions/stand-down/"
 title = "Stand down: your signature stops the cycle until the hold ends"
 
 [extra.prev]
-description = "A friend who really reached the plan's owner signs it. One valid contact attestation closes the cycle, and no effect happens."
+description = "A friend who really reached the plan's author signs it. One valid contact attestation closes the cycle, and no effect happens."
 id = "attest-contact"
 path = "en/actions/attest-contact/"
 title = "Attest contact: a friend's signature closes the cycle"
@@ -68,7 +68,7 @@ title = "People and roles"
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
 path = "en/people/coordinator/"
-title = "Coordinator: an independent check that everyone sees the same"
+title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.related]]
 key = "feedback"

@@ -24,7 +24,7 @@ path = "en/"
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
 path = "en/people/you/"
-title = "You: the one who writes the plan and can stop it at any time"
+title = "The plan's author (you): writes it and can stop it any time"
 
 [[extra.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
@@ -36,7 +36,7 @@ title = "Trusted friend: signs whether they reached you"
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
 path = "en/people/coordinator/"
-title = "Coordinator: an independent check that everyone sees the same"
+title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."

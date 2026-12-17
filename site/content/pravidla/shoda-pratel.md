@@ -173,7 +173,7 @@ key = "actions"
 title = "Akce"
 
 [[extra.guide.items]]
-description = "Přítel, kterého plán požádal, podepíše, že majitele plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+description = "Přítel, kterého plán požádal, podepíše, že autora plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
 id = "attest-no-contact"
 path = "akce/atestovat-nezastizeni/"
 title = "Podepsat, že jsi ho nezastihl: svědectví přítele"

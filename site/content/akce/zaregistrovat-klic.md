@@ -20,7 +20,7 @@ og_alt = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
 og_image = "social/cs/actions-register-key.png"
 path = "akce/zaregistrovat-klic/"
 position = [6, 10]
-steps = ["Každý účastník si vytvoří vlastní klíč a pošle majiteli plánu jen veřejnou část.", "Majitel ji přidá do plánu s rolí: přítel, nebo koordinátor.", "Majitel podepíše novou verzi plánu; bez podpisu se plán pozastaví."]
+steps = ["Každý účastník si vytvoří vlastní klíč a pošle autorovi plánu jen veřejnou část.", "Majitel ji přidá do plánu s rolí: přítel, nebo koordinátor.", "Majitel podepíše novou verzi plánu; bez podpisu se plán pozastaví."]
 title_tag = "Zaregistrovat klíč: kdo smí v plánu podepisovat · Grand Finale"
 
 [[extra.crumbs]]
@@ -71,13 +71,13 @@ title = "Lidé a role"
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
 path = "lide/koordinator/"
-title = "Koordinátor: nezávislá pojistka, že všichni vidí totéž"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [[extra.related.items]]
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
 path = "lide/ty/"
-title = "Ty: ten, kdo plán píše a kdo ho může kdykoli zastavit"
+title = "Autor plánu (ty): píše plán a může ho kdykoli zastavit"
 
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
@@ -160,7 +160,7 @@ label = "Důkaz odmítnut"
 id = "plan.unauthorized"
 label = "Neautorizovaná revize: pauza"
 +++
-Klíč si každý vytvoří sám a do plánu dá jen jeho veřejnou část. Soukromý klíč nikdy neopouští svého majitele. Ty pak veřejné klíče zapíšeš do plánu spolu s rolí: majitel plánu, přítel, nebo koordinátor. Dva přátelé se stejným klíčem plánem neprojdou.
+Klíč si každý vytvoří sám a do plánu dá jen jeho veřejnou část. Soukromý klíč nikdy neopouští svého majitele. Ty pak veřejné klíče zapíšeš do plánu spolu s rolí: autor plánu, přítel, nebo koordinátor. Dva přátelé se stejným klíčem plánem neprojdou.
 
 Registrace je změna obsahu plánu, takže ji musíš podepsat jako novou verzi. Do té doby se plán pozastaví a nic nespustí. Podpis klíčem, který plán nezná, nebo klíčem v jiné roli, se odmítne a zapíše s důvodem.
 

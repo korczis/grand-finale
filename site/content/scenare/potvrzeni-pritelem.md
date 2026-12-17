@@ -84,7 +84,7 @@ key = "actions"
 title = "Akce"
 
 [[extra.guide.items]]
-description = "Přítel, který majitele plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
+description = "Přítel, který autora plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
 id = "attest-contact"
 path = "akce/atestovat-kontakt/"
 title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
