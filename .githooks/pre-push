@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Pre-push: the gate policy.yaml `enforcement` wires to this hook (finish-on-push).
+set -euo pipefail
+command -v majordomus >/dev/null 2>&1 || { echo "pre-push: majordomus is required (https://majordomus.dev)" >&2; exit 1; }
+majordomus finish --check || exit $?

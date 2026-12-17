@@ -1,0 +1,147 @@
+// Alpine components of the site: theme toggle, search (index loaded on first open) and the
+// repository map (ECharts loaded when the map scrolls into view). Registered before Alpine starts.
+(() => {
+  const base = () => document.body.dataset.base || '/';
+  const loaded = {};
+  const script = (src) =>
+    (loaded[src] ||= new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error(`failed to load ${src}`));
+      document.head.append(s);
+    }));
+  const siteDir = (dir) => dir.split('/').filter(Boolean).map((s) => s.replace(/^\.+/, '')).join('/');
+  const folderUrl = (dir) => base() + (dir ? `${siteDir(dir)}/` : '');
+
+  document.addEventListener('alpine:init', () => {
+    const Alpine = window.Alpine;
+
+    Alpine.data('theme', () => ({
+      dark: document.documentElement.classList.contains('dark'),
+      toggle() {
+        this.dark = !this.dark;
+        document.documentElement.classList.toggle('dark', this.dark);
+        try {
+          localStorage.setItem('color-theme', this.dark ? 'dark' : 'light');
+        } catch (e) {}
+        window.dispatchEvent(new CustomEvent('gf:theme'));
+      },
+    }));
+
+    Alpine.data('search', () => ({
+      shown: false,
+      ready: false,
+      q: '',
+      docs: [],
+      async open() {
+        this.shown = true;
+        this.$nextTick(() => this.$refs.q.focus());
+        if (this.ready) return;
+        const res = await fetch(`${base()}search_index.en.json`);
+        this.docs = await res.json();
+        this.ready = true;
+      },
+      close() {
+        this.shown = false;
+      },
+      get results() {
+        const terms = this.q.toLowerCase().split(/\s+/).filter(Boolean);
+        if (!terms.length) return [];
+        return this.docs
+          .map((d) => {
+            const title = (d.title || '').toLowerCase();
+            const body = `${d.description || ''} ${d.body || ''}`.toLowerCase();
+            let score = 0;
+            for (const t of terms) {
+              if (title.includes(t)) score += 5;
+              else if (body.includes(t)) score += 1;
+              else return null;
+            }
+            const text = `${d.description || ''} ${d.body || ''}`;
+            const at = Math.max(0, text.toLowerCase().indexOf(terms[0]) - 40);
+            return { path: d.path, title: d.title, score, snippet: text.slice(at, at + 140).trim() };
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 20);
+      },
+    }));
+
+    Alpine.data('repoMap', () => ({
+      layouts: ['tree', 'radial', 'treemap'],
+      layout: new URLSearchParams(location.hash.slice(1)).get('map') || 'tree',
+      chart: null,
+      data: null,
+      init() {
+        if (!this.layouts.includes(this.layout)) this.layout = 'tree';
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            this.load();
+          }
+        });
+        io.observe(this.$refs.chart);
+        window.addEventListener('gf:theme', () => this.draw());
+        window.addEventListener('resize', () => this.chart && this.chart.resize());
+        document.addEventListener('fullscreenchange', () => this.chart && this.chart.resize());
+      },
+      async load() {
+        await script(`${base()}vendor/echarts.min.js`);
+        const res = await fetch(`${base()}data/readme-index.json`);
+        this.data = await res.json();
+        this.chart = window.echarts.init(this.$refs.chart);
+        this.chart.on('click', (p) => {
+          if (p.data && p.data.dir !== undefined) location.href = folderUrl(p.data.dir);
+        });
+        this.draw();
+      },
+      set(l) {
+        this.layout = l;
+        history.replaceState(null, '', `#map=${l}`);
+        this.draw();
+      },
+      maximize() {
+        if (this.$refs.box.requestFullscreen) this.$refs.box.requestFullscreen();
+      },
+      tree() {
+        const byPath = new Map(this.data.folders.map((f) => [f.path, f]));
+        const node = (f) => ({
+          name: f.path ? f.path.split('/').pop() : f.title,
+          dir: f.path,
+          value: f.files.length,
+          tooltip: f.description,
+          children: f.children.map((c) => node(byPath.get(c))),
+        });
+        return node(byPath.get(''));
+      },
+      draw() {
+        if (!this.chart || !this.data) return;
+        const color = getComputedStyle(document.body).color;
+        const root = this.tree();
+        const tooltip = {
+          formatter: (p) => `<b>${p.name}/</b><br>${(p.data.tooltip || '').slice(0, 160)}<br>${p.data.value} file(s)`,
+          extraCssText: 'max-width:22rem;white-space:normal',
+        };
+        const series =
+          this.layout === 'treemap'
+            ? { type: 'treemap', data: root.children, leafDepth: 2, roam: false, nodeClick: false, breadcrumb: { show: false } }
+            : {
+                type: 'tree',
+                data: [root],
+                layout: this.layout === 'radial' ? 'radial' : 'orthogonal',
+                orient: 'LR',
+                initialTreeDepth: -1,
+                symbolSize: 10,
+                roam: true,
+                expandAndCollapse: false,
+                label: { color, position: 'left', verticalAlign: 'middle', align: 'right' },
+                leaves: { label: { position: 'right', align: 'left' } },
+                lineStyle: { color: '#94a3b8' },
+                itemStyle: { color: '#1d4ed8', borderColor: '#1d4ed8' },
+              };
+        this.chart.setOption({ tooltip, series: [series] }, true);
+      },
+    }));
+  });
+})();

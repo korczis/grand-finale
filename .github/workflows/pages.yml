@@ -1,0 +1,101 @@
+# Build, gate, deploy and verify the site on GitHub Pages.
+#
+#   site     README signposts current, then scripts/site-build.mjs: the one build (Zola pinned in
+#            .zola-version, Tailwind 4 + Flowbite 4, site-kit SEO and link gate)
+#   deploy   main only, a `needs` of site
+#   verify   production serves this commit (revision.txt) and every gated page answers
+name: pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: npm ci (public registry only)
+        run: |
+          if grep -o '"resolved": "[^"]*"' package-lock.json | grep -vq '"https://registry.npmjs.org/'; then
+            echo "::error::package-lock.json resolves a package outside registry.npmjs.org"; exit 1
+          fi
+          npm ci --no-audit --no-fund
+
+      - name: Install Zola (pinned)
+        env:
+          # sha256 of zola-v<version>-x86_64-unknown-linux-gnu.tar.gz for .zola-version.
+          ZOLA_SHA256: 8f5132b3522412d04e395e0b25f6d68613ad272a873e54a2b3ebf664873024a4
+        run: |
+          version="$(tr -d '[:space:]' < .zola-version)"
+          archive="zola-v${version}-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://github.com/getzola/zola/releases/download/v${version}/${archive}"
+          echo "${ZOLA_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/zola" && tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/zola"
+          echo "$RUNNER_TEMP/zola" >> "$GITHUB_PATH"
+
+      - name: librsvg (PNG social cards)
+        run: sudo apt-get install -y --no-install-recommends librsvg2-bin
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build and gate the site
+        run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site/public
+
+  deploy:
+    needs: site
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Production serves this commit
+        env:
+          URL: ${{ needs.deploy.outputs.url }}
+        run: |
+          for i in $(seq 1 30); do
+            served="$(curl -fsS "${URL}revision.txt?nocache=$(date +%s)" | tr -d '[:space:]' || true)"
+            if [ "$served" = "$GITHUB_SHA" ]; then echo "served $served"; break; fi
+            echo "attempt $i: served '${served}', want $GITHUB_SHA"; sleep 10
+          done
+          [ "$served" = "$GITHUB_SHA" ] || { echo "::error::production does not serve $GITHUB_SHA"; exit 1; }
+          for p in "" 404.html sitemap.xml robots.txt llms.txt search_index.en.json data/readme-index.json; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "${URL}${p}")"
+            echo "${code} ${URL}${p}"
+            case "$p" in 404.html) ;; *) [ "$code" = 200 ] || exit 1 ;; esac
+          done

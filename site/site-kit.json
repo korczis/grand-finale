@@ -1,0 +1,11 @@
+{
+  "site": "https://korczis.github.io/grand-finale/",
+  "name": "Grand Finale",
+  "description": "A deterministic, verifiable dead man's switch: declared plans, signed evidence, quorum and coordination, simulated end to end.",
+  "lang": "en",
+  "locale": "en_US",
+  "types": [{ "match": "**", "type": "TechArticle" }],
+  "exclude": [],
+  "og": { "format": "auto", "dir": "og", "accent": "#1d4ed8" },
+  "notFound": { "stylesheet": "css/app.css" }
+}

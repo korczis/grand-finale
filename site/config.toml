@@ -1,0 +1,47 @@
+# Zola configuration of the Grand Finale site. The content is the repository's README tree,
+# rendered by scripts/readme-index.mjs --site into content/ (generated, ignored); CI and a local
+# build both run scripts/site-build.mjs, which passes the Pages base URL.
+base_url = "https://korczis.github.io/grand-finale"
+title = "Grand Finale"
+description = "A deterministic, verifiable dead man's switch: declared plans, signed evidence, quorum and coordination, simulated end to end."
+default_language = "en"
+author = "Tomas Korcak"
+compile_sass = false
+minify_html = false
+generate_feeds = false
+generate_sitemap = true
+generate_robots_txt = true
+build_search_index = true
+# The README signposts in static/ describe the folder; they are not site files.
+ignored_static = ["**/README.md"]
+
+[markdown]
+insert_anchor_links = "heading"
+github_alerts = true
+render_emoji = false
+external_links_target_blank = false
+external_links_no_follow = false
+external_links_no_referrer = true
+smart_punctuation = false
+bottom_footnotes = true
+
+[markdown.highlighting]
+theme = "github-dark"
+error_on_missing_language = false
+
+[search]
+index_format = "fuse_json"
+include_title = true
+include_description = true
+include_path = true
+include_content = true
+truncate_content_length = 400
+
+[link_checker]
+internal_level = "error"
+external_level = "warn"
+
+[extra]
+repo_url = "https://github.com/korczis/grand-finale"
+branch = "main"
+author = "Tomas Korcak"

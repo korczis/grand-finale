@@ -1,0 +1,25 @@
+{
+  "name": "grand-finale-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Grand Finale documentation site: the README tree rendered by Zola with Flowbite 4, Alpine.js and ECharts.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "readme": "node scripts/readme-index.mjs",
+    "readme:check": "node scripts/readme-index.mjs --check",
+    "site": "node scripts/site-build.mjs",
+    "site:serve": "node scripts/site-build.mjs --serve"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "alpinejs": "3.17.6",
+    "echarts": "6.1.0",
+    "flowbite": "4.0.2",
+    "flowbite-typography": "1.0.5",
+    "tailwindcss": "4.3.5"
+  }
+}

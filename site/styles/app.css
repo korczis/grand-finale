@@ -1,0 +1,42 @@
+/* Grand Finale site: Tailwind 4 + Flowbite 4 semantic tokens. Built by scripts/site-build.mjs
+   into static/css/app.css (generated, ignored). */
+@import 'tailwindcss' source(none);
+@import 'flowbite/src/themes/default';
+
+@source '../templates';
+@source '../static/js/site.js';
+@source '../../node_modules/flowbite/lib/esm/components';
+
+@plugin 'flowbite/plugin';
+@plugin 'flowbite-typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-padding-top: 5rem;
+  }
+  [x-cloak] {
+    display: none !important;
+  }
+}
+
+/* Zola's heading anchors: visible on hover and on keyboard focus. */
+.zola-anchor {
+  @apply ms-2 text-body-subtle no-underline opacity-0 transition-opacity;
+}
+:is(h1, h2, h3, h4):hover .zola-anchor,
+.zola-anchor:focus {
+  @apply opacity-100;
+}
+
+/* Wide tables in the README signposts scroll inside the article, never the page. */
+.format table {
+  @apply block max-w-full overflow-x-auto;
+}

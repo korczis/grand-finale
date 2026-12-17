@@ -1,0 +1,10 @@
+{#- Not found: the shell, a message and the way back. -#}
+{% extends "base.html" %}
+{% block content %}
+<section class="py-16 text-center">
+  <p class="text-7xl font-extrabold text-fg-brand">404</p>
+  <h1 class="mt-4 text-3xl font-bold text-heading">This page does not exist</h1>
+  <p class="mt-3 text-body">The folder may have moved. Every folder of the repository has a page; start from the overview.</p>
+  <a href="{{ config.base_url ~ '/' }}" class="mt-6 inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-sm font-medium text-white hover:bg-brand-strong">Back to the overview</a>
+</section>
+{% endblock content %}

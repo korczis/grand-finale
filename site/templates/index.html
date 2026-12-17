@@ -1,0 +1,44 @@
+{#- Landing: the root README.md, with a hero, derived counts and the repository map. -#}
+{% extends "base.html" %}
+{% block content %}
+<section class="mb-8 rounded-base border border-default bg-neutral-primary p-6 md:p-10">
+  <p class="mb-3 inline-flex items-center rounded-base bg-brand-softer px-2.5 py-1 text-xs font-medium text-fg-brand">Simulated end to end · no real carrier is wired</p>
+  <h1 class="text-4xl font-extrabold tracking-tight text-heading md:text-5xl">{{ section.title }}</h1>
+  <p class="mt-4 max-w-3xl text-lg text-body md:text-xl">{{ section.description }}</p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="#readme" class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-sm font-medium text-white hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium">Read the overview</a>
+    <a href="{{ config.extra.repo_url }}" class="inline-flex min-h-11 items-center rounded-base border border-default bg-neutral-secondary-medium px-5 text-sm font-medium text-heading hover:bg-neutral-tertiary-medium">Source on GitHub</a>
+    <a href="{{ config.extra.repo_url }}/wiki" class="inline-flex min-h-11 items-center rounded-base border border-default bg-neutral-secondary-medium px-5 text-sm font-medium text-heading hover:bg-neutral-tertiary-medium">Wiki</a>
+  </div>
+  {%- if build %}
+  <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+    <div class="rounded-base border border-default p-4"><dt class="text-sm text-body">Folders</dt><dd class="text-2xl font-bold text-heading">{{ build.folders }}</dd></div>
+    <div class="rounded-base border border-default p-4"><dt class="text-sm text-body">Files indexed</dt><dd class="text-2xl font-bold text-heading">{{ build.files }}</dd></div>
+    <div class="rounded-base border border-default p-4"><dt class="text-sm text-body">Exempt subtrees</dt><dd class="text-2xl font-bold text-heading">{{ build.exempt }}</dd></div>
+    <div class="rounded-base border border-default p-4"><dt class="text-sm text-body">Commit</dt><dd class="font-mono text-2xl font-bold text-heading">{{ build.commit | truncate(length=7, end='') }}</dd></div>
+  </dl>
+  {%- endif %}
+</section>
+
+<section class="mb-8 rounded-base border border-default bg-neutral-primary" aria-labelledby="map-heading" x-data="repoMap" x-ref="box">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-default p-4">
+    <div>
+      <h2 id="map-heading" class="text-lg font-semibold text-heading">Repository map</h2>
+      <p class="text-sm text-body">Every folder and its README signpost. Click a folder to open it; the layout is kept in the URL.</p>
+    </div>
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Map layout">
+      <template x-for="l in layouts" :key="l">
+        <button type="button" @click="set(l)" class="min-h-11 rounded-base border px-3 text-sm" :class="layout === l ? 'border-brand bg-brand-softer text-fg-brand' : 'border-default text-body hover:bg-neutral-secondary-soft'" :aria-pressed="layout === l" x-text="l"></button>
+      </template>
+      <button type="button" @click="maximize()" class="min-h-11 rounded-base border border-default px-3 text-sm text-body hover:bg-neutral-secondary-soft" aria-label="Maximize the map (Escape to leave)">Maximize</button>
+    </div>
+  </div>
+  <div x-ref="chart" class="h-[26rem] w-full bg-neutral-primary" role="img" aria-label="Tree of the repository's folders"></div>
+  <noscript><p class="p-4 text-sm text-body">The map needs JavaScript; the folder cards below list the same tree.</p></noscript>
+</section>
+
+{% include "partials/folders.html" %}
+<article id="readme" class="format format-blue dark:format-invert max-w-none">
+  {{ section.content | safe }}
+</article>
+{% endblock content %}

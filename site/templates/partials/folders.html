@@ -1,0 +1,17 @@
+{#- The subfolders of a section as cards, derived from the section tree. -#}
+{%- if section.subsections | length > 0 %}
+<section class="mb-8" aria-labelledby="folders-heading">
+  <h2 id="folders-heading" class="sr-only">Folders</h2>
+  <div class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+    {%- for sub in section.subsections %}{% set c = get_section(path=sub, metadata_only=true) %}
+    <a href="{{ c.permalink }}" class="group block rounded-base border border-default bg-neutral-primary p-5 shadow-xs hover:border-brand hover:bg-neutral-secondary-soft">
+      <span class="flex items-center gap-2 text-base font-semibold text-heading group-hover:text-fg-brand">
+        <svg class="h-5 w-5 shrink-0 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+        {{ c.title }}/
+      </span>
+      <span class="mt-2 block text-sm text-body">{{ c.description }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}

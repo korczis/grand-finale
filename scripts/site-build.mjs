@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+// The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the
+// tested build is the deployed build:
+//
+//   1. the README signposts must be current (readme-index --check);
+//   2. the README tree is rendered into site/content, its index into site/static/data;
+//   3. static/build.json records the commit and the derived counts the templates show;
+//   4. Flowbite, Alpine and ECharts are copied from node_modules (self-hosted, never a CDN);
+//   5. Tailwind 4 compiles site/styles/app.css;
+//   6. zola builds site/public (internal links checked as errors);
+//   7. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links.
+//
+//   node scripts/site-build.mjs [--base-url <url>] [--serve]
+
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = path.join(ROOT, 'site');
+const OUT = path.join(SITE, 'public');
+const args = process.argv.slice(2);
+const opt = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const serve = args.includes('--serve');
+
+function run(cmd, argv, opts = {}) {
+  console.log(`$ ${cmd} ${argv.join(' ')}`);
+  const r = spawnSync(cmd, argv, { cwd: ROOT, stdio: 'inherit', ...opts });
+  if (r.status !== 0) {
+    console.error(`site-build: ${cmd} exited ${r.status}`);
+    process.exit(r.status || 1);
+  }
+}
+
+const pinned = fs.readFileSync(path.join(ROOT, '.zola-version'), 'utf8').trim();
+const zolaVersion = execFileSync('zola', ['--version'], { encoding: 'utf8' }).trim().split(' ').pop();
+if (zolaVersion !== pinned) {
+  console.error(`site-build: zola ${zolaVersion} is not the pinned ${pinned} (.zola-version)`);
+  process.exit(1);
+}
+
+run('node', ['scripts/readme-index.mjs', '--check']);
+run('node', ['scripts/readme-index.mjs', '--site', 'site/content']);
+
+const index = JSON.parse(execFileSync('node', ['scripts/readme-index.mjs', '--json'], { cwd: ROOT, encoding: 'utf8' }));
+fs.mkdirSync(path.join(SITE, 'static/data'), { recursive: true });
+fs.writeFileSync(path.join(SITE, 'static/data/readme-index.json'), JSON.stringify(index));
+
+const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
+const commit = process.env.GITHUB_SHA || (head.status === 0 ? head.stdout.trim() : '0000000000000000000000000000000000000000');
+const build = {
+  commit,
+  built_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'),
+  folders: index.folders.length,
+  files: index.folders.reduce((n, f) => n + f.files.length, 0),
+  exempt: index.exempt.length,
+};
+fs.writeFileSync(path.join(SITE, 'static/build.json'), `${JSON.stringify(build, null, 2)}\n`);
+
+const vendor = path.join(SITE, 'static/vendor');
+fs.mkdirSync(vendor, { recursive: true });
+for (const [from, to] of [
+  ['flowbite/dist/flowbite.min.js', 'flowbite.min.js'],
+  ['alpinejs/dist/cdn.min.js', 'alpine.min.js'],
+  ['echarts/dist/echarts.min.js', 'echarts.min.js'],
+]) {
+  fs.copyFileSync(path.join(ROOT, 'node_modules', from), path.join(vendor, to));
+}
+
+run(path.join(ROOT, 'node_modules/.bin/tailwindcss'), ['-i', 'site/styles/app.css', '-o', 'site/static/css/app.css', '--minify']);
+
+const baseUrl = opt('--base-url');
+if (serve) {
+  run('zola', ['--root', 'site', 'serve']);
+  process.exit(0);
+}
+run('zola', ['--root', 'site', 'build', '--force', '--output-dir', OUT, ...(baseUrl ? ['--base-url', baseUrl] : [])]);
+fs.writeFileSync(path.join(OUT, 'revision.txt'), `${commit}\n`);
+fs.writeFileSync(path.join(OUT, 'build.json'), `${JSON.stringify(build, null, 2)}\n`);
+
+const kit = ['--config', 'site/site-kit.json', ...(baseUrl ? ['--site', `${baseUrl.replace(/\/$/, '')}/`] : []), '--commit', commit];
+run('node', ['scripts/vendor/site-kit/seo.mjs', OUT, ...kit]);
+run('node', ['scripts/vendor/site-kit/links.mjs', OUT, ...kit]);
+console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)}, ${build.folders} folders)`);

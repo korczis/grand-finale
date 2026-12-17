@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Pre-commit: the gates policy.yaml `enforcement` wires to this hook (doctor-on-commit,
+# readme-index-on-commit). The README gate judges the staged tree, never the working tree, so
+# another worker's unstaged files cannot refuse a sound commit. Install: git config core.hooksPath .githooks
+set -euo pipefail
+command -v majordomus >/dev/null 2>&1 || { echo "pre-commit: majordomus is required (https://majordomus.dev)" >&2; exit 1; }
+git diff --cached --check || exit $?
+MAJORDOMUS_DOCTOR_CONTEXT=commit majordomus doctor || exit $?
+node scripts/readme-index.mjs --check --index || exit $?
