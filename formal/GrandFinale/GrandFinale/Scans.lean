@@ -1,0 +1,200 @@
+import GrandFinale.Lemmas
+
+/-!
+# Lemmas about the evidence scans
+
+What each scan of `GrandFinale.Eval` guarantees about the evidence behind its answer: the
+coordination round (`scanRound`), the rounds (`runRounds`), the hold (`findCancel`), the
+attestation window (`scanAttest`) and the health check (`healthScan`, `healthy`).
+-/
+
+namespace GrandFinale
+
+theorem mem_insertId {x c : Ident} {l : List Ident} : x ∈ insertId c l ↔ x = c ∨ x ∈ l := by
+  unfold insertId
+  split
+  · rename_i h
+    rw [List.contains_iff_mem] at h
+    constructor
+    · intro hx; exact Or.inr hx
+    · rintro (rfl | hx)
+      · exact h
+      · exact hx
+  · simp
+
+theorem nodup_insertId {c : Ident} {l : List Ident} (h : l.Nodup) : (insertId c l).Nodup := by
+  unfold insertId
+  split
+  · exact h
+  · rename_i hc
+    rw [List.contains_iff_mem] at hc
+    exact List.nodup_cons.mpr ⟨hc, h⟩
+
+/-! ## Coordination -/
+
+/-- What an acknowledgment that counts towards agreement is: by a registered coordinator, for
+this cycle, action, round, evidence position and deadline, a `proceed` vote, and signed with that
+coordinator's own key over the statement binding the plan digest to all of them. -/
+def GoodAck (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (r pos : Nat)
+    (dl : Instant) (c : Ident) (e : Entry) : Prop :=
+  c ∈ coord.coordinators ∧ ∃ sig v, e.ev = .ack c k node r pos dl .proceed sig ∧
+    cfg.plan.verifier? c = some v ∧
+    cfg.crypto.verify v.pk (.ack cfg.digest k node r pos dl c .proceed) sig = true
+
+theorem ackOk_true {cfg : Cfg} {coord : Coordination} {c : Ident} {cyc : Nat} {act : Ident}
+    {rd pos : Nat} {dl : Instant} {vote : Vote} {sig : Sig}
+    (h : ackOk cfg coord (.ack c cyc act rd pos dl vote sig) = true) :
+    c ∈ coord.coordinators ∧ ∃ v, cfg.plan.verifier? c = some v ∧
+      cfg.crypto.verify v.pk (.ack cfg.digest cyc act rd pos dl c vote) sig = true := by
+  unfold ackOk at h
+  cases hv : cfg.plan.verifier? c with
+  | none => simp [hv] at h
+  | some v =>
+    simp only [hv, Bool.and_eq_true, List.contains_iff_mem] at h
+    exact ⟨h.1, v, rfl, h.2⟩
+
+/-- A round agrees only when `threshold` distinct coordinators sent a `GoodAck` in the scanned
+evidence. -/
+theorem scanRound_agreed {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordination}
+    {r pos : Nat} {dl : Instant} {chs : List (Ident × ChallengeInfo)} (L : List Entry) :
+    ∀ (l : List Entry) (p : List Ident) (at_ : Instant), (∀ e ∈ l, e ∈ L) → p.Nodup →
+      (∀ c ∈ p, ∃ e ∈ L, GoodAck cfg k node coord r pos dl c e) →
+      scanRound cfg k node coord r pos dl chs l p = .agreed at_ →
+      ∃ S : List Ident, S.Nodup ∧ coord.threshold ≤ S.length ∧
+        ∀ c ∈ S, ∃ e ∈ L, GoodAck cfg k node coord r pos dl c e := by
+  intro l
+  induction l with
+  | nil => intro p at_ _ _ _ h; simp [scanRound] at h
+  | cons e rest ih =>
+    intro p at_ hL hnd hp h
+    have hrest : ∀ x ∈ rest, x ∈ L := fun x hx => hL x (List.mem_cons_of_mem _ hx)
+    have heL : e ∈ L := hL e List.mem_cons_self
+    simp only [scanRound] at h
+    split at h
+    · simp at h
+    · split at h
+      · rename_i c cyc act rd epos dl' vote sig hev
+        split at h
+        · exact ih p at_ hrest hnd hp h
+        · rename_i h1
+          split at h
+          · exact ih p at_ hrest hnd hp h
+          · rename_i h2
+            split at h
+            · simp at h
+            · rename_i h3
+              split at h
+              · simp at h
+              · rename_i h4
+                have h1' : (cyc = k ∧ act = node) ∧ rd = r := by simpa using h1
+                have h3' : epos = pos ∧ dl' = dl := by simpa using h3
+                have h2' : ackOk cfg coord e.ev = true := by simpa using h2
+                obtain ⟨⟨rfl, rfl⟩, rfl⟩ := h1'
+                obtain ⟨rfl, rfl⟩ := h3'
+                have hv : vote = .proceed := by cases vote <;> simp_all
+                subst hv
+                rw [hev] at h2'
+                obtain ⟨hcm, v, hvf, hver⟩ := ackOk_true h2'
+                have hgood : GoodAck cfg cyc act coord rd epos dl' c e :=
+                  ⟨hcm, sig, v, hev, hvf, hver⟩
+                have hnd' := nodup_insertId (c := c) hnd
+                have hp' : ∀ c' ∈ insertId c p, ∃ e ∈ L, GoodAck cfg cyc act coord rd epos dl' c' e := by
+                  intro c' hc'
+                  rcases mem_insertId.mp hc' with rfl | hc'
+                  · exact ⟨e, heL, hgood⟩
+                  · exact hp c' hc'
+                split at h
+                · rename_i hth
+                  exact ⟨insertId c p, hnd', hth, hp'⟩
+                · exact ih _ at_ hrest hnd' hp' h
+      · exact ih p at_ hrest hnd hp h
+
+/-- The rounds agree only through one round `r` among the plan's rounds whose scan agreed. -/
+theorem runRounds_agreed {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordination} {t : Instant}
+    {chs : List (Ident × ChallengeInfo)} :
+    ∀ (n r0 : Nat) (at_ : Instant) (r : Nat),
+      runRounds cfg k node coord t chs n r0 = .agreed at_ r →
+      r0 ≤ r ∧ r < r0 + n ∧
+      scanRound cfg k node coord r (positionAt cfg.rawTimes (t + coord.ackWindow * r))
+        (t + coord.ackWindow * r + coord.ackWindow) chs
+        (entriesIn cfg.log (t + coord.ackWindow * r) (t + coord.ackWindow * r + coord.ackWindow))
+        [] = .agreed at_ := by
+  intro n
+  induction n with
+  | zero => intro r0 at_ r h; simp [runRounds] at h
+  | succ n ih =>
+    intro r0 at_ r h
+    simp only [runRounds] at h
+    split at h
+    · rename_i a ha
+      simp only [RoundsOut.agreed.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨Nat.le_refl _, by omega, ha⟩
+    · simp at h
+    · obtain ⟨h1, h2, h3⟩ := ih (r0 + 1) at_ r h
+      exact ⟨by omega, by omega, h3⟩
+    · split at h
+      · simp at h
+      · obtain ⟨h1, h2, h3⟩ := ih (r0 + 1) at_ r h
+        exact ⟨by omega, by omega, h3⟩
+
+/-- No stand-down was found in a list `findCancel` returned `none` for. -/
+theorem findCancel_none {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo)} :
+    ∀ (l : List Entry), findCancel cfg k chs l = none →
+      ∀ e ∈ l, standDown cfg k chs e.ev ≠ some true := by
+  intro l
+  induction l with
+  | nil => intro _ e he; simp at he
+  | cons x rest ih =>
+    intro h e he
+    simp only [findCancel] at h
+    split at h
+    · simp at h
+    · rename_i hx
+      rcases List.mem_cons.mp he with rfl | he
+      · intro hc; rw [hc] at hx; simp at hx
+      · exact ih h e he
+
+/-- A stand-down in the list makes `findCancel` find one. -/
+theorem findCancel_some {cfg : Cfg} {k : Nat} {chs : List (Ident × ChallengeInfo)} :
+    ∀ (l : List Entry) (e : Entry), e ∈ l → standDown cfg k chs e.ev = some true →
+      ∃ c, findCancel cfg k chs l = some c := by
+  intro l e he hs
+  cases h : findCancel cfg k chs l with
+  | some c => exact ⟨c, rfl⟩
+  | none => exact absurd hs (findCancel_none l h e he)
+
+/-- What an effect needs (`Ev::action`): R1 on the path, an agreeing round, no stand-down from
+the agreement to the end of the hold, the end of the hold reached, and exactly one new intent. -/
+theorem actionEval_effected {cfg : Cfg} {k : Nat} {s s' : St} {eff : Effect}
+    {coord : Coordination} {hold : Span} {he : Instant}
+    (h : actionEval cfg k s eff coord hold = .stop (.effected he) s') :
+    r1 s.path = true ∧ ∃ agreed r,
+      runRounds cfg k s.node coord s.t s.challenges coord.rounds 0 = .agreed agreed r ∧
+      findCancel cfg k s.challenges (entriesInIncl cfg.log agreed (agreed + hold)) = none ∧
+      he = agreed + hold ∧ he ≤ cfg.now ∧
+      s' = { s with intents := s.intents ++
+        [⟨effectId (cfg.hash.effect cfg.digest k s.node (effectParts eff).1), (effectParts eff).1, k,
+          s.node, he, (effectParts eff).2.1, (effectParts eff).2.2⟩] } := by
+  unfold actionEval at h
+  split at h
+  · simp at h
+  · rename_i hr
+    simp only [Bool.not_eq_true', Bool.not_eq_false] at hr
+    split at h
+    · simp at h
+    · simp at h
+    · simp at h
+    · rename_i agreed r hrr
+      simp only at h
+      split at h
+      · simp at h
+      · rename_i hfc
+        split at h
+        · simp at h
+        · rename_i hnow
+          simp only [Res.stop.injEq, End.effected.injEq] at h
+          obtain ⟨rfl, rfl⟩ := h
+          exact ⟨hr, agreed, r, hrr, hfc, rfl, Int.not_lt.mp hnow, rfl⟩
+
+end GrandFinale
