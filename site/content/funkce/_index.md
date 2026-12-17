@@ -21,8 +21,8 @@ path = ""
 [[extra.items]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
 path = "funkce/pravidelne-vyzvy/"
-status = "simulation"
-status_label = "simulace"
+status = "simulated"
+status_label = "simulováno"
 title = "Pravidelné výzvy"
 
 [[extra.items]]
@@ -49,15 +49,15 @@ title = "Ověření důkazů"
 [[extra.items]]
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 path = "funkce/samostatne-podminky-ucinku/"
-status = "design"
-status_label = "návrh"
+status = "proposed"
+status_label = "navrženo"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.items]]
 description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
 path = "funkce/sifrovany-balik/"
-status = "design"
-status_label = "návrh"
+status = "proposed"
+status_label = "navrženo"
 title = "Předání šifrovaného balíku"
 
 [[extra.items]]
@@ -84,7 +84,7 @@ title = "Vizuální editor plánu"
 [[extra.items]]
 description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
 path = "funkce/samohostovani/"
-status = "design"
-status_label = "návrh"
+status = "proposed"
+status_label = "navrženo"
 title = "Samohostované nezávislé uzly"
 +++

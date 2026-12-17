@@ -15,8 +15,8 @@ lang = "cs"
 og_alt = "Shoda uzlů na stejném stavu"
 og_image = "social/cs/rule-node-agreement.png"
 path = "pravidla/shoda-uzlu/"
-status = "simulation"
-status_label = "simulace"
+status = "simulated"
+status_label = "simulováno"
 title_tag = "Shoda uzlů na stejném stavu · Grand Finale"
 
 [extra.adr]
@@ -118,7 +118,7 @@ path = "pravidla/"
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 id = "separate-effect-conditions"
 path = "funkce/samostatne-podminky-ucinku/"
-status = "design"
+status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.features]]
@@ -132,7 +132,7 @@ title = "Simulátor s virtuálním časem"
 description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
 id = "self-hosting"
 path = "funkce/samohostovani/"
-status = "design"
+status = "proposed"
 title = "Samohostované nezávislé uzly"
 
 [extra.source]

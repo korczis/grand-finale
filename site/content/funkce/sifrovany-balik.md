@@ -27,8 +27,8 @@ limits = "Neimplementováno; simulace předává syntetický dokument."
 og_alt = "Předání šifrovaného balíku"
 og_image = "social/cs/feature-encrypted-bundle.png"
 path = "funkce/sifrovany-balik/"
-status = "design"
-status_label = "návrh"
+status = "proposed"
+status_label = "navrženo"
 title_tag = "Předání šifrovaného balíku · Grand Finale"
 
 [[extra.audiences]]

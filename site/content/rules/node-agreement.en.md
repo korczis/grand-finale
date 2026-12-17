@@ -15,8 +15,8 @@ lang = "en"
 og_alt = "Node agreement on the same state"
 og_image = "social/en/rule-node-agreement.png"
 path = "en/rules/node-agreement/"
-status = "simulation"
-status_label = "simulation"
+status = "simulated"
+status_label = "simulated"
 title_tag = "Node agreement on the same state · Grand Finale"
 
 [extra.adr]
@@ -118,7 +118,7 @@ path = "en/rules/"
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
 id = "separate-effect-conditions"
 path = "en/features/separate-effect-conditions/"
-status = "design"
+status = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.features]]
@@ -132,7 +132,7 @@ title = "Simulator with virtual time"
 description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
 id = "self-hosting"
 path = "en/features/self-hosting/"
-status = "design"
+status = "proposed"
 title = "Self-hosted independent nodes"
 
 [extra.source]

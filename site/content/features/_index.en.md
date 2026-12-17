@@ -21,8 +21,8 @@ path = "en/"
 [[extra.items]]
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
 path = "en/features/regular-check-ins/"
-status = "simulation"
-status_label = "simulation"
+status = "simulated"
+status_label = "simulated"
 title = "Regular check-ins"
 
 [[extra.items]]
@@ -49,15 +49,15 @@ title = "Evidence verification"
 [[extra.items]]
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
 path = "en/features/separate-effect-conditions/"
-status = "design"
-status_label = "design"
+status = "proposed"
+status_label = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.items]]
 description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
 path = "en/features/encrypted-bundle/"
-status = "design"
-status_label = "design"
+status = "proposed"
+status_label = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.items]]
@@ -84,7 +84,7 @@ title = "Visual plan editor"
 [[extra.items]]
 description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
 path = "en/features/self-hosting/"
-status = "design"
-status_label = "design"
+status = "proposed"
+status_label = "proposed"
 title = "Self-hosted independent nodes"
 +++

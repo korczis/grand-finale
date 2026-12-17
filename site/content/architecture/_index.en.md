@@ -35,15 +35,15 @@ title = "Rust, Rhai and WASM: what runs where, and why"
 [[extra.items]]
 description = "Independent nodes acknowledge the same state; a divided network, a stale view and recovery are simulated; the production protocol is a design."
 path = "en/architecture/distributed-coordination/"
-status = "simulation"
-status_label = "simulation"
+status = "simulated"
+status_label = "simulated"
 title = "Distributed coordination: what is simulated and what is a design"
 
 [[extra.items]]
 description = "What the system protects against and what it does not: forged and replayed evidence, outages, coercion, provider compromise and an operator holding plaintext."
 path = "en/architecture/threat-model/"
-status = "design"
-status_label = "design"
+status = "proposed"
+status_label = "proposed"
 title = "Threat model and privacy"
 
 [[extra.items]]

@@ -43,14 +43,14 @@ path = "scenare/"
 description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
 id = "encrypted-bundle"
 path = "funkce/sifrovany-balik/"
-status = "design"
+status = "proposed"
 title = "Předání šifrovaného balíku"
 
 [[extra.features]]
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 id = "separate-effect-conditions"
 path = "funkce/samostatne-podminky-ucinku/"
-status = "design"
+status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.rules]]
@@ -64,7 +64,7 @@ title = "Ochranná lhůta a odvolání"
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
-status = "simulation"
+status = "simulated"
 title = "Shoda uzlů na stejném stavu"
 
 [[extra.rules]]

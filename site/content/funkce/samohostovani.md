@@ -30,8 +30,8 @@ limits = "Žádný síťový provoz mezi uzly."
 og_alt = "Samohostované nezávislé uzly"
 og_image = "social/cs/feature-self-hosting.png"
 path = "funkce/samohostovani/"
-status = "design"
-status_label = "návrh"
+status = "proposed"
+status_label = "navrženo"
 title_tag = "Samohostované nezávislé uzly · Grand Finale"
 
 [[extra.audiences]]
@@ -60,7 +60,7 @@ path = "funkce/"
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
-status = "simulation"
+status = "simulated"
 title = "Shoda uzlů na stejném stavu"
 
 [[extra.use_cases]]

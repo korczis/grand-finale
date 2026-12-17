@@ -43,14 +43,14 @@ path = "en/use-cases/"
 description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
 id = "encrypted-bundle"
 path = "en/features/encrypted-bundle/"
-status = "design"
+status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.features]]
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
 id = "separate-effect-conditions"
 path = "en/features/separate-effect-conditions/"
-status = "design"
+status = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.rules]]
@@ -64,7 +64,7 @@ title = "The hold and the stand-down"
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
 path = "en/rules/node-agreement/"
-status = "simulation"
+status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.rules]]

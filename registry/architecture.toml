@@ -69,7 +69,7 @@ No native dynamic library is loaded (ADR 0001): extensions are Rhai modules pinn
 id = "distributed-coordination"
 slug_cs = "distribuovana-koordinace"
 slug_en = "distributed-coordination"
-status = "simulation"
+status = "simulated"
 sources = ["crates/gf-engine/src/sim.rs", "crates/gf-engine/src/eval.rs"]
 adr = "0004"
 cs.title = "Distribuovaná koordinace: co je simulované a co je návrh"
@@ -97,7 +97,7 @@ Public metadata (challenge times, acknowledgment counts) reveals patterns; the e
 id = "threat-model"
 slug_cs = "model-hrozeb"
 slug_en = "threat-model"
-status = "design"
+status = "proposed"
 sources = ["docs/adr/0005-threshold-custody.md"]
 adr = "0005"
 cs.title = "Model hrozeb a soukromí"

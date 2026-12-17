@@ -63,8 +63,8 @@ title = "Shoda přátel: k různých přátel s různými klíči"
 [[extra.items]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 path = "pravidla/shoda-uzlu/"
-status = "simulation"
-status_label = "simulace"
+status = "simulated"
+status_label = "simulováno"
 title = "Shoda uzlů na stejném stavu"
 
 [[extra.items]]

@@ -44,7 +44,7 @@ path = "en/rules/"
 description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
 id = "encrypted-bundle"
 path = "en/features/encrypted-bundle/"
-status = "design"
+status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.features]]

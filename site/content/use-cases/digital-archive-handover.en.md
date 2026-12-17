@@ -43,7 +43,7 @@ path = "en/use-cases/"
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
 id = "regular-challenges"
 path = "en/features/regular-check-ins/"
-status = "simulation"
+status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]
@@ -57,7 +57,7 @@ title = "Escalation and grace periods"
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
 id = "separate-effect-conditions"
 path = "en/features/separate-effect-conditions/"
-status = "design"
+status = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.features]]
@@ -85,7 +85,7 @@ title = "Friends' quorum: k distinct friends with distinct keys"
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
 path = "en/rules/node-agreement/"
-status = "simulation"
+status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.rules]]

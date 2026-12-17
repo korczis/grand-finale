@@ -60,14 +60,14 @@ path = "simulace/predani-digitalniho-archivu/"
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 id = "separate-effect-conditions"
 path = "funkce/samostatne-podminky-ucinku/"
-status = "design"
+status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.features]]
 description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
 id = "encrypted-bundle"
 path = "funkce/sifrovany-balik/"
-status = "design"
+status = "proposed"
 title = "Předání šifrovaného balíku"
 
 [[extra.features]]

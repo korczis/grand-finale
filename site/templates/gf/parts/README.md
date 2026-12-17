@@ -17,7 +17,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [links.html](links.html) | A titled list of links: `ltitle`, `litems`, `lid`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
-| [status.html](status.html) | A status badge: `st` (design\|simulation\|implemented\|verified) and its label `stl`; text and icon, never colour alone. |
+| [status.html](status.html) | A status badge: `st` (proposed\|illustrated\|simulated\|implemented\|verified, the labels of project.honest-status) and its label `stl`; text and icon, never colour alone. |
 | [step.html](step.html) | One simulation step `s`: number (stable anchor #sN), offset, label, time, reason, what is pending, who can intervene and the rule. |
 
 <!-- readme-index:end -->

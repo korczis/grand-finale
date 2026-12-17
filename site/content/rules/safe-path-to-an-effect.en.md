@@ -74,7 +74,7 @@ path = "en/rules/"
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
 id = "separate-effect-conditions"
 path = "en/features/separate-effect-conditions/"
-status = "design"
+status = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.features]]

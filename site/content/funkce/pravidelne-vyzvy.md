@@ -33,8 +33,8 @@ limits = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
 og_alt = "Pravidelné výzvy"
 og_image = "social/cs/feature-regular-challenges.png"
 path = "funkce/pravidelne-vyzvy/"
-status = "simulation"
-status_label = "simulace"
+status = "simulated"
+status_label = "simulováno"
 title_tag = "Pravidelné výzvy · Grand Finale"
 
 [[extra.audiences]]

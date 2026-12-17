@@ -43,7 +43,7 @@ path = "scenare/"
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
 id = "regular-challenges"
 path = "funkce/pravidelne-vyzvy/"
-status = "simulation"
+status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.features]]

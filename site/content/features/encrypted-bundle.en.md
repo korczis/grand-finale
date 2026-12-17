@@ -27,8 +27,8 @@ limits = "Not implemented; the simulation releases a synthetic document."
 og_alt = "Encrypted bundle handover"
 og_image = "social/en/feature-encrypted-bundle.png"
 path = "en/features/encrypted-bundle/"
-status = "design"
-status_label = "design"
+status = "proposed"
+status_label = "proposed"
 title_tag = "Encrypted bundle handover · Grand Finale"
 
 [[extra.audiences]]

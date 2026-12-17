@@ -74,7 +74,7 @@ path = "pravidla/"
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 id = "separate-effect-conditions"
 path = "funkce/samostatne-podminky-ucinku/"
-status = "design"
+status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.features]]

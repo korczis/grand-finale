@@ -1,6 +1,6 @@
-{#- A status badge: `st` (design|simulation|implemented|verified) and its label `stl`; text and icon, never colour alone. -#}
+{#- A status badge: `st` (proposed|illustrated|simulated|implemented|verified, the labels of project.honest-status) and its label `stl`; text and icon, never colour alone. -#}
 {%- if st == "verified" %}{% set c = "bg-success-soft text-fg-success-strong border-success-subtle" %}{% set i = "M5 13l4 4L19 7" %}
 {%- elif st == "implemented" %}{% set c = "bg-brand-softer text-fg-brand-strong border-brand-subtle" %}{% set i = "M5 13l4 4L19 7" %}
-{%- elif st == "simulation" %}{% set c = "bg-warning-soft text-fg-warning border-warning-subtle" %}{% set i = "M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" %}
+{%- elif st == "simulated" or st == "illustrated" %}{% set c = "bg-warning-soft text-fg-warning border-warning-subtle" %}{% set i = "M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" %}
 {%- else %}{% set c = "bg-neutral-secondary-medium text-body border-default" %}{% set i = "M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16v4Z" %}{% endif -%}
 <span class="inline-flex items-center gap-1 rounded-base border px-2 py-0.5 text-xs font-medium {{ c }}" data-status="{{ st }}"><svg class="h-3.5 w-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ i }}"/></svg>{{ stl }}</span>

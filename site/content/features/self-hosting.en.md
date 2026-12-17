@@ -30,8 +30,8 @@ limits = "No network traffic between nodes."
 og_alt = "Self-hosted independent nodes"
 og_image = "social/en/feature-self-hosting.png"
 path = "en/features/self-hosting/"
-status = "design"
-status_label = "design"
+status = "proposed"
+status_label = "proposed"
 title_tag = "Self-hosted independent nodes · Grand Finale"
 
 [[extra.audiences]]
@@ -60,7 +60,7 @@ path = "en/features/"
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
 path = "en/rules/node-agreement/"
-status = "simulation"
+status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.use_cases]]

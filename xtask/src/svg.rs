@@ -21,7 +21,10 @@ const AMBER: &str = "#b45309";
 const VIOLET: &str = "#6d28d9";
 
 fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 fn open(w: u32, h: u32, label: &str) -> String {
@@ -76,7 +79,11 @@ fn kind_color(kind: &str) -> &'static str {
 pub fn timeline(sim: &Sim) -> String {
     let events = &sim.trace.events;
     let t0 = sim.opened;
-    let last = events.iter().filter_map(|e| parse_instant(&e.at).ok()).max().unwrap_or(t0);
+    let last = events
+        .iter()
+        .filter_map(|e| parse_instant(&e.at).ok())
+        .max()
+        .unwrap_or(t0);
     let span = (last - t0).max(86_400);
     let days = (span as f64 / 86_400.0).ceil() as i64;
     let (w, left, right) = (960.0_f64, 40.0_f64, 30.0_f64);
@@ -92,13 +99,26 @@ pub fn timeline(sim: &Sim) -> String {
     let h = 70.0 + rows as f64 * 26.0 + 30.0;
     let axis = h - 30.0;
     let mut s = open(w as u32, h as u32, &format!("timeline {}", sim.scenario));
-    let _ = writeln!(s, "<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{PAPER}\"/>");
+    let _ = writeln!(
+        s,
+        "<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{PAPER}\"/>"
+    );
     let _ = writeln!(s, "<line x1=\"{left}\" y1=\"{axis}\" x2=\"{}\" y2=\"{axis}\" stroke=\"{MUTED}\" stroke-width=\"2\"/>", w - right);
-    let step = if days <= 16 { 1 } else if days <= 40 { 2 } else { 7 };
+    let step = if days <= 16 {
+        1
+    } else if days <= 40 {
+        2
+    } else {
+        7
+    };
     let mut d = 0;
     while d <= days {
         let xx = x(t0 + d * 86_400);
-        let _ = writeln!(s, "<line x1=\"{xx:.1}\" y1=\"{axis}\" x2=\"{xx:.1}\" y2=\"{}\" stroke=\"{MUTED}\"/>", axis + 6.0);
+        let _ = writeln!(
+            s,
+            "<line x1=\"{xx:.1}\" y1=\"{axis}\" x2=\"{xx:.1}\" y2=\"{}\" stroke=\"{MUTED}\"/>",
+            axis + 6.0
+        );
         let _ = writeln!(s, "<text x=\"{xx:.1}\" y=\"{}\" font-size=\"12\" fill=\"{MUTED}\" text-anchor=\"middle\">d{d}</text>", axis + 20.0);
         d += step;
     }
@@ -107,7 +127,12 @@ pub fn timeline(sim: &Sim) -> String {
         if let Ok(t) = parse_instant(&c.opened_at) {
             let xx = x(t);
             let _ = writeln!(s, "<line x1=\"{xx:.1}\" y1=\"20\" x2=\"{xx:.1}\" y2=\"{axis}\" stroke=\"{BRAND}\" stroke-dasharray=\"4 4\" opacity=\"0.5\"/>");
-            let _ = writeln!(s, "<text x=\"{:.1}\" y=\"16\" font-size=\"12\" fill=\"{BRAND}\">#{}</text>", xx + 4.0, c.cycle);
+            let _ = writeln!(
+                s,
+                "<text x=\"{:.1}\" y=\"16\" font-size=\"12\" fill=\"{BRAND}\">#{}</text>",
+                xx + 4.0,
+                c.cycle
+            );
         }
     }
     let mut placed: BTreeMap<i64, u32> = BTreeMap::new();
@@ -161,12 +186,18 @@ pub fn plan_graph(plan: &Plan, highlight: Option<&str>) -> String {
         let n = col.len() as f64;
         let top = pad + (rows - n) * (bh + gy) / 2.0;
         for (r, id) in col.iter().enumerate() {
-            pos.insert(id, (pad + *c as f64 * (bw + gx), top + r as f64 * (bh + gy)));
+            pos.insert(
+                id,
+                (pad + *c as f64 * (bw + gx), top + r as f64 * (bh + gy)),
+            );
         }
     }
     let mut s = open(w as u32, h as u32, &format!("plan graph {}", plan.id));
     let _ = writeln!(s, "<defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"{MUTED}\"/></marker></defs>");
-    let _ = writeln!(s, "<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{PAPER}\"/>");
+    let _ = writeln!(
+        s,
+        "<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{PAPER}\"/>"
+    );
     for e in &plan.edges {
         let (fx, fy) = pos[e.from.as_str()];
         let (tx, ty) = pos[e.to.as_str()];
@@ -178,7 +209,11 @@ pub fn plan_graph(plan: &Plan, highlight: Option<&str>) -> String {
             _ => GREEN,
         };
         let on = highlight.is_some_and(|h| h == e.from || h == e.to);
-        let op = if highlight.is_none() || on { "1" } else { "0.35" };
+        let op = if highlight.is_none() || on {
+            "1"
+        } else {
+            "0.35"
+        };
         let _ = writeln!(s, "<path d=\"M{x1:.1} {y1:.1} C{mx:.1} {y1:.1} {mx:.1} {y2:.1} {x2:.1} {y2:.1}\" fill=\"none\" stroke=\"{col}\" stroke-width=\"{}\" opacity=\"{op}\" marker-end=\"url(#a)\"{}/>", if on { 2.5 } else { 1.5 }, if e.on == "unknown" { " stroke-dasharray=\"5 4\"" } else { "" });
         let ly = (y1 + y2) / 2.0 - 4.0;
         let _ = writeln!(s, "<text x=\"{mx:.1}\" y=\"{ly:.1}\" font-size=\"11\" fill=\"{col}\" text-anchor=\"middle\" opacity=\"{op}\" paint-order=\"stroke\" stroke=\"{PAPER}\" stroke-width=\"4\">{}</text>", esc(&e.on));
@@ -186,11 +221,25 @@ pub fn plan_graph(plan: &Plan, highlight: Option<&str>) -> String {
     for n in &plan.nodes {
         let (x, y) = pos[n.id.as_str()];
         let hot = highlight == Some(n.id.as_str());
-        let op = if highlight.is_none() || hot { "1" } else { "0.55" };
-        let (fill, stroke, sw) = if hot { (BRAND_SOFT, BRAND, 3) } else { ("#ffffff", "#cbd5e1", 1) };
+        let op = if highlight.is_none() || hot {
+            "1"
+        } else {
+            "0.55"
+        };
+        let (fill, stroke, sw) = if hot {
+            (BRAND_SOFT, BRAND, 3)
+        } else {
+            ("#ffffff", "#cbd5e1", 1)
+        };
         let _ = writeln!(s, "<g opacity=\"{op}\"><rect x=\"{x:.1}\" y=\"{y:.1}\" width=\"{bw}\" height=\"{bh}\" rx=\"10\" fill=\"{fill}\" stroke=\"{stroke}\" stroke-width=\"{sw}\"/>");
         let _ = writeln!(s, "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"14\" font-weight=\"700\" fill=\"{INK}\">{}</text>", x + 12.0, y + 23.0, esc(&n.id));
-        let _ = writeln!(s, "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"12\" fill=\"{MUTED}\">{}</text></g>", x + 12.0, y + 42.0, esc(n.spec.kind()));
+        let _ = writeln!(
+            s,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"12\" fill=\"{MUTED}\">{}</text></g>",
+            x + 12.0,
+            y + 42.0,
+            esc(n.spec.kind())
+        );
     }
     s.push_str("</svg>\n");
     s
@@ -265,11 +314,17 @@ pub fn hero() -> String {
     phone(&mut s, 70.0, 230.0);
     pulse(&mut s, 150.0, 290.0, 300.0, 170.0);
     question(&mut s, 470.0, 290.0);
-    path(&mut s, "M492 290 C540 290 540 170 600 170 M492 290 H600 M492 290 C540 290 540 410 600 410");
+    path(
+        &mut s,
+        "M492 290 C540 290 540 170 600 170 M492 290 H600 M492 290 C540 290 540 410 600 410",
+    );
     for (i, y) in [150.0, 270.0, 390.0].iter().enumerate() {
         person(&mut s, 630.0, *y, if i == 1 { MUTED } else { INK });
     }
-    path(&mut s, "M672 190 C720 190 720 290 760 290 M672 310 H760 M672 430 C720 430 720 290 760 290");
+    path(
+        &mut s,
+        "M672 190 C720 190 720 290 760 290 M672 310 H760 M672 430 C720 430 720 290 760 290",
+    );
     for (i, y) in [200.0, 290.0, 380.0].iter().enumerate() {
         let _ = writeln!(s, "<rect x=\"770\" y=\"{}\" width=\"64\" height=\"44\" rx=\"8\" fill=\"#fff\" stroke=\"{VIOLET}\" stroke-width=\"3\"/>", y - 22.0);
         if i < 2 {
@@ -294,7 +349,10 @@ pub fn motif(name: &str) -> Result<String, String> {
             phone(&mut s, 40.0, 140.0);
             pulse(&mut s, 112.0, 196.0, 140.0, 80.0);
             hourglass(&mut s, 270.0, 166.0);
-            path(&mut s, "M316 196 C360 196 360 110 400 110 M316 196 C360 196 360 290 400 290");
+            path(
+                &mut s,
+                "M316 196 C360 196 360 110 400 110 M316 196 C360 196 360 290 400 290",
+            );
             let _ = writeln!(s, "<rect x=\"410\" y=\"80\" width=\"70\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><path d=\"M410 84 l35 26 l35 -26\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"3\"/>");
             sealed(&mut s, 410.0, 250.0);
             person(&mut s, 560.0, 96.0, INK);
@@ -313,7 +371,12 @@ pub fn motif(name: &str) -> Result<String, String> {
             phone(&mut s, 60.0, 140.0);
             for (i, hgt) in [14.0, 26.0, 38.0, 50.0].iter().enumerate() {
                 let x = 150.0 + i as f64 * 14.0;
-                let _ = writeln!(s, "<rect x=\"{x}\" y=\"{}\" width=\"9\" height=\"{hgt}\" rx=\"2\" fill=\"{}\"/>", 240.0 - hgt, if i < 1 { MUTED } else { "#cbd5e1" });
+                let _ = writeln!(
+                    s,
+                    "<rect x=\"{x}\" y=\"{}\" width=\"9\" height=\"{hgt}\" rx=\"2\" fill=\"{}\"/>",
+                    240.0 - hgt,
+                    if i < 1 { MUTED } else { "#cbd5e1" }
+                );
             }
             let _ = writeln!(s, "<path d=\"M146 186 l60 60 M206 186 l-60 60\" stroke=\"{RED}\" stroke-width=\"4\" stroke-linecap=\"round\"/>");
             question(&mut s, 320.0, 200.0);
@@ -345,10 +408,17 @@ pub fn motif(name: &str) -> Result<String, String> {
             server(&mut s, 70.0, 100.0, "ok");
             server(&mut s, 70.0, 230.0, "ok");
             server(&mut s, 250.0, 165.0, "hold");
-            path(&mut s, "M182 134 C220 134 220 199 248 199 M182 264 C220 264 220 230 248 230");
+            path(
+                &mut s,
+                "M182 134 C220 134 220 199 248 199 M182 264 C220 264 220 230 248 230",
+            );
             let _ = writeln!(s, "<rect x=\"400\" y=\"120\" width=\"200\" height=\"150\" rx=\"10\" fill=\"{INK}\"/><text x=\"416\" y=\"152\" font-size=\"14\" fill=\"#93c5fd\" font-family=\"monospace\">$ grand-finale</text><text x=\"416\" y=\"176\" font-size=\"14\" fill=\"#e2e8f0\" font-family=\"monospace\">  check</text><text x=\"416\" y=\"206\" font-size=\"14\" fill=\"#86efac\" font-family=\"monospace\">ok  15/15</text>");
         }
-        other => return Err(format!("no illustration for motif '{other}' (xtask/src/svg.rs)")),
+        other => {
+            return Err(format!(
+                "no illustration for motif '{other}' (xtask/src/svg.rs)"
+            ))
+        }
     }
     s.push_str("</svg>\n");
     Ok(s)
@@ -358,8 +428,15 @@ pub fn motif(name: &str) -> Result<String, String> {
 pub fn card(kicker: &str, title: &str, sub: &str, lang: &str) -> String {
     let mut s = open(1200, 630, title);
     let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
-    let _ = writeln!(s, "<rect x=\"72\" y=\"72\" width=\"64\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>");
-    let _ = writeln!(s, "<text x=\"72\" y=\"128\" font-size=\"30\" fill=\"#93c5fd\" font-weight=\"700\">{}</text>", esc(kicker));
+    let _ = writeln!(
+        s,
+        "<rect x=\"72\" y=\"72\" width=\"64\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>"
+    );
+    let _ = writeln!(
+        s,
+        "<text x=\"72\" y=\"128\" font-size=\"30\" fill=\"#93c5fd\" font-weight=\"700\">{}</text>",
+        esc(kicker)
+    );
     let mut y = 210.0;
     for l in wrap(title, 30, 3) {
         let _ = writeln!(s, "<text x=\"72\" y=\"{y}\" font-size=\"60\" font-weight=\"800\" fill=\"#ffffff\">{}</text>", esc(&l));
@@ -367,12 +444,20 @@ pub fn card(kicker: &str, title: &str, sub: &str, lang: &str) -> String {
     }
     y += 12.0;
     for l in wrap(sub, 62, 3) {
-        let _ = writeln!(s, "<text x=\"72\" y=\"{y}\" font-size=\"28\" fill=\"#cbd5e1\">{}</text>", esc(&l));
+        let _ = writeln!(
+            s,
+            "<text x=\"72\" y=\"{y}\" font-size=\"28\" fill=\"#cbd5e1\">{}</text>",
+            esc(&l)
+        );
         y += 40.0;
     }
     // The motif: a pulse that breaks, then a pre-agreed dashed path.
     let _ = writeln!(s, "<path d=\"M72 570 h40 l8 -22 l10 40 l8 -18 h40\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190 570 h120\" stroke=\"#60a5fa\" stroke-width=\"4\" stroke-dasharray=\"10 8\" stroke-linecap=\"round\"/>");
-    let site = if lang == "cs" { "korczis.github.io/grand-finale" } else { "korczis.github.io/grand-finale/en" };
+    let site = if lang == "cs" {
+        "korczis.github.io/grand-finale"
+    } else {
+        "korczis.github.io/grand-finale/en"
+    };
     let _ = writeln!(s, "<text x=\"1128\" y=\"582\" font-size=\"24\" fill=\"#93c5fd\" text-anchor=\"end\">{site}</text>");
     s.push_str("</svg>\n");
     s

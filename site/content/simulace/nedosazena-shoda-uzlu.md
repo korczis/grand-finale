@@ -29,7 +29,7 @@ path = "simulace/"
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
-status = "simulation"
+status = "simulated"
 title = "Shoda uzlů na stejném stavu"
 
 [extra.sim]

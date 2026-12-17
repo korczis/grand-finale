@@ -50,8 +50,8 @@ limits = "One action per path; public publication is not modeled."
 og_alt = "Separate conditions per effect"
 og_image = "social/en/feature-separate-effect-conditions.png"
 path = "en/features/separate-effect-conditions/"
-status = "design"
-status_label = "design"
+status = "proposed"
+status_label = "proposed"
 title_tag = "Separate conditions per effect · Grand Finale"
 
 [[extra.audiences]]
@@ -87,7 +87,7 @@ title = "A safe path to an effect (S1 and R1)"
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
 path = "en/rules/node-agreement/"
-status = "simulation"
+status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.use_cases]]

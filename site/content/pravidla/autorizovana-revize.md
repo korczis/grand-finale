@@ -44,7 +44,7 @@ path = "pravidla/"
 description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
 id = "encrypted-bundle"
 path = "funkce/sifrovany-balik/"
-status = "design"
+status = "proposed"
 title = "Předání šifrovaného balíku"
 
 [[extra.features]]

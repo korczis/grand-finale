@@ -298,18 +298,32 @@ impl Registry {
     }
 
     fn ui(&self, lang: &str, key: &str) -> String {
-        self.site.ui.get(lang).get(key).cloned().unwrap_or_else(|| format!("[[missing ui.{key}]]"))
+        self.site
+            .ui
+            .get(lang)
+            .get(key)
+            .cloned()
+            .unwrap_or_else(|| format!("[[missing ui.{key}]]"))
     }
 
     fn label(&self, rule: &str, lang: &str) -> Option<String> {
-        let exact = self.labels.iter().find(|l| l.matching.is_none() && l.id == rule);
+        let exact = self
+            .labels
+            .iter()
+            .find(|l| l.matching.is_none() && l.id == rule);
         let prefix = || {
             self.labels
                 .iter()
                 .filter(|l| l.matching.as_deref() == Some("prefix") && rule.starts_with(&l.id))
                 .max_by_key(|l| l.id.len())
         };
-        exact.or_else(prefix).map(|l| if lang == "cs" { l.cs.clone() } else { l.en.clone() })
+        exact.or_else(prefix).map(|l| {
+            if lang == "cs" {
+                l.cs.clone()
+            } else {
+                l.en.clone()
+            }
+        })
     }
 
     /// The registry rule that explains an engine rule id: an exact entry, else a prefix entry
@@ -320,7 +334,9 @@ impl Registry {
             .find(|r| r.engine_rules.iter().any(|e| e == engine_rule))
             .or_else(|| {
                 self.rules.iter().find(|r| {
-                    r.engine_rules.iter().any(|e| e.ends_with('.') && engine_rule.starts_with(e.as_str()))
+                    r.engine_rules
+                        .iter()
+                        .any(|e| e.ends_with('.') && engine_rule.starts_with(e.as_str()))
                 })
             })
     }
@@ -427,7 +443,10 @@ fn route(kind: Kind, lang: &str, slug: Option<&str>) -> String {
 /// The content file a route renders from: a section's `_index`, else a page file named by the
 /// route's last segment; English files carry `.en` and drop the `en/` prefix.
 fn content_file(kind: Kind, path: &str, lang: &str) -> String {
-    let rel = path.strip_prefix("en/").unwrap_or(path).trim_end_matches('/');
+    let rel = path
+        .strip_prefix("en/")
+        .unwrap_or(path)
+        .trim_end_matches('/');
     let suffix = if lang == "cs" { "" } else { ".en" };
     let is_section = matches!(
         kind,
@@ -513,7 +532,10 @@ fn offset(sim: &Sim, at: &str) -> String {
 
 fn node_kind<'a>(plan: &'a Plan, node: Option<&str>) -> Option<&'a str> {
     let id = node?;
-    plan.nodes.iter().find(|n| n.id == id).map(|n| n.spec.kind())
+    plan.nodes
+        .iter()
+        .find(|n| n.id == id)
+        .map(|n| n.spec.kind())
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -636,11 +658,17 @@ impl Page {
             self.title.clone()
         };
         extra.insert("title_tag".into(), json!(tag));
-        let crumbs: Vec<Value> =
-            self.crumbs.iter().map(|(l, p)| json!({"label": l, "path": p})).collect();
+        let crumbs: Vec<Value> = self
+            .crumbs
+            .iter()
+            .map(|(l, p)| json!({"label": l, "path": p}))
+            .collect();
         extra.insert("crumbs".into(), json!(crumbs));
         let (card, card_alt) = self.social.clone().unwrap_or_else(|| {
-            (format!("social/{}/home.png", self.lang), reg.ui(&self.lang, "og_alt"))
+            (
+                format!("social/{}/home.png", self.lang),
+                reg.ui(&self.lang, "og_alt"),
+            )
         });
         extra.insert("og_image".into(), json!(card));
         extra.insert("og_alt".into(), json!(card_alt));
@@ -675,7 +703,10 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
         let label = match reg.label(&e.rule, lang) {
             Some(l) => l,
             None => {
-                missing.push(format!("registry/trace.toml: no label for rule '{}' ({sim_id})", e.rule));
+                missing.push(format!(
+                    "registry/trace.toml: no label for rule '{}' ({sim_id})",
+                    e.rule
+                ));
                 e.rule.clone()
             }
         };
@@ -684,7 +715,9 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
                    "path": route(Kind::Rule, lang, Some(slug(lang, &r.slug_cs, &r.slug_en)))})
         });
         let kind = node_kind(&sim.plan, e.node.as_deref()).unwrap_or("schedule");
-        let next = events[i + 1..].iter().find(|n| n.at != e.at || n.cycle != e.cycle);
+        let next = events[i + 1..]
+            .iter()
+            .find(|n| n.at != e.at || n.cycle != e.cycle);
         let waiting = match next {
             Some(n) => format!(
                 "{} ({})",
@@ -694,7 +727,10 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
             None => reg.ui(lang, &format!("state_{}", sim.trace.status.state)),
         };
         let terminal = next.is_none()
-            && matches!(sim.trace.status.state.as_str(), "effected" | "paused" | "invalid");
+            && matches!(
+                sim.trace.status.state.as_str(),
+                "effected" | "paused" | "invalid"
+            );
         let intervene = if terminal {
             reg.ui(lang, &format!("intervene_after_{}", sim.trace.status.state))
         } else {
@@ -759,7 +795,15 @@ fn crumb_home(reg: &Registry, lang: &str) -> (String, String) {
 }
 
 fn crumb_section(reg: &Registry, lang: &str, kind: Kind, key: &str) -> (String, String) {
-    (reg.site.sections.get(lang).get(key).cloned().unwrap_or_default(), route(kind, lang, None))
+    (
+        reg.site
+            .sections
+            .get(lang)
+            .get(key)
+            .cloned()
+            .unwrap_or_default(),
+        route(kind, lang, None),
+    )
 }
 
 fn social(kind: &str, id: &str, lang: &str, alt: String) -> Option<(String, String)> {
@@ -772,38 +816,74 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
     // Inverse relations, derived once.
     let mut uc_audiences: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
     for a in &reg.audiences {
-        uc_audiences.entry(a.use_case.as_str()).or_default().push(&a.id);
+        uc_audiences
+            .entry(a.use_case.as_str())
+            .or_default()
+            .push(&a.id);
         for u in &a.also {
             uc_audiences.entry(u.as_str()).or_default().push(&a.id);
         }
     }
     let feature_use_cases = |f: &str| -> Vec<&str> {
-        reg.use_cases.iter().filter(|u| u.features.iter().any(|x| x == f)).map(|u| u.id.as_str()).collect()
+        reg.use_cases
+            .iter()
+            .filter(|u| u.features.iter().any(|x| x == f))
+            .map(|u| u.id.as_str())
+            .collect()
     };
     let feature_audiences = |f: &str| -> Vec<&str> {
-        reg.audiences.iter().filter(|a| a.features.iter().any(|x| x == f)).map(|a| a.id.as_str()).collect()
+        reg.audiences
+            .iter()
+            .filter(|a| a.features.iter().any(|x| x == f))
+            .map(|a| a.id.as_str())
+            .collect()
     };
     let rule_use_cases = |r: &str| -> Vec<&str> {
-        reg.use_cases.iter().filter(|u| u.rules.iter().any(|x| x == r)).map(|u| u.id.as_str()).collect()
+        reg.use_cases
+            .iter()
+            .filter(|u| u.rules.iter().any(|x| x == r))
+            .map(|u| u.id.as_str())
+            .collect()
     };
     let rule_features = |r: &str| -> Vec<&str> {
-        reg.features.iter().filter(|f| f.rules.iter().any(|x| x == r)).map(|f| f.id.as_str()).collect()
+        reg.features
+            .iter()
+            .filter(|f| f.rules.iter().any(|x| x == r))
+            .map(|f| f.id.as_str())
+            .collect()
     };
     let rule_audiences = |r: &str| -> Vec<&str> {
-        reg.audiences.iter().filter(|a| a.rules.iter().any(|x| x == r)).map(|a| a.id.as_str()).collect()
+        reg.audiences
+            .iter()
+            .filter(|a| a.rules.iter().any(|x| x == r))
+            .map(|a| a.id.as_str())
+            .collect()
     };
 
     for lang in LANGS {
         let ui = |k: &str| reg.ui(lang, k);
-        let sec = |k: &str| reg.site.sections.get(lang).get(k).cloned().unwrap_or_default();
+        let sec = |k: &str| {
+            reg.site
+                .sections
+                .get(lang)
+                .get(k)
+                .cloned()
+                .unwrap_or_default()
+        };
         let home = crumb_home(reg, lang);
 
         // Home.
         let h = reg.site.home.get(lang);
         let reference = "silent-release";
         let timeline: Vec<Value> = {
-            let wanted = ["challenge.issued", "window.elapsed_healthy", "attestation.escalated",
-                          "quorum.met", "coordination.agreed", "effect.simulated_release"];
+            let wanted = [
+                "challenge.issued",
+                "window.elapsed_healthy",
+                "attestation.escalated",
+                "quorum.met",
+                "coordination.agreed",
+                "effect.simulated_release",
+            ];
             steps(ctx, reference, lang)
                 .into_iter()
                 .filter(|s| wanted.contains(&s["engine_rule"].as_str().unwrap_or("")))
@@ -823,11 +903,28 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("kind".into(), json!("home"));
         extra.insert("h1".into(), json!(h.h1));
         extra.insert("lead".into(), json!(h.lead));
-        extra.insert("cta_primary".into(), json!({"label": h.cta_primary, "path": route(Kind::Audiences, lang, None)}));
-        extra.insert("cta_secondary".into(), json!({"label": h.cta_secondary, "path": route(Kind::Simulate, lang, None)}));
+        extra.insert(
+            "cta_primary".into(),
+            json!({"label": h.cta_primary, "path": route(Kind::Audiences, lang, None)}),
+        );
+        extra.insert(
+            "cta_secondary".into(),
+            json!({"label": h.cta_secondary, "path": route(Kind::Simulate, lang, None)}),
+        );
         extra.insert("timeline_title".into(), json!(h.timeline_title));
         extra.insert("timeline".into(), json!(timeline));
-        extra.insert("timeline_sim".into(), json!(route(Kind::Simulation, lang, Some(slug(lang, "predani-digitalniho-archivu", "digital-archive-handover")))));
+        extra.insert(
+            "timeline_sim".into(),
+            json!(route(
+                Kind::Simulation,
+                lang,
+                Some(slug(
+                    lang,
+                    "predani-digitalniho-archivu",
+                    "digital-archive-handover"
+                ))
+            )),
+        );
         extra.insert("audiences_title".into(), json!(h.audiences_title));
         extra.insert("audiences".into(), json!(audiences));
         extra.insert("status_note".into(), json!(h.status_note));
@@ -835,23 +932,43 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("hero".into(), json!("gen/hero.svg"));
         extra.insert("hero_alt".into(), json!(ui("hero_alt")));
         let sections: Vec<Value> = [
-            (Kind::How, "how"), (Kind::UseCases, "use_cases"), (Kind::Features, "features"),
-            (Kind::Rules, "rules"), (Kind::Simulate, "simulate"), (Kind::Architecture, "architecture"),
+            (Kind::How, "how"),
+            (Kind::UseCases, "use_cases"),
+            (Kind::Features, "features"),
+            (Kind::Rules, "rules"),
+            (Kind::Simulate, "simulate"),
+            (Kind::Architecture, "architecture"),
             (Kind::Faq, "faq"),
         ]
         .iter()
         .map(|(k, key)| {
-            let title = if *key == "how" { reg.site.how.get(lang).title.clone() } else { sec(key) };
-            let desc = if *key == "how" { reg.site.how.get(lang).description.clone() } else { sec(&format!("{key}_desc")) };
+            let title = if *key == "how" {
+                reg.site.how.get(lang).title.clone()
+            } else {
+                sec(key)
+            };
+            let desc = if *key == "how" {
+                reg.site.how.get(lang).description.clone()
+            } else {
+                sec(&format!("{key}_desc"))
+            };
             json!({"title": title, "description": desc, "path": route(*k, lang, None)})
         })
         .collect();
         extra.insert("sections".into(), json!(sections));
         pages.push(Page {
-            kind: Kind::Home, lang: lang.into(), path: route(Kind::Home, lang, None),
-            alt: route(Kind::Home, other(lang), None), title: h.title.clone(),
-            description: h.description.clone(), template: "gf/home.html", weight: None,
-            crumbs: vec![], social: social("page", "home", lang, ui("og_alt")), extra, body: String::new(),
+            kind: Kind::Home,
+            lang: lang.into(),
+            path: route(Kind::Home, lang, None),
+            alt: route(Kind::Home, other(lang), None),
+            title: h.title.clone(),
+            description: h.description.clone(),
+            template: "gf/home.html",
+            weight: None,
+            crumbs: vec![],
+            social: social("page", "home", lang, ui("og_alt")),
+            extra,
+            body: String::new(),
         });
 
         // How it works.
@@ -873,14 +990,28 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("graph".into(), json!("gen/plan.svg"));
         extra.insert("timeline".into(), json!(steps(ctx, reference, lang)));
         extra.insert("sim".into(), sim_summary(ctx, reference, lang));
-        extra.insert("model_path".into(), json!(route(Kind::ArchPage, lang, Some(slug(lang, "model-planu", "plan-model")))));
+        extra.insert(
+            "model_path".into(),
+            json!(route(
+                Kind::ArchPage,
+                lang,
+                Some(slug(lang, "model-planu", "plan-model"))
+            )),
+        );
         extra.insert("rules_path".into(), json!(route(Kind::Rules, lang, None)));
         pages.push(Page {
-            kind: Kind::How, lang: lang.into(), path: route(Kind::How, lang, None),
-            alt: route(Kind::How, other(lang), None), title: hw.title.clone(),
-            description: hw.description.clone(), template: "gf/how.html", weight: Some(1),
-            crumbs: vec![home.clone()], social: social("page", "how", lang, hw.title.clone()),
-            extra, body: String::new(),
+            kind: Kind::How,
+            lang: lang.into(),
+            path: route(Kind::How, lang, None),
+            alt: route(Kind::How, other(lang), None),
+            title: hw.title.clone(),
+            description: hw.description.clone(),
+            template: "gf/how.html",
+            weight: Some(1),
+            crumbs: vec![home.clone()],
+            social: social("page", "how", lang, hw.title.clone()),
+            extra,
+            body: String::new(),
         });
 
         // Audiences.
@@ -897,31 +1028,83 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("helps".into(), json!(t.helps));
             extra.insert("steps".into(), json!(t.steps));
             extra.insert("decision".into(), json!(t.decision));
-            extra.insert("consequences".into(), json!([
-                {"key": "confirm", "label": ui("after_confirm"), "text": t.on_confirm},
-                {"key": "unknown", "label": ui("when_unknown"), "text": t.on_unknown},
-                {"key": "effect", "label": ui("when_effect"), "text": t.on_effect},
-            ]));
-            extra.insert("cta".into(), json!({"label": t.cta,
-                "path": route(Kind::Simulation, lang, Some(slug(lang, &uc.slug_cs, &uc.slug_en)))}));
+            extra.insert(
+                "consequences".into(),
+                json!([
+                    {"key": "confirm", "label": ui("after_confirm"), "text": t.on_confirm},
+                    {"key": "unknown", "label": ui("when_unknown"), "text": t.on_unknown},
+                    {"key": "effect", "label": ui("when_effect"), "text": t.on_effect},
+                ]),
+            );
+            extra.insert(
+                "cta".into(),
+                json!({"label": t.cta,
+                "path": route(Kind::Simulation, lang, Some(slug(lang, &uc.slug_cs, &uc.slug_en)))}),
+            );
             extra.insert("use_case".into(), ctx.link_use_case(&a.use_case, lang));
-            extra.insert("also".into(), json!(a.also.iter().map(|u| ctx.link_use_case(u, lang)).collect::<Vec<_>>()));
-            extra.insert("rules".into(), json!(a.rules.iter().map(|r| ctx.link_rule(r, lang)).collect::<Vec<_>>()));
-            extra.insert("features".into(), json!(a.features.iter().map(|f| ctx.link_feature(f, lang)).collect::<Vec<_>>()));
-            extra.insert("image".into(), json!(format!("gen/audience-{}.svg", a.motif)));
+            extra.insert(
+                "also".into(),
+                json!(a
+                    .also
+                    .iter()
+                    .map(|u| ctx.link_use_case(u, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "rules".into(),
+                json!(a
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "features".into(),
+                json!(a
+                    .features
+                    .iter()
+                    .map(|f| ctx.link_feature(f, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "image".into(),
+                json!(format!("gen/audience-{}.svg", a.motif)),
+            );
             extra.insert("image_alt".into(), json!(ui(&format!("alt_{}", a.motif))));
-            items.push(json!({"title": t.title, "description": t.description, "path": path,
-                              "image": format!("gen/audience-{}.svg", a.motif)}));
+            items.push(
+                json!({"title": t.title, "description": t.description, "path": path,
+                              "image": format!("gen/audience-{}.svg", a.motif)}),
+            );
             pages.push(Page {
-                kind: Kind::Audience, lang: lang.into(), path,
-                alt: route(Kind::Audience, other(lang), Some(slug(other(lang), &a.slug_cs, &a.slug_en))),
-                title: t.title.clone(), description: t.description.clone(),
-                template: "gf/audience.html", weight: Some(w as i64 + 1),
-                crumbs: vec![home.clone(), crumb_section(reg, lang, Kind::Audiences, "audiences")],
-                social: social("audience", &a.id, lang, t.title.clone()), extra, body: String::new(),
+                kind: Kind::Audience,
+                lang: lang.into(),
+                path,
+                alt: route(
+                    Kind::Audience,
+                    other(lang),
+                    Some(slug(other(lang), &a.slug_cs, &a.slug_en)),
+                ),
+                title: t.title.clone(),
+                description: t.description.clone(),
+                template: "gf/audience.html",
+                weight: Some(w as i64 + 1),
+                crumbs: vec![
+                    home.clone(),
+                    crumb_section(reg, lang, Kind::Audiences, "audiences"),
+                ],
+                social: social("audience", &a.id, lang, t.title.clone()),
+                extra,
+                body: String::new(),
             });
         }
-        pages.push(list_page(reg, lang, Kind::Audiences, "audiences", items, home.clone()));
+        pages.push(list_page(
+            reg,
+            lang,
+            Kind::Audiences,
+            "audiences",
+            items,
+            home.clone(),
+        ));
 
         // Use cases and their simulations.
         let mut items = Vec::new();
@@ -949,23 +1132,60 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("steps".into(), json!(st));
             extra.insert("sim".into(), summary.clone());
             extra.insert("sim_path".into(), json!(sim_path));
-            extra.insert("rules".into(), json!(u.rules.iter().map(|r| ctx.link_rule(r, lang)).collect::<Vec<_>>()));
-            extra.insert("features".into(), json!(u.features.iter().map(|f| ctx.link_feature(f, lang)).collect::<Vec<_>>()));
-            let auds: Vec<Value> = uc_audiences.get(u.id.as_str()).map(|v| v.iter().map(|a| ctx.link_audience(a, lang)).collect()).unwrap_or_default();
+            extra.insert(
+                "rules".into(),
+                json!(u
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "features".into(),
+                json!(u
+                    .features
+                    .iter()
+                    .map(|f| ctx.link_feature(f, lang))
+                    .collect::<Vec<_>>()),
+            );
+            let auds: Vec<Value> = uc_audiences
+                .get(u.id.as_str())
+                .map(|v| v.iter().map(|a| ctx.link_audience(a, lang)).collect())
+                .unwrap_or_default();
             extra.insert("audiences".into(), json!(auds));
-            extra.insert("timeline_alt".into(), json!(format!("{}: {}", ui("timeline"), t.title)));
-            items.push(json!({"title": t.title, "description": t.description, "path": path,
-                              "state": summary["state"], "state_label": summary["state_label"]}));
-            sim_items.push(json!({"title": t.title, "description": t.description, "path": sim_path,
+            extra.insert(
+                "timeline_alt".into(),
+                json!(format!("{}: {}", ui("timeline"), t.title)),
+            );
+            items.push(
+                json!({"title": t.title, "description": t.description, "path": path,
+                              "state": summary["state"], "state_label": summary["state_label"]}),
+            );
+            sim_items.push(
+                json!({"title": t.title, "description": t.description, "path": sim_path,
                                   "scenario": u.scenario, "state": summary["state"],
-                                  "state_label": summary["state_label"]}));
+                                  "state_label": summary["state_label"]}),
+            );
             pages.push(Page {
-                kind: Kind::UseCase, lang: lang.into(), path: path.clone(),
-                alt: route(Kind::UseCase, other(lang), Some(slug(other(lang), &u.slug_cs, &u.slug_en))),
-                title: t.title.clone(), description: t.description.clone(),
-                template: "gf/use_case.html", weight: Some(w as i64 + 1),
-                crumbs: vec![home.clone(), crumb_section(reg, lang, Kind::UseCases, "use_cases")],
-                social: social("use-case", &u.id, lang, t.title.clone()), extra, body: String::new(),
+                kind: Kind::UseCase,
+                lang: lang.into(),
+                path: path.clone(),
+                alt: route(
+                    Kind::UseCase,
+                    other(lang),
+                    Some(slug(other(lang), &u.slug_cs, &u.slug_en)),
+                ),
+                title: t.title.clone(),
+                description: t.description.clone(),
+                template: "gf/use_case.html",
+                weight: Some(w as i64 + 1),
+                crumbs: vec![
+                    home.clone(),
+                    crumb_section(reg, lang, Kind::UseCases, "use_cases"),
+                ],
+                social: social("use-case", &u.id, lang, t.title.clone()),
+                extra,
+                body: String::new(),
             });
             // Simulation of the same use case.
             let mut extra = Map::new();
@@ -974,21 +1194,58 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("use_case".into(), ctx.link_use_case(&u.id, lang));
             extra.insert("steps".into(), json!(st));
             extra.insert("sim".into(), summary);
-            extra.insert("rules".into(), json!(u.rules.iter().map(|r| ctx.link_rule(r, lang)).collect::<Vec<_>>()));
-            extra.insert("timeline_alt".into(), json!(format!("{}: {}", ui("timeline"), t.title)));
+            extra.insert(
+                "rules".into(),
+                json!(u
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "timeline_alt".into(),
+                json!(format!("{}: {}", ui("timeline"), t.title)),
+            );
             let title = format!("{}: {}", sec("simulate"), t.title);
             pages.push(Page {
-                kind: Kind::Simulation, lang: lang.into(), path: sim_path,
-                alt: route(Kind::Simulation, other(lang), Some(slug(other(lang), &u.slug_cs, &u.slug_en))),
-                title, description: t.description.clone(),
-                template: "gf/simulation.html", weight: Some(w as i64 + 1),
-                crumbs: vec![home.clone(), crumb_section(reg, lang, Kind::Simulate, "simulate")],
-                social: social("use-case", &u.id, lang, t.title.clone()), extra, body: String::new(),
+                kind: Kind::Simulation,
+                lang: lang.into(),
+                path: sim_path,
+                alt: route(
+                    Kind::Simulation,
+                    other(lang),
+                    Some(slug(other(lang), &u.slug_cs, &u.slug_en)),
+                ),
+                title,
+                description: t.description.clone(),
+                template: "gf/simulation.html",
+                weight: Some(w as i64 + 1),
+                crumbs: vec![
+                    home.clone(),
+                    crumb_section(reg, lang, Kind::Simulate, "simulate"),
+                ],
+                social: social("use-case", &u.id, lang, t.title.clone()),
+                extra,
+                body: String::new(),
             });
         }
-        pages.push(list_page(reg, lang, Kind::UseCases, "use_cases", items, home.clone()));
+        pages.push(list_page(
+            reg,
+            lang,
+            Kind::UseCases,
+            "use_cases",
+            items,
+            home.clone(),
+        ));
         {
-            let mut p = list_page(reg, lang, Kind::Simulate, "simulate", sim_items, home.clone());
+            let mut p = list_page(
+                reg,
+                lang,
+                Kind::Simulate,
+                "simulate",
+                sim_items,
+                home.clone(),
+            );
             p.template = "gf/simulate.html";
             p.extra.insert("plan".into(), json!("sim/plan.json"));
             p.extra.insert("wasm".into(), json!("wasm/gf_wasm.wasm"));
@@ -999,36 +1256,97 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         let mut items = Vec::new();
         for (w, f) in reg.features.iter().enumerate() {
             let t = f.get(lang);
-            let path = route(Kind::Feature, lang, Some(slug(lang, &f.slug_cs, &f.slug_en)));
+            let path = route(
+                Kind::Feature,
+                lang,
+                Some(slug(lang, &f.slug_cs, &f.slug_en)),
+            );
             let config = ctx.sims[reference].plan_json.pointer(&f.config).cloned();
-            let highlight = f.config.strip_prefix("/nodes/").and_then(|r| r.split('/').next())
+            let highlight = f
+                .config
+                .strip_prefix("/nodes/")
+                .and_then(|r| r.split('/').next())
                 .and_then(|i| i.parse::<usize>().ok())
                 .and_then(|i| ctx.sims[reference].plan.nodes.get(i).map(|n| n.id.clone()));
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("feature"));
             extra.insert("id".into(), json!(f.id));
             extra.insert("status".into(), json!(f.status));
-            extra.insert("status_label".into(), json!(status_label(reg, lang, &f.status)));
+            extra.insert(
+                "status_label".into(),
+                json!(status_label(reg, lang, &f.status)),
+            );
             extra.insert("limits".into(), json!(t.limits));
             extra.insert("config_pointer".into(), json!(f.config));
-            extra.insert("config".into(), json!(config.map(|c| json_pretty(&c)).unwrap_or_default()));
-            extra.insert("graph".into(), json!(match &highlight { Some(n) => format!("gen/plan-{n}.svg"), None => "gen/plan.svg".into() }));
-            extra.insert("rules".into(), json!(f.rules.iter().map(|r| ctx.link_rule(r, lang)).collect::<Vec<_>>()));
-            extra.insert("use_cases".into(), json!(feature_use_cases(&f.id).iter().map(|u| ctx.link_use_case(u, lang)).collect::<Vec<_>>()));
-            extra.insert("audiences".into(), json!(feature_audiences(&f.id).iter().map(|a| ctx.link_audience(a, lang)).collect::<Vec<_>>()));
-            extra.insert("graph_alt".into(), json!(format!("{}: {}", ui("graph_alt"), t.title)));
+            extra.insert(
+                "config".into(),
+                json!(config.map(|c| json_pretty(&c)).unwrap_or_default()),
+            );
+            extra.insert(
+                "graph".into(),
+                json!(match &highlight {
+                    Some(n) => format!("gen/plan-{n}.svg"),
+                    None => "gen/plan.svg".into(),
+                }),
+            );
+            extra.insert(
+                "rules".into(),
+                json!(f
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "use_cases".into(),
+                json!(feature_use_cases(&f.id)
+                    .iter()
+                    .map(|u| ctx.link_use_case(u, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "audiences".into(),
+                json!(feature_audiences(&f.id)
+                    .iter()
+                    .map(|a| ctx.link_audience(a, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "graph_alt".into(),
+                json!(format!("{}: {}", ui("graph_alt"), t.title)),
+            );
             items.push(json!({"title": t.title, "description": t.description, "path": path,
                               "status": f.status, "status_label": status_label(reg, lang, &f.status)}));
             pages.push(Page {
-                kind: Kind::Feature, lang: lang.into(), path,
-                alt: route(Kind::Feature, other(lang), Some(slug(other(lang), &f.slug_cs, &f.slug_en))),
-                title: t.title.clone(), description: t.description.clone(),
-                template: "gf/feature.html", weight: Some(w as i64 + 1),
-                crumbs: vec![home.clone(), crumb_section(reg, lang, Kind::Features, "features")],
-                social: social("feature", &f.id, lang, t.title.clone()), extra, body: t.body.clone() + "\n",
+                kind: Kind::Feature,
+                lang: lang.into(),
+                path,
+                alt: route(
+                    Kind::Feature,
+                    other(lang),
+                    Some(slug(other(lang), &f.slug_cs, &f.slug_en)),
+                ),
+                title: t.title.clone(),
+                description: t.description.clone(),
+                template: "gf/feature.html",
+                weight: Some(w as i64 + 1),
+                crumbs: vec![
+                    home.clone(),
+                    crumb_section(reg, lang, Kind::Features, "features"),
+                ],
+                social: social("feature", &f.id, lang, t.title.clone()),
+                extra,
+                body: t.body.clone() + "\n",
             });
         }
-        pages.push(list_page(reg, lang, Kind::Features, "features", items, home.clone()));
+        pages.push(list_page(
+            reg,
+            lang,
+            Kind::Features,
+            "features",
+            items,
+            home.clone(),
+        ));
 
         // Rules.
         let mut items = Vec::new();
@@ -1039,10 +1357,16 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut applied = Vec::new();
             for u in &reg.use_cases {
                 let st = steps(ctx, &u.scenario, lang);
-                let hits: Vec<Value> = st.iter().filter(|s| {
-                    let e = s["engine_rule"].as_str().unwrap_or("");
-                    r.engine_rules.iter().any(|x| x == e || (x.ends_with('.') && e.starts_with(x.as_str())))
-                }).map(|s| json!({"n": s["n"], "label": s["label"], "offset": s["offset"]})).collect();
+                let hits: Vec<Value> = st
+                    .iter()
+                    .filter(|s| {
+                        let e = s["engine_rule"].as_str().unwrap_or("");
+                        r.engine_rules
+                            .iter()
+                            .any(|x| x == e || (x.ends_with('.') && e.starts_with(x.as_str())))
+                    })
+                    .map(|s| json!({"n": s["n"], "label": s["label"], "offset": s["offset"]}))
+                    .collect();
                 if !hits.is_empty() {
                     let mut l = ctx.link_use_case(&u.id, lang);
                     l["steps"] = json!(hits);
@@ -1054,91 +1378,207 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("kind".into(), json!("rule"));
             extra.insert("id".into(), json!(r.id));
             extra.insert("status".into(), json!(r.status));
-            extra.insert("status_label".into(), json!(status_label(reg, lang, &r.status)));
-            extra.insert("table".into(), json!([
-                {"key": "trigger", "label": ui("trigger"), "text": t.trigger},
-                {"key": "conditions", "label": ui("conditions"), "text": t.conditions},
-                {"key": "authority", "label": ui("authority"), "text": t.authority},
-                {"key": "deadline", "label": ui("deadline"), "text": t.deadline},
-                {"key": "result", "label": ui("rule_result"), "text": t.result},
-                {"key": "exceptions", "label": ui("exceptions"), "text": t.exceptions},
-            ]));
+            extra.insert(
+                "status_label".into(),
+                json!(status_label(reg, lang, &r.status)),
+            );
+            extra.insert(
+                "table".into(),
+                json!([
+                    {"key": "trigger", "label": ui("trigger"), "text": t.trigger},
+                    {"key": "conditions", "label": ui("conditions"), "text": t.conditions},
+                    {"key": "authority", "label": ui("authority"), "text": t.authority},
+                    {"key": "deadline", "label": ui("deadline"), "text": t.deadline},
+                    {"key": "result", "label": ui("rule_result"), "text": t.result},
+                    {"key": "exceptions", "label": ui("exceptions"), "text": t.exceptions},
+                ]),
+            );
             extra.insert("engine_rules".into(), json!(r.engine_rules));
-            extra.insert("source".into(), json!({"path": r.source, "url": ctx.gh(&r.source)}));
-            extra.insert("tests".into(), json!(r.tests.iter().map(|t| json!({"path": t, "url": ctx.gh(t)})).collect::<Vec<_>>()));
+            extra.insert(
+                "source".into(),
+                json!({"path": r.source, "url": ctx.gh(&r.source)}),
+            );
+            extra.insert(
+                "tests".into(),
+                json!(r
+                    .tests
+                    .iter()
+                    .map(|t| json!({"path": t, "url": ctx.gh(t)}))
+                    .collect::<Vec<_>>()),
+            );
             extra.insert("adr".into(), json!({"id": r.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|a| ctx.gh(&a)).unwrap_or_default()}));
             extra.insert("applied".into(), json!(applied));
-            extra.insert("features".into(), json!(rule_features(&r.id).iter().map(|f| ctx.link_feature(f, lang)).collect::<Vec<_>>()));
-            extra.insert("audiences".into(), json!(rule_audiences(&r.id).iter().map(|a| ctx.link_audience(a, lang)).collect::<Vec<_>>()));
-            extra.insert("use_cases".into(), json!(rule_use_cases(&r.id).iter().map(|u| ctx.link_use_case(u, lang)).collect::<Vec<_>>()));
+            extra.insert(
+                "features".into(),
+                json!(rule_features(&r.id)
+                    .iter()
+                    .map(|f| ctx.link_feature(f, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "audiences".into(),
+                json!(rule_audiences(&r.id)
+                    .iter()
+                    .map(|a| ctx.link_audience(a, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "use_cases".into(),
+                json!(rule_use_cases(&r.id)
+                    .iter()
+                    .map(|u| ctx.link_use_case(u, lang))
+                    .collect::<Vec<_>>()),
+            );
             items.push(json!({"title": t.title, "description": t.description, "path": path,
                               "status": r.status, "status_label": status_label(reg, lang, &r.status)}));
             pages.push(Page {
-                kind: Kind::Rule, lang: lang.into(), path,
-                alt: route(Kind::Rule, other(lang), Some(slug(other(lang), &r.slug_cs, &r.slug_en))),
-                title: t.title.clone(), description: t.description.clone(),
-                template: "gf/rule.html", weight: Some(w as i64 + 1),
+                kind: Kind::Rule,
+                lang: lang.into(),
+                path,
+                alt: route(
+                    Kind::Rule,
+                    other(lang),
+                    Some(slug(other(lang), &r.slug_cs, &r.slug_en)),
+                ),
+                title: t.title.clone(),
+                description: t.description.clone(),
+                template: "gf/rule.html",
+                weight: Some(w as i64 + 1),
                 crumbs: vec![home.clone(), crumb_section(reg, lang, Kind::Rules, "rules")],
-                social: social("rule", &r.id, lang, t.title.clone()), extra, body: String::new(),
+                social: social("rule", &r.id, lang, t.title.clone()),
+                extra,
+                body: String::new(),
             });
         }
-        pages.push(list_page(reg, lang, Kind::Rules, "rules", items, home.clone()));
+        pages.push(list_page(
+            reg,
+            lang,
+            Kind::Rules,
+            "rules",
+            items,
+            home.clone(),
+        ));
 
         // Architecture.
         let mut items = Vec::new();
         for (w, a) in reg.arch.iter().enumerate() {
             let t = a.get(lang);
-            let path = route(Kind::ArchPage, lang, Some(slug(lang, &a.slug_cs, &a.slug_en)));
+            let path = route(
+                Kind::ArchPage,
+                lang,
+                Some(slug(lang, &a.slug_cs, &a.slug_en)),
+            );
             let adr = ctx.adr_file(&a.adr);
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("architecture"));
             extra.insert("id".into(), json!(a.id));
             extra.insert("status".into(), json!(a.status));
-            extra.insert("status_label".into(), json!(status_label(reg, lang, &a.status)));
+            extra.insert(
+                "status_label".into(),
+                json!(status_label(reg, lang, &a.status)),
+            );
             extra.insert("question".into(), json!(t.question));
-            extra.insert("sources".into(), json!(a.sources.iter().map(|s| json!({"path": s, "url": ctx.gh(s)})).collect::<Vec<_>>()));
+            extra.insert(
+                "sources".into(),
+                json!(a
+                    .sources
+                    .iter()
+                    .map(|s| json!({"path": s, "url": ctx.gh(s)}))
+                    .collect::<Vec<_>>()),
+            );
             extra.insert("adr".into(), json!({"id": a.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|x| ctx.gh(&x)).unwrap_or_default()}));
             extra.insert("graph".into(), json!("gen/plan.svg"));
-            extra.insert("graph_alt".into(), json!(format!("{}: {}", ui("graph_alt"), t.title)));
+            extra.insert(
+                "graph_alt".into(),
+                json!(format!("{}: {}", ui("graph_alt"), t.title)),
+            );
             items.push(json!({"title": t.title, "description": t.description, "path": path,
                               "status": a.status, "status_label": status_label(reg, lang, &a.status)}));
             pages.push(Page {
-                kind: Kind::ArchPage, lang: lang.into(), path,
-                alt: route(Kind::ArchPage, other(lang), Some(slug(other(lang), &a.slug_cs, &a.slug_en))),
-                title: t.title.clone(), description: t.description.clone(),
-                template: "gf/architecture.html", weight: Some(w as i64 + 1),
-                crumbs: vec![home.clone(), crumb_section(reg, lang, Kind::Architecture, "architecture")],
-                social: social("architecture", &a.id, lang, t.title.clone()), extra, body: t.body.trim().to_string() + "\n",
+                kind: Kind::ArchPage,
+                lang: lang.into(),
+                path,
+                alt: route(
+                    Kind::ArchPage,
+                    other(lang),
+                    Some(slug(other(lang), &a.slug_cs, &a.slug_en)),
+                ),
+                title: t.title.clone(),
+                description: t.description.clone(),
+                template: "gf/architecture.html",
+                weight: Some(w as i64 + 1),
+                crumbs: vec![
+                    home.clone(),
+                    crumb_section(reg, lang, Kind::Architecture, "architecture"),
+                ],
+                social: social("architecture", &a.id, lang, t.title.clone()),
+                extra,
+                body: t.body.trim().to_string() + "\n",
             });
         }
-        pages.push(list_page(reg, lang, Kind::Architecture, "architecture", items, home.clone()));
+        pages.push(list_page(
+            reg,
+            lang,
+            Kind::Architecture,
+            "architecture",
+            items,
+            home.clone(),
+        ));
 
         // FAQ.
-        let qa: Vec<Value> = reg.site.faq.iter().map(|f| json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a})).collect();
+        let qa: Vec<Value> = reg
+            .site
+            .faq
+            .iter()
+            .map(|f| json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a}))
+            .collect();
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("faq"));
         extra.insert("faq".into(), json!(qa));
         pages.push(Page {
-            kind: Kind::Faq, lang: lang.into(), path: route(Kind::Faq, lang, None),
-            alt: route(Kind::Faq, other(lang), None), title: sec("faq"), description: sec("faq_desc"),
-            template: "gf/faq.html", weight: Some(9), crumbs: vec![home.clone()],
-            social: social("page", "faq", lang, sec("faq")), extra, body: String::new(),
+            kind: Kind::Faq,
+            lang: lang.into(),
+            path: route(Kind::Faq, lang, None),
+            alt: route(Kind::Faq, other(lang), None),
+            title: sec("faq"),
+            description: sec("faq_desc"),
+            template: "gf/faq.html",
+            weight: Some(9),
+            crumbs: vec![home.clone()],
+            social: social("page", "faq", lang, sec("faq")),
+            extra,
+            body: String::new(),
         });
     }
     pages
 }
 
-fn list_page(reg: &Registry, lang: &str, kind: Kind, key: &str, items: Vec<Value>, home: (String, String)) -> Page {
+fn list_page(
+    reg: &Registry,
+    lang: &str,
+    kind: Kind,
+    key: &str,
+    items: Vec<Value>,
+    home: (String, String),
+) -> Page {
     let sec = reg.site.sections.get(lang);
     let title = sec.get(key).cloned().unwrap_or_default();
     let mut extra = Map::new();
     extra.insert("kind".into(), json!(format!("list-{key}")));
     extra.insert("items".into(), json!(items));
     Page {
-        kind, lang: lang.into(), path: route(kind, lang, None), alt: route(kind, other(lang), None),
-        title: title.clone(), description: sec.get(&format!("{key}_desc")).cloned().unwrap_or_default(),
-        template: "gf/list.html", weight: None, crumbs: vec![home],
-        social: social("page", key, lang, title), extra, body: String::new(),
+        kind,
+        lang: lang.into(),
+        path: route(kind, lang, None),
+        alt: route(kind, other(lang), None),
+        title: title.clone(),
+        description: sec.get(&format!("{key}_desc")).cloned().unwrap_or_default(),
+        template: "gf/list.html",
+        weight: None,
+        crumbs: vec![home],
+        social: social("page", key, lang, title),
+        extra,
+        body: String::new(),
     }
 }
 
@@ -1150,11 +1590,49 @@ fn check_registry(ctx: &mut Ctx) {
     let mut probs = Vec::new();
     let mut ids = BTreeSet::new();
     let mut slugs = BTreeSet::new();
-    let all: Vec<(&str, &str, &str, &str)> = reg.audiences.iter().map(|x| ("audience", x.id.as_str(), x.slug_cs.as_str(), x.slug_en.as_str()))
-        .chain(reg.use_cases.iter().map(|x| ("use_case", x.id.as_str(), x.slug_cs.as_str(), x.slug_en.as_str())))
-        .chain(reg.features.iter().map(|x| ("feature", x.id.as_str(), x.slug_cs.as_str(), x.slug_en.as_str())))
-        .chain(reg.rules.iter().map(|x| ("rule", x.id.as_str(), x.slug_cs.as_str(), x.slug_en.as_str())))
-        .chain(reg.arch.iter().map(|x| ("architecture", x.id.as_str(), x.slug_cs.as_str(), x.slug_en.as_str())))
+    let all: Vec<(&str, &str, &str, &str)> = reg
+        .audiences
+        .iter()
+        .map(|x| {
+            (
+                "audience",
+                x.id.as_str(),
+                x.slug_cs.as_str(),
+                x.slug_en.as_str(),
+            )
+        })
+        .chain(reg.use_cases.iter().map(|x| {
+            (
+                "use_case",
+                x.id.as_str(),
+                x.slug_cs.as_str(),
+                x.slug_en.as_str(),
+            )
+        }))
+        .chain(reg.features.iter().map(|x| {
+            (
+                "feature",
+                x.id.as_str(),
+                x.slug_cs.as_str(),
+                x.slug_en.as_str(),
+            )
+        }))
+        .chain(reg.rules.iter().map(|x| {
+            (
+                "rule",
+                x.id.as_str(),
+                x.slug_cs.as_str(),
+                x.slug_en.as_str(),
+            )
+        }))
+        .chain(reg.arch.iter().map(|x| {
+            (
+                "architecture",
+                x.id.as_str(),
+                x.slug_cs.as_str(),
+                x.slug_en.as_str(),
+            )
+        }))
         .collect();
     for (kind, id, cs, en) in &all {
         if !ids.insert((*kind, *id)) {
@@ -1164,68 +1642,141 @@ fn check_registry(ctx: &mut Ctx) {
             if !slugs.insert((*kind, lang, *s)) {
                 probs.push(format!("duplicate {kind} slug '{s}'"));
             }
-            if s.is_empty() || !s.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') {
-                probs.push(format!("{kind} '{id}': slug '{s}' is not lowercase ASCII with hyphens"));
+            if s.is_empty()
+                || !s
+                    .chars()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+            {
+                probs.push(format!(
+                    "{kind} '{id}': slug '{s}' is not lowercase ASCII with hyphens"
+                ));
             }
         }
     }
     let has = |k: &str, id: &str| ids.contains(&(k, id));
     for a in &reg.audiences {
         for u in std::iter::once(&a.use_case).chain(&a.also) {
-            if !has("use_case", u) { probs.push(format!("audience '{}': unknown use case '{u}'", a.id)); }
+            if !has("use_case", u) {
+                probs.push(format!("audience '{}': unknown use case '{u}'", a.id));
+            }
         }
-        for r in &a.rules { if !has("rule", r) { probs.push(format!("audience '{}': unknown rule '{r}'", a.id)); } }
-        for f in &a.features { if !has("feature", f) { probs.push(format!("audience '{}': unknown feature '{f}'", a.id)); } }
+        for r in &a.rules {
+            if !has("rule", r) {
+                probs.push(format!("audience '{}': unknown rule '{r}'", a.id));
+            }
+        }
+        for f in &a.features {
+            if !has("feature", f) {
+                probs.push(format!("audience '{}': unknown feature '{f}'", a.id));
+            }
+        }
         for l in LANGS {
             let n = a.get(l).steps.len();
-            if !(3..=4).contains(&n) { probs.push(format!("audience '{}' ({l}): {n} steps, want 3 to 4", a.id)); }
+            if !(3..=4).contains(&n) {
+                probs.push(format!("audience '{}' ({l}): {n} steps, want 3 to 4", a.id));
+            }
         }
     }
     for u in &reg.use_cases {
-        for r in &u.rules { if !has("rule", r) { probs.push(format!("use case '{}': unknown rule '{r}'", u.id)); } }
-        for f in &u.features { if !has("feature", f) { probs.push(format!("use case '{}': unknown feature '{f}'", u.id)); } }
+        for r in &u.rules {
+            if !has("rule", r) {
+                probs.push(format!("use case '{}': unknown rule '{r}'", u.id));
+            }
+        }
+        for f in &u.features {
+            if !has("feature", f) {
+                probs.push(format!("use case '{}': unknown feature '{f}'", u.id));
+            }
+        }
         if !ctx.exists(&format!("fixtures/scenarios/{}.scenario.json", u.scenario)) {
-            probs.push(format!("use case '{}': no fixture scenario '{}'", u.id, u.scenario));
+            probs.push(format!(
+                "use case '{}': no fixture scenario '{}'",
+                u.id, u.scenario
+            ));
         }
     }
     for f in &reg.features {
-        for r in &f.rules { if !has("rule", r) { probs.push(format!("feature '{}': unknown rule '{r}'", f.id)); } }
+        for r in &f.rules {
+            if !has("rule", r) {
+                probs.push(format!("feature '{}': unknown rule '{r}'", f.id));
+            }
+        }
     }
-    let statuses = ["design", "simulation", "implemented", "verified"];
-    for (k, id, st) in reg.features.iter().map(|x| ("feature", &x.id, &x.status))
+    // The five labels of project.honest-status (`verified` reads "operationally verified").
+    let statuses = [
+        "proposed",
+        "illustrated",
+        "simulated",
+        "implemented",
+        "verified",
+    ];
+    for (k, id, st) in reg
+        .features
+        .iter()
+        .map(|x| ("feature", &x.id, &x.status))
         .chain(reg.rules.iter().map(|x| ("rule", &x.id, &x.status)))
         .chain(reg.arch.iter().map(|x| ("architecture", &x.id, &x.status)))
     {
-        if !statuses.contains(&st.as_str()) { probs.push(format!("{k} '{id}': status '{st}' is not one of {statuses:?}")); }
+        if !statuses.contains(&st.as_str()) {
+            probs.push(format!(
+                "{k} '{id}': status '{st}' is not one of {statuses:?}"
+            ));
+        }
     }
     // Sources, tests and ADRs exist.
-    let engine_src = ["crates/gf-engine/src/eval.rs", "crates/gf-engine/src/policy.rs"]
-        .iter()
-        .filter_map(|p| std::fs::read_to_string(ctx.root.join(p)).ok())
-        .collect::<String>();
+    let engine_src = [
+        "crates/gf-engine/src/eval.rs",
+        "crates/gf-engine/src/policy.rs",
+    ]
+    .iter()
+    .filter_map(|p| std::fs::read_to_string(ctx.root.join(p)).ok())
+    .collect::<String>();
     for r in &reg.rules {
         for p in std::iter::once(&r.source).chain(&r.tests) {
-            if !ctx.exists(p) { probs.push(format!("rule '{}': {p} does not exist", r.id)); }
+            if !ctx.exists(p) {
+                probs.push(format!("rule '{}': {p} does not exist", r.id));
+            }
         }
-        if ctx.adr_file(&r.adr).is_none() { probs.push(format!("rule '{}': no docs/adr/{}-*.md", r.id, r.adr)); }
+        if ctx.adr_file(&r.adr).is_none() {
+            probs.push(format!("rule '{}': no docs/adr/{}-*.md", r.id, r.adr));
+        }
         for e in &r.engine_rules {
-            let in_trace = ctx.sims.values().any(|s| s.trace.events.iter().any(|ev| &ev.rule == e || (e.ends_with('.') && ev.rule.starts_with(e.as_str()))));
-            let in_source = engine_src.contains(&format!("\"{e}")) || engine_src.contains(&format!("\"{}", e.trim_end_matches('.')));
+            let in_trace = ctx.sims.values().any(|s| {
+                s.trace.events.iter().any(|ev| {
+                    &ev.rule == e || (e.ends_with('.') && ev.rule.starts_with(e.as_str()))
+                })
+            });
+            let in_source = engine_src.contains(&format!("\"{e}"))
+                || engine_src.contains(&format!("\"{}", e.trim_end_matches('.')));
             if !in_trace && !in_source {
-                probs.push(format!("rule '{}': engine rule '{e}' appears in no fixture trace and no engine source", r.id));
+                probs.push(format!(
+                    "rule '{}': engine rule '{e}' appears in no fixture trace and no engine source",
+                    r.id
+                ));
             }
         }
     }
     for a in &reg.arch {
-        for p in &a.sources { if !ctx.exists(p) { probs.push(format!("architecture '{}': {p} does not exist", a.id)); } }
-        if ctx.adr_file(&a.adr).is_none() { probs.push(format!("architecture '{}': no docs/adr/{}-*.md", a.id, a.adr)); }
+        for p in &a.sources {
+            if !ctx.exists(p) {
+                probs.push(format!("architecture '{}': {p} does not exist", a.id));
+            }
+        }
+        if ctx.adr_file(&a.adr).is_none() {
+            probs.push(format!(
+                "architecture '{}': no docs/adr/{}-*.md",
+                a.id, a.adr
+            ));
+        }
     }
     // Translations: the same keys in both languages.
     for (what, m) in [("ui", &reg.site.ui), ("sections", &reg.site.sections)] {
         let cs: BTreeSet<_> = m.cs.keys().collect();
         let en: BTreeSet<_> = m.en.keys().collect();
         for k in cs.symmetric_difference(&en) {
-            probs.push(format!("registry/site.toml: {what}.{k} is not translated into both languages"));
+            probs.push(format!(
+                "registry/site.toml: {what}.{k} is not translated into both languages"
+            ));
         }
     }
     for p in probs {
@@ -1243,17 +1794,30 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
     let mut descs = BTreeMap::new();
     for p in pages {
         if !paths.contains(p.alt.as_str()) {
-            probs.push(format!("{}: language counterpart {} is not generated", p.path, p.alt));
+            probs.push(format!(
+                "{}: language counterpart {} is not generated",
+                p.path, p.alt
+            ));
         }
         let n = chars(&p.description);
         if !(DESC_MIN..=DESC_MAX).contains(&n) {
-            probs.push(format!("{}: description is {n} characters, want {DESC_MIN}..{DESC_MAX}", p.path));
+            probs.push(format!(
+                "{}: description is {n} characters, want {DESC_MIN}..{DESC_MAX}",
+                p.path
+            ));
         }
         if chars(&p.title) > TITLE_MAX {
-            probs.push(format!("{}: title is {} characters, want at most {TITLE_MAX}", p.path, chars(&p.title)));
+            probs.push(format!(
+                "{}: title is {} characters, want at most {TITLE_MAX}",
+                p.path,
+                chars(&p.title)
+            ));
         }
         if let Some(prev) = titles.insert(p.title.clone(), p.path.clone()) {
-            probs.push(format!("{} and {prev}: the same title '{}'", p.path, p.title));
+            probs.push(format!(
+                "{} and {prev}: the same title '{}'",
+                p.path, p.title
+            ));
         }
         if let Some(prev) = descs.insert(p.description.clone(), p.path.clone()) {
             if p.kind != Kind::Simulation {
@@ -1270,14 +1834,19 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
             let bare = target.split('#').next().unwrap_or("");
             let page_like = bare.is_empty() || bare.ends_with('/');
             if page_like && !paths.contains(bare) && !bare.starts_with("en/docs/") {
-                probs.push(format!("{file}: link to '{target}' resolves to no generated page"));
+                probs.push(format!(
+                    "{file}: link to '{target}' resolves to no generated page"
+                ));
             }
         }
         if text.contains("[[missing ") {
-            let k: Vec<&str> = text.match_indices("[[missing ").map(|(i, _)| {
-                let r = &text[i + 10..];
-                &r[..r.find("]]").unwrap_or(0)]
-            }).collect();
+            let k: Vec<&str> = text
+                .match_indices("[[missing ")
+                .map(|(i, _)| {
+                    let r = &text[i + 10..];
+                    &r[..r.find("]]").unwrap_or(0)]
+                })
+                .collect();
             probs.push(format!("{file}: missing translation keys {k:?}"));
         }
     }
@@ -1292,38 +1861,65 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
 fn config(reg: &Registry) -> String {
     let mut s = String::new();
     s.push_str("# Generated by `cargo xtask gen` from registry/site.toml; edit the registry, not this file.\n");
-    s.push_str("# Czech at /, English at /en/. scripts/site-build.mjs passes the Pages base URL.\n");
+    s.push_str(
+        "# Czech at /, English at /en/. scripts/site-build.mjs passes the Pages base URL.\n",
+    );
     let base = reg.site.base_url.trim_end_matches('/');
     let esc = |v: &str| toml::Value::String(v.to_string()).to_string();
     s.push_str(&format!("base_url = {}\n", esc(base)));
     s.push_str(&format!("title = {}\n", esc(SITE_NAME)));
-    s.push_str(&format!("description = {}\n", esc(&reg.site.home.cs.description)));
+    s.push_str(&format!(
+        "description = {}\n",
+        esc(&reg.site.home.cs.description)
+    ));
     s.push_str("default_language = \"cs\"\n");
     s.push_str("compile_sass = false\nminify_html = false\ngenerate_feeds = false\n");
     s.push_str("generate_sitemap = true\ngenerate_robots_txt = true\nbuild_search_index = true\n");
     s.push_str("ignored_static = [\"**/README.md\"]\n\n");
     s.push_str("[markdown]\ninsert_anchor_links = \"heading\"\ngithub_alerts = true\nrender_emoji = false\n");
-    s.push_str("external_links_no_referrer = true\nsmart_punctuation = false\nbottom_footnotes = true\n\n");
+    s.push_str(
+        "external_links_no_referrer = true\nsmart_punctuation = false\nbottom_footnotes = true\n\n",
+    );
     s.push_str("[markdown.highlighting]\ntheme = \"github-dark-default\"\nerror_on_missing_language = false\n\n");
     s.push_str("[search]\nindex_format = \"fuse_json\"\ninclude_title = true\ninclude_description = true\n");
     s.push_str("include_path = true\ninclude_content = true\ntruncate_content_length = 400\n\n");
     s.push_str("[link_checker]\ninternal_level = \"error\"\nexternal_level = \"warn\"\n\n");
-    s.push_str(&format!("[extra]\nrepo_url = {}\nbranch = \"main\"\nsite_name = {}\n\n", esc(&reg.site.repo), esc(SITE_NAME)));
+    s.push_str(&format!(
+        "[extra]\nrepo_url = {}\nbranch = \"main\"\nsite_name = {}\n\n",
+        esc(&reg.site.repo),
+        esc(SITE_NAME)
+    ));
     let nav = |lang: &str| -> Vec<(String, String)> {
         let sec = reg.site.sections.get(lang);
         let mut v = vec![("how".to_string(), reg.site.how.get(lang).title.clone())];
-        for k in ["audiences", "use_cases", "features", "rules", "simulate", "architecture", "faq"] {
+        for k in [
+            "audiences",
+            "use_cases",
+            "features",
+            "rules",
+            "simulate",
+            "architecture",
+            "faq",
+        ] {
             v.push((k.to_string(), sec.get(k).cloned().unwrap_or_default()));
         }
         v
     };
     let paths = |lang: &str| -> Vec<(String, String)> {
-        [("home", Kind::Home), ("how", Kind::How), ("audiences", Kind::Audiences), ("use_cases", Kind::UseCases),
-         ("features", Kind::Features), ("rules", Kind::Rules), ("simulate", Kind::Simulate),
-         ("architecture", Kind::Architecture), ("faq", Kind::Faq)]
-            .iter()
-            .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
-            .collect()
+        [
+            ("home", Kind::Home),
+            ("how", Kind::How),
+            ("audiences", Kind::Audiences),
+            ("use_cases", Kind::UseCases),
+            ("features", Kind::Features),
+            ("rules", Kind::Rules),
+            ("simulate", Kind::Simulate),
+            ("architecture", Kind::Architecture),
+            ("faq", Kind::Faq),
+        ]
+        .iter()
+        .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
+        .collect()
     };
     for lang in LANGS {
         if lang == "cs" {
@@ -1331,9 +1927,14 @@ fn config(reg: &Registry) -> String {
         } else {
             s.push_str("[languages.en]\n");
             s.push_str(&format!("title = {}\n", esc(SITE_NAME)));
-            s.push_str(&format!("description = {}\n", esc(&reg.site.home.en.description)));
+            s.push_str(&format!(
+                "description = {}\n",
+                esc(&reg.site.home.en.description)
+            ));
             s.push_str("generate_feeds = false\nbuild_search_index = true\n\n");
-            s.push_str("[languages.en.search]\nindex_format = \"fuse_json\"\ninclude_title = true\n");
+            s.push_str(
+                "[languages.en.search]\nindex_format = \"fuse_json\"\ninclude_title = true\n",
+            );
             s.push_str("include_description = true\ninclude_path = true\ninclude_content = true\n");
             s.push_str("truncate_content_length = 400\n\n");
             s.push_str("[languages.en.translations]\n");
@@ -1348,7 +1949,10 @@ fn config(reg: &Registry) -> String {
         for (k, v) in paths(lang) {
             all.insert(k, v);
         }
-        all.insert("nav_order".into(), "how audiences use_cases features rules simulate architecture faq".into());
+        all.insert(
+            "nav_order".into(),
+            "how audiences use_cases features rules simulate architecture faq".into(),
+        );
         for (k, v) in &all {
             s.push_str(&format!("{k} = {}\n", esc(v)));
         }
@@ -1367,7 +1971,10 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     // Every fixture scenario is simulated: the use cases show some, the rule checks read all.
     let mut scenarios: BTreeSet<String> = BTreeSet::new();
     let dir = root.join("fixtures/scenarios");
-    for e in std::fs::read_dir(&dir).map_err(|e| format!("fixtures/scenarios: {e}"))?.flatten() {
+    for e in std::fs::read_dir(&dir)
+        .map_err(|e| format!("fixtures/scenarios: {e}"))?
+        .flatten()
+    {
         let name = e.file_name().to_string_lossy().into_owned();
         if let Some(id) = name.strip_suffix(".scenario.json") {
             scenarios.insert(id.to_string());
@@ -1377,7 +1984,13 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     for s in &scenarios {
         sims.insert(s.clone(), simulate(root, s)?);
     }
-    let mut ctx = Ctx { reg: &reg, root, sims, problems: Vec::new(), paths: BTreeMap::new() };
+    let mut ctx = Ctx {
+        reg: &reg,
+        root,
+        sims,
+        problems: Vec::new(),
+        paths: BTreeMap::new(),
+    };
     check_registry(&mut ctx);
     if !ctx.problems.is_empty() {
         return Err(format!("site registry:\n  {}", ctx.problems.join("\n  ")));
@@ -1404,7 +2017,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(root, "site/config.toml", &config(&reg))?;
     let reference = &ctx.sims["silent-release"];
-    out.write(root, "site/static/sim/plan.json", &json_pretty(&reference.plan_json))?;
+    out.write(
+        root,
+        "site/static/sim/plan.json",
+        &json_pretty(&reference.plan_json),
+    )?;
     for sim in ctx.sims.values() {
         let data = json!({
             "schema": "grand-finale.site-sim/v1",
@@ -1412,32 +2029,61 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             "plan": sim.plan_json,
             "expect": {"trace_digest": sim.trace.trace_digest, "state": sim.trace.status.state},
         });
-        out.write(root, &format!("site/static/sim/{}.json", sim.scenario), &json_pretty(&data))?;
-        out.write(root, &format!("site/static/gen/timeline-{}.svg", sim.scenario), &svg::timeline(sim))?;
+        out.write(
+            root,
+            &format!("site/static/sim/{}.json", sim.scenario),
+            &json_pretty(&data),
+        )?;
+        out.write(
+            root,
+            &format!("site/static/gen/timeline-{}.svg", sim.scenario),
+            &svg::timeline(sim),
+        )?;
     }
-    out.write(root, "site/static/gen/plan.svg", &svg::plan_graph(&reference.plan, None))?;
+    out.write(
+        root,
+        "site/static/gen/plan.svg",
+        &svg::plan_graph(&reference.plan, None),
+    )?;
     for n in &reference.plan.nodes {
-        out.write(root, &format!("site/static/gen/plan-{}.svg", n.id), &svg::plan_graph(&reference.plan, Some(&n.id)))?;
+        out.write(
+            root,
+            &format!("site/static/gen/plan-{}.svg", n.id),
+            &svg::plan_graph(&reference.plan, Some(&n.id)),
+        )?;
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
     for a in &reg.audiences {
-        out.write(root, &format!("site/static/gen/audience-{}.svg", a.motif), &svg::motif(&a.motif)?)?;
+        out.write(
+            root,
+            &format!("site/static/gen/audience-{}.svg", a.motif),
+            &svg::motif(&a.motif)?,
+        )?;
     }
     // A stale generated page (its registry entry removed) is an error in --check and deleted
     // otherwise; the README tree under content/docs belongs to scripts/readme-index.mjs.
     let content = root.join("site/content");
     let mut stack = vec![content.clone()];
     while let Some(dir) = stack.pop() {
-        let Ok(rd) = std::fs::read_dir(&dir) else { continue };
+        let Ok(rd) = std::fs::read_dir(&dir) else {
+            continue;
+        };
         for e in rd.flatten() {
             let p = e.path();
-            let rel = p.strip_prefix(root).unwrap().to_string_lossy().replace('\\', "/");
+            let rel = p
+                .strip_prefix(root)
+                .unwrap()
+                .to_string_lossy()
+                .replace('\\', "/");
             if rel == "site/content/docs" {
                 continue;
             }
             if p.is_dir() {
                 stack.push(p);
-            } else if rel.ends_with(".md") && !rel.ends_with("README.md") && !expected.contains(&rel) {
+            } else if rel.ends_with(".md")
+                && !rel.ends_with("README.md")
+                && !expected.contains(&rel)
+            {
                 out.remove(root, &rel)?;
             }
         }
@@ -1451,40 +2097,87 @@ pub fn cards(root: &Path) -> Result<usize, String> {
     let reg = Registry::load(root)?;
     let mut n = 0;
     let dir = root.join("site/static/social");
-    let mut write = |lang: &str, name: &str, kicker: &str, title: &str, sub: &str| -> Result<(), String> {
-        let d = dir.join(lang);
-        std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
-        std::fs::write(d.join(format!("{name}.svg")), svg::card(kicker, title, sub, lang)).map_err(|e| e.to_string())?;
-        n += 1;
-        Ok(())
-    };
+    let mut write =
+        |lang: &str, name: &str, kicker: &str, title: &str, sub: &str| -> Result<(), String> {
+            let d = dir.join(lang);
+            std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
+            std::fs::write(
+                d.join(format!("{name}.svg")),
+                svg::card(kicker, title, sub, lang),
+            )
+            .map_err(|e| e.to_string())?;
+            n += 1;
+            Ok(())
+        };
     for lang in LANGS {
         let sec = reg.site.sections.get(lang);
         let h = reg.site.home.get(lang);
         write(lang, "page-home", SITE_NAME, &h.h1, &h.lead)?;
         let how = reg.site.how.get(lang);
         write(lang, "page-how", SITE_NAME, &how.title, &how.description)?;
-        for key in ["audiences", "use_cases", "features", "rules", "simulate", "architecture", "faq"] {
+        for key in [
+            "audiences",
+            "use_cases",
+            "features",
+            "rules",
+            "simulate",
+            "architecture",
+            "faq",
+        ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
             write(lang, &format!("page-{key}"), SITE_NAME, &t, &d)?;
         }
         let k = |key: &str| sec.get(key).cloned().unwrap_or_default();
         for a in &reg.audiences {
-            write(lang, &format!("audience-{}", a.id), &k("audiences"), &a.get(lang).title, &a.get(lang).description)?;
+            write(
+                lang,
+                &format!("audience-{}", a.id),
+                &k("audiences"),
+                &a.get(lang).title,
+                &a.get(lang).description,
+            )?;
         }
         for u in &reg.use_cases {
-            write(lang, &format!("use-case-{}", u.id), &k("use_cases"), &u.get(lang).title, &u.get(lang).description)?;
+            write(
+                lang,
+                &format!("use-case-{}", u.id),
+                &k("use_cases"),
+                &u.get(lang).title,
+                &u.get(lang).description,
+            )?;
         }
         for f in &reg.features {
-            let kicker = format!("{} · {}", k("features"), reg.ui(lang, &format!("status_{}", f.status)));
-            write(lang, &format!("feature-{}", f.id), &kicker, &f.get(lang).title, &f.get(lang).description)?;
+            let kicker = format!(
+                "{} · {}",
+                k("features"),
+                reg.ui(lang, &format!("status_{}", f.status))
+            );
+            write(
+                lang,
+                &format!("feature-{}", f.id),
+                &kicker,
+                &f.get(lang).title,
+                &f.get(lang).description,
+            )?;
         }
         for r in &reg.rules {
-            write(lang, &format!("rule-{}", r.id), &k("rules"), &r.get(lang).title, &r.get(lang).description)?;
+            write(
+                lang,
+                &format!("rule-{}", r.id),
+                &k("rules"),
+                &r.get(lang).title,
+                &r.get(lang).description,
+            )?;
         }
         for a in &reg.arch {
-            write(lang, &format!("architecture-{}", a.id), &k("architecture"), &a.get(lang).title, &a.get(lang).description)?;
+            write(
+                lang,
+                &format!("architecture-{}", a.id),
+                &k("architecture"),
+                &a.get(lang).title,
+                &a.get(lang).description,
+            )?;
         }
     }
     Ok(n)

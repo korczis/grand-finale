@@ -29,7 +29,7 @@ path = "en/simulate/"
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
 path = "en/rules/node-agreement/"
-status = "simulation"
+status = "simulated"
 title = "Node agreement on the same state"
 
 [extra.sim]

@@ -35,15 +35,15 @@ title = "Rust, Rhai a WASM: kde co běží a proč"
 [[extra.items]]
 description = "Nezávislé uzly potvrzují stejný stav; rozdělená síť, zastaralý pohled a obnova jsou simulované, produkční protokol je návrh."
 path = "architektura/distribuovana-koordinace/"
-status = "simulation"
-status_label = "simulace"
+status = "simulated"
+status_label = "simulováno"
 title = "Distribuovaná koordinace: co je simulované a co je návrh"
 
 [[extra.items]]
 description = "Co systém chrání a co ne: podvržené a znovu použité důkazy, výpadky, nátlak, kompromitace poskytovatele a provozovatel s čitelným obsahem."
 path = "architektura/model-hrozeb/"
-status = "design"
-status_label = "návrh"
+status = "proposed"
+status_label = "navrženo"
 title = "Model hrozeb a soukromí"
 
 [[extra.items]]

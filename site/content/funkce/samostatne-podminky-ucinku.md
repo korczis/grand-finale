@@ -50,8 +50,8 @@ limits = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
 og_alt = "Samostatné podmínky každého účinku"
 og_image = "social/cs/feature-separate-effect-conditions.png"
 path = "funkce/samostatne-podminky-ucinku/"
-status = "design"
-status_label = "návrh"
+status = "proposed"
+status_label = "navrženo"
 title_tag = "Samostatné podmínky každého účinku · Grand Finale"
 
 [[extra.audiences]]
@@ -87,7 +87,7 @@ title = "Bezpečná cesta k účinku (S1 a R1)"
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
-status = "simulation"
+status = "simulated"
 title = "Shoda uzlů na stejném stavu"
 
 [[extra.use_cases]]

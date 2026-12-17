@@ -60,7 +60,7 @@ path = "en/simulate/contact-outage/"
 description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
 id = "regular-challenges"
 path = "en/features/regular-check-ins/"
-status = "simulation"
+status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]

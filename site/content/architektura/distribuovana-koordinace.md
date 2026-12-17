@@ -17,8 +17,8 @@ og_alt = "Distribuovaná koordinace: co je simulované a co je návrh"
 og_image = "social/cs/architecture-distributed-coordination.png"
 path = "architektura/distribuovana-koordinace/"
 question = "Co když se uzly neshodnou?"
-status = "simulation"
-status_label = "simulace"
+status = "simulated"
+status_label = "simulováno"
 title_tag = "Distribuovaná koordinace: co je simulované a co je návrh"
 
 [extra.adr]

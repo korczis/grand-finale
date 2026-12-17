@@ -4,7 +4,7 @@
 {% block content %}
 <section class="grid items-center gap-8 py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:py-12">
   <div>
-    <p class="mb-4 inline-flex items-center gap-2 rounded-base border border-default bg-neutral-primary px-3 py-1 text-xs font-medium text-fg-warning">{% set st = "simulation" %}{% set stl = trans(key="status_simulation", lang=lang) %}{% include "gf/parts/status.html" %}<span class="text-body">{{ trans(key="footer_note", lang=lang) }}</span></p>
+    <p class="mb-4 inline-flex items-center gap-2 rounded-base border border-default bg-neutral-primary px-3 py-1 text-xs font-medium text-fg-warning">{% set st = "simulated" %}{% set stl = trans(key="status_simulated", lang=lang) %}{% include "gf/parts/status.html" %}<span class="text-body">{{ trans(key="footer_note", lang=lang) }}</span></p>
     <h1 class="text-4xl font-extrabold tracking-tight text-heading md:text-5xl lg:text-6xl">{{ ex.h1 }}</h1>
     <p class="mt-5 max-w-2xl text-lg text-body md:text-xl">{{ ex.lead }}</p>
     <div class="mt-8 flex flex-wrap gap-3">

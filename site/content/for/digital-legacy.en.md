@@ -60,14 +60,14 @@ path = "en/simulate/digital-archive-handover/"
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
 id = "separate-effect-conditions"
 path = "en/features/separate-effect-conditions/"
-status = "design"
+status = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.features]]
 description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
 id = "encrypted-bundle"
 path = "en/features/encrypted-bundle/"
-status = "design"
+status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.features]]

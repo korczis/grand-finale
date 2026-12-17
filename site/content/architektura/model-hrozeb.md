@@ -17,8 +17,8 @@ og_alt = "Model hrozeb a soukromí"
 og_image = "social/cs/architecture-threat-model.png"
 path = "architektura/model-hrozeb/"
 question = "Proti čemu Grand Finale chrání a proti čemu ne?"
-status = "design"
-status_label = "návrh"
+status = "proposed"
+status_label = "navrženo"
 title_tag = "Model hrozeb a soukromí · Grand Finale"
 
 [extra.adr]

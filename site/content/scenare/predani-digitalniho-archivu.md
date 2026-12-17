@@ -43,7 +43,7 @@ path = "scenare/"
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
 id = "regular-challenges"
 path = "funkce/pravidelne-vyzvy/"
-status = "simulation"
+status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.features]]
@@ -57,7 +57,7 @@ title = "Eskalace a ochranná lhůta"
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 id = "separate-effect-conditions"
 path = "funkce/samostatne-podminky-ucinku/"
-status = "design"
+status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.features]]
@@ -85,7 +85,7 @@ title = "Shoda přátel: k různých přátel s různými klíči"
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
-status = "simulation"
+status = "simulated"
 title = "Shoda uzlů na stejném stavu"
 
 [[extra.rules]]

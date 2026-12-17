@@ -33,8 +33,8 @@ limits = "Real e-mail, SMS and Git channels are inert."
 og_alt = "Regular check-ins"
 og_image = "social/en/feature-regular-challenges.png"
 path = "en/features/regular-check-ins/"
-status = "simulation"
-status_label = "simulation"
+status = "simulated"
+status_label = "simulated"
 title_tag = "Regular check-ins · Grand Finale"
 
 [[extra.audiences]]

@@ -60,7 +60,7 @@ path = "en/simulate/no-node-agreement/"
 description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
 id = "self-hosting"
 path = "en/features/self-hosting/"
-status = "design"
+status = "proposed"
 title = "Self-hosted independent nodes"
 
 [[extra.features]]
@@ -88,7 +88,7 @@ title = "Simulator with virtual time"
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
 path = "en/rules/node-agreement/"
-status = "simulation"
+status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.rules]]

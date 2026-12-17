@@ -63,8 +63,8 @@ title = "Friends' quorum: k distinct friends with distinct keys"
 [[extra.items]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 path = "en/rules/node-agreement/"
-status = "simulation"
-status_label = "simulation"
+status = "simulated"
+status_label = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.items]]

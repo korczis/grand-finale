@@ -17,8 +17,8 @@ og_alt = "Threat model and privacy"
 og_image = "social/en/architecture-threat-model.png"
 path = "en/architecture/threat-model/"
 question = "What does Grand Finale protect against, and what not?"
-status = "design"
-status_label = "design"
+status = "proposed"
+status_label = "proposed"
 title_tag = "Threat model and privacy · Grand Finale"
 
 [extra.adr]

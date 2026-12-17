@@ -67,7 +67,7 @@ path = "simulace/obnova-po-ztrate-spojeni/"
 description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
 id = "self-hosting"
 path = "funkce/samohostovani/"
-status = "design"
+status = "proposed"
 title = "Samohostované nezávislé uzly"
 
 [[extra.features]]
@@ -81,7 +81,7 @@ title = "Simulátor s virtuálním časem"
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
-status = "simulation"
+status = "simulated"
 title = "Shoda uzlů na stejném stavu"
 
 [[extra.rules]]
