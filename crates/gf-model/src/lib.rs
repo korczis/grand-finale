@@ -1,0 +1,18 @@
+//! Grand Finale contracts.
+//!
+//! - [`plan`]: the declared plan document `grand-finale.plan/v1`.
+//! - [`evidence`]: the evidence log `grand-finale.evidence/v1` and signed statements.
+//! - [`canonical`]: GF-CJ1 canonical JSON and digests.
+//! - [`crypto`]: Ed25519 statement signatures and the published test keys.
+//! - [`validate`]: the validator, the static safety invariant S1 and the inferred report.
+//! - [`time`]: virtual instants and spans.
+
+pub mod canonical;
+pub mod crypto;
+pub mod evidence;
+pub mod plan;
+pub mod time;
+pub mod validate;
+
+pub use evidence::*;
+pub use plan::*;

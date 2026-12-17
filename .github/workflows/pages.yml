@@ -1,9 +1,13 @@
 # Build, gate, deploy and verify the site on GitHub Pages.
 #
-#   site     README signposts current, then scripts/site-build.mjs: the one build (Zola pinned in
-#            .zola-version, Tailwind 4 + Flowbite 4, site-kit SEO and link gate)
+#   site     scripts/site-build.mjs, the one build: generated pages current (cargo xtask gen
+#            --check), the engine built for the browser, social cards, README signposts, Zola
+#            pinned in .zola-version, Tailwind 4 + Flowbite 4, site-kit SEO and link gate; then
+#            Playwright on that exact build (every route in both languages, journeys, WASM
+#            against CLI digests, editor, phone, keyboard, no-JS, the coverage gate)
 #   deploy   main only, a `needs` of site
-#   verify   production serves this commit (revision.txt) and every gated page answers
+#   verify   production serves this commit (revision.txt), then the same Playwright suite runs
+#            against production itself
 name: pages
 
 on:
@@ -22,8 +26,22 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
     steps:
       - uses: actions/checkout@v4
+
+      - name: Rust toolchain (rust-toolchain.toml, with wasm32)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
 
       - uses: actions/setup-node@v4
         with:
@@ -59,6 +77,16 @@ jobs:
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
 
+      - name: Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: End to end on the built site (served under the Pages base, coverage gate)
+        env:
+          GF_BASE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          cargo build --quiet --locked -p gf-cli
+          GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e
+
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -84,6 +112,13 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
       - name: Production serves this commit
         env:
           URL: ${{ needs.deploy.outputs.url }}
@@ -94,8 +129,17 @@ jobs:
             echo "attempt $i: served '${served}', want $GITHUB_SHA"; sleep 10
           done
           [ "$served" = "$GITHUB_SHA" ] || { echo "::error::production does not serve $GITHUB_SHA"; exit 1; }
-          for p in "" 404.html sitemap.xml robots.txt llms.txt search_index.en.json data/readme-index.json; do
+          for p in "" en/ 404.html sitemap.xml robots.txt llms.txt search_index.cs.json search_index.en.json data/readme-index.json sim/plan.json wasm/gf_wasm.wasm; do
             code="$(curl -s -o /dev/null -w '%{http_code}' "${URL}${p}")"
             echo "${code} ${URL}${p}"
             case "$p" in 404.html) ;; *) [ "$code" = 200 ] || exit 1 ;; esac
           done
+
+      - name: The Playwright suite against production
+        env:
+          GF_LIVE: '1'
+          GF_BASE: ${{ needs.deploy.outputs.url }}
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npm run test:e2e

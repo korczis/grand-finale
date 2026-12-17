@@ -43,10 +43,24 @@ if (zolaVersion !== pinned) {
   process.exit(1);
 }
 
+run('cargo', ['xtask', 'gen', '--check']);
+run('cargo', ['build', '--locked', '-p', 'gf-wasm', '--profile', 'wasm', '--target', 'wasm32-unknown-unknown']);
+fs.mkdirSync(path.join(SITE, 'static/wasm'), { recursive: true });
+fs.copyFileSync(path.join(process.env.CARGO_TARGET_DIR || path.join(ROOT, 'target'), 'wasm32-unknown-unknown/wasm/gf_wasm.wasm'), path.join(SITE, 'static/wasm/gf_wasm.wasm'));
+fs.rmSync(path.join(SITE, 'static/social'), { recursive: true, force: true });
+run('cargo', ['xtask', 'cards']);
+for (const lang of fs.readdirSync(path.join(SITE, 'static/social'))) {
+  const dir = path.join(SITE, 'static/social', lang);
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.svg'))) {
+    const svg = path.join(dir, f);
+    run('rsvg-convert', ['--width', '1200', '--height', '630', '--format', 'png', '--output', svg.replace(/\.svg$/, '.png'), svg], { stdio: 'pipe' });
+    fs.rmSync(svg);
+  }
+}
 run('node', ['scripts/readme-index.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
 const baseUrl = opt('--base-url');
-run('node', ['scripts/readme-index.mjs', '--site', 'site/content', ...(baseUrl ? ['--base', baseUrl] : ['--base', 'https://korczis.github.io/grand-finale/'])]);
+run('node', ['scripts/readme-index.mjs', '--site', 'site/content/docs', ...(baseUrl ? ['--base', baseUrl] : ['--base', 'https://korczis.github.io/grand-finale/'])]);
 
 const index = JSON.parse(execFileSync('node', ['scripts/readme-index.mjs', '--json'], { cwd: ROOT, encoding: 'utf8' }));
 fs.mkdirSync(path.join(SITE, 'static/data'), { recursive: true });

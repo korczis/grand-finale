@@ -1,0 +1,21 @@
+{#- A technical detail: the question it answers, its status, the text and the sources. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<header class="mb-8">
+  <p class="mb-3">{% set st = ex.status %}{% set stl = ex.status_label %}{% include "gf/parts/status.html" %}</p>
+  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
+  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.question }}</p>
+</header>
+<article class="format format-blue dark:format-invert max-w-3xl">{{ ctx.content | safe }}</article>
+{%- if ex.id == "plan-model" or ex.id == "distributed-coordination" %}
+<figure class="mt-8"><img src="{{ base }}{{ ex.graph }}" alt="{{ ex.graph_alt }}" loading="lazy" class="w-full rounded-base border border-default"></figure>
+{%- endif %}
+<section class="mt-8" aria-labelledby="src">
+  <h2 id="src" class="mb-2 text-xl font-bold text-heading">{{ trans(key="evidence", lang=lang) }}</h2>
+  <ul class="text-sm">
+    {%- for s in ex.sources %}<li><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ s.url }}">{{ s.path }}</a></li>{% endfor %}
+    <li><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ ex.adr.url }}">{{ ex.adr.path }}</a></li>
+  </ul>
+</section>
+{% endblock content %}

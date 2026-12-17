@@ -1,0 +1,6 @@
+{#- A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. -#}
+{%- if sv == "effected" %}{% set c = "bg-warning-soft text-fg-warning" %}{% set g = "◆" %}
+{%- elif sv == "paused" %}{% set c = "bg-neutral-secondary-medium text-heading" %}{% set g = "❚❚" %}
+{%- elif sv == "awaiting" %}{% set c = "bg-success-soft text-fg-success-strong" %}{% set g = "●" %}
+{%- else %}{% set c = "bg-danger-soft text-fg-danger-strong" %}{% set g = "✕" %}{% endif -%}
+<span class="inline-flex items-center gap-1.5 rounded-base px-2 py-0.5 text-xs font-medium {{ c }}" data-state="{{ sv }}"><span aria-hidden="true">{{ g }}</span>{{ svl }}</span>

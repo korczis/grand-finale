@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="nodes" font-family="DejaVu Sans, Inter, Helvetica, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e8eefc"/></linearGradient></defs><rect width="640" height="400" rx="16" fill="url(#bg)"/>
+<circle cx="461" cy="200" r="220" fill="none" stroke="#1d4ed8" opacity="0.08"/>
+<circle cx="461" cy="200" r="160" fill="none" stroke="#1d4ed8" opacity="0.12"/>
+<circle cx="461" cy="200" r="100" fill="none" stroke="#1d4ed8" opacity="0.16"/>
+<rect x="70" y="100" width="96" height="34" rx="6" fill="#fff" stroke="#0b1020" stroke-width="2.5"/><rect x="70" y="140" width="96" height="34" rx="6" fill="#fff" stroke="#0b1020" stroke-width="2.5"/><circle cx="84" cy="117" r="4" fill="#047857"/><circle cx="84" cy="157" r="4" fill="#047857"/>
+<circle cx="166" cy="100" r="16" fill="#fff" stroke="#047857" stroke-width="3"/><path d="M158 100 l6 6 l11 -12" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70" y="230" width="96" height="34" rx="6" fill="#fff" stroke="#0b1020" stroke-width="2.5"/><rect x="70" y="270" width="96" height="34" rx="6" fill="#fff" stroke="#0b1020" stroke-width="2.5"/><circle cx="84" cy="247" r="4" fill="#047857"/><circle cx="84" cy="287" r="4" fill="#047857"/>
+<circle cx="166" cy="230" r="16" fill="#fff" stroke="#047857" stroke-width="3"/><path d="M158 230 l6 6 l11 -12" fill="none" stroke="#047857" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="165" width="96" height="34" rx="6" fill="#fff" stroke="#0b1020" stroke-width="2.5"/><rect x="250" y="205" width="96" height="34" rx="6" fill="#fff" stroke="#0b1020" stroke-width="2.5"/><circle cx="264" cy="182" r="4" fill="#047857"/><circle cx="264" cy="222" r="4" fill="#b45309"/>
+<circle cx="346" cy="165" r="16" fill="#fff" stroke="#b45309" stroke-width="3"/><path d="M341 159 v12 M351 159 v12" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+<path d="M182 134 C220 134 220 199 248 199 M182 264 C220 264 220 230 248 230" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+<rect x="400" y="120" width="200" height="150" rx="10" fill="#0b1020"/><text x="416" y="152" font-size="14" fill="#93c5fd" font-family="monospace">$ grand-finale</text><text x="416" y="176" font-size="14" fill="#e2e8f0" font-family="monospace">  check</text><text x="416" y="206" font-size="14" fill="#86efac" font-family="monospace">ok  15/15</text>
+</svg>

@@ -1,0 +1,63 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "late-confirmation",
+  "title": "A late confirmation stands the cycle down",
+  "summary": "The principal misses the window but answers the same challenge during the friends' escalation. The valid late response stands the cycle down before any release.",
+  "plan": "journalist",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "confirm",
+      "channel": "ch.git"
+    },
+    {
+      "cycle": 0,
+      "after": "7d2h",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "cancelled"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "evidence.accepted.late_confirmation"
+    ]
+  }
+}

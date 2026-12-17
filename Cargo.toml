@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+members = ["crates/gf-model", "crates/gf-engine", "crates/gf-cli", "crates/gf-wasm", "xtask"]
+default-members = ["crates/gf-model", "crates/gf-engine", "crates/gf-cli", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/korczis/grand-finale"
+publish = false
+
+[workspace.dependencies]
+gf-model = { path = "crates/gf-model" }
+gf-engine = { path = "crates/gf-engine" }
+# AlgoGlyph (MIT, github.com/korczis/algoglyph): Kahn's topological order for the plan DAG.
+algoglyph-kernels = { git = "https://github.com/korczis/algoglyph", rev = "bc0e3f06808d50fde423e8cbd1f7764503b0ffb8", default-features = false, features = ["workflow"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10.9"
+ed25519-dalek = { version = "2.2.0", default-features = false, features = ["std", "zeroize"] }
+rhai = { version = "=1.27.0", default-features = false, features = ["std", "no_time", "no_float", "only_i64", "no_custom_syntax"] }
+schemars = "1.2.2"
+proptest = "1.11.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+# The wasm build profile: every key explicit so a machine-wide `[profile.release]` in a cargo config
+# cannot change what the browser loads (the tested build is the deployed build).
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+debug = false
+strip = true
+incremental = false

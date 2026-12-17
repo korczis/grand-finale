@@ -11,6 +11,7 @@ description: "Project documentation: architecture decision records and the wiki 
 
 | Folder | What it holds |
 |---|---|
+| [adr/](adr/README.md) | The ADRs of Grand Finale: one decision per file, numbered, with status, context, decision, consequences and evidence. |
 | [wiki/](wiki/README.md) | The source of the GitHub wiki: one Markdown file per wiki page, published by scripts/wiki-sync.sh. |
 
 <!-- readme-index:end -->

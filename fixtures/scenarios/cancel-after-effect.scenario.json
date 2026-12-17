@@ -1,0 +1,75 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "cancel-after-effect",
+  "title": "A stand-down after the effect is recorded, not rewritten",
+  "summary": "A forged stand-down during the hold is rejected; the genuine one arrives after the simulated release and is recorded as late.",
+  "plan": "journalist",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "10d6h",
+      "do": "cancel",
+      "tamper": "wrong_key"
+    },
+    {
+      "cycle": 0,
+      "after": "11d2h",
+      "do": "cancel"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "evidence.rejected.signature_mismatch",
+      "cancel.after_effect"
+    ]
+  }
+}

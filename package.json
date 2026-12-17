@@ -12,9 +12,11 @@
     "readme": "node scripts/readme-index.mjs",
     "readme:check": "node scripts/readme-index.mjs --check",
     "site": "node scripts/site-build.mjs",
-    "site:serve": "node scripts/site-build.mjs --serve"
+    "site:serve": "node scripts/site-build.mjs --serve",
+    "test:e2e": "playwright test -c tests/e2e/playwright.config.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@tailwindcss/cli": "4.3.5",
     "alpinejs": "3.17.6",
     "echarts": "6.1.0",

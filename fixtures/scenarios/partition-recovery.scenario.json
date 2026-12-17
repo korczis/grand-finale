@@ -1,0 +1,77 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "partition-recovery",
+  "title": "Divided network, then recovery",
+  "summary": "In round 0 node C is unreachable and node B acknowledges a stale evidence position: the views differ and the round fails. In round 1 the partition has healed, all nodes agree and the hold passes.",
+  "plan": "journalist",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "coordinators": {
+    "coord.b": {
+      "stale_rounds": [
+        0
+      ]
+    },
+    "coord.c": {
+      "offline_rounds": [
+        0
+      ]
+    }
+  },
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "coordination.disagreement",
+      "coordination.round_failed",
+      "coordination.agreed"
+    ]
+  }
+}
