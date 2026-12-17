@@ -249,6 +249,7 @@ MIT.
 | [registry/](registry/README.md) | The site's registry: audiences, use cases, features, rules, architecture pages and site settings, one TOML file each; cargo xtask gen generates the bilingual pages from it. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |
 | [site/](site/README.md) | The Zola site: the README tree rendered as one page per folder, Flowbite 4, Alpine.js and ECharts, built by scripts/site-build.mjs. |
+| [tests/](tests/README.md) | Tests beyond the Rust crates: the Playwright suite of the built site. |
 | [xtask/](xtask/README.md) | Generation, drift checks, link checks, wasm build and publish previews. |
 | [.ai/](.ai/README.md) | Exempt: Majordomus owns the .ai/ layer: each directory carries a context/v1 README.md contract (schema/id/kind front matter) that `majordomus doctor` validates. |
 

@@ -29,6 +29,8 @@
         return reply.result;
       };
     })();
+    // A failed load is forgotten, so the next run fetches the engine again.
+    engine.catch(() => { engine = null; });
     return engine;
   }
   window.gfEngine = load;
@@ -169,6 +171,8 @@
       async reset() {
         this.plan = await fetchJson(`${siteBase}sim/plan.json`);
         this.result = null;
+        this.note = '';
+        this.errors = '';
         await this.check();
       },
       async sign() {
@@ -187,6 +191,7 @@
       async importJson(ev) {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
+        this.errors = '';
         try {
           this.plan = JSON.parse(await file.text());
         } catch (e) {
@@ -197,6 +202,7 @@
         await this.check();
       },
       async simulate() {
+        this.note = '';
         try {
           const call = await load();
           const fixture = await fetchJson(`${siteBase}sim/${this.scenario}.json`);

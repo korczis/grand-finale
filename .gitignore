@@ -18,3 +18,5 @@
 /site/static/build.json
 /site/public
 /wiki
+/test-results
+/playwright-report

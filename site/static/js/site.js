@@ -116,7 +116,7 @@
             }
             const text = `${d.description || ''} ${d.body || ''}`;
             const at = Math.max(0, text.toLowerCase().indexOf(terms[0]) - 40);
-            return { path: d.path, title: d.title, score, snippet: text.slice(at, at + 140).trim() };
+            return { path: d.url, title: d.title, score, snippet: text.slice(at, at + 140).trim() };
           })
           .filter(Boolean)
           .sort((a, b) => b.score - a.score)
