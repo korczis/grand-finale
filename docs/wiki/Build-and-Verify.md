@@ -1,4 +1,4 @@
-# Quick Start: build the engine and run a simulated scenario
+# Build and Verify: toolchain, the CI commands, the grand-finale CLI and a first simulated run
 
 This page takes you from a clone to a simulated scenario and its trace. Everything runs offline on
 your machine. **No command here has an external effect:** simulated effects are written to a
@@ -7,6 +7,7 @@ local outbox, and every signature uses the published test keys.
 > **Landing note.** The crates, fixtures and the `grand-finale` command line land with PR #1
 > (`feat/engine-simulator`). Until it merges, check out that branch. There are no release
 > binaries; you build from source.
+> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -14,7 +15,7 @@ local outbox, and every signature uses the published test keys.
 |---|---|
 | Build, test and run the command line | implemented |
 | The scenarios you run | simulated |
-| Using it for a real person | proposed (no real carrier exists) |
+| Real carriers | proposed (registered inert) |
 
 ## 1. Get the source
 
@@ -119,7 +120,7 @@ cargo run -q -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.js
 `--state <dir>` keeps `log.jsonl` (the append-only evidence log), `executed.txt` (the effect
 ledger), `outbox.jsonl` (simulated effects) and `trace.json`. A second run appends only new log
 entries and executes each effect id at most once; a log that is not an extension of the stored
-one is refused. See [[Release and Recovery]].
+one is refused. See [[Actions and Recovery]].
 
 ## 7. Try the other scenarios
 
@@ -133,14 +134,15 @@ The fifteen fixtures and what each proves are listed in [[Testing and Reproducti
 exist: `journalist` and `journalist-cautious`, the same graph under a stricter policy
 (`cautious-policy` runs it).
 
-## 8. In the browser
+## 8. The same engine in WASM
 
-The site runs the same engine compiled to WASM: the simulations at
-<https://korczis.github.io/grand-finale/en/simulate/> and the editor described in [[Flow Editor]].
-Both land with PR #2.
+`cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown` builds
+`target/wasm32-unknown-unknown/wasm/gf_wasm.wasm`, the module the site loads for its simulations
+and the editor. Its interface is on [[WASM and Browser Editor]]; the site's copy lands with PR #2
+at <https://korczis.github.io/grand-finale/en/simulate/>.
 
 ## Next
 
-- [[Concepts and Glossary]] for the words in the trace.
+- [[Cycle Evaluation]] for what the trace's rule ids mean.
 - [[Plan Schema]] to write your own plan.
-- [[Rhai Policy Cookbook]] to change a decision without recompiling.
+- [[Testing and Reproduction]] for every gate and fixture.

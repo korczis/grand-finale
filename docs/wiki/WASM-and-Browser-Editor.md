@@ -1,23 +1,54 @@
-# Flow Editor: edit, validate, sign with the test key, export and simulate a plan in the browser
+# WASM and Browser Editor: the gf_call ABI, the editor component that drives it, and their tests
 
-The editor is a page of the site where a reader edits the reference plan, sees the validator's
-report, re-signs it with the public test key, saves it, exports and imports it as JSON, and runs
-a fixture scenario against it. It runs the same engine as the command line, compiled to WASM.
+`crates/gf-wasm` compiles the engine to WebAssembly behind one JSON entry point, so the browser
+runs the same validator, simulator and evaluator as the CLI. The site's plan editor is a thin
+component over it: it edits node fields, validates, re-signs with the test key, saves, exports,
+imports and simulates. All decisions come from the module.
 
-> **Landing note.** The editor (`site/static/js/gf-sim.js`, template `site/templates/gf/simulate.html`)
-> and its Playwright tests land with PR #2 (`feat/bilingual-site`), which contains PR #1. On the
-> site it is the `#editor` section of <https://korczis.github.io/grand-finale/en/simulate/>.
+> **Landing note.** `crates/gf-wasm` lands with PR #1 (`feat/engine-simulator`); the editor
+> (`site/static/js/gf-sim.js`, template `site/templates/gf/simulate.html`) and its Playwright
+> tests land with PR #2 (`feat/bilingual-site`), which contains PR #1. On the site the editor is
+> the `#editor` section of <https://korczis.github.io/grand-finale/en/simulate/>. The reader's
+> version of the engine boundary: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
+> in Mechanisms and principles.
 
 ## Status
 
 | Part | Status |
 |---|---|
+| `gf_call` ABI v1 (`version`, `validate`, `sign_test`, `simulate`, `registry`, `test_public_key`) | implemented (PR #1) |
 | Field editing, validation report, re-sign with the test key, save, reload, export, import | implemented (PR #2) |
 | Simulating the edited plan with a fixture scenario | simulated |
 | Drawing the graph, adding or removing nodes and edges in the browser | proposed |
 | Signing with a real key in the browser | proposed (no real key handling exists) |
 
-## What it does
+## The gf-wasm interface
+
+`crates/gf-wasm` exposes ABI version 1 over a raw C ABI, with no wasm-bindgen:
+`gf_alloc(len) -> ptr`, write UTF-8 JSON there, `gf_call(ptr, len) -> u64` returns
+`(out_ptr << 32) | out_len`, then `gf_free` both buffers. Requests:
+
+| Request | Answer |
+|---|---|
+| `{"op": "version"}` | ABI and engine version |
+| `{"op": "validate", "plan": {...}}` | the validator's report |
+| `{"op": "sign_test", "plan": {...}}` | the plan signed with the principal's test key |
+| `{"op": "simulate", "plan": {...}, "scenario": {...}, "until"?: "20d"}` | the simulation result |
+| `{"op": "registry"}` | the adapter registry |
+| `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
+
+Every answer is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`. The same
+dispatch runs natively in tests, so the browser and the command line share one evaluator.
+
+The build is `cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked`.
+The `wasm` profile sets every key explicitly (`opt-level = "s"`, LTO, one codegen unit,
+`panic = "abort"`, stripped), so a machine-wide release profile cannot change what the browser
+loads. The engine version the module reports is the workspace version.
+
+## The editor component
+
+The editor is the Alpine component `gfEditor` in `site/static/js/gf-sim.js`. It holds the
+plan as JSON and calls the module above for every decision.
 
 ```mermaid
 flowchart LR
@@ -48,24 +79,6 @@ flowchart LR
 - **Simulates** the plan with one of the site's fixture scenarios through the engine's `simulate`
   operation. A scenario names its plan id; if your plan's id differs, the editor says so instead
   of running it. An invalid plan is refused by the engine and the reason is shown.
-
-## The engine's browser interface
-
-`crates/gf-wasm` exposes ABI version 1 over a raw C ABI, with no wasm-bindgen:
-`gf_alloc(len) -> ptr`, write UTF-8 JSON there, `gf_call(ptr, len) -> u64` returns
-`(out_ptr << 32) | out_len`, then `gf_free` both buffers. Requests:
-
-| Request | Answer |
-|---|---|
-| `{"op": "version"}` | ABI and engine version |
-| `{"op": "validate", "plan": {...}}` | the validator's report |
-| `{"op": "sign_test", "plan": {...}}` | the plan signed with the principal's test key |
-| `{"op": "simulate", "plan": {...}, "scenario": {...}, "until"?: "20d"}` | the simulation result |
-| `{"op": "registry"}` | the adapter registry |
-| `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
-
-Every answer is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`. The same
-dispatch runs natively in tests, so the browser and the command line share one evaluator.
 
 ## The palette
 
@@ -99,5 +112,5 @@ plan id that does not match the scenario, and the engine failing to load (HTTP 5
 
 ## Related
 
-[[Plan Schema]] · [[Rhai Policy Cookbook]] · [[Testing and Reproduction]] ·
-[Visual plan editor on the site](https://korczis.github.io/grand-finale/en/features/visual-editor/)
+[[Plan Schema]] · [[Rhai Policy Sandbox]] · [[Testing and Reproduction]] ·
+[Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)

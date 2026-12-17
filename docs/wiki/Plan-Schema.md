@@ -8,6 +8,7 @@ the WASM build and the site all read this one model. Every type refuses unknown 
 > **Landing note.** These files land with PR #1 (`feat/engine-simulator`). A generated JSON
 > Schema is not written yet: the types derive `schemars::JsonSchema` behind the crate feature
 > `schema`, but no generator emits a schema file (proposed).
+> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
 
 ## Status
 
@@ -74,7 +75,7 @@ coordinators or less is the warning `minority_threshold`: two disjoint groups co
 ## Edges and outcomes
 
 Every non-terminal node must have an edge for each outcome it can produce (the table is on
-[[Flow Editor]]), with one exception: an `unknown` outcome without an edge is routed to a safe
+[[WASM and Browser Editor]]), with one exception: an `unknown` outcome without an edge is routed to a safe
 pause and listed in `inferred.implicit_pauses`. The graph must be acyclic; the validator orders
 it with AlgoGlyph's Kahn order (`algoglyph-kernels`, `workflow::planner::topo_order`).
 
@@ -159,6 +160,6 @@ keys from the test keys, derives the `journalist-cautious` variant and signs bot
 
 ## Related
 
-[[Concepts and Glossary]] · [[Scheduling and Escalation]] · [[Rhai Policy Cookbook]] ·
+[[Glossary]] · [[Cycle Evaluation]] · [[Rhai Policy Sandbox]] ·
 [ADR 0002](https://github.com/korczis/grand-finale/blob/main/docs/adr/0002-plan-model-and-authorization.md) ·
-[Plan model on the site](https://korczis.github.io/grand-finale/en/architecture/plan-model/)
+[Only an authorized plan revision runs](https://korczis.github.io/grand-finale/en/rules/authorized-revision/)

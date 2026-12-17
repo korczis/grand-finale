@@ -1,12 +1,13 @@
-# Threat Model and Privacy: what the engine defends against, what it does not, and what it never claims
+# Threat Model: each threat with the engine's answer, its rule id and its test, and the known limits
 
-Grand Finale handles exceptionally sensitive decisions, so this page is explicit about every
-limit. The worst outcome is not a message that arrives late; it is exposing a source while the
-journalist merely has no signal. **Nothing here is deployed:** every carrier is simulated, every
-document synthetic, and the defences below are proven in simulation and tests only.
+This page lists, for each threat the engine addresses, the mechanism, the rule id it leaves in
+the trace and the fixture or test that proves it, then the limits nothing in the code addresses.
+**Nothing here is deployed:** every carrier is simulated, every document is synthetic, and the
+defences below are proven in simulation and tests only.
 
 > **Landing note.** Facts come from `crates/gf-model`, `crates/gf-engine` and the fixtures
 > (PR #1, `feat/engine-simulator`) and from ADRs 0003 to 0005 under `docs/adr/` (PR #2).
+> The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status
 
@@ -94,5 +95,5 @@ not on `main` yet; this page links it once it lands.
 
 ## Related
 
-[[Evidence and Trust]] · [[Release and Recovery]] · [[Distributed Deployment Design]] ·
-[Threat model on the site](https://korczis.github.io/grand-finale/en/architecture/threat-model/)
+[[Evidence and Trust]] · [[Actions and Recovery]] · [[Coordination and Distribution]] ·
+[Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/)

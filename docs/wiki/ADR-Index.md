@@ -7,6 +7,7 @@ record is the source.
 
 > **Landing note.** `docs/adr/0001` to `0006` land with PR #2 (`feat/bilingual-site`); until it
 > merges, their links below answer 404. The three `.ai/repo/adrs/` records are on `main`.
+> The reader's version: [Architecture overview](https://korczis.github.io/grand-finale/en/architecture/) in Mechanisms and principles.
 
 ## Engine and architecture (`docs/adr/`)
 
@@ -17,7 +18,7 @@ record is the source.
 | [0003](https://github.com/korczis/grand-finale/blob/main/docs/adr/0003-evidence-and-confirmation.md) | Deliberate confirmation only, evidence binding by domain tags, host time, the stand-down. | accepted | implemented |
 | [0004](https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md) | Unknown is not silence; node agreement rounds bound to the evidence position; partitions. | accepted for the simulation; the production protocol is a design | simulated; network protocol proposed |
 | [0005](https://github.com/korczis/grand-finale/blob/main/docs/adr/0005-threshold-custody.md) | Per-recipient encryption, threshold release of the content key, no operator with a publishing credential. | proposed | proposed |
-| [0006](https://github.com/korczis/grand-finale/blob/main/docs/adr/0006-majordomus-prismatic-algoglyph.md) | What is reused from AlgoGlyph, Majordomus and Prismatic, at which revision and licence. | accepted | see [[Majordomus Prismatic Integration]] |
+| [0006](https://github.com/korczis/grand-finale/blob/main/docs/adr/0006-majordomus-prismatic-algoglyph.md) | What is reused from AlgoGlyph, Majordomus and Prismatic, at which revision and licence. | accepted | see [[Ecosystem Dependencies]] |
 
 "Record state" quotes the record's own field (accepted, proposed). "Capability status" uses the five
 labels of `project.honest-status` for what the decision describes.
@@ -46,10 +47,10 @@ explains the engine's own rules at <https://korczis.github.io/grand-finale/en/ru
 
 | Decision | Pages |
 |---|---|
-| docs/adr 0001 | [[Rhai Policy Cookbook]], [[Adapter Authoring]] |
-| docs/adr 0002 | [[Plan Schema]], [[Flow Editor]] |
-| docs/adr 0003 | [[Evidence and Trust]], [[Release and Recovery]] |
-| docs/adr 0004 | [[Distributed Deployment Design]], [[Scheduling and Escalation]] |
-| docs/adr 0005 | [[Release and Recovery]], [[Threat Model and Privacy]] |
-| docs/adr 0006 | [[Majordomus Prismatic Integration]] |
+| docs/adr 0001 | [[Rhai Policy Sandbox]], [[Adapter Authoring]] |
+| docs/adr 0002 | [[Plan Schema]], [[WASM and Browser Editor]] |
+| docs/adr 0003 | [[Evidence and Trust]], [[Actions and Recovery]] |
+| docs/adr 0004 | [[Coordination and Distribution]], [[Cycle Evaluation]] |
+| docs/adr 0005 | [[Actions and Recovery]], [[Threat Model]] |
+| docs/adr 0006 | [[Ecosystem Dependencies]] |
 | .ai 0001 to 0003 | [[Roadmap]] |

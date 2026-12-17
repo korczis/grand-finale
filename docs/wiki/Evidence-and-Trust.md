@@ -1,4 +1,4 @@
-# Evidence and Trust: what counts as confirmation, how statements are bound, what is refused
+# Evidence and Trust: log ingestion, statement binding, signatures, and what is refused
 
 The engine decides only on evidence in an append-only log, and it is strict about what counts.
 Silence alone never confirms anything, and noise never releases anything. This page is written
@@ -9,6 +9,7 @@ from `crates/gf-model/src/evidence.rs`, `crates/gf-model/src/crypto.rs` and
 > The decision is [ADR 0003](https://github.com/korczis/grand-finale/blob/main/docs/adr/0003-evidence-and-confirmation.md),
 > landing with PR #2. In this release every log entry comes from the simulator
 > (`source: simulator`) and is signed with the published test keys.
+> The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status
 
@@ -139,5 +140,6 @@ and the property test `no_release_without_the_full_path` over random noise.
 
 ## Related
 
-[[Concepts and Glossary]] · [[Threat Model and Privacy]] · [[Scheduling and Escalation]] ·
-[Evidence verification on the site](https://korczis.github.io/grand-finale/en/features/evidence-verification/)
+[[Glossary]] · [[Threat Model]] · [[Cycle Evaluation]] ·
+[Evidence is bound to plan, cycle, purpose and challenge](https://korczis.github.io/grand-finale/en/rules/evidence-binding/) ·
+[A deliberate confirmation closes the cycle](https://korczis.github.io/grand-finale/en/rules/deliberate-confirmation/)

@@ -1,10 +1,11 @@
-# Concepts and Glossary: the words the plan, the engine and the trace use
+# Glossary: the terms of the plan, the engine and the trace, with their source
 
 Each term below is used with exactly this meaning in the code, the trace and the wiki. Where a
 term names a field or a type, the source is given. Every effect in this release is simulated.
 
 > **Landing note.** The types named here live in `crates/gf-model` and `crates/gf-engine`,
 > which land with PR #1 (`feat/engine-simulator`).
+> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
 
 ## The six states a plan keeps apart
 
@@ -74,7 +75,7 @@ declared edge it pauses.
 **Branch.** A node whose route is chosen by a Rhai policy function from the declared routes.
 
 **Policy.** A Rhai module in the plan, pinned by the plan digest. It proposes; the host checks
-the proposal against the node's bounds. See [[Rhai Policy Cookbook]].
+the proposal against the node's bounds. See [[Rhai Policy Sandbox]].
 
 **Friend.** A verifier with role `friend`, asked to attest during escalation.
 

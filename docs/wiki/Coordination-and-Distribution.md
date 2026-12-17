@@ -1,16 +1,16 @@
-# Distributed Deployment Design: independent nodes, one agreed state, and what is still open
+# Coordination and Distribution: simulated node agreement, partitions, and what a network deployment still needs
 
-The goal is a deployment with no central server: independent, self-hosted nodes that must agree
-before an action runs, so that no single operator or outage decides alone. **Today none of this
-runs on a network.** The engine simulates the coordinator nodes inside one process, and the
-production protocol is a design. This page separates what the simulation implements from what is
-open.
+An `action` runs only after independent coordinator nodes agree on the same state. **Today no
+coordinator runs on a network:** the simulator plays them inside one process, and the protocol
+between self-hosted nodes is a design (proposed). This page separates what the evaluator
+implements from what is open.
 
 > **Landing note.** The simulated coordination is in `crates/gf-engine/src/eval.rs` and
 > `crates/gf-engine/src/sim.rs` (PR #1, `feat/engine-simulator`). The decision is
 > [ADR 0004](https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md),
 > landing with PR #2; its status is "accepted for the simulation; the production protocol is a
 > design".
+> The reader's version: [Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) in Mechanisms and principles.
 
 ## Status
 
@@ -96,10 +96,11 @@ detail yet:
 
 Until these exist, a single self-hosted process cannot protect against its own operator: a
 logical quorum inside software an operator runs is advisory against that operator (ADR 0005). See
-[[Threat Model and Privacy]].
+[[Threat Model]].
 
 ## Related
 
-[[Release and Recovery]] · [[Adapter Authoring]] · [[Roadmap]] ·
-[Distributed coordination on the site](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) ·
-[Self-hosted check-ins](https://korczis.github.io/grand-finale/en/architecture/self-hosted-check-ins/)
+[[Actions and Recovery]] · [[Adapter Authoring]] · [[Roadmap]] ·
+[Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) ·
+[Self-hosted check-in and escalation workflows](https://korczis.github.io/grand-finale/en/architecture/self-hosted-check-ins/) ·
+[Node agreement on the same state](https://korczis.github.io/grand-finale/en/rules/node-agreement/)

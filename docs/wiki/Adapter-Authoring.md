@@ -1,4 +1,4 @@
-# Adapter Authoring: the boundaries an adapter implements, the registry, and why real adapters stay inert
+# Adapter Authoring: the Clock, Store and ActionSink traits, the registry, and why real adapters stay inert
 
 Adapters are the typed boundaries between the pure engine and the world: clocks, evidence,
 storage, coordination, actions, policy and crypto. The engine itself never touches the world; an
@@ -9,6 +9,7 @@ inert: they declare what they would need and refuse to be constructed.
 > `feat/engine-simulator`). That file's registry is the list every generated inventory derives
 > from; the table below is a copy of it at PR #1's head and is not generated. If the two differ,
 > the source wins.
+> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -33,10 +34,12 @@ intent of a trace once per effect id.
 
 ## The registry
 
-Each entry has an id, a kind, a status (`synthetic`: runs, no external effect; `inert`:
-registered, refuses to run; `planned`), the capabilities it provides and a summary.
+Each entry has an id, a kind, a `status` field (`synthetic`: runs, no external effect; `inert`:
+registered, refuses to run; `planned`), the capabilities it provides and a summary. In the
+labels of `project.honest-status`, a `synthetic` adapter is simulated, and an `inert` or
+`planned` adapter is proposed.
 
-| Id | Kind | Status | Provides | Summary |
+| Id | Kind | `status` field | Provides | Summary |
 |---|---|---|---|---|
 | `clock.virtual` | clock | synthetic | `clock.virtual` | Virtual time passed in by the caller; no wall clock. |
 | `evidence.simulator` | evidence | synthetic | `channel.{email,sms,git,social,chain}.simulated`, `attestation.friends` | Plays principal, friends and monitors from a scenario; signs with published test keys. |
@@ -87,5 +90,5 @@ A real adapter will promise only what the service behind it allows.
 
 ## Related
 
-[[Distributed Deployment Design]] · [[Release and Recovery]] · [[ADR Index]] ·
-[Rust, Rhai and WASM on the site](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
+[[Coordination and Distribution]] · [[Actions and Recovery]] · [[ADR Index]] ·
+[Rust, Rhai and WASM in Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)

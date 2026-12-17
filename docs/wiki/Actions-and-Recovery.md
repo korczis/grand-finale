@@ -1,4 +1,4 @@
-# Release and Recovery: the path to an effect, the stand-down, and recovery after interruption
+# Actions and Recovery: R1, node agreement, the hold, the stand-down, effect ids and replay recovery
 
 An effect is the last step of a long path, and every step can stop it. This page follows an
 `action` node from the quorum to the simulated effect, then shows how the engine recovers after a
@@ -9,6 +9,7 @@ document's id and its recipients to a local outbox, and nothing leaves the proce
 > `crates/gf-engine/src/adapters.rs` (PR #1, `feat/engine-simulator`). Threshold custody is
 > [ADR 0005](https://github.com/korczis/grand-finale/blob/main/docs/adr/0005-threshold-custody.md),
 > status proposed, landing with PR #2.
+> The reader's version: [Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) in Mechanisms and principles.
 
 ## Status
 
@@ -39,7 +40,7 @@ flowchart TB
    `elapsed` and a quorum by `met` and took no `unknown` edge. This holds even if validation was
    bypassed.
 2. **Node agreement.** Rounds of signed acknowledgments, described on
-   [[Distributed Deployment Design]].
+   [[Coordination and Distribution]].
 3. **Hold.** After agreement, the hold (1 hour to 30 days; 24 hours in the reference plan) gives
    the principal a last chance.
 4. **Stand-down.** A signed `cancel` for this cycle, or a valid late reply to this cycle's
@@ -51,11 +52,12 @@ flowchart TB
 
 ## Each effect has its own conditions
 
-Every `action` node carries its own coordination and hold, and S1 applies to every path that
-reaches it. Rule [`project.publication-safety`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/publication-safety.v1.md)
-adds what the engine cannot check: public disclosure is never the first or automatic effect, a
-public release needs stricter and independent confirmation than a private handover, and Grand
-Finale is not a legal will and transfers no legal ownership.
+Every `action` node carries its own `coordination` and `hold`, and S1 is checked for every
+path that reaches it, so two actions in one plan cannot share a weaker path. What the engine
+cannot check (that public disclosure is never the first effect, and that a public release needs
+stricter confirmation than a private handover) is a content rule,
+[`project.publication-safety`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/publication-safety.v1.md),
+applied by review of the plan and not by the evaluator.
 
 ## Idempotency
 
@@ -79,7 +81,7 @@ start every time. That is the whole recovery procedure:
 - **Rewritten history is refused.** A stored log accepts only an extension of itself.
 
 With the command line, `grand-finale simulate <scenario> --state <dir>` persists the log, the
-ledger, the outbox and the trace, and a second run resumes from them (see [[Quick Start]]).
+ledger, the outbox and the trace, and a second run resumes from them (see [[Build and Verify]]).
 
 ## Resuming a paused plan
 
@@ -108,6 +110,6 @@ Scenarios `silent-release`, `cancel-during-hold`, `cancel-after-effect`, `partit
 
 ## Related
 
-[[Threat Model and Privacy]] · [[Evidence and Trust]] ·
-[Hold and stand-down](https://korczis.github.io/grand-finale/en/rules/hold-and-stand-down/) ·
-[Separate effect conditions](https://korczis.github.io/grand-finale/en/features/separate-effect-conditions/)
+[[Threat Model]] · [[Evidence and Trust]] ·
+[The hold and the stand-down](https://korczis.github.io/grand-finale/en/rules/hold-and-stand-down/) ·
+[A safe path to an effect (S1 and R1)](https://korczis.github.io/grand-finale/en/rules/safe-path-to-an-effect/)

@@ -1,34 +1,50 @@
-**[[Grand Finale|Home]]**
+**[[Grand Finale|Home]]** · technical wiki
 
-Every effect is simulated.
+Every effect is simulated. Product story:
+[korczis.github.io/grand-finale/en](https://korczis.github.io/grand-finale/en/)
 
-**Start**
-- [[Quick Start]]
-- [[Concepts and Glossary]]
+**Build**
+- [[Build and Verify]]
+- [[Testing and Reproduction]]
 
-**Build a plan**
-- [[Flow Editor]]
+**Engine**
 - [[Plan Schema]]
-- [[Rhai Policy Cookbook]]
-
-**How it decides**
+- [[Cycle Evaluation]]
 - [[Evidence and Trust]]
-- [[Scheduling and Escalation]]
-- [[Release and Recovery]]
+- [[Rhai Policy Sandbox]]
+- [[Actions and Recovery]]
+- [[Coordination and Distribution]]
 
-**Risks and deployment**
-- [[Threat Model and Privacy]]
-- [[Distributed Deployment Design]]
+**Interfaces**
+- [[WASM and Browser Editor]]
 - [[Adapter Authoring]]
 
-**Project**
-- [[Majordomus Prismatic Integration]]
-- [[Testing and Reproduction]]
+**Security**
+- [[Threat Model]]
+
+**Records**
 - [[ADR Index]]
 - [[Roadmap]]
+- [[Ecosystem Dependencies]]
+- [[Glossary]]
+
+**Repository tree**
+- [.githooks](githooks)
+- [.github](github)
+  - [workflows](github-workflows)
+- [scripts](scripts)
+  - [vendor](scripts-vendor)
+    - [site-kit](scripts-vendor-site-kit)
+      - [templates](scripts-vendor-site-kit-templates)
+- [site](site)
+  - [static](site-static)
+    - [img](site-static-img)
+    - [js](site-static-js)
+  - [styles](site-styles)
+  - [templates](site-templates)
+    - [partials](site-templates-partials)
 
 **Elsewhere**
-- [Site (English)](https://korczis.github.io/grand-finale/en/)
-- [Site (Czech)](https://korczis.github.io/grand-finale/)
+- [Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/)
 - [Simulations](https://korczis.github.io/grand-finale/en/simulate/)
 - [Source](https://github.com/korczis/grand-finale)

@@ -1,9 +1,11 @@
-# Majordomus, Prismatic and AlgoGlyph: what is reused from the ecosystem, and what stays a design
+# Ecosystem Dependencies: AlgoGlyph in the build, Majordomus in the development process, Prismatic not used
 
 Grand Finale reuses parts of its owner's ecosystem where the code and licence allow, and states
 each integration exactly as it is. This page follows
 [ADR 0006](https://github.com/korczis/grand-finale/blob/main/docs/adr/0006-majordomus-prismatic-algoglyph.md)
-(landing with PR #2).
+(landing with PR #2). The reader's version:
+[Majordomus, Prismatic and AlgoGlyph](https://korczis.github.io/grand-finale/en/architecture/majordomus-prismatic-algoglyph/)
+in Mechanisms and principles.
 
 ## Status
 
@@ -63,4 +65,4 @@ the content atlas as a typed bilingual registry (0003). See [[ADR Index]].
 ## Related
 
 [[ADR Index]] · [[Testing and Reproduction]] ·
-[Majordomus, Prismatic and AlgoGlyph on the site](https://korczis.github.io/grand-finale/en/architecture/majordomus-prismatic-algoglyph/)
+[Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/)

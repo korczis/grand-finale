@@ -1,12 +1,41 @@
-# Scheduling and Escalation: cycles, windows, misses and asking friends
+# Cycle Evaluation: how evaluate(plan, log, now) decides a cycle, node by node
 
-A plan is the graph of **one cycle**. The schedule repeats it; nothing else does. This page
-follows one cycle from the moment it is due to its close, and shows where a missed check-in
-leads: to escalation, never to a conclusion about the person.
+`gf_engine::eval::evaluate(plan, log, now) -> Trace` is a pure function: no wall clock, no
+randomness, no I/O. It validates the plan, refuses to run an invalid or unauthorized one, ingests
+the log, then replays every cycle from the schedule's `first` instant up to `now`, walking the
+plan's graph node by node. A plan is the graph of **one cycle**; the schedule repeats it. A
+missed check-in leads to escalation, never to a conclusion about the person.
 
 > **Landing note.** Written from `crates/gf-engine/src/eval.rs` and `crates/gf-model/src/time.rs`,
 > which land with PR #1 (`feat/engine-simulator`). Time in the engine is virtual: it never reads
 > a wall clock. Every instant comes from the plan, the evidence log or the caller's `now`.
+> The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
+
+## The evaluation loop
+
+1. **Plan.** An invalid plan gives the status `invalid` (`plan.invalid`); a revision whose
+   authorization is missing or invalid gives `paused` (`plan.unauthorized`). The plan's policies
+   are loaded once per call.
+2. **Ingestion.** Reading stops at the first entry received after `now`; bad times, wrong
+   positions, non-monotonic receive times and duplicates are refused (see [[Evidence and Trust]]).
+3. **Cycles.** For cycle *k* opening at or before `now`, the engine walks from the schedule node,
+   taking the edge for each node's outcome, until the cycle ends:
+
+| Cycle end | Cycle result | Trace status if it is the last |
+|---|---|---|
+| a node is still waiting and its deadline is after `now` | `pending` | `awaiting`, with `next_deadline` |
+| a `complete` node | `confirmed` or `missed` | the next cycle is evaluated |
+| a stand-down | `cancelled` (`cycle.stood_down`), the miss counter resets | the next cycle is evaluated |
+| the cycle pauses | `paused` | `paused`, with the node and the reason |
+| an action's effect | `effected` | `effected`: the plan ends |
+
+4. **Trace.** Events are sorted by time (ties keep the order they were emitted in), and the
+   trace digest is SHA-256 over GF-CJ1 of the trace. The trace lists the cycles with their paths and deadlines, every
+   event with its rule id, the intents and the requests the simulated parties answer.
+
+When the next cycle opens after `now`, the status is `awaiting` with that opening as the deadline.
+At most 520 cycles (`MAX_CYCLES`) are evaluated in one call; past that the status is `paused`
+with the reason "split the log".
 
 ## Status
 
@@ -43,9 +72,7 @@ sequenceDiagram
 
 The `schedule` node declares `every` (1 day to 365 days) and `first` (an instant). Cycle *k* is
 due at `first + k * every`. If a cycle closes after the next slot has passed (a long escalation,
-for example), the next cycle opens at the first slot that is not before the close. The engine
-evaluates at most 520 cycles in one call; beyond that the trace pauses and asks for the log to be
-split.
+for example), the next cycle opens at the first slot that is not before the close.
 
 ## The window
 
@@ -73,7 +100,7 @@ before escalating.
 
 After a verified `elapsed` window, the reference plan asks a Rhai policy for a route:
 `escalate`, `recheck` (close the cycle as missed and check again next cycle) or `review` (pause
-for a human). Any failure or undeclared route is `unknown`. See [[Rhai Policy Cookbook]].
+for a human). Any failure or undeclared route is `unknown`. See [[Rhai Policy Sandbox]].
 
 ## Escalation to friends
 
@@ -94,7 +121,7 @@ period.
 
 | Quorum outcome | Rule id | Next in the reference plan |
 |---|---|---|
-| `met` | `quorum.met` | the `release` action (see [[Release and Recovery]]) |
+| `met` | `quorum.met` | the `release` action (see [[Actions and Recovery]]) |
 | `unmet` | `quorum.unmet` | `review` (pause); a missing quorum never authorizes |
 | `unknown` | `quorum.conflict` or a policy failure | `review` (pause) |
 
@@ -116,12 +143,13 @@ quorum of 2 of 3, and a release behind 2 of 3 coordinators, a 1-day acknowledgme
 ## Scenarios that exercise it
 
 `timely-confirmation`, `friend-confirms-contact`, `late-confirmation`, `channel-outage`,
-`cautious-policy`, `automated-activity`. Simulate them on the site at
-<https://korczis.github.io/grand-finale/en/simulate/> (PR #2) or with `grand-finale simulate`
-([[Quick Start]]).
+`cautious-policy`, `automated-activity`. Run them with `grand-finale simulate`
+([[Build and Verify]]) or in the browser at <https://korczis.github.io/grand-finale/en/simulate/>
+(PR #2).
 
 ## Related
 
 [[Plan Schema]] · [[Evidence and Trust]] ·
-[Regular check-ins](https://korczis.github.io/grand-finale/en/features/regular-check-ins/) ·
-[Escalation and grace](https://korczis.github.io/grand-finale/en/features/escalation-and-grace/)
+[Unknown is not silence](https://korczis.github.io/grand-finale/en/rules/unknown-is-not-silence/) ·
+[Friends' quorum](https://korczis.github.io/grand-finale/en/rules/friends-quorum/) ·
+[Self-hosted check-in and escalation workflows](https://korczis.github.io/grand-finale/en/architecture/self-hosted-check-ins/)

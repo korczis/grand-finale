@@ -6,6 +6,7 @@ what is tested, where, and how to reproduce a result yourself. Every scenario is
 
 > **Landing note.** The Rust tests, fixtures and CI land with PR #1 (`feat/engine-simulator`);
 > the browser tests land with PR #2 (`feat/bilingual-site`).
+> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -88,7 +89,7 @@ Unit tests sit next to the code in `gf-model` (canonical JSON, signatures, time)
   must reach the trace digest the native engine computed when the site was built, and, when
   `GF_CLI` names the `grand-finale` binary, the digest the command line computes now. A failed
   engine load and a digest mismatch are shown, not hidden.
-- `editor.spec.mjs`: the editor (see [[Flow Editor]]).
+- `editor.spec.mjs`: the editor (see [[WASM and Browser Editor]]).
 - `journey.spec.mjs`, `reader.spec.mjs`, `routes.spec.mjs`: reader paths, phone width,
   keyboard, no-JavaScript reading, every sitemap page, reciprocal language alternates, the 404.
 - `coverage.mjs`: a gate that every executable line of the site's own scripts ran.
@@ -122,5 +123,5 @@ diff that was shown. See [[Home]].
 
 ## Related
 
-[[Quick Start]] · [[Evidence and Trust]] · [[Release and Recovery]] ·
-[Simulator on the site](https://korczis.github.io/grand-finale/en/features/simulator/)
+[[Build and Verify]] · [[Evidence and Trust]] · [[Actions and Recovery]] ·
+[Simulations](https://korczis.github.io/grand-finale/en/simulate/)

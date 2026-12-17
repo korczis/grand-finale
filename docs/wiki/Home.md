@@ -1,107 +1,98 @@
-# Grand Finale wiki: decisions that still hold when you cannot act
+# Grand Finale technical wiki: the engine, its contracts and how to verify them
 
-Grand Finale is a self-hostable, simulation-first system for actions a person authorized in
-advance, run when that person can no longer be reached. The person, called the **principal**,
-declares a **plan**: how often they confirm that they are reachable, who is asked when they fall
-silent, how much signed evidence an action needs, and what a simulated release would do. A pure,
-deterministic engine evaluates the plan against an append-only log of signed evidence and writes
-a trace of what it *would* do.
+Grand Finale runs actions that a person authorized in advance, after contact with that person is
+lost. Loss of contact is a workflow condition and never a declaration of death. Every effect in
+this release is simulated. The product story, the use cases and the interactive simulations are
+on the site: <https://korczis.github.io/grand-finale/en/>. This wiki is the technical home: how
+the engine decides, what it accepts as evidence, where the policy boundary is, and how to build
+and verify all of it from source.
 
-**Loss of contact is a workflow condition, never a declaration of death.** A person may be
-missing, detained, in hospital, isolated, under pressure or simply out of reach. A missed
-check-in moves a plan to escalation; it never proves anything about the person
-([`project.silence-is-not-death`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/silence-is-not-death.v1.md)).
+> **Landing note.** The engine (`crates/`, `fixtures/`, the CLI, Rust CI) lands with PR #1
+> (`feat/engine-simulator`). The site, the browser editor, the Playwright suite and
+> `docs/adr/0001` to `0006` land with PR #2 (`feat/bilingual-site`). Until they merge, links to
+> those paths on `main` answer 404. The reader's version of the mechanisms is
+> [Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/).
 
-> [!IMPORTANT]
-> **Every effect is simulated.** Every channel carrier is `simulated`, every document is
-> synthetic, and every real adapter is registered as inert: it declares what it would need and
-> refuses to be constructed. Nothing in this project sends a message, publishes, releases a
-> credential or transfers a repository.
+## Technical map
 
-## Where things stand
+| Area | Source | Page |
+|---|---|---|
+| Plan model: `grand-finale.plan/v1`, GF-CJ1 digest, validator, S1 | `crates/gf-model` | [[Plan Schema]] |
+| Evaluator: `evaluate(plan, log, now) -> Trace`, cycles, windows, escalation, quorum | `crates/gf-engine/src/eval.rs` | [[Cycle Evaluation]] |
+| Evidence: log ingestion, statements, Ed25519, rejection codes | `gf-model/src/evidence.rs`, `crypto.rs`, `eval.rs` | [[Evidence and Trust]] |
+| Policy sandbox: the Rhai host, `ctx`, limits, bounds | `crates/gf-engine/src/policy.rs` | [[Rhai Policy Sandbox]] |
+| Actions: R1, node agreement, hold, stand-down, effect ids, replay recovery | `eval.rs`, `adapters.rs` | [[Actions and Recovery]] |
+| Coordination rounds, partitions, what distribution still needs | `eval.rs`, `sim.rs` | [[Coordination and Distribution]] |
+| Simulator and WASM: `grand-finale.scenario/v1`, `gf_call` ABI, the browser editor | `sim.rs`, `crates/gf-wasm`, `site/static/js/gf-sim.js` | [[WASM and Browser Editor]] |
+| Adapter traits and registry | `crates/gf-engine/src/adapters.rs` | [[Adapter Authoring]] |
+| CLI: `grand-finale validate, digest, sign, simulate, evaluate, check` | `crates/gf-cli` | [[Build and Verify]] |
+| Threats, mitigations, limits, with the rule id and test for each | all of the above | [[Threat Model]] |
+| Tests, fixture scenarios, CI, reproducing a trace digest | `crates/gf-engine/tests`, `fixtures/`, `.github/workflows/ci.yml` | [[Testing and Reproduction]] |
+| Decision records | `docs/adr/`, `.ai/repo/adrs/` | [[ADR Index]] |
+| AlgoGlyph, Majordomus, Prismatic | `Cargo.toml`, `.ai/`, `.githooks/` | [[Ecosystem Dependencies]] |
+| Milestones and issues on record | `.ai/repo/project/` | [[Roadmap]] |
+| Terms | | [[Glossary]] |
+| Repository tree, one page per folder | `README.md` in every folder | sidebar, "Repository tree" |
 
-The wiki uses the five status labels of
-[`project.honest-status`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/honest-status.v1.md)
-and no other wording for status.
+## Build and verify in one screen
 
-| Label | Means |
-|---|---|
-| proposed | Designed in words, nothing built. |
-| illustrated | A walkthrough or picture, not driven by the engine. |
-| simulated | Driven by gf-engine on synthetic data; no real effect possible. |
-| implemented | Real code paths exist and are tested; not yet run in production. |
-| operationally verified | Run in production and checked by evidence. |
+```sh
+git fetch origin feat/engine-simulator && git switch feat/engine-simulator   # until PR #1 merges
+cargo test --workspace --locked
+cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
+cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked
+```
 
-| Capability | Status | Where |
+The toolchain pin is `rust-toolchain.toml` (1.98.1, MSRV 1.90). The details are in
+[[Build and Verify]].
+
+## Component status
+
+This table uses the five labels of
+[`project.honest-status`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/honest-status.v1.md):
+proposed, illustrated, simulated, implemented, operationally verified.
+
+| Component | Status | Where |
 |---|---|---|
 | Plan model, validator, static invariant S1 | implemented | PR #1 (`gf-model`) |
 | Deterministic evaluator, runtime invariant R1 | implemented | PR #1 (`gf-engine`) |
-| Sandboxed Rhai policies | implemented | PR #1 (`gf-engine/src/policy.rs`) |
+| Sandboxed Rhai policy host | implemented | PR #1 (`gf-engine/src/policy.rs`) |
 | Check-ins, escalation, friends' quorum, node agreement, hold | simulated | PR #1 fixtures |
 | Release and notification effects | simulated | outbox only |
-| `grand-finale` command line | implemented | PR #1 (`gf-cli`) |
-| Engine in the browser (WASM) and the plan editor | implemented | PR #2 (site) |
+| `grand-finale` CLI | implemented | PR #1 (`gf-cli`) |
+| Engine in WASM, browser editor | implemented | PR #2 |
 | Real carriers (e-mail, SMS, Git, social, chain) | proposed | registered inert |
-| Self-hosted independent nodes | proposed | [[Distributed Deployment Design]] |
+| Network protocol between independent nodes | proposed | [[Coordination and Distribution]] |
 | Threshold custody of release material | proposed | ADR 0005 |
 
 Nothing is operationally verified.
 
-> **Landing note.** The engine (crates, fixtures, CLI) lands with PR #1 (`feat/engine-simulator`);
-> the bilingual site, the editor and the ADRs under `docs/adr/` land with PR #2
-> (`feat/bilingual-site`). Until they merge, links to those files on `main` answer 404.
-
-## Read by what you need
-
-| You want to | Start with |
-|---|---|
-| Run the simulator from source | [[Quick Start]] |
-| Learn the words the engine uses | [[Concepts and Glossary]] |
-| Build or edit a plan | [[Flow Editor]], [[Plan Schema]] |
-| Write a policy | [[Rhai Policy Cookbook]] |
-| Know what counts as evidence | [[Evidence and Trust]] |
-| Understand cycles, windows and escalation | [[Scheduling and Escalation]] |
-| Understand the release path and recovery | [[Release and Recovery]] |
-| Judge the risks | [[Threat Model and Privacy]] |
-| Plan independent nodes | [[Distributed Deployment Design]] |
-| Add an adapter | [[Adapter Authoring]] |
-| See how the ecosystem is used | [[Majordomus Prismatic Integration]] |
-| Reproduce a result or a test | [[Testing and Reproduction]] |
-| Read the decisions | [[ADR Index]] |
-| See what comes next | [[Roadmap]] |
-
-## One cycle at a glance
+## The cycle the engine evaluates
 
 ```mermaid
 flowchart LR
   S[schedule: due] --> C[challenge: issued]
   C --> W{window}
   W -- confirmed --> OK[complete: confirmed]
-  W -- elapsed, verified silence --> B{branch: Rhai policy}
+  W -- elapsed --> B{branch: Rhai}
   W -- unknown --> P[pause]
-  B -- escalate --> F{attestation: friends}
+  B -- escalate --> F{attestation}
   B -- recheck --> M[complete: missed]
   F -- contact --> OK
   F -- collected --> Q{quorum}
-  Q -- met --> A[action: rounds, hold, simulated effect]
+  Q -- met --> A[action: R1, rounds, hold, simulated effect]
   Q -- unmet / unknown --> P
 ```
 
-This is the reference plan `fixtures/plans/journalist.plan.json` (PR #1), reduced to its main
-edges. Every `unknown` outcome leads to a pause; no path reaches the action without a verified
-`elapsed` window and a `met` quorum.
-
-## Elsewhere
-
-- Site (Czech): <https://korczis.github.io/grand-finale/>
-- Site (English): <https://korczis.github.io/grand-finale/en/>; the repository map at
-  <https://korczis.github.io/grand-finale/en/docs/>
-- Source: <https://github.com/korczis/grand-finale>
+This is the fixture `fixtures/plans/journalist.plan.json`, reduced to its main edges. Every
+`unknown` outcome leads to a pause, and no path reaches the action without `window -> elapsed` and
+`quorum -> met` (S1, checked again at runtime as R1).
 
 ## About this wiki
 
-The pages are written in the repository under `docs/wiki/` and published with
-`scripts/wiki-sync.sh`, which shows a diff of every page it would change and refuses to
-overwrite an edit made here unless the operator applies the diff they saw. Edit the repository,
-not the wiki. Diagrams are Mermaid, rendered by GitHub; they are static because a wiki runs no
-script. The interactive simulations are on the site.
+- **Two sources.** The pages listed above are written in the repository under `docs/wiki/` and
+  published with `scripts/wiki-sync.sh`. That script shows the diff of every page it would change
+  and publishes only the diff that was shown. The folder pages under "Repository tree" are
+  generated from each folder's `README.md` by `scripts/readme-index.mjs --wiki`. Edit the
+  repository, never the wiki.
+- **Diagrams** are Mermaid rendered by GitHub. They are static because a wiki runs no script.

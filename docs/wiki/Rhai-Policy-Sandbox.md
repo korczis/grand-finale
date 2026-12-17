@@ -1,14 +1,17 @@
-# Rhai Policy Cookbook: change a decision without recompiling, inside the host's bounds
+# Rhai Policy Sandbox: where policies are called, the ctx they get, the limits, and the bounds the host enforces
 
-Some decisions in a plan stay changeable without a new engine build: whether to escalate after a
-missed cycle, how long friends get, whether the friends' threshold should rise. They are Rhai
-functions in the plan's `policies`. **A policy proposes; the host enforces.** It cannot reach
-outside the evaluator, and it cannot weaken an invariant.
+A plan's `policies` are Rhai sources, compiled by the host in `crates/gf-engine/src/policy.rs`
+and called at three points of a cycle: a `branch` route, a `grace` length and a quorum `raise`.
+Each call gets a read-only `ctx` map, runs in an engine with no registered host function and
+bounded operations and sizes, and returns a proposal the host checks against the plan's bounds.
+**A policy proposes; the host enforces.** Any failure is the outcome `unknown`, so a policy
+cannot weaken an invariant or reach outside the evaluator.
 
 > **Landing note.** The policy host is `crates/gf-engine/src/policy.rs` and the fixture policies
 > are `fixtures/policies/*.rhai`, both landing with PR #1 (`feat/engine-simulator`). The decision
 > is [ADR 0001](https://github.com/korczis/grand-finale/blob/main/docs/adr/0001-rhai-policies-no-native-libraries.md),
 > which lands with PR #2.
+> The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
@@ -121,7 +124,7 @@ The scenario `cautious-policy` replays the same verified silence as `silent-rele
 cautious policy: the first miss only re-checks, the second escalates with a five-day grace and
 requires every friend, two of three is not enough, and the plan pauses. No Rust was recompiled.
 
-## Recipes
+## Untested recipes
 
 These recipes are examples for this page. They are not fixtures and no test runs them; copy one
 into a plan, then validate and simulate the plan before relying on it.
@@ -192,5 +195,5 @@ tests in `policy.rs` cover top-level statements, imports and `eval`, and the ope
 
 ## Related
 
-[[Plan Schema]] · [[Scheduling and Escalation]] · [[Threat Model and Privacy]] ·
-[Rhai policies on the site](https://korczis.github.io/grand-finale/en/features/rhai-policies/)
+[[Plan Schema]] · [[Cycle Evaluation]] · [[Threat Model]] ·
+[The policy proposes, the host enforces](https://korczis.github.io/grand-finale/en/rules/policy-proposes-host-enforces/)

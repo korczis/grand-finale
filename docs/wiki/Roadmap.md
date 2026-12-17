@@ -77,4 +77,4 @@ names what it lacks; see [[Adapter Authoring]]).
 
 ## Related
 
-[[Home]] · [[ADR Index]] · [[Distributed Deployment Design]]
+[[Home]] · [[ADR Index]] · [[Coordination and Distribution]]
