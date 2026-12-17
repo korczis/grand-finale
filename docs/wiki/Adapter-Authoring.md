@@ -1,0 +1,91 @@
+# Adapter Authoring: the boundaries an adapter implements, the registry, and why real adapters stay inert
+
+Adapters are the typed boundaries between the pure engine and the world: clocks, evidence,
+storage, coordination, actions, policy and crypto. The engine itself never touches the world; an
+adapter does. **In this release only synthetic adapters run.** Real carriers are registered as
+inert: they declare what they would need and refuse to be constructed.
+
+> **Landing note.** Written from `crates/gf-engine/src/adapters.rs` (PR #1,
+> `feat/engine-simulator`). That file's registry is the list every generated inventory derives
+> from; the table below is a copy of it at PR #1's head and is not generated. If the two differ,
+> the source wins.
+
+## Status
+
+| Part | Status |
+|---|---|
+| The `Clock`, `Store`, `ActionSink` traits and the synthetic adapters | implemented |
+| What the synthetic adapters carry | simulated |
+| Real carriers and real actions | proposed (registered inert or planned) |
+| A plug-in boundary for third-party adapters | proposed (ADR 0001: a versioned WASM or subprocess boundary, with its own ADR) |
+
+## The traits
+
+| Trait | Contract |
+|---|---|
+| `Clock` | `now() -> Instant`. The evaluator takes `now` as an argument; this is how a host obtains it. `VirtualClock` is a fixed instant. |
+| `Store` | `log()`, `append(entries)` (refuses anything that would rewrite an existing position), `executed()`, `mark_executed(effect_id)`. |
+| `ActionSink` | `execute(intent, store) -> bool`: true when executed now, false when the effect id was already executed. Implementations must be idempotent by effect id. |
+
+Helpers: `sync_log(store, log)` brings a store up to a newer log and refuses one whose prefix
+differs ("refusing to rewrite history"); `apply_intents(intents, sink, store)` executes every
+intent of a trace once per effect id.
+
+## The registry
+
+Each entry has an id, a kind, a status (`synthetic`: runs, no external effect; `inert`:
+registered, refuses to run; `planned`), the capabilities it provides and a summary.
+
+| Id | Kind | Status | Provides | Summary |
+|---|---|---|---|---|
+| `clock.virtual` | clock | synthetic | `clock.virtual` | Virtual time passed in by the caller; no wall clock. |
+| `evidence.simulator` | evidence | synthetic | `channel.{email,sms,git,social,chain}.simulated`, `attestation.friends` | Plays principal, friends and monitors from a scenario; signs with published test keys. |
+| `crypto.ed25519` | crypto | synthetic | `crypto.ed25519.verify` | Ed25519 strict verification (ed25519-dalek) over GF-CJ1 statements. |
+| `policy.rhai` | policy | synthetic | `rhai.policy` | Sandboxed Rhai: no imports, eval, clock, I/O; bounded operations and sizes. |
+| `coordination.simulated` | coordination | synthetic | `coordination.simulated` | Simulated independent nodes: delays, partitions, stale views, hold votes. |
+| `store.memory` | store | synthetic | `store.effect_ledger` | Append-only log and effect ledger in memory (browser, tests). |
+| `store.files` | store | synthetic | `store.effect_ledger` | Append-only JSONL log, trace and effect ledger in a local directory (CLI). |
+| `action.outbox` | action | synthetic | `effect.simulated_release`, `effect.simulated_notify` | Writes simulated effects to a local outbox, once per effect id. |
+| `channel.email.smtp` | evidence | inert | none | Real e-mail challenges and replies. Inert: needs carrier health attestation design. |
+| `channel.sms.gateway` | evidence | inert | none | Real SMS. Inert: delivery receipts are not yet a verified observation. |
+| `channel.git.signed` | evidence | inert | none | Signed responses on a Git host. Inert: key custody and host attestation pending. |
+| `channel.social` | evidence | inert | none | Social carriers may carry a signed response; activity never counts. |
+| `channel.chain` | evidence | inert | none | A chain may carry a signed response; public metadata leaks timing. |
+| `action.encrypted_bundle` | action | planned | none | Recipient-scoped encrypted bundles with threshold key release (ADR 0005). |
+
+`construct(id)` returns the entry only for a synthetic adapter; for any other it fails with
+"adapter '<id>' is <status>: it cannot run in this release".
+
+## Capabilities: how a plan meets the registry
+
+The validator infers the capabilities a plan needs from its nodes and channels
+(`inferred.capabilities`): `clock.virtual`, `channel.<kind>.simulated` per channel,
+`crypto.ed25519.verify` for signature channels and attestations, `rhai.policy` for any policy
+call, `attestation.friends`, `effect.simulated_notify` for an escalation, `coordination.simulated`,
+`store.effect_ledger`, and `effect.simulated_release` or `effect.simulated_notify` per action.
+`missing_capabilities(required)` lists those no synthetic adapter provides, so a plan that needs
+a real carrier is visibly unrunnable.
+
+## Writing an adapter today
+
+What can be added now is another **synthetic** adapter, for example a different store:
+
+1. Implement the trait (`Store` or `ActionSink`) with no external effect. An `ActionSink` must
+   check the effect ledger before executing and record the effect id after.
+2. Add a registry entry with status `synthetic`, its kind, the capabilities it provides and a
+   one-line summary.
+3. Test it: append-only behaviour, idempotency by effect id, refusal to rewrite history (see the
+   tests at the end of `adapters.rs`).
+4. Keep the engine pure: an adapter is called by a host around `evaluate`, never from inside it,
+   and never from a Rhai policy.
+
+A **real** adapter is out of scope for this release. Before one can exist, its inert entry names
+what is missing (carrier health attestation, verified delivery receipts, key custody, host
+attestation), and each needs its own decision record. ADR 0001 rules out loading native dynamic
+libraries at any time; a future extension point uses a versioned WASM or subprocess boundary.
+A real adapter will promise only what the service behind it allows.
+
+## Related
+
+[[Distributed Deployment Design]] · [[Release and Recovery]] · [[ADR Index]] ·
+[Rust, Rhai and WASM on the site](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)

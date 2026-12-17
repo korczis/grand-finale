@@ -1,0 +1,113 @@
+# Release and Recovery: the path to an effect, the stand-down, and recovery after interruption
+
+An effect is the last step of a long path, and every step can stop it. This page follows an
+`action` node from the quorum to the simulated effect, then shows how the engine recovers after a
+restart and how a paused plan resumes. **Every effect is simulated:** a release writes a synthetic
+document's id and its recipients to a local outbox, and nothing leaves the process.
+
+> **Landing note.** Written from `crates/gf-engine/src/eval.rs` and
+> `crates/gf-engine/src/adapters.rs` (PR #1, `feat/engine-simulator`). Threshold custody is
+> [ADR 0005](https://github.com/korczis/grand-finale/blob/main/docs/adr/0005-threshold-custody.md),
+> status proposed, landing with PR #2.
+
+## Status
+
+| Part | Status |
+|---|---|
+| R1, node agreement, hold, stand-down, idempotent effects, replay recovery | implemented |
+| `simulated_release`, `simulated_notify` | simulated |
+| Encrypted, per-recipient bundles with threshold key release (`action.encrypted_bundle`) | proposed |
+| Any real release, notification or transfer | proposed |
+
+## The path to an effect
+
+```mermaid
+flowchart TB
+  Q[quorum: met] --> R1{R1: path passed window elapsed<br/>and quorum met, no unknown?}
+  R1 -- no --> X[invariant.r1: no action]
+  R1 -- yes --> RD[round r: acknowledgments<br/>bound to digest, cycle, action, r, position, deadline]
+  RD -- threshold reached --> H[hold]
+  RD -- failed --> N{rounds left?}
+  N -- yes --> RD
+  N -- no --> P[coordination.pause]
+  H -- stand-down at or before the end --> SD[cancel.stand_down: nothing released]
+  H -- hold passes --> FX[effect.simulated_release: outbox]
+  FX -. stand-down later .-> LATE[cancel.after_effect: recorded, undoes nothing]
+```
+
+1. **R1.** The engine re-checks, on the path this cycle actually took, that it passed a window by
+   `elapsed` and a quorum by `met` and took no `unknown` edge. This holds even if validation was
+   bypassed.
+2. **Node agreement.** Rounds of signed acknowledgments, described on
+   [[Distributed Deployment Design]].
+3. **Hold.** After agreement, the hold (1 hour to 30 days; 24 hours in the reference plan) gives
+   the principal a last chance.
+4. **Stand-down.** A signed `cancel` for this cycle, or a valid late reply to this cycle's
+   challenge, received at or before the end of the hold wins; a tie goes to the stand-down. The
+   cycle closes as cancelled and the miss counter resets.
+5. **Effect.** The intent `simulated_release` or `simulated_notify` is recorded with the reason
+   "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without
+   stand-down". The trace status becomes `effected`: the plan ends.
+
+## Each effect has its own conditions
+
+Every `action` node carries its own coordination and hold, and S1 applies to every path that
+reaches it. Rule [`project.publication-safety`](https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/publication-safety.v1.md)
+adds what the engine cannot check: public disclosure is never the first or automatic effect, a
+public release needs stricter and independent confirmation than a private handover, and Grand
+Finale is not a legal will and transfers no legal ownership.
+
+## Idempotency
+
+An effect id is `fx-` plus 16 hex digits of SHA-256 over `gf-effect/v1|digest|cycle|node|kind`.
+It does not depend on the round or on when the engine ran. The only action sink in this release,
+the outbox, executes an intent only if its effect id is not in the effect ledger, then records
+it. Running the same trace again executes nothing new.
+
+## Recovery after interruption
+
+Evaluation is a pure function of the plan, the log and `now`, and it replays the log from the
+start every time. That is the whole recovery procedure:
+
+- **Restart.** Load the stored log and evaluate again. The same inputs give a byte-identical
+  trace and trace digest, so decisions already made are made again identically, and the effect
+  ledger keeps each effect to one execution.
+- **Time advancing.** A decision for a past interval never changes as `now` moves forward
+  (property test `past_decisions_are_stable_as_time_advances`).
+- **Late evidence.** Evidence received after a node's interval ended never changes that node's
+  decision.
+- **Rewritten history is refused.** A stored log accepts only an extension of itself.
+
+With the command line, `grand-finale simulate <scenario> --state <dir>` persists the log, the
+ledger, the outbox and the trace, and a second run resumes from them (see [[Quick Start]]).
+
+## Resuming a paused plan
+
+A pause (declared, implicit on `unknown`, a failed coordination or an unauthorized revision)
+stops the plan. It resumes only through a new revision that the principal authorizes, with
+`revision` incremented and `parent_digest` naming the digest it replaces. Riskier changes (a
+shorter window, a lower threshold, an added action or friend, a changed script) are to require a
+cooling-off period, a second channel and notice; that is proposed in ADR 0002. Today any content
+change invalidates the signature until the principal signs again.
+
+## Threshold custody (proposed)
+
+A logical quorum inside software does not bind an operator who holds plaintext and a credential
+that can publish it. ADR 0005 proposes per-recipient encryption on the principal's device, a
+content key split k-of-n among friends or independent nodes and released only on a signature
+over `(plan_digest, cycle, action_id, effect_id)`, and no operator holding a publishing
+credential. Coercion of k share holders could still release early, and recovery when shares are
+lost needs a documented procedure before any real release exists.
+
+## Proven by
+
+Scenarios `silent-release`, `cancel-during-hold`, `cancel-after-effect`, `partition-recovery`,
+`no-agreement`; tests `restart_replays_the_log_and_runs_each_effect_once`,
+`runtime_invariant_r1_holds_even_if_validation_is_bypassed`,
+`cancellation_versus_decision_ordering` (PR #1).
+
+## Related
+
+[[Threat Model and Privacy]] · [[Evidence and Trust]] ·
+[Hold and stand-down](https://korczis.github.io/grand-finale/en/rules/hold-and-stand-down/) ·
+[Separate effect conditions](https://korczis.github.io/grand-finale/en/features/separate-effect-conditions/)

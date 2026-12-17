@@ -1,0 +1,164 @@
+# Plan Schema: the fields of grand-finale.plan/v1, their bounds and the validator's codes
+
+A plan is one JSON document, `grand-finale.plan/v1`. The editor, the command line, the runtime,
+the WASM build and the site all read this one model. Every type refuses unknown fields
+(`deny_unknown_fields`). This page is written from `crates/gf-model/src/plan.rs` and
+`crates/gf-model/src/validate.rs`.
+
+> **Landing note.** These files land with PR #1 (`feat/engine-simulator`). A generated JSON
+> Schema is not written yet: the types derive `schemars::JsonSchema` behind the crate feature
+> `schema`, but no generator emits a schema file (proposed).
+
+## Status
+
+| Part | Status |
+|---|---|
+| Parsing, validation, S1, digest, authorization check | implemented |
+| Channels, documents and effects | simulated (`carrier` must be `simulated`, documents must be synthetic) |
+| Reauthorization rules for riskier changes (cooling-off, second channel, notice) | proposed (ADR 0002) |
+
+## Top level
+
+| Field | Type | Meaning |
+|---|---|---|
+| `schema` | string | Always `grand-finale.plan/v1`. |
+| `id` | id | Stable plan id. |
+| `revision` | integer | From 1; every authorized change increments it. |
+| `parent_digest` | string, optional | Digest of the authorized revision this one replaces. |
+| `title` | string | 1 to 200 bytes. |
+| `principal` | object | `label` and `verifier` (a verifier with role `principal`). |
+| `verifiers` | array | Every key that may sign anything in the plan; at most 32. |
+| `channels` | array | Response carriers. |
+| `recipients` | array | `id`, `label`. |
+| `documents` | array | `id`, `label`, `synthetic` (must be `true`). |
+| `policies` | array | Rhai modules: `id`, `language` (`rhai`), `version`, `source` (at most 16 KiB). |
+| `nodes` | array | At most 64. |
+| `edges` | array | At most 128; `from`, `to`, `on` (the outcome of `from` that takes the edge). |
+| `authorization` | object, optional | `verifier`, `digest`, `signature`. Without it the runtime pauses. |
+
+An **id** matches `^[a-z][a-z0-9._-]{0,63}$`. Ids are unique across every collection, and `input`
+is reserved (AlgoGlyph's planner uses it). A plan file is at most 256 KiB.
+
+**Verifier:** `id`, `label`, `role` (`principal`, `friend`, `coordinator`), `algorithm`
+(`ed25519`), `public_key` (32 bytes, lowercase hex). Two verifiers may not share a key.
+
+**Channel:** `id`, `label`, `kind` (`email`, `sms`, `git`, `social`, `chain`), `proof` (`code` or
+`signature`), `carrier` (`simulated`; anything else is the error `live_carrier`).
+
+**Node:** `id`, `label` (1 to 200 bytes), `spec` (tagged by `type`) and optional `ui: {x, y}`.
+
+## Node specs
+
+Spans are written `<n>d`, `<n>h`, `<n>m` or combinations in that order (`14d`, `36h`, `90m`,
+`8d6h`). Instants are `YYYY-MM-DDTHH:MM:SSZ` only.
+
+| `type` | Fields | Bounds the validator enforces |
+|---|---|---|
+| `schedule` | `every`, `first` | `every` 1d to 365d; exactly one schedule per plan; no edge may enter it. |
+| `challenge` | `channels`, `purpose` | At least one declared channel; `purpose` is an id such as `liveness`. |
+| `window` | `challenge`, `duration`, `required_confirmations`, `min_healthy_channels` | `duration` 1h to 90d; `challenge` names a challenge node; `required_confirmations` 1 to 3; `min_healthy_channels` 1 to the challenge's channel count. |
+| `branch` | `call: {policy, function}`, `routes` | 1 to 8 routes, unique ids, none named `unknown`; the policy exists. |
+| `attestation` | `friends`, `duration`, `grace`?, `min_grace`, `max_grace`, `contact_threshold` | Spans 1h to 30d with `min_grace <= duration <= max_grace`; friends are verifiers with role `friend`; `contact_threshold` 1 to the friend count. |
+| `quorum` | `attestation`, `threshold`, `raise`? | `attestation` names an attestation node; `threshold` 1 to its friend count. |
+| `action` | `effect`, `coordination`, `hold` | `hold` 1h to 30d; `coordination.ack_window` 1h to 7d; `rounds` 1 to 5; `threshold` 1 to the coordinator count; coordinators are distinct verifiers with role `coordinator`. |
+| `pause` | `reason` | 1 to 200 bytes. |
+| `complete` | `result` | `confirmed` or `missed`. |
+
+**Effects** (tagged by `type`): `simulated_release {document, recipients}` and
+`simulated_notify {recipients, message}` (message 1 to 200 bytes). Every recipient and document
+must be declared.
+
+**Coordination:** `coordinators`, `threshold`, `ack_window`, `rounds`. A threshold of half the
+coordinators or less is the warning `minority_threshold`: two disjoint groups could both proceed.
+
+## Edges and outcomes
+
+Every non-terminal node must have an edge for each outcome it can produce (the table is on
+[[Flow Editor]]), with one exception: an `unknown` outcome without an edge is routed to a safe
+pause and listed in `inferred.implicit_pauses`. The graph must be acyclic; the validator orders
+it with AlgoGlyph's Kahn order (`algoglyph-kernels`, `workflow::planner::topo_order`).
+
+**S1.** Every path from the schedule to an `action` passes a `window` by `elapsed` and a `quorum`
+by `met`, and takes no `unknown` edge. A violating path is the error `unsafe_path`.
+
+## The report
+
+`grand-finale validate` and the WASM `validate` operation return:
+
+| Field | Meaning |
+|---|---|
+| `ok` | No errors. |
+| `digest` | The plan digest. |
+| `authorization` | `{"state": "valid"}`, `{"state": "missing"}` or `{"state": "invalid", "reason": ...}`. |
+| `errors`, `warnings` | Lists of `{code, path, message}`. |
+| `inferred.capabilities` | What the plan's nodes need, matched against the adapter registry. |
+| `inferred.implicit_pauses` | Outcomes without an edge that pause. |
+| `inferred.order` | The evaluation order. |
+| `inferred.action_paths` | Distinct schedule-to-action paths. |
+| `inferred.unreachable` | Nodes not reachable from the schedule. |
+
+### Error codes
+
+`too_large`, `malformed_json`, `schema` (a field the type does not know, or a wrong type),
+`schema_version`, `bad_id`, `reserved_id`, `duplicate_id`, `bad_revision`, `bad_label`,
+`too_many_nodes`, `too_many_edges`, `too_many_verifiers`, `bad_principal`, `bad_algorithm`,
+`bad_public_key`, `shared_key`, `live_carrier`, `real_document`, `bad_language`,
+`policy_too_large`, `schedule_count`, `span_bounds`, `bad_span`, `bad_instant`,
+`unknown_policy`, `no_channels`, `unknown_channel`, `bad_purpose`, `bad_health_threshold`,
+`bad_reference`, `bad_confirmations`, `bad_routes`, `bad_route`, `grace_bounds`, `no_friends`,
+`not_a_friend`, `bad_contact_threshold`, `bad_threshold`, `unknown_document`, `bad_message`,
+`no_recipients`, `unknown_recipient`, `bad_coordinator`, `bad_rounds`, `bad_reason`,
+`dangling_edge`, `bad_outcome`, `duplicate_outcome`, `edge_into_schedule`,
+`unhandled_outcome`, `cycle`, `unsafe_path`.
+
+### Warning codes
+
+`no_parent` (a revision after 1 without `parent_digest`), `minority_threshold`, `unreachable`,
+`unauthorized` (the runtime pauses an unauthorized revision).
+
+## Digest and authorization
+
+The digest is `sha256:` over GF-CJ1 of the plan with `authorization` removed and each node's
+`ui` removed. The principal authorizes a revision by signing
+`{"type":"gf.plan/v1","plan":<id>,"revision":<n>,"digest":<digest>}` with Ed25519. The
+authorization is invalid when its digest is stale, when a verifier other than the principal
+signed it, or when the signature does not verify.
+
+## Example
+
+The edges of the reference plan `fixtures/plans/journalist.plan.json`:
+
+```json
+{"from":"schedule","to":"challenge","on":"due"}
+{"from":"challenge","to":"window","on":"issued"}
+{"from":"challenge","to":"review","on":"unknown"}
+{"from":"window","to":"confirmed","on":"confirmed"}
+{"from":"window","to":"policy","on":"elapsed"}
+{"from":"window","to":"review","on":"unknown"}
+{"from":"policy","to":"friends","on":"escalate"}
+{"from":"policy","to":"missed","on":"recheck"}
+{"from":"policy","to":"review","on":"review"}
+{"from":"policy","to":"review","on":"unknown"}
+{"from":"friends","to":"confirmed","on":"contact"}
+{"from":"friends","to":"quorum","on":"collected"}
+{"from":"friends","to":"review","on":"unknown"}
+{"from":"quorum","to":"release","on":"met"}
+{"from":"quorum","to":"review","on":"unmet"}
+{"from":"quorum","to":"review","on":"unknown"}
+```
+
+and two of its nodes:
+
+```json
+{"id":"window","label":"7-day answer window","spec":{"type":"window","challenge":"challenge","duration":"7d","required_confirmations":1,"min_healthy_channels":2}}
+{"id":"release","label":"Release synthetic dossier","spec":{"type":"action","effect":{"type":"simulated_release","document":"doc.dossier","recipients":["rcpt.editor","rcpt.lawyer"]},"coordination":{"coordinators":["coord.a","coord.b","coord.c"],"threshold":2,"ack_window":"1d","rounds":2},"hold":"24h"}}
+```
+
+`cargo xtask gen` fills the fixture's policy sources from `fixtures/policies/*.rhai`, its public
+keys from the test keys, derives the `journalist-cautious` variant and signs both plans.
+
+## Related
+
+[[Concepts and Glossary]] · [[Scheduling and Escalation]] · [[Rhai Policy Cookbook]] ·
+[ADR 0002](https://github.com/korczis/grand-finale/blob/main/docs/adr/0002-plan-model-and-authorization.md) ·
+[Plan model on the site](https://korczis.github.io/grand-finale/en/architecture/plan-model/)

@@ -1,0 +1,105 @@
+# Distributed Deployment Design: independent nodes, one agreed state, and what is still open
+
+The goal is a deployment with no central server: independent, self-hosted nodes that must agree
+before an action runs, so that no single operator or outage decides alone. **Today none of this
+runs on a network.** The engine simulates the coordinator nodes inside one process, and the
+production protocol is a design. This page separates what the simulation implements from what is
+open.
+
+> **Landing note.** The simulated coordination is in `crates/gf-engine/src/eval.rs` and
+> `crates/gf-engine/src/sim.rs` (PR #1, `feat/engine-simulator`). The decision is
+> [ADR 0004](https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md),
+> landing with PR #2; its status is "accepted for the simulation; the production protocol is a
+> design".
+
+## Status
+
+| Part | Status |
+|---|---|
+| Node agreement rounds, evidence position binding, partitions and recovery | simulated |
+| Keeping one simulation's log, ledger and outbox in a local directory (`grand-finale simulate --state`) | implemented |
+| Network protocol between nodes, distributed time, witness storage | proposed |
+| Key custody and rotation of friends and nodes | proposed |
+| Self-hosted independent nodes | proposed |
+
+## What runs today
+
+```mermaid
+flowchart TB
+  subgraph one process
+    S[simulator: principal, friends, monitors, coordinators] -->|evidence| L[(append-only log)]
+    L --> E[engine: evaluate plan, log, now]
+    E -->|requests: challenges, escalations, rounds| S
+    E -->|intents| O[(outbox, once per effect id)]
+  end
+```
+
+The command line keeps one node's state in a directory (`log.jsonl`, `executed.txt`,
+`outbox.jsonl`, `trace.json`). The store refuses any log that is not an extension of the stored
+one, and the effect ledger runs each effect id once. Coordinators are verifiers with role
+`coordinator` whose acknowledgments the simulator signs with the published test keys.
+
+## Node agreement, as simulated
+
+An `action` node declares `coordination: {coordinators, threshold, ack_window, rounds}`.
+
+```mermaid
+sequenceDiagram
+  participant E as Engine
+  participant A as Node A
+  participant B as Node B
+  participant C as Node C
+  E->>E: round r opens: evidence position p, deadline
+  E->>A: round request (cycle, action, r, p, deadline)
+  E->>B: round request
+  E->>C: round request
+  A-->>E: ack proceed (bound to digest, cycle, action, r, p, deadline)
+  B-->>E: ack proceed
+  E->>E: threshold reached: coordination.agreed, hold starts
+```
+
+- Each round requires `threshold` signed `proceed` acknowledgments bound to six values: the plan
+  digest, the cycle, the action, the round, the **evidence position** and the deadline. The
+  evidence position is the number of log entries received when the round opened.
+- A coordinator that acknowledges a different position has a different view of the evidence:
+  `coordination.disagreement`, and the round fails. A `hold` vote fails it too
+  (`coordination.hold`).
+- A round without enough acknowledgments by its deadline fails (`coordination.round_failed`).
+  The next round can recover, for example after a partition heals. After the last failed round
+  the action pauses (`coordination.pause`).
+- The effect id is stable across rounds, so a retried round can never produce a second effect.
+
+**Assumptions** (ADR 0004): nodes are unavailable, or honest with a stale view. Byzantine nodes
+are bounded only by a threshold above half; the validator warns at a threshold of half the
+coordinators or less (`minority_threshold`).
+
+The simulator can make a node slow (`delay`), unreachable in given rounds (`offline_rounds`),
+stale in given rounds (`stale_rounds`) or vote hold (`hold_rounds`). The scenarios
+`partition-recovery` and `no-agreement` use them.
+
+## What a real deployment needs (open)
+
+These items are named in ADR 0004, ADR 0005 and the adapter registry, and none is designed in
+detail yet:
+
+| Open item | Source |
+|---|---|
+| The agreement protocol between independent self-hosted deployments | ADR 0004 |
+| Distributed time: today the host's receive time orders evidence within one log | ADR 0004 |
+| Witness storage for the evidence log | ADR 0004 |
+| Key custody and rotation of friends and nodes | ADR 0004 |
+| The metadata (timing patterns) that public coordination reveals | ADR 0004 |
+| Carrier health attestation, so silence on a real channel can be verified | `channel.email.smtp` (inert) |
+| Delivery receipts as a verified observation | `channel.sms.gateway` (inert) |
+| Key custody and host attestation for signed responses on a Git host | `channel.git.signed` (inert) |
+| Release material no single operator can publish (threshold custody) | ADR 0005 |
+
+Until these exist, a single self-hosted process cannot protect against its own operator: a
+logical quorum inside software an operator runs is advisory against that operator (ADR 0005). See
+[[Threat Model and Privacy]].
+
+## Related
+
+[[Release and Recovery]] · [[Adapter Authoring]] · [[Roadmap]] ·
+[Distributed coordination on the site](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) ·
+[Self-hosted check-ins](https://korczis.github.io/grand-finale/en/architecture/self-hosted-check-ins/)

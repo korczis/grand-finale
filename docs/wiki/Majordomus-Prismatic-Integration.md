@@ -1,0 +1,66 @@
+# Majordomus, Prismatic and AlgoGlyph: what is reused from the ecosystem, and what stays a design
+
+Grand Finale reuses parts of its owner's ecosystem where the code and licence allow, and states
+each integration exactly as it is. This page follows
+[ADR 0006](https://github.com/korczis/grand-finale/blob/main/docs/adr/0006-majordomus-prismatic-algoglyph.md)
+(landing with PR #2).
+
+## Status
+
+| Component | How it is used | Status |
+|---|---|---|
+| AlgoGlyph `algoglyph-kernels` (`workflow`) | git dependency: `topo_order` checks acyclicity and gives the node order; `input` is a reserved node id | implemented (PR #1) |
+| AlgoGlyph WASM pattern | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen; the pattern, no code copied | implemented (PR #1) |
+| Majordomus | supervises the repository: `.ai/` layer, rules, task lifecycle, hooks, decision records | implemented (development process, on `main`) |
+| Majordomus as a consumer of Grand Finale traces | the trace and evidence log as an evidence source for Majordomus | proposed |
+| Prismatic | none: no public reusable contract for this domain was found; no "powered by Prismatic" claim | proposed (open issue) |
+
+## AlgoGlyph
+
+[AlgoGlyph](https://github.com/korczis/algoglyph) (MIT) is pinned at revision
+`bc0e3f06808d50fde423e8cbd1f7764503b0ffb8` in the workspace `Cargo.toml` with the `workflow`
+feature only. The validator binds every plan edge as a port binding and asks
+`workflow::planner::topo_order` for Kahn's order: a plan that is not acyclic is the error `cycle`,
+and the order becomes `inferred.order`. The CI job on PR #1 refuses a `Cargo.lock` that names a
+source other than crates.io and this AlgoGlyph repository.
+
+## Majordomus
+
+[Majordomus](https://majordomus.dev) (source `github.com/korczis/prismatic-majordomus`, MIT)
+supervises how this repository is developed. It is not part of the product at runtime.
+
+- The provider-neutral AI layer lives in `.ai/`: project rules (such as
+  `project.silence-is-not-death`, `project.honest-status`, `project.publication-safety`), the
+  vendored Majordomus and fleet rules, ADRs, knowledge, the `why` catalogue of areas, audiences
+  and moments, and the plan (milestones and issues, see [[Roadmap]]).
+- `CLAUDE.md`, `AGENTS.md` and `GEMINI.md` are projections of that layer.
+- Hooks (`.githooks`, wired by `policy.yaml` enforcement): pre-commit runs `majordomus doctor`
+  and the README signpost check on the staged tree; pre-push runs `majordomus finish --check`.
+
+```sh
+majordomus context                           # what a worker needs before starting
+majordomus start "<task>" --scope <paths>    # one scoped task per checkout
+majordomus check                             # consistent with policy, scope and state?
+majordomus finish --outcome completed --verify-command "<cmd>"
+```
+
+**As a consumer (proposed).** Grand Finale's trace (`grand-finale.trace/v1`) and evidence log
+(`grand-finale.evidence/v1`) are versioned, canonical and digest-addressed, which makes them
+candidates for an evidence source Majordomus could read. A runtime integration gets its own ADR
+once a versioned contract exists on both sides.
+
+## Prismatic
+
+No public, reusable Prismatic contract for this domain was found, so nothing is used and no page
+claims an integration. This stays an open issue in ADR 0006.
+
+## The `.ai` decisions that shape the ecosystem's role
+
+Three proposed ADRs on `main` under `.ai/repo/adrs/`: modules as folders discovered by
+convention (0001), the positioning as a safeguard rather than a dead man's switch (0002), and
+the content atlas as a typed bilingual registry (0003). See [[ADR Index]].
+
+## Related
+
+[[ADR Index]] · [[Testing and Reproduction]] ·
+[Majordomus, Prismatic and AlgoGlyph on the site](https://korczis.github.io/grand-finale/en/architecture/majordomus-prismatic-algoglyph/)

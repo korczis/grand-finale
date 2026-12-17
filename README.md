@@ -242,6 +242,7 @@ MIT.
 |---|---|
 | [.githooks/](.githooks/README.md) | Git hooks of the repository (git config core.hooksPath .githooks): the gates policy.yaml enforcement wires to pre-commit and pre-push. |
 | [.github/](.github) | GitHub configuration: the Actions workflows. |
+| [docs/](docs/README.md) | Project documentation: architecture decision records and the wiki source. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |
 | [site/](site/README.md) | The Zola site: the README tree rendered as one page per folder, Flowbite 4, Alpine.js and ECharts, built by scripts/site-build.mjs. |
 | [.ai/](.ai/README.md) | Exempt: Majordomus owns the .ai/ layer: each directory carries a context/v1 README.md contract (schema/id/kind front matter) that `majordomus doctor` validates. |
