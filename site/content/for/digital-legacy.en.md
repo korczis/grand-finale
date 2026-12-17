@@ -8,6 +8,7 @@ weight = 1
 [extra]
 alt = "pro-koho/digitalni-pozustalost/"
 alt_lang = "cs"
+at_risk = false
 decision = "The end of the hold decides: until then Jana can stop everything with a signed stand-down or a valid, even late, reply."
 helps = "You decide in advance who gets what and what must hold before anything moves. Any valid confirmation from you closes the cycle, even a late one."
 id = "digital-legacy"

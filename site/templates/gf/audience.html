@@ -11,6 +11,12 @@
   </div>
   <img src="{{ base }}{{ ex.image }}" alt="{{ ex.image_alt }}" width="640" height="400" class="w-full rounded-base border border-default">
 </header>
+{%- if ex.at_risk %}
+<div class="mt-6 flex items-start gap-3 rounded-base border border-warning-subtle bg-warning-soft p-4 text-base text-fg-warning" role="note" data-at-risk>
+  <svg class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  <p><strong class="font-semibold">{{ trans(key="at_risk_title", lang=lang) }}</strong> {{ trans(key="at_risk_text", lang=lang) }}</p>
+</div>
+{%- endif %}
 
 <section class="mt-10" aria-labelledby="helps">
   <h2 id="helps" class="text-2xl font-bold text-heading">{{ trans(key="how_helps", lang=lang) }}</h2>

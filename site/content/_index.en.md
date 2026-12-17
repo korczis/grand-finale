@@ -71,7 +71,7 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 path = "en/for/conflict-zones/"
-situation = "During an infrastructure outage nobody can verify what happened. One node is unreachable, another sees an older state. After recovery, delayed events arrive."
+situation = "Amira (synthetic) travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]

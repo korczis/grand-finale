@@ -8,6 +8,7 @@ weight = 4
 [extra]
 alt = "en/for/whistleblowers/"
 alt_lang = "en"
+at_risk = true
 decision = "Rozhoduje okamžik konce ochranné lhůty; shoda při stejné časové značce připadne odvolání."
 helps = "Uvidíš, kdo co smí a kdy se rozhoduje. Odvolání podepsané tvým klíčem během ochranné lhůty vždy vyhraje; podvržené odvolání se odmítne."
 id = "whistleblowers"
@@ -19,7 +20,7 @@ og_alt = "Důvěrný balík s vlastními podmínkami předání"
 og_image = "social/cs/audience-whistleblowers.png"
 path = "pro-koho/whistlebloweri/"
 situation = "Petra (syntetická) připravila balík pro jednoho konkrétního novináře. Chce, aby ho nikdo nepředal dřív, než všechny podmínky platí, a aby ho mohla kdykoli během ochranné lhůty zastavit."
-steps = ["Plán je podepsaný Petřiným klíčem; každá změna vyžaduje nový podpis.", "Okno vyprší, přátelé dosáhnou shody, uzly se shodnou.", "Běží 24hodinová ochranná lhůta.", "Petra podepíše odvolání: nic se nepředá."]
+steps = ["Plán je podepsaný Petřiným klíčem; každá změna vyžaduje nový podpis.", "Okno vyprší, přátelé dosáhnou shody, servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta.", "Petra podepíše odvolání: nic se nepředá."]
 title_tag = "Důvěrný balík s vlastními podmínkami předání · Grand Finale"
 
 [[extra.also]]
@@ -281,7 +282,7 @@ text = "Platné odvolání nebo pozdní odpověď cyklus uzavře bez předání.
 [[extra.consequences]]
 key = "unknown"
 label = "Při neznámém stavu"
-text = "Neshoda uzlů nebo neúplné pozorování plán pozastaví."
+text = "Neshoda serverů plánu nebo neúplné pozorování plán pozastaví."
 
 [[extra.consequences]]
 key = "effect"

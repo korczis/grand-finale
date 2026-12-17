@@ -71,7 +71,7 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Ilustrace: uzly rozdělené přerušenou sítí, otazník u odříznutých uzlů a hodiny opožděné události."
 path = "pro-koho/konfliktni-oblasti/"
-situation = "Během výpadku infrastruktury nelze ověřit, co se stalo. Jeden uzel je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné události."
+situation = "Amira (syntetická) jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]

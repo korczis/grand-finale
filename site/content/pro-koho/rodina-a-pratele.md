@@ -8,6 +8,7 @@ weight = 2
 [extra]
 alt = "en/for/family-and-friends/"
 alt_lang = "en"
+at_risk = false
 decision = "Rozhoduje platná, podepsaná atestace v okně přátel. Atestace pro jiný plán, jiný cyklus nebo od neregistrované osoby se odmítne."
 helps = "Přátelé nemusí hádat. Každý potvrzuje pod svou registrovanou identitou a se svým důvodem, a jediné potvrzené setkání cyklus uzavře."
 id = "family-friends"
@@ -502,7 +503,7 @@ text = "Rozporná atestace téhož přítele se počítá jako zdržení a ozna�
 [[extra.consequences]]
 key = "effect"
 label = "Když jsou splněné podmínky účinku"
-text = "Teprve když dva ze tří přátel potvrdí, že Janu nezastihli, může plán pokračovat ke shodě uzlů."
+text = "Teprve když dva ze tří přátel potvrdí, že Janu nezastihli, může plán pokračovat ke shodě serverů plánu."
 
 [[extra.crumbs]]
 label = "Domů"

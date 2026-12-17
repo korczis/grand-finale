@@ -122,6 +122,10 @@ struct Audience {
     rules: Vec<String>,
     features: Vec<String>,
     motif: String,
+    /// People whose safety could depend on the plan: their page warns that this release
+    /// protects no one yet.
+    #[serde(default)]
+    at_risk: bool,
     cs: AudienceText,
     en: AudienceText,
 }
@@ -1119,6 +1123,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("audience"));
             extra.insert("id".into(), json!(a.id));
+            extra.insert("at_risk".into(), json!(a.at_risk));
             extra.insert("situation".into(), json!(t.situation));
             extra.insert("helps".into(), json!(t.helps));
             extra.insert("steps".into(), json!(t.steps));

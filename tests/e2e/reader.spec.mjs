@@ -94,3 +94,14 @@ test('how it works names each step in plain words; node ids wait behind the engi
   }
   expect(page.consoleErrors).toEqual([]);
 });
+
+test('an audience at risk is told plainly that this release protects no one yet', async ({ page }) => {
+  await page.goto(`${BASE}pro-koho/novinari/`);
+  await expect(page.locator('[data-at-risk]')).toHaveCount(0);
+  for (const url of ['en/for/whistleblowers/', 'en/for/conflict-zones/']) {
+    const r = await page.goto(`${BASE}${url}`);
+    expect(r.status()).toBe(200);
+    await expect(page.locator('[data-at-risk]')).toContainText('protects no one yet');
+  }
+  await expect(page.locator('#story ~ p').first()).toContainText('Amira');
+});

@@ -8,6 +8,7 @@ weight = 6
 [extra]
 alt = "pro-koho/integratori/"
 alt_lang = "cs"
+at_risk = false
 decision = "The node agreement threshold (2 of 3) within a round decides; after the last round without agreement the plan pauses."
 helps = "The same decision engine runs on a server, on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form."
 id = "self-hosters"

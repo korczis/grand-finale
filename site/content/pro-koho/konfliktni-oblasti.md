@@ -8,8 +8,9 @@ weight = 5
 [extra]
 alt = "en/for/conflict-zones/"
 alt_lang = "en"
-decision = "Rozhoduje shoda uzlů na stejné revizi plánu, cyklu, akci, kolu, pozici důkazů a termínu."
-helps = "Rozdílné pohledy uzlů se neschovávají: kolo selže, plán čeká a po obnově rozhodne nové kolo nad stejným, ověřitelným stavem."
+at_risk = true
+decision = "Rozhoduje, zda se Amiřiny servery shodnou na stejném plánu, cyklu, účinku, kole, stavu důkazů a termínu."
+helps = "Když servery vidí každý něco jiného, nic se nezamete pod koberec: kolo selže, plán čeká a po obnově rozhodne nové kolo nad stejným, ověřitelným stavem."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Ilustrace: uzly rozdělené přerušenou sítí, otazník u odříznutých uzlů a hodiny opožděné události."
@@ -18,8 +19,8 @@ lang = "cs"
 og_alt = "Když vypadne infrastruktura a pak se obnoví"
 og_image = "social/cs/audience-conflict-zones.png"
 path = "pro-koho/konfliktni-oblasti/"
-situation = "Během výpadku infrastruktury nelze ověřit, co se stalo. Jeden uzel je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné události."
-steps = ["Uzel C je nedostupný, uzel B potvrzuje starší pozici důkazů.", "Kolo 0 selže pro neshodu pohledů.", "Síť se obnoví; kolo 1 vidí stejnou pozici u všech uzlů.", "Teprve shoda a ochranná lhůta umožní simulovaný účinek."]
+situation = "Amira (syntetická) jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
+steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo selže, protože servery vidí každý něco jiného.", "Síť se obnoví; druhé kolo vidí u všech serverů stejný stav.", "Teprve shoda a ochranná lhůta umožní simulovaný účinek."]
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
 
 [[extra.also]]
@@ -320,7 +321,7 @@ text = "Potvrzení nebo odvolání během kol akci zastaví."
 [[extra.consequences]]
 key = "unknown"
 label = "Při neznámém stavu"
-text = "Když se uzly neshodnou ani v posledním kole, plán se pozastaví."
+text = "Když se servery neshodnou ani v posledním kole, plán se pozastaví."
 
 [[extra.consequences]]
 key = "effect"

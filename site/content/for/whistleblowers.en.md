@@ -8,6 +8,7 @@ weight = 4
 [extra]
 alt = "pro-koho/whistlebloweri/"
 alt_lang = "cs"
+at_risk = true
 decision = "The instant the hold ends decides; a tie at the same instant goes to the stand-down."
 helps = "You see who may do what and when the decision is made. A stand-down signed with your key during the hold always wins; a forged one is rejected."
 id = "whistleblowers"
@@ -19,7 +20,7 @@ og_alt = "A confidential bundle with its own release conditions"
 og_image = "social/en/audience-whistleblowers.png"
 path = "en/for/whistleblowers/"
 situation = "Petra (synthetic) prepared a bundle for one specific journalist. She wants nobody to release it before every condition holds, and to be able to stop it at any point during the hold."
-steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, the friends reach a quorum, the nodes agree.", "A 24-hour hold runs.", "Petra signs a stand-down: nothing is released."]
+steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, the friends reach a quorum, the plan's servers agree.", "A 24-hour hold runs.", "Petra signs a stand-down: nothing is released."]
 title_tag = "A confidential bundle with its own release conditions"
 
 [[extra.also]]
@@ -281,7 +282,7 @@ text = "A valid stand-down or late reply closes the cycle without release."
 [[extra.consequences]]
 key = "unknown"
 label = "When the state is unknown"
-text = "Node disagreement or an incomplete observation pauses the plan."
+text = "Servers that disagree or an incomplete observation pause the plan."
 
 [[extra.consequences]]
 key = "effect"

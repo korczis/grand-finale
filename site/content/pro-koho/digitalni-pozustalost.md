@@ -8,6 +8,7 @@ weight = 1
 [extra]
 alt = "en/for/digital-legacy/"
 alt_lang = "en"
+at_risk = false
 decision = "Rozhoduje konec ochranné lhůty: do té chvíle může Jana vše zastavit podepsaným odvoláním nebo platnou, byť pozdní odpovědí."
 helps = "Rozhodneš dopředu, kdo co dostane a co musí platit, než se cokoli pohne. Jakékoli tvé platné potvrzení cyklus uzavře, i když přijde pozdě."
 id = "digital-legacy"

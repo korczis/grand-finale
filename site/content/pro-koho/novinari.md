@@ -8,6 +8,7 @@ weight = 3
 [extra]
 alt = "en/for/journalists/"
 alt_lang = "en"
+at_risk = false
 decision = "Rozhoduje počet kanálů ověřeně zdravých po celé okno (zde aspoň dva ze tří)."
 helps = "Mlčení se počítá jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a nevratný krok se nespustí."
 id = "journalists"
@@ -626,7 +627,7 @@ text = "Neznámé pozorování vede na pozastavení a lidskou kontrolu, nikdy na
 [[extra.consequences]]
 key = "effect"
 label = "Když jsou splněné podmínky účinku"
-text = "K účinku by vedlo jen ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+text = "K účinku by vedlo jen ověřené mlčení, shoda přátel, shoda serverů plánu a ochranná lhůta."
 
 [[extra.crumbs]]
 label = "Domů"

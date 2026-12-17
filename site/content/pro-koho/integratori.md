@@ -8,6 +8,7 @@ weight = 6
 [extra]
 alt = "en/for/self-hosters/"
 alt_lang = "en"
+at_risk = false
 decision = "Rozhoduje práh shody uzlů (2 ze 3) v rámci kola; po posledním kole bez shody nastává pauza."
 helps = "Totéž rozhodovací jádro běží na serveru, v příkazové řádce i v prohlížeči a dojde ke stejnému výsledku do posledního bitu. Oprávnění hlídá plán při běhu, ne formulář."
 id = "self-hosters"

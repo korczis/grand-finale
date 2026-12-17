@@ -8,6 +8,7 @@ weight = 2
 [extra]
 alt = "pro-koho/rodina-a-pratele/"
 alt_lang = "cs"
+at_risk = false
 decision = "A valid, signed attestation inside the friends' window decides. An attestation for another plan, another cycle or from an unregistered person is rejected."
 helps = "Friends do not have to guess. Each one confirms under their own registered identity with their own basis, and a single confirmed contact closes the cycle."
 id = "family-friends"
@@ -502,7 +503,7 @@ text = "Conflicting attestations by the same friend count as an abstention and a
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "Only when two of three friends attest they could not reach Jana may the plan move on to node agreement."
+text = "Only when two of three friends attest they could not reach Jana may the plan move on to its servers agreeing."
 
 [[extra.crumbs]]
 label = "Home"

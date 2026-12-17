@@ -8,8 +8,9 @@ weight = 5
 [extra]
 alt = "pro-koho/konfliktni-oblasti/"
 alt_lang = "cs"
-decision = "Agreement of the nodes on the same plan revision, cycle, action, round, evidence position and deadline decides."
-helps = "Differing node views are not hidden: the round fails, the plan waits, and after recovery a new round decides over the same verifiable state."
+at_risk = true
+decision = "What decides is whether Amira's servers agree on the same plan, cycle, effect, round, state of the evidence and deadline."
+helps = "When the servers each see something different, nothing is swept under the carpet: the round fails, the plan waits, and after recovery a new round decides over the same verifiable state."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
@@ -18,8 +19,8 @@ lang = "en"
 og_alt = "When infrastructure fails and then comes back"
 og_image = "social/en/audience-conflict-zones.png"
 path = "en/for/conflict-zones/"
-situation = "During an infrastructure outage nobody can verify what happened. One node is unreachable, another sees an older state. After recovery, delayed events arrive."
-steps = ["Node C is unreachable; node B acknowledges an older evidence position.", "Round 0 fails because the views differ.", "The network recovers; round 1 sees the same position on every node.", "Only agreement and the hold allow the simulated effect."]
+situation = "Amira (synthetic) travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
+steps = ["Server C is unreachable; server B acknowledges an older state of the evidence.", "The first round fails because the servers each see something different.", "The network recovers; the second round sees the same state on every server.", "Only agreement and the hold allow the simulated effect."]
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
 
 [[extra.also]]
@@ -320,7 +321,7 @@ text = "A confirmation or stand-down during the rounds stops the action."
 [[extra.consequences]]
 key = "unknown"
 label = "When the state is unknown"
-text = "If the nodes do not agree even in the last round, the plan pauses."
+text = "If the servers do not agree even in the last round, the plan pauses."
 
 [[extra.consequences]]
 key = "effect"

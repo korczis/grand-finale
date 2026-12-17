@@ -8,6 +8,7 @@ weight = 3
 [extra]
 alt = "pro-koho/novinari/"
 alt_lang = "cs"
+at_risk = false
 decision = "The number of channels verified healthy for the whole window decides (here at least two of three)."
 helps = "Silence counts only when the channels are verifiably healthy and complete for the whole window. Otherwise the state is unknown and no irreversible step starts."
 id = "journalists"
@@ -626,7 +627,7 @@ text = "An unknown observation leads to a pause and human review, never to an ef
 [[extra.consequences]]
 key = "effect"
 label = "When the effect's conditions hold"
-text = "Only verified silence, the friends' quorum, node agreement and the hold could lead to an effect."
+text = "Only verified silence, the friends' quorum, the plan's servers agreeing and the hold could lead to an effect."
 
 [[extra.crumbs]]
 label = "Home"
