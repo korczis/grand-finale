@@ -1072,11 +1072,14 @@ pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<
     )
 }
 
+/// Writes one card: language, slug, site name, title, description.
+pub type CardWriter<'a> = dyn FnMut(&str, &str, &str, &str, &str) -> Result<(), String> + 'a;
+
 /// Social cards for the atlas pages.
 pub fn cards(
     reg: &Registry,
     lang: &str,
-    write: &mut dyn FnMut(&str, &str, &str, &str, &str) -> Result<(), String>,
+    write: &mut CardWriter,
 ) -> Result<(), String> {
     let sec = reg.site.sections.get(lang);
     let k = |key: &str| sec.get(key).cloned().unwrap_or_default();

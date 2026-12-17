@@ -49,7 +49,7 @@ test('the step follows the URL, the controls and the language switch', async ({ 
   await page.goto(`${BASE}en/simulate/friend-confirmation/?step=999`);
   const total = await page.locator('li[id^=s]').count();
   await expect(page.locator(`#s${total}`)).toHaveClass(/ring/);
-  await page.getByRole('button', { name: /Next step/ }).click({ force: true });
+  await expect(page.getByRole('button', { name: /Next step/ })).toBeDisabled();
   await expect(page.locator(`#s${total}`)).toHaveClass(/ring/);
 });
 
