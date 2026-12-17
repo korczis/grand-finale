@@ -1,22 +1,60 @@
-{#- Shell of every page: Flowbite 4 marketing navbar, a docs layout (folder tree, article, table
-    of contents) and the sitemap footer. Every value comes from config.toml, the README front
-    matter (via content/) or static/build.json written by scripts/site-build.mjs. -#}
+{#- Shell of every page in both languages. The product pages carry their route, counterpart,
+    breadcrumbs and social card in generated front matter (cargo xtask gen); the README-tree pages
+    under /en/docs/ come from scripts/readme-index.mjs. SEO is written here; site-kit only fills
+    what a page lacks. -#}
 {%- set_global build = load_data(path="static/build.json", required=false) -%}
 {%- if section is defined -%}{%- set_global ctx = section -%}
 {%- elif page is defined -%}{%- set_global ctx = page -%}
-{%- else -%}{%- set_global ctx = {"title": "Page not found", "description": config.description, "permalink": config.base_url ~ "/404.html", "ancestors": [], "toc": [], "extra": {}} -%}
+{%- else -%}{%- set_global ctx = {"title": "Page not found / Stránka nenalezena", "description": config.description, "permalink": config.base_url ~ "/404.html", "ancestors": [], "toc": [], "extra": {"kind": "404"}} -%}
 {%- endif -%}
+{%- if config.base_url is ending_with(pat="/") %}{% set_global base = config.base_url %}{% else %}{% set_global base = config.base_url ~ "/" %}{% endif -%}
+{%- set_global ex = ctx.extra -%}
+{%- set_global gf = ex.path is defined -%}
+{%- if gf %}{% set_global here = base ~ ex.path %}{% set_global there = base ~ ex.alt %}
+{%- elif ex.kind is defined and ex.kind == "404" %}{% set_global here = base ~ "404.html" %}{% set_global there = base %}
+{%- else %}{% set_global here = ctx.permalink %}{% set_global there = base %}{% endif -%}
+{%- set_global other_lang = "en" -%}{%- if lang == "en" %}{% set_global other_lang = "cs" %}{% endif -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if ctx.title and ctx.title != config.title %}{{ ctx.title }} · {% endif %}{{ config.title }}</title>
+<title>{% if ex.title_tag %}{{ ex.title_tag }}{% elif ctx.title and ctx.title != config.title %}{{ ctx.title }} · {{ config.title }}{% else %}{{ config.title }}{% endif %}</title>
 <meta name="description" content="{{ ctx.description | default(value=config.description) }}">
-<meta name="author" content="{{ config.author }}">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="{{ ctx.permalink }}">
-<link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+{%- if ex.kind is defined and ex.kind == "404" %}
+<meta name="robots" content="noindex">
+{%- else %}
+<link rel="canonical" href="{{ here }}">
+{%- endif %}
+{%- if gf %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ here }}">
+<link rel="alternate" hreflang="{{ ex.alt_lang }}" href="{{ there }}">
+<link rel="alternate" hreflang="x-default" href="{% if lang == 'cs' %}{{ here }}{% else %}{{ there }}{% endif %}">
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:title" content="{{ ctx.title }}">
+<meta property="og:description" content="{{ ctx.description }}">
+<meta property="og:url" content="{{ here }}">
+<meta property="og:type" content="{% if ex.kind == 'home' %}website{% else %}article{% endif %}">
+<meta property="og:locale" content="{% if lang == 'cs' %}cs_CZ{% else %}en_US{% endif %}">
+<meta property="og:locale:alternate" content="{% if lang == 'cs' %}en_US{% else %}cs_CZ{% endif %}">
+<meta property="og:image" content="{{ base }}{{ ex.og_image }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ ex.og_alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ ctx.title }}">
+<meta name="twitter:description" content="{{ ctx.description }}">
+<meta name="twitter:image" content="{{ base }}{{ ex.og_image }}">
+<meta name="twitter:image:alt" content="{{ ex.og_alt }}">
+{%- if ex.crumbs | length > 0 %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{% for c in ex.crumbs %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ c.label | json_encode() | safe }},"item":{{ (base ~ c.path) | json_encode() | safe }}},{% endfor %}{"@type":"ListItem","position":{{ ex.crumbs | length + 1 }},"name":{{ ctx.title | json_encode() | safe }},"item":{{ here | json_encode() | safe }}}]}</script>
+{%- endif %}
+{%- elif ex.kind is not defined or ex.kind != "404" %}
+<link rel="alternate" hreflang="en" href="{{ here }}">
+{%- endif %}
+<link rel="icon" href="{{ base }}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ get_url(path='css/app.css', cachebust=true) }}">
 <script>
   // Flowbite dark-mode contract: localStorage 'color-theme', system preference when absent.
@@ -27,39 +65,20 @@
   } catch (e) {}
 </script>
 <script defer src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
-<script defer src="{{ get_url(path='vendor/alpine.min.js') }}"></script>
+{%- if ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate") %}
+<script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
+{%- endif %}
+<script defer src="{{ base }}vendor/alpine.min.js"></script>
 </head>
-<body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ config.base_url ~ '/' }}">
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-neutral-primary focus:px-4 focus:py-2 focus:text-heading focus:shadow">Skip to content</a>
+<body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ base }}" data-lang="{{ lang }}">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-neutral-primary focus:px-4 focus:py-2 focus:text-heading focus:shadow">{{ trans(key="skip", lang=lang) }}</a>
 {% include "partials/navbar.html" %}
-<div class="mx-auto max-w-screen-2xl px-4 pt-20 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[15rem_minmax(0,1fr)_13rem]">
-  <aside class="hidden lg:block" aria-label="Folders">
-    <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-8">
-      <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-body-subtle">Repository</p>
-      {% include "partials/tree.html" %}
-    </div>
-  </aside>
-  <main id="main" tabindex="-1" class="min-w-0 pb-16">
-    {% block content %}{% endblock content %}
-  </main>
-  {%- if ctx.toc | length > 0 %}
-  <nav class="hidden xl:block" aria-label="On this page">
-    <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-8">
-      <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-body-subtle">On this page</p>
-      <ul class="space-y-1 border-s border-default text-sm">
-        {%- for h in ctx.toc %}
-        <li><a class="-ms-px block border-s border-transparent py-1 ps-3 text-body hover:border-brand hover:text-fg-brand" href="{{ h.permalink | safe }}">{{ h.title }}</a>
-          {%- if h.children | length > 0 %}
-          <ul>{% for c in h.children %}<li><a class="-ms-px block border-s border-transparent py-1 ps-6 text-body-subtle hover:border-brand hover:text-fg-brand" href="{{ c.permalink | safe }}">{{ c.title }}</a></li>{% endfor %}</ul>
-          {%- endif %}
-        </li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </nav>
-  {%- endif %}
-</div>
+{% block layout %}
+<main id="main" tabindex="-1" class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-20">
+  {% block content %}{% endblock content %}
+</main>
+{% endblock layout %}
 {% include "partials/footer.html" %}
-<script defer src="{{ get_url(path='vendor/flowbite.min.js') }}"></script>
+<script defer src="{{ base }}vendor/flowbite.min.js"></script>
 </body>
 </html>

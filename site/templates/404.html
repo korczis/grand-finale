@@ -1,10 +1,21 @@
-{#- Not found: the shell, a message and the way back. -#}
+{#- Not found, in both languages, with the way back to each home and section. -#}
 {% extends "base.html" %}
 {% block content %}
-<section class="py-16 text-center">
+<section class="py-12">
   <p class="text-7xl font-extrabold text-fg-brand">404</p>
-  <h1 class="mt-4 text-3xl font-bold text-heading">This page does not exist</h1>
-  <p class="mt-3 text-body">The folder may have moved. Every folder of the repository has a page; start from the overview.</p>
-  <a href="{{ config.base_url ~ '/' }}" class="mt-6 inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-sm font-medium text-white hover:bg-brand-strong">Back to the overview</a>
+  <div class="mt-6 grid gap-8 md:grid-cols-2">
+    {%- for l in ["cs", "en"] %}
+    <div lang="{{ l }}">
+      <h1 class="text-2xl font-bold text-heading">{{ trans(key="not_found", lang=l) }}</h1>
+      <p class="mt-2 text-body">{{ trans(key="not_found_text", lang=l) }}</p>
+      <ul class="mt-4 text-sm">
+        <li><a href="{{ base }}{{ trans(key='path_home', lang=l) }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline">{{ trans(key="home", lang=l) }}</a></li>
+        {%- for k in trans(key="nav_order", lang=l) | split(pat=" ") %}
+        <li><a href="{{ base }}{{ trans(key='path_' ~ k, lang=l) }}" class="inline-flex min-h-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="nav_" ~ k, lang=l) }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
 </section>
 {% endblock content %}

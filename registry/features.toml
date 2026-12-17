@@ -1,0 +1,163 @@
+# Features: one page pair each (cs /funkce/<slug_cs>/, en /en/features/<slug_en>/). `status` is the
+# real state; `config` is a fragment of the example plan the page shows (read from the fixture by
+# JSON pointer, never retyped). Status: design | simulation | implemented | verified.
+
+[[feature]]
+id = "regular-challenges"
+slug_cs = "pravidelne-vyzvy"
+slug_en = "regular-check-ins"
+status = "simulation"
+config = "/nodes/0"
+rules = ["deliberate-confirmation", "evidence-binding"]
+cs.title = "Pravidelné výzvy"
+en.title = "Regular check-ins"
+cs.description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
+en.description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
+cs.body = "Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden cyklus a plánovač ho opakuje. Každá výzva má vlastní nonce, takže odpověď z minulého cyklu neplatí. Kanály jsou v této verzi simulované; skutečné doručování je registrované jako neaktivní adaptér."
+en.body = "Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one cycle and the scheduler repeats it. Each challenge has its own nonce, so a reply from an earlier cycle does not count. Channels are simulated in this release; real delivery is registered as an inert adapter."
+cs.limits = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
+en.limits = "Real e-mail, SMS and Git channels are inert."
+
+[[feature]]
+id = "trusted-contacts"
+slug_cs = "duveryhodne-kontakty"
+slug_en = "trusted-contacts"
+status = "implemented"
+config = "/nodes/4"
+rules = ["friend-attestation", "quorum-of-friends"]
+cs.title = "Důvěryhodné kontakty"
+en.title = "Trusted contacts"
+cs.description = "Registrovaní přátelé atestují pod vlastním klíčem, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+en.description = "Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
+cs.body = "Každý přítel je ověřovatel s rolí `friend` a vlastním veřejným klíčem Ed25519. Dva přátelé se stejným klíčem plán neprojde. Atestace nese otisk důvodu pozorování; text důvodu zůstává u přítele. Lidská atestace je oddělená od shody uzlů."
+en.body = "Each friend is a verifier with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An attestation carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from node agreement."
+cs.limits = "Rotace klíčů přátel uprostřed cyklu je návrh."
+en.limits = "Rotating friends' keys mid-cycle is a design."
+
+[[feature]]
+id = "escalation-grace"
+slug_cs = "eskalace-a-ochranna-lhuta"
+slug_en = "escalation-and-grace"
+status = "implemented"
+config = "/nodes/3"
+rules = ["policy-proposes-host-enforces", "hold-and-stand-down"]
+cs.title = "Eskalace a ochranná lhůta"
+en.title = "Escalation and grace periods"
+cs.description = "Rhai politika rozhodne, zda a jak dlouho eskalovat; před každým účinkem běží ochranná lhůta, během níž můžeš vše zastavit."
+en.description = "A Rhai policy decides whether and for how long to escalate; before any effect a hold runs during which you can stop everything."
+cs.body = "Uzel `branch` volá politiku, která vybere jednu z deklarovaných cest. Uzel `attestation` se smí zeptat politiky na délku okna přátel v mezích `min_grace` až `max_grace`. Akce má vlastní `hold`."
+en.body = "A `branch` node calls a policy that picks one of the declared routes. An `attestation` node may ask the policy for the friends' window length within `min_grace` to `max_grace`. An action has its own `hold`."
+cs.limits = "Politika nemá hodiny ani vstupy mimo `ctx`."
+en.limits = "A policy has no clock and no input beyond `ctx`."
+
+[[feature]]
+id = "evidence-verification"
+slug_cs = "overeni-dukazu"
+slug_en = "evidence-verification"
+status = "implemented"
+config = "/channels"
+rules = ["evidence-binding", "activity-is-not-confirmation", "unknown-is-not-silence"]
+cs.title = "Ověření důkazů"
+en.title = "Evidence verification"
+cs.description = "Každý důkaz se ověří proti připnutému otisku plánu, cyklu, výzvě a klíči; aktivita a skenery nic nepotvrdí."
+en.description = "Every piece of evidence is verified against the pinned plan digest, cycle, nonce and key; activity and scanners confirm nothing."
+cs.body = "Prohlášení jsou kanonický JSON (GF-CJ1) podepsaný Ed25519 (`ed25519-dalek`, striktní ověření). Kódové kanály (e-mail, SMS) očekávají kód odvozený z prohlášení. Záznamy dostávají pozici a čas přijetí od hostitele; čas odesílatele se pro okna nepoužívá."
+en.body = "Statements are canonical JSON (GF-CJ1) signed with Ed25519 (`ed25519-dalek`, strict verification). Code channels (e-mail, SMS) expect a code derived from the statement. The host assigns entries their position and receive time; a sender's time is never used for windows."
+cs.limits = "Doložení zdraví skutečných kanálů je návrh."
+en.limits = "Attesting the health of real channels is a design."
+
+[[feature]]
+id = "separate-effect-conditions"
+slug_cs = "samostatne-podminky-ucinku"
+slug_en = "separate-effect-conditions"
+status = "design"
+config = "/nodes/6"
+rules = ["safe-path-to-action", "node-agreement"]
+cs.title = "Samostatné podmínky každého účinku"
+en.title = "Separate conditions per effect"
+cs.description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
+en.description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+cs.body = "Uzel `action` nese účinek, vlastní práh shody uzlů, počet kol a ochrannou lhůtu. Graf jednoho cyklu dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v plánu práce."
+en.body = "An `action` node carries the effect, its own node-agreement threshold, rounds and hold. A cycle's graph ends in one action today; fanning out into several effects with different conditions is on the roadmap."
+cs.limits = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
+en.limits = "One action per path; public publication is not modeled."
+
+[[feature]]
+id = "encrypted-bundle"
+slug_cs = "sifrovany-balik"
+slug_en = "encrypted-bundle"
+status = "design"
+config = "/documents"
+rules = ["hold-and-stand-down", "authorized-revision"]
+cs.title = "Předání šifrovaného balíku"
+en.title = "Encrypted bundle handover"
+cs.description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
+en.description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
+cs.body = "Shoda k z n existuje jen jako kontrola v softwaru, který provozovatel spouští. Kdo drží čitelný obsah a publikační oprávnění, publikuje bez ní. Návrh: šifrování na straně uživatele pro každého příjemce, klíč obsahu rozdělený mezi přátele nebo nezávislé uzly, provozovatel bez publikačního oprávnění (ADR 0005)."
+en.body = "A k-of-n quorum exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among friends or independent nodes, an operator without a publishing credential (ADR 0005)."
+cs.limits = "Neimplementováno; simulace předává syntetický dokument."
+en.limits = "Not implemented; the simulation releases a synthetic document."
+
+[[feature]]
+id = "simulator"
+slug_cs = "simulator"
+slug_en = "simulator"
+status = "implemented"
+config = "/policies/0"
+rules = ["evidence-binding", "node-agreement"]
+cs.title = "Simulátor s virtuálním časem"
+en.title = "Simulator with virtual time"
+cs.description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+en.description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+cs.body = "Simulátor odpovídá jen na to, co runtime skutečně zveřejnil (výzvy, eskalace, kola), podepisuje veřejnými testovacími klíči a skládá záznamy podle času přijetí. Hodnotitel je čistá funkce `evaluate(plán, log, teď)`."
+en.body = "The simulator answers only what the runtime actually published (challenges, escalations, rounds), signs with the published test keys and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`."
+cs.limits = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
+en.limits = "Test keys are public and valid for no service."
+
+[[feature]]
+id = "rhai-policies"
+slug_cs = "rhai-politiky"
+slug_en = "rhai-policies"
+status = "implemented"
+config = "/policies/1"
+rules = ["policy-proposes-host-enforces"]
+cs.title = "Pravidla v Rhai"
+en.title = "Rules in Rhai"
+cs.description = "Měnitelná pravidla (eskalace, lhůty, prahy) jsou v Rhai a mění chování bez překladu Rustu; Rust drží invarianty."
+en.description = "Changeable rules (escalation, grace periods, thresholds) live in Rhai and change behavior without recompiling Rust; Rust keeps the invariants."
+cs.body = "Engine bez registrovaných hostitelských funkcí, bez `eval`, importů a času (`no_time`), s limity operací, hloubky, řetězců, polí a map. Politika je připnutá otiskem plánu."
+en.body = "An engine with no registered host function, no `eval`, imports or time (`no_time`), with limits on operations, depth, strings, arrays and maps. A policy is pinned by the plan digest."
+cs.limits = "Žádné I/O z politiky, záměrně."
+en.limits = "No I/O from a policy, by design."
+
+[[feature]]
+id = "visual-editor"
+slug_cs = "vizualni-editor"
+slug_en = "visual-editor"
+status = "implemented"
+config = "/edges"
+rules = ["safe-path-to-action", "authorized-revision"]
+cs.title = "Vizuální editor plánu"
+en.title = "Visual plan editor"
+cs.description = "Uzly a hrany, formuláře polí, validace, uložení, export, import a simulace, vše nad stejným jádrem ve WASM."
+en.description = "Nodes and edges, field forms, validation, save, export, import and simulation, all over the same core in WASM."
+cs.body = "Editor zobrazuje to, co validátor odvodil (pořadí, potřebné schopnosti, implicitní pauzy), ale nic nevynucuje: rozhoduje runtime. Úprava obsahu zneplatní podpis; v ukázce se plán znovu podepíše testovacím klíčem."
+en.body = "The editor shows what the validator inferred (order, required capabilities, implicit pauses) but enforces nothing: the runtime decides. Editing content invalidates the signature; in the demo the plan is re-signed with the test key."
+cs.limits = "Podepisování skutečným klíčem v prohlížeči není."
+en.limits = "No signing with a real key in the browser."
+
+[[feature]]
+id = "self-hosting"
+slug_cs = "samohostovani"
+slug_en = "self-hosting"
+status = "design"
+config = "/nodes/6/spec/coordination"
+rules = ["node-agreement"]
+cs.title = "Samohostované nezávislé uzly"
+en.title = "Self-hosted independent nodes"
+cs.description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
+en.description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
+cs.body = "CLI `grand-finale` ověří, podepíše a přehraje plán lokálně a ukládá log, stopu a schránku účinků do adresáře. Výběr protokolu shody, distribuovaný čas, úložiště svědků a správa klíčů jsou v ADR a milnících."
+en.body = "The `grand-finale` CLI validates, signs and replays a plan locally and stores the log, trace and effect outbox in a directory. Agreement protocol, distributed time, witness storage and key custody are in ADRs and milestones."
+cs.limits = "Žádný síťový provoz mezi uzly."
+en.limits = "No network traffic between nodes."

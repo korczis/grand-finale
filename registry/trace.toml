@@ -1,0 +1,199 @@
+# Labels for the rule ids the engine writes into a decision trace. A simulation step shows the label
+# in the page's language and the engine's own detail verbatim. `match = "prefix"` covers ids the
+# engine builds at runtime (a rejection code, an effect kind, a policy function). The generator
+# refuses a fixture trace whose rule id has no label here.
+
+[[label]]
+id = "schedule.due"
+cs = "Začíná nový cyklus"
+en = "A new cycle opens"
+
+[[label]]
+id = "challenge.issued"
+cs = "Výzva odeslána (simulovaně)"
+en = "Challenge issued (simulated)"
+
+[[label]]
+id = "challenge.no_channel"
+cs = "Výzvu nelze odeslat: žádný kanál"
+en = "No channel to issue the challenge on"
+
+[[label]]
+id = "evidence.accepted.deliberate_confirmation"
+cs = "Vědomé potvrzení přijato"
+en = "Deliberate confirmation accepted"
+
+[[label]]
+id = "evidence.accepted.late_confirmation"
+cs = "Pozdní platná odpověď: odvolání"
+en = "Valid late reply: stand-down"
+
+[[label]]
+id = "evidence.duplicate"
+cs = "Duplicitní záznam započten jednou"
+en = "Duplicate entry counted once"
+
+[[label]]
+id = "evidence.counted_once"
+cs = "Záznam započten jednou"
+en = "Entry counted once"
+
+[[label]]
+id = "evidence.ignored.activity_is_not_confirmation"
+cs = "Aktivita zaznamenána, nepotvrzuje"
+en = "Activity recorded, confirms nothing"
+
+[[label]]
+id = "evidence.rejected."
+match = "prefix"
+cs = "Důkaz odmítnut"
+en = "Evidence rejected"
+
+[[label]]
+id = "window.confirmed"
+cs = "Okno skončilo potvrzením"
+en = "The window ends confirmed"
+
+[[label]]
+id = "window.elapsed_healthy"
+cs = "Ověřené mlčení: kanály zdravé po celé okno"
+en = "Verified silence: channels healthy all window"
+
+[[label]]
+id = "window.unknown_observation"
+cs = "Neznámý stav: pozorování neúplné"
+en = "Unknown: the observation is incomplete"
+
+[[label]]
+id = "window.no_challenge"
+cs = "Okno bez výzvy"
+en = "A window without a challenge"
+
+[[label]]
+id = "rhai."
+match = "prefix"
+cs = "Politika navrhuje, hostitel ověřil meze"
+en = "The policy proposes, the host checked bounds"
+
+[[label]]
+id = "attestation.escalated"
+cs = "Požádáni registrovaní přátelé"
+en = "Registered friends asked"
+
+[[label]]
+id = "attestation.no_contact"
+cs = "Přítel atestuje: nezastihl/a"
+en = "A friend attests: no contact"
+
+[[label]]
+id = "attestation.contact"
+cs = "Přítel atestuje: zastihl/a"
+en = "A friend attests: contact"
+
+[[label]]
+id = "attestation.contact_confirmed"
+cs = "Přítel potvrdil kontakt, cyklus uzavřen"
+en = "A friend confirmed contact; the cycle closes"
+
+[[label]]
+id = "attestation.conflicting"
+cs = "Rozporné atestace: zdržení"
+en = "Conflicting attestations: abstention"
+
+[[label]]
+id = "attestation.collected"
+cs = "Okno přátel skončilo"
+en = "The friends' window ends"
+
+[[label]]
+id = "quorum.met"
+cs = "Shoda přátel splněna"
+en = "The friends' quorum is met"
+
+[[label]]
+id = "quorum.unmet"
+cs = "Shoda přátel nesplněna"
+en = "The friends' quorum is not met"
+
+[[label]]
+id = "quorum.conflict"
+cs = "Rozpor mezi přáteli"
+en = "Conflict among friends"
+
+[[label]]
+id = "coordination.round_opened"
+cs = "Kolo shody uzlů otevřeno"
+en = "A node-agreement round opens"
+
+[[label]]
+id = "coordination.ack"
+cs = "Uzel potvrzuje stejný stav"
+en = "A node acknowledges the same state"
+
+[[label]]
+id = "coordination.disagreement"
+cs = "Uzel vidí jiný stav"
+en = "A node sees a different state"
+
+[[label]]
+id = "coordination.round_failed"
+cs = "Kolo bez shody"
+en = "The round fails"
+
+[[label]]
+id = "coordination.agreed"
+cs = "Uzly se shodly, běží ochranná lhůta"
+en = "Nodes agree; the hold runs"
+
+[[label]]
+id = "coordination.hold"
+cs = "Ochranná lhůta"
+en = "The hold"
+
+[[label]]
+id = "coordination.pause"
+cs = "Bez shody uzlů: pauza"
+en = "No node agreement: pause"
+
+[[label]]
+id = "cancel.stand_down"
+cs = "Odvolání principála: nic se nestane"
+en = "The principal stands down: nothing happens"
+
+[[label]]
+id = "cancel.after_effect"
+cs = "Odvolání po účinku: jen záznam"
+en = "Stand-down after the effect: recorded only"
+
+[[label]]
+id = "effect.simulated_"
+match = "prefix"
+cs = "Simulovaný účinek (nic se neodešle)"
+en = "Simulated effect (nothing is sent)"
+
+[[label]]
+id = "cycle."
+match = "prefix"
+cs = "Cyklus uzavřen"
+en = "The cycle closes"
+
+[[label]]
+id = "pause."
+match = "prefix"
+cs = "Plán pozastaven"
+en = "The plan pauses"
+
+[[label]]
+id = "invariant.r1"
+cs = "Invariant R1 odmítl akci"
+en = "Invariant R1 refused the action"
+
+[[label]]
+id = "plan.unauthorized"
+cs = "Neautorizovaná revize: pauza"
+en = "Unauthorized revision: pause"
+
+[[label]]
+id = "plan.invalid"
+cs = "Neplatný plán: pauza"
+en = "Invalid plan: pause"

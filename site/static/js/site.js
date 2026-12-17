@@ -12,7 +12,17 @@
       document.head.append(s);
     }));
   const siteDir = (dir) => dir.split('/').filter(Boolean).map((s) => s.replace(/^\.+/, '')).join('/');
-  const folderUrl = (dir) => base() + (dir ? `${siteDir(dir)}/` : '');
+  const folderUrl = (dir) => `${base()}en/docs/${dir ? `${siteDir(dir)}/` : ''}`;
+
+  // The language switch keeps what the URL carries beyond the page (a simulation step, an anchor).
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[data-lang-switch]');
+    if (!a || (!location.search && !location.hash)) return;
+    const url = new URL(a.href);
+    url.search = location.search;
+    url.hash = location.hash;
+    a.href = url.href;
+  });
 
   document.addEventListener('alpine:init', () => {
     const Alpine = window.Alpine;
@@ -38,7 +48,7 @@
         this.shown = true;
         this.$nextTick(() => this.$refs.q.focus());
         if (this.ready) return;
-        const res = await fetch(`${base()}search_index.en.json`);
+        const res = await fetch(`${base()}search_index.${document.documentElement.lang || 'en'}.json`);
         this.docs = await res.json();
         this.ready = true;
       },

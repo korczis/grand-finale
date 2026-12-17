@@ -1,0 +1,184 @@
+# Technical detail pages (cs /architektura/<slug_cs>/, en /en/architecture/<slug_en>/). Each answers
+# one question. `sources` must exist; `adr` must exist under docs/adr.
+
+[[page]]
+id = "plan-model"
+slug_cs = "model-planu"
+slug_en = "plan-model"
+status = "implemented"
+sources = ["crates/gf-model/src/plan.rs", "crates/gf-model/src/validate.rs", "crates/gf-model/src/canonical.rs"]
+adr = "0002"
+cs.title = "Co deklaruješ, co se odvodí a co vynucuje běh"
+en.title = "What you declare, what is inferred and what the runtime enforces"
+cs.description = "Jeden verzovaný model plánu: deklarované záměry, odvozené schopnosti a cesty, generované výstupy a invarianty, které vynucuje Rust."
+en.description = "One versioned plan model: declared intent, inferred capabilities and paths, generated outputs and the invariants Rust enforces."
+cs.question = "Kdo rozhoduje: formulář, graf, nebo runtime?"
+en.question = "Who decides: the form, the graph or the runtime?"
+cs.body = """
+**Deklarované** jsou identita a klíče, kanály, plán, lhůty, pravidla v Rhai, příjemci, oprávnění akcí, prahy a koordinace. Jsou to pole dokumentu `grand-finale.plan/v1`; neznámé pole se odmítne.
+
+**Odvozené** jsou pořadí uzlů (Kahnovo topologické řazení z AlgoGlyphu), potřebné schopnosti, implicitní pauzy pro neobsloužené `unknown`, počet cest k akci a nedosažitelné uzly. Editor je ukazuje, validátor je počítá.
+
+**Generované** jsou schémata JSON, paleta uzlů, diagramy, tabulky schopností a tento web. Generuje je `cargo xtask gen` a CI odmítne zastaralý výstup.
+
+**Vynucované** jsou struktura, odkazy, meze, invariant S1, podpis revize a za běhu invariant R1, ověření důkazů a meze odpovědí politik. Uživatelské rozhraní nikdy není hranicí oprávnění.
+
+Otisk plánu je SHA-256 nad kanonickým JSON GF-CJ1 (profil RFC 8785 jen s celými čísly) bez `authorization` a bez rozložení editoru `ui`.
+"""
+en.body = """
+**Declared** are identity and keys, channels, the schedule, deadlines, Rhai rules, recipients, action permissions, thresholds and coordination. They are fields of the `grand-finale.plan/v1` document; an unknown field is refused.
+
+**Inferred** are the node order (Kahn's topological order from AlgoGlyph), required capabilities, implicit pauses for unhandled `unknown`, the number of paths to an action and unreachable nodes. The editor shows them; the validator computes them.
+
+**Generated** are the JSON schemas, the node palette, diagrams, capability tables and this site. `cargo xtask gen` writes them and CI refuses stale output.
+
+**Enforced** are structure, references, bounds, invariant S1, the revision signature and, at runtime, invariant R1, evidence verification and the bounds of policy answers. The user interface is never the authority boundary.
+
+The plan digest is SHA-256 over GF-CJ1 canonical JSON (an integers-only RFC 8785 profile) without `authorization` and without the editor layout `ui`.
+"""
+
+[[page]]
+id = "rust-rhai-wasm"
+slug_cs = "rust-rhai-wasm"
+slug_en = "rust-rhai-wasm"
+status = "implemented"
+sources = ["crates/gf-engine/src/eval.rs", "crates/gf-engine/src/policy.rs", "crates/gf-wasm/src/lib.rs"]
+adr = "0001"
+cs.title = "Rust, Rhai a WASM: kde co běží a proč"
+en.title = "Rust, Rhai and WASM: what runs where, and why"
+cs.description = "Rust hostitel drží invarianty, kryptografii a přechody; Rhai navrhuje měnitelná rozhodnutí; stejné jádro běží ve WASM v prohlížeči."
+en.description = "The Rust host keeps invariants, cryptography and transitions; Rhai proposes changeable decisions; the same core runs as WASM in the browser."
+cs.question = "Proč stejný plán dává v CLI i v prohlížeči stejné rozhodnutí?"
+en.question = "Why does the same plan give the same decision in the CLI and the browser?"
+cs.body = """
+Hodnotitel `evaluate(plán, log, teď)` je čistá funkce: žádné hodiny, náhoda ani I/O. CLI i prohlížeč volají stejný kód; prohlížeč přes jediný vstup `gf_call(json) -> json` nad surovým C ABI (vzor z AlgoGlyphu, bez wasm-bindgen). Testy porovnávají otisk rozhodovací stopy obou cest.
+
+Rhai (`=1.27.0`, funkce `no_time`, `no_float`, `only_i64`) nemá registrovanou žádnou hostitelskou funkci, nemá `eval` ani importy a má limity operací, hloubky a velikostí. Každá chyba je neurčitý výsledek.
+
+Nativní dynamické knihovny se nenačítají (ADR 0001): rozšíření jsou Rhai moduly připnuté otiskem plánu, později verzované WASM nebo podprocesové rozhraní.
+"""
+en.body = """
+The evaluator `evaluate(plan, log, now)` is a pure function: no clock, randomness or I/O. The CLI and the browser call the same code; the browser through one entry point `gf_call(json) -> json` over a raw C ABI (the AlgoGlyph pattern, no wasm-bindgen). Tests compare the decision-trace digest of both paths.
+
+Rhai (`=1.27.0`, features `no_time`, `no_float`, `only_i64`) has no registered host function, no `eval` and no imports, and has limits on operations, depth and sizes. Any failure is an indeterminate outcome.
+
+No native dynamic library is loaded (ADR 0001): extensions are Rhai modules pinned by the plan digest, later a versioned WASM or subprocess boundary.
+"""
+
+[[page]]
+id = "distributed-coordination"
+slug_cs = "distribuovana-koordinace"
+slug_en = "distributed-coordination"
+status = "simulation"
+sources = ["crates/gf-engine/src/sim.rs", "crates/gf-engine/src/eval.rs"]
+adr = "0004"
+cs.title = "Distribuovaná koordinace: co je simulované a co je návrh"
+en.title = "Distributed coordination: what is simulated and what is a design"
+cs.description = "Nezávislé uzly potvrzují stejný stav; rozdělená síť, zastaralý pohled a obnova jsou simulované, produkční protokol je návrh."
+en.description = "Independent nodes acknowledge the same state; a divided network, a stale view and recovery are simulated; the production protocol is a design."
+cs.question = "Co když se uzly neshodnou?"
+en.question = "What if the nodes disagree?"
+cs.body = """
+Potvrzení uzlu je podepsané prohlášení s revizí plánu (otiskem), cyklem, akcí, kolem, pozicí důkazů a termínem. Pozici počítá hostitel jako počet záznamů logu přijatých do otevření kola. Uzel s jiným pohledem kolo shodí; po posledním neúspěšném kole nastává pauza. Odvolání během kol akci zruší.
+
+Předpoklady: uzly jsou buď nedostupné, nebo poctivé se zastaralým pohledem; zlovolné uzly omezuje práh vyšší než polovina (validátor varuje před prahem ≤ n/2). Výběr protokolu, distribuovaný čas, úložiště svědků, správa klíčů a nezávislé nasazení jsou v ADR 0004 a v milnících.
+
+Veřejná metadata (časy výzev, počty potvrzení) prozrazují vzorce; v ukázkách se ukládají jen otisky.
+"""
+en.body = """
+A node acknowledgment is a signed statement of the plan revision (digest), cycle, action, round, evidence position and deadline. The host computes the position as the count of log entries received by the time the round opens. A node with a different view fails the round; after the last failed round the plan pauses. A stand-down during the rounds cancels the action.
+
+Assumptions: nodes are either unavailable or honest with a stale view; malicious nodes are bounded by a threshold above one half (the validator warns about a threshold ≤ n/2). Protocol choice, distributed time, witness storage, key custody and independent deployment are in ADR 0004 and the milestones.
+
+Public metadata (challenge times, acknowledgment counts) reveals patterns; the examples store digests only.
+"""
+
+[[page]]
+id = "threat-model"
+slug_cs = "model-hrozeb"
+slug_en = "threat-model"
+status = "design"
+sources = ["docs/adr/0005-threshold-custody.md"]
+adr = "0005"
+cs.title = "Model hrozeb a soukromí"
+en.title = "Threat model and privacy"
+cs.description = "Co systém chrání a co ne: podvržené a znovu použité důkazy, výpadky, nátlak, kompromitace poskytovatele a provozovatel s čitelným obsahem."
+en.description = "What the system protects against and what it does not: forged and replayed evidence, outages, coercion, provider compromise and an operator holding plaintext."
+cs.question = "Proti čemu Grand Finale chrání a proti čemu ne?"
+en.question = "What does Grand Finale protect against, and what not?"
+cs.body = """
+Implementováno: vazba důkazů na plán, cyklus, účel a výzvu; odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; neznámý stav místo domnělého mlčení; bezpečná cesta k účinku; odvolání v ochranné lhůtě.
+
+Mimo rozsah této verze: nátlak na principála nebo přátele (k spolupracujících přátel může účinek spustit dřív, proto si principál volí k), skutečná správa klíčů, ověřené zdraví skutečných kanálů a ochrana časových vzorců v produkci.
+
+Klíčové omezení: jeden provozovatel s čitelným obsahem a publikačním oprávněním obejde logickou shodu, protože ta existuje jen v softwaru, který sám spouští. Zmírnění je šifrování pro příjemce a prahové uvolnění klíče (ADR 0005), zatím návrh. Grand Finale nic negarantuje o anonymitě ani bezpečnosti nasazení.
+"""
+en.body = """
+Implemented: evidence bound to plan, cycle, purpose and challenge; refusal of replays, duplicates, foreign keys and unregistered people; an unknown state instead of assumed silence; a safe path to an effect; a stand-down during the hold.
+
+Out of scope for this release: coercion of the principal or friends (k colluding friends can trigger an effect early, which is why the principal chooses k), real key custody, verified health of real channels and protection of timing patterns in production.
+
+The key limitation: one operator holding plaintext and a publishing credential bypasses a logical quorum, because the quorum exists only in software that operator runs. The mitigation is per-recipient encryption and threshold key release (ADR 0005), a design for now. Grand Finale guarantees nothing about anonymity or the security of a deployment.
+"""
+
+[[page]]
+id = "ecosystem"
+slug_cs = "majordomus-prismatic-algoglyph"
+slug_en = "majordomus-prismatic-algoglyph"
+status = "implemented"
+sources = ["Cargo.toml", ".ai/manifest.yaml"]
+adr = "0006"
+cs.title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+en.title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+cs.description = "Přesný stav integrace: AlgoGlyph jako připnutá závislost, Majordomus jako řídicí vrstva repozitáře, Prismatic zatím bez veřejného kontraktu."
+en.description = "The exact integration state: AlgoGlyph as a pinned dependency, Majordomus as the repository's control layer, Prismatic with no public contract yet."
+cs.question = "Co z ekosystému Grand Finale skutečně používá?"
+en.question = "What from the ecosystem does Grand Finale actually use?"
+cs.body = """
+**AlgoGlyph** (MIT, github.com/korczis/algoglyph, revize `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; validátor jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
+
+**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, politika, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní cyklus úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0006.
+
+**Prismatic**: veřejný znovupoužitelný kontrakt pro tuto doménu se nenašel (jediný veřejný balík je Elixir SDK pro jiné API). Žádné tvrzení „powered by Prismatic“; hranice adaptéru a issue zůstávají otevřené.
+"""
+en.body = """
+**AlgoGlyph** (MIT, github.com/korczis/algoglyph, revision `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the validator uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
+
+**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, policy, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0006.
+
+**Prismatic**: no public reusable contract for this domain was found (the only public package is an Elixir SDK for another API). No "powered by Prismatic" claim; the adapter boundary and the issue stay open.
+"""
+
+[[page]]
+id = "self-hosted-workflows"
+slug_cs = "samohostovane-kontroly"
+slug_en = "self-hosted-check-ins"
+status = "implemented"
+sources = ["crates/gf-cli/src/main.rs", "crates/gf-engine/src/adapters.rs"]
+adr = "0004"
+cs.title = "Samohostovaný systém pravidelných kontrol a eskalací"
+en.title = "Self-hosted check-in and escalation workflows"
+cs.description = "Jak dnes spustit plán lokálně: CLI, adresář se stavem, restart s přehráním logu a jednou provedený účinek."
+en.description = "How to run a plan locally today: the CLI, a state directory, a restart that replays the log and an effect executed once."
+cs.question = "Jak to provozovat u sebe?"
+en.question = "How do I run it myself?"
+cs.body = """
+```sh
+cargo run -p gf-cli -- validate fixtures/plans/journalist.plan.json
+cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json --until 10d12h --state .gf-state
+cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json --state .gf-state
+cargo run -p gf-cli -- check fixtures/scenarios
+```
+
+Adresář stavu drží log jen pro připojování (`log.jsonl`), knihu provedených účinků (`executed.txt`), schránku (`outbox.jsonl`) a stopu. Druhý běh ověří, že uložený log je prefixem nového, a provede jen účinky, které ještě neproběhly. Skutečné kanály a odchozí vykonavatel v tomto veřejném základu nejsou.
+"""
+en.body = """
+```sh
+cargo run -p gf-cli -- validate fixtures/plans/journalist.plan.json
+cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json --until 10d12h --state .gf-state
+cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json --state .gf-state
+cargo run -p gf-cli -- check fixtures/scenarios
+```
+
+The state directory holds an append-only log (`log.jsonl`), the ledger of executed effects (`executed.txt`), the outbox (`outbox.jsonl`) and the trace. A second run checks that the stored log is a prefix of the new one and executes only effects that have not run. Real channels and an outbound executor are not part of this public scaffold.
+"""

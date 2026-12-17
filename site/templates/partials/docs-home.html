@@ -1,6 +1,4 @@
-{#- Landing: the root README.md, with a hero, derived counts and the repository map. -#}
-{% extends "base.html" %}
-{% block content %}
+{#- The README tree's landing (/en/docs/): hero, the cycle in four acts and the repository map. -#}
 <section class="relative mb-8 overflow-hidden rounded-base border border-default">
   <img src="{{ get_url(path='img/background-light.svg') }}" alt="" class="absolute inset-0 h-full w-full object-cover dark:hidden" width="1600" height="900">
   <img src="{{ get_url(path='img/background-dark.svg') }}" alt="" class="absolute inset-0 hidden h-full w-full object-cover dark:block" width="1600" height="900">
@@ -69,9 +67,3 @@
   <div x-ref="chart" class="h-[26rem] w-full bg-neutral-primary" role="img" aria-label="Tree of the repository's folders"></div>
   <noscript><p class="p-4 text-sm text-body">The map needs JavaScript; the folder cards below list the same tree.</p></noscript>
 </section>
-
-{% include "partials/folders.html" %}
-<article id="readme" class="format format-blue dark:format-invert max-w-none">
-  {{ section.content | safe }}
-</article>
-{% endblock content %}

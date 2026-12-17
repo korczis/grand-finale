@@ -1,0 +1,16 @@
+{#- One simulation step `s`: number (stable anchor #sN), offset, label, time, reason, what is pending, who can intervene and the rule. -#}
+<li id="s{{ s.n }}" class="scroll-mt-24 rounded-base border border-default bg-neutral-primary p-4" data-step="{{ s.n }}" data-rule="{{ s.engine_rule }}" :class="step === {{ s.n }} ? 'ring-4 ring-brand-medium border-brand' : ''">
+  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+    <a href="#s{{ s.n }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base bg-neutral-secondary-medium font-mono text-sm font-bold text-heading" aria-label="{{ trans(key='sim_step', lang=lang) }} {{ s.n }}">{{ s.n }}</a>
+    <span class="font-mono text-sm text-body">{{ s.offset }}</span>
+    <span class="text-xs uppercase tracking-wide text-body-subtle">{{ s.kind_label }}</span>
+    <strong class="text-heading">{{ s.label }}</strong>
+  </div>
+  <dl class="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[10rem_1fr]">
+    <dt class="text-body-subtle">{{ trans(key="sim_time", lang=lang) }}</dt><dd class="font-mono text-body">{{ s.at }}</dd>
+    <dt class="text-body-subtle">{{ trans(key="sim_reason", lang=lang) }}</dt><dd class="text-body"><code class="rounded bg-neutral-secondary-medium px-1">{{ s.engine_rule }}</code> {{ s.detail }}</dd>
+    <dt class="text-body-subtle">{{ trans(key="sim_waiting", lang=lang) }}</dt><dd class="text-body">{{ s.waiting }}</dd>
+    <dt class="text-body-subtle">{{ trans(key="sim_intervene", lang=lang) }}</dt><dd class="text-body">{{ s.intervene }}</dd>
+    {%- if s.rule %}<dt class="text-body-subtle">{{ trans(key="sim_rule", lang=lang) }}</dt><dd><a class="text-fg-brand underline hover:no-underline" href="{{ base }}{{ s.rule.path }}">{{ s.rule.title }}</a></dd>{% endif %}
+  </dl>
+</li>
