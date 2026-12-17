@@ -177,7 +177,7 @@ text = "Registrovaní přátelé, každý zvlášť."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec okna přátel (ochranné lhůty eskalace)."
+text = "Konec okna pro přátele."
 
 [[extra.table]]
 key = "result"

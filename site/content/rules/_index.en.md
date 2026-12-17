@@ -82,7 +82,7 @@ status_label = "implemented in the simulated core"
 title = "A safe path to an effect"
 
 [[extra.items]]
-description = "A Rhai policy picks a route and a grace period and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
+description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
 status_label = "implemented in the simulated core"

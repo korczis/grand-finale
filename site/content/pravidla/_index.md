@@ -82,7 +82,7 @@ status_label = "implementováno v simulovaném jádře"
 title = "Bezpečná cesta k účinku"
 
 [[extra.items]]
-description = "Rhai politika vybírá cestu, délku ochranné lhůty a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
+description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 path = "pravidla/politika-navrhuje/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"

@@ -46,7 +46,7 @@ label = "Funkce"
 path = "funkce/"
 
 [[extra.rules]]
-description = "Rhai politika vybírá cestu, délku ochranné lhůty a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
+description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"
 path = "pravidla/politika-navrhuje/"
 status = "implemented"

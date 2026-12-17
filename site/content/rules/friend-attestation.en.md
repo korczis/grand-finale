@@ -177,7 +177,7 @@ text = "Registered friends, each on their own."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the friends' window (the escalation grace period)."
+text = "The end of the friends' window."
 
 [[extra.table]]
 key = "result"
