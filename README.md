@@ -3,7 +3,24 @@ title: "Grand Finale"
 description: "A deterministic, verifiable dead man's switch: declared plans, signed evidence, quorum and coordination, simulated end to end."
 ---
 
+<!-- site:skip -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/static/img/banner-dark.svg">
+    <img src="site/static/img/banner-light.svg" alt="Grand Finale: a heartbeat of confirmations falls silent, friends attest, a quorum agrees." width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://korczis.github.io/grand-finale/"><img src="https://img.shields.io/badge/site-korczis.github.io%2Fgrand--finale-1d4ed8" alt="Site"></a>
+  <a href="https://github.com/korczis/grand-finale/actions/workflows/pages.yml"><img src="https://github.com/korczis/grand-finale/actions/workflows/pages.yml/badge.svg" alt="Pages workflow"></a>
+  <a href="https://github.com/korczis/grand-finale/wiki"><img src="https://img.shields.io/badge/wiki-generated%20from%20the%20README%20tree-0b1020" alt="Wiki"></a>
+  <img src="https://img.shields.io/badge/licence-MIT-047857" alt="MIT licence">
+  <img src="https://img.shields.io/badge/supervised%20by-Majordomus-5b8cff" alt="Supervised by Majordomus">
+</p>
+
 # Grand Finale
+<!-- /site:skip -->
 
 A dead man's switch you can read, verify and replay. A **principal** declares a plan: how often
 they confirm that they are well, who is asked when they fall silent, how many signed
@@ -17,6 +34,22 @@ evidence and produces a trace of what it *would* do. It executes nothing.
 > it declares what it would need and refuses to be constructed.
 
 Site: <https://korczis.github.io/grand-finale/> · Wiki: <https://github.com/korczis/grand-finale/wiki>
+
+## The cycle in four acts
+
+<table>
+  <tr>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/static/img/cycle-1-confirm-dark.svg"><img src="site/static/img/cycle-1-confirm-light.svg" alt="1. Confirm: each cycle issues a fresh challenge; a signed reply inside the window keeps the plan idle."></picture></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/static/img/cycle-2-escalate-dark.svg"><img src="site/static/img/cycle-2-escalate-light.svg" alt="2. Escalate: silence counts only on healthy channels; then friends are asked to attest."></picture></td>
+  </tr>
+  <tr>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/static/img/cycle-3-agree-dark.svg"><img src="site/static/img/cycle-3-agree-light.svg" alt="3. Agree: k distinct no_contact attestations meet the quorum; coordinators acknowledge."></picture></td>
+    <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="site/static/img/cycle-4-release-dark.svg"><img src="site/static/img/cycle-4-release-light.svg" alt="4. Release: a hold, then the simulated release; a signed stand-down before the hold ends wins."></picture></td>
+  </tr>
+</table>
+
+The pictures are generated, not drawn: `node scripts/illustrations.mjs` writes them as seeded SVG
+(light and dark), and the site build refuses a stale one.
 
 ## How a cycle decides
 
@@ -130,7 +163,7 @@ MIT.
 |---|---|
 | [.cargo/](.cargo/README.md) | Cargo configuration of the workspace: the cargo xtask alias. |
 | [.githooks/](.githooks/README.md) | Git hooks of the repository (git config core.hooksPath .githooks): the gates policy.yaml enforcement wires to pre-commit and pre-push. |
-| [.github/](.github/README.md) | GitHub configuration: the Actions workflows. |
+| [.github/](.github) | GitHub configuration: the Actions workflows. |
 | [crates/](crates/README.md) | The Rust crates of the engine: contracts, runtime, the command line and the browser build. |
 | [fixtures/](fixtures/README.md) | Synthetic inputs the tests, the simulator and the site share: plans, Rhai policies and scenarios. |
 | [scripts/](scripts/README.md) | Repository scripts: the README signpost generator, the site build and vendored tools. |
