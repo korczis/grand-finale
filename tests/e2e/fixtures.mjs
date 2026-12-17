@@ -1,0 +1,88 @@
+// Shared fixtures: the site's base URL, the interception that serves the build under it, and
+// per-test V8 coverage of the site's scripts (collected across navigations, written for the
+// coverage gate in coverage.mjs).
+import { test as base, expect } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+export const PUBLIC = path.join(ROOT, 'site/public');
+export const LIVE = process.env.GF_LIVE === '1';
+export const BASE = (process.env.GF_BASE || 'https://korczis.github.io/grand-finale/').replace(/\/?$/, '/');
+export const COVERAGE_DIR = path.join(ROOT, 'test-results/coverage');
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
+};
+
+// The file under site/public that answers a URL below BASE, as GitHub Pages resolves it.
+export function fileFor(url) {
+  const rel = decodeURIComponent(new URL(url).pathname).slice(new URL(BASE).pathname.length);
+  let f = path.join(PUBLIC, rel);
+  if (!f.startsWith(PUBLIC)) return null;
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  return fs.existsSync(f) ? f : null;
+}
+
+export async function serveBuild(context) {
+  if (LIVE) return;
+  await context.route(`${BASE}**`, (route) => {
+    const f = fileFor(route.request().url());
+    if (!f) {
+      return route.fulfill({ status: 404, contentType: TYPES['.html'], body: fs.readFileSync(path.join(PUBLIC, '404.html')) });
+    }
+    return route.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
+  });
+}
+
+// Text of a site file: from the build, or from production in live mode.
+export function siteText(rel) {
+  if (!LIVE) return fs.readFileSync(path.join(PUBLIC, rel), 'utf8');
+  return execFileSync('curl', ['-fsSL', BASE + rel], { encoding: 'utf8' });
+}
+
+// Every page the sitemap lists.
+export function sitemapUrls() {
+  return [...siteText('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+}
+
+export const test = base.extend({
+  context: async ({ context }, use) => {
+    await serveBuild(context);
+    await use(context);
+  },
+  page: async ({ page, browserName, javaScriptEnabled }, use, info) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    const cover = browserName === 'chromium' && !LIVE && javaScriptEnabled !== false;
+    // V8 keeps one document's counts: a navigation or reload drops them. So coverage is taken per
+    // load: stopped and kept before every goto and reload, then restarted.
+    const kept = [];
+    const mine = (e) => /\/js\/(gf-sim|site)\.js/.test(e.url);
+    const flush = async (restart) => {
+      kept.push(...(await page.coverage.stopJSCoverage()).filter(mine));
+      if (restart) await page.coverage.startJSCoverage({ resetOnNavigation: false });
+    };
+    if (cover) {
+      await page.coverage.startJSCoverage({ resetOnNavigation: false });
+      for (const name of ['goto', 'reload']) {
+        const original = page[name].bind(page);
+        page[name] = async (...args) => { await flush(true); return original(...args); };
+      }
+    }
+    page.consoleErrors = errors;
+    await use(page);
+    if (cover) {
+      await flush(false);
+      fs.mkdirSync(COVERAGE_DIR, { recursive: true });
+      const id = `${info.titlePath.join(' ').replace(/[^a-z0-9]+/gi, '-').slice(0, 120)}-${info.repeatEachIndex}-${process.pid}`;
+      fs.writeFileSync(path.join(COVERAGE_DIR, `${id}.json`), JSON.stringify(kept));
+    }
+  },
+});
+export { expect };

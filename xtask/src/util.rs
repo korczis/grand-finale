@@ -47,4 +47,15 @@ impl Out {
         self.written += 1;
         Ok(())
     }
+
+    /// Removes a generated file whose source is gone, or records it as stale in check mode.
+    pub fn remove(&mut self, root: &Path, rel: &str) -> Result<(), String> {
+        if self.check {
+            self.stale.push(format!("{rel} (no longer generated)"));
+            return Ok(());
+        }
+        std::fs::remove_file(root.join(rel)).map_err(|e| format!("{rel}: {e}"))?;
+        self.written += 1;
+        Ok(())
+    }
 }

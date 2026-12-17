@@ -9,7 +9,8 @@
 //                                            tree: --check judges it (the pre-commit hook), without
 //                                            --check the regenerated README.md files are staged
 //   node scripts/readme-index.mjs --json     print the index: [{path, title, description, ...}]
-//   node scripts/readme-index.mjs --site D   render the README tree as Zola content into D
+//   node scripts/readme-index.mjs --site D   render the README tree as Zola content into D (English
+//                                            pages, D = site/content/docs, served at /en/docs/)
 //   node scripts/readme-index.mjs --wiki D   render the README tree as GitHub wiki pages into D
 //
 // The folder set is derived from git (tracked plus untracked, minus ignored), so a folder exists
@@ -43,6 +44,11 @@ export const EXEMPT = [
     path: '.ai',
     because: 'Majordomus owns the .ai/ layer: each directory carries a context/v1 README.md ' +
       'contract (schema/id/kind front matter) that `majordomus doctor` validates.',
+  },
+  {
+    path: 'site/content',
+    because: 'Generated: `cargo xtask gen` writes the bilingual pages from registry/*.toml (each ' +
+      'file says so in its front matter) and --site writes docs/; a README.md there would render as a page.',
   },
 ];
 
@@ -344,13 +350,13 @@ function writeSite(outDir, index) {
     const sd = siteDir(e.dir);
     const toml = ['+++', `title = ${JSON.stringify(fm.title)}`, `description = ${JSON.stringify(fm.description)}`];
     if (Number.isInteger(fm.weight)) toml.push(`weight = ${fm.weight}`);
-    toml.push('sort_by = "title"', '', '[extra]', `source = ${JSON.stringify(e.readme)}`, `dir = ${JSON.stringify(e.dir)}`, '+++', '');
+    toml.push('sort_by = "title"', 'template = "docs.html"', '', '[extra]', 'kind = "docs"', `source = ${JSON.stringify(e.readme)}`, `dir = ${JSON.stringify(e.dir)}`, '+++', '');
     const content = rewriteAssets(
-      rewriteLinks(stripTitle(stripSkipped(body)), e.dir, index, (d) => `@/${siteDir(d) ? `${siteDir(d)}/` : ''}_index.md`),
+      rewriteLinks(stripTitle(stripSkipped(body)), e.dir, index, (d) => `@/docs/${siteDir(d) ? `${siteDir(d)}/` : ''}_index.en.md`),
       e.dir,
       SITE_BASE,
     );
-    const file = path.join(outDir, sd, '_index.md');
+    const file = path.join(outDir, sd, '_index.en.md');
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, toml.join('\n') + content.replace(/^\n*/, '\n'));
   }
@@ -391,7 +397,7 @@ function main(argv) {
     return 0;
   }
   if (flag === '--site' || flag === '--wiki') {
-    const out = path.resolve(argv[1] || (flag === '--site' ? 'site/content' : 'wiki'));
+    const out = path.resolve(argv[1] || (flag === '--site' ? 'site/content/docs' : 'wiki'));
     (flag === '--site' ? writeSite : writeWiki)(out, index);
     console.log(`readme-index: ${index.size} page(s) written to ${path.relative(ROOT, out) || out}`);
     return 0;

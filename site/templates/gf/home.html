@@ -1,0 +1,63 @@
+{#- Home, cs at / and en at /en/: the question, two actions, a timeline derived from the reference
+    simulation and the audiences. Every value comes from the generated front matter. -#}
+{% extends "base.html" %}
+{% block content %}
+<section class="grid items-center gap-8 py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:py-12">
+  <div>
+    <p class="mb-4 inline-flex items-center gap-2 rounded-base border border-default bg-neutral-primary px-3 py-1 text-xs font-medium text-fg-warning">{% set st = "simulated" %}{% set stl = trans(key="status_simulated", lang=lang) %}{% include "gf/parts/status.html" %}<span class="text-body">{{ trans(key="footer_note", lang=lang) }}</span></p>
+    <h1 class="text-4xl font-extrabold tracking-tight text-heading md:text-5xl lg:text-6xl">{{ ex.h1 }}</h1>
+    <p class="mt-5 max-w-2xl text-lg text-body md:text-xl">{{ ex.lead }}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="{{ base }}{{ ex.cta_primary.path }}" class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta_primary.label }}</a>
+      <a href="{{ base }}{{ ex.cta_secondary.path }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary px-5 text-base font-medium text-heading hover:bg-neutral-secondary-medium focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">{{ ex.cta_secondary.label }}<span class="rounded-base bg-brand-softer px-1.5 py-0.5 text-xs text-fg-brand">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
+    </div>
+    <p class="mt-6 text-sm text-body-subtle">{{ ex.not_death }}</p>
+  </div>
+  <figure>
+    <img src="{{ base }}{{ ex.hero }}" alt="{{ ex.hero_alt }}" width="1200" height="600" class="w-full rounded-base border border-default" fetchpriority="high">
+  </figure>
+</section>
+
+<section class="mt-8" aria-labelledby="timeline-h">
+  <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+    <h2 id="timeline-h" class="text-2xl font-bold text-heading">{{ ex.timeline_title }}</h2>
+    <a href="{{ base }}{{ ex.timeline_sim }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ trans(key="open_simulation", lang=lang) }} →</a>
+  </div>
+  <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+    {%- for s in ex.timeline %}
+    <li class="relative rounded-base border border-default bg-neutral-primary p-4">
+      <span class="font-mono text-sm font-semibold text-fg-brand">{{ s.offset }}</span>
+      <p class="mt-1 font-medium text-heading">{{ s.label }}</p>
+      {%- if s.rule %}<a href="{{ base }}{{ s.rule.path }}" class="mt-2 inline-flex min-h-11 items-center text-sm text-body underline hover:text-fg-brand">{{ s.rule.title }}</a>{% endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="mt-14" aria-labelledby="aud-h">
+  <h2 id="aud-h" class="mb-4 text-2xl font-bold text-heading">{{ ex.audiences_title }}</h2>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {%- for a in ex.audiences %}
+    <li class="flex">
+      <a href="{{ base }}{{ a.path }}" class="group flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium">
+        <img src="{{ base }}{{ a.image }}" alt="{{ a.image_alt }}" width="640" height="400" loading="lazy" class="aspect-[16/10] w-full object-cover">
+        <span class="flex flex-1 flex-col gap-2 p-5">
+          <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ a.title }}</span>
+          <span class="text-sm text-body">{{ a.situation | truncate(length=170) }}</span>
+        </span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="mt-14 rounded-base border border-warning-subtle bg-warning-soft p-5" aria-labelledby="note-h">
+  <h2 id="note-h" class="font-semibold text-heading">{{ trans(key="status", lang=lang) }}</h2>
+  <p class="mt-1 text-body">{{ ex.status_note }}</p>
+</section>
+
+<section class="mt-14" aria-labelledby="more-h">
+  <h2 id="more-h" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="continue", lang=lang) }}</h2>
+  {% set items = ex.sections %}{% include "gf/parts/cards.html" %}
+</section>
+{% endblock content %}

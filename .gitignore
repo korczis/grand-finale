@@ -9,10 +9,14 @@
 .ai/repo/**/.tmp.*
 # Site (scripts/site-build.mjs): node_modules, generated content, vendored JS, CSS and the build.
 /node_modules
-/site/content
+/site/content/docs
+/site/static/social
+/site/static/wasm
 /site/static/vendor
 /site/static/css
 /site/static/data
 /site/static/build.json
 /site/public
 /wiki
+/test-results
+/playwright-report

@@ -1,0 +1,34 @@
+// The reader's path in each language: home -> audience -> its use case -> a rule it rests on ->
+// the simulation step where that rule decided.
+import { BASE, expect, test } from './fixtures.mjs';
+
+for (const [lang, home] of [['cs', BASE], ['en', `${BASE}en/`]]) {
+  test(`journey ${lang}: home, audience, use case, rule, simulation step`, async ({ page }) => {
+    await page.goto(home);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await page.locator('main a.bg-brand').first().click();
+    await expect(page.locator('h1')).toBeVisible();
+    await page.locator('main ul.grid a').first().click();
+    const audience = page.url();
+    await expect(page.locator('#decision')).toBeVisible();
+    await expect(page.locator('[data-consequence]')).toHaveCount(3);
+    await page.locator('section[aria-labelledby=use-case] a').first().click();
+    expect(page.url()).not.toBe(audience);
+    await expect(page.locator('table')).toBeVisible();
+    await page.locator('section[aria-labelledby=rules] a').first().click();
+    await expect(page.locator('#engine code').first()).toBeVisible();
+    await page.locator('#applied a[href*="step="]').first().click();
+    const step = new URL(page.url()).searchParams.get('step');
+    expect(Number(step)).toBeGreaterThan(0);
+    await expect(page.locator(`#s${step}`)).toHaveClass(/ring/);
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+test('the second CTA opens the simulation in both languages', async ({ page }) => {
+  for (const home of [BASE, `${BASE}en/`]) {
+    await page.goto(home);
+    await page.locator('main a.bg-brand ~ a').first().click();
+    await expect(page.locator('#editor')).toHaveCount(1);
+  }
+});

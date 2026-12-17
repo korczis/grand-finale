@@ -1,0 +1,464 @@
+//! The site's pictures, drawn from data: the plan graph (layered by longest path), a simulation's
+//! timeline (one marker per trace event), the hero and audience illustrations (one shared visual
+//! language: a connection that breaks and a pre-agreed path that continues it) and the social
+//! cards. Deterministic text output, so `gen --check` can refuse a stale picture.
+
+use crate::site::Sim;
+use gf_model::time::parse_instant;
+use gf_model::Plan;
+use std::collections::BTreeMap;
+use std::fmt::Write;
+
+const FONT: &str = "DejaVu Sans, Inter, Helvetica, Arial, sans-serif";
+const INK: &str = "#0b1020";
+const MUTED: &str = "#64748b";
+const BRAND: &str = "#1d4ed8";
+const BRAND_SOFT: &str = "#dbe6ff";
+const PAPER: &str = "#f6f8fc";
+const GREEN: &str = "#047857";
+const RED: &str = "#b91c1c";
+const AMBER: &str = "#b45309";
+const VIOLET: &str = "#6d28d9";
+
+fn esc(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+}
+
+fn open(w: u32, h: u32, label: &str) -> String {
+    format!(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {w} {h}\" width=\"{w}\" height=\"{h}\" role=\"img\" aria-label=\"{}\" font-family=\"{FONT}\">\n",
+        esc(label)
+    )
+}
+
+/// Word wrap by character count.
+fn wrap(text: &str, width: usize, max_lines: usize) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    let mut cur = String::new();
+    for w in text.split_whitespace() {
+        if !cur.is_empty() && cur.chars().count() + 1 + w.chars().count() > width {
+            lines.push(std::mem::take(&mut cur));
+        }
+        if !cur.is_empty() {
+            cur.push(' ');
+        }
+        cur.push_str(w);
+    }
+    if !cur.is_empty() {
+        lines.push(cur);
+    }
+    if lines.len() > max_lines {
+        lines.truncate(max_lines);
+        let last = lines.last_mut().unwrap();
+        while last.chars().count() > width.saturating_sub(1) {
+            last.pop();
+        }
+        last.push('…');
+    }
+    lines
+}
+
+fn kind_color(kind: &str) -> &'static str {
+    match kind {
+        "accepted" => GREEN,
+        "rejected" => RED,
+        "ignored" | "status" => MUTED,
+        "policy" => VIOLET,
+        "intent" | "late" => AMBER,
+        "request" => BRAND,
+        _ => INK,
+    }
+}
+
+/// A simulation's events on a time axis from the first cycle's opening. Markers carry the step
+/// number the page lists; colours follow the event kind and the shape repeats it (a square for a
+/// rejection, a diamond for an effect) so the meaning never rests on colour alone.
+pub fn timeline(sim: &Sim) -> String {
+    let events = &sim.trace.events;
+    let t0 = sim.opened;
+    let last = events
+        .iter()
+        .filter_map(|e| parse_instant(&e.at).ok())
+        .max()
+        .unwrap_or(t0);
+    let span = (last - t0).max(86_400);
+    let days = (span as f64 / 86_400.0).ceil() as i64;
+    let (w, left, right) = (960.0_f64, 40.0_f64, 30.0_f64);
+    let x = |t: i64| left + (t - t0) as f64 / (days * 86_400) as f64 * (w - left - right);
+    let mut stacks: BTreeMap<i64, u32> = BTreeMap::new();
+    let mut rows = 0;
+    for e in events {
+        let t = parse_instant(&e.at).unwrap_or(t0);
+        let c = stacks.entry(t).or_insert(0);
+        *c += 1;
+        rows = rows.max(*c);
+    }
+    let h = 70.0 + rows as f64 * 26.0 + 30.0;
+    let axis = h - 30.0;
+    let mut s = open(w as u32, h as u32, &format!("timeline {}", sim.scenario));
+    let _ = writeln!(
+        s,
+        "<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{PAPER}\"/>"
+    );
+    let _ = writeln!(s, "<line x1=\"{left}\" y1=\"{axis}\" x2=\"{}\" y2=\"{axis}\" stroke=\"{MUTED}\" stroke-width=\"2\"/>", w - right);
+    let step = if days <= 16 {
+        1
+    } else if days <= 40 {
+        2
+    } else {
+        7
+    };
+    let mut d = 0;
+    while d <= days {
+        let xx = x(t0 + d * 86_400);
+        let _ = writeln!(
+            s,
+            "<line x1=\"{xx:.1}\" y1=\"{axis}\" x2=\"{xx:.1}\" y2=\"{}\" stroke=\"{MUTED}\"/>",
+            axis + 6.0
+        );
+        let _ = writeln!(s, "<text x=\"{xx:.1}\" y=\"{}\" font-size=\"12\" fill=\"{MUTED}\" text-anchor=\"middle\">d{d}</text>", axis + 20.0);
+        d += step;
+    }
+    // Cycle openings as bands.
+    for c in &sim.trace.cycles {
+        if let Ok(t) = parse_instant(&c.opened_at) {
+            let xx = x(t);
+            let _ = writeln!(s, "<line x1=\"{xx:.1}\" y1=\"20\" x2=\"{xx:.1}\" y2=\"{axis}\" stroke=\"{BRAND}\" stroke-dasharray=\"4 4\" opacity=\"0.5\"/>");
+            let _ = writeln!(
+                s,
+                "<text x=\"{:.1}\" y=\"16\" font-size=\"12\" fill=\"{BRAND}\">#{}</text>",
+                xx + 4.0,
+                c.cycle
+            );
+        }
+    }
+    let mut placed: BTreeMap<i64, u32> = BTreeMap::new();
+    for (i, e) in events.iter().enumerate() {
+        let t = parse_instant(&e.at).unwrap_or(t0);
+        let row = placed.entry(t).or_insert(0);
+        let cy = axis - 22.0 - *row as f64 * 26.0;
+        *row += 1;
+        let cx = x(t);
+        let col = kind_color(&e.kind);
+        let _ = writeln!(s, "<line x1=\"{cx:.1}\" y1=\"{:.1}\" x2=\"{cx:.1}\" y2=\"{axis}\" stroke=\"{col}\" opacity=\"0.25\"/>", cy + 11.0);
+        match e.kind.as_str() {
+            "rejected" | "ignored" => {
+                let _ = writeln!(s, "<rect x=\"{:.1}\" y=\"{:.1}\" width=\"22\" height=\"22\" rx=\"4\" fill=\"#fff\" stroke=\"{col}\" stroke-width=\"2\"/>", cx - 11.0, cy - 11.0);
+            }
+            "intent" | "late" => {
+                let _ = writeln!(s, "<path d=\"M{cx:.1} {:.1} l13 13 l-13 13 l-13 -13 z\" fill=\"#fff\" stroke=\"{col}\" stroke-width=\"2\"/>", cy - 13.0);
+            }
+            _ => {
+                let _ = writeln!(s, "<circle cx=\"{cx:.1}\" cy=\"{cy:.1}\" r=\"11\" fill=\"#fff\" stroke=\"{col}\" stroke-width=\"2\"/>");
+            }
+        }
+        let _ = writeln!(s, "<text x=\"{cx:.1}\" y=\"{:.1}\" font-size=\"11\" font-weight=\"700\" fill=\"{col}\" text-anchor=\"middle\">{}</text>", cy + 4.0, i + 1);
+    }
+    s.push_str("</svg>\n");
+    s
+}
+
+/// The plan graph: layers by longest path from the entry, edges labelled with their outcome.
+pub fn plan_graph(plan: &Plan, highlight: Option<&str>) -> String {
+    let ids: Vec<&str> = plan.nodes.iter().map(|n| n.id.as_str()).collect();
+    let mut layer: BTreeMap<&str, usize> = ids.iter().map(|i| (*i, 0)).collect();
+    for _ in 0..ids.len() {
+        for e in &plan.edges {
+            let l = layer[e.from.as_str()] + 1;
+            if layer[e.to.as_str()] < l {
+                layer.insert(e.to.as_str(), l);
+            }
+        }
+    }
+    let mut columns: BTreeMap<usize, Vec<&str>> = BTreeMap::new();
+    for id in &ids {
+        columns.entry(layer[id]).or_default().push(id);
+    }
+    let (bw, bh, gx, gy, pad) = (150.0_f64, 56.0_f64, 60.0_f64, 26.0_f64, 24.0_f64);
+    let rows = columns.values().map(Vec::len).max().unwrap_or(1) as f64;
+    let w = pad * 2.0 + columns.len() as f64 * (bw + gx) - gx;
+    let h = pad * 2.0 + rows * (bh + gy) - gy + 10.0;
+    let mut pos: BTreeMap<&str, (f64, f64)> = BTreeMap::new();
+    for (c, col) in &columns {
+        let n = col.len() as f64;
+        let top = pad + (rows - n) * (bh + gy) / 2.0;
+        for (r, id) in col.iter().enumerate() {
+            pos.insert(
+                id,
+                (pad + *c as f64 * (bw + gx), top + r as f64 * (bh + gy)),
+            );
+        }
+    }
+    let mut s = open(w as u32, h as u32, &format!("plan graph {}", plan.id));
+    let _ = writeln!(s, "<defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"{MUTED}\"/></marker></defs>");
+    let _ = writeln!(
+        s,
+        "<rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"{PAPER}\"/>"
+    );
+    for e in &plan.edges {
+        let (fx, fy) = pos[e.from.as_str()];
+        let (tx, ty) = pos[e.to.as_str()];
+        let (x1, y1, x2, y2) = (fx + bw, fy + bh / 2.0, tx, ty + bh / 2.0);
+        let mx = (x1 + x2) / 2.0;
+        let col = match e.on.as_str() {
+            "unknown" | "unmet" => MUTED,
+            "elapsed" | "met" | "escalate" | "collected" | "due" | "issued" => BRAND,
+            _ => GREEN,
+        };
+        let on = highlight.is_some_and(|h| h == e.from || h == e.to);
+        let op = if highlight.is_none() || on {
+            "1"
+        } else {
+            "0.35"
+        };
+        let _ = writeln!(s, "<path d=\"M{x1:.1} {y1:.1} C{mx:.1} {y1:.1} {mx:.1} {y2:.1} {x2:.1} {y2:.1}\" fill=\"none\" stroke=\"{col}\" stroke-width=\"{}\" opacity=\"{op}\" marker-end=\"url(#a)\"{}/>", if on { 2.5 } else { 1.5 }, if e.on == "unknown" { " stroke-dasharray=\"5 4\"" } else { "" });
+        let ly = (y1 + y2) / 2.0 - 4.0;
+        let _ = writeln!(s, "<text x=\"{mx:.1}\" y=\"{ly:.1}\" font-size=\"11\" fill=\"{col}\" text-anchor=\"middle\" opacity=\"{op}\" paint-order=\"stroke\" stroke=\"{PAPER}\" stroke-width=\"4\">{}</text>", esc(&e.on));
+    }
+    for n in &plan.nodes {
+        let (x, y) = pos[n.id.as_str()];
+        let hot = highlight == Some(n.id.as_str());
+        let op = if highlight.is_none() || hot {
+            "1"
+        } else {
+            "0.55"
+        };
+        let (fill, stroke, sw) = if hot {
+            (BRAND_SOFT, BRAND, 3)
+        } else {
+            ("#ffffff", "#cbd5e1", 1)
+        };
+        let _ = writeln!(s, "<g opacity=\"{op}\"><rect x=\"{x:.1}\" y=\"{y:.1}\" width=\"{bw}\" height=\"{bh}\" rx=\"10\" fill=\"{fill}\" stroke=\"{stroke}\" stroke-width=\"{sw}\"/>");
+        let _ = writeln!(s, "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"14\" font-weight=\"700\" fill=\"{INK}\">{}</text>", x + 12.0, y + 23.0, esc(&n.id));
+        let _ = writeln!(
+            s,
+            "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"12\" fill=\"{MUTED}\">{}</text></g>",
+            x + 12.0,
+            y + 42.0,
+            esc(n.spec.kind())
+        );
+    }
+    s.push_str("</svg>\n");
+    s
+}
+
+// --- Illustrations: one visual language. A pulse line (the principal's check-ins) breaks into a
+// gap; a pre-agreed path (dashed, brand blue) carries on through friends and nodes to a sealed
+// item. No faces, no drama: shapes, a few symbols, generous space.
+
+fn pulse(s: &mut String, x: f64, y: f64, len: f64, broken_at: f64) {
+    let mut d = format!("M{x:.0} {y:.0}");
+    let mut cx = x;
+    while cx < x + broken_at {
+        let _ = write!(d, " l14 0 l6 -18 l8 34 l6 -16 l10 0");
+        cx += 44.0;
+    }
+    let _ = writeln!(s, "<path d=\"{d}\" fill=\"none\" stroke=\"{GREEN}\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>");
+    let _ = writeln!(s, "<path d=\"M{:.0} {y:.0} h{:.0}\" stroke=\"{MUTED}\" stroke-width=\"4\" stroke-dasharray=\"2 12\" stroke-linecap=\"round\"/>", cx + 8.0, (len - broken_at - 8.0).max(0.0));
+}
+
+fn phone(s: &mut String, x: f64, y: f64) {
+    let _ = writeln!(s, "<rect x=\"{x}\" y=\"{y}\" width=\"64\" height=\"112\" rx=\"12\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><rect x=\"{}\" y=\"{}\" width=\"48\" height=\"72\" rx=\"4\" fill=\"{BRAND_SOFT}\"/><circle cx=\"{}\" cy=\"{}\" r=\"4\" fill=\"{INK}\"/>", x + 8.0, y + 14.0, x + 32.0, y + 98.0);
+}
+
+fn person(s: &mut String, x: f64, y: f64, col: &str) {
+    let _ = writeln!(s, "<circle cx=\"{x}\" cy=\"{y}\" r=\"14\" fill=\"{col}\"/><path d=\"M{} {} q{} -34 48 0\" fill=\"{col}\"/>", x - 24.0, y + 44.0, 24.0);
+}
+
+fn check(s: &mut String, x: f64, y: f64, col: &str) {
+    let _ = writeln!(s, "<circle cx=\"{x}\" cy=\"{y}\" r=\"16\" fill=\"#fff\" stroke=\"{col}\" stroke-width=\"3\"/><path d=\"M{} {} l6 6 l11 -12\" fill=\"none\" stroke=\"{col}\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", x - 8.0, y);
+}
+
+fn question(s: &mut String, x: f64, y: f64) {
+    let _ = writeln!(s, "<circle cx=\"{x}\" cy=\"{y}\" r=\"22\" fill=\"#fff\" stroke=\"{MUTED}\" stroke-width=\"3\" stroke-dasharray=\"6 5\"/><text x=\"{x}\" y=\"{}\" font-size=\"26\" font-weight=\"700\" fill=\"{MUTED}\" text-anchor=\"middle\">?</text>", y + 9.0);
+}
+
+fn hourglass(s: &mut String, x: f64, y: f64) {
+    let _ = writeln!(s, "<path d=\"M{x} {y} h36 M{x} {} h36 M{} {y} c0 22 26 22 26 30 c0 8 -26 8 -26 30 M{} {y} c0 22 -26 22 -26 30 c0 8 26 8 26 30\" fill=\"none\" stroke=\"{AMBER}\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M{} {} l10 -9 l10 9 z\" fill=\"{AMBER}\"/>", y + 60.0, x + 5.0, x + 31.0, x + 8.0, y + 56.0);
+}
+
+fn sealed(s: &mut String, x: f64, y: f64) {
+    let _ = writeln!(s, "<rect x=\"{x}\" y=\"{y}\" width=\"120\" height=\"88\" rx=\"10\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><path d=\"M{x} {} h120\" stroke=\"{INK}\" stroke-width=\"3\"/><circle cx=\"{}\" cy=\"{}\" r=\"16\" fill=\"{RED}\"/><path d=\"M{} {} v-6 a6 6 0 0 1 12 0 v6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><rect x=\"{}\" y=\"{}\" width=\"16\" height=\"11\" rx=\"2\" fill=\"#fff\"/>", y + 26.0, x + 60.0, y + 56.0, x + 54.0, y + 54.0, x + 52.0, y + 53.0);
+}
+
+fn server(s: &mut String, x: f64, y: f64, state: &str) {
+    let _ = writeln!(s, "<rect x=\"{x}\" y=\"{y}\" width=\"96\" height=\"34\" rx=\"6\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"2.5\"/><rect x=\"{x}\" y=\"{}\" width=\"96\" height=\"34\" rx=\"6\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"2.5\"/><circle cx=\"{}\" cy=\"{}\" r=\"4\" fill=\"{GREEN}\"/><circle cx=\"{}\" cy=\"{}\" r=\"4\" fill=\"{}\"/>", y + 40.0, x + 14.0, y + 17.0, x + 14.0, y + 57.0, if state == "ok" { GREEN } else { AMBER });
+    match state {
+        "ok" => check(s, x + 96.0, y, GREEN),
+        _ => {
+            let _ = writeln!(s, "<circle cx=\"{}\" cy=\"{y}\" r=\"16\" fill=\"#fff\" stroke=\"{AMBER}\" stroke-width=\"3\"/><path d=\"M{} {} v12 M{} {} v12\" stroke=\"{AMBER}\" stroke-width=\"4\" stroke-linecap=\"round\"/>", x + 96.0, x + 91.0, y - 6.0, x + 101.0, y - 6.0);
+        }
+    }
+}
+
+fn path(s: &mut String, d: &str) {
+    let _ = writeln!(s, "<path d=\"{d}\" fill=\"none\" stroke=\"{BRAND}\" stroke-width=\"3\" stroke-dasharray=\"10 8\" stroke-linecap=\"round\"/>");
+}
+
+fn backdrop(s: &mut String, w: f64, h: f64) {
+    let _ = writeln!(s, "<defs><linearGradient id=\"bg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f8fafc\"/><stop offset=\"1\" stop-color=\"#e8eefc\"/></linearGradient></defs><rect width=\"{w}\" height=\"{h}\" rx=\"16\" fill=\"url(#bg)\"/>");
+    for (i, r) in [220.0, 160.0, 100.0].iter().enumerate() {
+        let _ = writeln!(s, "<circle cx=\"{:.0}\" cy=\"{:.0}\" r=\"{r}\" fill=\"none\" stroke=\"{BRAND}\" opacity=\"{:.2}\"/>", w * 0.72, h * 0.5, 0.08 + i as f64 * 0.04);
+    }
+}
+
+/// The landing illustration: check-ins that fall silent, three friends, three nodes and a hold
+/// before a sealed archive.
+pub fn hero() -> String {
+    let (w, h) = (1200.0, 600.0);
+    let mut s = open(w as u32, h as u32, "Grand Finale");
+    backdrop(&mut s, w, h);
+    phone(&mut s, 70.0, 230.0);
+    pulse(&mut s, 150.0, 290.0, 300.0, 170.0);
+    question(&mut s, 470.0, 290.0);
+    path(
+        &mut s,
+        "M492 290 C540 290 540 170 600 170 M492 290 H600 M492 290 C540 290 540 410 600 410",
+    );
+    for (i, y) in [150.0, 270.0, 390.0].iter().enumerate() {
+        person(&mut s, 630.0, *y, if i == 1 { MUTED } else { INK });
+    }
+    path(
+        &mut s,
+        "M672 190 C720 190 720 290 760 290 M672 310 H760 M672 430 C720 430 720 290 760 290",
+    );
+    for (i, y) in [200.0, 290.0, 380.0].iter().enumerate() {
+        let _ = writeln!(s, "<rect x=\"770\" y=\"{}\" width=\"64\" height=\"44\" rx=\"8\" fill=\"#fff\" stroke=\"{VIOLET}\" stroke-width=\"3\"/>", y - 22.0);
+        if i < 2 {
+            check(&mut s, 834.0, y - 22.0, GREEN);
+        }
+    }
+    path(&mut s, "M846 290 H900");
+    hourglass(&mut s, 910.0, 260.0);
+    path(&mut s, "M960 290 H1000");
+    sealed(&mut s, 1010.0, 246.0);
+    s.push_str("</svg>\n");
+    s
+}
+
+/// The illustration of an audience's deciding moment.
+pub fn motif(name: &str) -> Result<String, String> {
+    let (w, h) = (640.0, 400.0);
+    let mut s = open(w as u32, h as u32, name);
+    backdrop(&mut s, w, h);
+    match name {
+        "archive" => {
+            phone(&mut s, 40.0, 140.0);
+            pulse(&mut s, 112.0, 196.0, 140.0, 80.0);
+            hourglass(&mut s, 270.0, 166.0);
+            path(
+                &mut s,
+                "M316 196 C360 196 360 110 400 110 M316 196 C360 196 360 290 400 290",
+            );
+            let _ = writeln!(s, "<rect x=\"410\" y=\"80\" width=\"70\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><path d=\"M410 84 l35 26 l35 -26\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"3\"/>");
+            sealed(&mut s, 410.0, 250.0);
+            person(&mut s, 560.0, 96.0, INK);
+            person(&mut s, 580.0, 270.0, INK);
+        }
+        "friend" => {
+            phone(&mut s, 50.0, 140.0);
+            question(&mut s, 180.0, 196.0);
+            path(&mut s, "M204 196 H330");
+            person(&mut s, 370.0, 170.0, INK);
+            check(&mut s, 410.0, 150.0, GREEN);
+            let _ = writeln!(s, "<rect x=\"450\" y=\"130\" width=\"150\" height=\"110\" rx=\"12\" fill=\"#fff\" stroke=\"{BRAND}\" stroke-width=\"2.5\"/><path d=\"M470 160 h110 M470 185 h80 M470 210 h95\" stroke=\"{MUTED}\" stroke-width=\"6\" stroke-linecap=\"round\"/>");
+            check(&mut s, 600.0, 130.0, GREEN);
+        }
+        "outage" => {
+            phone(&mut s, 60.0, 140.0);
+            for (i, hgt) in [14.0, 26.0, 38.0, 50.0].iter().enumerate() {
+                let x = 150.0 + i as f64 * 14.0;
+                let _ = writeln!(
+                    s,
+                    "<rect x=\"{x}\" y=\"{}\" width=\"9\" height=\"{hgt}\" rx=\"2\" fill=\"{}\"/>",
+                    240.0 - hgt,
+                    if i < 1 { MUTED } else { "#cbd5e1" }
+                );
+            }
+            let _ = writeln!(s, "<path d=\"M146 186 l60 60 M206 186 l-60 60\" stroke=\"{RED}\" stroke-width=\"4\" stroke-linecap=\"round\"/>");
+            question(&mut s, 320.0, 200.0);
+            let _ = writeln!(s, "<rect x=\"420\" y=\"150\" width=\"100\" height=\"100\" rx=\"50\" fill=\"#fff\" stroke=\"{AMBER}\" stroke-width=\"4\"/><path d=\"M455 175 v50 M485 175 v50\" stroke=\"{AMBER}\" stroke-width=\"10\" stroke-linecap=\"round\"/>");
+            path(&mut s, "M344 200 H418");
+        }
+        "bundle" => {
+            let _ = writeln!(s, "<rect x=\"60\" y=\"130\" width=\"170\" height=\"120\" rx=\"10\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><path d=\"M60 136 l85 62 l85 -62\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"3\"/>");
+            let _ = writeln!(s, "<circle cx=\"230\" cy=\"250\" r=\"24\" fill=\"{RED}\"/><path d=\"M222 248 v-8 a8 8 0 0 1 16 0 v8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3\"/><rect x=\"219\" y=\"247\" width=\"22\" height=\"15\" rx=\"3\" fill=\"#fff\"/>");
+            hourglass(&mut s, 300.0, 160.0);
+            path(&mut s, "M350 190 H470");
+            person(&mut s, 520.0, 168.0, INK);
+            let _ = writeln!(s, "<path d=\"M470 300 h120\" stroke=\"{MUTED}\" stroke-width=\"3\" stroke-dasharray=\"2 10\" stroke-linecap=\"round\"/><text x=\"530\" y=\"330\" font-size=\"14\" fill=\"{MUTED}\" text-anchor=\"middle\">1 : 1</text>");
+        }
+        "partition" => {
+            for (x, y) in [(90.0, 120.0), (60.0, 230.0), (170.0, 190.0)] {
+                let _ = writeln!(s, "<circle cx=\"{x}\" cy=\"{y}\" r=\"24\" fill=\"#fff\" stroke=\"{VIOLET}\" stroke-width=\"3\"/>");
+            }
+            let _ = writeln!(s, "<path d=\"M90 120 L60 230 L170 190 Z\" fill=\"none\" stroke=\"{VIOLET}\" stroke-width=\"2\" opacity=\"0.6\"/>");
+            let _ = writeln!(s, "<path d=\"M300 60 l-20 50 l24 40 l-26 50 l24 44 l-22 60 l20 40\" fill=\"none\" stroke=\"{RED}\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>");
+            for (x, y) in [(430.0, 140.0), (520.0, 230.0)] {
+                let _ = writeln!(s, "<circle cx=\"{x}\" cy=\"{y}\" r=\"24\" fill=\"#fff\" stroke=\"{VIOLET}\" stroke-width=\"3\"/>");
+            }
+            question(&mut s, 520.0, 110.0);
+            let _ = writeln!(s, "<circle cx=\"420\" cy=\"300\" r=\"30\" fill=\"#fff\" stroke=\"{AMBER}\" stroke-width=\"3\"/><path d=\"M420 300 v-18 M420 300 l14 8\" stroke=\"{AMBER}\" stroke-width=\"3\" stroke-linecap=\"round\"/>");
+            path(&mut s, "M190 260 C260 340 340 330 390 305");
+        }
+        "nodes" => {
+            server(&mut s, 70.0, 100.0, "ok");
+            server(&mut s, 70.0, 230.0, "ok");
+            server(&mut s, 250.0, 165.0, "hold");
+            path(
+                &mut s,
+                "M182 134 C220 134 220 199 248 199 M182 264 C220 264 220 230 248 230",
+            );
+            let _ = writeln!(s, "<rect x=\"400\" y=\"120\" width=\"200\" height=\"150\" rx=\"10\" fill=\"{INK}\"/><text x=\"416\" y=\"152\" font-size=\"14\" fill=\"#93c5fd\" font-family=\"monospace\">$ grand-finale</text><text x=\"416\" y=\"176\" font-size=\"14\" fill=\"#e2e8f0\" font-family=\"monospace\">  check</text><text x=\"416\" y=\"206\" font-size=\"14\" fill=\"#86efac\" font-family=\"monospace\">ok  15/15</text>");
+        }
+        other => {
+            return Err(format!(
+                "no illustration for motif '{other}' (xtask/src/svg.rs)"
+            ))
+        }
+    }
+    s.push_str("</svg>\n");
+    Ok(s)
+}
+
+/// A 1200x630 social card: kicker, a title of up to three lines and a summary of up to three.
+pub fn card(kicker: &str, title: &str, sub: &str, lang: &str) -> String {
+    let mut s = open(1200, 630, title);
+    let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
+    let _ = writeln!(
+        s,
+        "<rect x=\"72\" y=\"72\" width=\"64\" height=\"8\" rx=\"4\" fill=\"#60a5fa\"/>"
+    );
+    let _ = writeln!(
+        s,
+        "<text x=\"72\" y=\"128\" font-size=\"30\" fill=\"#93c5fd\" font-weight=\"700\">{}</text>",
+        esc(kicker)
+    );
+    let mut y = 210.0;
+    for l in wrap(title, 30, 3) {
+        let _ = writeln!(s, "<text x=\"72\" y=\"{y}\" font-size=\"60\" font-weight=\"800\" fill=\"#ffffff\">{}</text>", esc(&l));
+        y += 72.0;
+    }
+    y += 12.0;
+    for l in wrap(sub, 62, 3) {
+        let _ = writeln!(
+            s,
+            "<text x=\"72\" y=\"{y}\" font-size=\"28\" fill=\"#cbd5e1\">{}</text>",
+            esc(&l)
+        );
+        y += 40.0;
+    }
+    // The motif: a pulse that breaks, then a pre-agreed dashed path.
+    let _ = writeln!(s, "<path d=\"M72 570 h40 l8 -22 l10 40 l8 -18 h40\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M190 570 h120\" stroke=\"#60a5fa\" stroke-width=\"4\" stroke-dasharray=\"10 8\" stroke-linecap=\"round\"/>");
+    let site = if lang == "cs" {
+        "korczis.github.io/grand-finale"
+    } else {
+        "korczis.github.io/grand-finale/en"
+    };
+    let _ = writeln!(s, "<text x=\"1128\" y=\"582\" font-size=\"24\" fill=\"#93c5fd\" text-anchor=\"end\">{site}</text>");
+    s.push_str("</svg>\n");
+    s
+}
