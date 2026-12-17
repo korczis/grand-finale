@@ -1,18 +1,7 @@
-// Alpine components of the site: theme toggle, search (index loaded on first open) and the
-// repository map (ECharts loaded when the map scrolls into view). Registered before Alpine starts.
+// Alpine components of the site: theme toggle and search (index loaded on first open), the
+// sidebar drawer bridge and the code-window frames. Registered before Alpine starts.
 (() => {
   const base = () => document.body.dataset.base || '/';
-  const loaded = {};
-  const script = (src) =>
-    (loaded[src] ||= new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = src;
-      s.onload = resolve;
-      s.onerror = () => reject(new Error(`failed to load ${src}`));
-      document.head.append(s);
-    }));
-  const siteDir = (dir) => dir.split('/').filter(Boolean).map((s) => s.replace(/^\.+/, '')).join('/');
-  const folderUrl = (dir) => `${base()}en/docs/${dir ? `${siteDir(dir)}/` : ''}`;
 
   // The language switch keeps what the URL carries beyond the page (a simulation step, an anchor).
   document.addEventListener('click', (e) => {
@@ -26,9 +15,13 @@
 
   // Code blocks scroll sideways on a phone; a keyboard reaches a scrollable region (WCAG 2.1.1).
   document.addEventListener('DOMContentLoaded', () => {
-    // Every code block becomes a macOS-style window: traffic lights, its language, a copy button.
-    for (const pre of document.querySelectorAll('.format pre')) {
-      const lang = pre.querySelector('code')?.dataset.lang || 'text';
+    // Every code block (a configuration example, a policy, a trace) becomes a macOS-style window:
+    // traffic lights, its language, a copy button. A template's own surface classes give way to
+    // the window's dark surface, so every block on every page reads the same.
+    for (const pre of document.querySelectorAll('main pre')) {
+      const lang = pre.dataset.lang || pre.querySelector('code')?.dataset.lang || 'text';
+      pre.classList.remove('bg-neutral-secondary-soft', 'text-heading', 'border', 'border-default', 'rounded-base');
+      pre.classList.add('bg-[#0d1117]', 'text-[#e6edf3]');
       pre.tabIndex = 0;
       pre.setAttribute('role', 'region');
       pre.setAttribute('aria-label', `Code (${lang})`);
@@ -46,8 +39,15 @@
       copy.textContent = 'Copy';
       copy.setAttribute('aria-label', `Copy the ${lang} code`);
       copy.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(pre.innerText);
-        copy.textContent = 'Copied';
+        // A refused clipboard (no permission, no focus) says so and selects the code instead,
+        // so the reader can copy it by hand.
+        try {
+          await navigator.clipboard.writeText(pre.innerText);
+          copy.textContent = 'Copied';
+        } catch {
+          copy.textContent = 'Copy failed: selected';
+          getSelection().selectAllChildren(pre);
+        }
         setTimeout(() => (copy.textContent = 'Copy'), 1500);
       });
       bar.append(copy);
@@ -57,16 +57,26 @@
     }
   });
 
-  // Flowbite marks the closed drawer aria-hidden; make it inert too, so its links leave the tab
-  // order while it is closed (WCAG 4.1.2, axe aria-hidden-focus).
+  // The sidebar is a Flowbite drawer on phones and, where it says data-persistent="lg", a rail
+  // from lg up (the full-bleed landing keeps the drawer at every width). Flowbite marks it
+  // aria-hidden on init and leaves that on a visible rail (axe aria-hidden-focus): on a rail drop
+  // aria-hidden and inert; a closed drawer is inert. Each attribute is
+  // written only when its value changes, or the observer would fire on its own writes forever.
   document.addEventListener('DOMContentLoaded', () => {
     const drawer = document.getElementById('sidebar');
     if (!drawer) return;
+    const wide = window.matchMedia('(min-width: 1024px)');
     const sync = () => {
-      const closed = drawer.getAttribute('aria-hidden') === 'true' || !drawer.hasAttribute('aria-modal');
-      drawer.inert = closed && getComputedStyle(drawer).display !== 'none' && drawer.getBoundingClientRect().right <= 0;
+      if (wide.matches && drawer.dataset.persistent === 'lg') {
+        if (drawer.hasAttribute('aria-hidden')) drawer.removeAttribute('aria-hidden');
+        if (drawer.inert) drawer.inert = false;
+        return;
+      }
+      const closed = drawer.getAttribute('aria-modal') !== 'true';
+      if (drawer.inert !== closed) drawer.inert = closed;
     };
-    new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ['aria-hidden', 'aria-modal', 'class'] });
+    new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ['aria-hidden', 'aria-modal'] });
+    wide.addEventListener('change', sync);
     sync();
   });
 
@@ -121,82 +131,6 @@
           .filter(Boolean)
           .sort((a, b) => b.score - a.score)
           .slice(0, 20);
-      },
-    }));
-
-    Alpine.data('repoMap', () => ({
-      layouts: ['tree', 'radial', 'treemap'],
-      layout: new URLSearchParams(location.hash.slice(1)).get('map') || 'tree',
-      chart: null,
-      data: null,
-      init() {
-        if (!this.layouts.includes(this.layout)) this.layout = 'tree';
-        const io = new IntersectionObserver((entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            io.disconnect();
-            this.load();
-          }
-        });
-        io.observe(this.$refs.chart);
-        window.addEventListener('gf:theme', () => this.draw());
-        window.addEventListener('resize', () => this.chart && this.chart.resize());
-        document.addEventListener('fullscreenchange', () => this.chart && this.chart.resize());
-      },
-      async load() {
-        await script(`${base()}vendor/echarts.min.js`);
-        const res = await fetch(`${base()}data/readme-index.json`);
-        this.data = await res.json();
-        this.chart = window.echarts.init(this.$refs.chart);
-        this.chart.on('click', (p) => {
-          if (p.data && p.data.dir !== undefined) location.href = folderUrl(p.data.dir);
-        });
-        this.draw();
-      },
-      set(l) {
-        this.layout = l;
-        history.replaceState(null, '', `#map=${l}`);
-        this.draw();
-      },
-      maximize() {
-        if (this.$refs.box.requestFullscreen) this.$refs.box.requestFullscreen();
-      },
-      tree() {
-        const byPath = new Map(this.data.folders.map((f) => [f.path, f]));
-        const node = (f) => ({
-          name: f.path ? f.path.split('/').pop() : f.title,
-          dir: f.path,
-          value: f.files.length,
-          tooltip: f.description,
-          children: f.children.map((c) => node(byPath.get(c))),
-        });
-        return node(byPath.get(''));
-      },
-      draw() {
-        if (!this.chart || !this.data) return;
-        const color = getComputedStyle(document.body).color;
-        const root = this.tree();
-        const tooltip = {
-          formatter: (p) => `<b>${p.name}/</b><br>${(p.data.tooltip || '').slice(0, 160)}<br>${p.data.value} file(s)`,
-          extraCssText: 'max-width:22rem;white-space:normal',
-        };
-        const series =
-          this.layout === 'treemap'
-            ? { type: 'treemap', data: root.children, leafDepth: 2, roam: false, nodeClick: false, breadcrumb: { show: false } }
-            : {
-                type: 'tree',
-                data: [root],
-                layout: this.layout === 'radial' ? 'radial' : 'orthogonal',
-                orient: 'LR',
-                initialTreeDepth: -1,
-                symbolSize: 10,
-                roam: true,
-                expandAndCollapse: false,
-                label: { color, position: 'left', verticalAlign: 'middle', align: 'right' },
-                leaves: { label: { position: 'right', align: 'left' } },
-                lineStyle: { color: '#94a3b8' },
-                itemStyle: { color: '#1d4ed8', borderColor: '#1d4ed8' },
-              };
-        this.chart.setOption({ tooltip, series: [series] }, true);
       },
     }));
   });

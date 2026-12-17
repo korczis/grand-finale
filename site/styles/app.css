@@ -72,3 +72,17 @@
   background-color: var(--color-brand);
   color: #fff;
 }
+
+/* Mobile first: below sm, small print reads at the 16 px base (site-audit responsive.font-size);
+   text-xs stays for badges and captions. From sm up the Flowbite scale applies unchanged. */
+@media (max-width: 639.98px) {
+  .text-sm {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+/* A long inline token (a path, an identifier) breaks rather than widening a 320 px page. */
+main code {
+  overflow-wrap: anywhere;
+}
