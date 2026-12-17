@@ -74,7 +74,7 @@ title = "Provozovatel: plán hostuje, ale nerozhoduje"
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
 path = "lide/ty/"
-title = "Ty: ten, kdo plán píše a kdo ho může kdykoli zastavit"
+title = "Autor plánu (ty): píše plán a může ho kdykoli zastavit"
 
 [[extra.related.items]]
 description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."

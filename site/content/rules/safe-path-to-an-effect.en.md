@@ -108,7 +108,7 @@ title = "People and roles"
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
 path = "en/people/coordinator/"
-title = "Coordinator: an independent check that everyone sees the same"
+title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.guide.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."

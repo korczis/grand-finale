@@ -40,7 +40,7 @@ title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
 description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
 lead = "Nejběžnější akce celého plánu: dostaneš výzvu, odpovíš na ni a cyklus se v klidu uzavře."
 body = """
-Potvrdit můžeš jen ty, majitel plánu. Odpověď nese tvůj podpis (nebo kód, který ti kanál poslal) a je vázaná na konkrétní plán, cyklus, účel a čerstvou výzvu. Proto ji nikdo nemůže zkopírovat z minulého měsíce a použít znovu.
+Potvrdit můžeš jen ty, autor plánu. Odpověď nese tvůj podpis (nebo kód, který ti kanál poslal) a je vázaná na konkrétní plán, cyklus, účel a čerstvou výzvu. Proto ji nikdo nemůže zkopírovat z minulého měsíce a použít znovu.
 
 Máš na to čas do konce okna, které sis v plánu nastavil. Když odpovíš včas, okno skončí potvrzením, počítadlo zmeškaných cyklů se vynuluje a nic dalšího se neděje. Pokud plán chce potvrzení na víc kanálech, počítá se každý kanál jen jednou.
 
@@ -75,7 +75,7 @@ title = "Confirm a check-in: say deliberately that you are fine"
 description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
 lead = "The most common action in a plan: a challenge arrives, you answer it, and the cycle closes quietly."
 body = """
-Only you, the plan's owner, can confirm. Your answer carries your signature (or the code the channel sent you) and is bound to one plan, one cycle, one purpose and one fresh challenge. Nobody can copy last month's answer and use it again.
+Only you, the plan's author, can confirm. Your answer carries your signature (or the code the channel sent you) and is bound to one plan, one cycle, one purpose and one fresh challenge. Nobody can copy last month's answer and use it again.
 
 You have until the end of the window you set in the plan. Answer in time and the window ends confirmed, the counter of missed cycles goes back to zero, and nothing else happens. If the plan asks for confirmation on several channels, each channel counts once.
 
@@ -122,66 +122,66 @@ trace = ["attestation.no_contact", "attestation.conflicting", "quorum.met"]
 
 [entry.cs]
 title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
-description = "Přítel, kterého plán požádal, podepíše, že majitele plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
-lead = "Když se majitel plánu neozve, plán se zeptá jeho přátel. Kdo se ho marně pokusil zastihnout, může to podepsat."
+description = "Přítel, kterého plán požádal, podepíše, že autora plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+lead = "Když se autor plánu neozve, plán se zeptá jeho přátel. Kdo se ho marně pokusil zastihnout, může to podepsat."
 body = """
-Tuto akci smí provést jen přítel, kterého majitel plánu zaregistroval a jehož klíč plán zná. Svědectví má smysl až poté, co plán přátele požádá, a platí jen do konce jejich okna. Je vázané na plán, cyklus a čerstvou žádost, takže ho nelze přenést do jiného cyklu.
+Tuto akci smí provést jen přítel, kterého autor plánu zaregistroval a jehož klíč plán zná. Svědectví má smysl až poté, co plán přátele požádá, a platí jen do konce jejich okna. Je vázané na plán, cyklus a čerstvou žádost, takže ho nelze přenést do jiného cyklu.
 
-Přítel nepodepisuje nic víc, než že majitele plánu nezastihl. Jak a proč to zkoušel, si nechává u sebe; do plánu jde jen otisk jeho poznámky. Kdo podepíše zároveň „zastihl“ i „nezastihl“, jeho hlas propadne, rozpor se označí a shoda přátel v tom cyklu zůstane nerozhodnutá, takže se plán pozastaví.
+Přítel nepodepisuje nic víc, než že autora plánu nezastihl. Jak a proč to zkoušel, si nechává u sebe; do plánu jde jen otisk jeho poznámky. Kdo podepíše zároveň „zastihl“ i „nezastihl“, jeho hlas propadne, rozpor se označí a shoda přátel v tom cyklu zůstane nerozhodnutá, takže se plán pozastaví.
 
 Jedno svědectví nic nespustí. Plán čeká na shodu k různých přátel, a i když se splní, následuje ještě shoda nezávislých koordinátorů a ochranná lhůta. Chybějící shoda nikdy nic neautorizuje.
 """
 motives = [
-  "Majitel plánu tě požádal o pomoc a ty chceš poctivě říct, co víš: že se ti ho nepodařilo zastihnout.",
-  "Víš, že tvůj podpis je jen jeden z několika a že majitel plánu může všechno ještě zastavit.",
+  "Autor plánu tě požádal o pomoc a ty chceš poctivě říct, co víš: že se ti ho nepodařilo zastihnout.",
+  "Víš, že tvůj podpis je jen jeden z několika a že autor plánu může všechno ještě zastavit.",
 ]
 consequences = [
   "Svědectví se započte jednou do shody přátel; další podpis od téhož přítele nic nepřidá.",
   "Teprve k různých svědectví „nezastihl“ splní shodu; pak se o akci ještě musí shodnout koordinátoři.",
-  "Nikdo z toho nevyvozuje nic o životě majitele plánu: plán ví jen to, že ho nikdo nezastihl.",
+  "Nikdo z toho nevyvozuje nic o životě autora plánu: plán ví jen to, že ho nikdo nezastihl.",
 ]
 example = "Marek dostane žádost od Petřina plánu. Dvakrát jí volá a zastaví se u ní, ale nikoho nezastihne. Podepíše „nezastihl“ a své poznámky si nechá v telefonu. Druhá přítelkyně, Eva, podepíše totéž a shoda dvou přátel je splněná."
 steps = [
   "Přečti si žádost: ke kterému plánu a cyklu patří a do kdy platí.",
-  "Opravdu se majitele plánu zkus zastihnout cestami, které znáš.",
+  "Opravdu se autora plánu zkus zastihnout cestami, které znáš.",
   "Pokud se to nepodařilo, podepiš svým klíčem „nezastihl/a“; svůj popis si nech u sebe.",
   "Když ho zastihneš ještě před podpisem, podepiš „zastihl/a“. Ozve-li se až po tvém „nezastihl/a“, ať sám pošle odvolání nebo odpoví na výzvu; tvůj druhý, opačný podpis by plán vzal jen jako rozpor.",
 ]
 
 [[entry.cs.faq]]
-q = "Znamená moje svědectví, že se majiteli plánu něco stalo?"
+q = "Znamená moje svědectví, že se autorovi plánu něco stalo?"
 a = "Ne. Říká jen, že jsi ho v tomto cyklu nezastihl. Plán z toho nikdy nevyvozuje nic o jeho zdraví ani životě."
 
 [entry.en]
 title = "Attest no contact: a friend signs that they could not reach"
-description = "A friend the plan asked signs that they did not reach the plan's owner this cycle. That alone sets nothing off: k distinct friends must agree first."
-lead = "When the plan's owner stays silent, the plan asks their friends. A friend who tried and failed to reach them can sign that."
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
+lead = "When the plan's author stays silent, the plan asks their friends. A friend who tried and failed to reach them can sign that."
 body = """
-Only a friend the plan's owner registered, whose key the plan knows, may take this action. An attestation makes sense only after the plan asks the friends, and it is valid only until their window ends. It is bound to the plan, the cycle and a fresh request, so it cannot be carried into another cycle.
+Only a friend the plan's author registered, whose key the plan knows, may take this action. An attestation makes sense only after the plan asks the friends, and it is valid only until their window ends. It is bound to the plan, the cycle and a fresh request, so it cannot be carried into another cycle.
 
-The friend signs nothing more than that they did not reach the plan's owner. How and why they tried stays with them; only a digest of their note goes into the plan. A friend who signs both "reached" and "not reached" loses their vote, the conflict is flagged, and the friends' quorum for that cycle stays undecided, so the plan pauses.
+The friend signs nothing more than that they did not reach the plan's author. How and why they tried stays with them; only a digest of their note goes into the plan. A friend who signs both "reached" and "not reached" loses their vote, the conflict is flagged, and the friends' quorum for that cycle stays undecided, so the plan pauses.
 
 One attestation sets nothing off. The plan waits for k distinct friends, and even then it needs agreement among independent coordinators and a hold. A missing quorum never authorizes anything.
 """
 motives = [
-  "The plan's owner asked you for help, and you want to say honestly what you know: that you could not reach them.",
-  "You know your signature is one of several and that the plan's owner can still stop everything.",
+  "The plan's author asked you for help, and you want to say honestly what you know: that you could not reach them.",
+  "You know your signature is one of several and that the plan's author can still stop everything.",
 ]
 consequences = [
   "The attestation counts once towards the friends' quorum; another signature from the same friend adds nothing.",
   "Only k distinct no-contact attestations meet the quorum; then the coordinators still have to agree on the action.",
-  "Nobody concludes anything about the owner's life from it: the plan only knows that nobody reached them.",
+  "Nobody concludes anything about the author's life from it: the plan only knows that nobody reached them.",
 ]
 example = "Marek receives a request from Petra's plan. He calls her twice and stops by her flat, but reaches nobody. He signs \"no contact\" and keeps his notes on his phone. A second friend, Eva, signs the same, and the quorum of two is met."
 steps = [
   "Read the request: which plan and cycle it belongs to and until when it is valid.",
-  "Really try to reach the plan's owner in the ways you know.",
+  "Really try to reach the plan's author in the ways you know.",
   "If you could not, sign \"no contact\" with your key; keep your description to yourself.",
   "If you reach them before you sign, sign \"contact\". If they turn up only after your \"no contact\", ask them to stand down or answer the challenge themselves; a second, opposite signature from you would only count as a conflict.",
 ]
 
 [[entry.en.faq]]
-q = "Does my attestation mean something happened to the plan's owner?"
+q = "Does my attestation mean something happened to the plan's author?"
 a = "No. It only says you did not reach them this cycle. The plan never concludes anything about their health or life from it."
 
 [[entry]]
@@ -201,18 +201,18 @@ trace = ["attestation.contact", "attestation.contact_confirmed"]
 
 [entry.cs]
 title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
-description = "Přítel, který majitele plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
+description = "Přítel, který autora plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
 lead = "Nejsilnější hlas přítele: „Mluvil jsem s ním.“ Jeden takový podpis stačí, aby se cyklus v klidu uzavřel."
 body = """
-Tuto akci smí provést registrovaný přítel v okně, kdy ho plán požádal o svědectví. Podepisuje, že majitele plánu skutečně zastihl, tedy s ním mluvil nebo ho viděl, ne že ho zahlédl online. Podpis je vázaný na plán, cyklus a tuto konkrétní žádost.
+Tuto akci smí provést registrovaný přítel v okně, kdy ho plán požádal o svědectví. Podepisuje, že autora plánu skutečně zastihl, tedy s ním mluvil nebo ho viděl, ne že ho zahlédl online. Podpis je vázaný na plán, cyklus a tuto konkrétní žádost.
 
 Jakmile přijde tolik platných svědectví o kontaktu, kolik plán vyžaduje (obvykle jedno), cyklus se uzavře. Shoda přátel se už nepočítá, koordinátorů se plán na nic neptá a žádný účinek se nepřipravuje.
 
-Svědectví o kontaktu ale nenahrazuje vlastní potvrzení majitele plánu v dalších cyklech. Další výzva přijde jako obvykle a odpovědět na ni musí on sám.
+Svědectví o kontaktu ale nenahrazuje vlastní potvrzení autora plánu v dalších cyklech. Další výzva přijde jako obvykle a odpovědět na ni musí on sám.
 """
 motives = [
-  "Víš, že je majitel plánu v pořádku, jen třeba ztratil telefon, a nechceš, aby plán zbytečně pokračoval.",
-  "Jedním podpisem ušetříš starosti ostatním přátelům i majiteli plánu.",
+  "Víš, že je autor plánu v pořádku, jen třeba ztratil telefon, a nechceš, aby plán zbytečně pokračoval.",
+  "Jedním podpisem ušetříš starosti ostatním přátelům i autorovi plánu.",
 ]
 consequences = [
   "Cyklus se uzavře bez účinku, i kdyby jiní přátelé podepsali „nezastihl“.",
@@ -221,7 +221,7 @@ consequences = [
 example = "Plán Ondřeje se ptá jeho přátel. Lucie ho potká v kavárně: Ondřej má rozbitý telefon a o výzvě neví. Lucie podepíše „zastihla“ a cyklus se uzavře, i když Adam předtím podepsal, že ho nezastihl."
 steps = [
   "Přečti si žádost a ověř, že patří k tomuto plánu a cyklu.",
-  "Majitele plánu opravdu zastihni, osobně nebo telefonem, tak, abys věděl, že je to on.",
+  "Autora plánu opravdu zastihni, osobně nebo telefonem, tak, abys věděl, že je to on.",
   "Podepiš svým klíčem „zastihl/a“ do konce okna přátel.",
 ]
 
@@ -231,18 +231,18 @@ a = "Ne. Online aktivita není kontakt. Podepiš jen to, co jsi opravdu zažil: 
 
 [entry.en]
 title = "Attest contact: a friend's signature closes the cycle"
-description = "A friend who really reached the plan's owner signs it. One valid contact attestation closes the cycle, and no effect happens."
+description = "A friend who really reached the plan's author signs it. One valid contact attestation closes the cycle, and no effect happens."
 lead = "A friend's strongest voice: \"I spoke to them.\" One such signature is enough to close the cycle quietly."
 body = """
-A registered friend may take this action in the window in which the plan asked them to attest. They sign that they really reached the plan's owner, spoke to them or saw them, not that they spotted them online. The signature is bound to the plan, the cycle and this request only.
+A registered friend may take this action in the window in which the plan asked them to attest. They sign that they really reached the plan's author, spoke to them or saw them, not that they spotted them online. The signature is bound to the plan, the cycle and this request only.
 
 As soon as the plan has as many valid contact attestations as it requires (usually one), the cycle closes. The friends' quorum is no longer counted, the coordinators are not asked, and no effect is prepared.
 
-A contact attestation does not replace the owner's own confirmation in later cycles, though. The next challenge comes as usual, and the owner answers it themselves.
+A contact attestation does not replace the author's own confirmation in later cycles, though. The next challenge comes as usual, and the author answers it themselves.
 """
 motives = [
-  "You know the plan's owner is fine, maybe they just lost their phone, and you do not want the plan to go on for nothing.",
-  "One signature spares the other friends and the plan's owner a lot of worry.",
+  "You know the plan's author is fine, maybe they just lost their phone, and you do not want the plan to go on for nothing.",
+  "One signature spares the other friends and the plan's author a lot of worry.",
 ]
 consequences = [
   "The cycle closes without an effect, even if other friends signed \"no contact\".",
@@ -251,7 +251,7 @@ consequences = [
 example = "Ondřej's plan asks his friends. Lucie runs into him at a café: his phone is broken and he knows nothing about the challenge. Lucie signs \"contact\" and the cycle closes, even though Adam had signed that he could not reach him."
 steps = [
   "Read the request and check that it belongs to this plan and cycle.",
-  "Really reach the plan's owner, in person or by phone, so that you know it is them.",
+  "Really reach the plan's author, in person or by phone, so that you know it is them.",
   "Sign \"contact\" with your key before the friends' window ends.",
 ]
 
@@ -290,7 +290,7 @@ motives = [
   "Koordinátor chce podepsat jen to, co sám viděl, a nic víc.",
 ]
 consequences = [
-  "Dostatek shodných potvrzení otevře ochrannou lhůtu, ve které majitel plánu ještě může všechno odvolat.",
+  "Dostatek shodných potvrzení otevře ochrannou lhůtu, ve které autor plánu ještě může všechno odvolat.",
   "Jiný pohled nebo hlas „počkat“ kolo shodí; bez shody ve všech kolech se plán pozastaví.",
   "Potvrzení se nedá použít pro jiný cyklus, akci ani kolo.",
 ]
@@ -317,7 +317,7 @@ motives = [
   "A coordinator wants to sign only what it saw itself, nothing more.",
 ]
 consequences = [
-  "Enough matching acknowledgments open the hold, during which the plan's owner can still stand everything down.",
+  "Enough matching acknowledgments open the hold, during which the plan's author can still stand everything down.",
   "A different view or a \"hold\" vote fails the round; with no agreement in any round, the plan pauses.",
   "An acknowledgment cannot be used for another cycle, action or round.",
 ]
@@ -425,7 +425,7 @@ title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
 description = "Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen veřejnou část a každý klíč patří k jedné roli; podpis cizím klíčem neplatí."
 lead = "Každý, kdo v plánu něco podepisuje, k tomu potřebuje vlastní klíč. Registrace určí, čí podpis plán uzná a k čemu."
 body = """
-Klíč si každý vytvoří sám a do plánu dá jen jeho veřejnou část. Soukromý klíč nikdy neopouští svého majitele. Ty pak veřejné klíče zapíšeš do plánu spolu s rolí: majitel plánu, přítel, nebo koordinátor. Dva přátelé se stejným klíčem plánem neprojdou.
+Klíč si každý vytvoří sám a do plánu dá jen jeho veřejnou část. Soukromý klíč nikdy neopouští svého majitele. Ty pak veřejné klíče zapíšeš do plánu spolu s rolí: autor plánu, přítel, nebo koordinátor. Dva přátelé se stejným klíčem plánem neprojdou.
 
 Registrace je změna obsahu plánu, takže ji musíš podepsat jako novou verzi. Do té doby se plán pozastaví a nic nespustí. Podpis klíčem, který plán nezná, nebo klíčem v jiné roli, se odmítne a zapíše s důvodem.
 
@@ -441,7 +441,7 @@ consequences = [
 ]
 example = "Eva si v aplikaci vytvoří klíč a pošle Petře jeho veřejnou část. Petra ji přidá do plánu jako přítele a novou verzi podepíše. Od té chvíle plán uzná Evino svědectví, a jen to."
 steps = [
-  "Každý účastník si vytvoří vlastní klíč a pošle majiteli plánu jen veřejnou část.",
+  "Každý účastník si vytvoří vlastní klíč a pošle autorovi plánu jen veřejnou část.",
   "Majitel ji přidá do plánu s rolí: přítel, nebo koordinátor.",
   "Majitel podepíše novou verzi plánu; bez podpisu se plán pozastaví.",
 ]
@@ -455,7 +455,7 @@ title = "Register a key: who may sign in the plan"
 description = "You, your friends and the coordinators sign with your own keys. The plan knows only the public half, and each key has one role; a stranger's signature counts for nothing."
 lead = "Everyone who signs anything in the plan needs their own key. Registering it decides whose signature the plan accepts, and for what."
 body = """
-Each person creates their key themselves and puts only its public half into the plan. The private key never leaves its owner. You then write the public keys into the plan with a role: owner, friend or coordinator. Two friends sharing a key do not pass validation.
+Each person creates their key themselves and puts only its public half into the plan. The private key never leaves its owner. You then write the public keys into the plan with a role: author, friend or coordinator. Two friends sharing a key do not pass validation.
 
 Registering a key changes the plan's content, so you must sign it as a new version. Until then the plan pauses and sets nothing off. A signature by a key the plan does not know, or by a key in another role, is refused and recorded with its reason.
 
@@ -471,9 +471,9 @@ consequences = [
 ]
 example = "Eva creates a key in the app and sends Petra its public half. Petra adds it to the plan as a friend and signs the new version. From then on the plan accepts Eva's attestation, and only hers."
 steps = [
-  "Each participant creates their own key and sends the plan's owner only the public half.",
-  "The owner adds it to the plan with a role: friend or coordinator.",
-  "The owner signs the new plan version; without that signature the plan pauses.",
+  "Each participant creates their own key and sends the plan's author only the public half.",
+  "The author adds it to the plan with a role: friend or coordinator.",
+  "The author signs the new plan version; without that signature the plan pauses.",
 ]
 
 [[entry.en.faq]]
@@ -723,8 +723,8 @@ Když okno skončí bez odpovědi, plán se podívá, zda záznamy pokrývají c
 Hlášení o zdraví nikdy nic nepotvrzuje a samo nic nespustí. A když v okamžiku výzvy hlásí výpadek všechny její kanály, výzva se vůbec nevydá a stav je neznámý.
 """
 motives = [
-  "Provozovatel chce, aby výpadek jeho kanálu nikdy nevypadal jako mlčení majitele plánu.",
-  "Majitel plánu chce mít jistotu, že rozbitý telefon nebo spadlý server nic nespustí.",
+  "Provozovatel chce, aby výpadek jeho kanálu nikdy nevypadal jako mlčení autora plánu.",
+  "Autor plánu chce mít jistotu, že rozbitý telefon nebo spadlý server nic nespustí.",
 ]
 consequences = [
   "Zdravé a úplné záznamy za celé okno dovolí, aby se mlčení počítalo.",
@@ -754,8 +754,8 @@ When a window ends without an answer, the plan checks whether the records cover 
 A health report never confirms anything and sets nothing off on its own. And when every channel of a challenge reports an outage at that moment, the challenge is not issued at all and the state is unknown.
 """
 motives = [
-  "The operator wants an outage of their channel never to look like the plan owner's silence.",
-  "The plan's owner wants to be sure that a broken phone or a server going down sets nothing off.",
+  "The operator wants an outage of their channel never to look like the plan author's silence.",
+  "The plan's author wants to be sure that a broken phone or a server going down sets nothing off.",
 ]
 consequences = [
   "Healthy, complete records for the whole window let silence count.",

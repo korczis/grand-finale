@@ -40,7 +40,7 @@ a = "A valid answer to this cycle's challenge that arrives after the window work
 q = "What if I answer late?"
 
 [extra.next]
-description = "A friend the plan asked signs that they did not reach the plan's owner this cycle. That alone sets nothing off: k distinct friends must agree first."
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
 id = "attest-no-contact"
 path = "en/actions/attest-no-contact/"
 title = "Attest no contact: a friend signs that they could not reach"
@@ -75,7 +75,7 @@ title = "People and roles"
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
 path = "en/people/you/"
-title = "You: the one who writes the plan and can stop it at any time"
+title = "The plan's author (you): writes it and can stop it any time"
 
 [[extra.related]]
 key = "feedback"
@@ -212,7 +212,7 @@ label = "Entry counted once"
 id = "window.confirmed"
 label = "The window ends confirmed"
 +++
-Only you, the plan's owner, can confirm. Your answer carries your signature (or the code the channel sent you) and is bound to one plan, one cycle, one purpose and one fresh challenge. Nobody can copy last month's answer and use it again.
+Only you, the plan's author, can confirm. Your answer carries your signature (or the code the channel sent you) and is bound to one plan, one cycle, one purpose and one fresh challenge. Nobody can copy last month's answer and use it again.
 
 You have until the end of the window you set in the plan. Answer in time and the window ends confirmed, the counter of missed cycles goes back to zero, and nothing else happens. If the plan asks for confirmation on several channels, each channel counts once.
 

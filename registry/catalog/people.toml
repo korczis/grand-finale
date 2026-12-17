@@ -35,7 +35,7 @@ rules = ["deliberate-confirmation", "hold-and-stand-down"]
 audiences = ["digital-legacy", "journalists"]
 
 [entry.cs]
-title = "Ty: ten, kdo plán píše a kdo ho může kdykoli zastavit"
+title = "Autor plánu (ty): píše plán a může ho kdykoli zastavit"
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 lead = "Plán je tvůj. Napíšeš ho, kdy chceš, a dokud nevyprší ochranná lhůta, jediný tvůj podpis všechno zastaví."
 body = """
@@ -68,7 +68,7 @@ q = "Může za mě na výzvu odpovědět někdo jiný?"
 a = "Ne. Platí jen odpověď s tvým podpisem nebo kódem, vázaná na tuto výzvu a tento cyklus. Přítel může podepsat, že tě zastihl, ale to je jiný druh důkazu s vlastním pravidlem."
 
 [entry.en]
-title = "You: the one who writes the plan and can stop it at any time"
+title = "The plan's author (you): writes it and can stop it any time"
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 lead = "The plan is yours. You write it whenever you like, and until the hold ends, one signature of yours stops everything."
 body = """
@@ -207,7 +207,7 @@ use_cases = ["no-node-agreement"]
 trace = ["coordination.agreed", "coordination.round_failed"]
 
 [entry.cs]
-title = "Koordinátor: nezávislá pojistka, že všichni vidí totéž"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 lead = "Přátelé říkají, jestli tě zastihli. Koordinátoři hlídají něco jiného: že se několik nezávislých počítačů shodne na tom, co se v plánu skutečně stalo."
 body = """
@@ -244,7 +244,7 @@ q = "Kolik souhlasů mám chtít?"
 a = "Víc než polovinu koordinátorů. Na práh rovný polovině nebo nižší tě kontrola plánu upozorní, protože by pak dvě oddělené skupiny koordinátorů mohly pokračovat každá zvlášť."
 
 [entry.en]
-title = "Coordinator: an independent check that everyone sees the same"
+title = "Coordinator (a plan server): checks that everyone sees the same"
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 lead = "Friends say whether they reached you. Coordinators watch something else: that several independent computers agree on what actually happened in the plan."
 body = """

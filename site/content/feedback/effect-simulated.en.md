@@ -71,7 +71,7 @@ title = "People and roles"
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
 path = "en/people/you/"
-title = "You: the one who writes the plan and can stop it at any time"
+title = "The plan's author (you): writes it and can stop it any time"
 
 [[extra.related.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."

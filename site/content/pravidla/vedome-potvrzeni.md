@@ -108,7 +108,7 @@ title = "Lidé a role"
 description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
 id = "principal"
 path = "lide/ty/"
-title = "Ty: ten, kdo plán píše a kdo ho může kdykoli zastavit"
+title = "Autor plánu (ty): píše plán a může ho kdykoli zastavit"
 
 [[extra.guide]]
 key = "actions"

@@ -20,7 +20,7 @@ og_alt = "Register a key: who may sign in the plan"
 og_image = "social/en/actions-register-key.png"
 path = "en/actions/register-a-key/"
 position = [6, 10]
-steps = ["Each participant creates their own key and sends the plan's owner only the public half.", "The owner adds it to the plan with a role: friend or coordinator.", "The owner signs the new plan version; without that signature the plan pauses."]
+steps = ["Each participant creates their own key and sends the plan's author only the public half.", "The author adds it to the plan with a role: friend or coordinator.", "The author signs the new plan version; without that signature the plan pauses."]
 title_tag = "Register a key: who may sign in the plan · Grand Finale"
 
 [[extra.crumbs]]
@@ -71,13 +71,13 @@ title = "People and roles"
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
 path = "en/people/coordinator/"
-title = "Coordinator: an independent check that everyone sees the same"
+title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.related.items]]
 description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
 id = "principal"
 path = "en/people/you/"
-title = "You: the one who writes the plan and can stop it at any time"
+title = "The plan's author (you): writes it and can stop it any time"
 
 [[extra.related.items]]
 description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
@@ -160,7 +160,7 @@ label = "Evidence rejected"
 id = "plan.unauthorized"
 label = "Unauthorized revision: pause"
 +++
-Each person creates their key themselves and puts only its public half into the plan. The private key never leaves its owner. You then write the public keys into the plan with a role: owner, friend or coordinator. Two friends sharing a key do not pass validation.
+Each person creates their key themselves and puts only its public half into the plan. The private key never leaves its owner. You then write the public keys into the plan with a role: author, friend or coordinator. Two friends sharing a key do not pass validation.
 
 Registering a key changes the plan's content, so you must sign it as a new version. Until then the plan pauses and sets nothing off. A signature by a key the plan does not know, or by a key in another role, is refused and recorded with its reason.
 

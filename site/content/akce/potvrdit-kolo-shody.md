@@ -8,7 +8,7 @@ title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
 alt = "en/actions/acknowledge-a-round/"
 alt_lang = "en"
 catalog_key = "actions"
-consequences = ["Dostatek shodných potvrzení otevře ochrannou lhůtu, ve které majitel plánu ještě může všechno odvolat.", "Jiný pohled nebo hlas „počkat“ kolo shodí; bez shody ve všech kolech se plán pozastaví.", "Potvrzení se nedá použít pro jiný cyklus, akci ani kolo."]
+consequences = ["Dostatek shodných potvrzení otevře ochrannou lhůtu, ve které autor plánu ještě může všechno odvolat.", "Jiný pohled nebo hlas „počkat“ kolo shodí; bez shody ve všech kolech se plán pozastaví.", "Potvrzení se nedá použít pro jiný cyklus, akci ani kolo."]
 example = "Po shodě přátel Petry se otevře kolo pro akci „předat archiv“. Dva ze tří simulovaných koordinátorů podepíšou stejnou pozici důkazů, práh je splněný a začne dvoudenní ochranná lhůta."
 faq = []
 kind = "entry"
@@ -39,7 +39,7 @@ path = "akce/odvolat/"
 title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
 
 [extra.prev]
-description = "Přítel, který majitele plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
+description = "Přítel, který autora plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
 id = "attest-contact"
 path = "akce/atestovat-kontakt/"
 title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
@@ -68,7 +68,7 @@ title = "Lidé a role"
 description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
 id = "coordinator"
 path = "lide/koordinator/"
-title = "Koordinátor: nezávislá pojistka, že všichni vidí totéž"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 
 [[extra.related]]
 key = "feedback"

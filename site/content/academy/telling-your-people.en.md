@@ -78,7 +78,7 @@ title = "People and roles"
 description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
 id = "coordinator"
 path = "en/people/coordinator/"
-title = "Coordinator: an independent check that everyone sees the same"
+title = "Coordinator (a plan server): checks that everyone sees the same"
 
 [[extra.related.items]]
 description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
@@ -97,13 +97,13 @@ key = "actions"
 title = "Actions"
 
 [[extra.related.items]]
-description = "A friend who really reached the plan's owner signs it. One valid contact attestation closes the cycle, and no effect happens."
+description = "A friend who really reached the plan's author signs it. One valid contact attestation closes the cycle, and no effect happens."
 id = "attest-contact"
 path = "en/actions/attest-contact/"
 title = "Attest contact: a friend's signature closes the cycle"
 
 [[extra.related.items]]
-description = "A friend the plan asked signs that they did not reach the plan's owner this cycle. That alone sets nothing off: k distinct friends must agree first."
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
 id = "attest-no-contact"
 path = "en/actions/attest-no-contact/"
 title = "Attest no contact: a friend signs that they could not reach"
