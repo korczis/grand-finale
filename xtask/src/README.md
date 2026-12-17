@@ -13,7 +13,8 @@ description: "`cargo xtask <command>`: the repository's generators and gates."
 
 | File | What it is |
 |---|---|
-| [fixtures.rs](fixtures.rs) | Fixture plans: embed the Rhai sources, fill test public keys, derive the cautious variant and sign every plan with the principal's published test key. Deterministic: Ed25519 signatures are deterministic (RFC 8032), so a second run writes identical bytes. |
+| [connectors.rs](connectors.rs) | The connector atlas: detection connectors (what collects, carries or judges a signal) and release connectors (what delivers, grants, changes or publishes once its own policy holds), one registry under `registry/connectors/*.toml`, projected into bilingual pages, the family indexes with their explorer, inverse links on use cases and audiences, a pipeline diagram per connector, social cards and a public machine-readable inventory. |
+| [fixtures.rs](fixtures.rs) | Fixture plans: embed the Rhai sources, fill test public keys, derive the cautious and the family-legacy variants and sign every plan with the principal's published test key. Deterministic: Ed25519 signatures are deterministic (RFC 8032), so a second run writes identical bytes. |
 | [main.rs](main.rs) | `cargo xtask <command>`: the repository's generators and gates. |
 | [site.rs](site.rs) | The bilingual product site, generated from `registry/*.toml`, the reference plan and the native simulation of every use case's fixture scenario. |
 | [svg.rs](svg.rs) | The site's pictures, drawn from data: the plan graph (layered by longest path), a simulation's timeline (one marker per trace event), the hero and audience illustrations (one shared visual language: a connection that breaks and a pre-agreed path that continues it) and the social cards. Deterministic text output, so `gen --check` can refuse a stale picture. |

@@ -9,6 +9,7 @@ weight = 7
 actors = ["Principál", "Přátelé"]
 alt = "en/use-cases/late-reply/"
 alt_lang = "en"
+connectors_release = []
 id = "late-reply"
 inputs = ["Podepsaná odpověď na výzvu cyklu 0 doručená po konci okna"]
 kind = "use_case"
@@ -38,6 +39,102 @@ image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
+[[extra.connectors_detection]]
+description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "email-check-in"
+path = "konektory/detekce/potvrzeni-e-mailem/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení e-mailem"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "sms-check-in"
+path = "konektory/detekce/potvrzeni-sms/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení přes SMS"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "git-signed-commit"
+path = "konektory/detekce/podepsany-git-commit/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Podepsaný Git commit"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "passkey-webauthn"
+path = "konektory/detekce/pristupovy-klic/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Přístupový klíč (passkey)"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "pgp-signed-challenge"
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Výzva podepsaná PGP"
+use_cases = ["forged-replies", "regular-check-in", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
+family = "detection"
+group = "observation"
+group_label = "Technické pozorování"
+id = "monitoring-window-observer"
+path = "konektory/detekce/pozorovatel-okna/"
+role = "observer"
+role_label = "pozorování"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Pozorovatel okna"
+use_cases = ["late-reply", "contact-outage", "regular-check-in"]
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -54,7 +151,7 @@ status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.features]]
-description = "Rhai politika rozhodne, zda a jak dlouho eskalovat; před každým účinkem běží ochranná lhůta, během níž můžeš vše zastavit."
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
@@ -81,6 +178,7 @@ now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "next cycle 1 opens"
+released = []
 scenario = "late-confirmation"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
@@ -91,16 +189,20 @@ trace_digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a23
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Dotaz na přátele (simulovaně)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.steps]]

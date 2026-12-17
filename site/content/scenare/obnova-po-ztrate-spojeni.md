@@ -31,6 +31,174 @@ image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
+[[extra.connectors_detection]]
+description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "matrix-check-in"
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Potvrzení přes Matrix"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
+family = "detection"
+group = "observation"
+group_label = "Technické pozorování"
+id = "provider-health-observer"
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+role = "observer"
+role_label = "pozorování"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Pozorovatel zdraví poskytovatele"
+use_cases = ["contact-outage", "recovery-after-outage"]
+
+[[extra.connectors_detection]]
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+family = "detection"
+group = "observation"
+group_label = "Technické pozorování"
+id = "distributed-node-observation"
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+role = "agreement"
+role_label = "shoda uzlů"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Shoda nezávislých uzlů"
+use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
+
+[[extra.connectors_release]]
+description = "Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
+family = "release"
+group = "continuity"
+group_label = "Kontinuita a provoz"
+id = "recovery-procedure"
+path = "konektory/predani/spusteni-postupu-obnovy/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "state-change"
+role_label = "změna stavu"
+sensitivity = "critical"
+sensitivity_label = "kritická citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Spuštění postupu obnovy"
+use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
+visibility = "restricted"
+visibility_label = "omezený okruh"
+
+[[extra.connectors_release]]
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+family = "release"
+group = "documents"
+group_label = "Dokumenty a média"
+id = "private-document-handover"
+path = "konektory/predani/predani-soukromych-dokumentu/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "private-delivery"
+role_label = "soukromé doručení"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Předání soukromých dokumentů"
+use_cases = ["archive-handover", "recovery-after-outage", "no-node-agreement"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
+[[extra.connectors_release]]
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+family = "release"
+group = "documents"
+group_label = "Dokumenty a média"
+id = "photo-video-delivery"
+path = "konektory/predani/predani-fotek-a-videi/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "private-delivery"
+role_label = "soukromé doručení"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Předání fotek a videí"
+use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
+[[extra.connectors_release]]
+description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
+family = "release"
+group = "documents"
+group_label = "Dokumenty a média"
+id = "personal-recording"
+path = "konektory/predani/osobni-nahravka/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "private-delivery"
+role_label = "soukromé doručení"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Osobní nahrávka"
+use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
+[[extra.connectors_release]]
+description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
+family = "release"
+group = "documents"
+group_label = "Dokumenty a média"
+id = "object-storage-delivery"
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+reversibility = "revocable"
+reversibility_label = "odvolatelné"
+role = "controlled-access"
+role_label = "řízený přístup"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Přístup k objektovému úložišti"
+use_cases = ["archive-handover", "no-node-agreement", "recovery-after-outage"]
+visibility = "restricted"
+visibility_label = "omezený okruh"
+
+[[extra.connectors_release]]
+description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+family = "release"
+group = "messages"
+group_label = "Zprávy a upozornění"
+id = "personal-letters"
+path = "konektory/predani/osobni-dopisy/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "private-delivery"
+role_label = "soukromé doručení"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Osobní dopisy"
+use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -84,24 +252,40 @@ trace_digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Dotaz na přátele (simulovaně)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.sim.intents]]
 at = "2027-01-16T10:00:00Z"
 effect_id = "fx-49137fa79de930ac"
 kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
 offset = "+12d1h"
 reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["redaktor", "právník"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.sim.released]]
+at = "2027-01-16T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+12d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["redaktor", "právník"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
 
 [[extra.steps]]

@@ -38,7 +38,7 @@ path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: Rust jádro, Rhai pravidla, WASM v prohlížeči a co se stane, když se uzly neshodnou."
+description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -67,7 +67,7 @@ status = "simulated"
 title = "Shoda uzlů na stejném stavu"
 
 [[extra.use_cases]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"

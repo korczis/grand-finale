@@ -46,6 +46,7 @@ now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "next cycle 2 opens"
+released = []
 scenario = "timely-confirmation"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
@@ -56,16 +57,20 @@ trace_digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-18T09:00:00Z"
 effect_id = "fx-1ff5b9b12319052e"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+14d"
 reason = "fresh challenge for cycle 1 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.steps]]

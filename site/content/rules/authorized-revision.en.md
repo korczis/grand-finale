@@ -48,7 +48,7 @@ status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.features]]
-description = "Nodes and edges, field forms, validation, save, export, import and simulation, all over the same core in WASM."
+description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
 id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"

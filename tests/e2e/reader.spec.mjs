@@ -48,6 +48,9 @@ test.describe('no JavaScript', () => {
     expect(await steps.count()).toBeGreaterThan(5);
     await expect(steps.last()).toBeVisible();
     await expect(page.locator('#result [data-expected-digest]')).toContainText('sha256:');
+    // The story and its simulation name the same recipient, in plain words.
+    await expect(page.locator('#result [data-received]')).toContainText('bratr');
+    await expect(page.locator('[data-follow]')).toBeVisible();
     await page.goto(BASE);
     await expect(page.locator('h1')).toHaveText('Když se neozveš, co se má stát?');
     await page.goto(`${BASE}en/`);

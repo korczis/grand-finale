@@ -25,7 +25,7 @@ path = "docs/adr/0004-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md"
 
 [[extra.applied]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -133,7 +133,7 @@ n = 7
 offset = "+7d"
 
 [[extra.applied]]
-description = "Výměna Rhai politiky změní chování bez překladu Rustu: eskalace až po druhém zmeškaném cyklu a shoda všech přátel."
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -172,7 +172,7 @@ label = "Pravidla"
 path = "pravidla/"
 
 [[extra.features]]
-description = "Každý důkaz se ověří proti připnutému otisku plánu, cyklu, výzvě a klíči; aktivita a skenery nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -221,7 +221,7 @@ path = "fixtures/scenarios/channel-outage.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
 
 [[extra.use_cases]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"

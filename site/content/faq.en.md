@@ -55,7 +55,7 @@ id = "operator"
 q = "Can the operator bypass the rules?"
 
 [[extra.faq]]
-a = "Yes, the same Rust core runs. The browser simulation compares its decision-trace digest with the one computed when the site was built."
+a = "Yes. Your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
 id = "same"
 q = "Does the browser give the same result as the command line?"
 +++

@@ -25,7 +25,7 @@ path = "docs/adr/0003-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0003-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -117,7 +117,7 @@ n = 7
 offset = "+7d2h"
 
 [[extra.applied]]
-description = "Výměna Rhai politiky změní chování bez překladu Rustu: eskalace až po druhém zmeškaném cyklu a shoda všech přátel."
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"

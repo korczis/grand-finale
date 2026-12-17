@@ -91,7 +91,7 @@ status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.use_cases]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

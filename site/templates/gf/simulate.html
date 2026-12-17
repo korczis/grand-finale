@@ -53,7 +53,7 @@
           <template x-for="b in branches" :key="b.scenario"><option :value="b.scenario" x-text="b.title"></option></template>
         </select>
       </label>
-      <button type="button" @click="simulate()" data-editor="simulate" class="inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-sm font-medium text-white hover:bg-brand-strong">{{ trans(key="sim_run", lang=lang) }}</button>
+      <button type="button" @click="simulate()" :disabled="!scenario" data-editor="simulate" class="disabled:opacity-50 inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-sm font-medium text-white hover:bg-brand-strong">{{ trans(key="sim_run", lang=lang) }}</button>
     </div>
     <div class="mt-4" x-show="result" aria-live="polite" data-editor="result">
       <p class="font-semibold text-heading">{{ trans(key="sim_state", lang=lang) }}: <code x-text="result && result.trace.status.state" data-editor="state"></code> <span class="font-normal text-body" x-text="result && result.trace.status.reason"></span></p>

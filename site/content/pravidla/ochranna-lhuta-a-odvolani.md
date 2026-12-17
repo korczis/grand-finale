@@ -71,7 +71,7 @@ label = "Pravidla"
 path = "pravidla/"
 
 [[extra.features]]
-description = "Rhai politika rozhodne, zda a jak dlouho eskalovat; před každým účinkem běží ochranná lhůta, během níž můžeš vše zastavit."
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
@@ -131,7 +131,7 @@ path = "fixtures/scenarios/late-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"

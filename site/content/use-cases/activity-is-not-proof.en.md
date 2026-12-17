@@ -9,6 +9,7 @@ weight = 9
 actors = ["Principal", "Bots and scanners"]
 alt = "scenare/aktivita-neni-potvrzeni/"
 alt_lang = "cs"
+connectors_release = []
 id = "activity-not-proof"
 inputs = ["A Git commit", "A scheduled post", "A chain transaction", "A link fetch by a scanner"]
 kind = "use_case"
@@ -31,6 +32,118 @@ image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist off the grid: a missed check-in is not an outage"
 
+[[extra.connectors_detection]]
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "email-check-in"
+path = "en/connectors/detection/email-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Email check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "mobile-push"
+path = "en/connectors/detection/mobile-push-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Phone notification"
+use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+
+[[extra.connectors_detection]]
+description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "team-chat-check-in"
+path = "en/connectors/detection/slack-discord-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Slack or Discord check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "blockchain-signed-message"
+path = "en/connectors/detection/blockchain-signed-message/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Signed blockchain message"
+use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "signed-webhook"
+path = "en/connectors/detection/signed-webhook/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Signed webhook"
+use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "event-webhook"
+path = "en/connectors/detection/generic-event-webhook/"
+role = "transport"
+role_label = "transport"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Generic event webhook"
+use_cases = ["activity-not-proof", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "scheduled-heartbeat"
+path = "en/connectors/detection/scheduled-heartbeat/"
+role = "evidence"
+role_label = "external evidence"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Scheduled heartbeat"
+use_cases = ["activity-not-proof", "regular-check-in"]
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -40,7 +153,7 @@ label = "Use cases"
 path = "en/use-cases/"
 
 [[extra.features]]
-description = "Every piece of evidence is verified against the pinned plan digest, cycle, nonce and key; activity and scanners confirm nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -60,6 +173,7 @@ now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "Uncertain observation: wait for the principal or a new authorized revision"
+released = []
 scenario = "automated-activity"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
@@ -70,16 +184,20 @@ trace_digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac48
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Friends are asked (simulated)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.steps]]

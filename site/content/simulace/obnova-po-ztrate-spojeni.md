@@ -56,24 +56,40 @@ trace_digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Dotaz na přátele (simulovaně)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.sim.intents]]
 at = "2027-01-16T10:00:00Z"
 effect_id = "fx-49137fa79de930ac"
 kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
 offset = "+12d1h"
 reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["redaktor", "právník"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.sim.released]]
+at = "2027-01-16T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+12d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["redaktor", "právník"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
 
 [[extra.steps]]

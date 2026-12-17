@@ -25,7 +25,7 @@ path = "docs/adr/0001-rhai-policies-no-native-libraries.md"
 url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0001-rhai-policies-no-native-libraries.md"
 
 [[extra.applied]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -191,7 +191,7 @@ n = 12
 offset = "+10d"
 
 [[extra.applied]]
-description = "Výměna Rhai politiky změní chování bez překladu Rustu: eskalace až po druhém zmeškaném cyklu a shoda všech přátel."
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -218,7 +218,7 @@ n = 15
 offset = "+26d"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: Rust jádro, Rhai pravidla, WASM v prohlížeči a co se stane, když se uzly neshodnou."
+description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -233,18 +233,18 @@ label = "Pravidla"
 path = "pravidla/"
 
 [[extra.features]]
-description = "Rhai politika rozhodne, zda a jak dlouho eskalovat; před každým účinkem běží ochranná lhůta, během níž můžeš vše zastavit."
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.features]]
-description = "Měnitelná pravidla (eskalace, lhůty, prahy) jsou v Rhai a mění chování bez překladu Rustu; Rust drží invarianty."
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
 id = "rhai-policies"
 path = "funkce/rhai-politiky/"
 status = "implemented"
-title = "Pravidla v Rhai"
+title = "Vlastní pravidla plánu"
 
 [extra.source]
 path = "crates/gf-engine/src/policy.rs"
@@ -289,7 +289,7 @@ path = "fixtures/scenarios/cautious-policy.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
 
 [[extra.use_cases]]
-description = "Výměna Rhai politiky změní chování bez překladu Rustu: eskalace až po druhém zmeškaném cyklu a shoda všech přátel."
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"

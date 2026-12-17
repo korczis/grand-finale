@@ -9,6 +9,7 @@ weight = 7
 actors = ["Principal", "Friends"]
 alt = "scenare/pozdni-odpoved/"
 alt_lang = "cs"
+connectors_release = []
 id = "late-reply"
 inputs = ["A signed reply to cycle 0's challenge delivered after the window"]
 kind = "use_case"
@@ -38,6 +39,102 @@ image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
+[[extra.connectors_detection]]
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "email-check-in"
+path = "en/connectors/detection/email-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Email check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "sms-check-in"
+path = "en/connectors/detection/sms-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "SMS check-in"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "git-signed-commit"
+path = "en/connectors/detection/signed-git-commit/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Signed Git commit"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "passkey-webauthn"
+path = "en/connectors/detection/passkey-check-in/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Passkey"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
+family = "detection"
+group = "crypto"
+group_label = "Cryptographic proof"
+id = "pgp-signed-challenge"
+path = "en/connectors/detection/pgp-signed-challenge/"
+role = "authenticator"
+role_label = "authentication"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "PGP-signed challenge"
+use_cases = ["forged-replies", "regular-check-in", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "monitoring-window-observer"
+path = "en/connectors/detection/check-in-window-observer/"
+role = "observer"
+role_label = "observation"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Check-in window observer"
+use_cases = ["late-reply", "contact-outage", "regular-check-in"]
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -54,7 +151,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]
-description = "A Rhai policy decides whether and for how long to escalate; before any effect a hold runs during which you can stop everything."
+description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
 id = "escalation-grace"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
@@ -81,6 +178,7 @@ now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "next cycle 1 opens"
+released = []
 scenario = "late-confirmation"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
@@ -91,16 +189,20 @@ trace_digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a23
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Friends are asked (simulated)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.steps]]

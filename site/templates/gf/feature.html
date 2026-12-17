@@ -1,5 +1,6 @@
-{#- A feature: its real status, what it does, the plan graph with its node highlighted, a
-    configuration fragment read from the reference plan, its limits and where it is used. -#}
+{#- A feature: its real status, what it does, the plan graph with its node highlighted, its
+    limits and where it is used; the configuration fragment read from the reference plan sits
+    behind the "For engineers" disclosure. -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
@@ -12,11 +13,11 @@
 <figure class="mt-8">
   <img src="{{ base }}{{ ex.graph }}" alt="{{ ex.graph_alt }}" loading="lazy" class="w-full rounded-base border border-default">
 </figure>
-<section class="mt-8" aria-labelledby="cfg">
-  <h2 id="cfg" class="mb-2 text-xl font-bold text-heading">{{ trans(key="config_example", lang=lang) }}</h2>
-  <p class="mb-2 text-sm text-body-subtle"><code>fixtures/plans/journalist.plan.json{{ ex.config_pointer }}</code></p>
+<details class="mt-8 rounded-base border border-default bg-neutral-primary p-5" data-engineers>
+  <summary class="flex min-h-11 cursor-pointer items-center text-lg font-bold text-heading">{{ trans(key="c_engineers", lang=lang) }}: {{ trans(key="config_example", lang=lang) }}</summary>
+  <p class="mt-2 mb-2 text-sm text-body-subtle"><code class="break-all">fixtures/plans/journalist.plan.json{{ ex.config_pointer }}</code></p>
   <pre class="max-h-[28rem] overflow-auto rounded-base border border-default bg-neutral-secondary-soft p-4 text-sm text-heading"><code>{{ ex.config }}</code></pre>
-</section>
+</details>
 <section class="mt-8 rounded-base border-s-4 border-warning bg-neutral-primary p-5" aria-labelledby="lim">
   <h2 id="lim" class="font-semibold text-heading">{{ trans(key="limits", lang=lang) }}</h2>
   <p class="mt-1 text-body">{{ ex.limits }}</p>

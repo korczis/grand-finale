@@ -34,7 +34,9 @@ test('save, reload, edit, re-sign and simulate', async ({ page }) => {
   await page.locator('[data-editor=load]').click();
   await expect(page.locator('[data-field="window.duration"]')).toHaveValue('8d');
 
-  await page.locator('[data-editor=scenario]').selectOption('silent-release');
+  // Only scenarios written for the plan in the editor are offered.
+  await expect(page.locator('[data-editor=scenario] option[value=family-archive-handover]')).toHaveCount(0);
+  await page.locator('[data-editor=scenario]').selectOption('friend-confirms-contact');
   await page.locator('[data-editor=simulate]').click();
   await expect(page.locator('[data-editor=state]')).not.toBeEmpty();
   expect(await page.locator('[data-editor=result] li').count()).toBeGreaterThan(3);
@@ -64,8 +66,9 @@ test('list fields, export, import and invalid input', async ({ page }, info) => 
   const other = structuredClone(plan);
   other.id = 'another-plan';
   await page.locator('[data-editor=import]').setInputFiles({ name: 'other.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(other)) });
-  await page.locator('[data-editor=simulate]').click();
-  await expect(page.locator('[data-editor=status]')).toContainText('plan');
+  // No scenario was written for an imported plan of another id: nothing to run.
+  await expect(page.locator('[data-editor=scenario] option')).toHaveCount(0);
+  await expect(page.locator('[data-editor=simulate]')).toBeDisabled();
 
   await page.locator('[data-editor=reset]').click();
   await expect(page.locator('[data-editor=status]')).not.toContainText('plan journalist');

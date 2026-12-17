@@ -48,7 +48,7 @@ status = "proposed"
 title = "Předání šifrovaného balíku"
 
 [[extra.features]]
-description = "Uzly a hrany, formuláře polí, validace, uložení, export, import a simulace, vše nad stejným jádrem ve WASM."
+description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
 id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"

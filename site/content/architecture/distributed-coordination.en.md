@@ -31,7 +31,7 @@ label = "Home"
 path = "en/"
 
 [[extra.crumbs]]
-label = "Architecture"
+label = "Mechanisms and principles"
 path = "en/architecture/"
 
 [[extra.sources]]

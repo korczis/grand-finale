@@ -6,10 +6,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { COVERAGE_DIR, LIVE, ROOT } from './fixtures.mjs';
 
-const GATED = ['gf-sim.js'];
+const GATED = ['gf-sim.js', 'gf-atlas.js'];
 const REPORTED = ['site.js'];
 const EXEMPT = {
   'gf-sim.js': [],
+  'gf-atlas.js': [],
 };
 
 function covered(source, entries) {

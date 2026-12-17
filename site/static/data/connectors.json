@@ -1,0 +1,2497 @@
+{
+  "connectors": [
+    {
+      "adapter": {
+        "id": "channel.email.smtp",
+        "status": "inert"
+      },
+      "audiences": [
+        "family-friends",
+        "digital-legacy"
+      ],
+      "family": "detection",
+      "group": "channels",
+      "id": "email-check-in",
+      "idempotent": null,
+      "name": {
+        "cs": "Potvrzení e-mailem",
+        "en": "Email check-in"
+      },
+      "related": [
+        "sms-check-in",
+        "pgp-signed-challenge",
+        "provider-health-observer",
+        "email-message"
+      ],
+      "reversibility": null,
+      "role": "transport",
+      "sensitivity": "low",
+      "simulated_by": [
+        "channel.email.simulated",
+        "evidence.response"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu.",
+        "en": "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-e-mailem/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/email-check-in/"
+      },
+      "use_cases": [
+        "regular-check-in",
+        "activity-not-proof",
+        "late-reply",
+        "forged-replies",
+        "contact-outage"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": {
+        "id": "channel.sms.gateway",
+        "status": "inert"
+      },
+      "audiences": [
+        "family-friends",
+        "digital-legacy",
+        "conflict-zones"
+      ],
+      "family": "detection",
+      "group": "channels",
+      "id": "sms-check-in",
+      "idempotent": null,
+      "name": {
+        "cs": "Potvrzení přes SMS",
+        "en": "SMS check-in"
+      },
+      "related": [
+        "email-check-in",
+        "mobile-push",
+        "provider-health-observer",
+        "sms-retrieval-notice"
+      ],
+      "reversibility": null,
+      "role": "transport",
+      "sensitivity": "low",
+      "simulated_by": [
+        "channel.sms.simulated",
+        "evidence.response"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď.",
+        "en": "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-sms/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/sms-check-in/"
+      },
+      "use_cases": [
+        "contact-outage",
+        "regular-check-in",
+        "late-reply",
+        "forged-replies"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "family-friends",
+        "digital-legacy"
+      ],
+      "family": "detection",
+      "group": "channels",
+      "id": "mobile-push",
+      "idempotent": null,
+      "name": {
+        "cs": "Oznámení v telefonu",
+        "en": "Phone notification"
+      },
+      "related": [
+        "passkey-webauthn",
+        "sms-check-in",
+        "email-check-in"
+      ],
+      "reversibility": null,
+      "role": "transport",
+      "sensitivity": "low",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje.",
+        "en": "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/oznameni-v-telefonu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/mobile-push-check-in/"
+      },
+      "use_cases": [
+        "regular-check-in",
+        "contact-outage",
+        "activity-not-proof"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "family-friends",
+        "conflict-zones",
+        "journalists"
+      ],
+      "family": "detection",
+      "group": "channels",
+      "id": "telegram-bot",
+      "idempotent": null,
+      "name": {
+        "cs": "Telegram bot",
+        "en": "Telegram bot"
+      },
+      "related": [
+        "matrix-check-in",
+        "team-chat-check-in",
+        "secure-messenger-notice"
+      ],
+      "reversibility": null,
+      "role": "transport",
+      "sensitivity": "low",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu.",
+        "en": "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/telegram-bot/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/telegram-bot-check-in/"
+      },
+      "use_cases": [
+        "regular-check-in",
+        "forged-replies",
+        "contact-outage"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "journalists",
+        "whistleblowers"
+      ],
+      "family": "detection",
+      "group": "channels",
+      "id": "matrix-check-in",
+      "idempotent": null,
+      "name": {
+        "cs": "Potvrzení přes Matrix",
+        "en": "Matrix check-in"
+      },
+      "related": [
+        "telegram-bot",
+        "team-chat-check-in",
+        "distributed-node-observation",
+        "secure-messenger-notice"
+      ],
+      "reversibility": null,
+      "role": "transport",
+      "sensitivity": "low",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají.",
+        "en": "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-pres-matrix/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/matrix-check-in/"
+      },
+      "use_cases": [
+        "regular-check-in",
+        "recovery-after-outage",
+        "contact-outage",
+        "forged-replies"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "family-friends"
+      ],
+      "family": "detection",
+      "group": "channels",
+      "id": "team-chat-check-in",
+      "idempotent": null,
+      "name": {
+        "cs": "Potvrzení přes Slack nebo Discord",
+        "en": "Slack or Discord check-in"
+      },
+      "related": [
+        "matrix-check-in",
+        "telegram-bot",
+        "team-notification",
+        "team-escalation"
+      ],
+      "reversibility": null,
+      "role": "transport",
+      "sensitivity": "low",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují.",
+        "en": "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-pres-slack-a-discord/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/slack-discord-check-in/"
+      },
+      "use_cases": [
+        "regular-check-in",
+        "activity-not-proof",
+        "contact-outage"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": {
+        "id": "channel.git.signed",
+        "status": "inert"
+      },
+      "audiences": [
+        "self-hosters",
+        "journalists"
+      ],
+      "family": "detection",
+      "group": "crypto",
+      "id": "git-signed-commit",
+      "idempotent": null,
+      "name": {
+        "cs": "Podepsaný Git commit",
+        "en": "Signed Git commit"
+      },
+      "related": [
+        "pgp-signed-challenge",
+        "passkey-webauthn",
+        "signed-webhook",
+        "email-check-in"
+      ],
+      "reversibility": null,
+      "role": "authenticator",
+      "sensitivity": "medium",
+      "simulated_by": [
+        "channel.git.simulated",
+        "evidence.response"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde.",
+        "en": "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/podepsany-git-commit/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/signed-git-commit/"
+      },
+      "use_cases": [
+        "regular-check-in",
+        "forged-replies",
+        "late-reply"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "journalists"
+      ],
+      "family": "detection",
+      "group": "crypto",
+      "id": "passkey-webauthn",
+      "idempotent": null,
+      "name": {
+        "cs": "Přístupový klíč (passkey)",
+        "en": "Passkey"
+      },
+      "related": [
+        "mobile-push",
+        "pgp-signed-challenge",
+        "git-signed-commit",
+        "email-check-in"
+      ],
+      "reversibility": null,
+      "role": "authenticator",
+      "sensitivity": "medium",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce.",
+        "en": "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/pristupovy-klic/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/passkey-check-in/"
+      },
+      "use_cases": [
+        "regular-check-in",
+        "forged-replies",
+        "late-reply"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "journalists",
+        "whistleblowers",
+        "self-hosters"
+      ],
+      "family": "detection",
+      "group": "crypto",
+      "id": "pgp-signed-challenge",
+      "idempotent": null,
+      "name": {
+        "cs": "Výzva podepsaná PGP",
+        "en": "PGP-signed challenge"
+      },
+      "related": [
+        "git-signed-commit",
+        "email-check-in",
+        "passkey-webauthn",
+        "crypto-key-handover"
+      ],
+      "reversibility": null,
+      "role": "authenticator",
+      "sensitivity": "medium",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě.",
+        "en": "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/vyzva-podepsana-pgp/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/pgp-signed-challenge/"
+      },
+      "use_cases": [
+        "forged-replies",
+        "regular-check-in",
+        "late-reply"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": {
+        "id": "channel.chain",
+        "status": "inert"
+      },
+      "audiences": [
+        "self-hosters",
+        "digital-legacy"
+      ],
+      "family": "detection",
+      "group": "crypto",
+      "id": "blockchain-signed-message",
+      "idempotent": null,
+      "name": {
+        "cs": "Podepsaná zpráva na blockchainu",
+        "en": "Signed blockchain message"
+      },
+      "related": [
+        "pgp-signed-challenge",
+        "git-signed-commit",
+        "crypto-key-handover"
+      ],
+      "reversibility": null,
+      "role": "authenticator",
+      "sensitivity": "medium",
+      "simulated_by": [
+        "channel.chain.simulated"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy.",
+        "en": "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/podepsana-zprava-na-blockchainu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/blockchain-signed-message/"
+      },
+      "use_cases": [
+        "activity-not-proof",
+        "forged-replies",
+        "regular-check-in"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters"
+      ],
+      "family": "detection",
+      "group": "crypto",
+      "id": "signed-webhook",
+      "idempotent": null,
+      "name": {
+        "cs": "Podepsaný webhook",
+        "en": "Signed webhook"
+      },
+      "related": [
+        "event-webhook",
+        "scheduled-heartbeat",
+        "git-signed-commit",
+        "pgp-signed-challenge"
+      ],
+      "reversibility": null,
+      "role": "authenticator",
+      "sensitivity": "medium",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje.",
+        "en": "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/podepsany-webhook/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/signed-webhook/"
+      },
+      "use_cases": [
+        "forged-replies",
+        "activity-not-proof",
+        "regular-check-in"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters"
+      ],
+      "family": "detection",
+      "group": "observation",
+      "id": "event-webhook",
+      "idempotent": null,
+      "name": {
+        "cs": "Obecný webhook událostí",
+        "en": "Generic event webhook"
+      },
+      "related": [
+        "scheduled-heartbeat",
+        "provider-health-observer",
+        "git-signed-commit"
+      ],
+      "reversibility": null,
+      "role": "transport",
+      "sensitivity": "medium",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje.",
+        "en": "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/obecny-webhook-udalosti/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/generic-event-webhook/"
+      },
+      "use_cases": [
+        "activity-not-proof",
+        "contact-outage"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "digital-legacy"
+      ],
+      "family": "detection",
+      "group": "observation",
+      "id": "scheduled-heartbeat",
+      "idempotent": null,
+      "name": {
+        "cs": "Pravidelný heartbeat",
+        "en": "Scheduled heartbeat"
+      },
+      "related": [
+        "event-webhook",
+        "monitoring-window-observer",
+        "provider-health-observer"
+      ],
+      "reversibility": null,
+      "role": "evidence",
+      "sensitivity": "low",
+      "simulated_by": [
+        "evidence.activity"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje.",
+        "en": "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/pravidelny-heartbeat/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/scheduled-heartbeat/"
+      },
+      "use_cases": [
+        "activity-not-proof",
+        "regular-check-in"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "journalists",
+        "conflict-zones"
+      ],
+      "family": "detection",
+      "group": "observation",
+      "id": "monitoring-window-observer",
+      "idempotent": null,
+      "name": {
+        "cs": "Pozorovatel okna",
+        "en": "Check-in window observer"
+      },
+      "related": [
+        "provider-health-observer",
+        "scheduled-heartbeat",
+        "distributed-node-observation"
+      ],
+      "reversibility": null,
+      "role": "observer",
+      "sensitivity": "low",
+      "simulated_by": [
+        "evidence.channel_health",
+        "node.window"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání.",
+        "en": "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/pozorovatel-okna/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/check-in-window-observer/"
+      },
+      "use_cases": [
+        "late-reply",
+        "contact-outage",
+        "regular-check-in"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "conflict-zones",
+        "journalists"
+      ],
+      "family": "detection",
+      "group": "observation",
+      "id": "provider-health-observer",
+      "idempotent": null,
+      "name": {
+        "cs": "Pozorovatel zdraví poskytovatele",
+        "en": "Provider health observer"
+      },
+      "related": [
+        "monitoring-window-observer",
+        "distributed-node-observation",
+        "event-webhook"
+      ],
+      "reversibility": null,
+      "role": "observer",
+      "sensitivity": "low",
+      "simulated_by": [
+        "evidence.channel_health"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká.",
+        "en": "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/provider-health-observer/"
+      },
+      "use_cases": [
+        "contact-outage",
+        "recovery-after-outage"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "conflict-zones",
+        "whistleblowers"
+      ],
+      "family": "detection",
+      "group": "observation",
+      "id": "distributed-node-observation",
+      "idempotent": null,
+      "name": {
+        "cs": "Shoda nezávislých uzlů",
+        "en": "Distributed node agreement"
+      },
+      "related": [
+        "monitoring-window-observer",
+        "provider-health-observer",
+        "trusted-friend-attestation"
+      ],
+      "reversibility": null,
+      "role": "agreement",
+      "sensitivity": "high",
+      "simulated_by": [
+        "coordination.simulated",
+        "evidence.ack"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě.",
+        "en": "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/distributed-node-agreement/"
+      },
+      "use_cases": [
+        "no-node-agreement",
+        "recovery-after-outage",
+        "archive-handover"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "family-friends",
+        "digital-legacy",
+        "journalists",
+        "conflict-zones"
+      ],
+      "family": "detection",
+      "group": "people",
+      "id": "trusted-friend-attestation",
+      "idempotent": null,
+      "name": {
+        "cs": "Potvrzení od důvěryhodných přátel",
+        "en": "Trusted friend attestation"
+      },
+      "related": [
+        "emergency-contact",
+        "independent-witness",
+        "distributed-node-observation"
+      ],
+      "reversibility": null,
+      "role": "attestation",
+      "sensitivity": "high",
+      "simulated_by": [
+        "attestation.friends",
+        "evidence.attestation",
+        "node.quorum"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas.",
+        "en": "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/trusted-friend-attestation/"
+      },
+      "use_cases": [
+        "friend-confirmation",
+        "archive-handover",
+        "contact-outage"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "family-friends",
+        "digital-legacy"
+      ],
+      "family": "detection",
+      "group": "people",
+      "id": "emergency-contact",
+      "idempotent": null,
+      "name": {
+        "cs": "Nouzový kontakt z rodiny",
+        "en": "Family emergency contact"
+      },
+      "related": [
+        "trusted-friend-attestation",
+        "independent-witness",
+        "death-record-evidence",
+        "emergency-escalation"
+      ],
+      "reversibility": null,
+      "role": "attestation",
+      "sensitivity": "high",
+      "simulated_by": [
+        "evidence.attestation"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení.",
+        "en": "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/nouzovy-kontakt/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/emergency-contact/"
+      },
+      "use_cases": [
+        "friend-confirmation",
+        "cautious-policy"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "whistleblowers",
+        "journalists",
+        "digital-legacy"
+      ],
+      "family": "detection",
+      "group": "people",
+      "id": "independent-witness",
+      "idempotent": null,
+      "name": {
+        "cs": "Nezávislý svědek",
+        "en": "Independent witness"
+      },
+      "related": [
+        "trusted-friend-attestation",
+        "emergency-contact",
+        "legal-document-verification"
+      ],
+      "reversibility": null,
+      "role": "attestation",
+      "sensitivity": "high",
+      "simulated_by": [
+        "evidence.attestation"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku.",
+        "en": "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/nezavisly-svedek/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/independent-witness/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "cautious-policy"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends"
+      ],
+      "family": "detection",
+      "group": "people",
+      "id": "legal-document-verification",
+      "idempotent": null,
+      "name": {
+        "cs": "Ověření právního dokumentu",
+        "en": "Legal document verification"
+      },
+      "related": [
+        "death-record-evidence",
+        "independent-witness",
+        "emergency-contact"
+      ],
+      "reversibility": null,
+      "role": "evidence",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plná moc, rozhodnutí soudu nebo opatrovnictví mohou podmínky plánu zpřísnit nebo být u některých účinků vyžadovány. Samy nikdy nic nepovolí.",
+        "en": "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/overeni-pravniho-dokumentu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/legal-document-verification/"
+      },
+      "use_cases": [
+        "cautious-policy",
+        "archive-handover"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends"
+      ],
+      "family": "detection",
+      "group": "people",
+      "id": "death-record-evidence",
+      "idempotent": null,
+      "name": {
+        "cs": "Doklad o úmrtí",
+        "en": "Death record evidence"
+      },
+      "related": [
+        "legal-document-verification",
+        "emergency-contact",
+        "trusted-friend-attestation"
+      ],
+      "reversibility": null,
+      "role": "evidence",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Úmrtní list může být podmínkou pro účinky, které nelze vzít zpět. Je to důkaz, ne povolení, a pohřešovaný člověk není mrtvý člověk.",
+        "en": "A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/detekce/doklad-o-umrti/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/detection/death-record-evidence/"
+      },
+      "use_cases": [
+        "cautious-policy",
+        "archive-handover"
+      ],
+      "visibility": null
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "whistleblowers",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "code",
+      "id": "repository-visibility",
+      "idempotent": true,
+      "name": {
+        "cs": "Zveřejnění repozitáře",
+        "en": "Repository visibility change"
+      },
+      "related": [
+        "source-archive",
+        "repository-succession",
+        "github-release",
+        "pages-publication"
+      ],
+      "reversibility": "irreversible",
+      "role": "state-change",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde.",
+        "en": "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/zverejneni-repozitare/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/repository-visibility-change/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "digital-legacy"
+      ],
+      "family": "release",
+      "group": "code",
+      "id": "repository-succession",
+      "idempotent": false,
+      "name": {
+        "cs": "Předání repozitáře nástupci",
+        "en": "Repository transfer to a successor"
+      },
+      "related": [
+        "collaborator-access",
+        "source-archive",
+        "repository-visibility",
+        "domain-dns-handover"
+      ],
+      "reversibility": "irreversible",
+      "role": "state-change",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout.",
+        "en": "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-repozitare-nastupci/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/repository-transfer-to-successor/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "no-node-agreement"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "code",
+      "id": "collaborator-access",
+      "idempotent": true,
+      "name": {
+        "cs": "Přístup spolupracovníka",
+        "en": "Collaborator access"
+      },
+      "related": [
+        "repository-succession",
+        "infrastructure-runbook",
+        "source-archive",
+        "domain-dns-handover"
+      ],
+      "reversibility": "revocable",
+      "role": "controlled-access",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s nejmenší rolí, která stačí. Přístup jde kdykoli odebrat, vlastnictví zůstává tobě.",
+        "en": "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/pristup-spolupracovnika/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/collaborator-access-grant/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "digital-legacy"
+      ],
+      "family": "release",
+      "group": "code",
+      "id": "github-release",
+      "idempotent": true,
+      "name": {
+        "cs": "Vydání na GitHubu",
+        "en": "GitHub release"
+      },
+      "related": [
+        "repository-visibility",
+        "source-archive",
+        "pages-publication",
+        "repository-succession"
+      ],
+      "reversibility": "irreversible",
+      "role": "public-disclosure",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán zveřejní vydání, které sis připravil a zkontroloval: poslední verzi, poznámky a informaci, kdo projekt převzal. Jakmile je venku, kopie zůstanou.",
+        "en": "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/vydani-na-githubu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/github-release-publication/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": {
+        "id": "action.encrypted_bundle",
+        "status": "planned"
+      },
+      "audiences": [
+        "self-hosters",
+        "digital-legacy",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "code",
+      "id": "source-archive",
+      "idempotent": true,
+      "name": {
+        "cs": "Archiv zdrojového kódu",
+        "en": "Source code archive"
+      },
+      "related": [
+        "repository-succession",
+        "infrastructure-runbook",
+        "collaborator-access",
+        "repository-visibility"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "high",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže.",
+        "en": "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/archiv-zdrojoveho-kodu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/source-code-archive/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "no-node-agreement"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "digital-legacy"
+      ],
+      "family": "release",
+      "group": "code",
+      "id": "pages-publication",
+      "idempotent": true,
+      "name": {
+        "cs": "Zveřejnění na GitHub Pages",
+        "en": "GitHub Pages publication"
+      },
+      "related": [
+        "static-website",
+        "repository-visibility",
+        "github-release",
+        "domain-dns-handover"
+      ],
+      "reversibility": "irreversible",
+      "role": "public-disclosure",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole.",
+        "en": "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/zverejneni-github-pages/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/github-pages-publication/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "digital-legacy"
+      ],
+      "family": "release",
+      "group": "code",
+      "id": "domain-dns-handover",
+      "idempotent": false,
+      "name": {
+        "cs": "Předání domény a DNS",
+        "en": "Domain and DNS handover"
+      },
+      "related": [
+        "pages-publication",
+        "static-website",
+        "infrastructure-runbook",
+        "repository-succession"
+      ],
+      "reversibility": "irreversible",
+      "role": "delegation",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán připraví a zahájí předání domény nebo správy DNS nástupci podle pravidel registrátora. Rozhoduje registrátor; nic se nepředává mimo jeho postup.",
+        "en": "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-domeny-a-dns/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/domain-and-dns-handover/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "cautious-policy",
+        "no-node-agreement"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": {
+        "id": "action.encrypted_bundle",
+        "status": "planned"
+      },
+      "audiences": [
+        "self-hosters",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "code",
+      "id": "infrastructure-runbook",
+      "idempotent": true,
+      "name": {
+        "cs": "Provozní příručka infrastruktury",
+        "en": "Infrastructure runbook"
+      },
+      "related": [
+        "collaborator-access",
+        "domain-dns-handover",
+        "source-archive",
+        "repository-succession"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "high",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou.",
+        "en": "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/infrastructure-runbook-handover/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "contact-outage"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "continuity",
+      "id": "operational-handover",
+      "idempotent": true,
+      "name": {
+        "cs": "Provozní předání",
+        "en": "Operational handover"
+      },
+      "related": [
+        "ssh-key-handover",
+        "api-token-handover",
+        "team-escalation",
+        "recovery-procedure"
+      ],
+      "reversibility": "revocable",
+      "role": "delegation",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu.",
+        "en": "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/provozni-predani/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/operational-handover/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "contact-outage",
+        "cautious-policy"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "journalists",
+        "conflict-zones",
+        "self-hosters"
+      ],
+      "family": "release",
+      "group": "continuity",
+      "id": "team-escalation",
+      "idempotent": false,
+      "name": {
+        "cs": "Upozornění týmu",
+        "en": "Team escalation"
+      },
+      "related": [
+        "operational-handover",
+        "emergency-escalation",
+        "team-notification"
+      ],
+      "reversibility": "irreversible",
+      "role": "notification",
+      "sensitivity": "medium",
+      "simulated_by": [
+        "effect.simulated_notify"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět.",
+        "en": "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/upozorneni-tymu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/team-escalation/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "friend-confirmation",
+        "no-node-agreement"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "whistleblowers"
+      ],
+      "family": "release",
+      "group": "continuity",
+      "id": "authorized-workflow",
+      "idempotent": false,
+      "name": {
+        "cs": "Spuštění schváleného postupu",
+        "en": "Authorized workflow execution"
+      },
+      "related": [
+        "recovery-procedure",
+        "external-workflow-webhook",
+        "operational-handover"
+      ],
+      "reversibility": "irreversible",
+      "role": "state-change",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání.",
+        "en": "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/spusteni-schvaleneho-postupu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/authorized-workflow-execution/"
+      },
+      "use_cases": [
+        "cautious-policy",
+        "no-node-agreement",
+        "confidential-bundle"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "conflict-zones"
+      ],
+      "family": "release",
+      "group": "continuity",
+      "id": "recovery-procedure",
+      "idempotent": false,
+      "name": {
+        "cs": "Spuštění postupu obnovy",
+        "en": "Recovery procedure activation"
+      },
+      "related": [
+        "authorized-workflow",
+        "operational-handover",
+        "ssh-key-handover"
+      ],
+      "reversibility": "irreversible",
+      "role": "state-change",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo.",
+        "en": "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/spusteni-postupu-obnovy/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/recovery-procedure-activation/"
+      },
+      "use_cases": [
+        "cautious-policy",
+        "recovery-after-outage",
+        "no-node-agreement"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": {
+        "id": "action.encrypted_bundle",
+        "status": "planned"
+      },
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "journalists",
+        "whistleblowers"
+      ],
+      "family": "release",
+      "group": "continuity",
+      "id": "multi-recipient-package",
+      "idempotent": true,
+      "name": {
+        "cs": "Balíček pro více příjemců",
+        "en": "Multi-recipient package"
+      },
+      "related": [
+        "recovery-package",
+        "encrypted-archive",
+        "personal-letters"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "high",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení.",
+        "en": "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/balicek-pro-vice-prijemcu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/multi-recipient-package/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "no-node-agreement"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "documents",
+      "id": "private-document-handover",
+      "idempotent": true,
+      "name": {
+        "cs": "Předání soukromých dokumentů",
+        "en": "Private document handover"
+      },
+      "related": [
+        "encrypted-archive",
+        "sms-retrieval-notice",
+        "email-message"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "high",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou.",
+        "en": "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-soukromych-dokumentu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/private-document-handover/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "recovery-after-outage",
+        "no-node-agreement"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": {
+        "id": "action.encrypted_bundle",
+        "status": "planned"
+      },
+      "audiences": [
+        "journalists",
+        "whistleblowers",
+        "conflict-zones"
+      ],
+      "family": "release",
+      "group": "documents",
+      "id": "encrypted-archive",
+      "idempotent": true,
+      "name": {
+        "cs": "Šifrovaný archiv",
+        "en": "Encrypted archive"
+      },
+      "related": [
+        "private-document-handover",
+        "secure-messenger-notice",
+        "object-storage-delivery"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "critical",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc.",
+        "en": "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/sifrovany-archiv/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/encrypted-archive/"
+      },
+      "use_cases": [
+        "confidential-bundle",
+        "archive-handover",
+        "no-node-agreement"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends"
+      ],
+      "family": "release",
+      "group": "documents",
+      "id": "photo-video-delivery",
+      "idempotent": true,
+      "name": {
+        "cs": "Předání fotek a videí",
+        "en": "Photo and video delivery"
+      },
+      "related": [
+        "personal-recording",
+        "cloud-drive-delegation",
+        "object-storage-delivery"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "high",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou.",
+        "en": "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-fotek-a-videi/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/photo-and-video-delivery/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "recovery-after-outage",
+        "confidential-bundle"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends"
+      ],
+      "family": "release",
+      "group": "documents",
+      "id": "personal-recording",
+      "idempotent": true,
+      "name": {
+        "cs": "Osobní nahrávka",
+        "en": "Personal recording"
+      },
+      "related": [
+        "personal-letters",
+        "photo-video-delivery",
+        "sms-retrieval-notice"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "high",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený.",
+        "en": "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/osobni-nahravka/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/personal-recording/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "recovery-after-outage"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "self-hosters"
+      ],
+      "family": "release",
+      "group": "documents",
+      "id": "cloud-drive-delegation",
+      "idempotent": true,
+      "name": {
+        "cs": "Delegace cloudového disku",
+        "en": "Cloud drive delegation"
+      },
+      "related": [
+        "object-storage-delivery",
+        "photo-video-delivery",
+        "private-document-handover"
+      ],
+      "reversibility": "revocable",
+      "role": "delegation",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh.",
+        "en": "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/delegace-cloudoveho-disku/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/cloud-drive-delegation/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "no-node-agreement",
+        "cautious-policy"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "journalists",
+        "digital-legacy"
+      ],
+      "family": "release",
+      "group": "documents",
+      "id": "object-storage-delivery",
+      "idempotent": true,
+      "name": {
+        "cs": "Přístup k objektovému úložišti",
+        "en": "Object storage access"
+      },
+      "related": [
+        "cloud-drive-delegation",
+        "encrypted-archive",
+        "photo-video-delivery"
+      ],
+      "reversibility": "revocable",
+      "role": "controlled-access",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh.",
+        "en": "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/object-storage-delivery/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "no-node-agreement",
+        "recovery-after-outage"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": {
+        "id": "channel.email.smtp",
+        "status": "inert"
+      },
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "messages",
+      "id": "email-message",
+      "idempotent": true,
+      "name": {
+        "cs": "E-mailová zpráva",
+        "en": "Email message"
+      },
+      "related": [
+        "sms-retrieval-notice",
+        "personal-letters",
+        "private-document-handover"
+      ],
+      "reversibility": "irreversible",
+      "role": "notification",
+      "sensitivity": "medium",
+      "simulated_by": [
+        "effect.simulated_notify"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou.",
+        "en": "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/e-mailova-zprava/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/email-message/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "no-node-agreement"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": {
+        "id": "channel.sms.gateway",
+        "status": "inert"
+      },
+      "audiences": [
+        "family-friends",
+        "conflict-zones",
+        "digital-legacy"
+      ],
+      "family": "release",
+      "group": "messages",
+      "id": "sms-retrieval-notice",
+      "idempotent": true,
+      "name": {
+        "cs": "SMS s oznámením o vyzvednutí",
+        "en": "SMS retrieval notice"
+      },
+      "related": [
+        "email-message",
+        "private-document-handover",
+        "encrypted-archive"
+      ],
+      "reversibility": "irreversible",
+      "role": "notification",
+      "sensitivity": "medium",
+      "simulated_by": [
+        "effect.simulated_notify"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese.",
+        "en": "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/sms-oznameni-o-vyzvednuti/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/sms-retrieval-notice/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "no-node-agreement"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "journalists",
+        "conflict-zones",
+        "whistleblowers"
+      ],
+      "family": "release",
+      "group": "messages",
+      "id": "secure-messenger-notice",
+      "idempotent": true,
+      "name": {
+        "cs": "Oznámení v messengeru",
+        "en": "Messenger notice"
+      },
+      "related": [
+        "sms-retrieval-notice",
+        "email-message",
+        "encrypted-archive"
+      ],
+      "reversibility": "irreversible",
+      "role": "notification",
+      "sensitivity": "medium",
+      "simulated_by": [
+        "effect.simulated_notify"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí.",
+        "en": "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/oznameni-v-messengeru/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/secure-messenger-notice/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "no-node-agreement"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "messages",
+      "id": "team-notification",
+      "idempotent": true,
+      "name": {
+        "cs": "Oznámení týmu",
+        "en": "Team notification"
+      },
+      "related": [
+        "secure-messenger-notice",
+        "email-message",
+        "cloud-drive-delegation"
+      ],
+      "reversibility": "irreversible",
+      "role": "notification",
+      "sensitivity": "medium",
+      "simulated_by": [
+        "effect.simulated_notify"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství.",
+        "en": "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/oznameni-tymu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/team-notification/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "no-node-agreement",
+        "cautious-policy"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "family-friends",
+        "conflict-zones",
+        "digital-legacy"
+      ],
+      "family": "release",
+      "group": "messages",
+      "id": "emergency-escalation",
+      "idempotent": true,
+      "name": {
+        "cs": "Nouzová eskalace",
+        "en": "Emergency escalation"
+      },
+      "related": [
+        "sms-retrieval-notice",
+        "email-message",
+        "personal-letters"
+      ],
+      "reversibility": "irreversible",
+      "role": "notification",
+      "sensitivity": "high",
+      "simulated_by": [
+        "effect.simulated_notify"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí.",
+        "en": "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/nouzova-eskalace/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/emergency-escalation/"
+      },
+      "use_cases": [
+        "friend-confirmation",
+        "contact-outage",
+        "cautious-policy"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends"
+      ],
+      "family": "release",
+      "group": "messages",
+      "id": "personal-letters",
+      "idempotent": true,
+      "name": {
+        "cs": "Osobní dopisy",
+        "en": "Personal letters"
+      },
+      "related": [
+        "personal-recording",
+        "email-message",
+        "sms-retrieval-notice"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "high",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou.",
+        "en": "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/osobni-dopisy/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/personal-letters/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "recovery-after-outage"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "self-hosters"
+      ],
+      "family": "release",
+      "group": "publication",
+      "id": "static-website",
+      "idempotent": true,
+      "name": {
+        "cs": "Zveřejnění webové stránky",
+        "en": "Static website publication"
+      },
+      "related": [
+        "blog-post",
+        "public-document",
+        "pages-publication",
+        "domain-dns-handover"
+      ],
+      "reversibility": "irreversible",
+      "role": "public-disclosure",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš.",
+        "en": "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/zverejneni-webove-stranky/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/static-website-publication/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "journalists",
+        "digital-legacy"
+      ],
+      "family": "release",
+      "group": "publication",
+      "id": "blog-post",
+      "idempotent": false,
+      "name": {
+        "cs": "Článek na blogu",
+        "en": "Blog post"
+      },
+      "related": [
+        "static-website",
+        "social-post",
+        "public-document"
+      ],
+      "reversibility": "irreversible",
+      "role": "public-disclosure",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán zveřejní článek, který sis předem připravil a schválil, na tvém blogu nebo v redakčním systému. Čtečky a agregátory si ho stáhnou okamžitě.",
+        "en": "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/clanek-na-blogu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/blog-post-publication/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "family-friends",
+        "digital-legacy",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "publication",
+      "id": "social-post",
+      "idempotent": false,
+      "name": {
+        "cs": "Příspěvek na sociální síti",
+        "en": "Social media post"
+      },
+      "related": [
+        "blog-post",
+        "static-website",
+        "public-document"
+      ],
+      "reversibility": "irreversible",
+      "role": "public-disclosure",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat.",
+        "en": "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/prispevek-na-socialni-siti/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/social-media-post/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "journalists",
+        "whistleblowers",
+        "conflict-zones"
+      ],
+      "family": "release",
+      "group": "publication",
+      "id": "public-document",
+      "idempotent": true,
+      "name": {
+        "cs": "Zveřejnění dokumentu",
+        "en": "Public document release"
+      },
+      "related": [
+        "public-evidence-archive",
+        "blog-post",
+        "static-website",
+        "content-addressed-storage"
+      ],
+      "reversibility": "irreversible",
+      "role": "public-disclosure",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek.",
+        "en": "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/zverejneni-dokumentu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/public-document-release/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "whistleblowers",
+        "journalists",
+        "conflict-zones"
+      ],
+      "family": "release",
+      "group": "publication",
+      "id": "public-evidence-archive",
+      "idempotent": true,
+      "name": {
+        "cs": "Veřejný archiv důkazů",
+        "en": "Public evidence archive"
+      },
+      "related": [
+        "public-document",
+        "content-addressed-storage",
+        "blog-post"
+      ],
+      "reversibility": "irreversible",
+      "role": "public-disclosure",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje.",
+        "en": "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/verejny-archiv-dukazu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/public-evidence-archive/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "no-node-agreement"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "whistleblowers",
+        "journalists",
+        "self-hosters"
+      ],
+      "family": "release",
+      "group": "publication",
+      "id": "content-addressed-storage",
+      "idempotent": true,
+      "name": {
+        "cs": "Obsahově adresované úložiště",
+        "en": "Content-addressed storage"
+      },
+      "related": [
+        "public-evidence-archive",
+        "public-document",
+        "static-website"
+      ],
+      "reversibility": "irreversible",
+      "role": "public-disclosure",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat.",
+        "en": "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/obsahove-adresovane-uloziste/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/content-addressed-storage/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "no-node-agreement",
+        "cautious-policy"
+      ],
+      "visibility": "public"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "conflict-zones",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "publication",
+      "id": "external-workflow-webhook",
+      "idempotent": true,
+      "name": {
+        "cs": "Webhook pro externí workflow",
+        "en": "External workflow webhook"
+      },
+      "related": [
+        "public-document",
+        "static-website"
+      ],
+      "reversibility": "irreversible",
+      "role": "notification",
+      "sensitivity": "high",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují.",
+        "en": "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/webhook-externiho-workflow/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/external-workflow-webhook/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "no-node-agreement",
+        "confidential-bundle"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "self-hosters"
+      ],
+      "family": "release",
+      "group": "secrets",
+      "id": "credential-handover",
+      "idempotent": true,
+      "name": {
+        "cs": "Předání přihlašovacích údajů",
+        "en": "Credential handover"
+      },
+      "related": [
+        "password-manager-emergency-access",
+        "recovery-codes",
+        "recovery-package"
+      ],
+      "reversibility": "revocable",
+      "role": "private-delivery",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění.",
+        "en": "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-prihlasovacich-udaju/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/credential-handover/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "cautious-policy"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters"
+      ],
+      "family": "release",
+      "group": "secrets",
+      "id": "api-token-handover",
+      "idempotent": false,
+      "name": {
+        "cs": "Předání API tokenu",
+        "en": "API token handover"
+      },
+      "related": [
+        "ssh-key-handover",
+        "operational-handover",
+        "recovery-package"
+      ],
+      "reversibility": "revocable",
+      "role": "controlled-access",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění.",
+        "en": "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-api-tokenu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/api-token-handover/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "cautious-policy",
+        "no-node-agreement"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "self-hosters",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "secrets",
+      "id": "ssh-key-handover",
+      "idempotent": true,
+      "name": {
+        "cs": "Předání SSH přístupu",
+        "en": "SSH access handover"
+      },
+      "related": [
+        "api-token-handover",
+        "operational-handover",
+        "recovery-procedure"
+      ],
+      "reversibility": "revocable",
+      "role": "delegation",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Na tvé servery se dostane nástupce vlastním klíčem: plán přidá jeho veřejný klíč, tvůj soukromý klíč nikam neputuje. Po převzetí se tvůj klíč odebere.",
+        "en": "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-ssh-pristupu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/ssh-key-handover/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "contact-outage",
+        "cautious-policy"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "journalists",
+        "whistleblowers"
+      ],
+      "family": "release",
+      "group": "secrets",
+      "id": "crypto-key-handover",
+      "idempotent": true,
+      "name": {
+        "cs": "Předání kryptografických klíčů",
+        "en": "Cryptographic key handover"
+      },
+      "related": [
+        "recovery-package",
+        "recovery-codes",
+        "credential-handover"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná.",
+        "en": "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-kryptografickych-klicu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/cryptographic-key-handover/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "forged-replies"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends"
+      ],
+      "family": "release",
+      "group": "secrets",
+      "id": "recovery-codes",
+      "idempotent": true,
+      "name": {
+        "cs": "Kódy pro obnovu",
+        "en": "Recovery codes"
+      },
+      "related": [
+        "password-manager-emergency-access",
+        "credential-handover",
+        "recovery-package"
+      ],
+      "reversibility": "revocable",
+      "role": "private-delivery",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit.",
+        "en": "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/kody-pro-obnovu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/recovery-codes/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "confidential-bundle",
+        "friend-confirmation"
+      ],
+      "visibility": "recipients"
+    },
+    {
+      "adapter": null,
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "self-hosters"
+      ],
+      "family": "release",
+      "group": "secrets",
+      "id": "password-manager-emergency-access",
+      "idempotent": true,
+      "name": {
+        "cs": "Nouzový přístup ke správci hesel",
+        "en": "Password manager emergency access"
+      },
+      "related": [
+        "credential-handover",
+        "recovery-codes",
+        "recovery-package"
+      ],
+      "reversibility": "revocable",
+      "role": "delegation",
+      "sensitivity": "critical",
+      "simulated_by": [],
+      "status": "proposed",
+      "summary": {
+        "cs": "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží.",
+        "en": "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/password-manager-emergency-access/"
+      },
+      "use_cases": [
+        "archive-handover",
+        "cautious-policy",
+        "friend-confirmation"
+      ],
+      "visibility": "restricted"
+    },
+    {
+      "adapter": {
+        "id": "action.encrypted_bundle",
+        "status": "planned"
+      },
+      "audiences": [
+        "digital-legacy",
+        "family-friends",
+        "self-hosters",
+        "journalists"
+      ],
+      "family": "release",
+      "group": "secrets",
+      "id": "recovery-package",
+      "idempotent": true,
+      "name": {
+        "cs": "Balíček pro obnovu",
+        "en": "Recovery package"
+      },
+      "related": [
+        "credential-handover",
+        "recovery-codes",
+        "crypto-key-handover",
+        "multi-recipient-package"
+      ],
+      "reversibility": "irreversible",
+      "role": "private-delivery",
+      "sensitivity": "critical",
+      "simulated_by": [
+        "effect.simulated_release"
+      ],
+      "status": "simulated",
+      "summary": {
+        "cs": "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno pravidlo, jedno předání, pak změna všech tajemství.",
+        "en": "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
+      },
+      "url": {
+        "cs": "https://korczis.github.io/grand-finale/konektory/predani/balicek-pro-obnovu/",
+        "en": "https://korczis.github.io/grand-finale/en/connectors/release/recovery-package/"
+      },
+      "use_cases": [
+        "confidential-bundle",
+        "archive-handover",
+        "no-node-agreement",
+        "cautious-policy"
+      ],
+      "visibility": "recipients"
+    }
+  ],
+  "note": "Public, synthetic metadata. Status is derived from the engine's adapter registry; no connector here performs a real external effect.",
+  "schema": "grand-finale.connectors/v1",
+  "statuses": [
+    "proposed",
+    "documented",
+    "illustrated",
+    "simulated",
+    "implemented",
+    "integration-tested",
+    "verified"
+  ]
+}

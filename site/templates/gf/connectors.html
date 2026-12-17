@@ -1,0 +1,26 @@
+{#- The connector atlas: the two families (detection, release), each with its groups and counts,
+    derived from registry/connectors/*.toml by cargo xtask gen. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<header class="mb-8">
+  <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
+  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
+</header>
+<div class="grid gap-6 md:grid-cols-2">
+  {%- for f in ex.families %}
+  <section class="flex flex-col rounded-base border border-default bg-neutral-primary p-6 shadow-xs" aria-labelledby="fam-{{ f.family }}" data-family="{{ f.family }}">
+    <h2 id="fam-{{ f.family }}" class="text-2xl font-bold text-heading"><a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand">{{ f.title }}</a></h2>
+    <p class="mt-2 text-base text-body">{{ f.description }}</p>
+    <p class="mt-3 text-base text-body">{{ trans(key="c_" ~ f.family ~ "_principle", lang=lang) }}</p>
+    <ul class="mt-4 divide-y divide-default rounded-base border border-default">
+      {%- for g in f.groups %}
+      <li><a href="{{ base }}{{ f.path }}?group={{ g.group }}" class="flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-base text-heading hover:bg-neutral-secondary-soft"><span>{{ g.label }}</span><span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-sm text-body">{{ g.count }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    <a href="{{ base }}{{ f.path }}" class="mt-5 inline-flex min-h-11 items-center justify-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ f.title }} · {{ f.count }} {{ trans(key="c_count", lang=lang) }}</a>
+  </section>
+  {%- endfor %}
+</div>
+<p class="mt-8 text-base text-body"><a href="{{ base }}data/connectors.json" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_inventory", lang=lang) }}</a></p>
+{% endblock content %}

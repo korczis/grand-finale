@@ -84,7 +84,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]
-description = "Every piece of evidence is verified against the pinned plan digest, cycle, nonce and key; activity and scanners confirm nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

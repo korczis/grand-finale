@@ -1,0 +1,560 @@
+# Detection connectors, group "channels": the ways a challenge reaches you and your answer comes back.
+# Schema and checks: xtask/src/connectors.rs. The status is derived from the engine (simulated_by, adapter), never typed.
+
+[[connector]]
+id = "email-check-in"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = ["channel.email.simulated", "evidence.response"]
+adapter = "channel.email.smtp"
+sensitivity = "low"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+audiences = ["family-friends", "digital-legacy"]
+related = ["sms-check-in", "pgp-signed-challenge", "provider-health-observer", "email-message"]
+demo = "activity-not-proof"
+slug_cs = "potvrzeni-e-mailem"
+slug_en = "email-check-in"
+
+[connector.cs]
+name = "Potvrzení e-mailem"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+what = "Když začne nový cyklus, přijde ti e-mail s výzvou. Odpovíš na něj zprávou, která nese jednorázový kód právě z této výzvy. Plán z odpovědi pozná, že ses ozval ty a že reaguješ na aktuální výzvu, ne na nějakou starší."
+who = "Pro každého, kdo e-mail čte denně a nechce instalovat nic nového: rodiče, přátelé, lidé, kteří chtějí mít jistotu, že jejich blízcí nezůstanou bez informací. Kdo poštu otevírá jednou za týden, sáhne radši po SMS."
+valid = "Platí jen odpověď, která nese kód této výzvy (otisk plánu, číslo cyklu a nonce) a kterou hostitel plánu přijal, dokud bylo okno otevřené. Plán může navíc chtít podpis tvým klíčem. Otevření e-mailu, načtení obrázků, potvrzení o přečtení ani kliknutí na odkaz se nepočítají: to všechno zvládne poštovní program nebo bezpečnostní skener i bez tebe. Datum v hlavičce si nastavuje odesílatel, proto rozhoduje čas přijetí."
+threats = "Kdo se dostane do tvé schránky, může odpovědět za tebe; schránka proto patří pod dvoufázové přihlášení a plán může chtít podpis nebo druhý kanál. Firemní skenery otevírají odkazy v příchozí poště samy, a právě proto odkaz nic nepotvrzuje. Zkopírovaná stará odpověď neprojde, protože nese kód jiné výzvy. Plán tě nikdy nežádá o heslo ani jiné tajemství; e-mail, který to dělá, je podvod."
+permissions = [
+  "Adresa, na kterou ti budou chodit výzvy, ověřená při zakládání plánu.",
+  "Hostitel plánu potřebuje jen adresu, ze které výzvy posílá, a schránku pro odpovědi; do tvé pošty nevidí.",
+  "Volitelně veřejná část tvého klíče, pokud plán vyžaduje podepsané odpovědi.",
+]
+configure = [
+  "Zadej adresu a nech si poslat zkušební výzvu.",
+  "Přidej odesílatele výzev mezi důvěryhodné kontakty, aby výzva neskončila ve spamu.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Rozhodni, jestli plán bude chtít i podpis nebo druhý kanál, třeba SMS.",
+]
+failure = "Když poštovní server nepřijímá nebo pozorovatel kanálu hlásí výpadek, ticho se ti nepřičte: okno skončí stavem neznámo a plán počká. Odpověď, která dorazí po zavření okna, se zapíše jako pozdní a cyklus už nepotvrdí. Odpověď bez kódu nebo s poškozeným obsahem se odmítne s uvedeným důvodem."
+timing = "E-mail umí cestou zdržet fronta serveru nebo greylisting, proto bývá okno delší než u SMS. Počítá se chvíle, kdy odpověď přijal hostitel plánu, ne čas odeslání v hlavičce."
+retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly kódu a čas přijetí. Text odpovědi ani tvoje ostatní pošta se neukládají."
+interacts = "Často je jedním z několika kanálů téhož okna, třeba vedle SMS: stačí platná odpověď kterýmkoli z nich. Bez pozorovatele zdraví kanálu je ticho v e-mailu jen neznámý stav, nikdy důkaz, že se ti něco stalo."
+demo = "Simulace automatické aktivity ukáže skener, který v době okna otevře odkaz z výzvy. Hostitel to zaznamená a odmítne jako potvrzení; cyklus zůstane otevřený, dokud nepřijde skutečná odpověď."
+not_built = "Skutečné odesílání a příjem e-mailů zatím neexistuje: nosič je zaregistrovaný jako nečinný a odmítne se spustit, protože chybí ověřitelný způsob, jak doložit zdraví poštovního kanálu. Simulace používá syntetické zprávy a zveřejněné testovací klíče."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "tvoje odpověď s kódem výzvy"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvoje schránka", "Poštovní servery", "Ověření odesílatele a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Odkaz, na který nikdo neklikl"
+story = "Jana pracuje v nemocnici a výzvy plánu jí chodí do pracovní pošty. Jednoho rána ukáže deník, že odkaz z výzvy byl otevřen pár sekund po doručení. Nebyla to Jana, ale nemocniční skener, který prověřuje každý odkaz v příchozí poště. Plán to správně nepovažuje za potvrzení. Večer Jana na výzvu odpoví a cyklus se uzavře."
+
+[[connector.cs.faq]]
+q = "Stačí, když e-mail otevřu?"
+a = "Ne. Otevření, potvrzení o přečtení i kliknutí na odkaz zvládne program bez tebe. Počítá se jen odpověď s kódem aktuální výzvy."
+
+[[connector.cs.faq]]
+q = "Co když výzva skončí ve spamu?"
+a = "Pak se na ni ozveš pozdě nebo vůbec. Proto si při nastavení necháš poslat zkušební výzvu a plán může mít ještě druhý kanál. Pokud pozorovatel kanálu ukáže, že pošta nefungovala, ticho se ti nepřičte."
+
+[[connector.cs.faq]]
+q = "Musím mít šifrovaný e-mail?"
+a = "Nemusíš. Výzva ani odpověď nenesou nic tajného. Kdo chce víc jistoty, může odpovědi podepisovat svým klíčem."
+
+[connector.en]
+name = "Email check-in"
+title = "Email check-in: answer the challenge, not just open it"
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+what = "When a new cycle starts, an email with a challenge reaches you. You answer it with a reply that carries the one-time code from this very challenge. From the reply the plan learns that it was you, and that you are answering the current challenge, not an older one."
+who = "Anyone who reads email every day and does not want to install anything new: parents, friends, people who want to be sure their family is not left in the dark. Anyone who checks their mail once a week is better served by SMS."
+valid = "Only a reply that carries this challenge's code (the plan's fingerprint, the cycle number and a nonce) and that the plan's host received while the window was open. The plan can also require your key's signature. Opening the email, loading its images, a read receipt or a click on a link do not count: a mail program or a security scanner does all of that without you. The date in the header is set by the sender, so the time of receipt decides."
+threats = "Someone who gets into your mailbox can answer for you; protect it with two-step sign-in, and the plan can require a signature or a second channel. Company scanners open links in incoming mail on their own, which is exactly why a link confirms nothing. A copied old reply fails, because it carries another challenge's code. The plan never asks for a password or any other secret; an email that does is a scam."
+permissions = [
+  "The address where your challenges will arrive, verified when you set up the plan.",
+  "The plan's host needs only the address it sends from and a mailbox for replies; it cannot see your mail.",
+  "Optionally, the public half of your key, if the plan requires signed replies.",
+]
+configure = [
+  "Enter your address and have a test challenge sent.",
+  "Add the challenge sender to your trusted contacts so it does not land in spam.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Decide whether the plan also wants a signature or a second channel, such as SMS.",
+]
+failure = "When the mail server refuses or the channel observer reports an outage, the silence is not counted against you: the window ends as unknown and the plan waits. A reply that arrives after the window closes is recorded as late and no longer confirms the cycle. A reply without the code or with garbled content is refused with its reason."
+timing = "Email can be held up on the way by a server queue or greylisting, so its window is usually longer than for SMS. What counts is when the plan's host received the reply, not the sending time in the header."
+retention = "The append-only log keeps the message identifier, the result of the code check and the time of receipt. Neither the text of your reply nor any other mail of yours is stored."
+interacts = "Often one of several channels in the same window, for example beside SMS: a valid answer on any of them is enough. Without a channel health observer, silence on email is only an unknown state, never proof that something happened to you."
+demo = "The automated activity simulation shows a scanner opening the challenge link during the window. The host records it and refuses it as confirmation; the cycle stays open until a real reply arrives."
+not_built = "Real sending and receiving of email does not exist yet: the carrier is registered as inert and refuses to start, because there is no verifiable way yet to prove the mail channel healthy. The simulation uses synthetic messages and published test keys."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "your reply carrying the challenge code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your mailbox", "Mail servers", "Sender and code check", "Challenge and window check", "The plan's rule"]
+story_title = "The link nobody clicked"
+story = "Jana works at a hospital and the plan's challenges go to her work mailbox. One morning the log shows the challenge link opened seconds after delivery. It was not Jana but the hospital's scanner, which checks every link in incoming mail. The plan rightly does not take it as confirmation. In the evening Jana replies to the challenge and the cycle closes."
+
+[[connector.en.faq]]
+q = "Is opening the email enough?"
+a = "No. Opening it, a read receipt and a click on the link can all happen without you. Only a reply with the current challenge's code counts."
+
+[[connector.en.faq]]
+q = "What if the challenge lands in spam?"
+a = "Then you answer late or not at all. That is why setup sends a test challenge, and the plan can keep a second channel. If the channel observer shows that mail was not working, the silence is not counted against you."
+
+[[connector.en.faq]]
+q = "Do I need encrypted email?"
+a = "No. Neither the challenge nor the reply carries anything secret. If you want more assurance, you can sign your replies with your key."
+
+[[connector]]
+id = "sms-check-in"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = ["channel.sms.simulated", "evidence.response"]
+adapter = "channel.sms.gateway"
+sensitivity = "low"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+audiences = ["family-friends", "digital-legacy", "conflict-zones"]
+related = ["email-check-in", "mobile-push", "provider-health-observer", "sms-retrieval-notice"]
+demo = "contact-outage"
+slug_cs = "potvrzeni-sms"
+slug_en = "sms-check-in"
+
+[connector.cs]
+name = "Potvrzení přes SMS"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
+what = "Na začátku cyklu ti přijde krátká SMS s jednorázovým kódem. Odpovíš na ni zprávou s tímto kódem. Kód patří jen k této výzvě, takže plán pozná, že reaguješ teď, a ne zopakovanou starou zprávou."
+who = "Lidé, kteří mají telefon pořád u sebe, ale nechtějí další aplikaci, a starší členové rodiny. Hodí se i tam, kde mobilní data nefungují, ale obyčejná síť ano."
+valid = "Platí jen odpověď, která nese kód aktuální výzvy a kterou hostitel plánu přijal během otevřeného okna. Doručenka od operátora říká jen to, že zpráva dorazila do telefonu, ne že ji někdo četl, natož že jsi v pořádku: nepočítá se. Čas, který ukazuje telefon odesílatele, nehraje roli; rozhoduje čas přijetí."
+threats = "SMS není šifrovaná a operátor ji vidí. Kdo převezme tvé číslo (výměnou SIM nebo přesměrováním), může odpovídat za tebe; proto se SMS hodí spíš jako jeden z více kanálů a plán může chtít druhé potvrzení. Číslo odesílatele lze podvrhnout, ale bez kódu aktuální výzvy taková zpráva neprojde. V místech, kde operátora kontroluje stát, prozrazuje i samotný provoz, že se pravidelně ozýváš."
+permissions = [
+  "Tvoje telefonní číslo, ověřené zkušební zprávou.",
+  "Hostitel plánu potřebuje jen bránu, která SMS posílá a přijímá; tvůj telefon ani jeho obsah nevidí.",
+]
+configure = [
+  "Zadej číslo a potvrď zkušební kód.",
+  "Ulož si číslo, ze kterého výzvy chodí, abys je poznal.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Přidej druhý kanál, třeba e-mail, pro případ výpadku sítě.",
+]
+failure = "Když brána nebo operátor nefunguje a pozorovatel kanálu to zaznamená, ticho se ti nepřičte: okno skončí stavem neznámo a plán se pozastaví. Odpověď po zavření okna se zapíše jako pozdní a cyklus nepotvrdí. Zpráva s cizím nebo neúplným kódem se odmítne."
+timing = "SMS bývá rychlá, ale v přetížené síti může dorazit i za hodiny. Okno počítá s časem, kdy hostitel odpověď přijal, ne kdy jsi ji odeslal."
+retention = "Do neměnného deníku se zapíše výsledek kontroly kódu, čas přijetí a zkrácená podoba čísla. Text zpráv se neukládá."
+interacts = "Obvykle stojí vedle e-mailu nebo oznámení v telefonu ve stejném okně: stačí platná odpověď kterýmkoli kanálem. Zdraví kanálu sleduje pozorovatel; bez něj je ticho v SMS jen neznámý stav."
+demo = "Simulace výpadku kontaktu ukáže SMS bránu, která po dvou dnech přestane fungovat. Okno pak nevyprší jako mlčení, ale jako neznámý stav, plán se zastaví a nikdo nic nedostane."
+not_built = "Skutečná SMS brána zatím neexistuje: nosič je zaregistrovaný jako nečinný a odmítne se spustit, protože doručenky zatím nejsou ověřené pozorování. Simulace používá syntetické zprávy."
+inputs = ["výzva s jednorázovým kódem vázaným na plán, cyklus a nonce", "tvoje odpověď s tímto kódem"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj telefon", "Operátor a SMS brána", "Kontrola kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Doručeno neznamená přečteno"
+story = "Marek jezdí na hory, kde signál chvíli je a chvíli není. Výzva mu jednou přijde v pátek večer a operátor hlásí doručeno, jenže Marek je zrovna na hřebeni. Plán doručenku nebere jako odpověď a čeká. V neděli ráno Marek sejde do údolí a odpoví kódem z výzvy, okno je ještě otevřené a cyklus se uzavře."
+
+[[connector.cs.faq]]
+q = "Počítá se, že mi SMS byla doručena?"
+a = "Ne. Doručenka jen říká, že zpráva dorazila do telefonu. Potvrzení je až tvoje odpověď s kódem."
+
+[[connector.cs.faq]]
+q = "Co když nebudu mít signál?"
+a = "Pokud pozorovatel kanálu ukáže, že síť nefungovala, okno skončí stavem neznámo a plán počká. Odpovědět můžeš i jiným kanálem, který máš v plánu."
+
+[connector.en]
+name = "SMS check-in"
+title = "SMS check-in: reply with the code from the challenge"
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+what = "At the start of a cycle a short text with a one-time code reaches you. You reply with that code. The code belongs to this challenge only, so the plan knows you are answering now, not replaying an old message."
+who = "People who always have their phone with them but want no extra app, and older family members. It also works where mobile data does not but the ordinary network does."
+valid = "Only a reply that carries the current challenge's code and that the plan's host received while the window was open. The operator's delivery report only says the message reached the phone, not that anyone read it, let alone that you are fine: it does not count. The time shown on the sender's phone plays no role; the time of receipt decides."
+threats = "SMS is not encrypted and the operator can read it. Someone who takes over your number (a SIM swap or a forward) can answer for you, so SMS works best as one of several channels and the plan can require a second confirmation. A sender number can be spoofed, but without the current challenge's code such a message fails. Where the state controls the operator, the traffic alone reveals that you check in regularly."
+permissions = [
+  "Your phone number, verified with a test message.",
+  "The plan's host needs only the gateway that sends and receives texts; it cannot see your phone or its contents.",
+]
+configure = [
+  "Enter your number and confirm the test code.",
+  "Save the number the challenges come from, so you recognise them.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Add a second channel, such as email, in case the network goes down.",
+]
+failure = "When the gateway or the operator fails and the channel observer records it, the silence is not counted against you: the window ends as unknown and the plan pauses. A reply after the window closes is recorded as late and does not confirm the cycle. A message with someone else's or an incomplete code is refused."
+timing = "SMS is usually fast, but in a congested network it can take hours. The window counts the time the host received your reply, not when you sent it."
+retention = "The append-only log keeps the result of the code check, the time of receipt and a shortened form of the number. Message texts are not stored."
+interacts = "Usually sits beside email or a phone notification in the same window: a valid answer on any channel is enough. An observer watches the channel's health; without one, silence on SMS is only unknown."
+demo = "The contact outage simulation shows the SMS gateway failing after two days. The window then ends not as silence but as unknown, the plan stops and nobody receives anything."
+not_built = "A real SMS gateway does not exist yet: the carrier is registered as inert and refuses to start, because delivery reports are not yet a verified observation. The simulation uses synthetic messages."
+inputs = ["a challenge with a one-time code bound to the plan, cycle and nonce", "your reply carrying that code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your phone", "Operator and SMS gateway", "Code check", "Challenge and window check", "The plan's rule"]
+story_title = "Delivered is not read"
+story = "Marek goes to the mountains, where the signal comes and goes. One Friday evening a challenge arrives and the operator reports it delivered, but Marek is up on the ridge. The plan does not take the delivery report as an answer and waits. On Sunday morning Marek walks down to the valley and replies with the code; the window is still open and the cycle closes."
+
+[[connector.en.faq]]
+q = "Does it count that the text was delivered?"
+a = "No. A delivery report only says the message reached the phone. Your reply with the code is the confirmation."
+
+[[connector.en.faq]]
+q = "What if I have no signal?"
+a = "If the channel observer shows the network was down, the window ends as unknown and the plan waits. You can also answer on another channel in your plan."
+
+[[connector]]
+id = "mobile-push"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = []
+sensitivity = "low"
+use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+audiences = ["family-friends", "digital-legacy"]
+related = ["passkey-webauthn", "sms-check-in", "email-check-in"]
+demo = "regular-check-in"
+slug_cs = "oznameni-v-telefonu"
+slug_en = "mobile-push-check-in"
+
+[connector.cs]
+name = "Oznámení v telefonu"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
+what = "Plán ti pošle oznámení do aplikace v telefonu. Ťukneš na něj, odemkneš ho otiskem prstu nebo obličejem a aplikace podepíše odpověď na tuto výzvu klíčem, který nikdy neopustí bezpečný čip telefonu. Pro tebe je to pár vteřin, pro plán podepsaný důkaz."
+who = "Pro ty, kdo nosí telefon pořád u sebe a chtějí co nejmenší námahu. Kdo telefon často mění nebo ho nemá u sebe, doplní ho e-mailem nebo SMS."
+valid = "Platí jen podpis klíčem zaregistrovaného telefonu nad výzvou s otiskem plánu, číslem cyklu a nonce, který hostitel přijal během okna. Že se oznámení doručilo, zobrazilo nebo že jsi aplikaci otevřel, se nepočítá: to je jen aktivita. Čas z telefonu nerozhoduje, rozhoduje čas přijetí."
+threats = "Doručení oznámení zajišťuje Apple nebo Google; vidí, že ti něco přišlo a kdy, i když obsah zůstane prázdný. Odemčený telefon v cizích rukou může odpovědět za tebe, proto aplikace žádá biometrii při každé odpovědi. Ztracený telefon znamená ztracený klíč: zaregistruj dva telefony nebo měj druhý kanál. Doručovací služby oznámení občas zdrží nebo zahodí."
+permissions = [
+  "Povolená oznámení pro aplikaci plánu.",
+  "Veřejná část klíče, který aplikace vytvoří v bezpečném čipu telefonu.",
+  "Aplikace nepotřebuje přístup k poloze, kontaktům ani fotkám.",
+]
+configure = [
+  "Nainstaluj aplikaci a spáruj ji s plánem.",
+  "Nech aplikaci vytvořit klíč a zaregistruj jeho veřejnou část.",
+  "Zapni oznámení a vyzkoušej si jednu odpověď.",
+  "Přidej záložní kanál pro případ ztráty telefonu.",
+]
+failure = "Když doručovací služba oznámení nefunguje nebo telefon dlouho není online a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Podpis cizím klíčem se odmítne."
+timing = "Oznámení obvykle dorazí během vteřin, ale telefon v úsporném režimu ho může doručit až po odemčení. Okno počítá s časem, kdy hostitel přijal podepsanou odpověď."
+retention = "Do neměnného deníku se zapíše otisk klíče telefonu, výsledek ověření podpisu a čas přijetí. O tvém telefonu se nic dalšího neukládá."
+interacts = "Dobře se doplňuje s SMS nebo e-mailem ve stejném okně. Klíč v telefonu je stejného druhu jako u přístupového klíče, takže oba mohou sdílet jedno zařízení."
+demo = "Tento kanál zatím simulace nepokrývá. Totéž pravidlo, podepsanou odpověď na čerstvou výzvu přijatou v okně, ukazuje simulace pravidelného potvrzení na simulovaném e-mailu a SMS."
+not_built = "Neexistuje aplikace, odesílání oznámení ani simulovaný kanál pro oznámení; proto je tento konektor jen navržený. Nic se zatím neposílá."
+inputs = ["výzva s otiskem plánu, číslem cyklu a nonce doručená jako oznámení", "podpis výzvy klíčem z telefonu"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj telefon", "Služba oznámení", "Ověření podpisu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Ťuknutí na zastávce"
+story = "Lea čeká ráno na tramvaj, když jí na displeji naskočí výzva plánu. Ťukne na ni, telefon pozná její obličej a aplikace odešle podepsanou odpověď. Celé to trvá kratší dobu, než tramvaj přijede. Když jednou telefon zapomene v práci, oznámení zůstane nepřečtené a plán počká na její odpověď e-mailem."
+
+[[connector.cs.faq]]
+q = "Stačí, když oznámení uvidím?"
+a = "Ne. Zobrazení nebo otevření aplikace nic nepotvrzuje. Počítá se jen podepsaná odpověď po odemčení."
+
+[[connector.cs.faq]]
+q = "Vidí Apple nebo Google, co mi plán posílá?"
+a = "Obsah oznámení může zůstat prázdný a výzvu si aplikace stáhne sama. Doručovací služba ale vidí, že ti něco přišlo a kdy."
+
+[connector.en]
+name = "Phone notification"
+title = "Check in from a phone notification with one tap"
+description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+what = "The plan sends a notification to an app on your phone. You tap it, unlock with your fingerprint or face, and the app signs the answer to this challenge with a key that never leaves the phone's secure chip. For you it takes seconds; for the plan it is signed evidence."
+who = "People who always carry their phone and want the least effort. Anyone who changes phones often or leaves it behind adds email or SMS."
+valid = "Only a signature by the registered phone's key over a challenge with the plan's fingerprint, the cycle number and a nonce, received by the host while the window was open. That the notification was delivered, displayed, or that you opened the app does not count: that is only activity. The phone's clock does not decide; the time of receipt does."
+threats = "Apple or Google deliver the notification; they see that something reached you and when, even if the content stays empty. An unlocked phone in someone else's hands could answer for you, so the app asks for biometrics on every answer. A lost phone is a lost key: register two phones or keep a second channel. Notification services sometimes delay or drop messages."
+permissions = [
+  "Notifications allowed for the plan's app.",
+  "The public half of a key the app creates in the phone's secure chip.",
+  "The app needs no access to your location, contacts or photos.",
+]
+configure = [
+  "Install the app and pair it with the plan.",
+  "Let the app create a key and register its public half.",
+  "Turn on notifications and try one answer.",
+  "Add a fallback channel in case the phone is lost.",
+]
+failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A signature by another key is refused."
+timing = "A notification usually arrives within seconds, but a phone in power saving may deliver it only once unlocked. The window counts the time the host received the signed answer."
+retention = "The append-only log keeps the phone key's fingerprint, the signature check result and the time of receipt. Nothing else about your phone is stored."
+interacts = "Pairs well with SMS or email in the same window. The key in the phone is of the same kind as a passkey, so both can share one device."
+demo = "No simulation covers this channel yet. The same rule, a signed answer to a fresh challenge received within the window, is shown by the regular check-in simulation on simulated email and SMS."
+not_built = "There is no app, no notification sending and no simulated notification channel; that is why this connector is only proposed. Nothing is sent yet."
+inputs = ["a challenge with the plan fingerprint, cycle number and nonce, delivered as a notification", "a signature over the challenge by the phone's key"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your phone", "Notification service", "Signature check", "Challenge and window check", "The plan's rule"]
+story_title = "A tap at the tram stop"
+story = "Lea is waiting for the morning tram when the plan's challenge pops up on her screen. She taps it, the phone recognises her face and the app sends a signed answer. It all takes less time than the tram needs to arrive. When she once leaves her phone at work, the notification stays unread and the plan waits for her answer by email."
+
+[[connector.en.faq]]
+q = "Is it enough that I see the notification?"
+a = "No. Seeing it or opening the app confirms nothing. Only a signed answer after unlocking counts."
+
+[[connector.en.faq]]
+q = "Can Apple or Google see what the plan sends me?"
+a = "The notification can stay empty and the app fetches the challenge itself. The delivery service still sees that something reached you and when."
+
+[[connector]]
+id = "telegram-bot"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = []
+sensitivity = "low"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+audiences = ["family-friends", "conflict-zones", "journalists"]
+related = ["matrix-check-in", "team-chat-check-in", "secure-messenger-notice"]
+demo = "forged-replies"
+slug_cs = "telegram-bot"
+slug_en = "telegram-bot-check-in"
+
+[connector.cs]
+name = "Telegram bot"
+title = "Potvrzení přes Telegram bota"
+description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
+what = "Plán má v Telegramu svého bota. Na začátku cyklu ti napíše výzvu s kódem a ty mu odpovíš zprávou s tímto kódem. Píšeš tam, kde stejně trávíš čas, a nepotřebuješ další aplikaci."
+who = "Lidé, pro které je Telegram hlavní komunikační nástroj, včetně těch v místech, kde jiné služby padají nebo jsou blokované. Kdo potřebuje důvěrnost, zvolí radši Matrix nebo podpis klíčem."
+valid = "Platí jen zpráva z tvého zaregistrovaného účtu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Dvě fajfky, stav naposledy online ani reakce na zprávu se nepočítají. Čas, který zprávě přiřadí Telegram nebo tvůj telefon, nerozhoduje; rozhoduje čas, kdy ji přijal hostitel plánu."
+threats = "Konverzace s botem není šifrovaná od konce ke konci: Telegram ji vidí a ukládá na svých serverech. Kdo převezme tvůj účet, třeba přes SMS kód při přihlášení, může odpovídat za tebe; zapni si proto heslo pro dvoufázové ověření. Zopakovaná stará zpráva neprojde, protože nese kód jiné výzvy. V zemi, kde je Telegram sledovaný, může samotný kontakt s botem něco prozradit."
+permissions = [
+  "Tvůj účet v Telegramu, spárovaný s plánem jednorázovým kódem.",
+  "Bot vidí jen zprávy, které mu sám pošleš; do ostatních konverzací nevidí.",
+]
+configure = [
+  "Otevři konverzaci s botem plánu a spáruj ji kódem z nastavení.",
+  "Zapni si v Telegramu heslo pro dvoufázové ověření.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Přidej druhý kanál pro případ, že Telegram přestane být dostupný.",
+]
+failure = "Když Telegram nefunguje nebo je v tvé síti blokovaný a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Zpráva z jiného účtu nebo bez kódu se odmítne."
+timing = "Zprávy bývají okamžité, ale při blokování nebo výpadku mohou dorazit se zpožděním. Okno počítá s časem přijetí u hostitele."
+retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly a čas přijetí. Obsah konverzace se neukládá, Telegram si ho ale drží po svém."
+interacts = "Hodí se vedle e-mailu nebo SMS ve stejném okně. Pro citlivější situace je lepší Matrix nebo podepsaná odpověď, protože Telegram vidí, co botovi píšeš."
+demo = "Tento kanál zatím simulace nepokrývá. Že zkopírovaná stará zpráva neprojde, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
+not_built = "Neexistuje bot, napojení na Telegram ani simulovaný kanál pro Telegram; konektor je proto jen navržený a nic se neposílá."
+inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje zpráva botovi s tímto kódem"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj účet", "Telegram a bot", "Kontrola účtu a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Kód z minulého týdne"
+story = "Tomáš píše rodině přes Telegram každý den, takže výzvy plánu chodí tam. Jednou omylem přepošle botovi starou zprávu s kódem z minulého týdne. Bot mu odpoví, že kód patří k jiné výzvě a nic se nepotvrdilo. Tomáš opíše kód z aktuální výzvy a cyklus se uzavře."
+
+[[connector.cs.faq]]
+q = "Je to šifrované?"
+a = "Konverzace s botem ne: Telegram vidí její obsah. Výzva ani odpověď sice nenesou nic tajného, ale pokud ti vadí, že služba vidí, jak často se ozýváš, zvol Matrix."
+
+[[connector.cs.faq]]
+q = "Počítá se, že jsem byl v Telegramu online?"
+a = "Ne. Stav online, fajfky ani reakce nic nepotvrzují. Počítá se jen zpráva s kódem aktuální výzvy."
+
+[connector.en]
+name = "Telegram bot"
+title = "Check in through a Telegram bot"
+description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
+what = "The plan has its own Telegram bot. At the start of a cycle it sends you a challenge with a code, and you reply with that code. You answer where you already spend your time, with no extra app."
+who = "People for whom Telegram is the main way to talk, including those in places where other services fail or are blocked. Anyone who needs confidentiality is better served by Matrix or a key signature."
+valid = "Only a message from your registered account that carries the current challenge's code and that the host received while the window was open. Two ticks, a last-seen status or a reaction do not count. The time Telegram or your phone assigns to the message does not decide; the time the plan's host received it does."
+threats = "A chat with a bot is not end-to-end encrypted: Telegram sees it and stores it on its servers. Someone who takes over your account, for example through the SMS login code, can answer for you, so turn on a two-step verification password. A replayed old message fails, because it carries another challenge's code. In a country where Telegram is watched, contact with the bot can itself reveal something."
+permissions = [
+  "Your Telegram account, paired with the plan by a one-time code.",
+  "The bot sees only the messages you send it; it cannot see your other chats.",
+]
+configure = [
+  "Open a chat with the plan's bot and pair it with the code from setup.",
+  "Turn on a two-step verification password in Telegram.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Add a second channel in case Telegram becomes unreachable.",
+]
+failure = "When Telegram is down or blocked on your network and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A message from another account or without the code is refused."
+timing = "Messages are usually instant, but blocking or an outage can delay them. The window counts the time of receipt at the host."
+retention = "The append-only log keeps the message identifier, the check result and the time of receipt. The chat's content is not stored, although Telegram keeps it on its own terms."
+interacts = "Works beside email or SMS in the same window. For more sensitive situations Matrix or a signed reply is better, because Telegram sees what you write to the bot."
+demo = "No simulation covers this channel yet. That a copied old message fails is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
+not_built = "There is no bot, no Telegram connection and no simulated Telegram channel; the connector is therefore only proposed and nothing is sent."
+inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your message to the bot carrying that code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your account", "Telegram and the bot", "Account and code check", "Challenge and window check", "The plan's rule"]
+story_title = "Last week's code"
+story = "Tomáš writes to his family on Telegram every day, so the plan's challenges go there. One day he forwards the bot an old message with last week's code by mistake. The bot replies that the code belongs to another challenge and nothing was confirmed. Tomáš copies the code from the current challenge and the cycle closes."
+
+[[connector.en.faq]]
+q = "Is it encrypted?"
+a = "The chat with the bot is not: Telegram can see its content. The challenge and reply carry nothing secret, but if you mind the service seeing how often you check in, choose Matrix."
+
+[[connector.en.faq]]
+q = "Does being online on Telegram count?"
+a = "No. Online status, ticks and reactions confirm nothing. Only a message with the current challenge's code counts."
+
+[[connector]]
+id = "matrix-check-in"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = []
+sensitivity = "low"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+audiences = ["self-hosters", "journalists", "whistleblowers"]
+related = ["telegram-bot", "team-chat-check-in", "distributed-node-observation", "secure-messenger-notice"]
+demo = "recovery-after-outage"
+slug_cs = "potvrzeni-pres-matrix"
+slug_en = "matrix-check-in"
+
+[connector.cs]
+name = "Potvrzení přes Matrix"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+what = "Plán má v Matrixu svého bota a s tebou soukromou místnost šifrovanou od konce ke konci. Na začátku cyklu do ní pošle výzvu a ty odpovíš zprávou s jejím kódem ze zařízení, které jsi předem ověřil. Klidně ze svého vlastního serveru."
+who = "Lidé, kteří chtějí mít komunikaci pod vlastní kontrolou: správci vlastních serverů, novináři a zdroje, kteří nechtějí, aby kdokoli třetí četl jejich zprávy. Kdo Matrix nepoužívá, zvolí e-mail nebo podepsanou výzvu."
+valid = "Platí jen zpráva z tvého ověřeného zařízení v místnosti plánu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Potvrzení o přečtení, indikátor psaní ani stav přítomnosti se nepočítají. Časové razítko, které zprávě přidělí server odesílatele, nerozhoduje; rozhoduje čas přijetí u hostitele plánu."
+threats = "Obsah místnosti je šifrovaný, ale servery vidí, kdo s kým a kdy komunikuje. Kdo převezme tvůj účet a ověří si nové zařízení, mohl by odpovídat za tebe; proto se počítá jen zařízení ověřené předem a nové zařízení plán upozorní. Server, který spravuješ ty, je tak bezpečný, jak dobře ho spravuješ. Zopakovaná stará zpráva neprojde."
+permissions = [
+  "Tvůj účet v Matrixu a pozvánka bota plánu do soukromé místnosti.",
+  "Ověření tvého zařízení vůči botovi předem.",
+  "Bot vidí jen tuto jednu místnost.",
+]
+configure = [
+  "Založ s botem plánu soukromou šifrovanou místnost.",
+  "Ověř vzájemně svoje zařízení a bota.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Pokud máš vlastní server, přidej i druhý kanál pro případ jeho výpadku.",
+]
+failure = "Když tvůj server nebo server plánu nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Zprávy, které uvízly cestou mezi servery, dorazí po obnovení spojení a zpracují se v pořadí, v jakém je hostitel přijal; po zavření okna už jen jako pozdní."
+timing = "Mezi servery mohou zprávy čekat, když jeden z nich nefunguje. Okno počítá s časem, kdy odpověď skutečně přijal hostitel plánu, ne s razítkem odesílatele."
+retention = "Do neměnného deníku se zapíše identifikátor události, otisk zařízení, výsledek kontroly a čas přijetí. Obsah místnosti se mimo ni neukládá."
+interacts = "Dobře se doplňuje s e-mailem nebo podepsanou výzvou. Výpadky serverů sleduje pozorovatel, takže ticho při rozpadlé federaci není tvoje mlčení."
+demo = "Tento kanál zatím simulace nepokrývá. Jak se po obnovení spojení zpracují zpožděné události ve správném pořadí, ukazuje simulace zotavení po výpadku na simulovaném e-mailu, SMS a Gitu."
+not_built = "Neexistuje bot, napojení na Matrix ani simulovaný kanál pro Matrix; konektor je jen navržený a nic se neposílá."
+inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje zpráva z ověřeného zařízení s tímto kódem"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a ověřené zařízení", "Servery Matrixu", "Kontrola zařízení a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Když vlastní server spadne"
+story = "Eva provozuje vlastní server Matrixu doma ve skříni. Jednou v noci vypadne proud a server je tři dny mimo; pozorovatel to zaznamená a okno skončí stavem neznámo, takže plán nic nespustí. Když se server vrátí, dorazí i Evina odpověď, kterou mezitím napsala. Na zavřené okno už jen jako pozdní, ale další výzvu potvrdí včas."
+
+[[connector.cs.faq]]
+q = "Můžu použít vlastní server?"
+a = "Ano. Je to dokonce jeden z hlavních důvodů, proč Matrix zvolit. Jen počítej s tím, že výpadek tvého serveru je výpadek kanálu, proto se hodí druhý kanál."
+
+[[connector.cs.faq]]
+q = "Počítá se, že jsem si zprávu přečetl?"
+a = "Ne. Potvrzení o přečtení i stav přítomnosti jsou jen aktivita. Počítá se zpráva s kódem z ověřeného zařízení."
+
+[connector.en]
+name = "Matrix check-in"
+title = "Check in over Matrix in an encrypted room"
+description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+what = "The plan has a Matrix bot and a private room with you, encrypted end to end. At the start of a cycle it posts a challenge there, and you reply with its code from a device you verified beforehand. Your own server works too."
+who = "People who want their communication under their own control: self-hosters, journalists and sources who do not want any third party reading their messages. Anyone who does not use Matrix picks email or a signed challenge."
+valid = "Only a message from your verified device in the plan's room that carries the current challenge's code and that the host received while the window was open. Read receipts, typing indicators and presence do not count. The timestamp the sender's server assigns does not decide; the time of receipt at the plan's host does."
+threats = "The room's content is encrypted, but servers see who talks to whom and when. Someone who takes over your account and verifies a new device could answer for you, so only a device verified in advance counts and a new device alerts the plan. A server you run is as safe as you keep it. A replayed old message fails."
+permissions = [
+  "Your Matrix account and an invitation of the plan's bot to a private room.",
+  "Verification of your device with the bot in advance.",
+  "The bot sees this one room only.",
+]
+configure = [
+  "Create a private encrypted room with the plan's bot.",
+  "Verify your devices and the bot with each other.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "If you run your own server, add a second channel in case it goes down.",
+]
+failure = "When your server or the plan's server is unreachable and the observer records it, the window ends as unknown and the plan waits. Messages stuck between servers arrive once the connection is back and are processed in the order the host received them; after the window closes, only as late."
+timing = "Messages can wait between servers while one of them is down. The window counts the time the plan's host actually received the reply, not the sender's timestamp."
+retention = "The append-only log keeps the event identifier, the device fingerprint, the check result and the time of receipt. Nothing from the room is stored outside it."
+interacts = "Pairs well with email or a signed challenge. An observer watches server outages, so silence while federation is broken is not your silence."
+demo = "No simulation covers this channel yet. How delayed events are processed in the right order once a connection heals is shown by the recovery after outage simulation on simulated email, SMS and Git."
+not_built = "There is no bot, no Matrix connection and no simulated Matrix channel; the connector is only proposed and nothing is sent."
+inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your message from a verified device carrying that code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and a verified device", "Matrix servers", "Device and code check", "Challenge and window check", "The plan's rule"]
+story_title = "When your own server goes down"
+story = "Eva runs her own Matrix server in a cupboard at home. One night the power fails and the server is gone for three days; the observer records it and the window ends as unknown, so the plan starts nothing. When the server comes back, Eva's reply written in the meantime arrives too. For the closed window it counts only as late, but she confirms the next challenge on time."
+
+[[connector.en.faq]]
+q = "Can I use my own server?"
+a = "Yes. That is one of the main reasons to choose Matrix. Just remember that an outage of your server is an outage of the channel, so a second channel helps."
+
+[[connector.en.faq]]
+q = "Does it count that I read the message?"
+a = "No. Read receipts and presence are only activity. A message with the code from a verified device counts."
+
+[[connector]]
+id = "team-chat-check-in"
+family = "detection"
+group = "channels"
+role = "transport"
+simulated_by = []
+sensitivity = "low"
+use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+audiences = ["self-hosters", "family-friends"]
+related = ["matrix-check-in", "telegram-bot", "team-notification", "team-escalation"]
+demo = "activity-not-proof"
+slug_cs = "potvrzeni-pres-slack-a-discord"
+slug_en = "slack-discord-check-in"
+
+[connector.cs]
+name = "Potvrzení přes Slack nebo Discord"
+title = "Potvrzení přes Slack nebo Discord"
+description = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
+what = "Plán má bota v pracovním prostoru Slacku nebo na serveru Discordu. Na začátku cyklu ti pošle soukromou zprávu s výzvou a ty mu odpovíš krátkým příkazem s jejím kódem. Ozveš se tam, kde stejně trávíš pracovní den."
+who = "Lidé, kteří tráví den ve Slacku s týmem nebo večery na Discordu s komunitou. Kdo pracovní prostor jednou opustí, přijde i o tento kanál, proto se hodí jako doplněk, ne jako jediná cesta."
+valid = "Platí jen odpověď z tvého zaregistrovaného účtu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Platforma svůj požadavek botovi podepisuje, takže hostitel ví, že odpověď opravdu prošla přes ni. Zelená tečka, reakce emoji, přečtení zprávy ani tvoje běžné psaní v kanálech se nepočítají. Čas zprávy uvedený platformou nerozhoduje, rozhoduje čas přijetí."
+threats = "Pracovní prostor patří zaměstnavateli nebo správci serveru: správci mohou soukromé zprávy exportovat a tvůj účet kdykoli zrušit. Kdo má přístup k tvému přihlášenému počítači, může odpovědět za tebe. Integrace a boti v prostoru umí generovat aktivitu za tebe, a proto aktivita nic nepotvrzuje. Zopakovaná stará odpověď neprojde."
+permissions = [
+  "Správce prostoru nebo serveru musí bota plánu povolit.",
+  "Bot potřebuje jen posílat a číst soukromé zprávy s tebou; do kanálů nevidí.",
+  "Tvůj účet spárovaný s plánem jednorázovým kódem.",
+]
+configure = [
+  "Požádej správce o povolení bota plánu.",
+  "Spáruj svůj účet s plánem kódem z nastavení.",
+  "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
+  "Přidej kanál, který ti zůstane i po odchodu z prostoru, třeba e-mail.",
+]
+failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
+timing = "Zprávy bývají okamžité. Okno počítá s časem, kdy hostitel odpověď přijal."
+retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly a čas přijetí. Obsah konverzace se neukládá, platforma ho ale drží podle pravidel prostoru."
+interacts = "Hodí se jako jeden z více kanálů. Týmová oznámení a eskalace ve stejném prostoru jsou samostatné konektory na straně předání a s potvrzením nesouvisí."
+demo = "Tento kanál zatím simulace nepokrývá. Že běžná aktivita cyklus nepotvrdí, ukazuje simulace automatické aktivity na commitech, plánovaných příspěvcích a skeneru odkazů."
+not_built = "Neexistuje bot pro Slack ani Discord a ani simulovaný kanál pro ně; konektor je proto jen navržený a nic se neposílá."
+inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje odpověď botovi s tímto kódem"]
+outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
+pipeline = ["Ty a tvůj účet", "Slack nebo Discord a bot", "Kontrola podpisu platformy a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
+story_title = "Zelená tečka nestačí"
+story = "Marek má ve Slacku pořád zelenou tečku, protože mu běží na pracovním počítači i přes víkend. Jednou je týden nemocný a nic nepíše, ale tečka svítí dál. Plán ji nebere v úvahu a čeká na odpověď na výzvu. Když se Marek uzdraví, odpoví botovi kódem a cyklus se uzavře."
+
+[[connector.cs.faq]]
+q = "Počítá se, že jsem online?"
+a = "Ne. Zelená tečka, reakce ani psaní v kanálech nic nepotvrzují. Počítá se jen odpověď s kódem aktuální výzvy."
+
+[[connector.cs.faq]]
+q = "Co když z firmy odejdu?"
+a = "Pak tento kanál zanikne spolu s tvým účtem. Plán to uvidí jako nedostupný kanál, ne jako tvoje mlčení; proto si nastav i kanál, který ti zůstane."
+
+[connector.en]
+name = "Slack or Discord check-in"
+title = "Check in from Slack or Discord"
+description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
+what = "The plan has a bot in a Slack workspace or on a Discord server. At the start of a cycle it sends you a direct message with a challenge, and you answer with a short command carrying its code. You check in where you already spend your working day."
+who = "People who spend the day in Slack with their team or evenings on Discord with their community. Anyone who leaves the workspace loses this channel too, so it works as an addition, not as the only way."
+valid = "Only a reply from your registered account that carries the current challenge's code and that the host received while the window was open. The platform signs its request to the bot, so the host knows the reply really came through it. A green dot, an emoji reaction, reading the message or your ordinary chatting in channels do not count. The time the platform gives the message does not decide; the time of receipt does."
+threats = "The workspace belongs to an employer or a server admin: admins can export direct messages and remove your account at any time. Someone with access to your signed-in computer can answer for you. Integrations and bots in the workspace can generate activity in your name, which is why activity confirms nothing. A replayed old reply fails."
+permissions = [
+  "The workspace or server admin has to allow the plan's bot.",
+  "The bot only needs to send and read direct messages with you; it cannot see channels.",
+  "Your account, paired with the plan by a one-time code.",
+]
+configure = [
+  "Ask the admin to allow the plan's bot.",
+  "Pair your account with the plan using the code from setup.",
+  "Choose how often a challenge comes and how long you have to answer.",
+  "Add a channel that stays with you after you leave the workspace, such as email.",
+]
+failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A reply from another account is refused."
+timing = "Messages are usually instant. The window counts the time the host received the reply."
+retention = "The append-only log keeps the message identifier, the check result and the time of receipt. The conversation is not stored, though the platform keeps it under the workspace's rules."
+interacts = "Works as one of several channels. Team notifications and escalations in the same workspace are separate release connectors and have nothing to do with confirmation."
+demo = "No simulation covers this channel yet. That routine activity does not confirm the cycle is shown by the automated activity simulation with commits, scheduled posts and a link scanner."
+not_built = "There is no Slack or Discord bot and no simulated channel for them; the connector is therefore only proposed and nothing is sent."
+inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your reply to the bot carrying that code"]
+outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
+pipeline = ["You and your account", "Slack or Discord and the bot", "Platform signature and code check", "Challenge and window check", "The plan's rule"]
+story_title = "A green dot is not enough"
+story = "Marek always shows a green dot in Slack, because the app keeps running on his work computer over the weekend. One week he is ill and writes nothing, yet the dot stays lit. The plan ignores it and waits for an answer to the challenge. When Marek recovers, he replies to the bot with the code and the cycle closes."
+
+[[connector.en.faq]]
+q = "Does being online count?"
+a = "No. A green dot, reactions and chatting in channels confirm nothing. Only a reply with the current challenge's code counts."
+
+[[connector.en.faq]]
+q = "What if I leave the company?"
+a = "Then this channel ends with your account. The plan sees it as an unreachable channel, not as your silence, so set up a channel that stays with you as well."

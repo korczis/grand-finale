@@ -31,6 +31,118 @@ image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
+[[extra.connectors_detection]]
+description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
+family = "detection"
+group = "people"
+group_label = "People and evidence"
+id = "trusted-friend-attestation"
+path = "en/connectors/detection/trusted-friend-attestation/"
+role = "attestation"
+role_label = "a person's attestation"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Trusted friend attestation"
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
+family = "detection"
+group = "people"
+group_label = "People and evidence"
+id = "emergency-contact"
+path = "en/connectors/detection/emergency-contact/"
+role = "attestation"
+role_label = "a person's attestation"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Family emergency contact"
+use_cases = ["friend-confirmation", "cautious-policy"]
+
+[[extra.connectors_release]]
+description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
+family = "release"
+group = "continuity"
+group_label = "Continuity and operations"
+id = "team-escalation"
+path = "en/connectors/release/team-escalation/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "notification"
+role_label = "notification"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Team escalation"
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+visibility = "restricted"
+visibility_label = "restricted"
+
+[[extra.connectors_release]]
+description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
+family = "release"
+group = "messages"
+group_label = "Messages and notices"
+id = "emergency-escalation"
+path = "en/connectors/release/emergency-escalation/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "notification"
+role_label = "notification"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Emergency escalation"
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+visibility = "recipients"
+visibility_label = "recipients only"
+
+[[extra.connectors_release]]
+description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
+family = "release"
+group = "secrets"
+group_label = "Keys and credentials"
+id = "recovery-codes"
+path = "en/connectors/release/recovery-codes/"
+reversibility = "revocable"
+reversibility_label = "revocable"
+role = "private-delivery"
+role_label = "private delivery"
+sensitivity = "critical"
+sensitivity_label = "critical sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Recovery codes"
+use_cases = ["archive-handover", "confidential-bundle", "friend-confirmation"]
+visibility = "recipients"
+visibility_label = "recipients only"
+
+[[extra.connectors_release]]
+description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+family = "release"
+group = "secrets"
+group_label = "Keys and credentials"
+id = "password-manager-emergency-access"
+path = "en/connectors/release/password-manager-emergency-access/"
+reversibility = "revocable"
+reversibility_label = "revocable"
+role = "delegation"
+role_label = "delegation"
+sensitivity = "critical"
+sensitivity_label = "critical sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Password manager emergency access"
+use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
+visibility = "restricted"
+visibility_label = "restricted"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -47,7 +159,7 @@ status = "implemented"
 title = "Trusted contacts"
 
 [[extra.features]]
-description = "A Rhai policy decides whether and for how long to escalate; before any effect a hold runs during which you can stop everything."
+description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
 id = "escalation-grace"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
@@ -74,6 +186,7 @@ now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "next cycle 1 opens"
+released = []
 scenario = "friend-confirms-contact"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
@@ -84,16 +197,20 @@ trace_digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4ea
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Friends are asked (simulated)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.steps]]

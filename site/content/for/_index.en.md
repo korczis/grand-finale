@@ -49,7 +49,7 @@ path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.items]]
-description = "Self-hosted check-in and escalation workflows: a Rust core, Rhai policies, WASM in the browser, and what happens when nodes disagree."
+description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"

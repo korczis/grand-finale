@@ -25,7 +25,7 @@ path = "docs/adr/0003-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0003-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -117,7 +117,7 @@ n = 7
 offset = "+7d2h"
 
 [[extra.applied]]
-description = "Swapping the Rhai policy changes behavior without recompiling Rust: escalation after the second missed cycle and every friend must agree."
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"

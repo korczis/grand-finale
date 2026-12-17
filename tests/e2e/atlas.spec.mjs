@@ -1,0 +1,148 @@
+// The connector atlas: every connector of the public inventory has a page in both languages,
+// reachable from its family's explorer; the explorer filters, compares and keeps its state in the
+// URL; the page is complete without JavaScript; a connector page shows the status the inventory
+// derived, leads into a simulation and back to its use cases; no built page carries anything
+// that looks like a live credential.
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASE, LIVE, PUBLIC, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
+
+const inventory = JSON.parse(siteText('data/connectors.json'));
+const all = inventory.connectors;
+const family = (f) => all.filter((c) => c.family === f);
+const DET = `${BASE}en/connectors/detection/`;
+const REL = `${BASE}en/connectors/release/`;
+
+test('the inventory is complete, public-safe and derived', () => {
+  expect(inventory.schema).toBe('grand-finale.connectors/v1');
+  expect(family('detection').length).toBeGreaterThanOrEqual(20);
+  expect(family('release').length).toBeGreaterThanOrEqual(35);
+  for (const c of all) {
+    expect(inventory.statuses).toContain(c.status);
+    if (c.family === 'release' && c.group === 'secrets') expect(c.visibility).not.toBe('public');
+    if (c.status === 'simulated') expect(c.simulated_by.length).toBeGreaterThan(0);
+  }
+  const urls = new Set(sitemapUrls());
+  for (const c of all) {
+    expect(urls.has(c.url.cs), c.url.cs).toBe(true);
+    expect(urls.has(c.url.en), c.url.en).toBe(true);
+  }
+});
+
+test('no built page carries a credential-shaped string', () => {
+  test.skip(LIVE, 'scans the local build');
+  const bad = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}\b|\bxox[bp]-[0-9A-Za-z-]{10,}/;
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(d, e.name);
+    return e.isDirectory() ? walk(p) : /\.(html|json|txt|xml)$/.test(e.name) ? [p] : [];
+  });
+  const hits = walk(PUBLIC).filter((f) => bad.test(fs.readFileSync(f, 'utf8')));
+  expect(hits).toEqual([]);
+});
+
+for (const [url, fam] of [[DET, 'detection'], [REL, 'release']]) {
+  test(`the ${fam} explorer lists every ${fam} connector`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator('[data-connector]')).toHaveCount(family(fam).length);
+    await expect(page.locator('[data-atlas-count]')).toHaveText(String(family(fam).length));
+    for (const c of family(fam)) {
+      await expect(page.locator(`[data-connector="${c.id}"] a`)).toHaveAttribute('href', c.url.en);
+    }
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+test('search, facets and reset filter the cards and live in the URL', async ({ page }) => {
+  await page.goto(DET);
+  const total = family('detection').length;
+  await page.locator('#atlas-q').fill('git');
+  await expect(page).toHaveURL(/\?q=git$/);
+  const shown = Number(await page.locator('[data-atlas-count]').textContent());
+  expect(shown).toBeGreaterThan(0);
+  expect(shown).toBeLessThan(total);
+  await expect(page.locator('[data-connector="git-signed-commit"]')).toBeVisible();
+  await page.locator('#atlas-q').fill('');
+  await page.locator('[data-facet="group"] input[value="crypto"]').check();
+  await expect(page).toHaveURL(/\?group=crypto$/);
+  const crypto = family('detection').filter((c) => c.group === 'crypto').length;
+  await expect(page.locator('[data-atlas-count]')).toHaveText(String(crypto));
+  await expect(page.locator('[data-group="people"]')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('[data-facet="group"] input[value="crypto"]')).toBeChecked();
+  await expect(page.locator('[data-atlas-count]')).toHaveText(String(crypto));
+  await page.locator('[data-facet="group"] input[value="crypto"]').uncheck();
+  await expect(page.locator('[data-atlas-count]')).toHaveText(String(total));
+  await page.locator('#atlas-q').fill('zzzz-nothing-matches');
+  await expect(page.locator('[data-atlas-none]')).toBeVisible();
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page.locator('[data-atlas-none]')).toBeHidden();
+  await expect(page.locator('[data-atlas-count]')).toHaveText(String(total));
+  await expect(page).toHaveURL(DET);
+});
+
+test('a use-case facet and a group link from the atlas root filter the release family', async ({ page }) => {
+  await page.goto(`${BASE}en/connectors/`);
+  await page.locator('[data-family="release"] a[href$="?group=secrets"]').click();
+  await expect(page).toHaveURL(/release\/\?group=secrets$/);
+  const secrets = family('release').filter((c) => c.group === 'secrets');
+  await expect(page.locator('[data-atlas-count]')).toHaveText(String(secrets.length));
+  await page.goto(`${REL}?use_case=archive-handover`);
+  const n = family('release').filter((c) => c.use_cases.includes('archive-handover')).length;
+  await expect(page.locator('[data-atlas-count]')).toHaveText(String(n));
+});
+
+test('comparison: two to four connectors side by side, kept in the URL', async ({ page }) => {
+  await page.goto(REL);
+  const ids = family('release').slice(0, 5).map((c) => c.id);
+  await expect(page.locator('[data-atlas-compare]')).toBeHidden();
+  await page.locator(`[data-compare="${ids[0]}"]`).check();
+  await expect(page.locator('[data-atlas-compare]')).toBeHidden();
+  await page.locator(`[data-compare="${ids[1]}"]`).check();
+  await expect(page.locator('[data-atlas-compare]')).toBeVisible();
+  await expect(page.locator('[data-atlas-compare] tr').first().locator('th[scope=col]')).toHaveCount(2);
+  for (const id of ids.slice(2)) await page.locator(`[data-compare="${id}"]`).check();
+  await expect(page).toHaveURL(new RegExp(`cmp=${ids.slice(1).join('%2C')}$`));
+  await expect(page.locator(`[data-compare="${ids[0]}"]`)).not.toBeChecked();
+  await page.locator(`[data-compare="${ids[4]}"]`).uncheck();
+  await page.reload();
+  await expect(page.locator('[data-atlas-compare] tr').first().locator('th[scope=col]')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Clear comparison' }).click();
+  await expect(page.locator('[data-atlas-compare]')).toBeHidden();
+  await expect(page).toHaveURL(REL);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the family page lists every card and hides the controls', async ({ page }) => {
+    await page.goto(DET);
+    await expect(page.locator('[data-connector]')).toHaveCount(family('detection').length);
+    await expect(page.locator('[data-atlas-filters]')).toBeHidden();
+    await expect(page.locator('[data-connector="git-signed-commit"]')).toBeVisible();
+  });
+});
+
+test('journey: home → detection → signed Git commit → use case → simulation', async ({ page }) => {
+  await page.goto(`${BASE}en/`);
+  await page.goto(`${BASE}en/connectors/`);
+  await page.locator('[data-family="detection"] h2 a').click();
+  await expect(page).toHaveURL(DET);
+  await page.locator('[data-connector="git-signed-commit"] a').click();
+  await expect(page.locator('h1')).toHaveText('Checking in with a signed Git commit');
+  const git = all.find((c) => c.id === 'git-signed-commit');
+  await expect(page.locator('header [data-status]')).toHaveAttribute('data-status', git.status);
+  await expect(page.locator('[data-engineers]')).not.toHaveAttribute('open', '');
+  await page.locator('#use-cases + ul a').first().click();
+  await expect(page.locator('#connectors-detection + ul')).toContainText('Signed Git commit');
+  await page.goBack();
+  await page.locator('[data-demo]').click();
+  await expect(page).toHaveURL(/\/en\/simulate\/[^/]+\/$/);
+  await page.locator('[data-run]').click();
+  await expect(page.locator('[data-match=true]')).toBeVisible();
+});
+
+test('a connector page switches language to its counterpart', async ({ page }) => {
+  const git = all.find((c) => c.id === 'git-signed-commit');
+  await page.goto(git.url.cs);
+  await page.locator('nav [data-lang-switch]').first().click();
+  await expect(page).toHaveURL(git.url.en);
+});

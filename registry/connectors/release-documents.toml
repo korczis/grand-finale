@@ -1,0 +1,633 @@
+# Release connectors, group "documents": what hands files, archives or access to them to named people.
+# Schema and checks: xtask/src/connectors.rs. The status is derived from the engine (simulated_by, adapter), never typed.
+
+[[connector]]
+id = "private-document-handover"
+family = "release"
+group = "documents"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "recovery-after-outage", "no-node-agreement"]
+audiences = ["digital-legacy", "family-friends", "journalists"]
+related = ["encrypted-archive", "sms-retrieval-notice", "email-message"]
+demo = "archive-handover"
+slug_cs = "predani-soukromych-dokumentu"
+slug_en = "private-document-handover"
+
+[connector.cs]
+name = "Předání soukromých dokumentů"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Ke každému určíš příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou, každému jen to, co je pro něj."
+who = "Lidé, které v plánu jmenuješ u konkrétních dokumentů: partner, dospělé dítě, právník, redaktor. Dostanou soubory nebo přístup k nim podle toho, jak předání nastavíš, a nic, co patří někomu jinému."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda nezávislých uzlů a ochranná lhůta bez odvolání. Neshoda uzlů znamená, že se nic nestane."
+threats = "Dokument předaný v nepravou chvíli nebo nepravému člověku nejde vrátit, proto mají dokumenty přísnější podmínky než prosté oznámení. Kopie závěti není závěť: právní platnost má originál podle práva tvé země. Zastaralá verze dokumentu může napáchat škodu, proto ji udržuj aktuální. Cizí osobní údaje v dokumentech (rodné číslo dítěte, údaje klientů) chraň stejně jako svoje."
+permissions = [
+  "Místo, kde dokumenty čekají šifrované a kam vidí jen hostitel plánu.",
+  "Pro každého příjemce cesta převzetí a ideálně jeho vlastní klíč.",
+  "Žádný dokument není nikde veřejně.",
+]
+configure = [
+  "Sepiš, které dokumenty patří kterému příjemci, a nahraj jejich aktuální verze.",
+  "U právních dokumentů napiš, kde je originál; plán předává kopii a informaci, ne právní úkon.",
+  "Zvol, jak se příjemce o dokumentech dozví: e-mail, SMS s oznámením o vyzvednutí, messenger.",
+  "Projdi si v simulaci celé předání a jednou i odvolání během ochranné lhůty.",
+]
+failure = "Když se předání nepovede, hostitel to zapíše a dokumenty dál čekají; nikomu jinému se nepředají. Když se uzly neshodnou, nestane se nic. Po výpadku sítě a obnově proběhne účinek nejvýš jednou, se stejným identifikátorem."
+timing = "Po předání má příjemce svou kopii a tu mu nikdo nevezme. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní, historii nepřepíše."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, seznam předaných dokumentů podle otisku a čas. Obsah dokumentů v deníku není."
+interacts = "Oznámení o předání obvykle nese e-mail nebo SMS. Pro citlivý materiál se hodí šifrovaný archiv; pro velké soubory časově omezený přístup k úložišti místo kopírování."
+demo = "Simulace předání archivu projde celou cestu: ověřené mlčení, shodu přátel, shodu uzlů, ochrannou lhůtu a simulované předání syntetického dokumentu redaktorovi a právníkovi, jednou, se stálým identifikátorem účinku."
+not_built = "Skutečné předání dokumentů neexistuje; simulace zapíše syntetický dokument do místní schránky odchozích účinků. Šifrované úložiště dokumentů a převzetí příjemcem nejsou postavené."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "dokumenty s jejich příjemci"]
+outputs = ["dokumenty u jmenovaných příjemců (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání dokumentů", "Záznam výsledku"]
+payload = [
+  "Kopie dokumentů určených konkrétnímu příjemci.",
+  "Průvodní pokyny: co dokument je, kde je originál a co s ním dělat.",
+]
+visibility_note = "Dokumenty vidí jen jmenovaní příjemci, každý jen své. Nic se nezveřejňuje."
+story_title = "Kde je závěť"
+story = "Tomáš sepsal závěť u notáře, ale jeho žena Jana neví, u kterého, ani kde leží pojistky na dům. Nahrál do plánu kopie a krátký pokyn, komu zavolat jako prvnímu. Jana dostane všechno, jeho bratr jen část o firmě. Když Tomáš po operaci dva týdny neodpovídá, plán požádá jeho přítele Ondru, ať ho zkusí zastihnout, a Ondra podepíše, že s ním v nemocnici mluvil. Nic se nepředá a Tomáš po návratu domů jen pokračuje v odpovědích na výzvy."
+
+[[connector.cs.faq]]
+q = "Nahrazuje předání kopie závěti skutečnou závěť?"
+a = "Ne. Plán předá kopii a informaci, kde je originál. Právní platnost má závěť podle práva tvé země, ne tento konektor."
+
+[[connector.cs.faq]]
+q = "Můžu dát jeden dokument více lidem?"
+a = "Ano. Každý jmenovaný příjemce dostane svou kopii. Ostatní dokumenty, které mu nepatří, nedostane."
+
+[connector.en]
+name = "Private document handover"
+title = "Handing your will, contracts and instructions to named people"
+description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
+what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. For each one you name its recipients. The plan hands them over only after every condition and the hold, each person getting only what is meant for them."
+who = "The people you name for specific documents: a partner, an adult child, a lawyer, an editor. They receive the files, or access to them, as you set it up, and nothing that belongs to someone else."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, agreement of independent nodes and a hold with no stand-down. If the nodes disagree, nothing happens."
+threats = "A document handed over at the wrong moment or to the wrong person cannot be taken back, so documents carry stricter conditions than a plain notice. A copy of a will is not a will: the original is what has legal force under your country's law. An outdated version can do harm, so keep it current. Other people's personal data in the documents (a child's ID number, clients' details) deserves the same care as yours."
+permissions = [
+  "A place where the documents wait encrypted, visible only to the plan's host.",
+  "For each recipient, a way to collect them and ideally their own key.",
+  "No document is public anywhere.",
+]
+configure = [
+  "List which documents belong to which recipient, and upload their current versions.",
+  "For legal documents, write where the original is; the plan hands over a copy and information, not a legal act.",
+  "Choose how each recipient learns about the documents: email, an SMS retrieval notice, a messenger.",
+  "Walk through the whole handover in the simulation, and once with a stand-down during the hold.",
+]
+failure = "When a handover fails, the host records it and the documents keep waiting; they are never handed to anyone else. When the nodes disagree, nothing happens. After a network outage heals, the effect runs at most once, under the same id."
+timing = "Once handed over, the recipient has their copy and nobody can take it away. The host records the effect and never runs it again. A stand-down after the handover is recorded as late and does not rewrite history."
+retention = "The effect log keeps the effect's id, the recipients, the handed-over documents by fingerprint and the time. The documents' content is not in the log."
+interacts = "The notice of a handover is usually an email or an SMS. Sensitive material suits an encrypted archive; large files suit time-limited storage access rather than copying."
+demo = "The archive handover simulation walks the whole path: verified silence, the friends' quorum, node agreement, the hold and a simulated handover of a synthetic document to an editor and a lawyer, once, under a stable effect id."
+not_built = "Real document handover does not exist; the simulation writes a synthetic document to a local outbox of effects. Encrypted document storage and the recipient's pickup are not built."
+inputs = ["the plan's decision that the effect may run", "the documents with their recipients"]
+outputs = ["the documents with the named recipients (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Document handover", "Outcome record"]
+payload = [
+  "Copies of the documents meant for one specific recipient.",
+  "Covering instructions: what each document is, where the original is and what to do with it.",
+]
+visibility_note = "Only the named recipients see the documents, each only their own. Nothing is published."
+story_title = "Where the will is"
+story = "Tomáš made his will with a notary, but his wife Jana does not know which one, nor where the house insurance is. He uploaded copies to the plan with a short note on whom to call first. Jana gets everything; his brother only the part about the business. When Tomáš does not answer for two weeks after an operation, the plan asks his friend Ondra to try to reach him, and Ondra signs that he spoke to him in hospital. Nothing is handed over, and back home Tomáš simply carries on answering the challenges."
+
+[[connector.en.faq]]
+q = "Does handing over a copy of my will replace the will itself?"
+a = "No. The plan hands over a copy and where the original is. The will has legal force under your country's law, not through this connector."
+
+[[connector.en.faq]]
+q = "Can one document go to several people?"
+a = "Yes. Each named recipient gets their own copy. They do not get the other documents that are not meant for them."
+
+[[connector]]
+id = "encrypted-archive"
+family = "release"
+group = "documents"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+adapter = "action.encrypted_bundle"
+sensitivity = "critical"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
+audiences = ["journalists", "whistleblowers", "conflict-zones"]
+related = ["private-document-handover", "secure-messenger-notice", "object-storage-delivery"]
+demo = "confidential-bundle"
+slug_cs = "sifrovany-archiv"
+slug_en = "encrypted-archive"
+
+[connector.cs]
+name = "Šifrovaný archiv"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
+what = "Materiál, který nesmí uniknout předčasně, třeba důkazy nebo zdroje, se zašifruje tak, aby ho otevřeli jen jmenovaní příjemci. Archiv může ležet u nich nebo na úložišti už dnes, protože bez klíče je k ničemu. Plán uvolní klíč, teprve až projde všemi podmínkami a ochrannou lhůtou. Tak to je navržené; postavené to zatím není."
+who = "Redaktor, právník nebo nezávislý správce, kterého jmenuješ. Každý potřebuje vlastní klíčový pár, který si vytvoří sám a jehož veřejnou část ti předá. Bez svého soukromého klíče archiv neotevře nikdo, ani ten, kdo ho drží."
+valid = "Uvolnění klíče spustí jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda nezávislých uzlů a ochranná lhůta bez odvolání. Podepsané odvolání během lhůty vyhraje. Zveřejnění archivu je jiný účinek s přísnějšími podmínkami; tento konektor nic nezveřejňuje."
+threats = "Kdo ukradne soukromý klíč příjemce a zároveň archiv, otevře ho; proto se klíč uvolňuje až po splnění podmínek a podle návrhu po částech, které drží různé uzly. Metadata prozradí víc, než se zdá: velikost archivu, kdy vznikl a komu patří. Pod nátlakem může někdo vynutit odvolání nebo naopak předání; plán proto počítá s nátlakem jako s hrozbou. Po otevření archivu příjemcem ho nejde vzít zpět."
+permissions = [
+  "Veřejné klíče příjemců zaregistrované v plánu.",
+  "Úložiště archivu, které vidí jen zašifrovaná data.",
+  "Podle návrhu části klíče u nezávislých uzlů; žádný uzel sám archiv neotevře.",
+]
+configure = [
+  "Domluv se s příjemci, ať si vytvoří vlastní klíče a předají ti jejich veřejné části.",
+  "Připrav materiál a zvaž, co z metadat (názvy souborů, data) z něj odstranit.",
+  "Nastav podmínky a ochrannou lhůtu přísněji než pro běžné dokumenty.",
+  "Projdi si v simulaci odvolání během ochranné lhůty, abys věděl, jak předání zastavit.",
+]
+failure = "Když se uzly neshodnou, klíč se neuvolní a nestane se nic. Když příjemce ztratí svůj soukromý klíč, archiv neotevře a nikdo mu nepomůže; proto je dobré mít dva příjemce. Výpadek úložiště předání odloží, neprozradí."
+timing = "Po uvolnění klíče může příjemce archiv otevřít kdykoli a nikdo mu to nevezme. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po uvolnění se zapíše jako pozdní."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk archivu a čas uvolnění. Obsah archivu ani klíče v deníku nejsou."
+interacts = "Oznámení, že archiv čeká, nese messenger, e-mail nebo SMS bez obsahu. Velký archiv může ležet na objektovém úložišti. Případné zveřejnění řeší konektory pro publikaci s vlastními, přísnějšími podmínkami."
+demo = "Simulace odvolání v ochranné lhůtě ukáže, že i při splněných podmínkách podepsané odvolání předání zastaví. Místo šifrovaného archivu se v této verzi simuluje syntetický dokument."
+not_built = "Šifrování archivu ani uvolňování klíče po částech postavené není; nosič šifrovaného balíku je v registru jen plánovaný. Simulace předává syntetický dokument bez šifrování. Do té doby sem nepatří skutečný citlivý materiál."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "archiv a veřejné klíče příjemců"]
+outputs = ["uvolněný klíč pro jmenované příjemce (v této verzi simulované předání dokumentu)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Uvolnění klíče", "Záznam výsledku"]
+payload = [
+  "Archiv zašifrovaný pro jmenované příjemce.",
+  "Klíč k jeho otevření, uvolněný až po splnění podmínek (návrh).",
+]
+visibility_note = "Otevřít ho mohou jen jmenovaní příjemci svým soukromým klíčem. Úložiště i uzly vidí jen šifrovaná data. Nic se nezveřejňuje."
+story_title = "Archiv, který nikdo neotevřel"
+story = "Lea dokumentuje porušování práv v regionu, kam se novináři těžko dostanou. Svůj materiál chce mít připravený pro redaktora a právníka, kdyby ji zadrželi. Oba si vytvořili vlastní klíče a archiv mají u sebe, ale bez uvolněného klíče je k ničemu. Když se Lea vrací přes hranici o dva dny později, lhůta už běží; podepíše odvolání z prvního hotelu s internetem. Archiv zůstane zavřený."
+
+[[connector.cs.faq]]
+q = "Je archiv opravdu šifrovaný?"
+a = "V této verzi ne. Šifrování a uvolnění klíče jsou návrh a simulace pracuje se syntetickým dokumentem. Skutečný citlivý materiál sem zatím nepatří."
+
+[[connector.cs.faq]]
+q = "Proč nestačí poslat archiv a heslo e-mailem?"
+a = "Protože heslo v e-mailu přečte každý, kdo se k e-mailu dostane, a pošle se, i když nemá. Tady by klíč měl jen příjemce a uvolnil by se až po splnění podmínek."
+
+[connector.en]
+name = "Encrypted archive"
+title = "An encrypted evidence archive for an editor or a lawyer"
+description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+what = "Material that must not leak early, such as evidence or sources, is encrypted so that only the named recipients can open it. The archive can sit with them or in storage today, because without the key it is useless. The plan releases the key only after every condition and the hold. That is the design; it is not built yet."
+who = "An editor, a lawyer or an independent custodian you name. Each needs their own key pair, which they create themselves and whose public half they give you. Without their private key nobody opens the archive, not even whoever holds it."
+valid = "Only the plan's decision under this effect's own rule releases the key: verified silence, the friends' quorum, agreement of independent nodes and a hold with no stand-down. A signed stand-down during the hold wins. Publishing the archive is a different effect with stricter conditions; this connector publishes nothing."
+threats = "Whoever steals a recipient's private key and the archive can open it; that is why the key is released only once the conditions hold and, by design, in shares held by different nodes. Metadata says more than it seems: the archive's size, when it was made and whom it is for. Under coercion someone may force a stand-down or a release; the plan treats coercion as a threat. Once a recipient has opened the archive, it cannot be taken back."
+permissions = [
+  "The recipients' public keys, registered in the plan.",
+  "Storage for the archive that sees only encrypted data.",
+  "By design, key shares held by independent nodes; no single node can open the archive.",
+]
+configure = [
+  "Ask the recipients to create their own keys and give you the public halves.",
+  "Prepare the material and consider which metadata (file names, dates) to strip from it.",
+  "Set the conditions and the hold more strictly than for ordinary documents.",
+  "Walk through a stand-down during the hold in the simulation, so you know how to stop it.",
+]
+failure = "When the nodes disagree, the key is not released and nothing happens. When a recipient loses their private key, they cannot open the archive and nobody can help, which is why two recipients are wise. A storage outage delays the handover; it does not expose anything."
+timing = "Once the key is released, the recipient can open the archive at any time and nobody can take that away. The host records the effect and never runs it again. A stand-down after the release is recorded as late."
+retention = "The effect log keeps the effect's id, the recipients, the archive's fingerprint and the time of release. Neither the archive's content nor any key is in the log."
+interacts = "The notice that an archive is waiting goes by messenger, email or SMS, without content. A large archive can sit in object storage. Any publication is a matter for the publication connectors, under their own stricter conditions."
+demo = "The stand-down during the hold simulation shows that even with every condition met, a signed stand-down stops the handover. In this release a synthetic document is simulated in place of an encrypted archive."
+not_built = "Neither the archive's encryption nor the key release in shares is built; the encrypted bundle carrier is only planned in the registry. The simulation hands over a synthetic, unencrypted document. Until then, real sensitive material does not belong here."
+inputs = ["the plan's decision that the effect may run", "the archive and the recipients' public keys"]
+outputs = ["the key released to the named recipients (in this release a simulated document handover)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Key release", "Outcome record"]
+payload = [
+  "An archive encrypted for the named recipients.",
+  "The key to open it, released only once the conditions hold (design).",
+]
+visibility_note = "Only the named recipients can open it, with their own private key. Storage and nodes see encrypted data only. Nothing is published."
+story_title = "The archive nobody opened"
+story = "Lea documents human rights abuses in a region journalists rarely reach. She wants her material ready for an editor and a lawyer in case she is detained. Both created their own keys and already hold the archive, but without the released key it is useless. When Lea crosses back over the border two days late, the hold is already running; she signs a stand-down from the first hotel with internet. The archive stays closed."
+
+[[connector.en.faq]]
+q = "Is the archive really encrypted?"
+a = "Not in this release. The encryption and the key release are a design, and the simulation uses a synthetic document. Real sensitive material does not belong here yet."
+
+[[connector.en.faq]]
+q = "Why not just email the archive and a password?"
+a = "Because anyone who gets into that email reads the password, and it goes out even when it should not. Here only the recipient would hold the key, and it would be released only once the conditions hold."
+
+[[connector]]
+id = "photo-video-delivery"
+family = "release"
+group = "documents"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
+audiences = ["digital-legacy", "family-friends"]
+related = ["personal-recording", "cloud-drive-delegation", "object-storage-delivery"]
+demo = "archive-handover"
+slug_cs = "predani-fotek-a-videi"
+slug_en = "photo-and-video-delivery"
+
+[connector.cs]
+name = "Předání fotek a videí"
+title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Ke každému výběru určíš příjemce. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i uzly a uplyne ochranná lhůta."
+who = "Rodina a přátelé, které jmenuješ u konkrétních alb. Dostanou kopii vybraných fotek a videí nebo časově omezený přístup k nim; nic dalšího z tvého úložiště neuvidí."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+threats = "Na fotkách a videích jsou i jiní lidé, často děti; předání jim může zasáhnout do soukromí, proto vybírej s rozmyslem. Fotky nesou skrytá data, třeba polohu, kde vznikly; zvaž jejich odstranění. Velké soubory se lákavě posílají přes veřejné odkazy, které může otevřít kdokoli; tady se předávají jen jmenovaným lidem. Předanou kopii nejde vzít zpět."
+permissions = [
+  "Místo, kde vybraná alba čekají šifrovaná, dostupné jen hostiteli plánu.",
+  "Pro každého příjemce cesta převzetí; u velkých souborů raději časově omezený přístup než kopie.",
+  "Žádné album není nikde veřejně.",
+]
+configure = [
+  "Vyber alba a videa a ke každému výběru urči příjemce.",
+  "Zvaž, jestli z fotek odstranit polohu a jiná skrytá data.",
+  "U velkých sbírek zvol předání přístupem k úložišti s omezenou platností.",
+  "Jednou za čas výběr aktualizuj; plán předá poslední verzi, kterou jsi schválil.",
+]
+failure = "Když se předání nepovede, hostitel to zapíše a výběr dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
+timing = "Po předání mají příjemci svou kopii natrvalo. Když jde o přístup s omezenou platností, musí si soubory stáhnout, dokud platí. Hostitel účinek zapíše a znovu ho nespustí."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, otisky předaných souborů a čas. Fotky ani videa v deníku nejsou."
+interacts = "K předání se hodí krátké oznámení e-mailem nebo SMS. Velké sbírky lépe předá delegace cloudového disku nebo přístup k objektovému úložišti. Hlasový nebo obrazový vzkaz je osobní nahrávka."
+demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu uzlů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."
+not_built = "Skutečné předání fotek a videí neexistuje; simulace předává syntetický dokument do místní schránky odchozích účinků. Výběr alb, odstranění skrytých dat ani přenos velkých souborů postavené nejsou."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybraná alba a videa s jejich příjemci"]
+outputs = ["fotky a videa u jmenovaných příjemců (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání alb", "Záznam výsledku"]
+payload = [
+  "Vybraná alba a videa pro konkrétního příjemce.",
+  "Volitelně krátký popis, co v nich je a odkud jsou.",
+]
+visibility_note = "Fotky a videa vidí jen jmenovaní příjemci, každý jen svůj výběr. Nic se nezveřejňuje."
+story_title = "Alba pro Marka"
+story = "Ondra fotí rodinu dvacet let a všechno má na jednom disku, ke kterému nikdo jiný nemá přístup. Pro syna Marka vybral alba z jeho dětství, pro sestru Evu fotky jejich rodičů. Polohu ze snímků odstranil, protože některé vznikly u nich doma. Plán zatím nic nepředal; Ondra jen každé Vánoce přidá do výběru nový rok."
+
+[[connector.cs.faq]]
+q = "Dostanou příjemci celé moje úložiště?"
+a = "Ne. Jen výběr, který jsi pro ně určil. Zbytek úložiště neuvidí."
+
+[[connector.cs.faq]]
+q = "Co když jsou fotky moc velké na poslání?"
+a = "Pak je lepší předat časově omezený přístup k úložišti než kopii. Příjemce si soubory stáhne, dokud přístup platí."
+
+[connector.en]
+name = "Photo and video delivery"
+title = "Family photos and videos for your people, when you no longer can"
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+what = "You choose the albums and videos that should stay with the people you love: the children growing up, a wedding, trips. For each selection you name its recipients. The plan hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed."
+who = "Family and friends you name for specific albums. They receive a copy of the chosen photos and videos, or time-limited access to them; they see nothing else in your storage."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
+threats = "Other people appear in photos and videos, often children; handing them over can touch their privacy, so choose with care. Photos carry hidden data, such as where they were taken; consider stripping it. Large files tempt people to use public links that anyone can open; here they go to named people only. A delivered copy cannot be taken back."
+permissions = [
+  "A place where the chosen albums wait encrypted, reachable only by the plan's host.",
+  "For each recipient, a way to collect them; for large files, time-limited access rather than a copy.",
+  "No album is public anywhere.",
+]
+configure = [
+  "Choose the albums and videos and name the recipients of each selection.",
+  "Consider stripping location and other hidden data from the photos.",
+  "For large collections, choose delivery through storage access with a limited lifetime.",
+  "Update the selection now and then; the plan hands over the latest version you approved.",
+]
+failure = "When a delivery fails, the host records it and the selection keeps waiting; it is never handed to anyone else. After a network outage heals, the effect runs at most once."
+timing = "Once delivered, the recipients keep their copy for good. When it is time-limited access, they need to download the files while it lasts. The host records the effect and never runs it again."
+retention = "The effect log keeps the effect's id, the recipients, the fingerprints of the delivered files and the time. No photos or videos are in the log."
+interacts = "A short email or SMS notice suits the delivery. Large collections are better handed over by cloud drive delegation or object storage access. A voice or video message is a personal recording."
+demo = "The archive handover simulation shows the path every photo delivery must take: verified silence, the friends' quorum, node agreement and the hold, then one simulated handover of a synthetic document."
+not_built = "Real delivery of photos and videos does not exist; the simulation hands a synthetic document to a local outbox of effects. Album selection, stripping hidden data and large file transfer are not built."
+inputs = ["the plan's decision that the effect may run", "the chosen albums and videos with their recipients"]
+outputs = ["photos and videos with the named recipients (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Album delivery", "Outcome record"]
+payload = [
+  "Chosen albums and videos for one specific recipient.",
+  "Optionally a short note on what is in them and where they come from.",
+]
+visibility_note = "Only the named recipients see the photos and videos, each only their own selection. Nothing is published."
+story_title = "Albums for Marek"
+story = "Ondra has photographed his family for twenty years and keeps everything on one drive nobody else can reach. For his son Marek he chose the albums of his childhood; for his sister Eva, photos of their parents. He stripped the location from the pictures, because some were taken at home. The plan has handed over nothing yet; every Christmas Ondra just adds another year to the selection."
+
+[[connector.en.faq]]
+q = "Will recipients get my whole storage?"
+a = "No. Only the selection you made for them. They see nothing else in your storage."
+
+[[connector.en.faq]]
+q = "What if the photos are too large to send?"
+a = "Then time-limited access to storage is better than a copy. The recipient downloads the files while the access lasts."
+
+[[connector]]
+id = "personal-recording"
+family = "release"
+group = "documents"
+role = "private-delivery"
+simulated_by = ["effect.simulated_release"]
+sensitivity = "high"
+visibility = "recipients"
+reversibility = "irreversible"
+idempotent = true
+use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+audiences = ["digital-legacy", "family-friends"]
+related = ["personal-letters", "photo-video-delivery", "sms-retrieval-notice"]
+demo = "archive-handover"
+slug_cs = "osobni-nahravka"
+slug_en = "personal-recording"
+
+[connector.cs]
+name = "Osobní nahrávka"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
+what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i uzly a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
+who = "Lidé, pro které vzkaz nahraješ: děti, partner, rodiče, přátelé. Každý dostane jen svou nahrávku. Dobré je, když o ní nejdřív dostanou oznámení, ne rovnou přehrávání."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+threats = "Nahrávka tvého hlasu a tváře je cenná i pro podvodníky: kdyby unikla, dá se zneužít k napodobení tvého hlasu. Proto čeká šifrovaná a předává se jen jmenovanému příjemci. Vzkaz, který dorazí nečekaně, může zasáhnout; proto nejdřív oznámení. Po předání ho nejde vzít zpět."
+permissions = [
+  "Místo, kde nahrávky čekají šifrované, dostupné jen hostiteli plánu.",
+  "Pro každého příjemce cesta převzetí a oznámení, že vzkaz čeká.",
+  "Žádná nahrávka není nikde veřejně.",
+]
+configure = [
+  "Nahraj vzkaz pro každého příjemce zvlášť, v klidu a třeba víckrát.",
+  "Zvol, jak se příjemce o vzkazu dozví a kde si ho vyzvedne.",
+  "Nastav podmínky a ochrannou lhůtu; klidně přísnější než pro praktické zprávy.",
+  "Starší nahrávky časem nahraď; plán předá poslední schválenou verzi.",
+]
+failure = "Když se předání nepovede, hostitel to zapíše a nahrávka dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
+timing = "Po předání má příjemce nahrávku natrvalo a pustí si ji, kdy chce. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk nahrávky a čas předání. Nahrávka sama v deníku není."
+interacts = "Patří k osobním dopisům a předání fotek. Oznámení, že vzkaz čeká, nese SMS, e-mail nebo messenger."
+demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu uzlů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."
+not_built = "Skutečné předání nahrávek neexistuje; simulace předává syntetický dokument do místní schránky odchozích účinků. Nahrávání, šifrované uložení ani přehrávač pro příjemce postavené nejsou."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "nahrávka a její příjemce"]
+outputs = ["nahrávka u příjemce (v této verzi simulovaně)", "záznam účinku v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání nahrávky", "Záznam výsledku"]
+payload = [
+  "Zvukový nebo video vzkaz pro jednoho příjemce.",
+  "Krátké oznámení předem, že vzkaz čeká.",
+]
+visibility_note = "Nahrávku slyší a vidí jen její příjemce. Nic se nezveřejňuje."
+story_title = "Ukolébavka"
+story = "Jana zpívá své malé dceři Lee každý večer stejnou ukolébavku. Nahrála ji na telefon spolu s pár větami, které by jí chtěla říct, až bude starší. Nahrávku dostane Janin muž, ne Lea přímo, a s oznámením předem, aby sám rozhodl, kdy ji dceři pustí. Plán nic nepředal a Jana nahrávku každé jaro nahraje znovu, protože Lea roste."
+
+[[connector.cs.faq]]
+q = "Může nahrávku slyšet někdo jiný než příjemce?"
+a = "Nemá. Čeká šifrovaná a předá se jen jmenovanému příjemci. V této verzi se však nic skutečného neukládá ani nepředává; simulace pracuje se syntetickým dokumentem."
+
+[[connector.cs.faq]]
+q = "Musí si ji příjemce pustit hned?"
+a = "Ne. Nejdřív dostane oznámení, že vzkaz čeká, a pustí si ho, až bude připravený."
+
+[connector.en]
+name = "Personal recording"
+title = "A voice or video message for your people, for later"
+description = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
+what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient first gets a notice that a message is waiting, and plays it when they choose."
+who = "The people you record for: children, a partner, parents, friends. Each gets only their own recording. It is better when they first get a notice about it, rather than playback straight away."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
+threats = "A recording of your voice and face is valuable to fraudsters too: if it leaked, it could be used to imitate your voice. That is why it waits encrypted and goes only to the named recipient. A message that arrives unexpectedly can hit hard, hence the notice first. Once delivered, it cannot be taken back."
+permissions = [
+  "A place where the recordings wait encrypted, reachable only by the plan's host.",
+  "For each recipient, a way to collect it and a notice that it is waiting.",
+  "No recording is public anywhere.",
+]
+configure = [
+  "Record a message for each recipient separately, calmly, as many takes as you like.",
+  "Choose how the recipient learns about the message and where they collect it.",
+  "Set the conditions and the hold; stricter than for practical messages if you like.",
+  "Replace older recordings over time; the plan hands over the latest approved version.",
+]
+failure = "When a delivery fails, the host records it and the recording keeps waiting; it is never handed to anyone else. After a network outage heals, the effect runs at most once."
+timing = "Once delivered, the recipient keeps the recording for good and plays it whenever they want. The host records the effect and never runs it again. A stand-down after delivery is recorded as late."
+retention = "The effect log keeps the effect's id, the recipient, the recording's fingerprint and the time of delivery. The recording itself is not in the log."
+interacts = "Belongs with personal letters and photo delivery. The notice that a message is waiting goes by SMS, email or messenger."
+demo = "The archive handover simulation shows the whole path: verified silence, the friends' quorum, node agreement, the hold and one simulated handover. A synthetic document stands in for the recording."
+not_built = "Real delivery of recordings does not exist; the simulation hands a synthetic document to a local outbox of effects. Recording, encrypted storage and a player for the recipient are not built."
+inputs = ["the plan's decision that the effect may run", "a recording and its recipient"]
+outputs = ["the recording with its recipient (simulated in this release)", "an effect entry in the log"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Recording delivery", "Outcome record"]
+payload = [
+  "A voice or video message for one recipient.",
+  "A short notice beforehand that the message is waiting.",
+]
+visibility_note = "Only its recipient hears and sees the recording. Nothing is published."
+story_title = "A lullaby"
+story = "Every evening Jana sings the same lullaby to her small daughter Lea. She recorded it on her phone, together with a few sentences she would want to tell her when she is older. The recording goes to Jana's husband, not to Lea directly, with a notice first, so he decides when to play it for their daughter. The plan has handed over nothing, and Jana records it again every spring, because Lea keeps growing."
+
+[[connector.en.faq]]
+q = "Can anyone other than the recipient hear it?"
+a = "They should not. It waits encrypted and goes only to the named recipient. In this release, though, nothing real is stored or delivered; the simulation uses a synthetic document."
+
+[[connector.en.faq]]
+q = "Does the recipient have to play it straight away?"
+a = "No. They first get a notice that a message is waiting, and play it when they are ready."
+
+[[connector]]
+id = "cloud-drive-delegation"
+family = "release"
+group = "documents"
+role = "delegation"
+simulated_by = []
+sensitivity = "high"
+visibility = "restricted"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+audiences = ["digital-legacy", "family-friends", "self-hosters"]
+related = ["object-storage-delivery", "photo-video-delivery", "private-document-handover"]
+demo = "archive-handover"
+slug_cs = "delegace-cloudoveho-disku"
+slug_en = "cloud-drive-delegation"
+
+[connector.cs]
+name = "Delegace cloudového disku"
+title = "Přístup blízkých ke složce na cloudovém disku"
+description = "Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh."
+what = "Místo kopírování souborů plán udělí jmenovaným lidem přístup k vybrané složce na tvém cloudovém disku: jen ke čtení, s omezenou platností a s možností ho odvolat. Jestli tvůj disk má vlastní funkci pro neaktivní účet nebo nouzový přístup, použij radši ji; je to cesta, kterou služba sama podporuje."
+who = "Lidé, které jmenuješ: partner, dítě, kolega. Dostanou pozvánku ke sdílené složce na svůj vlastní účet u téže služby a uvidí jen ji, ne zbytek tvého disku ani tvůj účet."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání. Opatrnější plán může přístup udělit až po druhém zmeškaném cyklu."
+threats = "Kdo dostane přístup, může si soubory stáhnout; odvolání zastaví další přístup, ale stažené kopie nevrátí. Sdílení odkazem, který otevře kdokoli, sem nepatří; jen pozvánka na jmenovaný účet. Přístup k celému tvému účtu nebo tvé heslo se nepředávají nikdy. Pověření, kterým plán sdílení zakládá, musí mít co nejmenší oprávnění."
+permissions = [
+  "Pověření s právem sdílet jen vybranou složku, ne spravovat celý účet.",
+  "Účty příjemců u téže služby, zapsané v plánu.",
+  "Žádné tvé heslo ani přístup k celému účtu.",
+]
+configure = [
+  "Zjisti, jestli tvůj disk nabízí vlastní funkci pro neaktivní účet nebo nouzový přístup, a pokud ano, nastav nejdřív ji.",
+  "Vytvoř složku jen s tím, co mají příjemci vidět.",
+  "Zapiš do plánu účty příjemců, právo jen ke čtení a dobu platnosti přístupu.",
+  "Rozhodni, kdo smí přístup odvolat, kdyby se ukázalo, že jsi v pořádku.",
+]
+failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše a plán může použít záložní předání. Neshoda uzlů znamená, že se nic nesdílí."
+timing = "Přístup platí po dobu, kterou nastavíš, a pak sám skončí. Kdykoli předtím ho můžeš odvolat ty nebo osoba, které to plán svěří; co si příjemce mezitím stáhl, mu zůstane."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, složku, dobu platnosti a případné odvolání. Obsah složky v deníku není."
+interacts = "Hodí se pro velké sbírky fotek a dokumentů, kde je kopírování zbytečné. Oznámení o přístupu nese e-mail nebo SMS. Pro úložiště, které nemá uživatelské účty, je tu objektové úložiště s časově omezenými odkazy."
+demo = "Simulace předání archivu ukáže řetězec podmínek, který by musel splnit i tento účinek. Udělení přístupu ke složce sama nesimuluje: simuluje předání syntetického dokumentu."
+not_built = "Napojení na cloudové disky neexistuje a engine zatím nemá účinek pro udělení ani odvolání přístupu, proto je konektor jen návrh. Funkce služeb pro neaktivní účty se nastavují přímo u služby, ne přes plán."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "složka, účty příjemců, právo a doba platnosti"]
+outputs = ["pozvánka ke složce pro jmenované příjemce (návrh)", "záznam udělení a případného odvolání v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Udělení přístupu", "Záznam výsledku"]
+payload = [
+  "Přístup jen ke čtení k jedné vybrané složce.",
+  "Doba platnosti, po které přístup sám skončí.",
+]
+visibility_note = "Složku vidí jen pozvaní příjemci a služba, která disk provozuje. Není veřejná a přístup lze odvolat."
+story_title = "Složka Domácnost"
+story = "Marek má na cloudovém disku složku Domácnost: smlouvy na energie, návody ke kotli a kontakt na instalatéra. Jeho partnerka Lea vlastní účet u stejné služby, ale do složky zatím nevidí. Plán jí v případě potřeby udělí přístup jen ke čtení na tři měsíce. Když se ukáže, že Marek je jen bez signálu na horách, Lea přístup odvolá a Marek si ho po návratu ani nemusí hlídat."
+
+[[connector.cs.faq]]
+q = "Dostane příjemce přístup k celému mému disku?"
+a = "Ne. Jen k jedné složce, jen ke čtení a jen na dobu, kterou nastavíš. Tvůj účet ani heslo se nepředávají."
+
+[[connector.cs.faq]]
+q = "Když přístup odvolám, zmizí příjemci i stažené soubory?"
+a = "Ne. Odvolání zastaví další přístup, ale co si příjemce stáhl, mu zůstane. Proto do složky dej jen to, co mu chceš svěřit."
+
+[connector.en]
+name = "Cloud drive delegation"
+title = "Giving your people access to a cloud drive folder"
+description = "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
+what = "Instead of copying files, the plan grants named people access to a chosen folder on your cloud drive: read-only, with a limited lifetime and revocable. If your drive has its own inactive-account or emergency access feature, prefer it; that is the path the service itself supports."
+who = "The people you name: a partner, a child, a colleague. They get an invitation to the shared folder on their own account with the same service and see only that folder, not the rest of your drive or your account."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down. A more cautious plan can grant access only after a second missed cycle."
+threats = "Whoever gets access can download the files; revoking stops further access but does not recall downloaded copies. A link anyone can open does not belong here; only an invitation to a named account does. Access to your whole account, or your password, is never handed over. The credential the plan uses to share must have the narrowest rights possible."
+permissions = [
+  "A credential allowed to share the chosen folder only, not to manage the whole account.",
+  "The recipients' accounts with the same service, listed in the plan.",
+  "None of your passwords and no access to your whole account.",
+]
+configure = [
+  "Check whether your drive offers its own inactive-account or emergency access feature, and if so, set that up first.",
+  "Create a folder holding only what the recipients should see.",
+  "Record the recipients' accounts, read-only rights and the access lifetime in the plan.",
+  "Decide who may revoke the access if it turns out you are fine.",
+]
+failure = "When the service refuses to share, for instance because a recipient has no account, the host records it and the plan can use a fallback handover. If the nodes disagree, nothing is shared."
+timing = "Access lasts as long as you set and then ends by itself. Before that, you or a person the plan entrusts can revoke it at any time; whatever the recipient downloaded meanwhile stays with them."
+retention = "The effect log keeps the effect's id, the recipients, the folder, the lifetime and any revocation. The folder's content is not in the log."
+interacts = "Suits large collections of photos and documents, where copying is pointless. The notice of access goes by email or SMS. For storage without user accounts there is object storage with time-limited links."
+demo = "The archive handover simulation shows the chain of conditions this effect would also have to pass. It does not simulate granting folder access itself: it simulates handing over a synthetic document."
+not_built = "No cloud drive integration exists, and the engine has no effect yet for granting or revoking access, so this connector is a proposal. A service's inactive-account features are set up with the service directly, not through the plan."
+inputs = ["the plan's decision that the effect may run", "the folder, the recipients' accounts, the rights and the lifetime"]
+outputs = ["a folder invitation for the named recipients (proposal)", "a log entry for the grant and any revocation"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Access grant", "Outcome record"]
+payload = [
+  "Read-only access to one chosen folder.",
+  "A lifetime after which the access ends by itself.",
+]
+visibility_note = "Only the invited recipients and the service running the drive see the folder. It is not public, and the access can be revoked."
+story_title = "The Household folder"
+story = "Marek keeps a Household folder on his cloud drive: energy contracts, boiler manuals and the plumber's number. His partner Lea has her own account with the same service but cannot see the folder yet. If needed, the plan grants her read-only access for three months. When it turns out Marek is only without signal in the mountains, Lea revokes the access, and back home Marek has nothing to tidy up."
+
+[[connector.en.faq]]
+q = "Does the recipient get access to my whole drive?"
+a = "No. To one folder only, read-only, and only for the time you set. Your account and password are never handed over."
+
+[[connector.en.faq]]
+q = "If I revoke access, do downloaded files disappear too?"
+a = "No. Revoking stops further access, but whatever the recipient downloaded stays with them. So put only what you want to entrust to them in the folder."
+
+[[connector]]
+id = "object-storage-delivery"
+family = "release"
+group = "documents"
+role = "controlled-access"
+simulated_by = []
+sensitivity = "high"
+visibility = "restricted"
+reversibility = "revocable"
+idempotent = true
+use_cases = ["archive-handover", "no-node-agreement", "recovery-after-outage"]
+audiences = ["self-hosters", "journalists", "digital-legacy"]
+related = ["cloud-drive-delegation", "encrypted-archive", "photo-video-delivery"]
+demo = "archive-handover"
+slug_cs = "pristup-k-objektovemu-ulozisti"
+slug_en = "object-storage-delivery"
+
+[connector.cs]
+name = "Přístup k objektovému úložišti"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
+what = "Soubory zůstanou tam, kde jsou: v tvém úložišti kompatibilním s S3. Plán jmenovaným lidem vydá podepsané odkazy k vybraným souborům, které platí jen omezenou dobu a pak přestanou fungovat. Nic se nekopíruje a úložiště zůstává tvoje."
+who = "Lidé, které jmenuješ, často technicky zdatnější: kolega, který převezme zálohy, nebo redaktor, který si stáhne velký archiv. Dostanou odkaz, který otevřou v prohlížeči, a stáhnou soubor, dokud odkaz platí. Žádný účet u úložiště nepotřebují."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+threats = "Podepsaný odkaz otevře každý, kdo ho má, dokud platí; proto se posílá jen jmenovaným lidem, s krátkou platností a nejlépe k souborům, které jsou samy šifrované. Jednotlivý odkaz nejde před vypršením zrušit; zastavit ho jde jen zneplatněním klíče, kterým byl podepsán, nebo odstraněním souboru. Klíč, kterým plán odkazy podepisuje, smí jen číst vybrané soubory. Stažené kopie nikdo nevrátí."
+permissions = [
+  "Přístupový klíč s právem jen číst vybrané soubory, uložený jen u hostitele plánu.",
+  "Žádné právo zapisovat, mazat ani spravovat úložiště.",
+  "Příjemci žádný účet ani klíč nepotřebují.",
+]
+configure = [
+  "Vyber soubory, nejlépe předem zašifrované pro jejich příjemce.",
+  "Vytvoř přístupový klíč jen pro čtení těchto souborů a ulož ho na hostitele plánu.",
+  "Zvol dobu platnosti odkazů; čím kratší, tím menší riziko, ale příjemce musí stihnout stahovat.",
+  "Rozhodni, jak se příjemci odkazy dozví; ideálně kanálem, který nevidí nikdo třetí.",
+]
+failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán může podle svého pravidla vydat nový. Neshoda uzlů znamená, že se žádný odkaz nevydá."
+timing = "Odkaz po nastavené době sám přestane fungovat. Dřív ho zastavíš jen zneplatněním podpisového klíče nebo odstraněním souboru. Hostitel účinek zapíše a stejný odkaz znovu nevydá."
+retention = "Deník účinků uchová identifikátor účinku, příjemce, otisky souborů, dobu platnosti a případné zneplatnění. Samotné odkazy ani obsah souborů v deníku nejsou."
+interacts = "Velký šifrovaný archiv může ležet právě tady a klíč k němu se předá jinou cestou. Oznámení s odkazem nese e-mail nebo messenger. Pro lidi s účtem u cloudového disku se hodí spíš delegace složky."
+demo = "Simulace předání archivu ukáže řetězec podmínek, který by musel splnit i tento účinek. Vydání podepsaného odkazu sama nesimuluje: simuluje předání syntetického dokumentu."
+not_built = "Napojení na úložiště kompatibilní s S3 neexistuje a engine zatím nemá účinek pro vydání ani zneplatnění přístupu, proto je konektor jen návrh."
+inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybrané soubory, příjemci a doba platnosti"]
+outputs = ["podepsané odkazy s omezenou platností pro jmenované příjemce (návrh)", "záznam vydání a případného zneplatnění v deníku"]
+pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Vydání odkazů", "Záznam výsledku"]
+payload = [
+  "Podepsaný odkaz ke každému vybranému souboru.",
+  "Doba, po které odkaz sám přestane platit.",
+]
+visibility_note = "Odkaz otevře každý, kdo ho má, dokud platí; posílá se proto jen jmenovaným lidem. Úložiště není veřejné."
+story_title = "Zálohy pro Evu"
+story = "Ondra provozuje pro pár přátel vlastní poštovní server a jeho šifrované zálohy leží v úložišti kompatibilním s S3. Kdyby vypadl, má je převzít Eva, která server umí obnovit. Plán jí v tu chvíli vydá odkazy platné sedm dní a klíč k záloze dostane zvlášť. Eva by tak měla týden na stažení a nic by se nekopírovalo předem. Ondra si to jednou za rok vyzkouší v simulaci."
+
+[[connector.cs.faq]]
+q = "Můžu vydaný odkaz zrušit dřív, než vyprší?"
+a = "Jednotlivý odkaz ne. Zastavíš ho jen zneplatněním klíče, kterým byl podepsán, nebo odstraněním souboru. Proto zvol krátkou platnost."
+
+[[connector.cs.faq]]
+q = "Potřebuje příjemce účet u úložiště?"
+a = "Ne. Odkaz otevře v běžném prohlížeči. Právě proto ho nesmí dostat nikdo jiný."
+
+[connector.en]
+name = "Object storage access"
+title = "Time-limited links to files in S3-compatible storage"
+description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
+what = "The files stay where they are: in your S3-compatible storage. The plan issues the named people signed links to chosen files that work only for a limited time and then stop. Nothing is copied, and the storage stays yours."
+who = "The people you name, often more technical ones: a colleague taking over backups, or an editor downloading a large archive. They get a link they open in a browser and download the file while it is valid. They need no storage account."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
+threats = "A signed link opens for anyone who has it, as long as it is valid; so it goes only to named people, with a short lifetime and ideally to files that are themselves encrypted. A single link cannot be cancelled before it expires; it can only be stopped by disabling the key that signed it or removing the file. The key the plan signs links with may only read the chosen files. Downloaded copies cannot be recalled."
+permissions = [
+  "An access key allowed only to read the chosen files, kept on the plan's host only.",
+  "No right to write, delete or manage the storage.",
+  "Recipients need no account and no key.",
+]
+configure = [
+  "Choose the files, ideally encrypted beforehand for their recipients.",
+  "Create an access key that can only read those files and keep it on the plan's host.",
+  "Choose the links' lifetime; shorter is safer, but the recipient must have time to download.",
+  "Decide how recipients learn the links; ideally on a channel no third party sees.",
+]
+failure = "When the storage is down or a file is missing, the host records it and issues no link. When a link expires before the recipient opens it, the plan may issue a new one under its own rule. If the nodes disagree, no link is issued."
+timing = "A link stops working by itself after the set time. You can stop it earlier only by disabling the signing key or removing the file. The host records the effect and never issues the same link again."
+retention = "The effect log keeps the effect's id, the recipients, the files' fingerprints, the lifetime and any disabling. Neither the links nor the files' content are in the log."
+interacts = "A large encrypted archive can live here, with its key handed over another way. The notice carrying the link goes by email or messenger. For people with an account on a cloud drive, folder delegation fits better."
+demo = "The archive handover simulation shows the chain of conditions this effect would also have to pass. It does not simulate issuing a signed link itself: it simulates handing over a synthetic document."
+not_built = "No integration with S3-compatible storage exists, and the engine has no effect yet for issuing or disabling access, so this connector is a proposal."
+inputs = ["the plan's decision that the effect may run", "the chosen files, the recipients and the lifetime"]
+outputs = ["signed, time-limited links for the named recipients (proposal)", "a log entry for issuing and any disabling"]
+pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Link issue", "Outcome record"]
+payload = [
+  "A signed link to each chosen file.",
+  "A lifetime after which the link stops working by itself.",
+]
+visibility_note = "Anyone holding a link can open it while it is valid, so it goes only to named people. The storage is not public."
+story_title = "Backups for Eva"
+story = "Ondra runs his own mail server for a few friends, and its encrypted backups sit in S3-compatible storage. If he dropped out, Eva, who knows how to restore the server, should take over. At that moment the plan would issue her links valid for seven days, and she would get the backup key separately. Eva would have a week to download, and nothing would be copied in advance. Once a year Ondra rehearses it in the simulation."
+
+[[connector.en.faq]]
+q = "Can I cancel an issued link before it expires?"
+a = "Not a single link. You stop it only by disabling the key that signed it or by removing the file. That is why a short lifetime is the better choice."
+
+[[connector.en.faq]]
+q = "Does the recipient need a storage account?"
+a = "No. They open the link in an ordinary browser. That is exactly why nobody else may get it."

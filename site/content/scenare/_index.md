@@ -19,7 +19,7 @@ label = "Domů"
 path = ""
 
 [[extra.items]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 path = "scenare/predani-digitalniho-archivu/"
 state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
@@ -82,7 +82,7 @@ state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 title = "Aktivita není potvrzení"
 
 [[extra.items]]
-description = "Výměna Rhai politiky změní chování bez překladu Rustu: eskalace až po druhém zmeškaném cyklu a shoda všech přátel."
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 path = "scenare/opatrna-politika/"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"

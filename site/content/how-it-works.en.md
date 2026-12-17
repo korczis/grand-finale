@@ -41,7 +41,7 @@ text = "Waits for deliberate confirmation; silence counts only with channel heal
 [[extra.node_kinds]]
 kind = "branch"
 outcomes = ["unknown"]
-text = "A Rhai policy picks one declared route; any failure is unknown."
+text = "Your rule picks one of the routes set in advance; any failure means unknown."
 
 [[extra.node_kinds]]
 kind = "attestation"
@@ -135,24 +135,40 @@ trace_digest = "sha256:52b226d0b56466db1291bc2dff8389ae260972b54241f36114d8e463f
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Friends are asked (simulated)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.sim.intents]]
 at = "2027-01-15T10:00:00Z"
 effect_id = "fx-49137fa79de930ac"
 kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
 offset = "+11d1h"
 reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.sim.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
 
 [[extra.timeline]]

@@ -25,7 +25,7 @@ path = "docs/adr/0002-plan-model-and-authorization.md"
 url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0002-plan-model-and-authorization.md"
 
 [[extra.applied]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -56,7 +56,7 @@ path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: a Rust core, Rhai policies, WASM in the browser, and what happens when nodes disagree."
+description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -78,7 +78,7 @@ status = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.features]]
-description = "Nodes and edges, field forms, validation, save, export, import and simulation, all over the same core in WASM."
+description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
 id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
@@ -123,7 +123,7 @@ path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.use_cases]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

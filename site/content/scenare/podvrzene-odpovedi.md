@@ -38,6 +38,170 @@ image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
+[[extra.connectors_detection]]
+description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "email-check-in"
+path = "konektory/detekce/potvrzeni-e-mailem/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení e-mailem"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "sms-check-in"
+path = "konektory/detekce/potvrzeni-sms/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení přes SMS"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "telegram-bot"
+path = "konektory/detekce/telegram-bot/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Telegram bot"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "matrix-check-in"
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Potvrzení přes Matrix"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "git-signed-commit"
+path = "konektory/detekce/podepsany-git-commit/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Podepsaný Git commit"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "passkey-webauthn"
+path = "konektory/detekce/pristupovy-klic/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Přístupový klíč (passkey)"
+use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "pgp-signed-challenge"
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Výzva podepsaná PGP"
+use_cases = ["forged-replies", "regular-check-in", "late-reply"]
+
+[[extra.connectors_detection]]
+description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "blockchain-signed-message"
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Podepsaná zpráva na blockchainu"
+use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
+
+[[extra.connectors_detection]]
+description = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
+family = "detection"
+group = "crypto"
+group_label = "Kryptografické potvrzení"
+id = "signed-webhook"
+path = "konektory/detekce/podepsany-webhook/"
+role = "authenticator"
+role_label = "ověření identity"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Podepsaný webhook"
+use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
+
+[[extra.connectors_release]]
+description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
+family = "release"
+group = "secrets"
+group_label = "Klíče a přístupy"
+id = "crypto-key-handover"
+path = "konektory/predani/predani-kryptografickych-klicu/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "private-delivery"
+role_label = "soukromé doručení"
+sensitivity = "critical"
+sensitivity_label = "kritická citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Předání kryptografických klíčů"
+use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -47,7 +211,7 @@ label = "Scénáře"
 path = "scenare/"
 
 [[extra.features]]
-description = "Každý důkaz se ověří proti připnutému otisku plánu, cyklu, výzvě a klíči; aktivita a skenery nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -74,6 +238,7 @@ now = "2027-01-30T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "Uncertain observation: wait for the principal or a new authorized revision"
+released = []
 scenario = "forged-and-replayed"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
@@ -84,24 +249,30 @@ trace_digest = "sha256:3e4538d52f467874e74d292760612a4a47ba3cb3476f4ca33a8a08838
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-18T09:00:00Z"
 effect_id = "fx-1ff5b9b12319052e"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+14d"
 reason = "fresh challenge for cycle 1 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-25T09:00:00Z"
 effect_id = "fx-a0795edfdb4f2e8e"
 kind = "simulated_escalation_notice"
+kind_label = "Dotaz na přátele (simulovaně)"
 offset = "+21d"
 reason = "escalation to 3 registered friend(s) until 2027-01-28T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.steps]]

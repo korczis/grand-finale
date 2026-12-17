@@ -31,6 +31,118 @@ image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
+[[extra.connectors_detection]]
+description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
+family = "detection"
+group = "people"
+group_label = "Lidé a důkazy"
+id = "trusted-friend-attestation"
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+role = "attestation"
+role_label = "svědectví člověka"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení od důvěryhodných přátel"
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+
+[[extra.connectors_detection]]
+description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
+family = "detection"
+group = "people"
+group_label = "Lidé a důkazy"
+id = "emergency-contact"
+path = "konektory/detekce/nouzovy-kontakt/"
+role = "attestation"
+role_label = "svědectví člověka"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Nouzový kontakt z rodiny"
+use_cases = ["friend-confirmation", "cautious-policy"]
+
+[[extra.connectors_release]]
+description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
+family = "release"
+group = "continuity"
+group_label = "Kontinuita a provoz"
+id = "team-escalation"
+path = "konektory/predani/upozorneni-tymu/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "notification"
+role_label = "upozornění"
+sensitivity = "medium"
+sensitivity_label = "střední citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Upozornění týmu"
+use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+visibility = "restricted"
+visibility_label = "omezený okruh"
+
+[[extra.connectors_release]]
+description = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
+family = "release"
+group = "messages"
+group_label = "Zprávy a upozornění"
+id = "emergency-escalation"
+path = "konektory/predani/nouzova-eskalace/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "notification"
+role_label = "upozornění"
+sensitivity = "high"
+sensitivity_label = "vysoká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Nouzová eskalace"
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
+[[extra.connectors_release]]
+description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
+family = "release"
+group = "secrets"
+group_label = "Klíče a přístupy"
+id = "recovery-codes"
+path = "konektory/predani/kody-pro-obnovu/"
+reversibility = "revocable"
+reversibility_label = "odvolatelné"
+role = "private-delivery"
+role_label = "soukromé doručení"
+sensitivity = "critical"
+sensitivity_label = "kritická citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Kódy pro obnovu"
+use_cases = ["archive-handover", "confidential-bundle", "friend-confirmation"]
+visibility = "recipients"
+visibility_label = "jen příjemci"
+
+[[extra.connectors_release]]
+description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
+family = "release"
+group = "secrets"
+group_label = "Klíče a přístupy"
+id = "password-manager-emergency-access"
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+reversibility = "revocable"
+reversibility_label = "odvolatelné"
+role = "delegation"
+role_label = "delegování"
+sensitivity = "critical"
+sensitivity_label = "kritická citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Nouzový přístup ke správci hesel"
+use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
+visibility = "restricted"
+visibility_label = "omezený okruh"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -47,7 +159,7 @@ status = "implemented"
 title = "Důvěryhodné kontakty"
 
 [[extra.features]]
-description = "Rhai politika rozhodne, zda a jak dlouho eskalovat; před každým účinkem běží ochranná lhůta, během níž můžeš vše zastavit."
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
@@ -74,6 +186,7 @@ now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "next cycle 1 opens"
+released = []
 scenario = "friend-confirms-contact"
 state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
@@ -84,16 +197,20 @@ trace_digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4ea
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "Výzva k potvrzení (simulovaně)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["ty"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Dotaz na přátele (simulovaně)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.steps]]

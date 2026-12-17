@@ -31,7 +31,7 @@ label = "Domů"
 path = ""
 
 [[extra.crumbs]]
-label = "Architektura"
+label = "Mechanismy a principy"
 path = "architektura/"
 
 [[extra.sources]]
