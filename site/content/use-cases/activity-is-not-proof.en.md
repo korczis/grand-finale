@@ -46,6 +46,46 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.guide]]
+key = "academy"
+title = "Academy"
+
+[[extra.guide.items]]
+description = "Silence can mean a flat battery, a mail outage or a holiday. So the plan counts silence only when it knows the challenge could really have reached you."
+id = "absence-of-evidence"
+path = "en/academy/absence-of-evidence/"
+title = "When the answer is missing, you do not know why yet"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan refuses an answer, attestation or acknowledgment, it says why: an old cycle, another challenge, a bad signature, or mere activity."
+id = "refusal-explained"
+path = "en/feedback/refusal-explained/"
+title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Being online, reading mail or pushing a commit is recorded, but the plan never takes it as an answer. An automated link fetch is rejected outright."
+id = "activity-ignored"
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
 id = "activity-is-not-confirmation"

@@ -1,0 +1,781 @@
+# The academy: short lessons on the principles behind Grand Finale, each with why it matters and
+# what follows from it. Schema and checks: xtask/src/catalog.rs.
+
+[kind]
+key = "academy"
+covers = ["rules", "features"]
+order = 10
+icon = "M12 4 2 9l10 5 10-5-10-5Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"
+
+[kind.cs]
+name = "Akademie"
+singular = "Lekce"
+slug = "akademie"
+description = "Krátké lekce o principech, na kterých Grand Finale stojí: proč mlčení není důkaz, proč rozhoduje shoda a proč tvé odvolání vždy vyhrává."
+lead = "Každá lekce vysvětlí jeden princip na příkladu, řekne, proč na něm záleží, a co z něj plyne pro tvůj plán."
+
+[kind.en]
+name = "Academy"
+singular = "Lesson"
+slug = "academy"
+description = "Short lessons on the principles behind Grand Finale: why silence is not proof, why agreement decides, and why your stand-down always wins."
+lead = "Each lesson explains one principle with an example, says why it matters, and what follows from it for your plan."
+
+[[entry]]
+id = "absence-of-evidence"
+slug_cs = "chybejici-dukaz"
+slug_en = "absence-of-evidence"
+
+[entry.links]
+academy = ["unknown-pauses", "missed-is-not-dead"]
+rules = ["unknown-is-not-silence", "activity-is-not-confirmation"]
+features = ["evidence-verification"]
+use_cases = ["contact-outage", "activity-not-proof"]
+activity = ["channel-health-recorded", "window-closed"]
+feedback = ["unknown-state"]
+trace = ["window.elapsed_healthy", "window.unknown_observation"]
+
+[entry.cs]
+title = "Když odpověď chybí, ještě nevíš proč"
+description = "Ticho může znamenat vybitý telefon, výpadek pošty nebo dovolenou. Plán proto mlčení počítá, jen když ví, že výzva k tobě opravdu mohla dorazit."
+lead = "Když ti kamarád den neodepíše, nevoláš hned záchranku. Grand Finale z chybějící odpovědi taky nevyvozuje víc, než co opravdu ví."
+body = """
+Každý to zná: zpráva zůstane bez odpovědi a hlavou proběhne deset vysvětlení. Telefon se vybil, e-mail spadl do spamu, člověk je na chatě bez signálu. Chybějící odpověď sama o sobě nic nedokazuje.
+
+Jednoduchý „spínač mrtvého muže“ tohle nerozlišuje. Neozveš se, tak se spustí. Stačí výpadek poskytovatele e-mailu nebo ztracený telefon a dopis, který měl počkat, odejde. To je past: plete si „nikdo neodpověděl“ s „nikdo se nemohl dozvědět, že má odpovědět“.
+
+Grand Finale proto u každého okna sleduje i zdraví kanálů. Mlčení se počítá jen tehdy, když aspoň požadovaný počet kanálů hlásil po celé okno, že funguje a nic neztratil. Jinak je výsledek „nevíme“ a plán se zastaví. A ani ověřené mlčení nic nespouští samo: je to jen první krok, po něm se plán ptá přátel a shodnout se musí nezávislí koordinátoři.
+
+Platí to i obráceně: to, že jsi byl online, poslal e-mail nebo nahrál commit, plán za odpověď nepovažuje. Počítá jen vědomá odpověď na konkrétní výzvu.
+"""
+motives = [
+  "Bez ověřeného zdraví kanálů by výpadek pošty nebo operátora vypadal stejně jako tvoje mlčení a mohl by spustit něco, co spustit neměl.",
+  "Lidé, kterých se plán týká, nemají zažívat planý poplach jen proto, že selhala technika.",
+  "Automatická aktivita (naplánovaný příspěvek, skener pošty) by jinak mohla tvoje mlčení zakrýt, i když ve skutečnosti neodpovídáš.",
+]
+consequences = [
+  "Zmeškané okno se ověřeným mlčením jen otevře další krok: zeptají se tvoji přátelé.",
+  "Když kanály nebyly prokazatelně zdravé, plán se zastaví, místo aby se ptal přátel; nikdo není osloven a nic se nepředá.",
+  "Pro tvůj plán je dobré mít víc nezávislých kanálů, aby výpadek jednoho z nich nerozhodoval.",
+]
+example = "Janě se během sedmidenního okna na tři dny rozbije e-mailová schránka a monitor kanálu výpadek nahlásí. Na výzvu neodpoví, ale okno neskončí jako mlčení: výsledek je „neznámý stav“ a plán se v simulaci zastaví. Přátelé se nic nedozví a nic se neodešle."
+steps = [
+  "Vyber aspoň dva kanály, které na sobě nezávisí (třeba e-mail a SMS).",
+  "Nastav, kolik z nich musí být po celé okno prokazatelně zdravých, aby se mlčení počítalo.",
+  "V simulaci vyzkoušej výpadek kanálu a podívej se, že plán skončí pauzou, ne dotazem na přátele.",
+]
+
+[[entry.cs.faq]]
+q = "Kdo říká, že je kanál zdravý?"
+a = "Monitory kanálů, které průběžně hlásí, že kanál funguje a nic neztratil. V této verzi je hraje simulátor. Hlášení, které přijde až po konci okna, se nepočítá."
+
+[entry.en]
+title = "When the answer is missing, you do not know why yet"
+description = "Silence can mean a flat battery, a mail outage or a holiday. So the plan counts silence only when it knows the challenge could really have reached you."
+lead = "When a friend does not text back for a day, you do not call an ambulance. Grand Finale does not read more into a missing answer than it actually knows either."
+body = """
+Everyone knows the feeling: a message goes unanswered and ten explanations run through your head. The phone died, the email went to spam, they are at a cabin without signal. A missing answer proves nothing on its own.
+
+A simple dead man's switch does not tell these apart. You stay silent, it fires. One email provider outage or one lost phone, and the letter that should have waited goes out. That is the trap: it confuses “nobody answered” with “nobody could have known they should answer”.
+
+So for every window Grand Finale also tracks the health of the channels. Silence counts only when at least the required number of channels reported, for the whole window, that they worked and lost nothing. Otherwise the result is “we do not know”, and the plan stops. And even verified silence sets nothing off by itself: it is only the first step, after which friends are asked and independent coordinators must agree.
+
+It works the other way round as well: being online, sending an email or pushing a commit is never taken as an answer. Only a deliberate reply to a specific challenge counts.
+"""
+motives = [
+  "Without verified channel health, a mail or carrier outage would look exactly like your silence and could set off something it never should.",
+  "The people your plan involves should not live through a false alarm just because the technology failed.",
+  "Automated activity (a scheduled post, a mail scanner) could otherwise mask your silence while you are in fact not answering.",
+]
+consequences = [
+  "A missed window with verified silence only opens the next step: your friends are asked.",
+  "When the channels were not verifiably healthy, the plan stops instead of asking your friends; nobody is contacted and nothing is released.",
+  "Your plan is better off with several independent channels, so that one outage does not decide anything.",
+]
+example = "During a seven-day window Jana's mailbox breaks for three days, and the channel monitor reports the outage. She does not answer the challenge, but the window does not end as silence: the result is “unknown” and the plan stops in the simulation. Her friends hear nothing and nothing is sent."
+steps = [
+  "Choose at least two channels that do not depend on each other (for example email and SMS).",
+  "Set how many of them must be verifiably healthy for the whole window before silence counts.",
+  "Try a channel outage in the simulation and see that the plan ends in a pause, not in a question to your friends.",
+]
+
+[[entry.en.faq]]
+q = "Who says a channel is healthy?"
+a = "Channel monitors, which keep reporting that the channel works and lost nothing. In this release the simulator plays them. A report that arrives after the window has ended does not count."
+
+[[entry]]
+id = "missed-is-not-dead"
+slug_cs = "zmeskana-vyzva-neni-zaver"
+slug_en = "missed-is-not-dead"
+
+[entry.links]
+academy = ["absence-of-evidence", "telling-your-people"]
+people = ["principal", "recipient"]
+rules = ["deliberate-confirmation", "friend-attestation"]
+use_cases = ["late-reply", "cautious-policy"]
+feedback = ["cycle-closed"]
+trace = ["cycle."]
+
+[entry.cs]
+title = "Zmeškaná výzva neříká nic o tvém životě"
+description = "Plán nikdy neusuzuje na smrt ani na nezpůsobilost. Zná jen stavy cyklu: potvrzeno, zmeškáno, neznámo, pozastaveno, odvoláno a provedeno."
+lead = "Když kolega nepřijde na poradu, řekneš „nepřišel“, ne „umřel“. Grand Finale mluví stejně opatrně: zapíše, co pozoroval, a nic víc."
+body = """
+Nástroje tohoto druhu se často jmenují podle smrti, a tak svádějí k závěru, že když se spustí, něco se stalo s tebou. To je past. Příjemce, který dostane dopis, by si mohl myslet, že je to oznámení o úmrtí, a tvoji blízcí by mohli zpanikařit kvůli obyčejné dovolené.
+
+Grand Finale o tvém životě, zdraví ani schopnostech nic neví a nic netvrdí. Zaznamená jen stav cyklu: na výzvu přišla odpověď, nebo nepřišla; přátelé tě zastihli, nebo ne; koordinátoři se shodli, nebo ne. Účinek, který jsi předem povolil, je důsledek splněných podmínek, ne rozsudek.
+
+Zmeškaný cyklus se jen započítá. Potvrzený i odvolaný cyklus počítadlo vynuluje, zmeškaný ho zvýší o jedna. Pravidlo plánu s tím počtem může pracovat: opatrné pravidlo se třeba obrátí na přátele až po druhém zmeškaném cyklu v řadě.
+"""
+motives = [
+  "Systém nemá jak zjistit, co se ti stalo, a nesmí předstírat, že to ví.",
+  "Slova jako „mrtvý“ nebo „nezpůsobilý“ by mohla tvým lidem ublížit, i když jsi jen bez signálu.",
+  "Poctivý popis stavu dovolí cokoli opravit: pozdní odpověď cyklus zastaví, dokud účinek neproběhl.",
+]
+consequences = [
+  "Dopisy a balíky piš tak, aby netvrdily, že jsi zemřel; mají říkat, že nastaly podmínky, které sis určil.",
+  "Svým lidem vysvětli, že doručení znamená „splněné podmínky“, nic víc.",
+  "Jedna zmeškaná výzva sama nikdy nic nespustí; dál vede jen přes svědectví přátel, shodu koordinátorů a ochrannou lhůtu.",
+]
+example = "Tomáš se plaví týden bez signálu a zmešká výzvu. Jeho plán má opatrné pravidlo, takže po prvním zmeškaném cyklu jen počká na další výzvu a nikoho neosloví. Po návratu Tomáš odpoví na další výzvu, počítadlo se vynuluje a nikdo se o ničem nedozví."
+
+[[entry.cs.faq]]
+q = "Co si mají myslet příjemci, když jim něco přijde?"
+a = "Že nastaly podmínky, které jsi předem stanovil: nikdo tě nezastihl, přátelé to podepsali, koordinátoři se shodli a ochranná lhůta vypršela. O tvém zdraví to nevypovídá nic. Napiš jim to přímo do dopisu."
+
+[entry.en]
+title = "A missed check-in says nothing about your life"
+description = "The plan never concludes death or incapacity. It knows only cycle states: confirmed, missed, unknown, paused, stood down and carried out."
+lead = "When a colleague skips a meeting you say “they did not come”, not “they died”. Grand Finale speaks just as carefully: it records what it observed and nothing more."
+body = """
+Tools of this kind are often named after death, so they invite the conclusion that when one fires, something happened to you. That is the trap. A recipient who gets a letter might read it as a death notice, and the people close to you might panic over an ordinary holiday.
+
+Grand Finale knows nothing about your life, health or capacity, and claims nothing. It records only the state of the cycle: an answer to the challenge came or it did not; friends reached you or they did not; the coordinators agreed or they did not. An effect you authorized in advance is a consequence of met conditions, not a verdict.
+
+A missed cycle is simply counted. A confirmed or stood-down cycle resets the counter, a missed one adds one. The plan's rule can use that count: a cautious rule, for instance, asks your friends only after the second missed cycle in a row.
+"""
+motives = [
+  "The system has no way of finding out what happened to you, and it must not pretend it does.",
+  "Words like “dead” or “incapacitated” could hurt your people even when you are only out of signal.",
+  "An honest description of the state keeps everything correctable: a late reply stops the cycle as long as the effect has not happened.",
+]
+consequences = [
+  "Write your letters and bundles so they do not claim you died; they should say that the conditions you chose were met.",
+  "Explain to your people that a delivery means “the conditions were met”, nothing more.",
+  "A single missed check-in never sets anything off by itself; anything further needs your friends' attestations, the coordinators' agreement and the hold.",
+]
+example = "Tomáš sails for a week without signal and misses a challenge. His plan uses the cautious rule, so after the first missed cycle it only waits for the next challenge and contacts nobody. Back home, Tomáš answers the next challenge, the counter resets, and nobody ever hears about it."
+
+[[entry.en.faq]]
+q = "What should recipients think when something reaches them?"
+a = "That the conditions you set in advance were met: nobody reached you, your friends signed that, the coordinators agreed and the hold ran out. It says nothing about your health. Tell them so in the letter itself."
+
+[[entry]]
+id = "unknown-pauses"
+slug_cs = "nejistota-zastavi"
+slug_en = "unknown-pauses"
+
+[entry.links]
+academy = ["absence-of-evidence", "policy-proposes-host-enforces"]
+rules = ["unknown-is-not-silence", "safe-path-to-action", "node-agreement"]
+use_cases = ["contact-outage", "no-node-agreement"]
+feedback = ["unknown-state", "plan-paused"]
+activity = ["channel-health-recorded"]
+trace = ["window.unknown_observation", "pause."]
+
+[entry.cs]
+title = "Když plán neví, zastaví se"
+description = "Neznámý stav se nikdy nepočítá jako mlčení ani jako souhlas. Výpadek kanálu, chyba pravidla nebo chybějící shoda vedou na pauzu, nikdy na účinek."
+lead = "Pilot, který nevěří přístrojům, nepřistává. Grand Finale má stejné pravidlo: když neví, nedělá nic nevratného."
+body = """
+Na otázku „mlčí?“ existují tři odpovědi: ano, ne a nevíme. Past je v tom, že „nevíme“ se snadno přiřadí k jedné z prvních dvou. Systém, který při chybě raději pokračuje, promění výpadek poskytovatele v předání dopisu.
+
+Grand Finale má pro „nevíme“ vlastní výsledek a vlastní cestu: neznámý stav. Vzniká, když kanály nebyly po celé okno prokazatelně zdravé, když pravidlo plánu selže nebo navrhne něco mimo povolené meze, nebo když některý přítel podepíše obojí, „zastihl“ i „nezastihl“. Koordinátoři, kteří se neshodnou ani v posledním kole, vedou rovnou k pauze.
+
+Neznámý stav vede vždy na pauzu. Plán si to hlídá dvakrát: už při kontrole odmítne plán, ve kterém by z neznámého stavu vedla cesta k účinku, a za běhu znovu ověří cestu, kterou cyklus skutečně prošel. Pauza drží, dokud nepodepíšeš novou revizi plánu.
+"""
+motives = [
+  "Výpadek techniky nesmí nikdy vypadat jako tvoje rozhodnutí ani jako tvoje mlčení.",
+  "Chyba v pravidle nebo neshoda koordinátorů jsou přesně ty chvíle, kdy by unáhlený krok napáchal nejvíc škody.",
+  "Bezpečnější je počkat o cyklus déle než předat něco, co už nejde vzít zpět.",
+]
+consequences = [
+  "Pauza je bezpečné selhání: nikdo není osloven a nic se nepředá.",
+  "Pozastavený plán se sám nerozběhne; podíváš se, co se stalo, a podepíšeš novou revizi.",
+  "Kdo by chtěl plán zneužít rušením kanálů, může ho zdržet, ale logika plánu z toho účinek neudělá.",
+]
+example = "Evě v jednom cyklu hlásí SMS brána dva dny výpadek a e-mailový monitor má v hlášeních mezeru. Okno skončí neznámým stavem a plán se v simulaci pozastaví, aniž by se zeptal přátel. Eva si pauzy všimne, prověří kanály a podepíše novou revizi plánu."
+steps = [
+  "Projdi v editoru plán a podívej se, kam vedou cesty z neznámého stavu: kontrola nedovolí, aby vedly k účinku.",
+  "Rozhodni, jak se o pauze dozvíš a kdo ti ji může připomenout.",
+  "V simulaci vyzkoušej výpadek kanálu i nedosaženou shodu koordinátorů a projdi si, jak pauza vypadá.",
+]
+
+[[entry.cs.faq]]
+q = "Nebude se můj plán pořád zastavovat?"
+a = "Jen když opravdu neví. Při zdravých kanálech a jasných odpovědích běží normálně. Pokud se zastavuje často, je to signál přidat nezávislý kanál nebo upravit lhůty, ne povolit, aby nejistota vedla dál."
+
+[entry.en]
+title = "When the plan does not know, it stops"
+description = "An unknown state never counts as silence or as consent. A channel outage, a failing rule or a missing agreement lead to a pause, never to an effect."
+lead = "A pilot who does not trust the instruments does not land. Grand Finale follows the same rule: when it does not know, it does nothing irreversible."
+body = """
+The question “are they silent?” has three answers: yes, no and we do not know. The trap is that “we do not know” is easily filed under one of the first two. A system that prefers to carry on after an error turns a provider outage into a delivered letter.
+
+Grand Finale gives “we do not know” its own outcome and its own path: the unknown state. It arises when the channels were not verifiably healthy for the whole window, when the plan's rule fails or proposes something outside the allowed bounds, or when a friend signs both “reached” and “not reached”. Coordinators who fail to agree even in the last round lead straight to a pause.
+
+The unknown state always leads to a pause. The plan checks this twice: at validation it refuses a plan in which a path from an unknown state leads to an effect, and at run time it re-checks the path the cycle actually took. The pause holds until you sign a new revision of the plan.
+"""
+motives = [
+  "A technical failure must never look like your decision or your silence.",
+  "A failing rule or disagreeing coordinators are exactly the moments when a hasty step would do the most harm.",
+  "Waiting one cycle longer is safer than releasing something that cannot be taken back.",
+]
+consequences = [
+  "A pause is a safe failure: nobody is contacted and nothing is released.",
+  "A paused plan does not restart by itself; you look at what happened and sign a new revision.",
+  "Someone who disrupts your channels to abuse the plan can delay it, but the plan's logic never turns that into an effect.",
+]
+example = "In one cycle Eva's SMS gateway reports a two-day outage and her email monitor has a gap in its reports. The window ends unknown and the plan pauses in the simulation without asking her friends. Eva notices the pause, checks her channels and signs a new revision of the plan."
+steps = [
+  "Walk through your plan in the editor and see where the paths from an unknown state lead: validation never lets them reach an effect.",
+  "Decide how you will learn about a pause and who can remind you of it.",
+  "Try a channel outage and a failed coordinators' agreement in the simulation and see what a pause looks like.",
+]
+
+[[entry.en.faq]]
+q = "Will my plan keep stopping all the time?"
+a = "Only when it really does not know. With healthy channels and clear answers it runs normally. If it stops often, that is a sign to add an independent channel or adjust the deadlines, not to let uncertainty go further."
+
+[[entry]]
+id = "friends-are-not-nodes"
+slug_cs = "pratele-nejsou-uzly"
+slug_en = "friends-are-not-nodes"
+
+[entry.links]
+academy = ["telling-your-people", "one-rule-per-effect"]
+people = ["trusted-friend", "coordinator"]
+actions = ["attest-no-contact", "acknowledge-round"]
+rules = ["friend-attestation", "quorum-of-friends", "node-agreement"]
+features = ["trusted-contacts", "self-hosting"]
+use_cases = ["friend-confirmation", "no-node-agreement"]
+activity = ["attestation-received", "coordination-round"]
+
+[entry.cs]
+title = "Přátelé dosvědčují, koordinátoři se shodují: dvě různé věci"
+description = "Přítel podepíše, zda tě zastihl. Koordinátor jen potvrdí, že vidí stejný stav plánu. Plán potřebuje obojí a jedno nikdy nenahradí to druhé."
+lead = "U závěti svědci dosvědčují, co viděli, a notář hlídá, že je všechno ve správné formě. Grand Finale dělí role stejně."
+body = """
+Přátelé vědí věci, které žádný počítač neví: jestli s tebou včera mluvili, jestli jsi v pořádku na chalupě. Když se neozveš, plán je požádá o svědectví. Každý podepíše vlastním klíčem buď „zastihl jsem ho“, nebo „nezastihl“. Jedno platné „zastihl“ cyklus uzavře. Aby plán šel dál, musí aspoň k různých přátel s různými klíči podepsat „nezastihl“.
+
+Koordinátoři jsou nezávislé počítače. O tobě nic nevědí a nic nedosvědčují. Jen potvrzují, že vidí stejnou revizi plánu, stejný cyklus, stejnou akci, stejné kolo, stejný stav důkazů a stejný termín. Když jeden vidí něco jiného, kolo padne; když se v daných kolech neshodnou, plán se zastaví.
+
+Past je obě role slít. Kdyby se servery počítaly jako hlasy, že ses ztratil, stačil by jeden provozovatel se třemi servery. Kdyby zprávy přátel nahradily shodu koordinátorů, jediný stroj se starým pohledem by mohl rozhodnout sám. Proto plán potřebuje obě podmínky zvlášť a když kterákoli chybí, nic se nepovolí. V této verzi jsou koordinátoři simulovaní.
+"""
+motives = [
+  "Lidské svědectví o tom, jestli tě někdo zastihl, žádný stroj nevyrobí.",
+  "Shoda nezávislých koordinátorů brání tomu, aby jediný počítač s jiným nebo starším pohledem rozhodl sám.",
+  "Oddělené role znamenají, že selhání nebo zneužití jedné strany samo nic nespustí.",
+]
+consequences = [
+  "Za přátele vyber lidi, kteří tě opravdu umějí zastihnout; jejich podpis nese váhu.",
+  "Koordinátory mají v cíli provozovat různí lidé na různých místech; dnes je hraje simulace.",
+  "Když chybí shoda přátel nebo shoda koordinátorů, plán se zastaví a nic se nepředá.",
+]
+example = "Lucie má tři přátele a tři koordinátory. Dva přátelé podepíšou, že ji nezastihli, a shoda přátel je splněná. Z koordinátorů je ale v obou kolech dostupný jen jeden; jedno potvrzení nestačí a plán se v simulaci zastaví."
+
+[[entry.cs.faq]]
+q = "Proč nestačí, když se shodnou přátelé?"
+a = "Přátelé odpovídají na otázku, jestli tě někdo zastihl. Koordinátoři hlídají, že rozhodnutí padá nad stejným plánem a stejnými důkazy. Každá podmínka chrání před jiným selháním, proto plán potřebuje obě."
+
+[entry.en]
+title = "Friends attest, coordinators agree: two different things"
+description = "A friend signs whether they reached you. A coordinator only confirms it sees the same plan state. The plan needs both, and neither ever replaces the other."
+lead = "With a will, witnesses testify to what they saw and a notary makes sure everything is in proper form. Grand Finale splits the roles the same way."
+body = """
+Friends know things no computer knows: whether they talked to you yesterday, whether you are fine at the cottage. When you stay silent, the plan asks them to attest. Each signs with their own key either “I reached them” or “I did not”. One valid “reached” closes the cycle. For the plan to go on, at least k distinct friends with distinct keys must sign “not reached”.
+
+Coordinators are independent computers. They know nothing about you and attest nothing. They only confirm that they see the same plan revision, the same cycle, the same action, the same round, the same evidence and the same deadline. When one sees something different, the round fails; when they do not agree within the set rounds, the plan stops.
+
+The trap is merging the two roles. If servers counted as votes that you are gone, one operator with three servers would be enough. If friends' messages replaced the coordinators' agreement, a single machine with a stale view could decide alone. So the plan needs both conditions separately, and missing either one authorizes nothing. In this release the coordinators are simulated.
+"""
+motives = [
+  "No machine can produce a human's testimony about whether someone reached you.",
+  "Agreement among independent coordinators keeps a single computer with a different or older view from deciding alone.",
+  "Separate roles mean that one side failing or being abused sets nothing off by itself.",
+]
+consequences = [
+  "Choose friends who can really reach you; their signature carries weight.",
+  "Coordinators are meant to be run by different people in different places; today the simulation plays them.",
+  "When either the friends' quorum or the coordinators' agreement is missing, the plan stops and nothing is released.",
+]
+example = "Lucie has three friends and three coordinators. Two friends sign that they did not reach her, and the friends' quorum is met. But only one coordinator is reachable in both rounds; one acknowledgment is not enough, and the plan pauses in the simulation."
+
+[[entry.en.faq]]
+q = "Why is it not enough when the friends agree?"
+a = "Friends answer whether anyone reached you. Coordinators make sure the decision is taken over the same plan and the same evidence. Each condition guards against a different failure, which is why the plan needs both."
+
+[[entry]]
+id = "signatures-and-replay"
+slug_cs = "podpis-pro-jednu-otazku"
+slug_en = "signatures-and-replay"
+
+[entry.links]
+academy = ["absence-of-evidence", "hold-and-stand-down"]
+people = ["principal", "adversary"]
+actions = ["confirm-check-in", "register-key"]
+rules = ["evidence-binding", "deliberate-confirmation"]
+features = ["evidence-verification"]
+use_cases = ["forged-replies"]
+activity = ["evidence-rejected", "response-received"]
+trace = ["evidence.rejected.", "evidence.duplicate"]
+
+[entry.cs]
+title = "Podpis platí jen pro jednu otázku"
+description = "Každá odpověď nese otisk plánu, číslo cyklu a čerstvou výzvu. Starý podpis proto nejde použít znovu a podvržený neprojde ověřením."
+lead = "Podepsat prázdný papír je nebezpečné, protože na něj kdokoli dopíše cokoli. Odpověď v Grand Finale proto vždy říká, na co přesně odpovídá."
+body = """
+Představ si, že někdo nahraje tvoji loňskou zprávu „jsem v pořádku“ a posílá ji znovu každé dva týdny. Nebo napíše e-mail, který vypadá, že je od tebe, a nastaví mu starší datum. Systém, který přijme jakékoli „jsem OK“, se dá snadno oklamat oběma směry: udržet plán při životě i rozbít ho.
+
+Proto každá výzva nese čerstvý jedinečný kód a každá odpověď je prohlášení, které jmenuje otisk plánu, číslo cyklu, tuto výzvu, její účel a platnost. Podepíšeš ho svým registrovaným klíčem, nebo u e-mailu a SMS opíšeš kód z výzvy odvozený. Odpověď na jinou výzvu, jiný cyklus nebo jiný plán neprojde.
+
+O čase rozhoduje to, kdy záznam přijal plán, ne datum, které si odesílatel napíše. Stejný záznam doručený dvakrát se počítá jednou a každé odmítnutí má konkrétní důvod. Stejně vázaná jsou i svědectví přátel, potvrzení koordinátorů a tvoje odvolání.
+"""
+motives = [
+  "Bez vazby na konkrétní výzvu by jedna zachycená odpověď mohla plán udržovat donekonečna.",
+  "Bez podpisu by stačilo podvrhnout adresu odesílatele a plán by věřil komukoli.",
+  "Bez času přijetí by si útočník mohl odpověď „vrátit v čase“ do okna, kam nepatří.",
+]
+consequences = [
+  "Svůj klíč chraň: kdo ho má, může za tebe odpovídat. V simulaci se používají veřejné testovací klíče, které nikde jinde neplatí.",
+  "Odpovědi nejde připravit dopředu; každá patří k jedné výzvě.",
+  "Odpověď na starou výzvu se odmítne a okno běží dál, jako by nepřišla.",
+]
+example = "Adam odpověděl na výzvu ve čtvrtém cyklu. V devátém cyklu někdo tu samou podepsanou odpověď pošle znovu. Plán ji v simulaci odmítne, protože patří k jiné výzvě, a okno běží dál. Falešné svědectví podepsané klíčem, který není registrovaný, odmítne stejně."
+
+[[entry.cs.faq]]
+q = "Proč nestačí odpovědět z mého e-mailu?"
+a = "Adresa odesílatele se dá snadno podvrhnout a skener pošty umí otevřít odkaz sám. Proto e-mail a SMS čekají kód odvozený z konkrétní výzvy a nejsilnější odpovědí je tvůj podpis."
+
+[entry.en]
+title = "A signature answers only one question"
+description = "Every answer carries the plan digest, the cycle number and a fresh challenge. So an old signature cannot be reused and a forged one fails verification."
+lead = "Signing a blank sheet is dangerous, because anyone can write anything on it. That is why an answer in Grand Finale always says exactly what it answers."
+body = """
+Imagine someone records your “I am fine” from last year and resends it every two weeks. Or writes an email that looks like yours and backdates it. A system that accepts any “I am OK” is easy to fool both ways: to keep the plan alive or to break it.
+
+So every challenge carries a fresh unique code, and every answer is a statement naming the plan digest, the cycle number, this challenge, its purpose and its expiry. You sign it with your registered key, or for email and SMS you type the code derived from the challenge. An answer to another challenge, another cycle or another plan does not pass.
+
+Time is decided by when the plan received the entry, not by the date the sender writes on it. The same entry delivered twice counts once, and every rejection has a specific reason. Friends' attestations, coordinators' acknowledgments and your stand-down are bound the same way.
+"""
+motives = [
+  "Without binding to a specific challenge, one captured answer could keep the plan going forever.",
+  "Without a signature, forging the sender's address would be enough, and the plan would trust anyone.",
+  "Without the receive time, an attacker could move an answer “back in time” into a window where it does not belong.",
+]
+consequences = [
+  "Guard your key: whoever has it can answer for you. The simulation uses published test keys that are valid nowhere else.",
+  "Answers cannot be prepared in advance; each belongs to one challenge.",
+  "An answer to an old challenge is rejected and the window keeps running as if it never came.",
+]
+example = "Adam answered the challenge in cycle four. In cycle nine someone resends that same signed answer. The plan rejects it in the simulation because it belongs to another challenge, and the window keeps running. It rejects a fake attestation from an unregistered key just the same."
+
+[[entry.en.faq]]
+q = "Why is replying from my own email not enough?"
+a = "A sender's address is easy to forge, and a mail scanner can open a link by itself. So email and SMS expect a code derived from the specific challenge, and the strongest answer is your signature."
+
+[[entry]]
+id = "hold-and-stand-down"
+slug_cs = "posledni-slovo-mas-ty"
+slug_en = "you-have-the-last-word"
+
+[entry.links]
+academy = ["missed-is-not-dead", "one-rule-per-effect"]
+people = ["principal", "recipient"]
+actions = ["stand-down"]
+feedback = ["hold-started", "effect-simulated"]
+activity = ["hold-running", "stand-down-received"]
+rules = ["hold-and-stand-down"]
+features = ["escalation-grace"]
+use_cases = ["confidential-bundle", "late-reply"]
+trace = ["cancel.stand_down", "cancel.after_effect"]
+
+[entry.cs]
+title = "Ochranná lhůta: poslední slovo máš ty"
+description = "Mezi shodou a účinkem běží ochranná lhůta. Tvé podepsané odvolání nebo platná pozdní odpověď do jejího konce včetně účinek zruší; potom už nic nevrátí."
+lead = "Bankovní převod jde do půlnoci zrušit, ráno už ne. Ochranná lhůta funguje stejně: do jejího konce můžeš všechno zastavit."
+body = """
+I když se přátelé shodnou, že tě nezastihli, a koordinátoři potvrdí stejný stav, účinek neproběhne hned. Nejdřív začne ochranná lhůta, kterou sis pro daný účinek nastavil. Je to poslední pojistka pro případ, že ses jen zdržel.
+
+Past má dvě podoby. Bez ochranné lhůty je okamžik shody zároveň okamžikem předání a kdo se vrátí o den později, přijde pozdě. S neomezenou možností vrátit věci zpět by zase žádný účinek nebyl nikdy jistý a příjemci by nevěděli, čemu věřit.
+
+Proto má lhůta pevný konec, který se ještě počítá: když odvolání přijde přesně v poslední okamžik, vyhraje odvolání. Do té doby účinek zruší tvé podepsané odvolání pro tento cyklus nebo platná pozdní odpověď na výzvu tohoto cyklu. Smíš to jen ty. Po účinku se odvolání jen zaznamená jako pozdní; historie se nepřepisuje.
+"""
+motives = [
+  "Zdržení, ztracený telefon nebo dlouhý let by bez lhůty mohly vést k předání, které nikdo nechtěl.",
+  "Pevný konec lhůty dává příjemcům jistotu, že to, co dostali, už platí.",
+  "Jen tvůj podpis může lhůtu použít, takže ji nikdo jiný nevyužije, aby účinek zdržoval nebo rušil.",
+]
+consequences = [
+  "Délku lhůty zvol pro každý účinek podle toho, jak dlouho můžeš být nedostupný a jak nevratný účinek je.",
+  "Měj po ruce způsob, jak rychle podepsat odvolání, a vyzkoušej si ho v simulaci.",
+  "Co jednou proběhlo, nejde vzít zpět; pozdní odvolání nic nevrátí.",
+]
+example = "Ondřej ztratí na cestách telefon. Přátelé podepíšou, že ho nezastihli, koordinátoři se shodnou a začne ochranná lhůta. Druhý den si Ondřej půjčí počítač, podepíše odvolání a účinek se v simulaci zruší. Příjemci nedostanou nic."
+steps = [
+  "Pro každý účinek nastav ochrannou lhůtu: čím nevratnější účinek, tím delší.",
+  "Měj klíč tam, kde se k němu dostaneš i na cestách, a přitom v bezpečí.",
+  "V simulaci si vyzkoušej odvolání během lhůty i po ní a porovnej výsledek.",
+]
+
+[[entry.cs.faq]]
+q = "Co když odvolání dorazí přesně v poslední vteřině?"
+a = "Vyhraje odvolání: konec lhůty se ještě počítá. Rozhoduje čas, kdy odvolání přijal plán, ne čas na tvém zařízení."
+
+[entry.en]
+title = "The hold: you have the last word"
+description = "A hold runs between agreement and the effect. Your signed stand-down or a valid late reply up to and including its end cancels the effect; after that, nothing is undone."
+lead = "A bank transfer can be cancelled until midnight, not the next morning. The hold works the same way: until it ends, you can stop everything."
+body = """
+Even when your friends agree that they did not reach you and the coordinators confirm the same state, the effect does not happen at once. First the hold you set for that effect begins. It is the last safeguard for the case that you were only delayed.
+
+The trap has two forms. Without a hold, the moment of agreement is the moment of release, and whoever comes back a day later is too late. With unlimited undo, on the other hand, no effect would ever be certain and recipients would not know what to trust.
+
+So the hold has a fixed end, and that end still counts: when a stand-down arrives at the very last moment, the stand-down wins. Until then, your signed stand-down for this cycle or a valid late answer to this cycle's challenge cancels the effect. Only you can do that. After the effect, a stand-down is only recorded as late; history is not rewritten.
+"""
+motives = [
+  "Without a hold, a delay, a lost phone or a long flight could lead to a release nobody wanted.",
+  "A fixed end gives recipients certainty that what they received stands.",
+  "Only your signature can use the hold, so nobody else can exploit it to delay or cancel the effect.",
+]
+consequences = [
+  "Choose the hold for each effect by how long you might be unreachable and how irreversible the effect is.",
+  "Keep a way to sign a stand-down quickly at hand, and practise it in the simulation.",
+  "What has happened cannot be taken back; a late stand-down undoes nothing.",
+]
+example = "Ondřej loses his phone while travelling. His friends sign that they did not reach him, the coordinators agree and the hold begins. The next day Ondřej borrows a computer, signs a stand-down, and the effect is cancelled in the simulation. The recipients receive nothing."
+steps = [
+  "Set a hold for every effect: the more irreversible the effect, the longer the hold.",
+  "Keep your key where you can reach it while travelling, and still safe.",
+  "In the simulation, try a stand-down during the hold and after it, and compare the results.",
+]
+
+[[entry.en.faq]]
+q = "What if the stand-down arrives in the very last second?"
+a = "The stand-down wins: the end of the hold still counts. What decides is when the plan received it, not the clock on your device."
+
+[[entry]]
+id = "one-rule-per-effect"
+slug_cs = "kazdy-ucinek-sve-pravidlo"
+slug_en = "one-rule-per-effect"
+
+[entry.links]
+academy = ["hold-and-stand-down", "designing-your-plan"]
+people = ["recipient", "coordinator"]
+rules = ["safe-path-to-action", "node-agreement"]
+features = ["separate-effect-conditions", "encrypted-bundle"]
+use_cases = ["archive-handover", "confidential-bundle"]
+feedback = ["effect-simulated"]
+trace = ["invariant.r1", "effect.simulated_"]
+
+[entry.cs]
+title = "Každý účinek má své vlastní pravidlo"
+description = "Dopis sestře a předání archivu kolegovi nemají mít stejné podmínky. Každý účinek má vlastní práh shody koordinátorů, počet kol a ochrannou lhůtu."
+lead = "Klíče od bytu dáš sousedce snáz než svoje deníky. Grand Finale proto nemá jeden velký spínač, ale pravidlo pro každý účinek."
+body = """
+Jeden spínač na všechno je past. Buď je nastavený opatrně a drobnosti, třeba vzkaz, kde jsou klíče, dorazí pozdě. Nebo je nastavený rychle a spolu se vzkazem odejde i to, co mělo počkat na víc jistoty.
+
+V Grand Finale je každý účinek samostatná akce s vlastními podmínkami: kolik koordinátorů ho musí potvrdit, kolik kol na to mají a jak dlouhá je ochranná lhůta. Ke každé akci navíc vede jen bezpečná cesta: přes ověřené mlčení a splněnou shodu přátel, nikdy přes neznámý stav. Plán to zkontroluje předem a za běhu znovu.
+
+Poctivě: dnes končí cesta jednoho cyklu jednou akcí. Rozvětvení na víc účinků s různými podmínkami v jednom plánu je v plánu práce, stejně jako šifrovaný balík pro konkrétního příjemce. V simulaci se předává jen syntetický dokument a zveřejnění se nemodeluje vůbec.
+"""
+motives = [
+  "Různé účinky mají různou cenu omylu: vzkaz jde vysvětlit, zveřejněný archiv ne.",
+  "Jedno společné pravidlo by bylo pro některé účinky příliš přísné a pro jiné příliš volné.",
+  "Kontrola bezpečné cesty zajistí, že ani dobře míněná úprava plánu nepustí účinek přes neznámý stav.",
+]
+consequences = [
+  "Pro každý účinek si ujasni, komu patří a jak moc je nevratný.",
+  "Nejcitlivější účinek dostane nejpřísnější pravidlo: vyšší práh, víc kol, delší ochrannou lhůtu.",
+  "Dnes si každý účinek vyzkoušíš jako samostatný plán; spojení do jednoho plánu přijde později.",
+]
+example = "Jana chce, aby sestra dostala dopis po krátké ochranné lhůtě, ale výzkumný archiv šel kolegovi až po shodě všech tří koordinátorů a týdenní lhůtě. V simulaci si dnes vyzkouší každý účinek jako samostatný plán a porovná, kdy by který proběhl."
+
+[[entry.cs.faq]]
+q = "Můžu nechat něco veřejně zveřejnit?"
+a = "V této verzi ne: zveřejnění se nemodeluje. A protože zveřejnění nejde vzít zpět, zasloužilo by si to nejpřísnější pravidlo ze všech."
+
+[entry.en]
+title = "Every effect has its own rule"
+description = "A letter to your sister and an archive for a colleague should not share conditions. Each effect has its own coordinator threshold, rounds and hold."
+lead = "You would give your flat keys to a neighbour sooner than your diaries. So Grand Finale has no single big switch, but a rule for every effect."
+body = """
+One switch for everything is a trap. Either it is set cautiously and small things, such as a note saying where the keys are, arrive late. Or it is set to act fast, and what should have waited for more certainty goes out along with the note.
+
+In Grand Finale every effect is a separate action with its own conditions: how many coordinators must acknowledge it, how many rounds they get and how long the hold is. And only a safe path leads to any action: through verified silence and a met friends' quorum, never through an unknown state. The plan checks this in advance and again at run time.
+
+To be honest: today one cycle's path ends in one action. Fanning out into several effects with different conditions in one plan is on the roadmap, as is a bundle encrypted for one recipient. The simulation releases only a synthetic document, and public publication is not modeled at all.
+"""
+motives = [
+  "Different effects carry a different cost of error: a note can be explained, a published archive cannot.",
+  "One shared rule would be too strict for some effects and too loose for others.",
+  "The safe-path check ensures that not even a well-meant edit lets an effect through an unknown state.",
+]
+consequences = [
+  "For each effect, be clear about whom it belongs to and how irreversible it is.",
+  "The most sensitive effect gets the strictest rule: a higher threshold, more rounds, a longer hold.",
+  "Today you try each effect as its own plan; combining them into one plan comes later.",
+]
+example = "Jana wants her sister to get a letter after a short hold, but her research archive to reach a colleague only after all three coordinators agree and a week-long hold. Today she tries each effect as a separate plan in the simulation and compares when each would happen."
+
+[[entry.en.faq]]
+q = "Can I have something published publicly?"
+a = "Not in this release: publication is not modeled. And because a publication cannot be taken back, it would deserve the strictest rule of all."
+
+[[entry]]
+id = "policy-proposes-host-enforces"
+slug_cs = "pravidlo-navrhuje-hostitel-rozhoduje"
+slug_en = "the-rule-proposes-the-host-decides"
+
+[entry.links]
+academy = ["unknown-pauses", "designing-your-plan"]
+actions = ["revise-plan"]
+rules = ["policy-proposes-host-enforces", "authorized-revision", "quorum-of-friends"]
+features = ["rhai-policies", "visual-editor"]
+use_cases = ["cautious-policy"]
+feedback = ["refusal-explained", "plan-paused"]
+trace = ["rhai.", "plan.unauthorized"]
+
+[entry.cs]
+title = "Pravidlo navrhuje, hostitel rozhoduje"
+description = "Měnitelná pravidla smějí zvolit cestu, délku okna pro přátele nebo zvýšit práh. Bezpečnou cestu ale nikdy neobejdou a každá jejich chyba vede na pauzu."
+lead = "Pravidla domácnosti na lednici se dají přepsat, zdi domu ne. Grand Finale dělí věci stejně: co je měnitelné, a co platí vždy."
+body = """
+Každý chce svůj plán trochu jinak. Někdo chce oslovit přátele hned po první zmeškané výzvě, jiný až po druhé; někdo chce, aby souhlasili všichni přátelé. Takové volby žijí v malých pravidlech napsaných v jednoduchém skriptovacím jazyce (jmenuje se Rhai), která jdou vyměnit bez zásahu do jádra.
+
+Past by byla dát pravidlům plnou moc. Překlep nebo zlý úmysl by pak mohl snížit práh přátel na nulu nebo přeskočit ochrannou lhůtu. Proto pravidlo jen navrhuje. Vidí pouze fakta, která mu plán předá (třeba kolik cyklů po sobě jsi zmeškal), nemá hodiny, síť, soubory ani náhodu a jeho odpověď musí být jedna z předem povolených cest, hodnota v mezích, které plán dovoluje, nebo vyšší práh.
+
+O všem rozhoduje pevné jádro, hostitel (program, který plán vyhodnocuje). Návrh mimo meze odmítne, nižší práh nepřijme a jakákoli chyba nebo překročení limitů pravidla znamená neznámý stav a pauzu. Pravidlo je navíc připnuté k podepsanému plánu: jeho změna vyžaduje novou revizi s tvým podpisem.
+"""
+motives = [
+  "Chování plánu se má dát přizpůsobit tvému životu, aniž by kdokoli musel měnit jeho jádro.",
+  "Chyba v pravidle nesmí nikdy vést k účinku; nejvýš ke zdržení.",
+  "Pravidlo bez hodin, sítě a náhody dává při stejných vstupech vždy stejný výsledek, takže jde přehrát a zkontrolovat.",
+]
+consequences = [
+  "Můžeš si vybrat opatrnější chování (třeba dotaz na přátele až po druhém zmeškaném cyklu) bez rizika nebezpečné cesty.",
+  "Rozbité nebo příliš odvážné pravidlo plán zastaví, místo aby ho spustilo.",
+  "Každá změna pravidla je změna plánu a potřebuje tvůj nový podpis.",
+]
+example = "Marek si upraví pravidlo a omylem navrhne, aby přátelé měli na odpověď jen dvanáct hodin, i když plán povoluje jeden až sedm dní. Hostitel návrh v simulaci odmítne, plán se zastaví a Marek uvidí proč. Pravidlo opraví a podepíše novou revizi."
+
+[[entry.cs.faq]]
+q = "Musím umět programovat?"
+a = "Ne. Plán má hotová pravidla, běžné a opatrné, a stačí si jedno vybrat. Vlastní pravidlo napíšeš, jen když chceš; i to nejhorší skončí pauzou, ne účinkem."
+
+[entry.en]
+title = "The rule proposes, the host decides"
+description = "Changeable rules may pick a route, the friends' answer time or raise a threshold. They can never bypass the safe path, and any failure of theirs leads to a pause."
+lead = "House rules on the fridge can be rewritten, the walls of the house cannot. Grand Finale divides things the same way: what can change, and what always holds."
+body = """
+Everyone wants their plan a little differently. Some want their friends asked right after the first missed challenge, others only after the second; some want every friend to agree. Such choices live in small rules written in a simple scripting language (called Rhai), which can be swapped without touching the core.
+
+The trap would be to give those rules full power. A typo or bad intent could then lower the friends' threshold to zero or skip the hold. So a rule only proposes. It sees only the facts the plan hands it (such as how many cycles in a row you missed), it has no clock, network, files or randomness, and its answer must be one of the pre-declared routes, a value within the bounds the plan allows, or a higher threshold.
+
+A fixed core, the host (the program that evaluates the plan), decides everything. It refuses a proposal outside the bounds, never accepts a lower threshold, and any error or exceeded limit in a rule means an unknown state and a pause. The rule is also pinned to the signed plan: changing it needs a new revision with your signature.
+"""
+motives = [
+  "The plan's behaviour should fit your life without anyone having to change its core.",
+  "A mistake in a rule must never lead to an effect; at most to a delay.",
+  "A rule with no clock, network or randomness always gives the same result for the same inputs, so it can be replayed and checked.",
+]
+consequences = [
+  "You can choose more cautious behaviour (such as asking your friends only after the second missed cycle) without risking an unsafe path.",
+  "A broken or overly bold rule stops the plan instead of setting it off.",
+  "Every change of a rule is a change of the plan and needs your new signature.",
+]
+example = "Marek edits his rule and by mistake proposes giving friends only twelve hours to answer, although the plan allows one to seven days. The host refuses the proposal in the simulation, the plan stops and Marek sees why. He fixes the rule and signs a new revision."
+
+[[entry.en.faq]]
+q = "Do I need to know how to program?"
+a = "No. The plan comes with ready rules, a standard one and a cautious one, and you just pick one. You write your own rule only if you want to; even the worst one ends in a pause, not an effect."
+
+[[entry]]
+id = "designing-your-plan"
+slug_cs = "jak-navrhnout-plan"
+slug_en = "designing-your-plan"
+
+[entry.links]
+academy = ["telling-your-people", "one-rule-per-effect"]
+people = ["principal", "trusted-friend"]
+actions = ["set-up-plan", "simulate-plan", "register-key"]
+features = ["simulator", "visual-editor", "regular-challenges"]
+use_cases = ["regular-check-in", "cautious-policy"]
+audiences = ["digital-legacy", "family-friends"]
+
+[entry.cs]
+title = "Jak navrhnout plán: intervaly, přátelé a shoda"
+description = "Praktický průvodce: jak často se ptát, kolik času dát na odpověď, koho vybrat za přátele, jak vysoký práh a jak dlouhou ochrannou lhůtu."
+lead = "Dobrý plán sedí na tvůj život, ne na ideálního uživatele. Každé číslo v něm je volba mezi rychlostí a jistotou."
+body = """
+Začni od svého běžného roku. Když jezdíš na tři týdny bez signálu, okno na odpověď kratší než tři týdny bude pravidelně končit mlčením a tvoji přátelé budou zbytečně dostávat dotazy. Nic se tím nespustí, ale lidi to unaví. Kratší interval znamená rychlejší reakci a víc otázek, delší interval klid a pomalejší reakci.
+
+Přátele vyber z různých okruhů: rodina, práce, koníček. Mají to být lidé, kteří tě umějí opravdu zastihnout, ne jen vidět online. Práh shody nastav tak, aby jeden nedostupný přítel plán nezablokoval: se třemi přáteli je obvyklé, že stačí dva. Práh rovný počtu všech přátel je bezpečný, ale každá dovolená jednoho z nich plán zastaví.
+
+Ochrannou lhůtu nastav pro každý účinek podle toho, jak dlouho bys potřeboval, než si všimneš a podepíšeš odvolání. Poctivě: v této verzi plán navrhneš a vyzkoušíš v simulaci; nic se skutečně neodesílá. Právě k tomu simulace slouží: uvidíš, co by každá volba udělala, dřív než do toho zatáhneš kohokoli dalšího.
+"""
+motives = [
+  "Plán, který neodpovídá tvému životu, buď přestaneš používat, nebo bude obtěžovat tvoje přátele planými dotazy.",
+  "Každé číslo rozhoduje o tom, jak rychle a s jakou jistotou se něco stane; má to být tvoje vědomá volba, ne výchozí hodnota.",
+  "Vyzkoušet si plán v simulaci je levné; zjistit chybu v návrhu až ve chvíli, kdy na něm záleží, ne.",
+]
+consequences = [
+  "Kratší intervaly a nižší prahy zrychlí reakci, ale zvýší počet dotazů na přátele i riziko planého poplachu.",
+  "Každá pozdější změna je nová revize plánu a potřebuje tvůj podpis.",
+  "Když se změní tvůj okruh lidí, změň i plán; přítel, na kterého se nedá spolehnout, oslabuje shodu.",
+]
+example = "Petra nastaví výzvu každých 14 dní a sedm dní na odpověď, dva nezávislé kanály, tři přátele (sestru, kolegyni a parťáka z lezení), shodu dvou z nich a ochrannou lhůtu 24 hodin. V simulaci přehraje včasnou odpověď, víkend na horách, výpadek e-mailu i pozdní odpověď a teprve potom plán podepíše."
+steps = [
+  "Sepiš účinky: co má kdo dostat a jak nevratné to je.",
+  "Vyber aspoň dva nezávislé kanály pro výzvy.",
+  "Nastav interval a okno na odpověď delší než tvoje obvyklá nepřítomnost.",
+  "Vyber přátele z různých okruhů; každý si vytvoří vlastní klíč a ty do plánu zapíšeš jeho veřejnou část.",
+  "Nastav práh shody přátel a jejich okno; obvykle dva ze tří.",
+  "Pro každý účinek nastav koordinátory a ochrannou lhůtu podle jeho nevratnosti.",
+  "Přehraj v simulaci včasnou odpověď, zmeškání, výpadek kanálu, pozdní odpověď i podvrženou odpověď.",
+  "Plán podepiš; každou další změnu podepiš znovu.",
+]
+
+[[entry.cs.faq]]
+q = "Co když jeden z přátel odjede nebo se odstěhuje?"
+a = "Se shodou dvou ze tří plán funguje dál. Se shodou všech se raději zastaví, než aby pokračoval. Když se tvůj okruh změní natrvalo, uprav plán a podepiš novou revizi."
+
+[[entry.cs.faq]]
+q = "Je to už opravdu funkční?"
+a = "Tato verze běží jen v simulaci: každý kanál je simulovaný a nic se skutečně neodešle. Slouží k tomu, abys plán promyslel a vyzkoušel, než budou existovat skutečné kanály."
+
+[entry.en]
+title = "Designing your plan: intervals, friends and quorum"
+description = "A practical guide: how often to ask, how long to allow for an answer, which friends to choose, how high a quorum and how long a hold to set."
+lead = "A good plan fits your life, not an ideal user's. Every number in it is a choice between speed and certainty."
+body = """
+Start from your ordinary year. If you go three weeks without signal, an answer window shorter than three weeks will regularly end in silence and your friends will keep getting pointless questions. Nothing is set off by that, but people get tired of it. A shorter interval means a faster reaction and more questions; a longer one means peace and a slower reaction.
+
+Choose friends from different circles: family, work, a hobby. They should be people who can really reach you, not just see you online. Set the quorum so that one unavailable friend does not block the plan: with three friends, two is usual. A quorum equal to all your friends is safe, but any holiday of one of them stops the plan.
+
+Set the hold for each effect by how long you would need to notice and sign a stand-down. To be honest: in this release you design the plan and try it in the simulation; nothing is really sent. That is exactly what the simulation is for: you see what each choice would do before you involve anyone else.
+"""
+motives = [
+  "A plan that does not fit your life either falls out of use or bothers your friends with pointless questions.",
+  "Every number decides how fast and with what certainty something happens; it should be your conscious choice, not a default.",
+  "Trying a plan in the simulation is cheap; finding a design flaw at the moment it matters is not.",
+]
+consequences = [
+  "Shorter intervals and lower thresholds speed up the reaction, but increase questions to friends and the risk of false alarms.",
+  "Every later change is a new plan revision and needs your signature.",
+  "When your circle of people changes, change the plan too; a friend you cannot rely on weakens the quorum.",
+]
+example = "Petra sets a challenge every 14 days with seven days to answer, two independent channels, three friends (her sister, a colleague and her climbing partner), a quorum of two and a 24-hour hold. In the simulation she plays an on-time answer, a weekend in the mountains, an email outage and a late answer, and only then signs the plan."
+steps = [
+  "List the effects: what each person should receive and how irreversible it is.",
+  "Choose at least two independent channels for challenges.",
+  "Set an interval and an answer window longer than your usual absence.",
+  "Choose friends from different circles; each creates their own key, and you register its public half in the plan.",
+  "Set the friends' quorum and their window; two of three is usual.",
+  "For each effect, set the coordinators and a hold that matches how irreversible it is.",
+  "In the simulation, play an on-time answer, a miss, a channel outage, a late answer and a forged answer.",
+  "Sign the plan; sign every later change again.",
+]
+
+[[entry.en.faq]]
+q = "What if one of my friends travels or moves away?"
+a = "With a quorum of two of three the plan keeps working. With a quorum of all, it stops rather than carrying on. When your circle changes for good, update the plan and sign a new revision."
+
+[[entry.en.faq]]
+q = "Does it already work for real?"
+a = "This release runs only in simulation: every channel is simulated and nothing is really sent. It is there for you to think the plan through and try it before real channels exist."
+
+[[entry]]
+id = "telling-your-people"
+slug_cs = "co-rict-svym-lidem"
+slug_en = "telling-your-people"
+
+[entry.links]
+academy = ["designing-your-plan", "friends-are-not-nodes"]
+people = ["trusted-friend", "recipient", "coordinator"]
+actions = ["attest-contact", "attest-no-contact"]
+feedback = ["friends-asked"]
+use_cases = ["friend-confirmation", "archive-handover"]
+audiences = ["family-friends", "journalists"]
+
+[entry.cs]
+title = "Co říct svým lidem: přátelům, příjemcům i koordinátorům"
+description = "Plán funguje jen s lidmi, kteří vědí, co od nich čekáš. Co říct přátelům, příjemcům a koordinátorům, a co naopak neslibovat."
+lead = "Nejlepší plán selže, když tvůj přítel neví, na co se ho ptá. Pár vět předem ušetří spoustu nejistoty později."
+body = """
+Přátelům řekni, proč jsi vybral právě je a co od nich čekáš. Když se neozveš, plán je požádá, aby podepsali, zda tě zastihli. „Zastihl jsem ho“ znamená skutečný kontakt: telefonát, zprávu, kterou jsi napsal přímo jim, setkání. Ne to, že viděli tvůj příspěvek nebo zelenou tečku u jména. Jedno poctivé „zastihl“ cyklus uzavře, takže jejich podpis má váhu a nemají ho dávat lehkovážně v žádném směru. Důvod, proč se tak rozhodli, zůstává u nich; plán si ukládá jen jeho otisk.
+
+Příjemcům řekni, co by od tebe mohli dostat a co to bude znamenat: že nastaly podmínky, které sis určil, ne zprávu o tvém zdraví. Lidem, kteří budou provozovat koordinátory (dnes je hraje simulace), vysvětli, že nic nedosvědčují, jen potvrzují stejný stav plánu.
+
+A neslibuj víc, než plán umí. Tato verze běží jen v simulaci a nic skutečně neodešle. Nejlepší způsob, jak to lidem vysvětlit, je projít s nimi simulaci: uvidí výzvu, dotaz na přátele, ochrannou lhůtu i tvoje odvolání.
+"""
+motives = [
+  "Přítel, který neví, co znamená „zastihl“, může podepsat špatně a cyklus uzavřít nebo naopak posunout dál.",
+  "Příjemce, kterého nic nepřipravilo, si doručení vyloží jako zprávu o tvé smrti.",
+  "Lidé, kteří rozumějí, proč je plán opatrný, mu víc důvěřují a lépe ho podrží.",
+]
+consequences = [
+  "Tvoji přátelé nesou část odpovědnosti: jejich podpis rozhoduje, zda cyklus skončí, nebo jde dál.",
+  "Příjemci se dozvědí jen to, co dovolí tvoje podmínky, a nic o tvém zdraví.",
+  "Když se tvůj okruh změní, řekni to dotčeným lidem a uprav plán novou revizí.",
+]
+example = "Eva pozve Lucii, Adama a Ondřeje na kávu a projde s nimi plán v simulaci. Vysvětlí jim, že „zastihla jsem ji“ znamená, že spolu opravdu mluvili, ne že viděli její fotku z hor. Adam se zeptá, co dělat, když si nebude jistý; domluví se, že raději zkusí zavolat ještě jednou."
+steps = [
+  "Přátelům vysvětli, proč jsi je vybral a co bude znamenat dotaz od plánu.",
+  "Řekni jim, co je skutečný kontakt a co jen aktivita.",
+  "Domluvte se, jak se tě pokusí zastihnout, když se ozve plán.",
+  "Ať si každý přítel vytvoří vlastní klíč a nikomu ho nepůjčuje.",
+  "Příjemcům řekni, co by mohli dostat a co to znamená.",
+  "Řekni všem, že dokud běží ochranná lhůta, můžeš všechno zastavit.",
+  "Projděte spolu simulaci a vraťte se k tomu, když se plán změní.",
+]
+
+[[entry.cs.faq]]
+q = "Musí přátelé vědět, co je v balíku?"
+a = "Ne. Přátelé jen podepisují, zda tě zastihli, a obsah účinků vidět nepotřebují. Příjemce je jiná role a nemusí to být nikdo z nich."
+
+[entry.en]
+title = "What to tell your people: friends, recipients and coordinators"
+description = "A plan works only with people who know what you expect of them. What to tell friends, recipients and coordinators, and what not to promise."
+lead = "The best plan fails when your friend does not know what they are being asked. A few sentences in advance save a lot of uncertainty later."
+body = """
+Tell your friends why you chose them and what you expect. When you stay silent, the plan asks them to sign whether they reached you. “I reached them” means real contact: a call, a message you wrote to them directly, a meeting. Not that they saw your post or the green dot next to your name. One honest “reached” closes the cycle, so their signature carries weight and should not be given lightly either way. The reason for their decision stays with them; the plan stores only its digest.
+
+Tell your recipients what they might receive from you and what it will mean: that the conditions you set were met, not news about your health. Tell the people who will run coordinators (today the simulation plays them) that they attest nothing and only confirm the same plan state.
+
+And do not promise more than the plan can do. This release runs only in simulation and sends nothing for real. The best way to explain it is to walk your people through the simulation: they will see the challenge, the question to friends, the hold and your stand-down.
+"""
+motives = [
+  "A friend who does not know what “reached” means may sign wrongly and close the cycle or push it on.",
+  "A recipient nobody prepared will read a delivery as news of your death.",
+  "People who understand why the plan is cautious trust it more and support it better.",
+]
+consequences = [
+  "Your friends carry part of the responsibility: their signature decides whether the cycle ends or goes on.",
+  "Recipients learn only what your conditions allow, and nothing about your health.",
+  "When your circle changes, tell the people concerned and update the plan with a new revision.",
+]
+example = "Eva invites Lucie, Adam and Ondřej for coffee and walks them through the plan in the simulation. She explains that “I reached her” means they really talked, not that they saw her mountain photo. Adam asks what to do if he is unsure; they agree he would rather try calling once more."
+steps = [
+  "Tell your friends why you chose them and what a question from the plan will mean.",
+  "Tell them what counts as real contact and what is only activity.",
+  "Agree on how they will try to reach you when the plan asks.",
+  "Have each friend create their own key and lend it to nobody.",
+  "Tell your recipients what they might receive and what it means.",
+  "Tell everyone that while the hold runs, you can stop everything.",
+  "Walk through the simulation together, and come back to it when the plan changes.",
+]
+
+[[entry.en.faq]]
+q = "Do my friends need to know what is in the bundle?"
+a = "No. Friends only sign whether they reached you and do not need to see the content of any effect. A recipient is a different role and need not be any of them."

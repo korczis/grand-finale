@@ -56,6 +56,19 @@
   <p class="mt-1 text-body">{{ ex.status_note }}</p>
 </section>
 
+<section class="mt-14" aria-labelledby="guide-h">
+  <h2 id="guide-h" class="text-2xl font-bold text-heading">{{ trans(key="catalog_guide", lang=lang) }}</h2>
+  <p class="mb-5 mt-1 max-w-3xl text-body">{{ trans(key="catalog_home_lead", lang=lang) }}</p>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {%- for g in ex.guide %}
+    <li><a href="{{ base }}{{ g.path }}" class="group flex h-full gap-4 rounded-base border border-default bg-neutral-primary p-5 hover:border-brand hover:bg-neutral-secondary-soft">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-base bg-brand-softer text-fg-brand"><svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ g.icon }}"/></svg></span>
+      <span><span class="flex items-center gap-2 font-semibold text-heading group-hover:text-fg-brand">{{ g.title }} <span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-xs font-normal text-body">{{ g.count }}</span></span>
+      <span class="mt-1 block text-sm text-body">{{ g.description }}</span></span></a></li>
+    {%- endfor %}
+  </ul>
+</section>
+
 <section class="mt-14" aria-labelledby="more-h">
   <h2 id="more-h" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="continue", lang=lang) }}</h2>
   {% set items = ex.sections %}{% include "gf/parts/cards.html" %}

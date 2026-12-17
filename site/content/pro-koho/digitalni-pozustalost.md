@@ -77,6 +77,32 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.guide]]
+key = "academy"
+title = "Akademie"
+
+[[extra.guide.items]]
+description = "Praktický průvodce: jak často se ptát, kolik času dát na odpověď, koho vybrat za přátele, jak vysoký práh a jak dlouhou ochrannou lhůtu."
+id = "designing-your-plan"
+path = "akademie/jak-navrhnout-plan/"
+title = "Jak navrhnout plán: intervaly, přátelé a shoda"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+id = "principal"
+path = "lide/ty/"
+title = "Ty: ten, kdo plán píše a kdo ho může kdykoli zastavit"
+
+[[extra.guide.items]]
+description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
+id = "recipient"
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

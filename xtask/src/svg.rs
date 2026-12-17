@@ -425,20 +425,20 @@ pub fn motif(name: &str) -> Result<String, String> {
 }
 
 /// A 1200x630 social card: kicker, a title of up to three lines and a summary of up to three;
-/// with an audience's person (`crate::portrait`) on the right, the text keeps to the left column.
+/// with art (`crate::portrait::Art`: a person or a kind's icon) on the right, the text keeps to the left column.
 pub fn card_with(
     kicker: &str,
     title: &str,
     sub: &str,
     lang: &str,
-    person: Option<&crate::portrait::Persona>,
+    art: Option<&crate::portrait::Art>,
 ) -> String {
     let mut s = open(1200, 630, title);
     let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
-    if let Some(p) = person {
-        crate::portrait::draw(&mut s, p, 760.0);
+    if let Some(a) = art {
+        crate::portrait::draw_art(&mut s, a, 760.0);
     }
-    let (title_w, title_lines, title_px, title_dy, sub_w, sub_px) = if person.is_some() {
+    let (title_w, title_lines, title_px, title_dy, sub_w, sub_px) = if art.is_some() {
         (21, 4, 52, 60.0, 42, 25)
     } else {
         (30, 3, 60, 72.0, 62, 28)
@@ -473,7 +473,7 @@ pub fn card_with(
     } else {
         "korczis.github.io/grand-finale/en"
     };
-    let (url_x, url_anchor) = if person.is_some() {
+    let (url_x, url_anchor) = if art.is_some() {
         (340, "start")
     } else {
         (1128, "end")

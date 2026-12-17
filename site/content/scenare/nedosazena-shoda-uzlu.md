@@ -60,6 +60,68 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.guide]]
+key = "academy"
+title = "Akademie"
+
+[[extra.guide.items]]
+description = "Neznámý stav se nikdy nepočítá jako mlčení ani jako souhlas. Výpadek kanálu, chyba pravidla nebo chybějící shoda vedou na pauzu, nikdy na účinek."
+id = "unknown-pauses"
+path = "akademie/nejistota-zastavi/"
+title = "Když plán neví, zastaví se"
+
+[[extra.guide.items]]
+description = "Přítel podepíše, zda tě zastihl. Koordinátor jen potvrdí, že vidí stejný stav plánu. Plán potřebuje obojí a jedno nikdy nenahradí to druhé."
+id = "friends-are-not-nodes"
+path = "akademie/pratele-nejsou-uzly/"
+title = "Přátelé dosvědčují, koordinátoři se shodují: dvě různé věci"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
+id = "coordinator"
+path = "lide/koordinator/"
+title = "Koordinátor: nezávislá pojistka, že všichni vidí totéž"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Nezávislý koordinátor podepíše, že vidí stejný plán, cyklus, akci, kolo a stav důkazů. Až se jich shodne dost, začne ochranná lhůta."
+id = "acknowledge-round"
+path = "akce/potvrdit-kolo-shody/"
+title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když potřebný počet různých přátel podepíše, že tě nezastihli, plán to oznámí a teprve pak se ptá nezávislých koordinátorů. Není to závěr o tvém životě."
+id = "quorum-reached"
+path = "zpetna-vazba/shoda-pratel/"
+title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.guide.items]]
+description = "Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav, neshoda koordinátorů, nepodepsaná změna. Rozběhne ho jen tvá podepsaná verze."
+id = "plan-paused"
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným termínem potvrdit, že vidí stejný stav deníku. Bez shody se plán pozastaví."
+id = "coordination-round"
+path = "udalosti/kolo-shody-uzlu/"
+title = "Kolo shody koordinátorů: všichni musí vidět totéž"
+
 [[extra.rules]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"

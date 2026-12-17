@@ -1,0 +1,91 @@
+{#- One catalogue entry of any kind (registry/catalog/*.toml, xtask/src/catalog.rs): the lead, the
+    explanation, why it matters and what follows, an example, steps, the decision-trace records it
+    explains, questions, and every related page in both directions. One template for every kind. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<header class="mb-8 max-w-3xl">
+  <a href="{{ base }}{{ ex.kind_path }}" class="mb-3 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand-softer px-3 text-sm font-medium text-fg-brand hover:underline">{{ ex.kind_singular }}</a>
+  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
+  <p class="mt-4 text-xl leading-relaxed text-body">{{ ex.lead }}</p>
+</header>
+<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+  <div class="min-w-0">
+    <article class="format format-blue dark:format-invert max-w-3xl">{{ ctx.content | safe }}</article>
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      <section id="motives" class="rounded-base border border-default bg-neutral-primary p-6" aria-labelledby="motives-h">
+        <h2 id="motives-h" class="mb-4 flex items-center gap-2 text-lg font-bold text-heading">
+          <svg class="h-5 w-5 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12.01 6.001C6.5 1 1 8 5.782 13.001L12.011 20l6.23-7C23 8 17.5 1 12.01 6.002Z"/></svg>
+          {{ trans(key="catalog_motives", lang=lang) }}</h2>
+        <ul class="space-y-3 text-body">{% for m in ex.motives %}<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>{{ m }}</span></li>{% endfor %}</ul>
+      </section>
+      <section id="consequences" class="rounded-base border border-default bg-neutral-primary p-6" aria-labelledby="consequences-h">
+        <h2 id="consequences-h" class="mb-4 flex items-center gap-2 text-lg font-bold text-heading">
+          <svg class="h-5 w-5 text-fg-brand" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
+          {{ trans(key="catalog_consequences", lang=lang) }}</h2>
+        <ul class="space-y-3 text-body">{% for c in ex.consequences %}<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span><span>{{ c }}</span></li>{% endfor %}</ul>
+      </section>
+    </div>
+    {%- if ex.example %}
+    <figure id="example" class="mt-10 rounded-base border-s-4 border-brand bg-neutral-secondary-soft p-6">
+      <figcaption class="mb-2 text-sm font-semibold uppercase tracking-wide text-fg-brand">{{ trans(key="catalog_example", lang=lang) }}</figcaption>
+      <blockquote class="text-lg leading-relaxed text-heading">{{ ex.example }}</blockquote>
+    </figure>
+    {%- endif %}
+    {%- if ex.steps | length > 0 %}
+    <section id="steps" class="mt-10" aria-labelledby="steps-h">
+      <h2 id="steps-h" class="mb-4 text-xl font-bold text-heading">{{ trans(key="catalog_steps", lang=lang) }}</h2>
+      <ol class="relative space-y-6 border-s border-default ms-4">
+        {%- for s in ex.steps %}
+        <li class="ms-8"><span class="absolute -start-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-softer text-sm font-bold text-fg-brand ring-4 ring-neutral-primary">{{ loop.index }}</span><p class="pt-1 text-body">{{ s }}</p></li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endif %}
+    {%- if ex.trace | length > 0 %}
+    <section id="trace" class="mt-10" aria-labelledby="trace-h">
+      <h2 id="trace-h" class="mb-2 text-xl font-bold text-heading">{{ trans(key="catalog_trace", lang=lang) }}</h2>
+      <p class="mb-3 text-sm text-body-subtle">{{ trans(key="catalog_trace_note", lang=lang) }}</p>
+      <ul class="flex flex-wrap gap-2">{% for t in ex.trace %}<li class="rounded-base border border-default bg-neutral-primary px-3 py-2 text-sm"><span class="font-medium text-heading">{{ t.label }}</span> <code class="ms-1 text-xs text-body-subtle">{{ t.id }}</code></li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
+    {%- if ex.faq | length > 0 %}
+    <section id="faq" class="mt-10" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="mb-3 text-xl font-bold text-heading">{{ trans(key="catalog_faq", lang=lang) }}</h2>
+      <div class="divide-y divide-default rounded-base border border-default bg-neutral-primary">
+        {%- for q in ex.faq %}
+        <details class="group p-4"><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium text-heading">{{ q.q }}<svg class="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg></summary><p class="mt-2 text-body">{{ q.a }}</p></details>
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endif %}
+    {%- if ex.next %}
+    <nav class="mt-10 grid gap-3 sm:grid-cols-2" aria-label="{{ ex.kind_singular }} {{ ex.position[0] }} / {{ ex.position[1] }}">
+      <a rel="prev" href="{{ base }}{{ ex.prev.path }}" class="group flex min-h-11 flex-col rounded-base border border-default bg-neutral-primary p-4 hover:border-brand">
+        <span class="text-xs font-medium uppercase tracking-wide text-body-subtle">&larr; {{ trans(key="catalog_prev", lang=lang) }}</span>
+        <span class="mt-1 font-semibold text-heading group-hover:text-fg-brand">{{ ex.prev.title }}</span></a>
+      <a rel="next" href="{{ base }}{{ ex.next.path }}" class="group flex min-h-11 flex-col rounded-base border border-default bg-neutral-primary p-4 text-end hover:border-brand">
+        <span class="text-xs font-medium uppercase tracking-wide text-body-subtle">{{ trans(key="catalog_next", lang=lang) }} &rarr; <span class="ms-1 normal-case">{{ ex.position[0] }} / {{ ex.position[1] }}</span></span>
+        <span class="mt-1 font-semibold text-heading group-hover:text-fg-brand">{{ ex.next.title }}</span></a>
+    </nav>
+    {%- endif %}
+    {%- for g in ex.related %}
+    {% set ltitle = g.title %}{% set litems = g.items %}{% set lid = "related-" ~ g.key %}{% include "gf/parts/links.html" %}
+    {%- endfor %}
+  </div>
+  <aside class="hidden lg:block" aria-labelledby="onpage">
+    <nav class="sticky top-24 rounded-base border border-default bg-neutral-primary p-4">
+      <p id="onpage" class="mb-2 text-sm font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="catalog_on_page", lang=lang) }}</p>
+      <ul class="space-y-1 text-sm">
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#motives">{{ trans(key="catalog_motives", lang=lang) }}</a></li>
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#consequences">{{ trans(key="catalog_consequences", lang=lang) }}</a></li>
+        {%- if ex.example %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#example">{{ trans(key="catalog_example", lang=lang) }}</a></li>{% endif %}
+        {%- if ex.steps | length > 0 %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#steps">{{ trans(key="catalog_steps", lang=lang) }}</a></li>{% endif %}
+        {%- if ex.trace | length > 0 %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#trace">{{ trans(key="catalog_trace", lang=lang) }}</a></li>{% endif %}
+        {%- if ex.faq | length > 0 %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#faq">{{ trans(key="catalog_faq", lang=lang) }}</a></li>{% endif %}
+        {%- for g in ex.related %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#related-{{ g.key }}">{{ g.title }} <span class="ms-auto text-xs text-body-subtle">{{ g.items | length }}</span></a></li>{% endfor %}
+      </ul>
+    </nav>
+  </aside>
+</div>
+{% endblock content %}

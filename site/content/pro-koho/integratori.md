@@ -84,6 +84,22 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
+id = "coordinator"
+path = "lide/koordinator/"
+title = "Koordinátor: nezávislá pojistka, že všichni vidí totéž"
+
+[[extra.guide.items]]
+description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
+id = "operator"
+path = "lide/provozovatel/"
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+
 [[extra.rules]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"

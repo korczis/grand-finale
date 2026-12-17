@@ -1,0 +1,774 @@
+# Actions: what a person does in a plan, who may do it, when, and with what effect. Schema and
+# checks: xtask/src/catalog.rs.
+
+[kind]
+key = "actions"
+order = 30
+icon = "M13 3 4 14h7l-1 7 9-11h-7l1-7Z"
+
+[kind.cs]
+name = "Akce"
+singular = "Akce"
+slug = "akce"
+description = "Co může kdo v plánu udělat: potvrdit, že je v pořádku, podepsat svědectví, odvolat, zaregistrovat klíč nebo plán upravit."
+lead = "U každé akce najdeš, kdo ji smí provést, do kdy, co způsobí a co naopak nikdy způsobit nemůže."
+
+[kind.en]
+name = "Actions"
+singular = "Action"
+slug = "actions"
+description = "What each person can do in a plan: confirm they are well, sign an attestation, stand down, register a key or revise the plan."
+lead = "For each action: who may take it, until when, what it causes, and what it can never cause."
+
+[[entry]]
+id = "confirm-check-in"
+slug_cs = "potvrdit-vyzvu"
+slug_en = "confirm-a-check-in"
+
+[entry.links]
+people = ["principal"]
+feedback = ["challenge-notice", "confirmation-receipt", "cycle-closed"]
+activity = ["challenge-issued", "response-received", "window-closed"]
+academy = ["signatures-and-replay", "absence-of-evidence"]
+rules = ["deliberate-confirmation", "activity-is-not-confirmation", "evidence-binding"]
+features = ["regular-challenges", "evidence-verification"]
+use_cases = ["regular-check-in", "activity-not-proof"]
+trace = ["evidence.accepted.deliberate_confirmation", "window.confirmed", "evidence.counted_once"]
+
+[entry.cs]
+title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
+lead = "Nejběžnější akce celého plánu: dostaneš výzvu, odpovíš na ni a cyklus se v klidu uzavře."
+body = """
+Potvrdit můžeš jen ty, majitel plánu. Odpověď nese tvůj podpis (nebo kód, který ti kanál poslal) a je vázaná na konkrétní plán, cyklus, účel a čerstvou výzvu. Proto ji nikdo nemůže zkopírovat z minulého měsíce a použít znovu.
+
+Máš na to čas do konce okna, které sis v plánu nastavil. Když odpovíš včas, okno skončí potvrzením, počítadlo zmeškaných cyklů se vynuluje a nic dalšího se neděje. Pokud plán chce potvrzení na víc kanálech, počítá se každý kanál jen jednou.
+
+Odpověď je vždycky vědomý čin. Plán nepočítá, že jsi byl online, poslal e-mail nebo nahrál nový commit, a nepočítá ani to, že bezpečnostní skener otevřel odkaz ve zprávě. To všechno zapíše, ale jako potvrzení to nikdy neplatí.
+"""
+motives = [
+  "Chceš, aby plán věděl, že je všechno v pořádku, a nikoho zbytečně nezneklidňoval.",
+  "Pravidelná odpověď je nejlevnější pojistka: pár vteřin práce a celý cyklus je uzavřený.",
+]
+consequences = [
+  "Okno skončí potvrzením, cyklus se uzavře a počítadlo zmeškaných výzev se vrátí na nulu.",
+  "Přátelé se na nic neptají a žádný účinek se ani nezačne připravovat.",
+  "Odpověď na starou výzvu, na jiný plán nebo s cizím podpisem se odmítne a zapíše s důvodem.",
+]
+example = "Jana dostane v pondělí ráno výzvu a ve středu večer ji podepíše v aplikaci. Okno skončí potvrzením, cyklus se uzavře a další výzva přijde za čtrnáct dní."
+steps = [
+  "Přečti si výzvu: říká, ke kterému plánu a cyklu patří a do kdy platí.",
+  "Odpověz na kanálu, kterým přišla, svým podpisem nebo kódem z výzvy.",
+  "Zkontroluj potvrzení o přijetí; od té chvíle je cyklus uzavřený.",
+]
+
+[[entry.cs.faq]]
+q = "Stačí, že jsem byl ten týden aktivní na sítích?"
+a = "Ne. Aktivita se zapíše, ale nikdy nic nepotvrzuje. Kdokoli jiný ji může vyrobit a ty ji můžeš vyrobit, aniž bys o plánu věděl. Platí jen vědomá odpověď na výzvu."
+
+[[entry.cs.faq]]
+q = "Co když odpovím pozdě?"
+a = "Platná odpověď na výzvu tohoto cyklu, která přijde po okně, funguje jako odvolání: zastaví cyklus, ať plán zrovna čeká na přátele, na koordinátory, nebo běží ochranná lhůta, a to až do jejího konce včetně."
+
+[entry.en]
+title = "Confirm a check-in: say deliberately that you are fine"
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+lead = "The most common action in a plan: a challenge arrives, you answer it, and the cycle closes quietly."
+body = """
+Only you, the plan's owner, can confirm. Your answer carries your signature (or the code the channel sent you) and is bound to one plan, one cycle, one purpose and one fresh challenge. Nobody can copy last month's answer and use it again.
+
+You have until the end of the window you set in the plan. Answer in time and the window ends confirmed, the counter of missed cycles goes back to zero, and nothing else happens. If the plan asks for confirmation on several channels, each channel counts once.
+
+An answer is always a deliberate act. The plan does not count being online, sending email or pushing a commit, nor a security scanner opening the link in the message. It records all of that, but it never counts as confirmation.
+"""
+motives = [
+  "You want the plan to know that all is well, so it worries nobody for nothing.",
+  "A regular answer is the cheapest insurance there is: a few seconds and the cycle is closed.",
+]
+consequences = [
+  "The window ends confirmed, the cycle closes and the missed counter returns to zero.",
+  "Your friends are asked nothing, and no effect even begins to be prepared.",
+  "An answer to an old challenge, to another plan or with someone else's signature is refused and recorded with its reason.",
+]
+example = "Jana receives a challenge on Monday morning and signs it in the app on Wednesday evening. The window ends confirmed, the cycle closes, and the next challenge comes in fourteen days."
+steps = [
+  "Read the challenge: it says which plan and cycle it belongs to and until when it is valid.",
+  "Answer on the channel it came by, with your signature or the code from the challenge.",
+  "Check the receipt; from that moment the cycle is closed.",
+]
+
+[[entry.en.faq]]
+q = "Is it enough that I was active on social media that week?"
+a = "No. Activity is recorded but never confirms anything. Anyone else can produce it, and you can produce it without knowing about the plan. Only a deliberate answer to the challenge counts."
+
+[[entry.en.faq]]
+q = "What if I answer late?"
+a = "A valid answer to this cycle's challenge that arrives after the window works as a stand-down: it stops the cycle while the plan waits for friends or coordinators, or while the hold runs, up to and including its end."
+
+[[entry]]
+id = "attest-no-contact"
+slug_cs = "atestovat-nezastizeni"
+slug_en = "attest-no-contact"
+
+[entry.links]
+people = ["trusted-friend"]
+feedback = ["friends-asked", "quorum-reached"]
+activity = ["attestation-received", "quorum-evaluated"]
+academy = ["friends-are-not-nodes", "missed-is-not-dead"]
+rules = ["friend-attestation", "quorum-of-friends"]
+features = ["trusted-contacts", "escalation-grace"]
+use_cases = ["archive-handover", "forged-replies"]
+trace = ["attestation.no_contact", "attestation.conflicting", "quorum.met"]
+
+[entry.cs]
+title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
+description = "Přítel, kterého plán požádal, podepíše, že majitele plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+lead = "Když se majitel plánu neozve, plán se zeptá jeho přátel. Kdo se ho marně pokusil zastihnout, může to podepsat."
+body = """
+Tuto akci smí provést jen přítel, kterého majitel plánu zaregistroval a jehož klíč plán zná. Svědectví má smysl až poté, co plán přátele požádá, a platí jen do konce jejich okna. Je vázané na plán, cyklus a čerstvou žádost, takže ho nelze přenést do jiného cyklu.
+
+Přítel nepodepisuje nic víc, než že majitele plánu nezastihl. Jak a proč to zkoušel, si nechává u sebe; do plánu jde jen otisk jeho poznámky. Kdo podepíše zároveň „zastihl“ i „nezastihl“, jeho hlas propadne, rozpor se označí a shoda přátel v tom cyklu zůstane nerozhodnutá, takže se plán pozastaví.
+
+Jedno svědectví nic nespustí. Plán čeká na shodu k různých přátel, a i když se splní, následuje ještě shoda nezávislých koordinátorů a ochranná lhůta. Chybějící shoda nikdy nic neautorizuje.
+"""
+motives = [
+  "Majitel plánu tě požádal o pomoc a ty chceš poctivě říct, co víš: že se ti ho nepodařilo zastihnout.",
+  "Víš, že tvůj podpis je jen jeden z několika a že majitel plánu může všechno ještě zastavit.",
+]
+consequences = [
+  "Svědectví se započte jednou do shody přátel; další podpis od téhož přítele nic nepřidá.",
+  "Teprve k různých svědectví „nezastihl“ splní shodu; pak se o akci ještě musí shodnout koordinátoři.",
+  "Nikdo z toho nevyvozuje nic o životě majitele plánu: plán ví jen to, že ho nikdo nezastihl.",
+]
+example = "Marek dostane žádost od Petřina plánu. Dvakrát jí volá a zastaví se u ní, ale nikoho nezastihne. Podepíše „nezastihl“ a své poznámky si nechá v telefonu. Druhá přítelkyně, Eva, podepíše totéž a shoda dvou přátel je splněná."
+steps = [
+  "Přečti si žádost: ke kterému plánu a cyklu patří a do kdy platí.",
+  "Opravdu se majitele plánu zkus zastihnout cestami, které znáš.",
+  "Pokud se to nepodařilo, podepiš svým klíčem „nezastihl/a“; svůj popis si nech u sebe.",
+  "Když ho zastihneš ještě před podpisem, podepiš „zastihl/a“. Ozve-li se až po tvém „nezastihl/a“, ať sám pošle odvolání nebo odpoví na výzvu; tvůj druhý, opačný podpis by plán vzal jen jako rozpor.",
+]
+
+[[entry.cs.faq]]
+q = "Znamená moje svědectví, že se majiteli plánu něco stalo?"
+a = "Ne. Říká jen, že jsi ho v tomto cyklu nezastihl. Plán z toho nikdy nevyvozuje nic o jeho zdraví ani životě."
+
+[entry.en]
+title = "Attest no contact: a friend signs that they could not reach"
+description = "A friend the plan asked signs that they did not reach the plan's owner this cycle. That alone sets nothing off: k distinct friends must agree first."
+lead = "When the plan's owner stays silent, the plan asks their friends. A friend who tried and failed to reach them can sign that."
+body = """
+Only a friend the plan's owner registered, whose key the plan knows, may take this action. An attestation makes sense only after the plan asks the friends, and it is valid only until their window ends. It is bound to the plan, the cycle and a fresh request, so it cannot be carried into another cycle.
+
+The friend signs nothing more than that they did not reach the plan's owner. How and why they tried stays with them; only a digest of their note goes into the plan. A friend who signs both "reached" and "not reached" loses their vote, the conflict is flagged, and the friends' quorum for that cycle stays undecided, so the plan pauses.
+
+One attestation sets nothing off. The plan waits for k distinct friends, and even then it needs agreement among independent coordinators and a hold. A missing quorum never authorizes anything.
+"""
+motives = [
+  "The plan's owner asked you for help, and you want to say honestly what you know: that you could not reach them.",
+  "You know your signature is one of several and that the plan's owner can still stop everything.",
+]
+consequences = [
+  "The attestation counts once towards the friends' quorum; another signature from the same friend adds nothing.",
+  "Only k distinct no-contact attestations meet the quorum; then the coordinators still have to agree on the action.",
+  "Nobody concludes anything about the owner's life from it: the plan only knows that nobody reached them.",
+]
+example = "Marek receives a request from Petra's plan. He calls her twice and stops by her flat, but reaches nobody. He signs \"no contact\" and keeps his notes on his phone. A second friend, Eva, signs the same, and the quorum of two is met."
+steps = [
+  "Read the request: which plan and cycle it belongs to and until when it is valid.",
+  "Really try to reach the plan's owner in the ways you know.",
+  "If you could not, sign \"no contact\" with your key; keep your description to yourself.",
+  "If you reach them before you sign, sign \"contact\". If they turn up only after your \"no contact\", ask them to stand down or answer the challenge themselves; a second, opposite signature from you would only count as a conflict.",
+]
+
+[[entry.en.faq]]
+q = "Does my attestation mean something happened to the plan's owner?"
+a = "No. It only says you did not reach them this cycle. The plan never concludes anything about their health or life from it."
+
+[[entry]]
+id = "attest-contact"
+slug_cs = "atestovat-kontakt"
+slug_en = "attest-contact"
+
+[entry.links]
+people = ["trusted-friend", "principal"]
+feedback = ["friends-asked", "cycle-closed"]
+activity = ["attestation-received"]
+academy = ["friends-are-not-nodes"]
+rules = ["friend-attestation"]
+features = ["trusted-contacts"]
+use_cases = ["friend-confirmation"]
+trace = ["attestation.contact", "attestation.contact_confirmed"]
+
+[entry.cs]
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+description = "Přítel, který majitele plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
+lead = "Nejsilnější hlas přítele: „Mluvil jsem s ním.“ Jeden takový podpis stačí, aby se cyklus v klidu uzavřel."
+body = """
+Tuto akci smí provést registrovaný přítel v okně, kdy ho plán požádal o svědectví. Podepisuje, že majitele plánu skutečně zastihl, tedy s ním mluvil nebo ho viděl, ne že ho zahlédl online. Podpis je vázaný na plán, cyklus a tuto konkrétní žádost.
+
+Jakmile přijde tolik platných svědectví o kontaktu, kolik plán vyžaduje (obvykle jedno), cyklus se uzavře. Shoda přátel se už nepočítá, koordinátorů se plán na nic neptá a žádný účinek se nepřipravuje.
+
+Svědectví o kontaktu ale nenahrazuje vlastní potvrzení majitele plánu v dalších cyklech. Další výzva přijde jako obvykle a odpovědět na ni musí on sám.
+"""
+motives = [
+  "Víš, že je majitel plánu v pořádku, jen třeba ztratil telefon, a nechceš, aby plán zbytečně pokračoval.",
+  "Jedním podpisem ušetříš starosti ostatním přátelům i majiteli plánu.",
+]
+consequences = [
+  "Cyklus se uzavře bez účinku, i kdyby jiní přátelé podepsali „nezastihl“.",
+  "Kdo podepíše zároveň „zastihl“ i „nezastihl“, jeho hlas propadne a rozpor se označí; cyklus takovým podpisem neuzavře.",
+]
+example = "Plán Ondřeje se ptá jeho přátel. Lucie ho potká v kavárně: Ondřej má rozbitý telefon a o výzvě neví. Lucie podepíše „zastihla“ a cyklus se uzavře, i když Adam předtím podepsal, že ho nezastihl."
+steps = [
+  "Přečti si žádost a ověř, že patří k tomuto plánu a cyklu.",
+  "Majitele plánu opravdu zastihni, osobně nebo telefonem, tak, abys věděl, že je to on.",
+  "Podepiš svým klíčem „zastihl/a“ do konce okna přátel.",
+]
+
+[[entry.cs.faq]]
+q = "Stačí, že jsem ho viděl online?"
+a = "Ne. Online aktivita není kontakt. Podepiš jen to, co jsi opravdu zažil: rozhovor nebo setkání."
+
+[entry.en]
+title = "Attest contact: a friend's signature closes the cycle"
+description = "A friend who really reached the plan's owner signs it. One valid contact attestation closes the cycle, and no effect happens."
+lead = "A friend's strongest voice: \"I spoke to them.\" One such signature is enough to close the cycle quietly."
+body = """
+A registered friend may take this action in the window in which the plan asked them to attest. They sign that they really reached the plan's owner, spoke to them or saw them, not that they spotted them online. The signature is bound to the plan, the cycle and this request only.
+
+As soon as the plan has as many valid contact attestations as it requires (usually one), the cycle closes. The friends' quorum is no longer counted, the coordinators are not asked, and no effect is prepared.
+
+A contact attestation does not replace the owner's own confirmation in later cycles, though. The next challenge comes as usual, and the owner answers it themselves.
+"""
+motives = [
+  "You know the plan's owner is fine, maybe they just lost their phone, and you do not want the plan to go on for nothing.",
+  "One signature spares the other friends and the plan's owner a lot of worry.",
+]
+consequences = [
+  "The cycle closes without an effect, even if other friends signed \"no contact\".",
+  "A friend who signs both contact and no contact loses their vote and the conflict is flagged; such a signature closes nothing.",
+]
+example = "Ondřej's plan asks his friends. Lucie runs into him at a café: his phone is broken and he knows nothing about the challenge. Lucie signs \"contact\" and the cycle closes, even though Adam had signed that he could not reach him."
+steps = [
+  "Read the request and check that it belongs to this plan and cycle.",
+  "Really reach the plan's owner, in person or by phone, so that you know it is them.",
+  "Sign \"contact\" with your key before the friends' window ends.",
+]
+
+[[entry.en.faq]]
+q = "Is it enough that I saw them online?"
+a = "No. Online activity is not contact. Sign only what you really experienced: a conversation or a meeting."
+
+[[entry]]
+id = "acknowledge-round"
+slug_cs = "potvrdit-kolo-shody"
+slug_en = "acknowledge-a-round"
+
+[entry.links]
+people = ["coordinator"]
+feedback = ["hold-started", "plan-paused"]
+activity = ["coordination-round"]
+academy = ["friends-are-not-nodes", "hold-and-stand-down"]
+rules = ["node-agreement", "safe-path-to-action"]
+features = ["separate-effect-conditions", "self-hosting"]
+use_cases = ["no-node-agreement"]
+trace = ["coordination.ack", "coordination.disagreement", "coordination.agreed"]
+
+[entry.cs]
+title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
+description = "Nezávislý koordinátor podepíše, že vidí stejný plán, cyklus, akci, kolo a stav důkazů. Až se jich shodne dost, začne ochranná lhůta."
+lead = "Než se cokoli stane, musí se na stejném pohledu shodnout několik nezávislých koordinátorů. Každý to potvrzuje vlastním podpisem."
+body = """
+Tuto akci provádí jen koordinátor registrovaný v plánu; v této verzi je jen simulovaný. Přichází na řadu až poté, co se splnila shoda přátel, a platí jen do termínu daného kola. Podpis pokrývá otisk plánu, cyklus, akci, číslo kola, pozici v záznamu důkazů a termín, takže koordinátor přesně říká, co viděl.
+
+Koordinátor hlasuje buď „pokračovat“, nebo „počkat“. Když se dost koordinátorů shodne na „pokračovat“, začne ochranná lhůta. Když některý vidí jinou pozici důkazů nebo hlasuje „počkat“, kolo padá. Po posledním neúspěšném kole se plán pozastaví.
+
+Shoda koordinátorů je samostatná podmínka. Nenahrazuje svědectví přátel, nezkracuje ochrannou lhůtu a sama nic nespustí.
+"""
+motives = [
+  "Jeden koordinátor se může mýlit, být rozbitý nebo podvržený; shoda několika nezávislých koordinátorů tohle riziko snižuje.",
+  "Koordinátor chce podepsat jen to, co sám viděl, a nic víc.",
+]
+consequences = [
+  "Dostatek shodných potvrzení otevře ochrannou lhůtu, ve které majitel plánu ještě může všechno odvolat.",
+  "Jiný pohled nebo hlas „počkat“ kolo shodí; bez shody ve všech kolech se plán pozastaví.",
+  "Potvrzení se nedá použít pro jiný cyklus, akci ani kolo.",
+]
+example = "Po shodě přátel Petry se otevře kolo pro akci „předat archiv“. Dva ze tří simulovaných koordinátorů podepíšou stejnou pozici důkazů, práh je splněný a začne dvoudenní ochranná lhůta."
+steps = [
+  "Koordinátor načte záznam důkazů a zjistí, na jaké pozici je.",
+  "Podepíše plán, cyklus, akci, kolo, pozici a termín spolu s hlasem „pokračovat“ nebo „počkat“.",
+  "Plán potvrzení ověří a shodné hlasy porovná s prahem.",
+]
+
+[entry.en]
+title = "Acknowledge a round: a coordinator signs what it sees"
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+lead = "Before anything happens, several independent coordinators must agree on the same view. Each says so with its own signature."
+body = """
+Only a coordinator registered in the plan takes this action; in this release it is only simulated. It comes only after the friends' quorum is met, and it is valid only until the round's deadline. The signature covers the plan digest, the cycle, the action, the round number, the position in the evidence log and the deadline, so the coordinator states exactly what it saw.
+
+A coordinator votes either "proceed" or "hold". When enough coordinators agree on "proceed", the hold begins. When one sees a different evidence position or votes "hold", the round fails. After the last failed round, the plan pauses.
+
+The coordinators' agreement is a separate condition. It does not replace the friends' attestations, it does not shorten the hold, and on its own it sets nothing off.
+"""
+motives = [
+  "A single coordinator can be wrong, broken or forged; agreement among several independent coordinators lowers that risk.",
+  "A coordinator wants to sign only what it saw itself, nothing more.",
+]
+consequences = [
+  "Enough matching acknowledgments open the hold, during which the plan's owner can still stand everything down.",
+  "A different view or a \"hold\" vote fails the round; with no agreement in any round, the plan pauses.",
+  "An acknowledgment cannot be used for another cycle, action or round.",
+]
+example = "After Petra's friends reach their quorum, a round opens for the action \"hand over the archive\". Two of three simulated coordinators sign the same evidence position, the threshold is met, and a two-day hold begins."
+steps = [
+  "The coordinator reads the evidence log and notes its position.",
+  "It signs the plan, cycle, action, round, position and deadline with a \"proceed\" or \"hold\" vote.",
+  "The plan verifies the acknowledgment and counts the matching votes against the threshold.",
+]
+
+[[entry]]
+id = "stand-down"
+slug_cs = "odvolat"
+slug_en = "stand-down"
+
+[entry.links]
+people = ["principal"]
+feedback = ["hold-started", "cycle-closed"]
+activity = ["stand-down-received", "hold-running"]
+academy = ["hold-and-stand-down"]
+rules = ["hold-and-stand-down"]
+features = ["escalation-grace"]
+use_cases = ["late-reply"]
+trace = ["cancel.stand_down", "evidence.accepted.late_confirmation", "cancel.after_effect"]
+
+[entry.cs]
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+description = "Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už nic nevrátí."
+lead = "Tvoje pojistka proti omylu: jediný podpis zastaví všechno, co se v tomto cyklu chystá."
+body = """
+Odvolat smíš jen ty, a to podpisem svého klíče pro konkrétní cyklus. Stejně funguje i platná odpověď na výzvu tohoto cyklu, která přišla po okně. Přítel ani koordinátor za tebe odvolat nemůže.
+
+Odvolání platí od otevření okna přes čekání na přátele a kola koordinátorů až do konce ochranné lhůty, a to včetně posledního okamžiku: když odvolání a konec lhůty připadnou na stejnou chvíli, vyhraje odvolání. Vyhraje i nad splněnou shodou přátel a nad shodou koordinátorů.
+
+Historie se ale nepřepisuje. Odvolání, které přijde až po účinku, se jen zapíše; co se v simulaci už stalo, nevrátí. Odvolání také nemění plán samotný: další cyklus začne jako obvykle.
+"""
+motives = [
+  "Vrátil ses z hor a zjistil, že plán už se ptal přátel; chceš to celé zastavit.",
+  "Víš, že někdo mohl podepsat omylem, a chceš mít poslední slovo ty.",
+]
+consequences = [
+  "Cyklus se zruší a žádný účinek se nestane, ani když se přátelé a koordinátoři už shodli.",
+  "Odvolání po účinku se zapíše jako pozdní a nic nevrátí.",
+  "Plán dál běží beze změny; další cyklus přijde podle rozvrhu.",
+]
+example = "Tomáš se po týdnu v nemocnici podívá do aplikace: přátelé už podepsali a běží ochranná lhůta. Podepíše odvolání hodinu před jejím koncem. Cyklus se zruší a žádný archiv se nepředá."
+steps = [
+  "Otevři aplikaci nebo kanál, kterým ti chodí výzvy.",
+  "Podepiš odvolání pro aktuální cyklus (nebo odpověz na jeho výzvu, i pozdě).",
+  "Zkontroluj, že plán ukazuje zrušený cyklus; stihni to do konce ochranné lhůty.",
+]
+
+[[entry.cs.faq]]
+q = "Co když odvolám minutu po konci lhůty?"
+a = "Pak už se účinek v simulaci stal. Odvolání se zapíše, ale nic nevrátí. Proto si ochrannou lhůtu nastav tak dlouhou, abys ji reálně stihl."
+
+[entry.en]
+title = "Stand down: your signature stops the cycle until the hold ends"
+description = "A signed stand-down or a valid late reply stops the cycle at any point up to and including the end of the hold. After the effect it undoes nothing."
+lead = "Your insurance against a mistake: one signature stops everything this cycle was preparing."
+body = """
+Only you may stand down, by signing with your key for a specific cycle. A valid answer to this cycle's challenge that arrives after the window works the same way. Neither a friend nor a coordinator can stand down for you.
+
+A stand-down is valid from the moment the window opens, through the friends' window and the coordinators' rounds, until the end of the hold, including its very last instant: when a stand-down and the end of the hold fall on the same moment, the stand-down wins. It also wins over a met friends' quorum and over the coordinators' agreement.
+
+History is not rewritten, though. A stand-down that arrives after the effect is only recorded; it undoes nothing that already happened in the simulation. Nor does a stand-down change the plan itself: the next cycle starts as usual.
+"""
+motives = [
+  "You came back from the mountains and found the plan has already asked your friends; you want to stop it all.",
+  "You know someone may have signed by mistake, and you want the last word to be yours.",
+]
+consequences = [
+  "The cycle is cancelled and no effect happens, even if friends and coordinators have already agreed.",
+  "A stand-down after the effect is recorded as late and undoes nothing.",
+  "The plan keeps running unchanged; the next cycle comes on schedule.",
+]
+example = "After a week in hospital, Tomáš opens the app: his friends have signed and the hold is running. He signs a stand-down an hour before it ends. The cycle is cancelled and no archive is handed over."
+steps = [
+  "Open the app or the channel your challenges come by.",
+  "Sign a stand-down for the current cycle (or answer its challenge, even late).",
+  "Check that the plan shows the cycle as cancelled; do it before the hold ends.",
+]
+
+[[entry.en.faq]]
+q = "What if I stand down a minute after the hold ends?"
+a = "Then the effect has already happened in the simulation. The stand-down is recorded but undoes nothing. That is why you set the hold long enough to make it in practice."
+
+[[entry]]
+id = "register-key"
+slug_cs = "zaregistrovat-klic"
+slug_en = "register-a-key"
+
+[entry.links]
+people = ["principal", "trusted-friend", "coordinator"]
+feedback = ["refusal-explained"]
+activity = ["evidence-rejected"]
+academy = ["signatures-and-replay"]
+rules = ["evidence-binding", "authorized-revision"]
+features = ["trusted-contacts", "evidence-verification"]
+use_cases = ["forged-replies"]
+trace = ["evidence.rejected.", "plan.unauthorized"]
+
+[entry.cs]
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+description = "Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen veřejnou část a každý klíč patří k jedné roli; podpis cizím klíčem neplatí."
+lead = "Každý, kdo v plánu něco podepisuje, k tomu potřebuje vlastní klíč. Registrace určí, čí podpis plán uzná a k čemu."
+body = """
+Klíč si každý vytvoří sám a do plánu dá jen jeho veřejnou část. Soukromý klíč nikdy neopouští svého majitele. Ty pak veřejné klíče zapíšeš do plánu spolu s rolí: majitel plánu, přítel, nebo koordinátor. Dva přátelé se stejným klíčem plánem neprojdou.
+
+Registrace je změna obsahu plánu, takže ji musíš podepsat jako novou verzi. Do té doby se plán pozastaví a nic nespustí. Podpis klíčem, který plán nezná, nebo klíčem v jiné roli, se odmítne a zapíše s důvodem.
+
+Klíče v ukázkových plánech a v simulátoru jsou veřejné schválně: jsou odvozené z jejich jmen a neplatí nikde jinde. Plán, který má opravdu sloužit, potřebuje klíče, které si lidé vytvořili sami.
+"""
+motives = [
+  "Chceš, aby plán uznal jen podpisy lidí, které jsi vybral, a nikoho jiného.",
+  "Přítel chce mít jistotu, že za něj nikdo nemůže podepsat svědectví.",
+]
+consequences = [
+  "Plán ověří každý podpis proti registrovanému klíči a jeho roli; cizí podpis se odmítne.",
+  "Nový klíč znamená novou verzi plánu, kterou musíš podepsat; do té doby plán stojí.",
+]
+example = "Eva si v aplikaci vytvoří klíč a pošle Petře jeho veřejnou část. Petra ji přidá do plánu jako přítele a novou verzi podepíše. Od té chvíle plán uzná Evino svědectví, a jen to."
+steps = [
+  "Každý účastník si vytvoří vlastní klíč a pošle majiteli plánu jen veřejnou část.",
+  "Majitel ji přidá do plánu s rolí: přítel, nebo koordinátor.",
+  "Majitel podepíše novou verzi plánu; bez podpisu se plán pozastaví.",
+]
+
+[[entry.cs.faq]]
+q = "Můžu použít klíče z ukázek?"
+a = "Na zkoušení v simulátoru ano. Pro skutečný plán ne: ukázkové klíče jsou veřejné, takže s nimi může podepsat kdokoli."
+
+[entry.en]
+title = "Register a key: who may sign in the plan"
+description = "You, your friends and the coordinators sign with your own keys. The plan knows only the public half, and each key has one role; a stranger's signature counts for nothing."
+lead = "Everyone who signs anything in the plan needs their own key. Registering it decides whose signature the plan accepts, and for what."
+body = """
+Each person creates their key themselves and puts only its public half into the plan. The private key never leaves its owner. You then write the public keys into the plan with a role: owner, friend or coordinator. Two friends sharing a key do not pass validation.
+
+Registering a key changes the plan's content, so you must sign it as a new version. Until then the plan pauses and sets nothing off. A signature by a key the plan does not know, or by a key in another role, is refused and recorded with its reason.
+
+The keys in the sample plans and the simulator are public on purpose: they are derived from their names and valid nowhere else. A plan meant for real use needs keys that people created themselves.
+"""
+motives = [
+  "You want the plan to accept signatures only from the people you chose, and nobody else.",
+  "A friend wants to be sure that nobody can sign an attestation in their name.",
+]
+consequences = [
+  "The plan checks every signature against the registered key and its role; a stranger's is refused.",
+  "A new key means a new plan version you must sign; until then the plan stands still.",
+]
+example = "Eva creates a key in the app and sends Petra its public half. Petra adds it to the plan as a friend and signs the new version. From then on the plan accepts Eva's attestation, and only hers."
+steps = [
+  "Each participant creates their own key and sends the plan's owner only the public half.",
+  "The owner adds it to the plan with a role: friend or coordinator.",
+  "The owner signs the new plan version; without that signature the plan pauses.",
+]
+
+[[entry.en.faq]]
+q = "Can I use the keys from the samples?"
+a = "For trying things out in the simulator, yes. For a real plan, no: the sample keys are public, so anyone can sign with them."
+
+[[entry]]
+id = "set-up-plan"
+slug_cs = "sestavit-plan"
+slug_en = "set-up-a-plan"
+
+[entry.links]
+people = ["principal"]
+academy = ["designing-your-plan", "one-rule-per-effect", "telling-your-people"]
+feedback = ["refusal-explained", "challenge-notice"]
+activity = ["cycle-opened"]
+rules = ["safe-path-to-action", "authorized-revision"]
+features = ["visual-editor", "separate-effect-conditions"]
+use_cases = ["archive-handover", "confidential-bundle"]
+trace = ["plan.invalid", "schedule.due"]
+
+[entry.cs]
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+lead = "Celý plán je jeden cyklus nakreslený předem: co se stane, když odpovíš, když mlčíš a když nikdo neví."
+body = """
+Plán sestavuješ jen ty. Nastavíš rozvrh výzev, kanály, délku okna, přátele a kolik z nich se musí shodnout, koordinátory a jejich práh, ochrannou lhůtu a účinky. Každý účinek, třeba dopis rodině nebo archiv redakci, má vlastní pravidlo.
+
+Než plán začne běžet, kontrola ověří, že každá cesta k účinku vede přes ověřené mlčení a splněnou shodu přátel a nikdy přes neznámý stav. Plán, který tohle nesplní, se nepřijme a dozvíš se proč. Přijatý plán podepíšeš a teprve pak začne první cyklus.
+
+Sestavit plán neznamená nic odeslat. V této verzi jsou všechny kanály i účinky simulované, takže si plán můžeš v klidu vyzkoušet.
+"""
+motives = [
+  "Chceš předem a přesně rozhodnout, co se stane, místo abys to nechal na náhodě nebo na cizím systému.",
+  "Chceš, aby každý účinek měl vlastní, srozumitelné podmínky, které můžeš ukázat lidem, kterých se týkají.",
+]
+consequences = [
+  "Podepsaný plán spustí první cyklus podle rozvrhu.",
+  "Plán s nebezpečnou cestou k účinku se odmítne ještě před spuštěním.",
+  "Tvoji přátelé a koordinátoři vědí, co a kdy po nich plán bude chtít.",
+]
+example = "Petra v editoru nastaví výzvu každých 14 dní, sedm dní na odpověď, tři přátele se shodou dvou a dvoudenní ochrannou lhůtu. Dopis sestře a archiv redakci dostanou každý vlastní pravidlo. Kontrola plán přijme a Petra ho podepíše."
+steps = [
+  "Zvol rozvrh výzev, kanály a délku okna na odpověď.",
+  "Vyber přátele, kolik se jich musí shodnout, a koordinátory s prahem.",
+  "Pro každý účinek napiš vlastní pravidlo a nastav ochrannou lhůtu.",
+  "Nech plán zkontrolovat, vyzkoušej ho v simulaci a podepiš ho.",
+]
+
+[entry.en]
+title = "Set up a plan: a schedule, people and a rule for every effect"
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+lead = "A whole plan is one cycle drawn in advance: what happens when you answer, when you stay silent, and when nobody knows."
+body = """
+Only you set up your plan. You choose the challenge schedule, the channels, the length of the window, the friends and how many of them must agree, the coordinators and their threshold, the hold and the effects. Every effect, a letter to your family or an archive for an editor, has its own rule.
+
+Before the plan runs, a check makes sure every path to an effect passes verified silence and a met friends' quorum, and never an unknown state. A plan that fails this is refused, and you are told why. You sign the accepted plan, and only then does the first cycle start.
+
+Setting up a plan sends nothing. In this release every channel and every effect is simulated, so you can try your plan out in peace.
+"""
+motives = [
+  "You want to decide in advance and precisely what will happen, rather than leave it to chance or to someone else's system.",
+  "You want every effect to have its own clear conditions that you can show to the people it concerns.",
+]
+consequences = [
+  "A signed plan starts its first cycle on schedule.",
+  "A plan with an unsafe path to an effect is refused before it ever runs.",
+  "Your friends and coordinators know what the plan will ask of them, and when.",
+]
+example = "In the editor, Petra sets a challenge every 14 days, seven days to answer, three friends with a quorum of two, and a two-day hold. The letter to her sister and the archive for the editor each get their own rule. The check accepts the plan and Petra signs it."
+steps = [
+  "Choose the challenge schedule, the channels and the length of the answer window.",
+  "Pick the friends, how many must agree, and the coordinators with their threshold.",
+  "Write a rule for each effect and set the hold.",
+  "Have the plan checked, try it in the simulation, and sign it.",
+]
+
+[[entry]]
+id = "revise-plan"
+slug_cs = "upravit-plan"
+slug_en = "revise-a-plan"
+
+[entry.links]
+people = ["principal", "adversary"]
+feedback = ["plan-paused", "refusal-explained"]
+academy = ["policy-proposes-host-enforces", "designing-your-plan"]
+rules = ["authorized-revision", "policy-proposes-host-enforces"]
+features = ["visual-editor", "rhai-policies"]
+use_cases = ["cautious-policy", "recovery-after-outage"]
+trace = ["plan.unauthorized", "plan.invalid"]
+
+[entry.cs]
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+description = "Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis. Dokud novou verzi nepodepíšeš, plán stojí a nic nespustí."
+lead = "Život se mění a plán s ním. Jen ty ho smíš upravit, a každou novou verzi musíš podepsat."
+body = """
+Upravit plán smíš jen ty. Změnit můžeš cokoli: přidat přítele, prodloužit okno, změnit pravidlo pro účinek. Tvůj podpis ale pokrývá přesný obsah plánu, takže každá změna obsahu ho zneplatní. Přesunutí krabiček v editoru obsah nemění a podpis nechá platný.
+
+Dokud novou verzi nepodepíšeš, plán se pozastaví a nevznikne jediný záměr. Stejně dopadne i ten, kdo by plán zkusil potají změnit: bez tvého klíče novou verzi nepodepíše, takže jeho změna nic nespustí.
+
+Každý podpis v plánu, tvůj i přátel, jmenuje přesnou verzi plánu, ke které patří. Podpis daný staré verzi se tak nedá přenést na novou.
+"""
+motives = [
+  "Přestěhoval ses, máš nové přátele nebo jiné číslo a chceš, aby plán odpovídal skutečnosti.",
+  "Po zkušenosti z jednoho cyklu chceš delší okno nebo opatrnější pravidlo.",
+]
+consequences = [
+  "Do podpisu nové verze plán stojí; nic se neodešle a nikdo se neptá.",
+  "Neautorizovaná změna nikdy nic nespustí, jen plán pozastaví.",
+  "Nová verze se znovu kontroluje: nebezpečná cesta k účinku se nepřijme.",
+]
+example = "Adam si změní telefonní číslo a v editoru upraví kanál SMS. Plán se pozastaví, dokud Adam novou verzi nepodepíše; pak běží dál s novým kanálem."
+steps = [
+  "Otevři plán v editoru a proveď změnu.",
+  "Nech novou verzi zkontrolovat a vyzkoušej ji v simulaci.",
+  "Podepiš novou verzi; do té doby plán stojí.",
+  "Řekni přátelům o změně, která se jich týká.",
+]
+
+[[entry.cs.faq]]
+q = "Co když mi někdo plán změní bez mého vědomí?"
+a = "Bez tvého podpisu se změněný plán pozastaví a nic nespustí. Uvidíš, že plán čeká na autorizaci, a můžeš zjistit proč."
+
+[entry.en]
+title = "Revise a plan: every change needs your new signature"
+description = "You can change your plan at any time, but every change of content invalidates your signature. Until you sign the new version, the plan stands still."
+lead = "Life changes and so does the plan. Only you may revise it, and you must sign every new version."
+body = """
+Only you may revise your plan. You can change anything: add a friend, lengthen the window, change an effect's rule. But your signature covers the plan's exact content, so any change of content invalidates it. Moving boxes around in the editor changes no content and leaves the signature valid.
+
+Until you sign the new version, the plan pauses and not a single intent is formed. The same happens to anyone who tries to change the plan behind your back: without your key they cannot sign the new version, so their change sets nothing off.
+
+Every signature in the plan, yours and your friends', names the exact version of the plan it belongs to. A signature given to an old version cannot be carried over to a new one.
+"""
+motives = [
+  "You moved, have new friends or a new number, and want the plan to match reality.",
+  "After living through one cycle, you want a longer window or a more cautious rule.",
+]
+consequences = [
+  "Until the new version is signed, the plan stands still: nothing is sent and nobody is asked.",
+  "An unauthorized change never sets anything off; it only pauses the plan.",
+  "The new version is checked again: an unsafe path to an effect is refused.",
+]
+example = "Adam changes his phone number and updates the SMS channel in the editor. The plan pauses until Adam signs the new version; then it runs on with the new channel."
+steps = [
+  "Open the plan in the editor and make the change.",
+  "Have the new version checked and try it in the simulation.",
+  "Sign the new version; until then the plan stands still.",
+  "Tell your friends about any change that concerns them.",
+]
+
+[[entry.en.faq]]
+q = "What if someone changes my plan without my knowing?"
+a = "Without your signature the changed plan pauses and sets nothing off. You will see that the plan is waiting for authorization, and you can find out why."
+
+[[entry]]
+id = "simulate-plan"
+slug_cs = "vyzkouset-plan"
+slug_en = "simulate-a-plan"
+
+[entry.links]
+people = ["principal", "trusted-friend", "operator"]
+feedback = ["effect-simulated"]
+activity = ["cycle-opened"]
+academy = ["designing-your-plan", "absence-of-evidence"]
+rules = ["safe-path-to-action"]
+features = ["simulator", "visual-editor"]
+use_cases = ["contact-outage", "late-reply"]
+trace = ["effect.simulated_", "cycle."]
+
+[entry.cs]
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+lead = "Než plánu svěříš něco důležitého, podívej se, jak by se zachoval: když odpovíš, když mlčíš, když vypadne kanál."
+body = """
+Vyzkoušet plán může kdokoli, kdo ho má k dispozici: ty, přítel, kterému chceš plán vysvětlit, nebo provozovatel. Simulátor dostane plán a scénář, tedy seznam vymyšlených událostí v čase, a vyhodnotí ho stejným pravidlem jako skutečný běh.
+
+Výsledkem je stopa: každý krok s tím, co plán viděl, co rozhodl a podle jakého pravidla. Stejný plán, stejný záznam a stejný okamžik dají vždy úplně stejnou stopu, takže výsledek si může kdokoli ověřit znovu.
+
+Simulace nikdy nic neodešle. Účinky jsou jen zapsané jako simulované a v této verzi ostatně ani jinak běžet nemohou.
+"""
+motives = [
+  "Chceš vidět, co se stane, když budeš dva týdny bez signálu, dřív než se to opravdu stane.",
+  "Chceš přátelům ukázat, co po nich plán bude chtít a kdy.",
+]
+consequences = [
+  "Odhalíš příliš krátké okno, chybějícího přítele nebo nejasné pravidlo dřív, než na tom záleží.",
+  "Stopu můžeš komukoli ukázat a on si ji přehraje se stejným výsledkem.",
+]
+example = "Lucie si přehraje scénář „výpadek SMS na tři dny“. Stopa ukáže, že kanál nebyl zdravý celé okno, takže stav je neznámý a plán se pozastaví místo toho, aby se ptal přátel. Lucie si tím ověří, že výpadek nic nespustí."
+steps = [
+  "Vyber plán a scénář, nebo si scénář poskládej sám.",
+  "Posouvej čas a sleduj, co plán v každém kroku vidí a rozhoduje.",
+  "U každého kroku si přečti pravidlo, podle kterého plán rozhodl.",
+]
+
+[entry.en]
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+lead = "Before you trust your plan with something important, see how it behaves: when you answer, when you stay silent, when a channel fails."
+body = """
+Anyone who has the plan can simulate it: you, a friend you want to explain the plan to, or the operator. The simulator takes the plan and a scenario, a list of invented events over time, and evaluates it by the same rules as a real run.
+
+The result is a trace: every step with what the plan saw, what it decided and by which rule. The same plan, the same log and the same moment always give exactly the same trace, so anyone can check the result again.
+
+A simulation never sends anything. Effects are only recorded as simulated, and in this release they cannot run any other way anyway.
+"""
+motives = [
+  "You want to see what happens if you are without signal for two weeks, before it really happens.",
+  "You want to show your friends what the plan will ask of them, and when.",
+]
+consequences = [
+  "You catch a window that is too short, a missing friend or an unclear rule before it matters.",
+  "You can show the trace to anyone, and they can replay it with the same result.",
+]
+example = "Lucie replays the scenario \"SMS down for three days\". The trace shows the channel was not healthy for the whole window, so the state is unknown and the plan pauses instead of asking her friends. Lucie has checked that an outage sets nothing off."
+steps = [
+  "Pick a plan and a scenario, or put a scenario together yourself.",
+  "Move time forward and watch what the plan sees and decides at each step.",
+  "For each step, read the rule the plan decided by.",
+]
+
+[[entry]]
+id = "report-channel-health"
+slug_cs = "nahlasit-stav-kanalu"
+slug_en = "report-channel-health"
+
+[entry.links]
+people = ["operator"]
+feedback = ["unknown-state", "plan-paused"]
+activity = ["channel-health-recorded", "window-closed"]
+academy = ["unknown-pauses", "absence-of-evidence"]
+rules = ["unknown-is-not-silence"]
+features = ["regular-challenges", "evidence-verification"]
+use_cases = ["contact-outage", "recovery-after-outage"]
+trace = ["window.elapsed_healthy", "window.unknown_observation", "challenge.no_channel"]
+
+[entry.cs]
+title = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení"
+description = "Záznam o stavu kanálu říká, zda doručování fungovalo celé okno. Jen pak se mlčení počítá; jinak je stav neznámý a plán se pozastaví."
+lead = "Mlčení něco znamená, jen když víš, že výzva mohla dojít a odpověď se mohla vrátit. Přesně to dokládá záznam o stavu kanálu."
+body = """
+Stav kanálu hlásí ten, kdo kanál provozuje; v této verzi je to vstup simulace ve scénáři. Záznam říká, za jaké období platí, zda byl kanál zdravý a zda doručování bylo úplné. Počítají se jen záznamy přijaté před koncem okna; hlášení, které dorazí později, rozhodnutí o okně nezmění.
+
+Když okno skončí bez odpovědi, plán se podívá, zda záznamy pokrývají celé okno na dostatečném počtu kanálů. Pokud ano, jde o ověřené mlčení a plán může pokračovat k přátelům. Pokud kdekoli chybí kus, nebo kanál nebyl zdravý, je stav neznámý a plán se pozastaví.
+
+Hlášení o zdraví nikdy nic nepotvrzuje a samo nic nespustí. A když v okamžiku výzvy hlásí výpadek všechny její kanály, výzva se vůbec nevydá a stav je neznámý.
+"""
+motives = [
+  "Provozovatel chce, aby výpadek jeho kanálu nikdy nevypadal jako mlčení majitele plánu.",
+  "Majitel plánu chce mít jistotu, že rozbitý telefon nebo spadlý server nic nespustí.",
+]
+consequences = [
+  "Zdravé a úplné záznamy za celé okno dovolí, aby se mlčení počítalo.",
+  "Mezera nebo nezdravý kanál znamená neznámý stav a pauzu, ne zmeškaný cyklus.",
+  "Když jsou v okamžiku výzvy všechny její kanály hlášené jako nedostupné, výzva se nevydá a stav je neznámý.",
+]
+example = "Během Evina okna hlásí e-mailový kanál tři dny výpadek. Eva neodpoví, ale záznamy nepokrývají celé okno zdravým stavem, takže plán zapíše neznámý stav a pozastaví se. Přátel se nikdo neptá."
+steps = [
+  "Provozovatel sleduje, zda kanál doručuje a zda doručování bylo úplné.",
+  "Za každé období zapíše záznam: kanál, od kdy do kdy, zdravý nebo ne, úplný nebo ne.",
+  "Záznam musí dorazit před koncem okna, ke kterému se vztahuje.",
+]
+
+[[entry.cs.faq]]
+q = "Proč se při nejistotě plán nezeptá rovnou přátel?"
+a = "Protože neznámý stav není mlčení. Kdyby se plán ptal přátel pokaždé, když vypadne server, každý výpadek by vypadal jako zmeškaný cyklus. Pauza je bezpečnější."
+
+[entry.en]
+title = "Report channel health: no proof of health, no silence"
+description = "A channel health record says whether delivery worked for the whole window. Only then does silence count; otherwise the state is unknown and the plan pauses."
+lead = "Silence means something only when you know the challenge could arrive and the answer could come back. A channel health record proves exactly that."
+body = """
+Channel health is reported by whoever runs the channel; in this release it is simulation input in the scenario. A record says which period it covers, whether the channel was healthy and whether delivery was complete. Only records received before the window ends count; a report that arrives later does not change the decision.
+
+When a window ends without an answer, the plan checks whether the records cover the whole window on enough channels. If they do, the silence is verified and the plan may go on to the friends. If any piece is missing, or a channel was not healthy, the state is unknown and the plan pauses.
+
+A health report never confirms anything and sets nothing off on its own. And when every channel of a challenge reports an outage at that moment, the challenge is not issued at all and the state is unknown.
+"""
+motives = [
+  "The operator wants an outage of their channel never to look like the plan owner's silence.",
+  "The plan's owner wants to be sure that a broken phone or a server going down sets nothing off.",
+]
+consequences = [
+  "Healthy, complete records for the whole window let silence count.",
+  "A gap or an unhealthy channel means an unknown state and a pause, not a missed cycle.",
+  "When every channel of a challenge is reported down at that moment, no challenge is issued and the state is unknown.",
+]
+example = "During Eva's window the email channel reports three days of outage. Eva does not answer, but the records do not cover the whole window with a healthy state, so the plan records an unknown state and pauses. Nobody asks her friends."
+steps = [
+  "The operator watches whether the channel delivers and whether delivery was complete.",
+  "For each period they write a record: channel, from when to when, healthy or not, complete or not.",
+  "The record must arrive before the end of the window it covers.",
+]
+
+[[entry.en.faq]]
+q = "Why does the plan not simply ask the friends when in doubt?"
+a = "Because unknown is not silence. If the plan asked the friends every time a server went down, every outage would look like a missed cycle. A pause is safer."

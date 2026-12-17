@@ -19,6 +19,8 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 |---|---|
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, the way into the simulation and the exact rules. |
+| [catalog.html](catalog.html) | A catalogue kind's index (xtask/src/catalog.rs): its lead, tabs to every other kind of the guide with their counts, and a card per entry. |
+| [entry.html](entry.html) | One catalogue entry of any kind (registry/catalog/*.toml, xtask/src/catalog.rs): the lead, the explanation, why it matters and what follows, an example, steps, the decision-trace records it explains, questions, and every related page in both directions. |
 | [faq.html](faq.html) | FAQ: every question has its own anchor. |
 | [feature.html](feature.html) | A feature: its real status, what it does, the plan graph with its node highlighted, a configuration fragment read from the reference plan, its limits and where it is used. |
 | [home.html](home.html) | Home, cs at / and en at /en/: the question, two actions, a timeline derived from the reference simulation and the audiences. |

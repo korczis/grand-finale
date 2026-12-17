@@ -17,6 +17,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
 | [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, and per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs). |
+| [guide.spec.mjs](guide.spec.mjs) | The guide (registry/catalog/*.toml, xtask/src/catalog.rs): every kind is in the sidebar's guide group and in the kind tabs with its count; every entry page carries its motives, consequences, on-page navigation and related links, and every related link is shown back on its target. |
 | [journey.spec.mjs](journey.spec.mjs) | The reader's path in each language: home -> audience -> its use case -> a rule it rests on -> the simulation step where that rule decided. |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
 | [reader.spec.mjs](reader.spec.mjs) | What every reader gets: a phone (390 px: no sideways scroll, 16 px text, 44 px targets, a collapsed menu), a keyboard (skip link, simulation controls), no JavaScript (the static timeline and every fact), and the screenshots the report carries. |

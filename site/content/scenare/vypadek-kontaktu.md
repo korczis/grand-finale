@@ -53,6 +53,74 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.guide]]
+key = "academy"
+title = "Akademie"
+
+[[extra.guide.items]]
+description = "Ticho může znamenat vybitý telefon, výpadek pošty nebo dovolenou. Plán proto mlčení počítá, jen když ví, že výzva k tobě opravdu mohla dorazit."
+id = "absence-of-evidence"
+path = "akademie/chybejici-dukaz/"
+title = "Když odpověď chybí, ještě nevíš proč"
+
+[[extra.guide.items]]
+description = "Neznámý stav se nikdy nepočítá jako mlčení ani jako souhlas. Výpadek kanálu, chyba pravidla nebo chybějící shoda vedou na pauzu, nikdy na účinek."
+id = "unknown-pauses"
+path = "akademie/nejistota-zastavi/"
+title = "Když plán neví, zastaví se"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+id = "adversary"
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+id = "simulate-plan"
+path = "akce/vyzkouset-plan/"
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+
+[[extra.guide.items]]
+description = "Záznam o stavu kanálu říká, zda doručování fungovalo celé okno. Jen pak se mlčení počítá; jinak je stav neznámý a plán se pozastaví."
+id = "report-channel-health"
+path = "akce/nahlasit-stav-kanalu/"
+title = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán nemůže ověřit, že tvé kanály fungovaly po celé okno, tvoje mlčení se nepočítá. Stav je neznámý a plán se bezpečně zastaví."
+id = "unknown-state"
+path = "zpetna-vazba/neznamy-stav/"
+title = "Neznámý stav: plán neví, a proto se zastaví"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s ním může plán brát mlčení jako mlčení; bez něj je stav neznámý."
+id = "channel-health-recorded"
+path = "udalosti/stav-kanalu/"
+title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.guide.items]]
+description = "Na konci okna plán rozhodne jen podle toho, co do té doby přijal: potvrzení, mlčení na ověřeně zdravých kanálech, nebo neznámý stav."
+id = "window-closed"
+path = "udalosti/okno-skoncilo/"
+title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"

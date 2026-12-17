@@ -63,6 +63,74 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.guide]]
+key = "academy"
+title = "Academy"
+
+[[extra.guide.items]]
+description = "A friend signs whether they reached you. A coordinator only confirms it sees the same plan state. The plan needs both, and neither ever replaces the other."
+id = "friends-are-not-nodes"
+path = "en/academy/friends-are-not-nodes/"
+title = "Friends attest, coordinators agree: two different things"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
+id = "trusted-friend"
+path = "en/people/trusted-friend/"
+title = "Trusted friend: signs whether they reached you"
+
+[[extra.guide.items]]
+description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
+id = "independent-witness"
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "A friend the plan asked signs that they did not reach the plan's owner this cycle. That alone sets nothing off: k distinct friends must agree first."
+id = "attest-no-contact"
+path = "en/actions/attest-no-contact/"
+title = "Attest no contact: a friend signs that they could not reach"
+
+[[extra.guide.items]]
+description = "A friend who really reached the plan's owner signs it. One valid contact attestation closes the cycle, and no effect happens."
+id = "attest-contact"
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.guide.items]]
+description = "You, your friends and the coordinators sign with your own keys. The plan knows only the public half, and each key has one role; a stranger's signature counts for nothing."
+id = "register-key"
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When you stay silent and your channels provably worked, the plan asks the friends you chose to try to reach you and to sign how it went."
+id = "friends-asked"
+path = "en/feedback/friends-asked/"
+title = "Friends asked: try to reach them and sign the result"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."
+id = "quorum-evaluated"
+path = "en/activity/quorum-evaluated/"
+title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 id = "friend-attestation"

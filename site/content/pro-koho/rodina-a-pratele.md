@@ -70,6 +70,32 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.guide]]
+key = "academy"
+title = "Akademie"
+
+[[extra.guide.items]]
+description = "Praktický průvodce: jak často se ptát, kolik času dát na odpověď, koho vybrat za přátele, jak vysoký práh a jak dlouhou ochrannou lhůtu."
+id = "designing-your-plan"
+path = "akademie/jak-navrhnout-plan/"
+title = "Jak navrhnout plán: intervaly, přátelé a shoda"
+
+[[extra.guide.items]]
+description = "Plán funguje jen s lidmi, kteří vědí, co od nich čekáš. Co říct přátelům, příjemcům a koordinátorům, a co naopak neslibovat."
+id = "telling-your-people"
+path = "akademie/co-rict-svym-lidem/"
+title = "Co říct svým lidem: přátelům, příjemcům i koordinátorům"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
+id = "trusted-friend"
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
 [[extra.rules]]
 description = "Přítel podepíše, zda principála zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"

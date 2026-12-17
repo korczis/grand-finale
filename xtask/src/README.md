@@ -13,6 +13,7 @@ description: "`cargo xtask <command>`: the repository's generators and gates."
 
 | File | What it is |
 |---|---|
+| [catalog.rs](catalog.rs) | The generic catalogue. Every file under `registry/catalog/` declares one kind (people, actions, feedback, activity, the academy, ...) and its entries; this module turns all of them into bilingual pages, list pages, navigation, social cards and links in both directions. Adding a kind is adding a TOML file: no template, route or Rust code per kind. |
 | [fixtures.rs](fixtures.rs) | Fixture plans: embed the Rhai sources, fill test public keys, derive the cautious variant and sign every plan with the principal's published test key. Deterministic: Ed25519 signatures are deterministic (RFC 8032), so a second run writes identical bytes. |
 | [main.rs](main.rs) | `cargo xtask <command>`: the repository's generators and gates. |
 | [portrait.rs](portrait.rs) | Synthetic portraits for the audience social cards: one painted person per audience, drawn as layered vector shapes with soft blurred light and shadow (head, face, hair strands, clothing folds, an accessory) plus a badge that names the audience's deciding moment. Every person is invented; none depicts a real individual. The drawing is deterministic: a seeded generator places the hair strands, so the same registry always yields the same bytes. |

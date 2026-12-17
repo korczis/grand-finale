@@ -70,6 +70,32 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.guide]]
+key = "academy"
+title = "Academy"
+
+[[extra.guide.items]]
+description = "A practical guide: how often to ask, how long to allow for an answer, which friends to choose, how high a quorum and how long a hold to set."
+id = "designing-your-plan"
+path = "en/academy/designing-your-plan/"
+title = "Designing your plan: intervals, friends and quorum"
+
+[[extra.guide.items]]
+description = "A plan works only with people who know what you expect of them. What to tell friends, recipients and coordinators, and what not to promise."
+id = "telling-your-people"
+path = "en/academy/telling-your-people/"
+title = "What to tell your people: friends, recipients and coordinators"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
+id = "trusted-friend"
+path = "en/people/trusted-friend/"
+title = "Trusted friend: signs whether they reached you"
+
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 id = "friend-attestation"

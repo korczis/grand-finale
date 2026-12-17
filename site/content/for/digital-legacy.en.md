@@ -77,6 +77,32 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.guide]]
+key = "academy"
+title = "Academy"
+
+[[extra.guide.items]]
+description = "A practical guide: how often to ask, how long to allow for an answer, which friends to choose, how high a quorum and how long a hold to set."
+id = "designing-your-plan"
+path = "en/academy/designing-your-plan/"
+title = "Designing your plan: intervals, friends and quorum"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+path = "en/people/you/"
+title = "You: the one who writes the plan and can stop it at any time"
+
+[[extra.guide.items]]
+description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
+id = "recipient"
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"

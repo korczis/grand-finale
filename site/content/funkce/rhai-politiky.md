@@ -45,6 +45,46 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.guide]]
+key = "academy"
+title = "Akademie"
+
+[[extra.guide.items]]
+description = "Měnitelná pravidla smějí zvolit cestu, délku okna pro přátele nebo zvýšit práh. Bezpečnou cestu ale nikdy neobejdou a každá jejich chyba vede na pauzu."
+id = "policy-proposes-host-enforces"
+path = "akademie/pravidlo-navrhuje-hostitel-rozhoduje/"
+title = "Pravidlo navrhuje, hostitel rozhoduje"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis. Dokud novou verzi nepodepíšeš, plán stojí a nic nespustí."
+id = "revise-plan"
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav, neshoda koordinátorů, nepodepsaná změna. Rozběhne ho jen tvá podepsaná verze."
+id = "plan-paused"
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Po okně přátel plán spočítá, kolik různých přátel s různými klíči podepsalo „nezastihl/a“. Chybějící shoda nikdy nic nepovolí."
+id = "quorum-evaluated"
+path = "udalosti/shoda-pratel/"
+title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku ochranné lhůty a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"

@@ -121,6 +121,44 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.guide]]
+key = "academy"
+title = "Akademie"
+
+[[extra.guide.items]]
+description = "Měnitelná pravidla smějí zvolit cestu, délku okna pro přátele nebo zvýšit práh. Bezpečnou cestu ale nikdy neobejdou a každá jejich chyba vede na pauzu."
+id = "policy-proposes-host-enforces"
+path = "akademie/pravidlo-navrhuje-hostitel-rozhoduje/"
+title = "Pravidlo navrhuje, hostitel rozhoduje"
+
+[[extra.guide.items]]
+description = "Praktický průvodce: jak často se ptát, kolik času dát na odpověď, koho vybrat za přátele, jak vysoký práh a jak dlouhou ochrannou lhůtu."
+id = "designing-your-plan"
+path = "akademie/jak-navrhnout-plan/"
+title = "Jak navrhnout plán: intervaly, přátelé a shoda"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+id = "set-up-plan"
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.guide.items]]
+description = "Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis. Dokud novou verzi nepodepíšeš, plán stojí a nic nespustí."
+id = "revise-plan"
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.guide.items]]
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+id = "simulate-plan"
+path = "akce/vyzkouset-plan/"
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
 id = "safe-path-to-action"

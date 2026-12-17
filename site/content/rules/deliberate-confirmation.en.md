@@ -84,6 +84,86 @@ path = "en/features/regular-check-ins/"
 status = "simulated"
 title = "Regular check-ins"
 
+[[extra.guide]]
+key = "academy"
+title = "Academy"
+
+[[extra.guide.items]]
+description = "The plan never concludes death or incapacity. It knows only cycle states: confirmed, missed, unknown, paused, stood down and carried out."
+id = "missed-is-not-dead"
+path = "en/academy/missed-is-not-dead/"
+title = "A missed check-in says nothing about your life"
+
+[[extra.guide.items]]
+description = "Every answer carries the plan digest, the cycle number and a fresh challenge. So an old signature cannot be reused and a forged one fails verification."
+id = "signatures-and-replay"
+path = "en/academy/signatures-and-replay/"
+title = "A signature answers only one question"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+path = "en/people/you/"
+title = "You: the one who writes the plan and can stop it at any time"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan sends you a fresh challenge with a deadline. You answer with your signature and that is it. It means nothing more."
+id = "challenge-notice"
+path = "en/feedback/challenge-notice/"
+title = "Challenge notice: the plan asks whether you are well"
+
+[[extra.guide.items]]
+description = "When the plan has verified your signature and matched it to this challenge, it tells you the answer counts and when the next challenge comes."
+id = "confirmation-receipt"
+path = "en/feedback/confirmation-receipt/"
+title = "Confirmation receipt: your answer counts"
+
+[[extra.guide.items]]
+description = "At the end of a cycle the plan says how it ended (confirmed, missed or stood down) and when the next one starts. Missed never means something happened to you."
+id = "cycle-closed"
+path = "en/feedback/cycle-closed/"
+title = "Cycle closed: how it ended and what comes next"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan issues a fresh challenge bound to this plan, cycle and purpose. In the simulation it is recorded, never sent."
+id = "challenge-issued"
+path = "en/activity/challenge-issued/"
+title = "Challenge issued: the plan asks whether you are well"
+
+[[extra.guide.items]]
+description = "A signed answer to a fresh challenge that arrives inside the window confirms that window. What counts is when the plan received it, not the sender's clock."
+id = "response-received"
+path = "en/activity/response-received/"
+title = "Response received: your deliberate answer to the challenge"
+
+[[extra.guide.items]]
+description = "Being online, reading mail or pushing a commit is recorded, but the plan never takes it as an answer. An automated link fetch is rejected outright."
+id = "activity-ignored"
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

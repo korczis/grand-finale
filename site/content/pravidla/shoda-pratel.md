@@ -130,6 +130,86 @@ path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
 title = "Důvěryhodné kontakty"
 
+[[extra.guide]]
+key = "academy"
+title = "Akademie"
+
+[[extra.guide.items]]
+description = "Přítel podepíše, zda tě zastihl. Koordinátor jen potvrdí, že vidí stejný stav plánu. Plán potřebuje obojí a jedno nikdy nenahradí to druhé."
+id = "friends-are-not-nodes"
+path = "akademie/pratele-nejsou-uzly/"
+title = "Přátelé dosvědčují, koordinátoři se shodují: dvě různé věci"
+
+[[extra.guide.items]]
+description = "Měnitelná pravidla smějí zvolit cestu, délku okna pro přátele nebo zvýšit práh. Bezpečnou cestu ale nikdy neobejdou a každá jejich chyba vede na pauzu."
+id = "policy-proposes-host-enforces"
+path = "akademie/pravidlo-navrhuje-hostitel-rozhoduje/"
+title = "Pravidlo navrhuje, hostitel rozhoduje"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
+id = "trusted-friend"
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
+[[extra.guide.items]]
+description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
+id = "independent-witness"
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.guide.items]]
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+id = "adversary"
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Přítel, kterého plán požádal, podepíše, že majitele plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+id = "attest-no-contact"
+path = "akce/atestovat-nezastizeni/"
+title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když se neozveš a kanály prokazatelně fungovaly, plán požádá přátele, které sis vybral, aby tě zkusili zastihnout a podepsali, jak to dopadlo."
+id = "friends-asked"
+path = "zpetna-vazba/zadost-pratelum/"
+title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+
+[[extra.guide.items]]
+description = "Když potřebný počet různých přátel podepíše, že tě nezastihli, plán to oznámí a teprve pak se ptá nezávislých koordinátorů. Není to závěr o tvém životě."
+id = "quorum-reached"
+path = "zpetna-vazba/shoda-pratel/"
+title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Po ověřeném mlčení plán požádá tvé přátele o podepsané svědectví. Jedno platné „zastihl/a jsem“ cyklus uzavře, „nezastihl/a“ se sčítá."
+id = "attestation-received"
+path = "udalosti/svedectvi-pritele/"
+title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
+
+[[extra.guide.items]]
+description = "Po okně přátel plán spočítá, kolik různých přátel s různými klíči podepsalo „nezastihl/a“. Chybějící shoda nikdy nic nepovolí."
+id = "quorum-evaluated"
+path = "udalosti/shoda-pratel/"
+title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

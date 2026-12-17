@@ -86,6 +86,46 @@ path = "pro-koho/"
 label = "Vyzkoušet simulaci"
 path = "simulace/"
 
+[[extra.guide]]
+count = 10
+description = "Krátké lekce o principech, na kterých Grand Finale stojí: proč mlčení není důkaz, proč rozhoduje shoda a proč tvé odvolání vždy vyhrává."
+icon = "M12 4 2 9l10 5 10-5-10-5Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"
+key = "academy"
+path = "akademie/"
+title = "Akademie"
+
+[[extra.guide]]
+count = 7
+description = "Kdo v plánu vystupuje: ty, přátelé, koordinátoři, příjemci, nezávislý svědek, provozovatel i ten, kdo by plán rád zneužil."
+icon = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"
+key = "people"
+path = "lide/"
+title = "Lidé a role"
+
+[[extra.guide]]
+count = 10
+description = "Co může kdo v plánu udělat: potvrdit, že je v pořádku, podepsat svědectví, odvolat, zaregistrovat klíč nebo plán upravit."
+icon = "M13 3 4 14h7l-1 7 9-11h-7l1-7Z"
+key = "actions"
+path = "akce/"
+title = "Akce"
+
+[[extra.guide]]
+count = 10
+description = "Co ti plán v každém kroku řekne: že výzva přišla, že potvrzení platí, že je stav neznámý, nebo proč něco odmítl."
+icon = "M12 5.4V3m0 2.4a5.3 5.3 0 0 1 5.1 5.3v1.8c0 2.4 1.9 3 1.9 4.2 0 .6 0 1.3-.5 1.3H5.5C5 18 5 17.3 5 16.7c0-1.2 1.9-1.8 1.9-4.2v-1.8A5.3 5.3 0 0 1 12 5.4ZM8.7 18c.1.9.3 1.5.9 2.1a3.5 3.5 0 0 0 4.7 0c.6-.6 1.2-1.2 1.3-2.1H8.7Z"
+key = "feedback"
+path = "zpetna-vazba/"
+title = "Zpětná vazba"
+
+[[extra.guide]]
+count = 12
+description = "Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý důkaz."
+icon = "M3 12h4l3-8 4 16 3-8h4"
+key = "activity"
+path = "udalosti/"
+title = "Události"
+
 [[extra.sections]]
 description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda uzlů, ochranná lhůta. Co rozhoduješ ty a co hlídá runtime."
 path = "jak-to-funguje/"

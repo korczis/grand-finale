@@ -11,6 +11,10 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 
 **Path:** [Grand Finale](../README.md) / registry
 
+| Folder | What it holds |
+|---|---|
+| [catalog/](catalog/README.md) | The guide: one TOML file per kind (people, actions, feedback, activity, academy), each entry rendered as its own bilingual page with motives, consequences and links shown both ways. |
+
 | File | What it is |
 |---|---|
 | [architecture.toml](architecture.toml) | Technical detail pages (cs /architektura/<slug_cs>/, en /en/architecture/<slug_en>/). |

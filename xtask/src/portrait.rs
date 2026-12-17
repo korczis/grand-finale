@@ -135,6 +135,77 @@ pub fn persona(motif: &str) -> Result<Persona, String> {
             E::Headset,
             B::Terminal,
         ),
+        // The roles of the guide (registry/catalog/people.toml), keyed by entry id.
+        "principal" => p(
+            "#e8b896",
+            "#4a3426",
+            "#5b7896",
+            H::Bun,
+            "#be185d",
+            W::Sweater,
+            E::None,
+            B::Confirm,
+        ),
+        "trusted-friend" => p(
+            "#c68b62",
+            "#1c1917",
+            "#3b2416",
+            H::Short,
+            "#0e7490",
+            W::Sweater,
+            E::Glasses,
+            B::Confirm,
+        ),
+        "coordinator" => p(
+            "#f1cfb4",
+            "#9ca3af",
+            "#4b6a88",
+            H::Short,
+            "#334155",
+            W::Shirt,
+            E::Headset,
+            B::Partition,
+        ),
+        "recipient" => p(
+            "#8d5a3b",
+            "#16110e",
+            "#2e1c12",
+            H::Long,
+            "#7c3aed",
+            W::Sweater,
+            E::None,
+            B::Letter,
+        ),
+        "independent-witness" => p(
+            "#e3ad86",
+            "#6b3f22",
+            "#6b5a2e",
+            H::Curly,
+            "#15803d",
+            W::Cardigan,
+            E::Glasses,
+            B::Confirm,
+        ),
+        "operator" => p(
+            "#a86b45",
+            "#1c1917",
+            "#3b2416",
+            H::Short,
+            "#1e293b",
+            W::Hoodie,
+            E::Beard,
+            B::Terminal,
+        ),
+        "adversary" => p(
+            "#d4a07a",
+            "#27272a",
+            "#3f3f46",
+            H::Hooded,
+            "#3f3f46",
+            W::Hoodie,
+            E::None,
+            B::Lock,
+        ),
         other => {
             return Err(format!(
                 "no persona for motif '{other}' (xtask/src/portrait.rs)"
@@ -218,6 +289,31 @@ fn strands(s: &mut String, p: &Persona, clip: &str, reach: f64, n: usize) {
         w!(s, "<path d=\"M{x0:.1} {y0:.1} Q{cx:.1} {cy:.1} {x1:.1} {y1:.1}\" stroke=\"{col}\" stroke-width=\"{wd:.1}\" opacity=\"{op:.2}\"/>");
     }
     s.push_str("</g>\n");
+}
+
+/// What stands on the right of a social card: a painted person, or a kind's icon drawn large.
+pub enum Art<'a> {
+    Person(Persona),
+    Icon(&'a str),
+}
+
+/// The art drawn into the card's right column, a 440x630 box whose top-left corner is (`x`, 0).
+pub fn draw_art(s: &mut String, art: &Art, x: f64) {
+    match art {
+        Art::Person(p) => draw(s, p, x),
+        Art::Icon(d) => icon(s, d, x),
+    }
+}
+
+/// A kind's 24x24 icon at ten times its size, on a glass tile with rings.
+fn icon(s: &mut String, d: &str, x: f64) {
+    w!(s, "<defs><radialGradient id=\"pglow\" cx=\"0.5\" cy=\"0.45\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#60a5fa\" stop-opacity=\"0.45\"/><stop offset=\"1\" stop-color=\"#60a5fa\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"ptile\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\" stop-opacity=\"0.18\"/><stop offset=\"1\" stop-color=\"#ffffff\" stop-opacity=\"0.04\"/></linearGradient></defs>");
+    w!(s, "<g transform=\"translate({x} 0)\"><circle cx=\"200\" cy=\"300\" r=\"250\" fill=\"url(#pglow)\"/>");
+    for (i, r) in [230.0, 180.0, 130.0].iter().enumerate() {
+        w!(s, "<circle cx=\"200\" cy=\"300\" r=\"{r}\" fill=\"none\" stroke=\"#93c5fd\" stroke-opacity=\"{:.2}\" stroke-width=\"2\"/>", 0.12 + i as f64 * 0.06);
+    }
+    w!(s, "<rect x=\"70\" y=\"170\" width=\"260\" height=\"260\" rx=\"48\" fill=\"url(#ptile)\" stroke=\"#bfdbfe\" stroke-opacity=\"0.5\" stroke-width=\"2\"/>");
+    w!(s, "<g transform=\"translate(80 180) scale(10)\"><path d=\"{d}\" fill=\"none\" stroke=\"#dbeafe\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g>");
 }
 
 /// The portrait drawn into a 440x630 box whose top-left corner is (`x`, 0).

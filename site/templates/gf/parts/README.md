@@ -15,6 +15,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 |---|---|
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state). |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
+| [guide.html](guide.html) | The guide pages that link to this page (xtask/src/catalog.rs backlinks): one titled list per kind, read from `ex.guide`; nothing when no entry links here. |
 | [links.html](links.html) | A titled list of links: `ltitle`, `litems`, `lid`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (proposed\|illustrated\|simulated\|implemented\|verified, the labels of project.honest-status) and its label `stl`; text and icon, never colour alone. |

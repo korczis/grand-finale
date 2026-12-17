@@ -70,6 +70,32 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.guide]]
+key = "academy"
+title = "Academy"
+
+[[extra.guide.items]]
+description = "A plan works only with people who know what you expect of them. What to tell friends, recipients and coordinators, and what not to promise."
+id = "telling-your-people"
+path = "en/academy/telling-your-people/"
+title = "What to tell your people: friends, recipients and coordinators"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+path = "en/people/you/"
+title = "You: the one who writes the plan and can stop it at any time"
+
+[[extra.guide.items]]
+description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
+id = "independent-witness"
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

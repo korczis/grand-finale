@@ -4,7 +4,8 @@
 import { BASE, expect, test } from './fixtures.mjs';
 
 const PAGES = ['', 'en/', 'pro-koho/novinari/', 'en/use-cases/friend-confirmation/', 'pravidla/vedome-potvrzeni/',
-  'en/simulate/digital-archive-handover/', 'en/features/', 'otazky/', 'en/architecture/plan-model/'];
+  'en/simulate/digital-archive-handover/', 'en/features/', 'otazky/', 'en/architecture/plan-model/',
+  'akademie/', 'en/people/you/', 'udalosti/'];
 
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

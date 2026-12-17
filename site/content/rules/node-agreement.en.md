@@ -135,6 +135,74 @@ path = "en/features/self-hosting/"
 status = "proposed"
 title = "Self-hosted independent nodes"
 
+[[extra.guide]]
+key = "academy"
+title = "Academy"
+
+[[extra.guide.items]]
+description = "An unknown state never counts as silence or as consent. A channel outage, a failing rule or a missing agreement lead to a pause, never to an effect."
+id = "unknown-pauses"
+path = "en/academy/unknown-pauses/"
+title = "When the plan does not know, it stops"
+
+[[extra.guide.items]]
+description = "A friend signs whether they reached you. A coordinator only confirms it sees the same plan state. The plan needs both, and neither ever replaces the other."
+id = "friends-are-not-nodes"
+path = "en/academy/friends-are-not-nodes/"
+title = "Friends attest, coordinators agree: two different things"
+
+[[extra.guide.items]]
+description = "A letter to your sister and an archive for a colleague should not share conditions. Each effect has its own coordinator threshold, rounds and hold."
+id = "one-rule-per-effect"
+path = "en/academy/one-rule-per-effect/"
+title = "Every effect has its own rule"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
+id = "coordinator"
+path = "en/people/coordinator/"
+title = "Coordinator: an independent check that everyone sees the same"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+id = "acknowledge-round"
+path = "en/actions/acknowledge-a-round/"
+title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the required number of distinct friends sign that they could not reach you, the plan says so and only then asks independent coordinators."
+id = "quorum-reached"
+path = "en/feedback/quorum-reached/"
+title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.guide.items]]
+description = "When the coordinators agree, a hold begins. The plan tells you exactly until when your stand-down counts; until then nothing is released."
+id = "hold-started"
+path = "en/feedback/hold-started/"
+title = "Hold started: the last moment to stop everything"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Before an effect comes anywhere near, independent coordinators must confirm in a timed round that they see the same state of the log. Without agreement the plan pauses."
+id = "coordination-round"
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

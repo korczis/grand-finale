@@ -1,0 +1,576 @@
+# People and roles: who takes part in a plan, what they see, what they may do and why. Schema and
+# checks: xtask/src/catalog.rs.
+
+[kind]
+key = "people"
+order = 20
+icon = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"
+card = "person"
+
+[kind.cs]
+name = "Lidé a role"
+singular = "Role"
+slug = "lide"
+description = "Kdo v plánu vystupuje: ty, přátelé, koordinátoři, příjemci, nezávislý svědek, provozovatel i ten, kdo by plán rád zneužil."
+lead = "U každé role najdeš, co vidí, co smí udělat, proč se zapojí a co z její účasti plyne pro ostatní."
+
+[kind.en]
+name = "People and roles"
+singular = "Role"
+slug = "people"
+description = "Who takes part in a plan: you, your friends, coordinators, recipients, an independent witness, the operator, and anyone who would abuse it."
+lead = "For each role: what it sees, what it may do, why it takes part, and what its part means for everyone else."
+
+[[entry]]
+id = "principal"
+slug_cs = "ty"
+slug_en = "you"
+
+[entry.links]
+actions = ["confirm-check-in", "stand-down", "set-up-plan"]
+feedback = ["challenge-notice", "confirmation-receipt"]
+academy = ["missed-is-not-dead", "hold-and-stand-down"]
+features = ["regular-challenges", "escalation-grace"]
+rules = ["deliberate-confirmation", "hold-and-stand-down"]
+audiences = ["digital-legacy", "journalists"]
+
+[entry.cs]
+title = "Ty: ten, kdo plán píše a kdo ho může kdykoli zastavit"
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+lead = "Plán je tvůj. Napíšeš ho, kdy chceš, a dokud nevyprší ochranná lhůta, jediný tvůj podpis všechno zastaví."
+body = """
+Předem rozhodneš, jak často ti plán pošle výzvu, kolik času dostaneš na odpověď, kterých přátel se plán zeptá, když se neozveš, a jaké podmínky musí platit, než se cokoli předá. Každý účinek, třeba dopis rodině nebo archiv redakci, má vlastní pravidlo.
+
+Na výzvu odpovídáš vědomě: podepíšeš ji svým klíčem. Plán nepočítá jako odpověď to, že jsi byl online, četl e-maily nebo nahrál nový commit. Aktivita není potvrzení.
+
+Když se jednou neozveš, nic se nestane. Plán zapíše zmeškaný cyklus a zeptá se lidí, které sis vybral. Ani potom nic nevyvozuje o tom, jestli žiješ: ví jen, že tě nikdo nezastihl.
+"""
+motives = [
+  "Chceš, aby lidé, na kterých ti záleží, dostali to, co pro ně máš, i když už to nebudeš moct předat sám.",
+  "Nechceš, aby výpadek telefonu nebo dovolená bez signálu cokoli nevratně spustily.",
+  "Chceš vědět přesně, co se stane, ne jen doufat, že to nějaký systém udělá rozumně.",
+]
+consequences = [
+  "Jsi jediný, kdo plán píše a mění; každou novou verzi musíš sám podepsat.",
+  "Dokud běží ochranná lhůta, tvé podepsané odvolání vyhraje nad svědectvími přátel i nad shodou koordinátorů.",
+  "Zmeškaná výzva je jen stav cyklu: nikdy z ní neplyne závěr o tvém životě.",
+]
+example = "Petra nastaví výzvu každých 14 dní a sedm dní na odpověď. Když je na horách a zmešká jednu výzvu, plán se zeptá jejích dvou přátel. Petra se vrátí, výzvu potvrdí pozdě a cyklus se uzavře bez jakéhokoli účinku."
+steps = [
+  "Napiš plán: kanály, lhůty, přátele a pravidlo pro každý účinek.",
+  "Vyzkoušej ho v simulaci, krok po kroku.",
+  "Odpovídej na výzvy svým podpisem.",
+  "Každou změnu plánu podepiš; změna bez platného podpisu plán zastaví a nic nespustí.",
+]
+
+[[entry.cs.faq]]
+q = "Může za mě na výzvu odpovědět někdo jiný?"
+a = "Ne. Platí jen odpověď s tvým podpisem nebo kódem, vázaná na tuto výzvu a tento cyklus. Přítel může podepsat, že tě zastihl, ale to je jiný druh důkazu s vlastním pravidlem."
+
+[entry.en]
+title = "You: the one who writes the plan and can stop it at any time"
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+lead = "The plan is yours. You write it whenever you like, and until the hold ends, one signature of yours stops everything."
+body = """
+You decide in advance how often the plan sends you a challenge, how long you have to answer, which friends it asks when you stay silent, and what must hold before anything is released. Every effect, a letter to your family or an archive for an editor, has its own rule.
+
+You answer a challenge deliberately: you sign it with your key. The plan never counts being online, reading email or pushing a commit as an answer. Activity is not confirmation.
+
+When you miss one challenge, nothing happens. The plan records a missed cycle and asks the people you chose. Even then it concludes nothing about whether you are alive: it only knows that nobody reached you.
+"""
+motives = [
+  "You want the people you care about to receive what you have for them, even if you can no longer hand it over yourself.",
+  "You do not want a dead phone or a holiday without signal to set off anything irreversible.",
+  "You want to know exactly what will happen, not just hope that some system behaves sensibly.",
+]
+consequences = [
+  "You are the only one who writes and changes the plan; every new version must carry your signature.",
+  "While the hold runs, your signed stand-down beats your friends' attestations and the coordinators' agreement.",
+  "A missed challenge is only a state of the cycle: nothing about your life is ever concluded from it.",
+]
+example = "Petra sets a challenge every 14 days with seven days to answer. When she is in the mountains and misses one, the plan asks her two friends. Petra comes back, confirms late, and the cycle closes with no effect at all."
+steps = [
+  "Write the plan: channels, deadlines, friends and a rule for every effect.",
+  "Try it in the simulation, step by step.",
+  "Answer challenges with your signature.",
+  "Sign every change; a change without a valid signature pauses the plan and sets nothing off.",
+]
+
+[[entry.en.faq]]
+q = "Can someone else answer a challenge for me?"
+a = "No. Only an answer carrying your signature or code, bound to this challenge and this cycle, counts. A friend can sign that they reached you, but that is a different kind of evidence with its own rule."
+
+[[entry]]
+id = "trusted-friend"
+slug_cs = "duveryhodny-pritel"
+slug_en = "trusted-friend"
+
+[entry.links]
+actions = ["attest-contact", "attest-no-contact", "register-key"]
+feedback = ["friends-asked", "quorum-reached"]
+activity = ["attestation-received", "quorum-evaluated"]
+academy = ["friends-are-not-nodes", "telling-your-people"]
+rules = ["friend-attestation", "quorum-of-friends"]
+features = ["trusted-contacts"]
+audiences = ["family-friends"]
+use_cases = ["friend-confirmation"]
+trace = ["attestation.contact_confirmed", "quorum.met"]
+
+[entry.cs]
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
+lead = "Přítel je člověk, kterého se plán zeptá, když se neozveš. Neodpovídá za tebe: podepíše jen to, co sám zjistil."
+body = """
+Přítel přijde na řadu, až když tvé okno uplyne a kanály byly celou dobu prokazatelně v pořádku. Tehdy dostane žádost: zkus ho zastihnout a do termínu podepiš, jestli se to povedlo.
+
+Vidí jen to, co k tomu potřebuje: za koho mluví, ke kterému cyklu se žádost vztahuje a do kdy platí. Nedozví se, co je v dopisech nebo v archivu, komu jsou určené, ani jaká pravidla sis nastavil. Žádost sama žádný dokument nenese.
+
+Odpoví podpisem vlastního klíče: „zastihl jsem“, nebo „nezastihl jsem“. Proč to ví, zůstává u něj; plán si uloží jen otisk jeho zdůvodnění. Podpis platí jen pro tento plán, tento cyklus a tuto žádost, v dalším cyklu už nic neznamená. Stačí jedno platné „zastihl jsem“ (pokud plán nežádá víc) a cyklus se uzavře.
+"""
+motives = [
+  "Chce ti pomoct, aby vybitý telefon nebo dovolená nic nespustily jen proto, že se nikdo nezeptal.",
+  "Ví, že jeho slovo má váhu: bez shody přátel se plán dál nepohne.",
+  "Nemusí hádat ani rozhodovat za tebe; potvrzuje jen to, co sám zjistil.",
+]
+consequences = [
+  "Jedno potvrzené setkání cyklus uzavře a další výzva přijde podle plánu.",
+  "Dokud „nezastihl jsem“ nepodepíše aspoň k různých přátel s různými klíči, plán dál nepokračuje; chybějící shoda nikdy nic nespustí.",
+  "Když týž přítel podepíše obojí, jeho hlas propadne, plán rozpor označí a shoda přátel v tom cyklu zůstane nerozhodnutá, takže se plán pozastaví.",
+]
+example = "Tomáš dostane žádost: do tří dnů potvrď, jestli jsi zastihl Petru. Zavolá na pevnou linku chaty, kde Petra bývá bez signálu, a Petra to zvedne. Tomáš podepíše „zastihl jsem ji“ a cyklus se uzavře bez jakéhokoli účinku."
+steps = [
+  "Přítel si vytvoří vlastní klíč; ty do plánu zaregistruješ jeho veřejnou část.",
+  "Když tvé okno uplyne a kanály byly ověřeně zdravé, dostane žádost s termínem.",
+  "Zkusí tě zastihnout po svém: zavolá, zajde za tebou, zeptá se rodiny.",
+  "Do termínu podepíše „zastihl jsem“, nebo „nezastihl jsem“.",
+]
+
+[[entry.cs.faq]]
+q = "Dozví se přítel, co je v mém plánu?"
+a = "Ne. Žádost nese jen to, za koho mluví, ke kterému cyklu patří a do kdy platí. Obsah dopisů a archivů ani to, komu jsou určené, k ní nepatří."
+
+[[entry.cs.faq]]
+q = "Co když přítel neodpoví vůbec?"
+a = "Jeho mlčení se nepočítá jako „nezastihl jsem“. Do shody přátel se počítají jen podepsaná svědectví; když jich do termínu není dost, plán se pozastaví."
+
+[entry.en]
+title = "Trusted friend: signs whether they reached you"
+description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
+lead = "A friend is someone the plan asks when you stay silent. They never answer for you: they sign only what they found out themselves."
+body = """
+A friend is asked only after your window has elapsed and the channels were verifiably working the whole time. Then they receive a request: try to reach this person and sign, before the deadline, whether you did.
+
+They see only what they need for that: on whose behalf they speak, which cycle the request belongs to, and when it expires. They do not learn what the letters or the archive contain, who they are for, or which rules you chose. The request itself carries no document.
+
+They answer with a signature of their own key: "I reached them" or "I did not". Their reasons stay with them; the plan stores only a digest of them. The signature counts for this plan, this cycle and this request only, and means nothing in the next cycle. One valid "I reached them" (unless the plan asks for more) closes the cycle.
+"""
+motives = [
+  "They want to help make sure a dead phone or a holiday sets nothing off just because nobody asked.",
+  "They know their word carries weight: without the friends' quorum the plan goes no further.",
+  "They do not have to guess or decide for you; they confirm only what they found out themselves.",
+]
+consequences = [
+  "One confirmed contact closes the cycle, and the next challenge comes on schedule.",
+  "Until at least k distinct friends with distinct keys sign \"no contact\", the plan goes no further; a missing quorum never sets anything off.",
+  "When the same friend signs both answers, their vote is void, the plan flags the conflict, and the friends' quorum for that cycle stays undecided, so the plan pauses.",
+]
+example = "Tomáš receives a request: confirm within three days whether you reached Petra. He calls the landline at the cottage where Petra's mobile often has no signal, and she picks up. Tomáš signs \"I reached her\" and the cycle closes with no effect at all."
+steps = [
+  "The friend creates their own key; you register its public half in the plan.",
+  "When your window elapses on verifiably healthy channels, they receive a request with a deadline.",
+  "They try to reach you their own way: a call, a visit, a word with your family.",
+  "Before the deadline they sign \"I reached them\" or \"I did not\".",
+]
+
+[[entry.en.faq]]
+q = "Will my friend learn what is in my plan?"
+a = "No. The request names only on whose behalf they speak, which cycle it belongs to and when it expires. What the letters and archives contain, and who they are for, are not part of it."
+
+[[entry.en.faq]]
+q = "What if a friend does not answer at all?"
+a = "Their silence does not count as \"no contact\". Only signed attestations count toward the quorum; if there are not enough by the deadline, the plan pauses."
+
+[[entry]]
+id = "coordinator"
+slug_cs = "koordinator"
+slug_en = "coordinator"
+
+[entry.links]
+actions = ["acknowledge-round", "register-key"]
+feedback = ["hold-started", "plan-paused"]
+activity = ["coordination-round", "hold-running"]
+academy = ["friends-are-not-nodes"]
+rules = ["node-agreement", "safe-path-to-action"]
+features = ["self-hosting"]
+audiences = ["self-hosters"]
+use_cases = ["no-node-agreement"]
+trace = ["coordination.agreed", "coordination.round_failed"]
+
+[entry.cs]
+title = "Koordinátor: nezávislá pojistka, že všichni vidí totéž"
+description = "Koordinátor je nezávislý počítač, který před účinkem potvrdí, že vidí stejný plán, cyklus i důkazy. Jeho souhlas je oddělený od slova přátel."
+lead = "Přátelé říkají, jestli tě zastihli. Koordinátoři hlídají něco jiného: že se několik nezávislých počítačů shodne na tom, co se v plánu skutečně stalo."
+body = """
+Koordinátor nastoupí, až když je na cestě k účinku splněno všechno ostatní: okno uplynulo při ověřeně zdravých kanálech a dost přátel podepsalo, že tě nezastihli. Pak plán otevře kolo a každý koordinátor podepíše, co vidí: stejnou revizi plánu, stejný cyklus a akci, stejné kolo, stejný počet přijatých důkazů a stejný termín.
+
+Koordinátor tě nemusí znát a nerozhoduje o tom, jestli tě někdo zastihl; to je věc přátel. Hlídá, aby nic nevratného nestálo na jediném počítači s jediným pohledem na svět. Když jeden koordinátor vidí jiný stav nebo hlasuje „počkat“, kolo padne. Když se ani v posledním kole nesejde dost shodných souhlasů, plán se pozastaví.
+
+V této verzi jsou koordinátoři jen simulovaní. Protokol, kterým by se skuteční nezávislí koordinátoři domlouvali přes síť, je zatím návrh.
+"""
+motives = [
+  "Provozuje vlastního koordinátora, protože nechce, aby o čemkoli nevratném rozhodoval jediný server.",
+  "Chce, aby výpadek sítě nebo zastaralý pohled jednoho koordinátora nic nespustily.",
+  "Přidává k lidskému slovu přátel druhý, technický zámek.",
+]
+consequences = [
+  "Účinek potřebuje oba souhlasy zvlášť: shodu přátel i shodu koordinátorů. Jeden nenahradí druhý.",
+  "Rozdílný pohled nebo hlas „počkat“ kolo shodí; bez shody ani v posledním kole se plán pozastaví.",
+  "Po shodě koordinátorů ještě běží ochranná lhůta, ve které tvé odvolání všechno zastaví.",
+]
+example = "Ondřej, Lucie a Adam provozují každý jednoho koordinátora a plán chce dva shodné souhlasy ze tří. V prvním kole je Lucin koordinátor nedostupný a Adamův vidí o jeden důkaz méně, takže kolo padne. Ve druhém kole už Adamův koordinátor dohnal zbytek, dva souhlasy se shodují a začne ochranná lhůta."
+steps = [
+  "Shoda přátel je splněná na bezpečné cestě k účinku; plán otevře kolo.",
+  "Každý koordinátor podepíše „pokračovat“, nebo „počkat“, vázané na stejných šest údajů.",
+  "Dost shodných „pokračovat“ před termínem kola znamená shodu; jinak přijde další kolo.",
+  "Po posledním neúspěšném kole se plán pozastaví.",
+]
+
+[[entry.cs.faq]]
+q = "Proč nestačí přátelé?"
+a = "Přátelé potvrzují lidskou věc: jestli tě zastihli. Koordinátoři potvrzují technickou: že nezávislé počítače vidí stejný stav. Účinek potřebuje obojí, takže jediný omyl ani jediný počítač nic nespustí."
+
+[[entry.cs.faq]]
+q = "Kolik souhlasů mám chtít?"
+a = "Víc než polovinu koordinátorů. Na práh rovný polovině nebo nižší tě kontrola plánu upozorní, protože by pak dvě oddělené skupiny koordinátorů mohly pokračovat každá zvlášť."
+
+[entry.en]
+title = "Coordinator: an independent check that everyone sees the same"
+description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
+lead = "Friends say whether they reached you. Coordinators watch something else: that several independent computers agree on what actually happened in the plan."
+body = """
+A coordinator steps in only when everything else on the path to an effect holds: the window elapsed on verifiably healthy channels and enough friends signed that they could not reach you. The plan then opens a round, and each coordinator signs what it sees: the same plan revision, the same cycle and action, the same round, the same number of received evidence entries and the same deadline.
+
+A coordinator need not know you and does not decide whether anyone reached you; that is the friends' part. It makes sure nothing irreversible rests on a single computer with a single view of the world. When one coordinator sees a different state or votes "hold", the round fails. When even the last round gathers too few matching acknowledgments, the plan pauses.
+
+In this release coordinators are only simulated. The protocol real independent coordinators would use to agree over a network is still a design.
+"""
+motives = [
+  "They run a coordinator of their own because they do not want any single server to decide something irreversible.",
+  "They want neither a network outage nor one coordinator's stale view to set anything off.",
+  "They add a second, technical lock beside the friends' human word.",
+]
+consequences = [
+  "An effect needs both agreements separately: the friends' quorum and the coordinators' agreement. Neither replaces the other.",
+  "A differing view or a \"hold\" vote fails the round; without agreement in the last round, the plan pauses.",
+  "After the coordinators agree, a hold still runs, during which your stand-down stops everything.",
+]
+example = "Ondřej, Lucie and Adam each run a coordinator, and the plan needs two matching acknowledgments out of three. In the first round Lucie's coordinator is unreachable and Adam's sees one entry fewer, so the round fails. By the second round Adam's coordinator has caught up, two acknowledgments match, and the hold begins."
+steps = [
+  "The friends' quorum is met on a safe path to an effect; the plan opens a round.",
+  "Each coordinator signs \"proceed\" or \"hold\", bound to the same six values.",
+  "Enough matching \"proceed\" votes before the round's deadline mean agreement; otherwise another round follows.",
+  "After the last failed round the plan pauses.",
+]
+
+[[entry.en.faq]]
+q = "Why are friends not enough?"
+a = "Friends confirm a human fact: whether they reached you. Coordinators confirm a technical one: that independent computers see the same state. An effect needs both, so neither a single mistake nor a single computer sets anything off."
+
+[[entry.en.faq]]
+q = "How many acknowledgments should I require?"
+a = "More than half of the coordinators. The plan check warns about a threshold of half or less, because two separate groups of coordinators could then each go ahead on their own."
+
+[[entry]]
+id = "recipient"
+slug_cs = "prijemce"
+slug_en = "recipient"
+
+[entry.links]
+feedback = ["effect-simulated"]
+activity = ["hold-running"]
+academy = ["one-rule-per-effect", "hold-and-stand-down"]
+rules = ["safe-path-to-action", "hold-and-stand-down"]
+features = ["separate-effect-conditions", "encrypted-bundle"]
+audiences = ["digital-legacy", "whistleblowers"]
+use_cases = ["archive-handover", "confidential-bundle"]
+trace = ["effect.simulated_"]
+
+[entry.cs]
+title = "Příjemce: ten, komu je účinek určený"
+description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
+lead = "Příjemce je ten, pro koho jsi něco připravil. V plánu nehlasuje; čeká jen na to, co pro něj platí."
+body = """
+Každý účinek v plánu jmenuje své příjemce: dopis pro rodinu, archiv pro redakci, balík pro jednoho konkrétního člověka. Příjemce dostane jen to, co mu přiděluje pravidlo daného účinku. O tvých přátelích, o koordinátorech ani o průběhu cyklů se nic nedozví.
+
+Nic nepodepisuje a o ničem nerozhoduje. Účinek k němu dorazí, teprve když cesta prošla vším: ověřeným mlčením, shodou přátel, shodou koordinátorů a celou ochrannou lhůtou bez tvého odvolání. Každý účinek proběhne nejvýš jednou, i když se systém mezitím restartuje.
+
+V této verzi se nic skutečně neposílá: simulovaný účinek zapíše syntetický dokument do místní schránky. Balík zašifrovaný pro jednoho příjemce, jehož klíč se uvolní až po shodě, je zatím návrh.
+"""
+motives = [
+  "Chceš, aby to, co pro něj máš, dostal právě on, a nikdo jiný.",
+  "Příjemce chce mít jistotu, že dopis nepřišel omylem kvůli výpadku nebo vybitému telefonu.",
+]
+consequences = [
+  "Kdo mezi příjemci účinku není, jeho obsah nedostane.",
+  "Doručený účinek už odvolání nevrátí: historie se nepřepisuje.",
+  "Když příjemce zároveň podepisuje svědectví jako přítel, jeho slovo ztrácí nezávislost; proto se hodí nezávislý svědek.",
+]
+example = "Jana připraví pro syna Marka archiv rodinných fotek. Marek nedostane nic, dokud plán neprojde celou cestou, a když se Jana během ochranné lhůty ozve, archiv nikam nejde. V simulaci se zapíše jako syntetický dokument do místní schránky."
+
+[[entry.cs.faq]]
+q = "Dozví se příjemce předem, že je v plánu?"
+a = "Plán mu sám nic nepošle, dokud účinek nenastane. Jestli mu to řekneš dřív, je na tobě; často pomůže, když ví, co může čekat."
+
+[[entry.cs.faq]]
+q = "Je obsah pro příjemce šifrovaný?"
+a = "V této verzi ne: simulace předává jen syntetické dokumenty. Šifrování pro konkrétního příjemce a uvolnění klíče až po shodě je popsaný návrh, ne hotová vlastnost."
+
+[entry.en]
+title = "Recipient: the person an effect is meant for"
+description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
+lead = "A recipient is the person you prepared something for. They have no vote in the plan; they only wait for what is meant for them."
+body = """
+Every effect in a plan names its recipients: a letter for your family, an archive for an editor, a bundle for one particular person. A recipient receives only what the rule of that effect assigns to them. They learn nothing about your friends, the coordinators or how the cycles went.
+
+They sign nothing and decide nothing. An effect reaches them only after the path has passed everything: verified silence, the friends' quorum, the coordinators' agreement and the whole hold without your stand-down. Each effect happens at most once, even if the system restarts in between.
+
+In this release nothing is really sent: a simulated effect writes a synthetic document to a local outbox. A bundle encrypted to one recipient, with its key released only after agreement, is still a design.
+"""
+motives = [
+  "You want what you have for them to reach exactly them, and nobody else.",
+  "The recipient wants to be sure a letter did not arrive by mistake because of an outage or a flat battery.",
+]
+consequences = [
+  "Whoever is not among an effect's recipients does not receive its content.",
+  "A delivered effect is not undone by a stand-down: history is not rewritten.",
+  "When a recipient also attests as a friend, their word loses independence; that is where an independent witness helps.",
+]
+example = "Jana prepares an archive of family photos for her son Marek. Marek receives nothing until the plan has passed the whole path, and if Jana gets in touch during the hold, the archive goes nowhere. In the simulation it is written as a synthetic document to a local outbox."
+
+[[entry.en.faq]]
+q = "Will a recipient know in advance that they are in the plan?"
+a = "The plan sends them nothing until the effect happens. Whether you tell them earlier is up to you; it often helps when they know what to expect."
+
+[[entry.en.faq]]
+q = "Is the content for a recipient encrypted?"
+a = "Not in this release: the simulation hands over synthetic documents only. Encryption to a particular recipient, with the key released only after agreement, is a written design, not a finished feature."
+
+[[entry]]
+id = "independent-witness"
+slug_cs = "nezavisly-svedek"
+slug_en = "independent-witness"
+
+[entry.links]
+people = ["trusted-friend", "recipient"]
+actions = ["attest-no-contact", "attest-contact"]
+feedback = ["friends-asked"]
+activity = ["attestation-received"]
+academy = ["designing-your-plan", "friends-are-not-nodes"]
+rules = ["quorum-of-friends", "friend-attestation"]
+features = ["trusted-contacts"]
+audiences = ["whistleblowers", "journalists"]
+
+[entry.cs]
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
+lead = "Svědek podepisuje stejně jako každý jiný přítel. Liší se tím, že z výsledku nic nemá."
+body = """
+Pro plán je nezávislý svědek obyčejný registrovaný přítel: má vlastní klíč a podepisuje „zastihl jsem“, nebo „nezastihl jsem“ podle stejných pravidel. Nezávislým ho dělá tvoje volba: nefiguruje mezi příjemci žádného účinku, takže na tom, jak cyklus dopadne, nic nezíská ani neztratí.
+
+Proč na tom záleží? Když „nezastihl jsem“ podepisuje ten, komu má připadnout archiv nebo dopis, vypadá to jako střet zájmů, i když je úplně poctivý. Svědek, který nic nedostane, dává shodě přátel váhu i v očích lidí, kteří tvé přátele neznají.
+
+Plán sám nepozná, že svědek a příjemce jsou tentýž člověk: přátelé a příjemci se v něm vedou zvlášť. Nezávislost je tvoje rozhodnutí při psaní plánu, ne kontrola, kterou by provedl za tebe.
+"""
+motives = [
+  "Chce pomoct, ale nechce, aby ho někdo podezíral, že na výsledku vydělá.",
+  "Ty chceš, aby shoda přátel obstála i před lidmi, kteří tvé přátele neznají.",
+]
+consequences = [
+  "Shoda přátel, ve které je aspoň jeden nezávislý svědek, se hůř zpochybňuje.",
+  "Když svědek podepíše „zastihl jsem“, cyklus se uzavře stejně jako u kteréhokoli přítele.",
+  "Svědek nedostane žádný obsah: nevidí dopisy, archivy ani to, komu jsou určené.",
+]
+example = "Marek chce, aby jeho rukopis po něm dostal nakladatel. Svědectví budou podepisovat sestra Lucie a soused Adam a ani jeden z nich není příjemcem. Nakladatel ve shodě přátel nefiguruje, takže nikdo nemůže tvrdit, že si výsledek odhlasoval sám."
+
+[[entry.cs.faq]]
+q = "Musí být v plánu nezávislý svědek?"
+a = "Ne, plán to nevyžaduje. Je to doporučení: čím víc přátel, kteří z výsledku nic nemají, tím důvěryhodnější je jejich shoda."
+
+[entry.en]
+title = "Independent witness: attests, but receives nothing"
+description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
+lead = "A witness attests like any other friend. The difference is that they gain nothing from the outcome."
+body = """
+To the plan, an independent witness is an ordinary registered friend: they have their own key and sign "I reached them" or "I did not" under the same rules. What makes them independent is your choice: they are not among the recipients of any effect, so they neither gain nor lose anything by how the cycle ends.
+
+Why does that matter? When "no contact" is signed by the person an archive or a letter is meant for, it looks like a conflict of interest even if they are entirely honest. A witness who receives nothing gives the friends' quorum weight even for people who do not know your friends.
+
+The plan itself cannot tell that a witness and a recipient are the same person: it keeps friends and recipients apart. Independence is your decision when you write the plan, not a check it makes for you.
+"""
+motives = [
+  "They want to help without anyone suspecting they profit from the outcome.",
+  "You want the friends' quorum to hold up even before people who do not know your friends.",
+]
+consequences = [
+  "A friends' quorum with at least one independent witness is harder to dispute.",
+  "When a witness signs \"I reached them\", the cycle closes just as it would for any friend.",
+  "A witness receives no content: they see no letters, no archives, and not who they are for.",
+]
+example = "Marek wants his manuscript to go to a publisher after him. His sister Lucie and his neighbour Adam will attest, and neither of them is a recipient. The publisher has no part in the friends' quorum, so nobody can claim it voted itself the outcome."
+
+[[entry.en.faq]]
+q = "Does a plan have to include an independent witness?"
+a = "No, the plan does not require one. It is a recommendation: the more friends who gain nothing from the outcome, the more credible their quorum."
+
+[[entry]]
+id = "operator"
+slug_cs = "provozovatel"
+slug_en = "operator"
+
+[entry.links]
+actions = ["simulate-plan", "report-channel-health"]
+feedback = ["plan-paused", "refusal-explained"]
+activity = ["channel-health-recorded", "evidence-rejected"]
+academy = ["policy-proposes-host-enforces", "unknown-pauses"]
+rules = ["authorized-revision", "policy-proposes-host-enforces"]
+features = ["self-hosting", "simulator", "encrypted-bundle"]
+audiences = ["self-hosters"]
+trace = ["plan.unauthorized"]
+
+[entry.cs]
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
+lead = "Provozovatelem můžeš být ty na vlastním počítači, kamarád s domácím serverem nebo služba. Drží stroj, ne rozhodnutí."
+body = """
+Program, který provozovatel spouští (hostitel plánu), přijímá důkazy, přiděluje jim pořadí a čas přijetí a vyhodnocuje plán. Provozovatel proto vidí záznam: kdy odešla výzva, kdy přišla odpověď, která svědectví přátel a souhlasy koordinátorů dorazily. Čas, který si odesílatel napíše sám, se nepoužívá; platí, kdy záznam přijal hostitel.
+
+Účinek ale autorizovat nemůže. Nemá tvůj klíč, klíče přátel ani klíče koordinátorů, takže nevyrobí platné potvrzení, svědectví ani souhlas. A plán změnit také nemůže: každá změna obsahu zneplatní tvůj podpis a plán se pozastaví.
+
+Hranici je třeba říct poctivě: kontrola shody běží v softwaru, který provozovatel spouští. Kdo by držel nešifrovaný obsah a možnost ho zveřejnit, mohl by ji obejít. Proto návrh počítá s obsahem šifrovaným pro konkrétního příjemce a klíčem rozděleným mezi přátele nebo koordinátory. V této verzi je to jen návrh a předávají se pouze syntetické dokumenty.
+"""
+motives = [
+  "Chce mít plán pod vlastní střechou, bez centrálního serveru, kterému by musel věřit.",
+  "Chce si sám ověřit, že příkazová řádka i prohlížeč vyloží stejný plán stejně.",
+]
+consequences = [
+  "Kdo plán hostuje, vidí, kdy chodí výzvy a odpovědi. Vyber si provozovatele, kterému to svěříš.",
+  "Restart nic nespustí dvakrát: plán se pokaždé přehraje od začátku záznamu a každý účinek proběhne nejvýš jednou.",
+  "Dokud provozovatel drží nešifrovaný obsah, shoda přátel ho nezastaví; to řeší návrh šifrovaného balíku.",
+]
+example = "Ondřej hostuje Petřin plán na domácím serveru. V záznamu vidí, že Petra minulý týden potvrdila výzvu pozdě. Kdyby chtěl účinek spustit sám, nemá čím: bez Petřina podpisu, svědectví přátel a souhlasu koordinátorů vyhodnocení k účinku nedojde."
+
+[[entry.cs.faq]]
+q = "Vidí provozovatel, co je v dopisech?"
+a = "V této verzi jsou všechny dokumenty syntetické. Návrh pro skutečný provoz počítá s tím, že provozovatel uloží jen šifrovaná data a dešifruje je až příjemce u sebe."
+
+[[entry.cs.faq]]
+q = "Co když provozovatel záznam zdrží nebo zahodí?"
+a = "Hostitel určuje, kdy záznam přijal, takže zdržet ho může. Proto se před účinkem musí nezávislí koordinátoři shodnout na stejném počtu důkazů a tvé odvolání má celou ochrannou lhůtu. Protokol pro skutečně nezávislé koordinátory je zatím návrh."
+
+[entry.en]
+title = "Operator: hosts the plan but does not decide"
+description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
+lead = "The operator may be you on your own computer, a friend with a home server, or a service. They hold the machine, not the decision."
+body = """
+The program the operator runs (the plan's host) receives evidence, gives each entry its position and receive time, and evaluates the plan. So the operator can read the log: when a challenge went out, when a reply came in, which attestations and coordinator acknowledgments arrived. A time the sender writes down is never used; what counts is when the host received the entry.
+
+They cannot authorize an effect, though. They hold neither your key nor the friends' or coordinators' keys, so they cannot produce a valid confirmation, attestation or acknowledgment. Nor can they change the plan: any change of its content invalidates your signature, and the plan pauses.
+
+The limit deserves an honest word: the agreement check runs inside software the operator runs. Someone holding the plaintext and a way to publish it could bypass it. That is why the design calls for content encrypted to a particular recipient and a key split among friends or coordinators. In this release that is only a design, and only synthetic documents are handed over.
+"""
+motives = [
+  "They want the plan under their own roof, with no central server they must trust.",
+  "They want to verify for themselves that the command line and the browser read the same plan the same way.",
+]
+consequences = [
+  "Whoever hosts the plan sees when challenges and replies come and go. Choose an operator you trust with that.",
+  "A restart sets nothing off twice: the plan is replayed from the start of the log every time, and each effect happens at most once.",
+  "As long as the operator holds plaintext, the friends' quorum does not bind them; the encrypted bundle design addresses that.",
+]
+example = "Ondřej hosts Petra's plan on his home server. In the log he sees that Petra confirmed a challenge late last week. If he wanted to set off the effect himself, he would have nothing to do it with: without Petra's signature, the friends' attestations and the coordinators' agreement, the evaluation never reaches an effect."
+
+[[entry.en.faq]]
+q = "Can the operator read the letters?"
+a = "In this release every document is synthetic. The design for real use has the operator store only encrypted data, which the recipient decrypts on their own device."
+
+[[entry.en.faq]]
+q = "What if the operator delays or drops an entry?"
+a = "The host decides when an entry was received, so it can delay one. That is why independent coordinators must agree on the same number of evidence entries before an effect, and your stand-down has the whole hold. The protocol for truly independent coordinators is still a design."
+
+[[entry]]
+id = "adversary"
+slug_cs = "protivnik"
+slug_en = "adversary"
+
+[entry.links]
+actions = ["stand-down"]
+feedback = ["refusal-explained", "unknown-state"]
+activity = ["evidence-rejected", "activity-ignored"]
+academy = ["signatures-and-replay", "unknown-pauses"]
+rules = ["evidence-binding", "quorum-of-friends", "unknown-is-not-silence"]
+features = ["evidence-verification", "encrypted-bundle"]
+use_cases = ["forged-replies", "contact-outage"]
+audiences = ["whistleblowers", "conflict-zones"]
+trace = ["evidence.rejected.", "window.unknown_observation"]
+
+[entry.cs]
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+lead = "Plán počítá s tím, že ho někdo bude chtít zneužít. U každého pokusu říká, co ho zastaví, a otevřeně i to, co ne."
+body = """
+Kdo chce účinek spustit dřív, musí projít celou cestou: ověřeným mlčením, shodou k různých přátel, shodou koordinátorů a ochrannou lhůtou, ve které tvé odvolání vyhraje. Podvržená odpověď bez správného podpisu nebo kódu se odmítne. Stará odpověď z minulého cyklu neprojde, protože každá výzva má vlastní jednorázový údaj a platnost. Ukradený klíč jednoho přítele dá útočníkovi jediný hlas, a stačí jedno platné „zastihl jsem“ od jiného přítele, aby se cyklus uzavřel.
+
+Kdo chce účinek zablokovat, má to snazší, a je to tak záměrně. Zarušený nebo vypnutý kanál nedá ověřené mlčení, ale neznámý stav, a ten plán pozastaví. Stejně dopadne nedostatek svědectví nebo nesouhlas koordinátorů. Pozastavený plán nic nespustí a čeká na tvou novou podepsanou revizi. Plán raději neudělá nic, než aby udělal něco omylem.
+
+Hranice: kdo donutí nebo okrade k přátel, může shodu přátel splnit; s tím počítáš, když k volíš. Kdo ukradne tvůj klíč, může podepsat novou revizi plánu; přísnější schvalování rizikových změn (druhý kanál, odklad) je zatím návrh. Plán je jen tak dobrý jako hlášení o zdraví kanálů, a ta v této verzi dávají simulované monitory. Tato verze běží jen v simulaci a neslibuje anonymitu ani bezpečnost skutečného nasazení.
+"""
+motives = [
+  "Někdo může chtít obsah dřív, než mu ho chceš dát: z chamtivosti, ze zvědavosti, nebo aby tě umlčel.",
+  "Jiný může chtít, aby se tvůj archiv nikdy nedostal ven, třeba proto, že ho usvědčuje.",
+  "A někdy protivník vůbec není člověk: je to výpadek sítě, který vypadá přesně jako mlčení.",
+]
+consequences = [
+  "Podvržené, přehrané a cizí důkazy se odmítnou s konkrétním důvodem a nic nezmění.",
+  "Blokování vede k pauze, nikdy k tichému souhlasu: chrání tě to před omylem, ale útočník tím může účinek zdržet.",
+  "Volba k, počtu koordinátorů a délky ochranné lhůty je tvůj kompromis mezi odolností proti nátlaku a jistotou, že se účinek opravdu stane.",
+]
+example = "Někdo ukradne Tomášův telefon i s klíčem a k Petřině žádosti podepíše „nezastihl jsem“. Plán chce dva různé přátele, takže jeden hlas nestačí. Jana mezitím Petru zastihne a podepíše „zastihl jsem“; cyklus se uzavře a ukradený podpis nic nezmění."
+
+[[entry.cs.faq]]
+q = "Může útočník poslat moji starou odpověď znovu?"
+a = "Ne. Každá odpověď je vázaná na plán, cyklus a jednorázový údaj své výzvy. Odpověď z minulého cyklu se odmítne a nic nepotvrdí."
+
+[[entry.cs.faq]]
+q = "Zastaví útočník plán tím, že vyřadí kanály?"
+a = "Zdrží ho. Bez ověřeně zdravých kanálů se mlčení nepočítá a plán se pozastaví. Účinek tím nespustí, jen ho oddálí; je to vědomá volba: raději pauza než omyl."
+
+[entry.en]
+title = "Adversary: who would set the plan off early, or block it"
+description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
+lead = "The plan assumes someone may want to abuse it. For each attempt it says what stops it, and openly what does not."
+body = """
+Whoever wants an effect early must pass the whole path: verified silence, a quorum of k distinct friends, the coordinators' agreement and a hold during which your stand-down wins. A forged reply without the right signature or code is rejected. An old reply from an earlier cycle does not pass, because every challenge carries its own one-time value and expiry. A stolen key of one friend gives the attacker a single vote, and one valid "I reached them" from another friend closes the cycle.
+
+Whoever wants to block an effect has an easier time, and that is deliberate. A jammed or disabled channel yields not verified silence but an unknown state, and unknown pauses the plan. Too few attestations or disagreeing coordinators end the same way. A paused plan sets nothing off and waits for your new signed revision. The plan would rather do nothing than do something by mistake.
+
+The limits: whoever coerces or robs k friends can meet the friends' quorum; you weigh that when you choose k. Whoever steals your key can sign a new plan revision; stricter approval of riskier changes (a second channel, a cooling-off period) is still a design. The plan is only as good as its channel health reports, which in this release come from simulated monitors. This release runs only in simulation and promises neither anonymity nor the security of any real deployment.
+"""
+motives = [
+  "Someone may want the content before you mean them to have it: out of greed, curiosity, or to silence you.",
+  "Someone else may want your archive never to come out, perhaps because it incriminates them.",
+  "And sometimes the adversary is no person at all: it is a network outage that looks exactly like silence.",
+]
+consequences = [
+  "Forged, replayed and foreign evidence is rejected with a specific reason and changes nothing.",
+  "Blocking leads to a pause, never to silent consent: it protects you from mistakes, but an attacker can delay an effect that way.",
+  "Choosing k, the number of coordinators and the length of the hold is your trade-off between resisting coercion and being sure the effect really happens.",
+]
+example = "Someone steals Tomáš's phone, key included, and signs \"no contact\" on Petra's request. The plan needs two distinct friends, so one vote is not enough. Meanwhile Jana reaches Petra and signs \"I reached her\"; the cycle closes and the stolen signature changes nothing."
+
+[[entry.en.faq]]
+q = "Can an attacker resend my old reply?"
+a = "No. Every reply is bound to the plan, the cycle and its challenge's one-time value. A reply from an earlier cycle is rejected and confirms nothing."
+
+[[entry.en.faq]]
+q = "Can an attacker stop the plan by knocking out the channels?"
+a = "They can delay it. Without verifiably healthy channels silence does not count, and the plan pauses. That sets nothing off, it only postpones; this is a deliberate choice: a pause rather than a mistake."

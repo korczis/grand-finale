@@ -9,6 +9,8 @@
 //! ADR, an engine rule id no trace or engine source produces, and a trace rule without a label.
 
 use crate::svg;
+#[path = "catalog.rs"]
+mod catalog;
 use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
 use gf_engine::sim::{parse_scenario, run as run_scenario};
@@ -277,6 +279,7 @@ struct Registry {
     rules: Vec<Rule>,
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
+    catalog: catalog::Catalog,
 }
 
 fn load<T: for<'de> Deserialize<'de>>(root: &Path, file: &str) -> Result<T, String> {
@@ -294,6 +297,7 @@ impl Registry {
             rules: load::<RuleFile>(root, "registry/rules.toml")?.rule,
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
+            catalog: catalog::Catalog::load(root)?,
         })
     }
 
@@ -362,6 +366,9 @@ pub enum Kind {
     Architecture,
     ArchPage,
     Faq,
+    /// A catalogue kind's list and an entry: their routes come from registry/catalog/.
+    Catalog,
+    CatalogEntry,
 }
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
@@ -430,6 +437,7 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/faq/"
             }
         }
+        Kind::Catalog | Kind::CatalogEntry => "",
     }
 }
 
@@ -457,6 +465,7 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::Rules
             | Kind::Simulate
             | Kind::Architecture
+            | Kind::Catalog
     );
     if is_section {
         if rel.is_empty() {
@@ -956,6 +965,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         })
         .collect();
         extra.insert("sections".into(), json!(sections));
+        extra.insert("guide".into(), reg.catalog.tiles(lang));
         pages.push(Page {
             kind: Kind::Home,
             lang: lang.into(),
@@ -1949,9 +1959,22 @@ fn config(reg: &Registry) -> String {
         for (k, v) in paths(lang) {
             all.insert(k, v);
         }
+        // The catalogue kinds join the navigation before the engineers' door, in their order.
+        let guide = reg.catalog.nav(lang);
+        let mut keys: Vec<String> = Vec::new();
+        for (k, name, path, icon) in guide {
+            all.insert(format!("nav_{k}"), name);
+            all.insert(format!("path_{k}"), path);
+            all.insert(format!("icon_{k}"), icon);
+            keys.push(k);
+        }
+        all.insert("catalog_keys".into(), keys.join(" "));
         all.insert(
             "nav_order".into(),
-            "how audiences use_cases features rules simulate architecture faq".into(),
+            format!(
+                "how audiences use_cases features rules simulate {} architecture faq",
+                keys.join(" ")
+            ),
         );
         for (k, v) in &all {
             s.push_str(&format!("{k} = {}\n", esc(v)));
@@ -1992,10 +2015,13 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         paths: BTreeMap::new(),
     };
     check_registry(&mut ctx);
+    catalog::check(&mut ctx);
     if !ctx.problems.is_empty() {
         return Err(format!("site registry:\n  {}", ctx.problems.join("\n  ")));
     }
-    let pages = build_pages(&mut ctx);
+    let mut pages = build_pages(&mut ctx);
+    pages.extend(catalog::pages(&mut ctx));
+    catalog::backlinks(&ctx, &mut pages);
     let mut rendered = BTreeMap::new();
     for p in &pages {
         let file = content_file(p.kind, &p.path, &p.lang);
@@ -2102,13 +2128,13 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                      kicker: &str,
                      title: &str,
                      sub: &str,
-                     person: Option<&crate::portrait::Persona>|
+                     art: Option<&crate::portrait::Art>|
      -> Result<(), String> {
         let d = dir.join(lang);
         std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
         std::fs::write(
             d.join(format!("{name}.svg")),
-            svg::card_with(kicker, title, sub, lang, person),
+            svg::card_with(kicker, title, sub, lang, art),
         )
         .map_err(|e| e.to_string())?;
         n += 1;
@@ -2148,7 +2174,9 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("audiences"),
                 &a.get(lang).title,
                 &a.get(lang).description,
-                Some(&crate::portrait::persona(&a.motif)?),
+                Some(&crate::portrait::Art::Person(crate::portrait::persona(
+                    &a.motif,
+                )?)),
             )?;
         }
         for u in &reg.use_cases {
@@ -2196,6 +2224,9 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 None,
             )?;
         }
+        catalog::cards(&reg, lang, &mut |l, name, kicker, title, sub, art| {
+            write(l, name, kicker, title, sub, Some(art))
+        })?;
     }
     Ok(n)
 }
