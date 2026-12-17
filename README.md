@@ -1,13 +1,13 @@
 ---
 title: "Grand Finale"
-description: "A deterministic, verifiable dead man's switch: declared plans, signed evidence, quorum and coordination, simulated end to end."
+description: "Your decisions, even when you can't make them: a programmable, verifiable safeguard for continuity, safety and digital legacy, simulated end to end."
 ---
 
 <!-- site:skip -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="site/static/img/banner-dark.svg">
-    <img src="site/static/img/banner-light.svg" alt="Grand Finale: a heartbeat of confirmations falls silent, friends attest, a quorum agrees." width="100%">
+    <img src="site/static/img/banner-light.svg" alt="Grand Finale. Your decisions. Even when you can't make them. A heartbeat of confirmations falls silent, friends attest, a quorum agrees." width="100%">
   </picture>
 </p>
 
@@ -22,11 +22,27 @@ description: "A deterministic, verifiable dead man's switch: declared plans, sig
 # Grand Finale
 <!-- /site:skip -->
 
-A dead man's switch you can read, verify and replay. A **principal** declares a plan: how often
-they confirm that they are well, who is asked when they fall silent, how many signed
-attestations and coordinator acknowledgments an action needs, and what a simulated release
-would do. A pure, deterministic engine evaluates the plan against an append-only log of signed
-evidence and produces a trace of what it *would* do. It executes nothing.
+**Your decisions. Even when you can't make them.** Some things are too important to leave
+unfinished.
+
+Grand Finale is a programmable safeguard for continuity, safety and digital legacy. A person
+decides in advance what should happen if they can no longer decide, communicate or protect their
+interests, and the decision is enforced only under the conditions they set. That person need not
+have died. They may be missing, detained, in hospital, isolated, under pressure or simply out of
+reach. So the first rule is that **a missed confirmation is not a death certificate**: silence on a
+channel that is not proven healthy is `unknown`, and unknown pauses.
+
+A **principal** declares a plan:
+
+- **when** it checks: how often they confirm that they are well, and how long each window lasts;
+- **who** is asked when they fall silent: family, friends, a lawyer, an editor;
+- **how** it is verified: signed replies, signed attestations, independent evidence;
+- **what** happens: messages, handing over data, delegating access, publishing, starting another
+  workflow;
+- **under which conditions**: each effect has its own policy, authorization and limits.
+
+A pure, deterministic engine evaluates the plan against an append-only log of signed evidence. It
+produces a trace of what it *would* do, and it executes nothing.
 
 > [!IMPORTANT]
 > This release is a scaffold that runs **only simulated carriers**. Every channel is
@@ -34,6 +50,69 @@ evidence and produces a trace of what it *would* do. It executes nothing.
 > it declares what it would need and refuses to be constructed.
 
 Site: <https://korczis.github.io/grand-finale/> · Wiki: <https://github.com/korczis/grand-finale/wiki>
+
+## Who it is for
+
+These are not marketing personas. Each one is a different configuration of the same engine.
+
+| Who | What their plan protects |
+|---|---|
+| **Families and digital legacy** | Memories, photos, letters, documents and practical instructions, each for its own recipients and conditions of release. |
+| **Founders, developers and infrastructure owners** | Who takes over servers, repositories, domains and recovery. The plan prepares the handover and performs only the operations it is actually authorized to perform. |
+| **Investigative journalists** | If contact is lost, a trusted editor or lawyer is alerted and can take over prepared material. Sources stay protected, and publishing is never the automatic first step. |
+| **Whistleblowers and witnesses at risk** | Encrypted evidence is prepared for named recipients and released to a lawyer or a newsroom only under specific verified conditions. Public release can require stricter independent confirmation. |
+| **Activists and humanitarian workers** | A loss of contact starts a rescue or communication protocol, without revealing a location, contacts or anything else that could endanger them or others. |
+
+## What a plan can do
+
+Every effect below is **simulated** in this release. A real adapter will promise only what the
+service behind it allows: a repository transfer, for example, follows the forge's own rules on
+rights, acceptance and successors.
+
+| Area | Example effects |
+|---|---|
+| Communication | Email, SMS, private messages, alerting trusted people |
+| Memories | Handing over photos, videos, voice recordings, personal letters |
+| Documents | Releasing a will, instructions, contracts, encrypted archives |
+| Digital access | Delegating permissions, issuing limited recovery means |
+| Development and open source | Transferring a repository, archiving a project, changing visibility after review |
+| Infrastructure | Starting an operational handover, shutting services down safely, starting recovery |
+| Investigation | Handing an evidence bundle to a newsroom, a lawyer or an independent custodian |
+| Publishing | Publishing a prepared statement, article, web page or archive |
+| Organisation | Starting succession, announcing an incident, activating a crisis team |
+| Custom integration | Webhook, typed adapter, external workflow, user policy |
+
+## Safety is the product
+
+The worst outcome is not a message that arrives late. The worst outcome is that the plan exposes
+a source while the journalist is merely out of signal. So every plan holds to these rules:
+
+- Silence is never equated with death.
+- Each effect has its own policy and authorization.
+- Sensitive content is encrypted, and permissions are the least that are needed.
+- Replayed statements, compromised keys and coercion are part of the threat model.
+- Evidence, friends' attestations and the consensus of operating nodes are kept independent.
+- When evidence is insufficient, the safe default is to perform no irreversible effect.
+- Every decision leaves an auditable trace and can be simulated beforehand.
+
+A legal will and a technical executor of instructions are not the same thing. Grand Finale can
+keep and release legal documents, but it does not replace them.
+
+**First milestone:** one complete scenario that a person builds in the editor, exports, loads
+again and simulates with the same result in the browser and in the CLI, with every effect
+simulated.
+
+## See it run
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/static/img/terminal-dark.svg">
+    <img src="site/static/img/terminal-light.svg" alt="A terminal session: clone, cargo test, cargo xtask gen --check, the README signpost check and the site build, each ending green." width="100%">
+  </picture>
+</p>
+
+The recording is generated from [`scripts/terminal-session.json`](scripts/terminal-session.json):
+real commands with their real closing lines.
 
 ## The cycle in four acts
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Illustrations of Grand Finale, generated as deterministic SVG (seeded, no clock): the README
-// banner, the hero background and the four cycle slides of the landing carousel, light and dark.
+// banner, the hero background, the four cycle slides of the landing carousel and an animated
+// macOS-style terminal playing scripts/terminal-session.json, light and dark.
 //
 //   node scripts/illustrations.mjs           write site/static/img/*.svg
 //   node scripts/illustrations.mjs --check   write nothing; exit 1 when a file would change
@@ -105,7 +106,7 @@ ${field(r, t, w, h, 260)}
 <path d="${heartbeat(r, w, 230, 9, 0.62)}" fill="none" stroke="url(#b-fade)" stroke-width="3" stroke-linejoin="round"/>
 ${quorum(t, 1080, 205, 95, 5, 3)}
 <text x="64" y="112" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="64" font-weight="800" fill="${t.ink}">Grand Finale</text>
-<text x="66" y="156" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" fill="${t.sub}">A dead man's switch you can read, verify and replay.</text>
+<text x="66" y="156" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="22" fill="${t.sub}">Your decisions. Even when you can't make them.</text>
 <text x="66" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="${t.brand}">plan → evidence → quorum → coordination → hold → release</text>
 </svg>
 `;
@@ -165,12 +166,76 @@ ${art}
 `;
 }
 
+
+// The animated terminal: a macOS window whose lines type themselves in sequence and loop. Pure
+// SVG + CSS keyframes, so GitHub animates it inside an <img>; reduced motion shows the end state.
+const SESSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/terminal-session.json'), 'utf8'));
+
+function terminal(theme) {
+  const t = THEMES[theme];
+  const term = theme === 'dark'
+    ? { win: '#0d1117', bar: '#161b22', text: '#e6edf3', dim: '#8b949e', prompt: '#3fb950', flag: '#79c0ff', ok: '#3fb950', edge: '#30363d' }
+    : { win: '#ffffff', bar: '#f0f3f9', text: '#1f2328', dim: '#57606a', prompt: '#1a7f37', flag: '#0550ae', ok: '#1a7f37', edge: '#d0d7de' };
+  const w = 960;
+  const lineH = 30;
+  const top = 64;
+  const h = top + SESSION.lines.length * lineH + 36;
+  const charMs = 28;
+  const pause = 450;
+  let at = 600;
+  const timings = SESSION.lines.map((l) => {
+    const start = at;
+    const dur = l.kind === 'cmd' ? Math.max(300, l.text.length * charMs) : 120;
+    at = start + dur + (l.kind === 'cmd' ? pause : 160);
+    return { start, dur };
+  });
+  const total = at + 3500;
+  const pct = (ms) => f((ms / total) * 100);
+  let css = '';
+  let body = '';
+  SESSION.lines.forEach((l, i) => {
+    const { start, dur } = timings[i];
+    const y = top + i * lineH;
+    const x0 = 28;
+    const width = (l.kind === 'cmd' ? l.text.length + 2 : l.text.length) * 9.6 + 10;
+    css += `@keyframes l${i}{0%,${pct(start)}%{clip-path:inset(0 100% 0 0)}${pct(start + dur)}%,97%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}`;
+    css += `.l${i}{animation:l${i} ${total}ms ${l.kind === 'cmd' ? `steps(${l.text.length})` : 'linear'} infinite}`;
+    const color = l.kind === 'ok' ? term.ok : l.kind === 'out' ? term.dim : term.text;
+    let spans;
+    if (l.kind === 'cmd') {
+      const words = l.text.split(' ').map((wd) => {
+        const c = wd.startsWith('-') ? term.flag : wd === '&&' ? term.dim : term.text;
+        return `<tspan fill="${c}">${esc(wd)}</tspan>`;
+      });
+      spans = `<tspan fill="${term.prompt}">❯ </tspan>${words.join(' ')}`;
+    } else {
+      spans = `<tspan fill="${color}">${l.kind === 'ok' ? '✓ ' : ''}${esc(l.text)}</tspan>`;
+    }
+    body += `<g class="l${i}"><text x="${x0}" y="${y}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" xml:space="preserve">${spans}</text></g>`;
+    void width;
+  });
+  const cursorY = top + (SESSION.lines.length - 1) * lineH + lineH - 16;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="A terminal session: ${esc(SESSION.lines.filter((l) => l.kind === 'cmd').map((l) => l.text).join('; '))}">
+<style>${css}.cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}@media (prefers-reduced-motion: reduce){g,.cur{animation:none!important;clip-path:none!important}}</style>
+<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="${term.win}" stroke="${term.edge}"/>
+<path d="M12 0.5h${w - 24}a11.5 11.5 0 0 1 11.5 11.5v24H0.5V12A11.5 11.5 0 0 1 12 0.5Z" fill="${term.bar}"/>
+<line x1="0.5" y1="36" x2="${w - 0.5}" y2="36" stroke="${term.edge}"/>
+<circle cx="22" cy="18" r="6" fill="#ff5f57"/><circle cx="42" cy="18" r="6" fill="#febc2e"/><circle cx="62" cy="18" r="6" fill="#28c840"/>
+<text x="${w / 2}" y="23" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="${term.dim}">${esc(SESSION.title)}</text>
+${body}
+<rect class="cur" x="28" y="${cursorY}" width="9" height="18" fill="${term.text}" opacity="0.8"/>
+</svg>
+`;
+  void t;
+}
+
 function files() {
   const out = new Map();
   for (const theme of Object.keys(THEMES)) {
     out.set(`banner-${theme}.svg`, banner(theme));
     out.set(`background-${theme}.svg`, background(theme));
     SLIDES.forEach((s, i) => out.set(`cycle-${i + 1}-${s.id}-${theme}.svg`, slide(s, i, theme)));
+    out.set(`terminal-${theme}.svg`, terminal(theme));
   }
   return out;
 }

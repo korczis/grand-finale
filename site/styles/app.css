@@ -36,7 +36,39 @@
   @apply opacity-100;
 }
 
-/* Wide tables in the README signposts scroll inside the article, never the page. */
+/* Mobile first: prose and tables at 16 px, code and tables scroll inside the article, never the
+   page, and every link in a table is a 44 px tap target. */
+.format {
+  font-size: 1rem;
+}
 .format table {
   @apply block max-w-full overflow-x-auto;
+  font-size: 1rem;
+}
+.format table a {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+}
+/* Highlighted code keeps the github-dark-default palette it was coloured for, in both themes. */
+.format pre {
+  @apply max-w-full overflow-x-auto;
+  background-color: #0d1117 !important;
+  color: #e6edf3;
+  font-size: 0.9375rem;
+  /* Wrap rather than scroll: a long line never hides its comment off the edge. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* A code span inside a link keeps AA contrast on the dark inline-code surface. */
+.dark .format a code {
+  color: #93c5fd;
+}
+
+/* Flowbite's carousel marks the active indicator with bg-white; keep it on the brand in both themes. */
+#cycle-carousel [data-carousel-slide-to].bg-white,
+#cycle-carousel [data-carousel-slide-to][aria-current='true'] {
+  background-color: var(--color-brand);
+  color: #fff;
 }

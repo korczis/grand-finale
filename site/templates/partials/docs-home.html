@@ -3,27 +3,44 @@
   <img src="{{ get_url(path='img/background-light.svg') }}" alt="" class="absolute inset-0 h-full w-full object-cover dark:hidden" width="1600" height="900">
   <img src="{{ get_url(path='img/background-dark.svg') }}" alt="" class="absolute inset-0 hidden h-full w-full object-cover dark:block" width="1600" height="900">
   <div class="relative p-6 md:p-12">
-    <p class="mb-4 inline-flex items-center gap-2 rounded-base border border-default bg-neutral-primary/80 px-3 py-1 text-xs font-medium text-fg-brand backdrop-blur"><span class="h-2 w-2 rounded-full bg-success"></span>Simulated end to end · open source · MIT</p>
-    <h1 class="max-w-4xl text-4xl font-extrabold tracking-tight text-heading md:text-6xl">A dead man's switch you can <span class="text-fg-brand">read, verify and replay</span>.</h1>
+    <p class="mb-4 inline-flex items-center gap-2 rounded-base border border-default bg-neutral-primary px-3 py-1 text-sm font-medium text-heading"><span class="h-2 w-2 rounded-full bg-success"></span>Simulated end to end · open source · MIT</p>
+    <h1 class="max-w-4xl text-4xl font-extrabold tracking-tight text-heading md:text-6xl">Your decisions. <span class="text-fg-brand">Even when you can't make them.</span></h1>
+    <p class="mt-5 max-w-3xl text-xl font-medium text-heading md:text-2xl">Some things are too important to leave unfinished.</p>
     <p class="mt-5 max-w-3xl text-lg text-body md:text-xl">{{ section.description }}</p>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#cycle" class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-sm font-medium text-white hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium">See how a cycle decides</a>
-      <a href="{{ config.extra.repo_url }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary/80 px-5 text-sm font-medium text-heading backdrop-blur hover:bg-neutral-secondary-medium">Source on GitHub</a>
-      <a href="#readme" class="inline-flex min-h-11 items-center rounded-base border border-default bg-neutral-primary/80 px-5 text-sm font-medium text-heading backdrop-blur hover:bg-neutral-secondary-medium">Read the overview</a>
+      <a href="#who-it-is-for" class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium">Who it is for</a>
+      <a href="#cycle" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary/80 px-5 text-base font-medium text-heading backdrop-blur hover:bg-neutral-secondary-medium">See how a cycle decides</a>
+      <a href="{{ config.extra.repo_url }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary/80 px-5 text-base font-medium text-heading backdrop-blur hover:bg-neutral-secondary-medium">Source on GitHub</a>
+      <a href="#readme" class="inline-flex min-h-11 items-center rounded-base border border-default bg-neutral-primary/80 px-5 text-base font-medium text-heading backdrop-blur hover:bg-neutral-secondary-medium">Read the overview</a>
     </div>
     <ul class="mt-10 grid gap-4 sm:grid-cols-3">
-      <li class="rounded-base border border-default bg-neutral-primary/85 p-4 backdrop-blur"><p class="font-semibold text-heading">Deterministic</p><p class="mt-1 text-sm text-body">The same plan, log and instant give a byte-identical trace. Replay is recovery.</p></li>
-      <li class="rounded-base border border-default bg-neutral-primary/85 p-4 backdrop-blur"><p class="font-semibold text-heading">Signed evidence</p><p class="mt-1 text-sm text-body">Ed25519 over canonical JSON, bound to plan digest, cycle and nonce. No replays.</p></li>
-      <li class="rounded-base border border-default bg-neutral-primary/85 p-4 backdrop-blur"><p class="font-semibold text-heading">Safe by construction</p><p class="mt-1 text-sm text-body">No action without an elapsed window, a met quorum, coordinator acks and a hold.</p></li>
+      <li class="rounded-base border border-default bg-neutral-primary/85 p-4 backdrop-blur"><p class="font-semibold text-heading">Silence is not death</p><p class="mt-1 text-base text-body">Missing, detained, in hospital or offline: unknown pauses. Nothing irreversible runs on thin evidence.</p></li>
+      <li class="rounded-base border border-default bg-neutral-primary/85 p-4 backdrop-blur"><p class="font-semibold text-heading">Signed evidence</p><p class="mt-1 text-base text-body">Ed25519 over canonical JSON, bound to plan digest, cycle and nonce. No replays.</p></li>
+      <li class="rounded-base border border-default bg-neutral-primary/85 p-4 backdrop-blur"><p class="font-semibold text-heading">One policy per effect</p><p class="mt-1 text-base text-body">Each effect has its own authorization: a window, a quorum, coordinator acks and a hold. Replayable trace.</p></li>
     </ul>
     {%- if build %}
-    <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-body">
+    <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-base text-body">
       <div class="flex gap-2"><dt>Folders</dt><dd class="font-semibold text-heading">{{ build.folders }}</dd></div>
       <div class="flex gap-2"><dt>Files indexed</dt><dd class="font-semibold text-heading">{{ build.files }}</dd></div>
       <div class="flex gap-2"><dt>Commit</dt><dd class="font-mono font-semibold text-heading">{{ build.commit | truncate(length=7, end='') }}</dd></div>
     </dl>
     {%- endif %}
   </div>
+</section>
+
+<section id="run" class="mb-8" aria-labelledby="run-heading" x-data="{ n: 0 }">
+  <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+    <div>
+      <h2 id="run-heading" class="text-2xl font-bold text-heading">See it run</h2>
+      <p class="text-base text-body">Real commands, their real closing lines; generated from <code>scripts/terminal-session.json</code>.</p>
+    </div>
+    <button type="button" @click="n++" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-4 text-base text-body hover:bg-neutral-secondary-soft">
+      <svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.651 7.65a7.131 7.131 0 0 0-12.68 3.15M18.001 4v4h-4m-7.652 8.35a7.13 7.13 0 0 0 12.68-3.15M6 20v-4h4"/></svg>
+      Replay
+    </button>
+  </div>
+  <img :src="'{{ get_url(path='img/terminal-light.svg') }}?r=' + n" src="{{ get_url(path='img/terminal-light.svg') }}" alt="A terminal session: clone, cargo test, the generator and README checks and the site build, each ending green." class="w-full rounded-base shadow-xl dark:hidden" width="960" height="430">
+  <img :src="'{{ get_url(path='img/terminal-dark.svg') }}?r=' + n" src="{{ get_url(path='img/terminal-dark.svg') }}" alt="A terminal session: clone, cargo test, the generator and README checks and the site build, each ending green." class="hidden w-full rounded-base shadow-xl dark:block" width="960" height="430">
 </section>
 
 <section id="cycle" class="mb-8" aria-labelledby="cycle-heading">
@@ -37,12 +54,12 @@
       </div>
       {%- endfor %}
     </div>
-    <div class="mt-3 flex items-center justify-center gap-2">
+    <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
       <button type="button" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base border border-default text-body hover:bg-neutral-secondary-soft" data-carousel-prev aria-label="Previous act">
         <svg class="h-5 w-5 rtl:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>
       </button>
       {%- for s in ["Confirm","Escalate","Agree","Release"] %}
-      <button type="button" class="min-h-11 rounded-base px-3 text-sm text-body hover:text-fg-brand aria-[current=true]:font-semibold aria-[current=true]:text-fg-brand" aria-current="{% if loop.first %}true{% else %}false{% endif %}" aria-label="Act {{ loop.index }}: {{ s }}" data-carousel-slide-to="{{ loop.index0 }}">{{ loop.index }}. {{ s }}</button>
+      <button type="button" class="min-h-11 min-w-11 rounded-base px-3 text-base text-body hover:text-fg-brand aria-[current=true]:font-semibold aria-[current=true]:text-fg-brand" aria-current="{% if loop.first %}true{% else %}false{% endif %}" aria-label="Act {{ loop.index }}: {{ s }}" data-carousel-slide-to="{{ loop.index0 }}">{{ loop.index }}<span class="hidden sm:inline">. {{ s }}</span></button>
       {%- endfor %}
       <button type="button" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base border border-default text-body hover:bg-neutral-secondary-soft" data-carousel-next aria-label="Next act">
         <svg class="h-5 w-5 rtl:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
@@ -55,15 +72,15 @@
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-default p-4">
     <div>
       <h2 id="map-heading" class="text-lg font-semibold text-heading">Repository map</h2>
-      <p class="text-sm text-body">Every folder and its README signpost. Click a folder to open it; the layout is kept in the URL.</p>
+      <p class="text-base text-body">Every folder and its README signpost. Click a folder to open it; the layout is kept in the URL.</p>
     </div>
     <div class="flex flex-wrap gap-2" role="group" aria-label="Map layout">
       <template x-for="l in layouts" :key="l">
-        <button type="button" @click="set(l)" class="min-h-11 rounded-base border px-3 text-sm" :class="layout === l ? 'border-brand bg-brand-softer text-fg-brand' : 'border-default text-body hover:bg-neutral-secondary-soft'" :aria-pressed="layout === l" x-text="l"></button>
+        <button type="button" @click="set(l)" class="min-h-11 rounded-base border px-3 text-base" :class="layout === l ? 'border-brand bg-brand text-white' : 'border-default text-body hover:bg-neutral-secondary-soft'" :aria-pressed="layout === l" x-text="l"></button>
       </template>
-      <button type="button" @click="maximize()" class="min-h-11 rounded-base border border-default px-3 text-sm text-body hover:bg-neutral-secondary-soft" aria-label="Maximize the map (Escape to leave)">Maximize</button>
+      <button type="button" @click="maximize()" class="min-h-11 rounded-base border border-default px-3 text-base text-body hover:bg-neutral-secondary-soft" aria-label="Maximize the map (Escape to leave)">Maximize</button>
     </div>
   </div>
   <div x-ref="chart" class="h-[26rem] w-full bg-neutral-primary" role="img" aria-label="Tree of the repository's folders"></div>
-  <noscript><p class="p-4 text-sm text-body">The map needs JavaScript; the folder cards below list the same tree.</p></noscript>
+  <noscript><p class="p-4 text-base text-body">The map needs JavaScript; the folder cards below list the same tree.</p></noscript>
 </section>

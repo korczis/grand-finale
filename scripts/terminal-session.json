@@ -1,0 +1,17 @@
+{
+  "description": "The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows).",
+  "title": "grand-finale — zsh",
+  "lines": [
+    { "kind": "cmd", "text": "git clone https://github.com/korczis/grand-finale && cd grand-finale" },
+    { "kind": "cmd", "text": "cargo test" },
+    { "kind": "out", "text": "   Compiling gf-model, gf-engine, gf-cli, xtask" },
+    { "kind": "ok", "text": "test result: ok. every test passed" },
+    { "kind": "cmd", "text": "cargo xtask gen --check" },
+    { "kind": "ok", "text": "gen --check: every generated file is current" },
+    { "kind": "cmd", "text": "node scripts/readme-index.mjs --check" },
+    { "kind": "ok", "text": "readme-index --check: every README.md current" },
+    { "kind": "cmd", "text": "node scripts/site-build.mjs" },
+    { "kind": "out", "text": "links: every internal link and fragment resolves; sitemap, robots, llms.txt and 404 hold" },
+    { "kind": "ok", "text": "site-build: site/public ready" }
+  ]
+}
