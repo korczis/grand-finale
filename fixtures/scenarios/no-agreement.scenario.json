@@ -1,0 +1,78 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "no-agreement",
+  "title": "Coordinators never reach agreement",
+  "summary": "Nodes B and C stay unreachable for both rounds. One acknowledgment is not a quorum of nodes, so the action pauses.",
+  "plan": "journalist",
+  "until": "14d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "coordinators": {
+    "coord.b": {
+      "offline_rounds": [
+        0,
+        1
+      ]
+    },
+    "coord.c": {
+      "offline_rounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "coordination.round_failed",
+      "coordination.pause"
+    ]
+  }
+}

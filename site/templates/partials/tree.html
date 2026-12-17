@@ -1,6 +1,6 @@
 {#- The folder tree of the sidebar, derived from the section tree (one section per README.md);
     a branch opens along the current page's path, five levels deep. -#}
-{%- set root = get_section(path="_index.md", metadata_only=true) -%}
+{%- set root = get_section(path="docs/_index.en.md", metadata_only=true) -%}
 <ul class="space-y-0.5 text-base">
 {%- for sub1 in root.subsections %}{%- set c1 = get_section(path=sub1, metadata_only=true) %}
 <li><a href="{{ c1.permalink }}" class="flex min-h-11 items-center rounded-base px-2 {% if c1.permalink == ctx.permalink %}bg-brand font-medium text-white{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c1.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c1.title }}</a>

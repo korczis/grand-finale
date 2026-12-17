@@ -1,0 +1,73 @@
+# The Rust gates: format, lint, tests, the MSRV, the browser build, generated-file drift and every
+# fixture scenario. The toolchain comes from rust-toolchain.toml (rustup reads it), so CI, the wasm
+# build and local checks use one pin.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Lockfile resolves only public sources
+        run: |
+          if grep -E '^source = ' Cargo.lock | grep -vE '"(registry\+https://github.com/rust-lang/crates.io-index|git\+https://github.com/korczis/algoglyph(\?|#)[^"]*)"'; then
+            echo "::error::Cargo.lock names a source outside crates.io and github.com/korczis/algoglyph"; exit 1
+          fi
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+
+      - name: fmt
+        run: cargo fmt --all --check
+
+      - name: clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: test
+        run: cargo test --workspace --locked
+
+      - name: Generated files are current (cargo xtask gen --check)
+        run: cargo xtask gen --check
+
+      - name: Every fixture scenario meets its expectation
+        run: cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
+
+      - name: wasm build (the browser engine)
+        run: |
+          cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked
+          ls -l target/wasm32-unknown-unknown/wasm/gf_wasm.wasm
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust 1.90 (rust-version in Cargo.toml)
+        run: rustup toolchain install 1.90 --profile minimal
+      - name: check
+        run: cargo +1.90 check --workspace --exclude gf-wasm --all-targets --locked

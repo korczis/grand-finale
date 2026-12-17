@@ -1,0 +1,66 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "silent-release",
+  "title": "Verified silence leads to a simulated release",
+  "summary": "Every channel is verified healthy for the whole window, nobody confirms, two friends attest no contact, the coordinators agree and the hold passes: the synthetic dossier is released (simulated).",
+  "plan": "journalist",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d6h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_release": 1
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "quorum.met",
+      "coordination.agreed",
+      "effect.simulated_release"
+    ]
+  }
+}

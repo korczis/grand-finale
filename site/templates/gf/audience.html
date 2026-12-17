@@ -1,0 +1,55 @@
+{#- An audience: how it helps, the story, the deciding moment, three consequences, the way into the
+    simulation and the exact rules. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<header class="grid items-center gap-6 lg:grid-cols-2">
+  <div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
+    <p class="mt-4 text-lg text-body">{{ ctx.description }}</p>
+    <a href="{{ base }}{{ ex.cta.path }}" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta.label }}<span class="rounded-base bg-white/20 px-1.5 py-0.5 text-xs">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
+  </div>
+  <img src="{{ base }}{{ ex.image }}" alt="{{ ex.image_alt }}" width="640" height="400" class="w-full rounded-base border border-default">
+</header>
+
+<section class="mt-10" aria-labelledby="helps">
+  <h2 id="helps" class="text-2xl font-bold text-heading">{{ trans(key="how_helps", lang=lang) }}</h2>
+  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.helps }}</p>
+</section>
+
+<section class="mt-10" aria-labelledby="story">
+  <h2 id="story" class="text-2xl font-bold text-heading">{{ trans(key="story", lang=lang) }}</h2>
+  <p class="mt-3 max-w-3xl text-body">{{ ex.situation }}</p>
+  <ol class="mt-4 grid gap-3 md:grid-cols-2">
+    {%- for s in ex.steps %}
+    <li class="flex gap-3 rounded-base border border-default bg-neutral-primary p-4"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand">{{ loop.index }}</span><span class="text-body">{{ s }}</span></li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="mt-10 rounded-base border-s-4 border-brand bg-neutral-primary p-5" id="decision" aria-labelledby="decision-h">
+  <h2 id="decision-h" class="text-xl font-bold text-heading">{{ trans(key="decision", lang=lang) }}</h2>
+  <p class="mt-2 text-body">{{ ex.decision }}</p>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <a href="{{ base }}{{ ex.cta.path }}" class="inline-flex min-h-11 items-center rounded-base border border-brand px-4 text-sm font-medium text-fg-brand hover:bg-brand-softer">{{ trans(key="open_simulation", lang=lang) }}</a>
+    {%- for r in ex.rules %}<a href="{{ base }}{{ r.path }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-sm text-heading hover:bg-neutral-secondary-soft">{{ r.title }}</a>{% endfor %}
+  </div>
+</section>
+
+<section class="mt-10" aria-labelledby="cons">
+  <h2 id="cons" class="text-2xl font-bold text-heading">{{ trans(key="consequences", lang=lang) }}</h2>
+  <div class="mt-4 grid gap-4 md:grid-cols-3">
+    {%- for c in ex.consequences %}
+    <div class="rounded-base border border-default bg-neutral-primary p-5" data-consequence="{{ c.key }}">
+      <h3 class="flex items-center gap-2 font-semibold text-heading"><span aria-hidden="true">{% if c.key == "confirm" %}✓{% elif c.key == "unknown" %}?{% else %}◆{% endif %}</span>{{ c.label }}</h3>
+      <p class="mt-2 text-sm text-body">{{ c.text }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+{% set ltitle = trans(key="full_use_case", lang=lang) %}{% set litems = [ex.use_case] %}{% set lid = "use-case" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="also_see", lang=lang) %}{% set litems = ex.also %}{% set lid = "also" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = ex.features %}{% set lid = "features" %}{% include "gf/parts/links.html" %}
+{% endblock content %}

@@ -1,0 +1,81 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "forged-attestations",
+  "title": "Forged attestations",
+  "summary": "One genuine attestation, one for another plan revision, one signed with a wrong key, one from an unregistered person: a quorum of one is no quorum.",
+  "plan": "journalist",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "no_contact"
+    },
+    {
+      "cycle": 0,
+      "after": "8d1h",
+      "do": "attest",
+      "friend": "friend.ben",
+      "observation": "no_contact",
+      "tamper": "wrong_digest"
+    },
+    {
+      "cycle": 0,
+      "after": "8d2h",
+      "do": "attest",
+      "friend": "friend.cyril",
+      "observation": "no_contact",
+      "tamper": "wrong_key"
+    },
+    {
+      "cycle": 0,
+      "after": "8d3h",
+      "do": "attest",
+      "friend": "friend.mallory",
+      "observation": "no_contact"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.rejected.signature_mismatch",
+      "evidence.rejected.not_registered_friend",
+      "quorum.unmet"
+    ]
+  }
+}

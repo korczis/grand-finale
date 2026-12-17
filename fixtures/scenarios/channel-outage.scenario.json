@@ -1,0 +1,50 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "channel-outage",
+  "title": "Channel outage: unknown, not silence",
+  "summary": "SMS goes down mid-window and the Git monitor never reports: only one channel is verified healthy, so the observation is unknown and the plan pauses instead of escalating.",
+  "plan": "journalist",
+  "until": "8d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "2d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "2d",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "3d",
+      "status": "down",
+      "complete": false
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_escalation_notice": 0,
+      "simulated_release": 0
+    },
+    "rules": [
+      "window.unknown_observation"
+    ]
+  }
+}

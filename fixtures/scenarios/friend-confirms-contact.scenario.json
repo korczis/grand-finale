@@ -1,0 +1,59 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "friend-confirms-contact",
+  "title": "A friend confirms contact",
+  "summary": "The window elapses with verified channel health; friends are asked; Ana attests she reached the principal, which closes the cycle.",
+  "plan": "journalist",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.ana",
+      "observation": "contact"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_escalation_notice": 1,
+      "simulated_release": 0
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "attestation.contact",
+      "attestation.contact_confirmed"
+    ]
+  }
+}

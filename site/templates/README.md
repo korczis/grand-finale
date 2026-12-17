@@ -13,13 +13,13 @@ Tera templates of the site: the shell, the landing, one section page per folder 
 
 | Folder | What it holds |
 |---|---|
+| [gf/](gf/README.md) | Templates of the bilingual product pages: home, audiences, use cases, features, rules, simulations, architecture and FAQ. |
 | [partials/](partials/README.md) | Template partials: navbar, sidebar folder tree, page header, folder cards and the sitemap footer. |
 
 | File | What it is |
 |---|---|
-| [404.html](404.html) | Not found: the shell, a message and the way back. |
-| [base.html](base.html) | Shell of every page: Flowbite 4 marketing navbar, a docs layout (folder tree, article, table of contents) and the sitemap footer. |
-| [index.html](index.html) | Landing: the root README.md, with a hero, derived counts and the repository map. |
-| [section.html](section.html) | One page per folder: its README.md, a breadcrumb, the subfolders as cards and the source link. |
+| [404.html](404.html) | Not found, in both languages, with the way back to each home and section. |
+| [base.html](base.html) | Shell of every page in both languages. |
+| [docs.html](docs.html) | One page per folder of the repository (the README tree, English, under /en/docs/): a sidebar tree, the README, its subfolders and the table of contents. |
 
 <!-- readme-index:end -->

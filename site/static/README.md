@@ -13,8 +13,10 @@ Files Zola copies verbatim: the favicon and the site's own JavaScript (vendored 
 
 | Folder | What it holds |
 |---|---|
+| [gen/](gen/README.md) | Pictures cargo xtask gen draws from data: the hero, audience illustrations, the plan graph and one timeline per simulation. |
 | [img/](img/README.md) | Generated illustrations (seeded SVG, light and dark): the README banner, the hero background and the four cycle slides, written by scripts/illustrations.mjs. |
 | [js/](js/README.md) | The site's Alpine components: theme toggle, search loaded on first open, the repository map loaded on view. |
+| [sim/](sim/README.md) | Simulation fixtures for the browser: plan, scenario and the trace digest the native engine computed, one file per scenario. |
 
 | File | What it is |
 |---|---|

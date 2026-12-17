@@ -1,0 +1,37 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "timely-confirmation",
+  "title": "Timely deliberate confirmation",
+  "summary": "The principal answers each challenge in time: a signed Git response in cycle 0, an SMS code in cycle 1. Nothing escalates.",
+  "plan": "journalist",
+  "until": "20d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "2d",
+      "do": "confirm",
+      "channel": "ch.git"
+    },
+    {
+      "cycle": 1,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.sms"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed",
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_challenge": 2,
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.accepted.deliberate_confirmation",
+      "window.confirmed"
+    ]
+  }
+}
