@@ -11,7 +11,7 @@
   <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(29,78,216,0.10),transparent),radial-gradient(40rem_24rem_at_-10%_110%,rgba(4,120,87,0.08),transparent)]"></div>
   <div class="relative mx-auto grid max-w-screen-xl items-center gap-10 px-4 py-14 md:py-20 lg:grid-cols-12 lg:py-24">
     <div class="lg:col-span-6">
-      <p class="mb-5 inline-flex flex-wrap items-center gap-2 text-sm text-body">{% set st = "simulated" %}{% set stl = trans(key="status_simulated", lang=lang) %}{% include "gf/parts/status.html" %}<span>{{ ex.today }}</span></p>
+      <p class="mb-5 inline-flex flex-wrap items-center gap-2 text-base sm:text-sm text-body">{% set st = "simulated" %}{% set stl = trans(key="status_simulated", lang=lang) %}{% include "gf/parts/status.html" %}<span>{{ ex.today }}</span></p>
       <h1 id="hero-h" class="text-4xl font-extrabold leading-tight tracking-tight text-heading sm:text-5xl xl:text-6xl">{{ ex.h1 }}</h1>
       <p class="mt-6 max-w-2xl text-lg leading-relaxed text-body md:text-xl">{{ ex.lead }}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -35,8 +35,8 @@
     <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
       {%- for s in ex.timeline %}
       <li class="relative flex flex-col rounded-base border border-default bg-neutral-primary p-5">
-        <span class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-softer text-sm font-bold text-fg-brand dark:bg-brand-soft dark:text-white" aria-hidden="true">{{ loop.index }}</span>
-        <span class="font-mono text-sm font-semibold text-fg-brand">{{ s.offset }}</span>
+        <span class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-softer text-base sm:text-sm font-bold text-fg-brand dark:bg-brand-soft dark:text-white" aria-hidden="true">{{ loop.index }}</span>
+        <span class="font-mono text-base sm:text-sm font-semibold text-fg-brand">{{ s.offset }}</span>
         <p class="mt-1 text-base font-medium text-heading">{{ s.label }}</p>
       </li>
       {%- endfor %}
@@ -85,7 +85,7 @@
     <div class="mt-8 grid gap-6 md:grid-cols-2">
       {%- for f in ex.connector_families %}
       <a href="{{ base }}{{ f.path }}" class="group flex flex-col rounded-base border border-default bg-neutral-primary-soft p-6 hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium" data-home-family="{{ f.family }}">
-        <span class="text-sm font-medium uppercase tracking-wide text-body-subtle">{{ f.count }} {{ trans(key="c_count", lang=lang) }}</span>
+        <span class="text-base sm:text-sm font-medium uppercase tracking-wide text-body-subtle">{{ f.count }} {{ trans(key="c_count", lang=lang) }}</span>
         <span class="mt-1 text-2xl font-bold text-heading group-hover:text-fg-brand">{{ f.title }}</span>
         <span class="mt-2 text-base text-body">{{ f.description }}</span>
       </a>

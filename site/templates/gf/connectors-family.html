@@ -32,7 +32,7 @@
       <p class="text-base text-body" aria-live="polite"><span x-text="shown" data-atlas-count>{{ ex.items | length }}</span> / {{ ex.items | length }} {{ trans(key="c_shown", lang=lang) }}</p>
       <button type="button" @click="reset()" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base text-heading hover:bg-neutral-secondary-soft">{{ trans(key="c_filter_reset", lang=lang) }}</button>
     </div>
-    <p class="mt-2 text-sm text-body-subtle">{{ trans(key="c_compare_hint", lang=lang) }}</p>
+    <p class="mt-2 text-base sm:text-sm text-body-subtle">{{ trans(key="c_compare_hint", lang=lang) }}</p>
   </form>
   <p class="hidden mb-6 rounded-base border border-default bg-neutral-primary p-4 text-base text-body" :class="{ 'hidden': shown !== 0 }" data-atlas-none>{{ trans(key="c_none", lang=lang) }}</p>
   {%- for g in ex.groups %}
@@ -46,7 +46,7 @@
           <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ it.title }}</span>
           <span class="text-base text-body">{{ it.description }}</span>
         </a>
-        <label class="hidden min-h-11 items-center gap-2 border-t border-default px-5 text-sm text-body" :class="{ 'hidden': false, 'flex': true }"><input type="checkbox" class="h-5 w-5 rounded-sm border-default-medium" :checked="cmp.includes('{{ it.id }}')" @change="compare('{{ it.id }}')" data-compare="{{ it.id }}">{{ trans(key="c_compare", lang=lang) }}</label>
+        <label class="hidden min-h-11 items-center gap-2 border-t border-default px-5 text-base sm:text-sm text-body" :class="{ 'hidden': false, 'flex': true }"><input type="checkbox" class="h-5 w-5 rounded-sm border-default-medium" :checked="cmp.includes('{{ it.id }}')" @change="compare('{{ it.id }}')" data-compare="{{ it.id }}">{{ trans(key="c_compare", lang=lang) }}</label>
       </li>
       {%- endif %}{% endfor %}
     </ul>

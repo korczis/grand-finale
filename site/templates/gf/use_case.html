@@ -7,7 +7,7 @@
   <p class="mb-3">{% set sv = ex.sim.state %}{% set svl = ex.sim.state_label %}{% include "gf/parts/state.html" %}</p>
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
-  <a href="{{ base }}{{ ex.sim_path }}" class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ trans(key="open_simulation", lang=lang) }}<span class="rounded-base bg-white/20 px-1.5 py-0.5 text-xs">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
+  <a href="{{ base }}{{ ex.sim_path }}" class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ trans(key="open_simulation", lang=lang) }}<span class="rounded-base bg-neutral-primary px-1.5 py-0.5 text-xs text-heading">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
 </header>
 
 <div class="grid gap-6 md:grid-cols-2">
@@ -20,7 +20,7 @@
 <section class="mt-10" aria-labelledby="tl">
   <h2 id="tl" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="timeline", lang=lang) }}</h2>
   <img src="{{ base }}{{ ex.sim.timeline }}" alt="{{ ex.timeline_alt }}" width="960" height="200" loading="lazy" class="w-full rounded-base border border-default">
-  <ol class="mt-4 space-y-1 text-sm">
+  <ol class="mt-4 space-y-1 text-base sm:text-sm">
     {%- for s in ex.steps %}
     <li><a href="{{ base }}{{ ex.sim_path }}?step={{ s.n }}#s{{ s.n }}" class="flex min-h-11 flex-wrap items-center gap-x-3 rounded-base px-2 hover:bg-neutral-secondary-soft"><span class="w-8 font-mono font-bold text-fg-brand">{{ s.n }}</span><span class="w-20 font-mono text-body">{{ s.offset }}</span><span class="text-heading">{{ s.label }}</span></a></li>
     {%- endfor %}
@@ -30,7 +30,7 @@
 <section class="mt-10" aria-labelledby="dt">
   <h2 id="dt" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="decision_table", lang=lang) }}</h2>
   <div class="overflow-x-auto rounded-base border border-default">
-    <table class="w-full text-left text-sm text-body">
+    <table class="w-full text-left text-base sm:text-sm text-body">
       <thead class="bg-neutral-secondary-soft text-xs uppercase text-heading"><tr><th scope="col" class="px-4 py-3"></th><th scope="col" class="px-4 py-3">{{ trans(key="condition", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="result", lang=lang) }}</th></tr></thead>
       <tbody>
         {%- for row in ex.table %}

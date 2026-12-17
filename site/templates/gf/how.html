@@ -13,16 +13,16 @@
   <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-steps>{% for k in ex.node_kinds %}
     <li class="rounded-base border border-default bg-neutral-primary p-4" data-kind="{{ k.kind }}"><h3 class="text-base font-semibold text-heading">{{ loop.index }}. {{ k.name }}</h3><p class="mt-1 text-base text-body">{{ k.text }}</p></li>{% endfor %}
   </ol>
-  <details class="mt-3 text-sm" data-engineers>
+  <details class="mt-3 text-base sm:text-sm" data-engineers>
     <summary class="inline-flex min-h-11 cursor-pointer items-center text-body-subtle">{{ trans(key="c_engineers", lang=lang) }}</summary>
     <div class="overflow-x-auto rounded-base border border-default">
-      <table class="w-full text-left text-sm text-body">
+      <table class="w-full text-left text-base sm:text-sm text-body">
         <thead class="bg-neutral-secondary-soft text-xs uppercase text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="node", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="outcomes", lang=lang) }}</th></tr></thead>
         <tbody>{% for k in ex.node_kinds %}<tr class="border-t border-default bg-neutral-primary"><th scope="row" class="px-4 py-3 font-mono font-medium text-heading">{{ k.kind }}</th><td class="px-4 py-3 font-mono">{{ k.outcomes | join(sep=", ") }}</td></tr>{% endfor %}</tbody>
       </table>
     </div>
   </details>
-  <p class="mt-3 text-sm"><a class="inline-flex min-h-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.model_path }}">{{ trans(key="declared_inferred", lang=lang) }}</a> · <a class="inline-flex min-h-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.rules_path }}">{{ trans(key="section_rules", lang=lang) }}</a></p>
+  <p class="mt-3 text-base sm:text-sm"><a class="inline-flex min-h-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.model_path }}">{{ trans(key="declared_inferred", lang=lang) }}</a> · <a class="inline-flex min-h-11 min-w-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.rules_path }}">{{ trans(key="section_rules", lang=lang) }}</a></p>
 </section>
 <section class="mt-10" aria-labelledby="ref">
   <h2 id="ref" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="timeline", lang=lang) }}</h2>

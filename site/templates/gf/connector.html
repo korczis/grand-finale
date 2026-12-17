@@ -45,13 +45,13 @@
     <p class="text-base text-body">{{ t.valid }}</p>
   </section>
   <section aria-labelledby="story" class="rounded-base border border-default bg-neutral-primary p-6">
-    <p class="mb-1 text-sm font-medium uppercase tracking-wide text-body-subtle">{{ trans(key="c_story", lang=lang) }}</p>
+    <p class="mb-1 text-base sm:text-sm font-medium uppercase tracking-wide text-body-subtle">{{ trans(key="c_story", lang=lang) }}</p>
     <h2 id="story" class="mb-2 text-xl font-bold text-heading">{{ t.story_title }}</h2>
     <p class="text-base text-body">{{ t.story }}</p>
   </section>
   <figure aria-labelledby="path-cap">
     <img src="{{ base }}{{ ex.graph }}" alt="{{ ex.graph_alt }}" width="1000" height="190" loading="lazy" class="w-full rounded-base border border-default">
-    <figcaption id="path-cap" class="mt-2 text-sm text-body-subtle">{{ ex.graph_alt }}</figcaption>
+    <figcaption id="path-cap" class="mt-2 text-base sm:text-sm text-body-subtle">{{ ex.graph_alt }}</figcaption>
   </figure>
   <section aria-labelledby="threats">
     <h2 id="threats" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_threats_" ~ fam, lang=lang) }}</h2>
@@ -110,15 +110,15 @@
     <p class="mt-2 text-base text-body">{{ trans(key="c_engineers_lead", lang=lang) }}</p>
     {%- if ex.simulated_by | length > 0 %}
     <h3 class="mt-3 mb-1 font-semibold text-heading">{{ trans(key="c_modelled_by", lang=lang) }}</h3>
-    <ul class="space-y-1 text-sm text-body">{% for r in ex.simulated_by %}<li><code class="break-all">{{ r.ref }}</code> · {{ r.kind }}</li>{% endfor %}</ul>
+    <ul class="space-y-1 text-base sm:text-sm text-body">{% for r in ex.simulated_by %}<li><code class="break-all">{{ r.ref }}</code> · {{ r.kind }}</li>{% endfor %}</ul>
     {%- endif %}
     <h3 class="mt-3 mb-1 font-semibold text-heading">{{ trans(key="c_carrier", lang=lang) }}</h3>
     {%- if ex.adapter is defined %}
-    <p class="text-sm text-body"><code class="break-all">{{ ex.adapter.id }}</code> · {{ ex.adapter.label }}</p>
+    <p class="text-base sm:text-sm text-body"><code class="break-all">{{ ex.adapter.id }}</code> · {{ ex.adapter.label }}</p>
     {%- else %}
-    <p class="text-sm text-body">{{ trans(key="c_no_carrier", lang=lang) }}</p>
+    <p class="text-base sm:text-sm text-body">{{ trans(key="c_no_carrier", lang=lang) }}</p>
     {%- endif %}
-    <p class="mt-3"><a href="{{ ex.adapters_source }}" class="inline-flex min-h-11 items-center text-sm text-fg-brand underline">{{ trans(key="c_engineers", lang=lang) }} · GitHub</a></p>
+    <p class="mt-3"><a href="{{ ex.adapters_source }}" class="inline-flex min-h-11 items-center text-base sm:text-sm text-fg-brand underline">{{ trans(key="c_engineers", lang=lang) }} · GitHub</a></p>
   </details>
 </aside>
 </div>
