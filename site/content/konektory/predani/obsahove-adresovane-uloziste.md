@@ -49,11 +49,11 @@ path = "pro-koho/novinari/"
 title = "Novinář bez signálu: zmeškaná výzva není výpadek"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -69,22 +69,22 @@ path = "konektory/predani/"
 
 [extra.demo_sim]
 path = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -230,27 +230,27 @@ visibility_label = "veřejné"
 [extra.text]
 configure = ["Připrav obsah a projdi ho tak přísně, jako by měl být veřejný navždy, protože bude.", "Odstraň metadata a všechno, co by mohlo ohrozit zdroje nebo jiné lidi.", "Nic nenahrávej předem; plán nahraje obsah až při zveřejnění.", "Nastav pro tento efekt nejpřísnější kvorum a nejdelší zadržení v celém plánu.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tu záleží nejvíc: bez shody se nic nezveřejní. Samotné nahrání do sítě simulace zatím nemodeluje."
-failure = "Když uzel nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí."
+failure = "Když server nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí."
 inputs = ["schválený plán s pravidlem pro tento efekt", "zašifrovaný připravený obsah s otiskem"]
 interacts = "Obvykle doplňuje veřejný archiv důkazů nebo dokument, aby přežily zánik jednoho místa. Nikdy by nemělo jít jako první krok ani bez soukromého předání téhož materiálu."
 name = "Obsahově adresované úložiště"
 not_built = "Konektor je zatím jen navržený: simulace nahrání do obsahově adresovaného úložiště nemodeluje a skutečný nosič neexistuje, takže se nic nenahraje."
 outputs = ["adresa zveřejněného obsahu", "záznam v deníku efektů s odpovědí služby"]
 payload = ["připravený obsah: dokument, archiv nebo stránka", "jeho adresa spočítaná z obsahu"]
-permissions = ["Uzel nebo služba, která obsah do sítě nahraje a nějakou dobu nabízí, s přístupem jen pro tento účel.", "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.", "Obsah čeká zašifrovaný mimo síť; do sítě se dostane až při zveřejnění."]
+permissions = ["Vlastní server nebo služba, která obsah do sítě nahraje a nějakou dobu nabízí, s přístupem jen pro tento účel.", "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.", "Obsah čeká zašifrovaný mimo síť; do sítě se dostane až při zveřejnění."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Nejpřísnější autorizace", "Nahrání do sítě", "Záznam výsledku"]
 retention = "Do neměnného deníku efektů se zapíše adresa obsahu, čas, důkazy a odpověď služby. Každý efekt se zapíše jen jednou; stejný obsah má vždy stejnou adresu, takže opakované nahrání nic nového nezveřejní."
 story = "Lea dokumentuje porušování práv v regionu, kde se weby s nepohodlným obsahem rychle vypínají. Chce, aby její zpráva přežila, i kdyby zmizel web redakce. Při přípravě si uvědomí, že nahrát zprávu do sítě na zkoušku by znamenalo ji zveřejnit, a tak ji nechá zašifrovanou u plánu. Pro tento efekt nastaví pět nezávislých přátel a dva týdny zadržení."
 story_title = "Kopie, kterou nikdo nevypne"
-threats = "Smazat to nejde z podstaty věci: můžeš přestat obsah sám nabízet, ale každý uzel, který si ho stáhl, ho může držet a šířit dál a jeho adresa platí navždy. Nahrát obsah do sítě znamená ho zveřejnit; proto se nic nenahrává předem, ani na zkoušku. Obsah, který ohrožuje zdroje nebo třetí lidi, tu zůstane natrvalo. Někdo tě může nutit, aby obsah vyšel dřív; nezávislé podmínky a podepsané odvolání během zadržení vyhrají. Kdo zná adresu předem, pozná, že jde o tvůj obsah, jakmile se objeví, proto ji drž v tajnosti až do zveřejnění."
-timing = "Obsah je dostupný, jakmile ho nabídne první uzel. Jak dlouho ho bude nabízet tvoje služba, rozhoduje její nastavení a platba; ostatní uzly ho mohou držet, jak dlouho chtějí."
+threats = "Smazat to nejde z podstaty věci: můžeš přestat obsah sám nabízet, ale každý počítač v síti, který si ho stáhl, ho může držet a šířit dál a jeho adresa platí navždy. Nahrát obsah do sítě znamená ho zveřejnit; proto se nic nenahrává předem, ani na zkoušku. Obsah, který ohrožuje zdroje nebo třetí lidi, tu zůstane natrvalo. Někdo tě může nutit, aby obsah vyšel dřív; nezávislé podmínky a podepsané odvolání během zadržení vyhrají. Kdo zná adresu předem, pozná, že jde o tvůj obsah, jakmile se objeví, proto ji drž v tajnosti až do zveřejnění."
+timing = "Obsah je dostupný, jakmile ho nabídne první počítač v síti. Jak dlouho ho bude nabízet tvoje služba, rozhoduje její nastavení a platba; ostatní počítače ho mohou držet, jak dlouho chtějí."
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Protože jde o nejtrvalejší zveřejnění, nastav pro něj nejpřísnější podmínky ze všech efektů v plánu."
 visibility_note = "Veřejné pro kohokoli, kdo zná adresu, a navždy. Obsah z podstaty věci nejde smazat."
-what = "Obsahově adresované úložiště, jako je IPFS, dává každému souboru adresu spočítanou z jeho obsahu. Kdo adresu zná, stáhne soubor z kteréhokoli uzlu, který ho drží, a ověří si, že je přesně ten. Plán sem zveřejní obsah, který jsi připravil, aby přežil i zánik jednoho webu nebo poskytovatele."
-who = "Kdokoli, kdo zná adresu. Uzly sítě, které si obsah stáhnou, ho mohou dál nabízet komukoli, bez tvého vědomí."
+what = "Obsahově adresované úložiště, jako je IPFS, dává každému souboru adresu spočítanou z jeho obsahu. Kdo adresu zná, stáhne soubor z kteréhokoli počítače v síti, který ho drží, a ověří si, že je přesně ten. Plán sem zveřejní obsah, který jsi připravil, aby přežil i zánik jednoho webu nebo poskytovatele."
+who = "Kdokoli, kdo zná adresu. Počítače v síti, které si obsah stáhnou, ho mohou dál nabízet komukoli, bez tvého vědomí."
 
 [[extra.text.faq]]
-a = "Ne. Můžeš ho přestat sám nabízet, ale každý uzel, který si ho stáhl, ho může nabízet dál. Proto má tento efekt nejpřísnější podmínky v celém plánu."
+a = "Ne. Můžeš ho přestat sám nabízet, ale každý počítač v síti, který si ho stáhl, ho může nabízet dál. Proto má tento efekt nejpřísnější podmínky v celém plánu."
 id = "q1"
 q = "Můžu obsah později smazat?"
 
@@ -267,11 +267,11 @@ sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.use_cases]]
 description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."

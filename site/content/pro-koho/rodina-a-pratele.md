@@ -9,7 +9,7 @@ weight = 2
 alt = "en/for/family-and-friends/"
 alt_lang = "en"
 at_risk = false
-decision = "Rozhoduje platná, podepsaná atestace v okně přátel. Atestace pro jiný plán, jiný cyklus nebo od neregistrované osoby se odmítne."
+decision = "Rozhoduje platné, podepsané potvrzení přítele v okně přátel. Potvrzení pro jiný plán, jiný cyklus nebo od neregistrované osoby se odmítne."
 helps = "Přátelé nemusí hádat. Každý potvrzuje pod svou registrovanou identitou a se svým důvodem, a jediné potvrzené setkání cyklus uzavře."
 id = "family-friends"
 image = "gen/audience-friend.svg"
@@ -211,7 +211,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -498,7 +498,7 @@ text = "Jedno potvrzené setkání (podle plánu) cyklus uzavře."
 [[extra.consequences]]
 key = "unknown"
 label = "Při neznámém stavu"
-text = "Rozporná atestace téhož přítele se počítá jako zdržení a označí se; shoda přátel je neurčitá a plán se pozastaví."
+text = "Rozporné potvrzení téhož přítele se počítá jako zdržení a označí se; shoda přátel je neurčitá a plán se pozastaví."
 
 [[extra.consequences]]
 key = "effect"
@@ -518,7 +518,7 @@ label = "Vyzkoušet roli přítele"
 path = "simulace/potvrzeni-pritelem/"
 
 [[extra.features]]
-description = "Registrovaní přátelé atestují pod vlastním klíčem, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
 id = "trusted-contacts"
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
@@ -532,21 +532,21 @@ status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.rules]]
-description = "Přítel podepíše, zda principála zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
+description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"
 path = "pravidla/atestace-pritele/"
 status = "implemented"
-title = "Přítel atestuje pod vlastní identitou"
+title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň k různých přátel s různými klíči atestuje, že principála nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: k různých přátel s různými klíči"
 
 [extra.use_case]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že principála zastihla."
+description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"

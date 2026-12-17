@@ -23,9 +23,9 @@ slug_en = "email-message"
 name = "E-mailová zpráva"
 title = "Automatický e-mail blízkým, když se přestaneš ozývat"
 description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
-what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé uzly a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Každý příjemce dostane svou zprávu jednou."
+what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé servery a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Každý příjemce dostane svou zprávu jednou."
 who = "Dostanou ji lidé, které v plánu jmenuješ: partner, sestra, redaktor, právník. Každý dostane jen text určený jemu. Kdo v plánu není, nedostane nic, ani kopii. Příjemci uvidí obyčejný e-mail z adresy, kterou plán používá, ne z tvé schránky."
-valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta, která uplynula bez odvolání. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
 threats = "Běžný e-mail není šifrovaný od odesílatele k příjemci: obsah vidí poskytovatelé po cestě i u příjemce. Hesla a citlivé přílohy do něj proto nepatří; ty předávají jiné konektory. Nečekaná zpráva může příjemci připadat jako podvod, takže se s ním předem domluv, jak ji pozná. Stará adresa mezitím může patřit někomu jinému. Odeslaný e-mail už nejde vzít zpět."
 permissions = [
   "Odesílací účet nebo služba, kterou hostitel plánu smí použít jen k tomuto účelu.",
@@ -42,7 +42,7 @@ failure = "Když se doručení nepovede, třeba proto, že adresa zanikla nebo s
 timing = "Po odeslání už zprávu nikdo nezmění. Hostitel zapíše, že účinek proběhl, a znovu ho nespustí ani při opakovaném vyhodnocení. Odvolání, které dorazí až po odeslání, se zapíše jako pozdní; historii nepřepíše."
 retention = "V deníku účinků zůstane identifikátor účinku, příjemci, čas odeslání a výsledek doručení. Text zprávy zůstává v plánu, do deníku se nekopíruje."
 interacts = "Často jde spolu s SMS nebo zprávou v messengeru, aby si ji příjemce všiml. Citlivý obsah nechává konektorům pro předání dokumentů a šifrovaný archiv; e-mail jen řekne, že něco čeká a kde."
-demo = "Simulace předání archivu projde celou cestu od ticha po účinek: ověřené mlčení, shodu přátel, shodu uzlů a ochrannou lhůtu. Ukazuje ji na předání dokumentu; e-mailové oznámení je samostatný účinek, který prochází stejným řetězcem a zapíše se jednou."
+demo = "Simulace předání archivu projde celou cestu od ticha po účinek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu. Ukazuje ji na předání dokumentu; e-mailové oznámení je samostatný účinek, který prochází stejným řetězcem a zapíše se jednou."
 not_built = "Skutečné odesílání e-mailů neexistuje. Registrovaný e-mailový nosič je nečinný a odmítne se spustit; simulace zapíše zprávu jen do místní schránky odchozích účinků. Šifrování obsahu e-mailu zatím není navržené."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a seznam příjemců"]
 outputs = ["zpráva pro každého příjemce (v této verzi simulovaně)", "záznam účinku v deníku se stálým identifikátorem"]
@@ -131,7 +131,7 @@ title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
 what = "SMS je jen zvonek u dveří. Řekne příjemci, že pro něj něco čeká, a připomene mu, kde a jak si to vyzvedne: na místě, které zná z dřívější domluvy, a s něčím, co má jen on. Samotná zpráva, dopis ani dokument v SMS nikdy nejsou."
 who = "Lidé, kteří e-mail čtou málo nebo vůbec, ale telefon mají pořád u sebe: rodiče, sourozenci, kamarádi. Každý dostane jednu krátkou zprávu na číslo, které je v plánu u jeho jména."
-valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku, obvykle spolu s předáním, na které upozorňuje: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku, obvykle spolu s předáním, na které upozorňuje: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
 threats = "SMS není šifrovaná a vidí ji operátor. Číslo mohl mezitím dostat někdo jiný a SIM lze podvodně přenést, proto SMS sama nic neotevře. Podvodné SMS s odkazy jsou běžné, takže příjemce má předem vědět, že pravá zpráva ho pošle jen na místo, které už zná, a odkazu v SMS věřit nemusí. Odeslanou SMS nejde vzít zpět."
 permissions = [
   "SMS brána nebo služba, kterou hostitel plánu smí použít jen k tomuto účelu.",
@@ -236,7 +236,7 @@ title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
 description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
 what = "Plán pošle tvou předem napsanou zprávu přes bota do soukromé konverzace s konkrétním člověkem nebo do malé uzavřené místnosti. Hodí se pro lidi, kteří žijí v messengeru víc než v e-mailu, a pro oznámení, že pro ně něco čeká jinde."
 who = "Kolegové z redakce, zdroje, přátelé v jiné zemi: lidé, které v plánu jmenuješ a kteří s botem předem navázali kontakt. Na Telegramu bot nesmí napsat nikomu, kdo s ním konverzaci sám nezačal; v Matrixu musí být bot pozvaný do místnosti."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta bez odvolání. Že tě někdo v messengeru vidí online nebo že si zprávu přečetl, nic nepotvrzuje."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Že tě někdo v messengeru vidí online nebo že si zprávu přečetl, nic nepotvrzuje."
 threats = "Šifrování od konce ke konci není samozřejmost: Matrix ho má v šifrovaných místnostech, ale běžné konverzace s botem na Telegramu šifrované od konce ke konci nejsou a provozovatel je vidí. Kdo převezme účet bota, může psát tvým jménem, proto jeho přístupové údaje patří jen hostiteli plánu. Smazání zprávy po odeslání nezaručí, že ji nikdo nečetl."
 permissions = [
   "Účet bota v messengeru, jehož přístupové údaje zná jen hostitel plánu.",
@@ -358,7 +358,7 @@ failure = "Když Slack nebo Discord zprávu odmítne, třeba proto, že webhook 
 timing = "Zpráva zůstane v kanálu, dokud ji někdo nesmaže; přečtenou ji nikdo neodnese. Hostitel účinek zapíše a podruhé ho nespustí. Převzetí přístupů pak řeší jiné konektory, ne tahle zpráva."
 retention = "Deník účinků uchová identifikátor účinku, kanál, čas odeslání a výsledek. Historii kanálu si uchovává Slack nebo Discord podle nastavení pracovního prostoru."
 interacts = "Bývá prvním krokem provozního předání: oznámí, co se děje, a ukáže na postup. Přístupy předávají konektory pro delegaci a správu kódu, ne zpráva v kanálu."
-demo = "Simulace předání archivu ukáže řetězec, kterým musí projít každý účinek, i oznámení týmu: ověřené mlčení, shodu přátel, shodu uzlů a ochrannou lhůtu."
+demo = "Simulace předání archivu ukáže řetězec, kterým musí projít každý účinek, i oznámení týmu: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu."
 not_built = "Napojení na Slack ani Discord neexistuje a pro tento konektor není zaregistrovaný žádný nosič. Simulace zapíše zprávu jen do místní schránky odchozích účinků."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a cílový kanál"]
 outputs = ["zpráva v kanálu týmu (v této verzi simulovaně)", "záznam účinku v deníku"]
@@ -462,7 +462,7 @@ configure = [
 failure = "Když se zprávu nepodaří doručit, hostitel to zapíše a plán pokračuje podle svého pravidla, třeba dalším kontaktem. Když kontakt v lhůtě nic neoznámí, není to důkaz ničeho; plán se řídí dalšími podmínkami, ne domněnkou."
 timing = "Kontakt má lhůtu, aby tě zkusil zastihnout. Jeho podepsané potvrzení, že tě zastihl, cyklus uzavře a nic dalšího se nestane. Odeslaná zpráva zůstane u něj; když se ozveš sám, plán mu může poslat uklidňující zprávu."
 retention = "Deník účinků uchová identifikátor účinku, kontakt, čas odeslání a výsledek. Potvrzení od kontaktu se zapíše do deníku důkazů."
-interacts = "Navazuje na kanály, které tě zkoušely zastihnout, a předchází každému předání. Podepsané potvrzení kontaktu je atestace, ne povolení: rozhoduje plán."
+interacts = "Navazuje na kanály, které tě zkoušely zastihnout, a předchází každému předání. Podepsané potvrzení kontaktu je svědectví, ne povolení: rozhoduje plán."
 demo = "Simulace potvrzení přítelem ukáže eskalaci: okno vyprší na zdravých kanálech, přítelkyně Ana podepíše, že tě zastihla, a cyklus se uzavře bez jakéhokoli předání. Simulace výpadku kontaktu ukáže, že bez ověřeného mlčení se nikdo neburcuje."
 not_built = "Skutečné doručení nouzové zprávy neexistuje; simulace zapíše oznámení jen do místní schránky odchozích účinků. Telefonní hovor ani hlasová zpráva navržené nejsou."
 inputs = ["ověřené mlčení na zdravých kanálech", "předem napsaná zpráva a nouzový kontakt"]
@@ -482,7 +482,7 @@ a = "Ne. Dostane jen prosbu, ať tě zkusí zastihnout, a návod, jak výsledek 
 
 [[connector.cs.faq]]
 q = "Co když kontakt napíše, že mě nezastihl?"
-a = "Je to jedna atestace, ne rozhodnutí. Plán ji započítá podle svého prahu a dál čeká na ostatní podmínky a ochrannou lhůtu, během níž můžeš vše zastavit."
+a = "Je to jedno svědectví, ne rozhodnutí. Plán ho započítá podle svého prahu a dál čeká na ostatní podmínky a ochrannou lhůtu, během níž můžeš vše zastavit."
 
 [connector.en]
 name = "Emergency escalation"
@@ -549,9 +549,9 @@ slug_en = "personal-letters"
 name = "Osobní dopisy"
 title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
-what = "Napíšeš dopisy lidem, na kterých ti záleží, každý zvlášť. Plán je drží zavřené a předá je, teprve až ověří tvé mlčení, shodnou se přátelé i uzly a uplyne ochranná lhůta. Každý dopis dostane jen jeho adresát, jednou."
+what = "Napíšeš dopisy lidem, na kterých ti záleží, každý zvlášť. Plán je drží zavřené a předá je, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Každý dopis dostane jen jeho adresát, jednou."
 who = "Děti, partner, rodiče, přátelé: každý adresát dostane svůj dopis a nic víc. O dopisech ostatních se nedozví, pokud mu to sám nenapíšeš."
-valid = "Spustí je jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta, která uplynula bez odvolání. Pro dopisy si můžeš nastavit přísnější podmínky než pro praktické vzkazy."
+valid = "Spustí je jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Pro dopisy si můžeš nastavit přísnější podmínky než pro praktické vzkazy."
 threats = "Dopis, který dorazí v nepravou chvíli, může ublížit, proto podléhá stejně přísnému řetězci jako předání dokumentů a podepsané odvolání během ochranné lhůty má vždy přednost. Dopis přečtený někým jiným je únik soukromí; doručuje se jen jmenovanému adresátovi. Po doručení ho nejde vzít zpět. Napsaný dopis může časem zastarat, proto ho pravidelně čti znovu."
 permissions = [
   "Místo, kde dopisy čekají v šifrované podobě, dostupné jen hostiteli plánu.",
@@ -564,11 +564,11 @@ configure = [
   "Nastav pro dopisy podmínky a ochrannou lhůtu; klidně přísnější než pro ostatní účinky.",
   "Jednou za čas dopisy přečti a uprav; plán vždy předá poslední verzi, kterou jsi schválil.",
 ]
-failure = "Když se dopis nepodaří doručit, hostitel to zapíše a dopis zůstane čekat na místě převzetí. Plán ho nedoručí nikomu jinému. Když nastane neshoda uzlů, nestane se nic, dokud se neshodnou."
+failure = "Když se dopis nepodaří doručit, hostitel to zapíše a dopis zůstane čekat na místě převzetí. Plán ho nedoručí nikomu jinému. Když nastane neshoda serverů, nestane se nic, dokud se neshodnou."
 timing = "Po doručení zůstane dopis u adresáta navždy. Hostitel účinek zapíše a znovu ho nespustí ani po výpadku a obnově sítě. Odvolání po doručení se zapíše jako pozdní; dopis už u adresáta je."
 retention = "Deník účinků uchová identifikátor účinku, adresáta a čas doručení, ne text dopisu. Dopis sám zůstane v plánu, dokud ho nesmažeš."
 interacts = "K dopisu se často přidává oznámení e-mailem nebo SMS, že na adresáta něco čeká. Pro zvukový nebo obrazový vzkaz je tu osobní nahrávka."
-demo = "Simulace předání archivu ukáže celou cestu dopisu: ověřené mlčení, shodu přátel, shodu uzlů, ochrannou lhůtu a simulované předání jmenovaným příjemcům, jednou, se stálým identifikátorem účinku."
+demo = "Simulace předání archivu ukáže celou cestu dopisu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a simulované předání jmenovaným příjemcům, jednou, se stálým identifikátorem účinku."
 not_built = "Skutečné doručení dopisů neexistuje; simulace předá syntetický dokument do místní schránky odchozích účinků. Šifrované uložení dopisů a jejich převzetí adresátem nejsou postavené."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "dopisy, každý se svým adresátem"]
 outputs = ["každý dopis u svého adresáta (v této verzi simulovaně)", "záznam účinku v deníku"]

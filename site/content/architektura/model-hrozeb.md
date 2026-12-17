@@ -40,6 +40,6 @@ url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0005-threshold
 +++
 Implementováno: vazba důkazů na plán, cyklus, účel a výzvu; odmítnutí opakování, duplicit, cizích klíčů a neregistrovaných osob; neznámý stav místo domnělého mlčení; bezpečná cesta k účinku; odvolání v ochranné lhůtě.
 
-Mimo rozsah této verze: nátlak na principála nebo přátele (k spolupracujících přátel může účinek spustit dřív, proto si principál volí k), skutečná správa klíčů, ověřené zdraví skutečných kanálů a ochrana časových vzorců v produkci.
+Mimo rozsah této verze: nátlak na autora plánu nebo jeho přátele (k spolupracujících přátel může účinek spustit dřív, proto si autor plánu volí k), skutečná správa klíčů, ověřené zdraví skutečných kanálů a ochrana časových vzorců v produkci.
 
 Klíčové omezení: jeden provozovatel s čitelným obsahem a publikačním oprávněním obejde logickou shodu, protože ta existuje jen v softwaru, který sám spouští. Zmírnění je šifrování pro příjemce a prahové uvolnění klíče (ADR 0005), zatím návrh. Grand Finale nic negarantuje o anonymitě ani bezpečnosti nasazení.

@@ -264,7 +264,7 @@ sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.use_cases]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, Git monitor mlčí a okno vyprší jako neznámé."
+description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"

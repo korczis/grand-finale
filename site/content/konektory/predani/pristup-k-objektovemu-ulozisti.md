@@ -35,11 +35,11 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
@@ -104,19 +104,19 @@ title = "Pozorovatel zdraví poskytovatele"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -246,7 +246,7 @@ visibility_label = "jen příjemci"
 [extra.text]
 configure = ["Vyber soubory, nejlépe předem zašifrované pro jejich příjemce.", "Vytvoř přístupový klíč jen pro čtení těchto souborů a ulož ho na hostitele plánu.", "Zvol dobu platnosti odkazů; čím kratší, tím menší riziko, ale příjemce musí stihnout stahovat.", "Rozhodni, jak se příjemci odkazy dozví; ideálně kanálem, který nevidí nikdo třetí."]
 demo = "Simulace předání archivu ukáže řetězec podmínek, který by musel splnit i tento účinek. Vydání podepsaného odkazu sama nesimuluje: simuluje předání syntetického dokumentu."
-failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán může podle svého pravidla vydat nový. Neshoda uzlů znamená, že se žádný odkaz nevydá."
+failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán může podle svého pravidla vydat nový. Neshoda serverů znamená, že se žádný odkaz nevydá."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybrané soubory, příjemci a doba platnosti"]
 interacts = "Velký šifrovaný archiv může ležet právě tady a klíč k němu se předá jinou cestou. Oznámení s odkazem nese e-mail nebo messenger. Pro lidi s účtem u cloudového disku se hodí spíš delegace složky."
 name = "Přístup k objektovému úložišti"
@@ -260,7 +260,7 @@ story = "Ondra provozuje pro pár přátel vlastní poštovní server a jeho ši
 story_title = "Zálohy pro Evu"
 threats = "Podepsaný odkaz otevře každý, kdo ho má, dokud platí; proto se posílá jen jmenovaným lidem, s krátkou platností a nejlépe k souborům, které jsou samy šifrované. Jednotlivý odkaz nejde před vypršením zrušit; zastavit ho jde jen zneplatněním klíče, kterým byl podepsán, nebo odstraněním souboru. Klíč, kterým plán odkazy podepisuje, smí jen číst vybrané soubory. Stažené kopie nikdo nevrátí."
 timing = "Odkaz po nastavené době sám přestane fungovat. Dřív ho zastavíš jen zneplatněním podpisového klíče nebo odstraněním souboru. Hostitel účinek zapíše a stejný odkaz znovu nevydá."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility_note = "Odkaz otevře každý, kdo ho má, dokud platí; posílá se proto jen jmenovaným lidem. Úložiště není veřejné."
 what = "Soubory zůstanou tam, kde jsou: v tvém úložišti kompatibilním s S3. Plán jmenovaným lidem vydá podepsané odkazy k vybraným souborům, které platí jen omezenou dobu a pak přestanou fungovat. Nic se nekopíruje a úložiště zůstává tvoje."
 who = "Lidé, které jmenuješ, často technicky zdatnější: kolega, který převezme zálohy, nebo redaktor, který si stáhne velký archiv. Dostanou odkaz, který otevřou v prohlížeči, a stáhnou soubor, dokud odkaz platí. Žádný účet u úložiště nepotřebují."
@@ -283,16 +283,16 @@ sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.use_cases]]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 +++

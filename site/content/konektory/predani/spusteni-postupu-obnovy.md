@@ -35,11 +35,11 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
@@ -62,7 +62,7 @@ path = "konektory/predani/"
 
 [extra.demo_sim]
 path = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.other_family]]
 description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
@@ -97,19 +97,19 @@ title = "Pozorovatel zdraví poskytovatele"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -276,16 +276,16 @@ sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.use_cases]]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.use_cases]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 +++

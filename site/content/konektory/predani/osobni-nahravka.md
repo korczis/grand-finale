@@ -96,19 +96,19 @@ title = "Pozorovatel zdraví poskytovatele"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -241,7 +241,7 @@ ref = "effect.simulated_release"
 
 [extra.text]
 configure = ["Nahraj vzkaz pro každého příjemce zvlášť, v klidu a třeba víckrát.", "Zvol, jak se příjemce o vzkazu dozví a kde si ho vyzvedne.", "Nastav podmínky a ochrannou lhůtu; klidně přísnější než pro praktické zprávy.", "Starší nahrávky časem nahraď; plán předá poslední schválenou verzi."]
-demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu uzlů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."
+demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."
 failure = "Když se předání nepovede, hostitel to zapíše a nahrávka dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "nahrávka a její příjemce"]
 interacts = "Patří k osobním dopisům a předání fotek. Oznámení, že vzkaz čeká, nese SMS, e-mail nebo messenger."
@@ -256,9 +256,9 @@ story = "Jana zpívá své malé dceři Lee každý večer stejnou ukolébavku. 
 story_title = "Ukolébavka"
 threats = "Nahrávka tvého hlasu a tváře je cenná i pro podvodníky: kdyby unikla, dá se zneužít k napodobení tvého hlasu. Proto čeká šifrovaná a předává se jen jmenovanému příjemci. Vzkaz, který dorazí nečekaně, může zasáhnout; proto nejdřív oznámení. Po předání ho nejde vzít zpět."
 timing = "Po předání má příjemce nahrávku natrvalo a pustí si ji, kdy chce. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility_note = "Nahrávku slyší a vidí jen její příjemce. Nic se nezveřejňuje."
-what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i uzly a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
+what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
 who = "Lidé, pro které vzkaz nahraješ: děti, partner, rodiče, přátelé. Každý dostane jen svou nahrávku. Dobré je, když o ní nejdřív dostanou oznámení, ne rovnou přehrávání."
 
 [[extra.text.faq]]
@@ -286,9 +286,9 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 +++

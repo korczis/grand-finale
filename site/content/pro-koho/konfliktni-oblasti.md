@@ -13,7 +13,7 @@ decision = "Rozhoduje, zda se Amiřiny servery shodnou na stejném plánu, cyklu
 helps = "Když servery vidí každý něco jiného, nic se nezamete pod koberec: kolo selže, plán čeká a po obnově rozhodne nové kolo nad stejným, ověřitelným stavem."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
-image_alt = "Ilustrace: uzly rozdělené přerušenou sítí, otazník u odříznutých uzlů a hodiny opožděné události."
+image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 kind = "audience"
 lang = "cs"
 og_alt = "Když vypadne infrastruktura a pak se obnoví"
@@ -24,14 +24,14 @@ steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", 
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
 
 [[extra.also]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.also]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -102,19 +102,19 @@ title = "Pozorovatel zdraví poskytovatele"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.connectors_detection]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.connectors_detection]]
@@ -341,14 +341,14 @@ label = "Simulovat ztrátu spojení"
 path = "simulace/obnova-po-ztrate-spojeni/"
 
 [[extra.features]]
-description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
 id = "self-hosting"
 path = "funkce/samohostovani/"
 status = "proposed"
-title = "Samohostované nezávislé uzly"
+title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.features]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
@@ -369,9 +369,9 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [extra.use_case]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 +++

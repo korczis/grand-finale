@@ -30,11 +30,11 @@ status_label = "navrženo"
 title_tag = "Potvrzení přes Slack nebo Discord · Grand Finale"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
 description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
@@ -257,7 +257,7 @@ sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.use_cases]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, Git monitor mlčí a okno vyprší jako neznámé."
+description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"

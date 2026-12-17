@@ -49,11 +49,11 @@ path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -72,19 +72,19 @@ path = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -208,7 +208,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -250,7 +250,7 @@ visibility_label = "omezený okruh"
 [extra.text]
 configure = ["Zjisti, jestli tvůj disk nabízí vlastní funkci pro neaktivní účet nebo nouzový přístup, a pokud ano, nastav nejdřív ji.", "Vytvoř složku jen s tím, co mají příjemci vidět.", "Zapiš do plánu účty příjemců, právo jen ke čtení a dobu platnosti přístupu.", "Rozhodni, kdo smí přístup odvolat, kdyby se ukázalo, že jsi v pořádku."]
 demo = "Simulace předání archivu ukáže řetězec podmínek, který by musel splnit i tento účinek. Udělení přístupu ke složce sama nesimuluje: simuluje předání syntetického dokumentu."
-failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše a plán může použít záložní předání. Neshoda uzlů znamená, že se nic nesdílí."
+failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše a plán může použít záložní předání. Neshoda serverů znamená, že se nic nesdílí."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "složka, účty příjemců, právo a doba platnosti"]
 interacts = "Hodí se pro velké sbírky fotek a dokumentů, kde je kopírování zbytečné. Oznámení o přístupu nese e-mail nebo SMS. Pro úložiště, které nemá uživatelské účty, je tu objektové úložiště s časově omezenými odkazy."
 name = "Delegace cloudového disku"
@@ -264,7 +264,7 @@ story = "Marek má na cloudovém disku složku Domácnost: smlouvy na energie, n
 story_title = "Složka Domácnost"
 threats = "Kdo dostane přístup, může si soubory stáhnout; odvolání zastaví další přístup, ale stažené kopie nevrátí. Sdílení odkazem, který otevře kdokoli, sem nepatří; jen pozvánka na jmenovaný účet. Přístup k celému tvému účtu nebo tvé heslo se nepředávají nikdy. Pověření, kterým plán sdílení zakládá, musí mít co nejmenší oprávnění."
 timing = "Přístup platí po dobu, kterou nastavíš, a pak sám skončí. Kdykoli předtím ho můžeš odvolat ty nebo osoba, které to plán svěří; co si příjemce mezitím stáhl, mu zůstane."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání. Opatrnější plán může přístup udělit až po druhém zmeškaném cyklu."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání. Opatrnější plán může přístup udělit až po druhém zmeškaném cyklu."
 visibility_note = "Složku vidí jen pozvaní příjemci a služba, která disk provozuje. Není veřejná a přístup lze odvolat."
 what = "Místo kopírování souborů plán udělí jmenovaným lidem přístup k vybrané složce na tvém cloudovém disku: jen ke čtení, s omezenou platností a s možností ho odvolat. Jestli tvůj disk má vlastní funkci pro neaktivní účet nebo nouzový přístup, použij radši ji; je to cesta, kterou služba sama podporuje."
 who = "Lidé, které jmenuješ: partner, dítě, kolega. Dostanou pozvánku ke sdílené složce na svůj vlastní účet u téže služby a uvidí jen ji, ne zbytek tvého disku ani tvůj účet."
@@ -287,11 +287,11 @@ sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.use_cases]]
 description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."

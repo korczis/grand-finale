@@ -77,19 +77,19 @@ path = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -177,7 +177,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -333,7 +333,7 @@ story = "Marek ví, že jeho otec e-mail neotevře, ale telefon má pořád v ka
 story_title = "Zpráva pro tátu"
 threats = "SMS není šifrovaná a vidí ji operátor. Číslo mohl mezitím dostat někdo jiný a SIM lze podvodně přenést, proto SMS sama nic neotevře. Podvodné SMS s odkazy jsou běžné, takže příjemce má předem vědět, že pravá zpráva ho pošle jen na místo, které už zná, a odkazu v SMS věřit nemusí. Odeslanou SMS nejde vzít zpět."
 timing = "Po odeslání se SMS nedá změnit ani zrušit. Hostitel ji zapíše jako proběhlý účinek a podruhé ji neodešle. Co čeká na místě vyzvednutí, se řídí vlastními pravidly toho konektoru, například časem platnosti přístupu."
-valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku, obvykle spolu s předáním, na které upozorňuje: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku, obvykle spolu s předáním, na které upozorňuje: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
 visibility_note = "SMS vidí příjemce a jeho operátor. Proto nenese žádný obsah ani tajemství, jen oznámení."
 what = "SMS je jen zvonek u dveří. Řekne příjemci, že pro něj něco čeká, a připomene mu, kde a jak si to vyzvedne: na místě, které zná z dřívější domluvy, a s něčím, co má jen on. Samotná zpráva, dopis ani dokument v SMS nikdy nejsou."
 who = "Lidé, kteří e-mail čtou málo nebo vůbec, ale telefon mají pořád u sebe: rodiče, sourozenci, kamarádi. Každý dostane jednu krátkou zprávu na číslo, které je v plánu u jeho jména."
@@ -363,9 +363,9 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 +++

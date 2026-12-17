@@ -47,14 +47,14 @@ status_label = "implementováno v simulovaném jádře"
 title = "Neznámý stav není mlčení"
 
 [[extra.items]]
-description = "Přítel podepíše, zda principála zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
+description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 path = "pravidla/atestace-pritele/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
-title = "Přítel atestuje pod vlastní identitou"
+title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.items]]
-description = "Shoda je splněná, když aspoň k různých přátel s různými klíči atestuje, že principála nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 path = "pravidla/shoda-pratel/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -89,7 +89,7 @@ status_label = "implementováno v simulovaném jádře"
 title = "Politika navrhuje, hostitel rozhoduje"
 
 [[extra.items]]
-description = "Plán podepisuje principál přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
+description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"

@@ -77,19 +77,19 @@ path = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -197,7 +197,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -298,7 +298,7 @@ ref = "effect.simulated_notify"
 
 [extra.text]
 configure = ["Napiš zprávu pro každého příjemce zvlášť a ulož ji do plánu.", "Ověř adresy: pošli příjemcům předem zkušební zprávu a řekni jim, od koho a proč by jednou mohla přijít další.", "Rozhodni, jestli zpráva nese celý text, nebo jen oznámí, že něco čeká, a odkáže na bezpečné převzetí jinde.", "Projdi si v simulaci celou cestu včetně odvolání během ochranné lhůty."]
-demo = "Simulace předání archivu projde celou cestu od ticha po účinek: ověřené mlčení, shodu přátel, shodu uzlů a ochrannou lhůtu. Ukazuje ji na předání dokumentu; e-mailové oznámení je samostatný účinek, který prochází stejným řetězcem a zapíše se jednou."
+demo = "Simulace předání archivu projde celou cestu od ticha po účinek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu. Ukazuje ji na předání dokumentu; e-mailové oznámení je samostatný účinek, který prochází stejným řetězcem a zapíše se jednou."
 failure = "Když se doručení nepovede, třeba proto, že adresa zanikla nebo server zprávu odmítne, hostitel to zapíše k účinku a nezkouší to donekonečna. Plán může mít záložní konektor, například SMS s oznámením o vyzvednutí. Nedoručený e-mail se nepočítá jako doručený a doručený neznamená přečtený."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a seznam příjemců"]
 interacts = "Často jde spolu s SMS nebo zprávou v messengeru, aby si ji příjemce všiml. Citlivý obsah nechává konektorům pro předání dokumentů a šifrovaný archiv; e-mail jen řekne, že něco čeká a kde."
@@ -313,9 +313,9 @@ story = "Jana jezdí sama na hory a nechce, aby se její sestra Eva o všem dozv
 story_title = "E-mail, který nikdy neodešel"
 threats = "Běžný e-mail není šifrovaný od odesílatele k příjemci: obsah vidí poskytovatelé po cestě i u příjemce. Hesla a citlivé přílohy do něj proto nepatří; ty předávají jiné konektory. Nečekaná zpráva může příjemci připadat jako podvod, takže se s ním předem domluv, jak ji pozná. Stará adresa mezitím může patřit někomu jinému. Odeslaný e-mail už nejde vzít zpět."
 timing = "Po odeslání už zprávu nikdo nezmění. Hostitel zapíše, že účinek proběhl, a znovu ho nespustí ani při opakovaném vyhodnocení. Odvolání, které dorazí až po odeslání, se zapíše jako pozdní; historii nepřepíše."
-valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta, která uplynula bez odvolání. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
 visibility_note = "Zprávu čtou jen jmenovaní příjemci a jejich poskytovatelé e-mailu, protože běžný e-mail není šifrovaný od konce ke konci. Nic se nezveřejňuje."
-what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé uzly a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Každý příjemce dostane svou zprávu jednou."
+what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé servery a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Každý příjemce dostane svou zprávu jednou."
 who = "Dostanou ji lidé, které v plánu jmenuješ: partner, sestra, redaktor, právník. Každý dostane jen text určený jemu. Kdo v plánu není, nedostane nic, ani kopii. Příjemci uvidí obyčejný e-mail z adresy, kterou plán používá, ne z tvé schránky."
 
 [[extra.text.faq]]
@@ -343,9 +343,9 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 +++

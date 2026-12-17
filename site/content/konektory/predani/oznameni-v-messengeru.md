@@ -71,19 +71,19 @@ path = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -283,7 +283,7 @@ story = "Tomáš píše o korupci v regionu a se svými dvěma editory si zříd
 story_title = "Místnost pro tři"
 threats = "Šifrování od konce ke konci není samozřejmost: Matrix ho má v šifrovaných místnostech, ale běžné konverzace s botem na Telegramu šifrované od konce ke konci nejsou a provozovatel je vidí. Kdo převezme účet bota, může psát tvým jménem, proto jeho přístupové údaje patří jen hostiteli plánu. Smazání zprávy po odeslání nezaručí, že ji nikdo nečetl."
 timing = "Po odeslání zůstane zpráva v konverzaci příjemce. Bot ji sice může smazat, ale přečtenou zprávu tím nikdo neodnese. Hostitel účinek zapíše a podruhé ho nespustí."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta bez odvolání. Že tě někdo v messengeru vidí online nebo že si zprávu přečetl, nic nepotvrzuje."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Že tě někdo v messengeru vidí online nebo že si zprávu přečetl, nic nepotvrzuje."
 visibility_note = "Zprávu čtou jmenovaní příjemci. V šifrované místnosti Matrixu jen oni; na Telegramu ji vidí i provozovatel služby."
 what = "Plán pošle tvou předem napsanou zprávu přes bota do soukromé konverzace s konkrétním člověkem nebo do malé uzavřené místnosti. Hodí se pro lidi, kteří žijí v messengeru víc než v e-mailu, a pro oznámení, že pro ně něco čeká jinde."
 who = "Kolegové z redakce, zdroje, přátelé v jiné zemi: lidé, které v plánu jmenuješ a kteří s botem předem navázali kontakt. Na Telegramu bot nesmí napsat nikomu, kdo s ním konverzaci sám nezačal; v Matrixu musí být bot pozvaný do místnosti."
@@ -313,9 +313,9 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 +++

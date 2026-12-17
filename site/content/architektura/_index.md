@@ -58,5 +58,5 @@ description = "Jak dnes spustit plán lokálně: CLI, adresář se stavem, resta
 path = "architektura/samohostovane-kontroly/"
 status = "simulated"
 status_label = "simulováno"
-title = "Samohostovaný systém pravidelných kontrol a eskalací"
+title = "Pravidelné kontroly a eskalace na vlastním počítači"
 +++

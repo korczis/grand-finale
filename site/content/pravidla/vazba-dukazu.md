@@ -91,7 +91,7 @@ status = "implemented"
 title = "Ověření důkazů"
 
 [[extra.features]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
@@ -104,7 +104,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Jakákoli odpověď, atestace, potvrzení uzlu nebo odvolání."
+text = "Jakákoli odpověď, potvrzení přítele, potvrzení uzlu nebo odvolání."
 
 [[extra.table]]
 key = "conditions"

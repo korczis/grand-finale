@@ -77,19 +77,19 @@ path = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -157,7 +157,7 @@ title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.related]]
-description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -263,22 +263,22 @@ ref = "effect.simulated_release"
 [extra.text]
 configure = ["Domluv se s příjemci, ať si vytvoří vlastní klíče a předají ti jejich veřejné části.", "Připrav materiál a zvaž, co z metadat (názvy souborů, data) z něj odstranit.", "Nastav podmínky a ochrannou lhůtu přísněji než pro běžné dokumenty.", "Projdi si v simulaci odvolání během ochranné lhůty, abys věděl, jak předání zastavit."]
 demo = "Simulace odvolání v ochranné lhůtě ukáže, že i při splněných podmínkách podepsané odvolání předání zastaví. Místo šifrovaného archivu se v této verzi simuluje syntetický dokument."
-failure = "Když se uzly neshodnou, klíč se neuvolní a nestane se nic. Když příjemce ztratí svůj soukromý klíč, archiv neotevře a nikdo mu nepomůže; proto je dobré mít dva příjemce. Výpadek úložiště předání odloží, neprozradí."
+failure = "Když se servery neshodnou, klíč se neuvolní a nestane se nic. Když příjemce ztratí svůj soukromý klíč, archiv neotevře a nikdo mu nepomůže; proto je dobré mít dva příjemce. Výpadek úložiště předání odloží, neprozradí."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "archiv a veřejné klíče příjemců"]
 interacts = "Oznámení, že archiv čeká, nese messenger, e-mail nebo SMS bez obsahu. Velký archiv může ležet na objektovém úložišti. Případné zveřejnění řeší konektory pro publikaci s vlastními, přísnějšími podmínkami."
 name = "Šifrovaný archiv"
 not_built = "Šifrování archivu ani uvolňování klíče po částech postavené není; nosič šifrovaného balíku je v registru jen plánovaný. Simulace předává syntetický dokument bez šifrování. Do té doby sem nepatří skutečný citlivý materiál."
 outputs = ["uvolněný klíč pro jmenované příjemce (v této verzi simulované předání dokumentu)", "záznam účinku v deníku"]
 payload = ["Archiv zašifrovaný pro jmenované příjemce.", "Klíč k jeho otevření, uvolněný až po splnění podmínek (návrh)."]
-permissions = ["Veřejné klíče příjemců zaregistrované v plánu.", "Úložiště archivu, které vidí jen zašifrovaná data.", "Podle návrhu části klíče u nezávislých uzlů; žádný uzel sám archiv neotevře."]
+permissions = ["Veřejné klíče příjemců zaregistrované v plánu.", "Úložiště archivu, které vidí jen zašifrovaná data.", "Podle návrhu části klíče u nezávislých serverů; žádný server sám archiv neotevře."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Uvolnění klíče", "Záznam výsledku"]
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk archivu a čas uvolnění. Obsah archivu ani klíče v deníku nejsou."
 story = "Lea dokumentuje porušování práv v regionu, kam se novináři těžko dostanou. Svůj materiál chce mít připravený pro redaktora a právníka, kdyby ji zadrželi. Oba si vytvořili vlastní klíče a archiv mají u sebe, ale bez uvolněného klíče je k ničemu. Když se Lea vrací přes hranici o dva dny později, lhůta už běží; podepíše odvolání z prvního hotelu s internetem. Archiv zůstane zavřený."
 story_title = "Archiv, který nikdo neotevřel"
-threats = "Kdo ukradne soukromý klíč příjemce a zároveň archiv, otevře ho; proto se klíč uvolňuje až po splnění podmínek a podle návrhu po částech, které drží různé uzly. Metadata prozradí víc, než se zdá: velikost archivu, kdy vznikl a komu patří. Pod nátlakem může někdo vynutit odvolání nebo naopak předání; plán proto počítá s nátlakem jako s hrozbou. Po otevření archivu příjemcem ho nejde vzít zpět."
+threats = "Kdo ukradne soukromý klíč příjemce a zároveň archiv, otevře ho; proto se klíč uvolňuje až po splnění podmínek a podle návrhu po částech, které drží různé servery. Metadata prozradí víc, než se zdá: velikost archivu, kdy vznikl a komu patří. Pod nátlakem může někdo vynutit odvolání nebo naopak předání; plán proto počítá s nátlakem jako s hrozbou. Po otevření archivu příjemcem ho nejde vzít zpět."
 timing = "Po uvolnění klíče může příjemce archiv otevřít kdykoli a nikdo mu to nevezme. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po uvolnění se zapíše jako pozdní."
-valid = "Uvolnění klíče spustí jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda nezávislých uzlů a ochranná lhůta bez odvolání. Podepsané odvolání během lhůty vyhraje. Zveřejnění archivu je jiný účinek s přísnějšími podmínkami; tento konektor nic nezveřejňuje."
-visibility_note = "Otevřít ho mohou jen jmenovaní příjemci svým soukromým klíčem. Úložiště i uzly vidí jen šifrovaná data. Nic se nezveřejňuje."
+valid = "Uvolnění klíče spustí jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda nezávislých serverů a ochranná lhůta bez odvolání. Podepsané odvolání během lhůty vyhraje. Zveřejnění archivu je jiný účinek s přísnějšími podmínkami; tento konektor nic nezveřejňuje."
+visibility_note = "Otevřít ho mohou jen jmenovaní příjemci svým soukromým klíčem. Úložiště i servery vidí jen šifrovaná data. Nic se nezveřejňuje."
 what = "Materiál, který nesmí uniknout předčasně, třeba důkazy nebo zdroje, se zašifruje tak, aby ho otevřeli jen jmenovaní příjemci. Archiv může ležet u nich nebo na úložišti už dnes, protože bez klíče je k ničemu. Plán uvolní klíč, teprve až projde všemi podmínkami a ochrannou lhůtou. Tak to je navržené; postavené to zatím není."
 who = "Redaktor, právník nebo nezávislý správce, kterého jmenuješ. Každý potřebuje vlastní klíčový pár, který si vytvoří sám a jehož veřejnou část ti předá. Bez svého soukromého klíče archiv neotevře nikdo, ani ten, kdo ho drží."
 
@@ -307,9 +307,9 @@ sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 +++

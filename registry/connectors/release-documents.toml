@@ -21,10 +21,10 @@ slug_en = "private-document-handover"
 [connector.cs]
 name = "Předání soukromých dokumentů"
 title = "Předání závěti, smluv a pokynů jmenovaným lidem"
-description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Ke každému určíš příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou, každému jen to, co je pro něj."
 who = "Lidé, které v plánu jmenuješ u konkrétních dokumentů: partner, dospělé dítě, právník, redaktor. Dostanou soubory nebo přístup k nim podle toho, jak předání nastavíš, a nic, co patří někomu jinému."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda nezávislých uzlů a ochranná lhůta bez odvolání. Neshoda uzlů znamená, že se nic nestane."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda nezávislých serverů a ochranná lhůta bez odvolání. Neshoda serverů znamená, že se nic nestane."
 threats = "Dokument předaný v nepravou chvíli nebo nepravému člověku nejde vrátit, proto mají dokumenty přísnější podmínky než prosté oznámení. Kopie závěti není závěť: právní platnost má originál podle práva tvé země. Zastaralá verze dokumentu může napáchat škodu, proto ji udržuj aktuální. Cizí osobní údaje v dokumentech (rodné číslo dítěte, údaje klientů) chraň stejně jako svoje."
 permissions = [
   "Místo, kde dokumenty čekají šifrované a kam vidí jen hostitel plánu.",
@@ -37,11 +37,11 @@ configure = [
   "Zvol, jak se příjemce o dokumentech dozví: e-mail, SMS s oznámením o vyzvednutí, messenger.",
   "Projdi si v simulaci celé předání a jednou i odvolání během ochranné lhůty.",
 ]
-failure = "Když se předání nepovede, hostitel to zapíše a dokumenty dál čekají; nikomu jinému se nepředají. Když se uzly neshodnou, nestane se nic. Po výpadku sítě a obnově proběhne účinek nejvýš jednou, se stejným identifikátorem."
+failure = "Když se předání nepovede, hostitel to zapíše a dokumenty dál čekají; nikomu jinému se nepředají. Když se servery neshodnou, nestane se nic. Po výpadku sítě a obnově proběhne účinek nejvýš jednou, se stejným identifikátorem."
 timing = "Po předání má příjemce svou kopii a tu mu nikdo nevezme. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní, historii nepřepíše."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, seznam předaných dokumentů podle otisku a čas. Obsah dokumentů v deníku není."
 interacts = "Oznámení o předání obvykle nese e-mail nebo SMS. Pro citlivý materiál se hodí šifrovaný archiv; pro velké soubory časově omezený přístup k úložišti místo kopírování."
-demo = "Simulace předání archivu projde celou cestu: ověřené mlčení, shodu přátel, shodu uzlů, ochrannou lhůtu a simulované předání syntetického dokumentu redaktorovi a právníkovi, jednou, se stálým identifikátorem účinku."
+demo = "Simulace předání archivu projde celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a simulované předání syntetického dokumentu redaktorovi a právníkovi, jednou, se stálým identifikátorem účinku."
 not_built = "Skutečné předání dokumentů neexistuje; simulace zapíše syntetický dokument do místní schránky odchozích účinků. Šifrované úložiště dokumentů a převzetí příjemcem nejsou postavené."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "dokumenty s jejich příjemci"]
 outputs = ["dokumenty u jmenovaných příjemců (v této verzi simulovaně)", "záznam účinku v deníku"]
@@ -130,12 +130,12 @@ title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
 description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
 what = "Materiál, který nesmí uniknout předčasně, třeba důkazy nebo zdroje, se zašifruje tak, aby ho otevřeli jen jmenovaní příjemci. Archiv může ležet u nich nebo na úložišti už dnes, protože bez klíče je k ničemu. Plán uvolní klíč, teprve až projde všemi podmínkami a ochrannou lhůtou. Tak to je navržené; postavené to zatím není."
 who = "Redaktor, právník nebo nezávislý správce, kterého jmenuješ. Každý potřebuje vlastní klíčový pár, který si vytvoří sám a jehož veřejnou část ti předá. Bez svého soukromého klíče archiv neotevře nikdo, ani ten, kdo ho drží."
-valid = "Uvolnění klíče spustí jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda nezávislých uzlů a ochranná lhůta bez odvolání. Podepsané odvolání během lhůty vyhraje. Zveřejnění archivu je jiný účinek s přísnějšími podmínkami; tento konektor nic nezveřejňuje."
-threats = "Kdo ukradne soukromý klíč příjemce a zároveň archiv, otevře ho; proto se klíč uvolňuje až po splnění podmínek a podle návrhu po částech, které drží různé uzly. Metadata prozradí víc, než se zdá: velikost archivu, kdy vznikl a komu patří. Pod nátlakem může někdo vynutit odvolání nebo naopak předání; plán proto počítá s nátlakem jako s hrozbou. Po otevření archivu příjemcem ho nejde vzít zpět."
+valid = "Uvolnění klíče spustí jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda nezávislých serverů a ochranná lhůta bez odvolání. Podepsané odvolání během lhůty vyhraje. Zveřejnění archivu je jiný účinek s přísnějšími podmínkami; tento konektor nic nezveřejňuje."
+threats = "Kdo ukradne soukromý klíč příjemce a zároveň archiv, otevře ho; proto se klíč uvolňuje až po splnění podmínek a podle návrhu po částech, které drží různé servery. Metadata prozradí víc, než se zdá: velikost archivu, kdy vznikl a komu patří. Pod nátlakem může někdo vynutit odvolání nebo naopak předání; plán proto počítá s nátlakem jako s hrozbou. Po otevření archivu příjemcem ho nejde vzít zpět."
 permissions = [
   "Veřejné klíče příjemců zaregistrované v plánu.",
   "Úložiště archivu, které vidí jen zašifrovaná data.",
-  "Podle návrhu části klíče u nezávislých uzlů; žádný uzel sám archiv neotevře.",
+  "Podle návrhu části klíče u nezávislých serverů; žádný server sám archiv neotevře.",
 ]
 configure = [
   "Domluv se s příjemci, ať si vytvoří vlastní klíče a předají ti jejich veřejné části.",
@@ -143,7 +143,7 @@ configure = [
   "Nastav podmínky a ochrannou lhůtu přísněji než pro běžné dokumenty.",
   "Projdi si v simulaci odvolání během ochranné lhůty, abys věděl, jak předání zastavit.",
 ]
-failure = "Když se uzly neshodnou, klíč se neuvolní a nestane se nic. Když příjemce ztratí svůj soukromý klíč, archiv neotevře a nikdo mu nepomůže; proto je dobré mít dva příjemce. Výpadek úložiště předání odloží, neprozradí."
+failure = "Když se servery neshodnou, klíč se neuvolní a nestane se nic. Když příjemce ztratí svůj soukromý klíč, archiv neotevře a nikdo mu nepomůže; proto je dobré mít dva příjemce. Výpadek úložiště předání odloží, neprozradí."
 timing = "Po uvolnění klíče může příjemce archiv otevřít kdykoli a nikdo mu to nevezme. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po uvolnění se zapíše jako pozdní."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk archivu a čas uvolnění. Obsah archivu ani klíče v deníku nejsou."
 interacts = "Oznámení, že archiv čeká, nese messenger, e-mail nebo SMS bez obsahu. Velký archiv může ležet na objektovém úložišti. Případné zveřejnění řeší konektory pro publikaci s vlastními, přísnějšími podmínkami."
@@ -156,7 +156,7 @@ payload = [
   "Archiv zašifrovaný pro jmenované příjemce.",
   "Klíč k jeho otevření, uvolněný až po splnění podmínek (návrh).",
 ]
-visibility_note = "Otevřít ho mohou jen jmenovaní příjemci svým soukromým klíčem. Úložiště i uzly vidí jen šifrovaná data. Nic se nezveřejňuje."
+visibility_note = "Otevřít ho mohou jen jmenovaní příjemci svým soukromým klíčem. Úložiště i servery vidí jen šifrovaná data. Nic se nezveřejňuje."
 story_title = "Archiv, který nikdo neotevřel"
 story = "Lea dokumentuje porušování práv v regionu, kam se novináři těžko dostanou. Svůj materiál chce mít připravený pro redaktora a právníka, kdyby ji zadrželi. Oba si vytvořili vlastní klíče a archiv mají u sebe, ale bez uvolněného klíče je k ničemu. Když se Lea vrací přes hranici o dva dny později, lhůta už běží; podepíše odvolání z prvního hotelu s internetem. Archiv zůstane zavřený."
 
@@ -233,9 +233,9 @@ slug_en = "photo-and-video-delivery"
 name = "Předání fotek a videí"
 title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
 description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
-what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Ke každému výběru určíš příjemce. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i uzly a uplyne ochranná lhůta."
+what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Ke každému výběru určíš příjemce. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta."
 who = "Rodina a přátelé, které jmenuješ u konkrétních alb. Dostanou kopii vybraných fotek a videí nebo časově omezený přístup k nim; nic dalšího z tvého úložiště neuvidí."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 threats = "Na fotkách a videích jsou i jiní lidé, často děti; předání jim může zasáhnout do soukromí, proto vybírej s rozmyslem. Fotky nesou skrytá data, třeba polohu, kde vznikly; zvaž jejich odstranění. Velké soubory se lákavě posílají přes veřejné odkazy, které může otevřít kdokoli; tady se předávají jen jmenovaným lidem. Předanou kopii nejde vzít zpět."
 permissions = [
   "Místo, kde vybraná alba čekají šifrovaná, dostupné jen hostiteli plánu.",
@@ -252,7 +252,7 @@ failure = "Když se předání nepovede, hostitel to zapíše a výběr dál če
 timing = "Po předání mají příjemci svou kopii natrvalo. Když jde o přístup s omezenou platností, musí si soubory stáhnout, dokud platí. Hostitel účinek zapíše a znovu ho nespustí."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisky předaných souborů a čas. Fotky ani videa v deníku nejsou."
 interacts = "K předání se hodí krátké oznámení e-mailem nebo SMS. Velké sbírky lépe předá delegace cloudového disku nebo přístup k objektovému úložišti. Hlasový nebo obrazový vzkaz je osobní nahrávka."
-demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu uzlů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."
+demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."
 not_built = "Skutečné předání fotek a videí neexistuje; simulace předává syntetický dokument do místní schránky odchozích účinků. Výběr alb, odstranění skrytých dat ani přenos velkých souborů postavené nejsou."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybraná alba a videa s jejich příjemci"]
 outputs = ["fotky a videa u jmenovaných příjemců (v této verzi simulovaně)", "záznam účinku v deníku"]
@@ -338,9 +338,9 @@ slug_en = "personal-recording"
 name = "Osobní nahrávka"
 title = "Zvukový nebo video vzkaz pro blízké na později"
 description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
-what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i uzly a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
+what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
 who = "Lidé, pro které vzkaz nahraješ: děti, partner, rodiče, přátelé. Každý dostane jen svou nahrávku. Dobré je, když o ní nejdřív dostanou oznámení, ne rovnou přehrávání."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 threats = "Nahrávka tvého hlasu a tváře je cenná i pro podvodníky: kdyby unikla, dá se zneužít k napodobení tvého hlasu. Proto čeká šifrovaná a předává se jen jmenovanému příjemci. Vzkaz, který dorazí nečekaně, může zasáhnout; proto nejdřív oznámení. Po předání ho nejde vzít zpět."
 permissions = [
   "Místo, kde nahrávky čekají šifrované, dostupné jen hostiteli plánu.",
@@ -357,7 +357,7 @@ failure = "Když se předání nepovede, hostitel to zapíše a nahrávka dál �
 timing = "Po předání má příjemce nahrávku natrvalo a pustí si ji, kdy chce. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk nahrávky a čas předání. Nahrávka sama v deníku není."
 interacts = "Patří k osobním dopisům a předání fotek. Oznámení, že vzkaz čeká, nese SMS, e-mail nebo messenger."
-demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu uzlů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."
+demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."
 not_built = "Skutečné předání nahrávek neexistuje; simulace předává syntetický dokument do místní schránky odchozích účinků. Nahrávání, šifrované uložení ani přehrávač pro příjemce postavené nejsou."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "nahrávka a její příjemce"]
 outputs = ["nahrávka u příjemce (v této verzi simulovaně)", "záznam účinku v deníku"]
@@ -445,7 +445,7 @@ title = "Přístup blízkých ke složce na cloudovém disku"
 description = "Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh."
 what = "Místo kopírování souborů plán udělí jmenovaným lidem přístup k vybrané složce na tvém cloudovém disku: jen ke čtení, s omezenou platností a s možností ho odvolat. Jestli tvůj disk má vlastní funkci pro neaktivní účet nebo nouzový přístup, použij radši ji; je to cesta, kterou služba sama podporuje."
 who = "Lidé, které jmenuješ: partner, dítě, kolega. Dostanou pozvánku ke sdílené složce na svůj vlastní účet u téže služby a uvidí jen ji, ne zbytek tvého disku ani tvůj účet."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání. Opatrnější plán může přístup udělit až po druhém zmeškaném cyklu."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání. Opatrnější plán může přístup udělit až po druhém zmeškaném cyklu."
 threats = "Kdo dostane přístup, může si soubory stáhnout; odvolání zastaví další přístup, ale stažené kopie nevrátí. Sdílení odkazem, který otevře kdokoli, sem nepatří; jen pozvánka na jmenovaný účet. Přístup k celému tvému účtu nebo tvé heslo se nepředávají nikdy. Pověření, kterým plán sdílení zakládá, musí mít co nejmenší oprávnění."
 permissions = [
   "Pověření s právem sdílet jen vybranou složku, ne spravovat celý účet.",
@@ -458,7 +458,7 @@ configure = [
   "Zapiš do plánu účty příjemců, právo jen ke čtení a dobu platnosti přístupu.",
   "Rozhodni, kdo smí přístup odvolat, kdyby se ukázalo, že jsi v pořádku.",
 ]
-failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše a plán může použít záložní předání. Neshoda uzlů znamená, že se nic nesdílí."
+failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše a plán může použít záložní předání. Neshoda serverů znamená, že se nic nesdílí."
 timing = "Přístup platí po dobu, kterou nastavíš, a pak sám skončí. Kdykoli předtím ho můžeš odvolat ty nebo osoba, které to plán svěří; co si příjemce mezitím stáhl, mu zůstane."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, složku, dobu platnosti a případné odvolání. Obsah složky v deníku není."
 interacts = "Hodí se pro velké sbírky fotek a dokumentů, kde je kopírování zbytečné. Oznámení o přístupu nese e-mail nebo SMS. Pro úložiště, které nemá uživatelské účty, je tu objektové úložiště s časově omezenými odkazy."
@@ -550,7 +550,7 @@ title = "Časově omezené odkazy k souborům v úložišti typu S3"
 description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
 what = "Soubory zůstanou tam, kde jsou: v tvém úložišti kompatibilním s S3. Plán jmenovaným lidem vydá podepsané odkazy k vybraným souborům, které platí jen omezenou dobu a pak přestanou fungovat. Nic se nekopíruje a úložiště zůstává tvoje."
 who = "Lidé, které jmenuješ, často technicky zdatnější: kolega, který převezme zálohy, nebo redaktor, který si stáhne velký archiv. Dostanou odkaz, který otevřou v prohlížeči, a stáhnou soubor, dokud odkaz platí. Žádný účet u úložiště nepotřebují."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 threats = "Podepsaný odkaz otevře každý, kdo ho má, dokud platí; proto se posílá jen jmenovaným lidem, s krátkou platností a nejlépe k souborům, které jsou samy šifrované. Jednotlivý odkaz nejde před vypršením zrušit; zastavit ho jde jen zneplatněním klíče, kterým byl podepsán, nebo odstraněním souboru. Klíč, kterým plán odkazy podepisuje, smí jen číst vybrané soubory. Stažené kopie nikdo nevrátí."
 permissions = [
   "Přístupový klíč s právem jen číst vybrané soubory, uložený jen u hostitele plánu.",
@@ -563,7 +563,7 @@ configure = [
   "Zvol dobu platnosti odkazů; čím kratší, tím menší riziko, ale příjemce musí stihnout stahovat.",
   "Rozhodni, jak se příjemci odkazy dozví; ideálně kanálem, který nevidí nikdo třetí.",
 ]
-failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán může podle svého pravidla vydat nový. Neshoda uzlů znamená, že se žádný odkaz nevydá."
+failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán může podle svého pravidla vydat nový. Neshoda serverů znamená, že se žádný odkaz nevydá."
 timing = "Odkaz po nastavené době sám přestane fungovat. Dřív ho zastavíš jen zneplatněním podpisového klíče nebo odstraněním souboru. Hostitel účinek zapíše a stejný odkaz znovu nevydá."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisky souborů, dobu platnosti a případné zneplatnění. Samotné odkazy ani obsah souborů v deníku nejsou."
 interacts = "Velký šifrovaný archiv může ležet právě tady a klíč k němu se předá jinou cestou. Oznámení s odkazem nese e-mail nebo messenger. Pro lidi s účtem u cloudového disku se hodí spíš delegace složky."

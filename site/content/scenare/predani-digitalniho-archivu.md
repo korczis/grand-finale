@@ -32,19 +32,19 @@ path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.connectors_detection]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.connectors_detection]]
@@ -332,7 +332,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou."
+description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -861,7 +861,7 @@ status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.features]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
@@ -875,7 +875,7 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň k různých přátel s různými klíči atestuje, že principála nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
@@ -960,7 +960,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
 engine_rule = "schedule.due"
-intervene = "Principál (odpovědí na výzvu)"
+intervene = "Ty (odpovědí na výzvu)"
 kind = "cycle"
 kind_label = "cyklus"
 label = "Začíná nový cyklus"
@@ -974,7 +974,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "Principál (kódem nebo podpisem)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "request"
 kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
@@ -988,14 +988,14 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Principál (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem nebo podpisem)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 3
 node = "window"
 offset = "+7d"
-waiting = "Přítel atestuje: nezastihl/a (+8d)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
 path = "pravidla/neznamy-stav/"
@@ -1006,14 +1006,14 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
 engine_rule = "rhai.policy.escalate.route"
-intervene = "Principál (platnou odpovědí na výzvu cyklu)"
+intervene = "Ty (platnou odpovědí na výzvu cyklu)"
 kind = "policy"
 kind_label = "politika"
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 node = "policy"
 offset = "+7d"
-waiting = "Přítel atestuje: nezastihl/a (+8d)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
 path = "pravidla/politika-navrhuje/"
@@ -1024,14 +1024,14 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
 engine_rule = "rhai.policy.escalate.grace_hours"
-intervene = "Principál (pozdní odpovědí) a registrovaní přátelé (atestací)"
+intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
 kind = "policy"
 kind_label = "politika"
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 node = "friends"
 offset = "+7d"
-waiting = "Přítel atestuje: nezastihl/a (+8d)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
 path = "pravidla/politika-navrhuje/"
@@ -1042,42 +1042,42 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Principál (pozdní odpovědí) a registrovaní přátelé (atestací)"
+intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
 n = 6
 node = "friends"
 offset = "+7d"
-waiting = "Přítel atestuje: nezastihl/a (+8d)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.steps]]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Principál (pozdní odpovědí) a registrovaní přátelé (atestací)"
+intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel atestuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a"
 n = 7
 node = "friends"
 offset = "+8d"
-waiting = "Přítel atestuje: nezastihl/a (+8d6h)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
 [extra.steps.rule]
 path = "pravidla/atestace-pritele/"
-title = "Přítel atestuje pod vlastní identitou"
+title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.steps]]
 at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
 engine_rule = "attestation.no_contact"
-intervene = "Principál (pozdní odpovědí) a registrovaní přátelé (atestací)"
+intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel atestuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a"
 n = 8
 node = "friends"
 offset = "+8d6h"
@@ -1085,35 +1085,35 @@ waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
 path = "pravidla/atestace-pritele/"
-title = "Přítel atestuje pod vlastní identitou"
+title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
 engine_rule = "attestation.collected"
-intervene = "Principál (pozdní odpovědí) a registrovaní přátelé (atestací)"
+intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Okno přátel skončilo"
 n = 9
 node = "friends"
 offset = "+10d"
-waiting = "Uzel potvrzuje stejný stav (+10d1h)"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
 engine_rule = "rhai.policy.escalate.threshold"
-intervene = "Principál (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním)"
 kind = "policy"
 kind_label = "politika"
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 node = "quorum"
 offset = "+10d"
-waiting = "Uzel potvrzuje stejný stav (+10d1h)"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/politika-navrhuje/"
@@ -1124,14 +1124,14 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "Principál (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Shoda přátel splněna"
 n = 11
 node = "quorum"
 offset = "+10d"
-waiting = "Uzel potvrzuje stejný stav (+10d1h)"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
@@ -1142,24 +1142,24 @@ at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
 engine_rule = "coordination.round_opened"
-intervene = "Principál (odvoláním do konce ochranné lhůty) a uzly (potvrzením nebo pozdržením)"
+intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
 kind = "request"
 kind_label = "požadavek"
-label = "Kolo shody uzlů otevřeno"
+label = "Začíná kolo shody serverů"
 n = 12
 node = "release"
 offset = "+10d"
-waiting = "Uzel potvrzuje stejný stav (+10d1h)"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
 engine_rule = "coordination.ack"
-intervene = "Principál (odvoláním do konce ochranné lhůty) a uzly (potvrzením nebo pozdržením)"
+intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
 kind = "accepted"
 kind_label = "přijato"
-label = "Uzel potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav"
 n = 13
 node = "release"
 offset = "+10d1h"
@@ -1170,10 +1170,10 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
 engine_rule = "coordination.ack"
-intervene = "Principál (odvoláním do konce ochranné lhůty) a uzly (potvrzením nebo pozdržením)"
+intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
 kind = "accepted"
 kind_label = "přijato"
-label = "Uzel potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav"
 n = 14
 node = "release"
 offset = "+10d1h"
@@ -1184,7 +1184,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "Principál (odvoláním do konce ochranné lhůty) a uzly (potvrzením nebo pozdržením)"
+intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"

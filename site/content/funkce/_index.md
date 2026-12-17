@@ -26,7 +26,7 @@ status_label = "simulováno"
 title = "Pravidelné výzvy"
 
 [[extra.items]]
-description = "Registrovaní přátelé atestují pod vlastním klíčem, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -61,7 +61,7 @@ status_label = "navrženo"
 title = "Předání šifrovaného balíku"
 
 [[extra.items]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 path = "funkce/simulator/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -82,9 +82,9 @@ status_label = "implementováno v simulovaném jádře"
 title = "Vizuální editor plánu"
 
 [[extra.items]]
-description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
 path = "funkce/samohostovani/"
 status = "proposed"
 status_label = "navrženo"
-title = "Samohostované nezávislé uzly"
+title = "Nezávislé servery, které si provozuješ sám"
 +++

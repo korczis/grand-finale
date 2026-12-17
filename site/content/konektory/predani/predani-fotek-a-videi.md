@@ -96,19 +96,19 @@ title = "Pozorovatel zdraví poskytovatele"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -241,7 +241,7 @@ ref = "effect.simulated_release"
 
 [extra.text]
 configure = ["Vyber alba a videa a ke každému výběru urči příjemce.", "Zvaž, jestli z fotek odstranit polohu a jiná skrytá data.", "U velkých sbírek zvol předání přístupem k úložišti s omezenou platností.", "Jednou za čas výběr aktualizuj; plán předá poslední verzi, kterou jsi schválil."]
-demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu uzlů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."
+demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."
 failure = "Když se předání nepovede, hostitel to zapíše a výběr dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "vybraná alba a videa s jejich příjemci"]
 interacts = "K předání se hodí krátké oznámení e-mailem nebo SMS. Velké sbírky lépe předá delegace cloudového disku nebo přístup k objektovému úložišti. Hlasový nebo obrazový vzkaz je osobní nahrávka."
@@ -256,9 +256,9 @@ story = "Ondra fotí rodinu dvacet let a všechno má na jednom disku, ke které
 story_title = "Alba pro Marka"
 threats = "Na fotkách a videích jsou i jiní lidé, často děti; předání jim může zasáhnout do soukromí, proto vybírej s rozmyslem. Fotky nesou skrytá data, třeba polohu, kde vznikly; zvaž jejich odstranění. Velké soubory se lákavě posílají přes veřejné odkazy, které může otevřít kdokoli; tady se předávají jen jmenovaným lidem. Předanou kopii nejde vzít zpět."
 timing = "Po předání mají příjemci svou kopii natrvalo. Když jde o přístup s omezenou platností, musí si soubory stáhnout, dokud platí. Hostitel účinek zapíše a znovu ho nespustí."
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta bez odvolání."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility_note = "Fotky a videa vidí jen jmenovaní příjemci, každý jen svůj výběr. Nic se nezveřejňuje."
-what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Ke každému výběru určíš příjemce. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i uzly a uplyne ochranná lhůta."
+what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Ke každému výběru určíš příjemce. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta."
 who = "Rodina a přátelé, které jmenuješ u konkrétních alb. Dostanou kopii vybraných fotek a videí nebo časově omezený přístup k nim; nic dalšího z tvého úložiště neuvidí."
 
 [[extra.text.faq]]
@@ -279,11 +279,11 @@ sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.use_cases]]
 description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."

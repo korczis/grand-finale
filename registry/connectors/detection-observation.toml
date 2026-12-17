@@ -370,13 +370,13 @@ slug_cs = "shoda-nezavislych-uzlu"
 slug_en = "distributed-node-agreement"
 
 [connector.cs]
-name = "Shoda nezávislých uzlů"
-title = "Shoda nezávislých uzlů: jeden spadlý server nerozhoduje"
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+name = "Shoda nezávislých serverů"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 what = "Plán nemusí běžet jen na jednom počítači. Několik nezávislých koordinátorů, třeba tvůj server, server přítele a jeden v jiné zemi, sleduje tytéž důkazy a každý zvlášť potvrdí, k čemu dospěl. Plán pokročí k účinku teprve tehdy, když se na tomtéž kroku shodne předem stanovený počet z nich. Jeden spadlý nebo napadený server tak nic nerozhodne."
 who = "Pro lidi, kteří nechtějí, aby o nich rozhodoval jeden stroj: správce vlastních serverů, oznamovatele, lidi v oblastech, kde lze jeden server snadno zabavit nebo vypnout."
 valid = "Platí jen potvrzení koordinátora zaregistrovaného v plánu, vázané na otisk plánu, cyklus, účinek, kolo, pozici v deníku a lhůtu. Musí se jich sejít aspoň tolik, kolik plán vyžaduje. Potvrzení k jinému cyklu nebo jinému účinku se nepočítá."
-threats = "Kdo ovládne jeden uzel, získá jeden hlas, ne rozhodnutí. Uzly, které běží u stejného poskytovatele nebo ve stejné zemi, mohou vypadnout najednou, proto je rozlož. Shoda uzlů není svědectví lidí: uzly se shodnou na tom, co viděly v deníku, ne na tom, jestli jsi v pořádku. Proto ji plán nikdy nebere jako náhradu potvrzení přátel, ani jako povolení."
+threats = "Kdo ovládne jeden server, získá jeden hlas, ne rozhodnutí. Servery, které běží u stejného poskytovatele nebo ve stejné zemi, mohou vypadnout najednou, proto je rozlož. Shoda serverů není svědectví lidí: servery se shodnou na tom, co viděly v deníku, ne na tom, jestli jsi v pořádku. Proto ji plán nikdy nebere jako náhradu potvrzení přátel, ani jako povolení."
 permissions = [
   "Podpisové klíče koordinátorů zaregistrované v plánu.",
   "Každý koordinátor potřebuje kopii zašifrovaného plánu a deníku, ne obsah, který by se doručoval.",
@@ -390,18 +390,18 @@ configure = [
 failure = "Když se koordinátoři nesejdou v potřebném počtu, například protože je část z nich odříznutá, nestane se nic. Po obnovení spojení se zpožděná potvrzení zpracují v pořadí přijetí."
 timing = "Koordinátoři potvrzují až ve chvíli, kdy plán dospěje k účinku, a mají na to lhůtu. Po ní kolo propadne a nic se nestane."
 retention = "Hostitel zapíše potvrzení každého koordinátora, jeho podpis a čas přijetí do neměnného deníku."
-interacts = "Navazuje na pozorovatele okna a na potvrzení přátel: ti rozhodují, co se stalo, uzly jen ověřují, že to všechny viděly stejně. Po shodě uzlů ještě běží ochranná lhůta."
-demo = "Simulace „žádná shoda uzlů“ ukáže, jak se dva ze tří koordinátorů neozvou, práh není splněný a plán nic neudělá, i když přátelé už podepsali."
-not_built = "Skutečné nezávislé uzly zatím neexistují. Simulace modeluje koordinátory a jejich potvrzení v jednom procesu."
+interacts = "Navazuje na pozorovatele okna a na potvrzení přátel: ti rozhodují, co se stalo, servery jen ověřují, že to všechny viděly stejně. Po shodě serverů ještě běží ochranná lhůta."
+demo = "Simulace „žádná shoda serverů“ ukáže, jak se dva ze tří koordinátorů neozvou, práh není splněný a plán nic neudělá, i když přátelé už podepsali."
+not_built = "Skutečné nezávislé servery zatím neexistují. Simulace modeluje koordinátory a jejich potvrzení v jednom procesu."
 inputs = ["podepsaná potvrzení koordinátorů vázaná na krok plánu"]
 outputs = ["práh shody splněn, nebo nesplněn", "záznam v deníku důkazů"]
 pipeline = ["Nezávislí koordinátoři", "Doručení potvrzení", "Ověření podpisu", "Kontrola vazby a prahu", "Pravidlo plánu"]
-story_title = "Dva uzly mlčí"
+story_title = "Dva servery mlčí"
 story = "Marek má plán na třech koordinátorech: doma, u Jany a u kamaráda v jiné zemi. Když Marek dlouho mlčí a přátelé podepíšou, že ho nezastihli, potvrdí to jen jeho domácí server. Druhé dva jsou kvůli výpadku sítě odříznuté. Práh dvou ze tří není splněný a plán nic neudělá. Až se spojení obnoví, zpožděná potvrzení se zpracují v pořadí a teprve potom začne běžet ochranná lhůta."
 
 [[connector.cs.faq]]
-q = "Je shoda uzlů totéž co potvrzení přátel?"
-a = "Ne. Přátelé svědčí o tobě. Uzly jen potvrzují, že všechny viděly v deníku totéž. Jedno nenahrazuje druhé a ani jedno není povolení."
+q = "Je shoda serverů totéž co potvrzení přátel?"
+a = "Ne. Přátelé svědčí o tobě. Servery jen potvrzují, že všechny viděly v deníku totéž. Jedno nenahrazuje druhé a ani jedno není povolení."
 
 [[connector.cs.faq]]
 q = "Musím provozovat vlastní servery?"

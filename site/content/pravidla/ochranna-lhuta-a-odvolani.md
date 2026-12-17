@@ -32,12 +32,12 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.applied.steps]]
-label = "Odvolání principála: nic se nestane"
+label = "Tvoje odvolání: nic se nestane"
 n = 16
 offset = "+10d12h"
 
 [[extra.applied]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -96,12 +96,12 @@ text = "Shoda uzlů."
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Odvolání podepsané klíčem principála pro tento cyklus, nebo platná odpověď na výzvu tohoto cyklu."
+text = "Odvolání podepsané klíčem autora plánu pro tento cyklus, nebo platná odpověď na výzvu tohoto cyklu."
 
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Jen principál."
+text = "Jen autor plánu."
 
 [[extra.table]]
 key = "deadline"
@@ -145,7 +145,7 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"

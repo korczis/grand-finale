@@ -527,12 +527,12 @@ slug_en = "content-addressed-storage"
 name = "Obsahově adresované úložiště"
 title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 description = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
-what = "Obsahově adresované úložiště, jako je IPFS, dává každému souboru adresu spočítanou z jeho obsahu. Kdo adresu zná, stáhne soubor z kteréhokoli uzlu, který ho drží, a ověří si, že je přesně ten. Plán sem zveřejní obsah, který jsi připravil, aby přežil i zánik jednoho webu nebo poskytovatele."
-who = "Kdokoli, kdo zná adresu. Uzly sítě, které si obsah stáhnou, ho mohou dál nabízet komukoli, bez tvého vědomí."
+what = "Obsahově adresované úložiště, jako je IPFS, dává každému souboru adresu spočítanou z jeho obsahu. Kdo adresu zná, stáhne soubor z kteréhokoli počítače v síti, který ho drží, a ověří si, že je přesně ten. Plán sem zveřejní obsah, který jsi připravil, aby přežil i zánik jednoho webu nebo poskytovatele."
+who = "Kdokoli, kdo zná adresu. Počítače v síti, které si obsah stáhnou, ho mohou dál nabízet komukoli, bez tvého vědomí."
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Protože jde o nejtrvalejší zveřejnění, nastav pro něj nejpřísnější podmínky ze všech efektů v plánu."
-threats = "Smazat to nejde z podstaty věci: můžeš přestat obsah sám nabízet, ale každý uzel, který si ho stáhl, ho může držet a šířit dál a jeho adresa platí navždy. Nahrát obsah do sítě znamená ho zveřejnit; proto se nic nenahrává předem, ani na zkoušku. Obsah, který ohrožuje zdroje nebo třetí lidi, tu zůstane natrvalo. Někdo tě může nutit, aby obsah vyšel dřív; nezávislé podmínky a podepsané odvolání během zadržení vyhrají. Kdo zná adresu předem, pozná, že jde o tvůj obsah, jakmile se objeví, proto ji drž v tajnosti až do zveřejnění."
+threats = "Smazat to nejde z podstaty věci: můžeš přestat obsah sám nabízet, ale každý počítač v síti, který si ho stáhl, ho může držet a šířit dál a jeho adresa platí navždy. Nahrát obsah do sítě znamená ho zveřejnit; proto se nic nenahrává předem, ani na zkoušku. Obsah, který ohrožuje zdroje nebo třetí lidi, tu zůstane natrvalo. Někdo tě může nutit, aby obsah vyšel dřív; nezávislé podmínky a podepsané odvolání během zadržení vyhrají. Kdo zná adresu předem, pozná, že jde o tvůj obsah, jakmile se objeví, proto ji drž v tajnosti až do zveřejnění."
 permissions = [
-  "Uzel nebo služba, která obsah do sítě nahraje a nějakou dobu nabízí, s přístupem jen pro tento účel.",
+  "Vlastní server nebo služba, která obsah do sítě nahraje a nějakou dobu nabízí, s přístupem jen pro tento účel.",
   "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
   "Obsah čeká zašifrovaný mimo síť; do sítě se dostane až při zveřejnění.",
 ]
@@ -543,8 +543,8 @@ configure = [
   "Nastav pro tento efekt nejpřísnější kvorum a nejdelší zadržení v celém plánu.",
   "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane.",
 ]
-failure = "Když uzel nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí."
-timing = "Obsah je dostupný, jakmile ho nabídne první uzel. Jak dlouho ho bude nabízet tvoje služba, rozhoduje její nastavení a platba; ostatní uzly ho mohou držet, jak dlouho chtějí."
+failure = "Když server nebo služba nahrání odmítne nebo je nedostupná, plán zapíše výsledek s důvodem. Pozor: když nahrání proběhlo jen zčásti, mohly se části obsahu do sítě už dostat, a plán to tak zapíše. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí."
+timing = "Obsah je dostupný, jakmile ho nabídne první počítač v síti. Jak dlouho ho bude nabízet tvoje služba, rozhoduje její nastavení a platba; ostatní počítače ho mohou držet, jak dlouho chtějí."
 retention = "Do neměnného deníku efektů se zapíše adresa obsahu, čas, důkazy a odpověď služby. Každý efekt se zapíše jen jednou; stejný obsah má vždy stejnou adresu, takže opakované nahrání nic nového nezveřejní."
 interacts = "Obvykle doplňuje veřejný archiv důkazů nebo dokument, aby přežily zánik jednoho místa. Nikdy by nemělo jít jako první krok ani bez soukromého předání téhož materiálu."
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tu záleží nejvíc: bez shody se nic nezveřejní. Samotné nahrání do sítě simulace zatím nemodeluje."
@@ -559,7 +559,7 @@ story = "Lea dokumentuje porušování práv v regionu, kde se weby s nepohodln�
 
 [[connector.cs.faq]]
 q = "Můžu obsah později smazat?"
-a = "Ne. Můžeš ho přestat sám nabízet, ale každý uzel, který si ho stáhl, ho může nabízet dál. Proto má tento efekt nejpřísnější podmínky v celém plánu."
+a = "Ne. Můžeš ho přestat sám nabízet, ale každý počítač v síti, který si ho stáhl, ho může nabízet dál. Proto má tento efekt nejpřísnější podmínky v celém plánu."
 
 [[connector.cs.faq]]
 q = "Můžu si nahrání předem vyzkoušet?"

@@ -32,34 +32,34 @@ sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 offset = "+10d"
 
 [[extra.applied]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že principála zastihla."
+description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 offset = "+7d"
 
@@ -71,78 +71,78 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 offset = "+10d"
 
 [[extra.applied]]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 offset = "+10d"
 
 [[extra.applied]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 offset = "+10d"
 
 [[extra.applied]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 offset = "+7d"
 
@@ -154,17 +154,17 @@ sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 15
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 16
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 19
 offset = "+24d"
 
@@ -176,17 +176,17 @@ sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 8
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 9
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 12
 offset = "+10d"
 
@@ -198,31 +198,31 @@ sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 offset = "+7d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 9
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 15
 offset = "+26d"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.crumbs]]
 label = "Domů"

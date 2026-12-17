@@ -399,7 +399,7 @@ configure = ["Zeptej se kontaktu, jestli roli přijímá, a vysvětli mu, co zpr
 demo = "Simulace potvrzení přítelem ukáže eskalaci: okno vyprší na zdravých kanálech, přítelkyně Ana podepíše, že tě zastihla, a cyklus se uzavře bez jakéhokoli předání. Simulace výpadku kontaktu ukáže, že bez ověřeného mlčení se nikdo neburcuje."
 failure = "Když se zprávu nepodaří doručit, hostitel to zapíše a plán pokračuje podle svého pravidla, třeba dalším kontaktem. Když kontakt v lhůtě nic neoznámí, není to důkaz ničeho; plán se řídí dalšími podmínkami, ne domněnkou."
 inputs = ["ověřené mlčení na zdravých kanálech", "předem napsaná zpráva a nouzový kontakt"]
-interacts = "Navazuje na kanály, které tě zkoušely zastihnout, a předchází každému předání. Podepsané potvrzení kontaktu je atestace, ne povolení: rozhoduje plán."
+interacts = "Navazuje na kanály, které tě zkoušely zastihnout, a předchází každému předání. Podepsané potvrzení kontaktu je svědectví, ne povolení: rozhoduje plán."
 name = "Nouzová eskalace"
 not_built = "Skutečné doručení nouzové zprávy neexistuje; simulace zapíše oznámení jen do místní schránky odchozích účinků. Telefonní hovor ani hlasová zpráva navržené nejsou."
 outputs = ["zpráva nouzovému kontaktu (v této verzi simulovaně)", "záznam účinku a případné potvrzení kontaktu"]
@@ -422,19 +422,19 @@ id = "q1"
 q = "Dozví se kontakt, co je v mém plánu dál?"
 
 [[extra.text.faq]]
-a = "Je to jedna atestace, ne rozhodnutí. Plán ji započítá podle svého prahu a dál čeká na ostatní podmínky a ochrannou lhůtu, během níž můžeš vše zastavit."
+a = "Je to jedno svědectví, ne rozhodnutí. Plán ho započítá podle svého prahu a dál čeká na ostatní podmínky a ochrannou lhůtu, během níž můžeš vše zastavit."
 id = "q2"
 q = "Co když kontakt napíše, že mě nezastihl?"
 
 [[extra.use_cases]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že principála zastihla."
+description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.use_cases]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, Git monitor mlčí a okno vyprší jako neznámé."
+description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"

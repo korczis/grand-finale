@@ -641,7 +641,7 @@
       "id": "distributed-node-observation",
       "idempotent": null,
       "name": {
-        "cs": "Shoda nezávislých uzlů",
+        "cs": "Shoda nezávislých serverů",
         "en": "Distributed node agreement"
       },
       "related": [
@@ -658,7 +658,7 @@
       ],
       "status": "simulated",
       "summary": {
-        "cs": "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě.",
+        "cs": "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě.",
         "en": "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
       },
       "url": {
@@ -1441,7 +1441,7 @@
       ],
       "status": "simulated",
       "summary": {
-        "cs": "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i uzlů a ochrannou lhůtou.",
+        "cs": "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou.",
         "en": "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
       },
       "url": {

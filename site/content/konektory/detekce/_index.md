@@ -64,7 +64,7 @@ label = "pozorování"
 value = "observer"
 
 [[extra.facets.values]]
-label = "shoda uzlů"
+label = "shoda serverů"
 value = "agreement"
 
 [[extra.facets.values]]
@@ -128,11 +128,11 @@ label = "Výpadek kontaktu: neznámý stav místo eskalace"
 value = "contact-outage"
 
 [[extra.facets.values]]
-label = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+label = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 value = "recovery-after-outage"
 
 [[extra.facets.values]]
-label = "Nedosažená shoda uzlů vede na pauzu"
+label = "Nedosažená shoda serverů vede na pauzu"
 value = "no-node-agreement"
 
 [[extra.facets.values]]
@@ -259,7 +259,7 @@ sensitivity_label = "nízká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Potvrzení přes Matrix"
-use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Obnova po ztrátě spojení: neshoda uzlů a nové kolo", "Výpadek kontaktu: neznámý stav místo eskalace", "Podvržená a znovu použitá odpověď"]
+use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Obnova po ztrátě spojení: neshoda serverů a nové kolo", "Výpadek kontaktu: neznámý stav místo eskalace", "Podvržená a znovu použitá odpověď"]
 use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
 what = "Plán má v Matrixu svého bota a s tebou soukromou místnost šifrovanou od konce ke konci. Na začátku cyklu do ní pošle výzvu a ty odpovíš zprávou s jejím kódem ze zařízení, které jsi předem ověřil. Klidně ze svého vlastního serveru."
 
@@ -459,12 +459,12 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Pozorovatel zdraví poskytovatele"
-use_case_titles = ["Výpadek kontaktu: neznámý stav místo eskalace", "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"]
+use_case_titles = ["Výpadek kontaktu: neznámý stav místo eskalace", "Obnova po ztrátě spojení: neshoda serverů a nové kolo"]
 use_cases = ["contact-outage", "recovery-after-outage"]
 what = "Výzva k tobě jde přes cizí služby: poštovního poskytovatele, SMS bránu, messenger. Ty občas vypadnou. Pozorovatel zdraví si každou službu po celé okno ověřuje vlastními zkušebními zprávami a zapisuje, kdy fungovala a kdy ne. Když služba vypadne, plán ví, že tvé ticho nic neznamená."
 
 [[extra.items]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
@@ -473,13 +473,13 @@ inputs = ["podepsaná potvrzení koordinátorů vázaná na krok plánu"]
 outputs = ["práh shody splněn, nebo nesplněn", "záznam v deníku důkazů"]
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
-use_case_titles = ["Nedosažená shoda uzlů vede na pauzu", "Obnova po ztrátě spojení: neshoda uzlů a nové kolo", "Předání digitálního archivu určenému příjemci"]
+title = "Shoda nezávislých serverů"
+use_case_titles = ["Nedosažená shoda serverů vede na pauzu", "Obnova po ztrátě spojení: neshoda serverů a nové kolo", "Předání digitálního archivu určenému příjemci"]
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 what = "Plán nemusí běžet jen na jednom počítači. Několik nezávislých koordinátorů, třeba tvůj server, server přítele a jeden v jiné zemi, sleduje tytéž důkazy a každý zvlášť potvrdí, k čemu dospěl. Plán pokročí k účinku teprve tehdy, když se na tomtéž kroku shodne předem stanovený počet z nich. Jeden spadlý nebo napadený server tak nic nerozhodne."
 

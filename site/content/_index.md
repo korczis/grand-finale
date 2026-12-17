@@ -69,19 +69,19 @@ title = "Důvěrný balík s vlastními podmínkami předání"
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
-image_alt = "Ilustrace: uzly rozdělené přerušenou sítí, otazník u odříznutých uzlů a hodiny opožděné události."
+image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 path = "pro-koho/konfliktni-oblasti/"
 situation = "Amira (syntetická) jezdí s humanitárním konvojem. Když v regionu vypadne síť, nikdo nemůže ověřit, co se s ní děje. Jeden z jejích tří serverů je nedostupný, druhý vidí starší stav. Po obnově dorazí opožděné zprávy."
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: provozuješ ho sám, přečteš každé pravidlo a vidíš, co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
-image_alt = "Ilustrace: dva uzly potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
+image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
 path = "pro-koho/integratori/"
-situation = "Provozovatel chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří uzlů nejsou dostupné."
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+situation = "Provozovatel chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.connector_families]]
 count = 21
@@ -122,7 +122,7 @@ text = "Každé rozhodnutí si projdeš v simulaci a uvidíš proč, krok po kro
 title = "Všechno jde předem vyzkoušet"
 
 [[extra.sections]]
-description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda uzlů, ochranná lhůta. Co rozhoduješ ty a co hlídá runtime."
+description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ ty a co hlídá systém."
 path = "jak-to-funguje/"
 title = "Jak to funguje"
 
@@ -161,7 +161,7 @@ at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
 engine_rule = "challenge.issued"
-intervene = "Principál (kódem nebo podpisem)"
+intervene = "Ty (kódem nebo podpisem)"
 kind = "request"
 kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
@@ -175,14 +175,14 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
 engine_rule = "window.elapsed_healthy"
-intervene = "Principál (do konce okna kódem nebo podpisem)"
+intervene = "Ty (do konce okna kódem nebo podpisem)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 3
 node = "window"
 offset = "+7d"
-waiting = "Přítel atestuje: nezastihl/a (+8d)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.timeline.rule]
 path = "pravidla/neznamy-stav/"
@@ -193,28 +193,28 @@ at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
 engine_rule = "attestation.escalated"
-intervene = "Principál (pozdní odpovědí) a registrovaní přátelé (atestací)"
+intervene = "Ty (pozdní odpovědí) a registrovaní přátelé (svým potvrzením)"
 kind = "request"
 kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
 n = 6
 node = "friends"
 offset = "+7d"
-waiting = "Přítel atestuje: nezastihl/a (+8d)"
+waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
 engine_rule = "quorum.met"
-intervene = "Principál (pozdní odpovědí nebo odvoláním)"
+intervene = "Ty (pozdní odpovědí nebo odvoláním)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Shoda přátel splněna"
 n = 11
 node = "quorum"
 offset = "+10d"
-waiting = "Uzel potvrzuje stejný stav (+10d1h)"
+waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-pratel/"
@@ -225,7 +225,7 @@ at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
 engine_rule = "coordination.agreed"
-intervene = "Principál (odvoláním do konce ochranné lhůty) a uzly (potvrzením nebo pozdržením)"
+intervene = "Ty (odvoláním do konce ochranné lhůty) a servery (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"

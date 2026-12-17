@@ -96,19 +96,19 @@ title = "Pozorovatel zdraví poskytovatele"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.other_family]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co uzly viděly, ne co se stalo tobě."
+description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
 group_label = "Technické pozorování"
 id = "distributed-node-observation"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 role = "agreement"
-role_label = "shoda uzlů"
+role_label = "shoda serverů"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda nezávislých uzlů"
+title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.other_family]]
@@ -281,8 +281,8 @@ ref = "effect.simulated_release"
 
 [extra.text]
 configure = ["Napiš dopis pro každého adresáta zvlášť a ulož ho do plánu.", "U každého zvol, jak se k němu dopis dostane a jak se adresát dozví, že na něj čeká.", "Nastav pro dopisy podmínky a ochrannou lhůtu; klidně přísnější než pro ostatní účinky.", "Jednou za čas dopisy přečti a uprav; plán vždy předá poslední verzi, kterou jsi schválil."]
-demo = "Simulace předání archivu ukáže celou cestu dopisu: ověřené mlčení, shodu přátel, shodu uzlů, ochrannou lhůtu a simulované předání jmenovaným příjemcům, jednou, se stálým identifikátorem účinku."
-failure = "Když se dopis nepodaří doručit, hostitel to zapíše a dopis zůstane čekat na místě převzetí. Plán ho nedoručí nikomu jinému. Když nastane neshoda uzlů, nestane se nic, dokud se neshodnou."
+demo = "Simulace předání archivu ukáže celou cestu dopisu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a simulované předání jmenovaným příjemcům, jednou, se stálým identifikátorem účinku."
+failure = "Když se dopis nepodaří doručit, hostitel to zapíše a dopis zůstane čekat na místě převzetí. Plán ho nedoručí nikomu jinému. Když nastane neshoda serverů, nestane se nic, dokud se neshodnou."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "dopisy, každý se svým adresátem"]
 interacts = "K dopisu se často přidává oznámení e-mailem nebo SMS, že na adresáta něco čeká. Pro zvukový nebo obrazový vzkaz je tu osobní nahrávka."
 name = "Osobní dopisy"
@@ -296,9 +296,9 @@ story = "Eva má dvě dospívající děti a ví, co by jim chtěla říct, kdyb
 story_title = "Dopisy v šuplíku plánu"
 threats = "Dopis, který dorazí v nepravou chvíli, může ublížit, proto podléhá stejně přísnému řetězci jako předání dokumentů a podepsané odvolání během ochranné lhůty má vždy přednost. Dopis přečtený někým jiným je únik soukromí; doručuje se jen jmenovanému adresátovi. Po doručení ho nejde vzít zpět. Napsaný dopis může časem zastarat, proto ho pravidelně čti znovu."
 timing = "Po doručení zůstane dopis u adresáta navždy. Hostitel účinek zapíše a znovu ho nespustí ani po výpadku a obnově sítě. Odvolání po doručení se zapíše jako pozdní; dopis už u adresáta je."
-valid = "Spustí je jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda uzlů a ochranná lhůta, která uplynula bez odvolání. Pro dopisy si můžeš nastavit přísnější podmínky než pro praktické vzkazy."
+valid = "Spustí je jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Pro dopisy si můžeš nastavit přísnější podmínky než pro praktické vzkazy."
 visibility_note = "Každý dopis čte jen jeho adresát. Nic se nezveřejňuje a ostatní adresáti cizí dopisy nevidí."
-what = "Napíšeš dopisy lidem, na kterých ti záleží, každý zvlášť. Plán je drží zavřené a předá je, teprve až ověří tvé mlčení, shodnou se přátelé i uzly a uplyne ochranná lhůta. Každý dopis dostane jen jeho adresát, jednou."
+what = "Napíšeš dopisy lidem, na kterých ti záleží, každý zvlášť. Plán je drží zavřené a předá je, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Každý dopis dostane jen jeho adresát, jednou."
 who = "Děti, partner, rodiče, přátelé: každý adresát dostane svůj dopis a nic víc. O dopisech ostatních se nedozví, pokud mu to sám nenapíšeš."
 
 [[extra.text.faq]]
@@ -326,9 +326,9 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 +++
