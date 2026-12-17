@@ -1,0 +1,22 @@
+id: I0007
+milestone: M002
+title: "Drive every case with the engine, or label its walkthrough"
+slug: atlas-simulations
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Scenarios per case run through gf-wasm; cases without an engine scenario show a walkthrough labelled illustrated."
+why: "The owner's atlas specification of 2026-12-17, decomposed into .ai/ on the owner's order; see .ai/repo/knowledge/curated/atlas-specification.md."
+scope:
+  - "fixtures/scenarios/"
+  - "site/"
+depends_on: [I0004]
+acceptance_criteria:
+  - "Every case has a simulation or a labelled walkthrough"
+  - "No public simulation can cause a real effect"
+validation:
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17

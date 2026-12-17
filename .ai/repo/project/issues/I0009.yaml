@@ -1,0 +1,22 @@
+id: I0009
+milestone: M002
+title: "Run the atlas validator in generation and in the Pages workflow"
+slug: atlas-validator
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Schema, ids, references, coverage, cs/en completeness, routes, related content, SEO fields, OG assets, illustration provenance, diagrams, links and status labels, checked on every build."
+why: "The owner's atlas specification of 2026-12-17, decomposed into .ai/ on the owner's order; see .ai/repo/knowledge/curated/atlas-specification.md."
+scope:
+  - "xtask/"
+  - ".github/workflows/pages.yml"
+depends_on: [I0001]
+acceptance_criteria:
+  - "The deploy job needs the validator"
+  - "Each check has a fixture it refuses"
+validation:
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17

@@ -1,0 +1,23 @@
+id: I0008
+milestone: M002
+title: "Per-page SEO in both languages"
+slug: atlas-seo
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Titles, descriptions, canonical, reciprocal hreflang, OG and Twitter cards with existing 1200x630 images, JSON-LD only where true, sitemaps."
+why: "The owner's atlas specification of 2026-12-17, decomposed into .ai/ on the owner's order; see .ai/repo/knowledge/curated/atlas-specification.md."
+scope:
+  - "scripts/"
+  - "site/"
+depends_on: [I0002]
+acceptance_criteria:
+  - "No duplicate title or canonical"
+  - "Every alternate is reciprocal"
+  - "Every OG image exists"
+validation:
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17

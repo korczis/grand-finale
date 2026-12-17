@@ -1,0 +1,21 @@
+id: I0010
+milestone: M002
+title: "Prove that a new case needs only a record"
+slug: atlas-extensibility
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Add one case beyond the seed with only a conforming record, its text, its illustration and valid references, and show that no template or route table changed."
+why: "The owner's atlas specification of 2026-12-17, decomposed into .ai/ on the owner's order; see .ai/repo/knowledge/curated/atlas-specification.md."
+scope:
+  - "registry/"
+depends_on: [I0006, I0009]
+acceptance_criteria:
+  - "The diff of the new case touches only registry and illustration files"
+  - "The case appears on every relevant index"
+validation:
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17

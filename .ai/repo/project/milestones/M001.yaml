@@ -1,0 +1,23 @@
+id: M001
+title: "One complete scenario: built, exported, reloaded and simulated identically in the browser and the CLI"
+slug: m001
+order: 10
+priority: p0
+problem: "The owner set this as the first milestone and asked that it not change: proving the decision semantics before any integration."
+outcome: "A person builds one scenario in the editor, exports it, loads it again and simulates it with the same trace digest in the browser (gf-wasm) and the CLI (gf-cli); every effect is simulated."
+scope:
+  - "crates/"
+  - "site/"
+  - "fixtures/"
+acceptance_criteria:
+  - "The editor exports a plan that validates against grand-finale.plan/v1"
+  - "Reloading the export yields the same plan digest"
+  - "The browser simulation and `grand-finale simulate` give the same trace digest for the same plan, log and now"
+  - "No effect can leave the simulation"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and a real-browser check of it"
+depends_on: []
+created_at: 2026-12-17
+updated_at: 2026-12-17

@@ -1,0 +1,22 @@
+id: I0004
+milestone: M002
+title: "Write one application and one illustrated story per case"
+slug: atlas-applications-stories
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each case gets its practical application (15 sections) and its fictional, labelled, dignified story, linked both ways."
+why: "The owner's atlas specification of 2026-12-17, decomposed into .ai/ on the owner's order; see .ai/repo/knowledge/curated/atlas-specification.md."
+scope:
+  - "registry/"
+depends_on: [I0003]
+acceptance_criteria:
+  - "Every case has one application and one story"
+  - "Every story links its application and back"
+  - "Every story is labelled fictional"
+validation:
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17

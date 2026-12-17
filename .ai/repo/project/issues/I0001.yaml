@@ -1,0 +1,22 @@
+id: I0001
+milestone: M002
+title: "Define the typed atlas registry and its relations"
+slug: atlas-ontology
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Eleven entity types with stable ids, schema versions, localized slugs, status, SEO, illustrations and provenance, related by id."
+why: "The owner's atlas specification of 2026-12-17, decomposed into .ai/ on the owner's order; see .ai/repo/knowledge/curated/atlas-specification.md."
+scope:
+  - "registry/"
+  - "xtask/"
+depends_on: []
+acceptance_criteria:
+  - "Each entity type has a schema and a fixture"
+  - "Every relation of rule project.content-is-a-typed-graph is representable and validated both ways"
+validation:
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17

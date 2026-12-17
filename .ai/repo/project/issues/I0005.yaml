@@ -1,0 +1,23 @@
+id: I0005
+milestone: M002
+title: "Draw a distinct illustration per category and story, generated and seeded"
+slug: atlas-illustrations
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Original seeded SVG per category, story and decision point, light and dark, with localized alt text and captions."
+why: "The owner's atlas specification of 2026-12-17, decomposed into .ai/ on the owner's order; see .ai/repo/knowledge/curated/atlas-specification.md."
+scope:
+  - "scripts/illustrations.mjs"
+  - "site/static/img/"
+depends_on: [I0001]
+acceptance_criteria:
+  - "No two categories share an illustration"
+  - "Every image has cs and en alt text"
+  - "The build refuses a stale illustration"
+validation:
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17

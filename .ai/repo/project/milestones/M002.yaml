@@ -1,0 +1,26 @@
+id: M002
+title: "The bilingual content atlas: every seeded case reachable as a story, an application and a simulation"
+slug: m002
+order: 20
+priority: p0
+problem: "The owner's specification asks for a connected atlas of human problems and verifiable solutions in Czech and English, derived from one typed registry, not a brochure."
+outcome: "Seven categories and their twenty-two cases (the moments under .ai/repo/why/) each have a use-case page, an application, an illustrated story and a simulation or labelled walkthrough, in Czech and English, generated and validated, and the two definition-of-done journeys work on production."
+scope:
+  - "registry/"
+  - "site/"
+  - "scripts/"
+  - "xtask/"
+  - ".github/workflows/"
+acceptance_criteria:
+  - "Every moment under .ai/repo/why/moments/ has its use case, application, story and simulation or labelled walkthrough, in cs and en"
+  - "Both definition-of-done journeys (journalist, maintainer) work as real URLs in both languages"
+  - "The atlas validator runs in the Pages workflow and refuses an invalid record"
+  - "Adding one new case changes no template or route table"
+  - "site-audit exits 0 on production"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and a real-browser check of it"
+depends_on: []
+created_at: 2026-12-17
+updated_at: 2026-12-17
