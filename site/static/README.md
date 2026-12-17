@@ -13,6 +13,7 @@ Files Zola copies verbatim: the favicon and the site's own JavaScript (vendored 
 
 | Folder | What it holds |
 |---|---|
+| [img/](img/README.md) | Generated illustrations (seeded SVG, light and dark): the README banner, the hero background and the four cycle slides, written by scripts/illustrations.mjs. |
 | [js/](js/README.md) | The site's Alpine components: theme toggle, search loaded on first open, the repository map loaded on view. |
 
 | File | What it is |

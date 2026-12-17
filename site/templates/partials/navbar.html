@@ -1,6 +1,5 @@
 {#- Flowbite marketing navbar (adapted): fixed, collapses under md, 44 px targets, search,
-    theme toggle. The links are the top-level folders, derived from the section tree. -#}
-{%- set root = get_section(path="_index.md", metadata_only=true) -%}
+    theme toggle. The links lead to the landing's sections; the folder tree is in the sidebar. -#}
 <nav class="fixed start-0 top-0 z-40 w-full border-b border-default bg-neutral-primary/95 backdrop-blur" aria-label="Main">
   <div class="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-2 px-4 py-2">
     <a href="{{ config.base_url ~ '/' }}" class="flex min-h-11 items-center gap-2">
@@ -37,9 +36,8 @@
     </div>
     <div class="hidden w-full md:order-1 md:block md:w-auto" id="navbar-main">
       <ul class="mt-2 flex flex-col rounded-base border border-default bg-neutral-secondary-soft p-2 font-medium md:mt-0 md:flex-row md:gap-1 md:border-0 md:bg-transparent md:p-0">
-        {%- for sub in root.subsections %}
-        {%- set c = get_section(path=sub, metadata_only=true) %}
-        <li><a href="{{ c.permalink }}" class="flex min-h-11 items-center rounded-base px-3 text-body hover:bg-neutral-secondary-soft hover:text-fg-brand">{{ c.title }}</a></li>
+        {%- for item in [["#cycle", "The cycle"], ["#how-a-cycle-decides", "How it decides"], ["#architecture", "Architecture"], ["#commands", "Commands"], ["#every-folder-is-a-signpost", "Repository"]] %}
+        <li><a href="{{ config.base_url ~ '/' ~ item[0] }}" class="flex min-h-11 items-center rounded-base px-3 text-body hover:bg-neutral-secondary-soft hover:text-fg-brand">{{ item[1] }}</a></li>
         {%- endfor %}
         <li><a href="{{ config.extra.repo_url }}/wiki" class="flex min-h-11 items-center rounded-base px-3 text-body hover:bg-neutral-secondary-soft hover:text-fg-brand">Wiki</a></li>
       </ul>

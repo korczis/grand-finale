@@ -2,7 +2,7 @@
 // The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the
 // tested build is the deployed build:
 //
-//   1. the README signposts must be current (readme-index --check);
+//   1. the README signposts and the generated illustrations must be current (--check);
 //   2. the README tree is rendered into site/content, its index into site/static/data;
 //   3. static/build.json records the commit and the derived counts the templates show;
 //   4. Flowbite, Alpine and ECharts are copied from node_modules (self-hosted, never a CDN);
@@ -44,7 +44,9 @@ if (zolaVersion !== pinned) {
 }
 
 run('node', ['scripts/readme-index.mjs', '--check']);
-run('node', ['scripts/readme-index.mjs', '--site', 'site/content']);
+run('node', ['scripts/illustrations.mjs', '--check']);
+const baseUrl = opt('--base-url');
+run('node', ['scripts/readme-index.mjs', '--site', 'site/content', ...(baseUrl ? ['--base', baseUrl] : ['--base', 'https://korczis.github.io/grand-finale/'])]);
 
 const index = JSON.parse(execFileSync('node', ['scripts/readme-index.mjs', '--json'], { cwd: ROOT, encoding: 'utf8' }));
 fs.mkdirSync(path.join(SITE, 'static/data'), { recursive: true });
@@ -73,7 +75,6 @@ for (const [from, to] of [
 
 run(path.join(ROOT, 'node_modules/.bin/tailwindcss'), ['-i', 'site/styles/app.css', '-o', 'site/static/css/app.css', '--minify']);
 
-const baseUrl = opt('--base-url');
 if (serve) {
   run('zola', ['--root', 'site', 'serve']);
   process.exit(0);
