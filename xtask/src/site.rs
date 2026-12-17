@@ -1067,7 +1067,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         let plan = &ctx.sims[reference].plan;
         let nodes: Vec<Value> = NODE_KINDS
             .iter()
-            .map(|k| json!({"kind": k.kind, "outcomes": k.outcomes, "text": ui(&format!("node_{}", k.kind))}))
+            .map(|k| {
+                json!({"kind": k.kind, "outcomes": k.outcomes,
+                       "name": ui(&format!("nodename_{}", k.kind)),
+                       "text": ui(&format!("node_{}", k.kind))})
+            })
             .collect();
         let mut order = Vec::new();
         for n in &plan.nodes {

@@ -41,7 +41,7 @@ og_alt = "Escalation and grace periods"
 og_image = "social/en/feature-escalation-grace.png"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Escalation and grace periods · Grand Finale"
 
 [[extra.audiences]]

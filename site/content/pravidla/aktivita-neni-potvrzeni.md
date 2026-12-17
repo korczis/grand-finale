@@ -16,7 +16,7 @@ og_alt = "Aktivita ani otevření odkazu nejsou potvrzení"
 og_image = "social/cs/rule-activity-is-not-confirmation.png"
 path = "pravidla/aktivita-neni-potvrzeni/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Aktivita ani otevření odkazu nejsou potvrzení · Grand Finale"
 
 [extra.adr]

@@ -16,7 +16,7 @@ og_alt = "The policy proposes, the host enforces"
 og_image = "social/en/rule-policy-proposes-host-enforces.png"
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "The policy proposes, the host enforces · Grand Finale"
 
 [extra.adr]

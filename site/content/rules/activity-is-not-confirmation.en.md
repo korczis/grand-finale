@@ -16,7 +16,7 @@ og_alt = "Neither activity nor a link fetch is a confirmation"
 og_image = "social/en/rule-activity-is-not-confirmation.png"
 path = "en/rules/activity-is-not-confirmation/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Neither activity nor a link fetch is a confirmation"
 
 [extra.adr]

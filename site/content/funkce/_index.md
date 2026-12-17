@@ -29,21 +29,21 @@ title = "Pravidelné výzvy"
 description = "Registrovaní přátelé atestují pod vlastním klíčem, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Důvěryhodné kontakty"
 
 [[extra.items]]
 description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.items]]
 description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 path = "funkce/overeni-dukazu/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Ověření důkazů"
 
 [[extra.items]]
@@ -64,21 +64,21 @@ title = "Předání šifrovaného balíku"
 description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 path = "funkce/simulator/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Simulátor s virtuálním časem"
 
 [[extra.items]]
 description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
 path = "funkce/rhai-politiky/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Vlastní pravidla plánu"
 
 [[extra.items]]
 description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
 path = "funkce/vizualni-editor/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Vizuální editor plánu"
 
 [[extra.items]]

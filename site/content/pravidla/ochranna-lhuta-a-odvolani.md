@@ -16,7 +16,7 @@ og_alt = "Ochranná lhůta a odvolání"
 og_image = "social/cs/rule-hold-and-stand-down.png"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Ochranná lhůta a odvolání · Grand Finale"
 
 [extra.adr]

@@ -79,3 +79,18 @@ for (const [home, word, label] of [['', 'přítel', 'Hledat'], ['en/', 'quorum',
     expect(href.startsWith(`${BASE}en/`)).toBe(home === 'en/');
   });
 }
+
+test('how it works names each step in plain words; node ids wait behind the engineers door', async ({ page }) => {
+  for (const [url, first] of [['jak-to-funguje/', 'Plán kontrol'], ['en/how-it-works/', 'The schedule']]) {
+    await page.goto(`${BASE}${url}`);
+    const steps = page.locator('[data-steps] > li');
+    await expect(steps).toHaveCount(9);
+    await expect(steps.first()).toContainText(first);
+    await expect(steps.locator('code, .font-mono')).toHaveCount(0);
+    const door = page.locator('#kinds ~ details[data-engineers], section[aria-labelledby=kinds] details[data-engineers]').first();
+    await expect(door.locator('th[scope=row]').first()).toBeHidden();
+    await door.locator('summary').click();
+    await expect(door.locator('th[scope=row]').first()).toHaveText('schedule');
+  }
+  expect(page.consoleErrors).toEqual([]);
+});

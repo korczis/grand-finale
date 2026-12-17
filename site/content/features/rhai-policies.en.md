@@ -27,7 +27,7 @@ og_alt = "Your own plan rules"
 og_image = "social/en/feature-rhai-policies.png"
 path = "en/features/rhai-policies/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Your own plan rules · Grand Finale"
 
 [[extra.audiences]]

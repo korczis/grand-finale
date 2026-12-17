@@ -44,7 +44,7 @@ og_alt = "Ověření důkazů"
 og_image = "social/cs/feature-evidence-verification.png"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Ověření důkazů · Grand Finale"
 
 [[extra.audiences]]

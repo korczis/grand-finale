@@ -27,7 +27,7 @@ og_alt = "Simulátor s virtuálním časem"
 og_image = "social/cs/feature-simulator.png"
 path = "funkce/simulator/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Simulátor s virtuálním časem · Grand Finale"
 
 [[extra.audiences]]

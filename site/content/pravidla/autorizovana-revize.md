@@ -17,7 +17,7 @@ og_alt = "Běží jen autorizovaná revize plánu"
 og_image = "social/cs/rule-authorized-revision.png"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Běží jen autorizovaná revize plánu · Grand Finale"
 
 [extra.adr]

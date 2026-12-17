@@ -22,42 +22,42 @@ path = "en/"
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 path = "en/rules/deliberate-confirmation/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "A deliberate confirmation closes the cycle"
 
 [[extra.items]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
 path = "en/rules/activity-is-not-confirmation/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.items]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
 path = "en/rules/evidence-binding/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
 [[extra.items]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "Unknown is not silence"
 
 [[extra.items]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 path = "en/rules/friend-attestation/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "A friend attests under their own identity"
 
 [[extra.items]]
 description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
 path = "en/rules/friends-quorum/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "Friends' quorum: k distinct friends with distinct keys"
 
 [[extra.items]]
@@ -71,27 +71,27 @@ title = "Node agreement on the same state"
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 path = "en/rules/hold-and-stand-down/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "The hold and the stand-down"
 
 [[extra.items]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-status_label = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+status_label = "implemented in the simulated core"
+title = "A safe path to an effect"
 
 [[extra.items]]
 description = "A Rhai policy picks a route and a grace period and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "The policy proposes, the host enforces"
 
 [[extra.items]]
 description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."
 path = "en/rules/authorized-revision/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "Only an authorized plan revision runs"
 +++

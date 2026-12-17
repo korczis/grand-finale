@@ -16,7 +16,7 @@ og_alt = "Přítel atestuje pod vlastní identitou"
 og_image = "social/cs/rule-friend-attestation.png"
 path = "pravidla/atestace-pritele/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Přítel atestuje pod vlastní identitou · Grand Finale"
 
 [extra.adr]

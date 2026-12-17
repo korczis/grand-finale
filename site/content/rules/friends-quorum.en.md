@@ -16,7 +16,7 @@ og_alt = "Friends' quorum: k distinct friends with distinct keys"
 og_image = "social/en/rule-quorum-of-friends.png"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Friends' quorum: k distinct friends with distinct keys"
 
 [extra.adr]

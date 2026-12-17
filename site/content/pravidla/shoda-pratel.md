@@ -16,7 +16,7 @@ og_alt = "Shoda přátel: k různých přátel s různými klíči"
 og_image = "social/cs/rule-quorum-of-friends.png"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Shoda přátel: k různých přátel s různými klíči · Grand Finale"
 
 [extra.adr]

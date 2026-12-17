@@ -16,7 +16,7 @@ og_alt = "A friend attests under their own identity"
 og_image = "social/en/rule-friend-attestation.png"
 path = "en/rules/friend-attestation/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"
 
 [extra.adr]

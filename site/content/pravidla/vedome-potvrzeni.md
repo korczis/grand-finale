@@ -17,7 +17,7 @@ og_alt = "Vědomé potvrzení uzavře cyklus"
 og_image = "social/cs/rule-deliberate-confirmation.png"
 path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Vědomé potvrzení uzavře cyklus · Grand Finale"
 
 [extra.adr]

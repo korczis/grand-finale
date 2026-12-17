@@ -27,7 +27,7 @@ og_alt = "Simulator with virtual time"
 og_image = "social/en/feature-simulator.png"
 path = "en/features/simulator/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Simulator with virtual time · Grand Finale"
 
 [[extra.audiences]]

@@ -18,7 +18,7 @@ og_image = "social/en/architecture-rust-rhai-wasm.png"
 path = "en/architecture/rust-rhai-wasm/"
 question = "Why does the same plan give the same decision in the CLI and the browser?"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Rust, Rhai and WASM: what runs where, and why · Grand Finale"
 
 [extra.adr]

@@ -45,7 +45,7 @@ og_alt = "Důvěryhodné kontakty"
 og_image = "social/cs/feature-trusted-contacts.png"
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Důvěryhodné kontakty · Grand Finale"
 
 [[extra.audiences]]

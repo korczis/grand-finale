@@ -45,7 +45,7 @@ og_alt = "Trusted contacts"
 og_image = "social/en/feature-trusted-contacts.png"
 path = "en/features/trusted-contacts/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Trusted contacts · Grand Finale"
 
 [[extra.audiences]]

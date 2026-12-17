@@ -27,7 +27,7 @@ og_alt = "Vlastní pravidla plánu"
 og_image = "social/cs/feature-rhai-policies.png"
 path = "funkce/rhai-politiky/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Vlastní pravidla plánu · Grand Finale"
 
 [[extra.audiences]]

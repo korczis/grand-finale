@@ -103,7 +103,7 @@ og_alt = "Vizuální editor plánu"
 og_image = "social/cs/feature-visual-editor.png"
 path = "funkce/vizualni-editor/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Vizuální editor plánu · Grand Finale"
 
 [[extra.audiences]]
@@ -126,7 +126,7 @@ description = "Každá cesta k akci projde ověřeným mlčením a shodou přát
 id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [[extra.rules]]
 description = "Plán podepisuje principál přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."

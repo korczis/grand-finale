@@ -22,42 +22,42 @@ path = ""
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
 path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Vědomé potvrzení uzavře cyklus"
 
 [[extra.items]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
 path = "pravidla/aktivita-neni-potvrzeni/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [[extra.items]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
 path = "pravidla/vazba-dukazu/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 
 [[extra.items]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 path = "pravidla/neznamy-stav/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Neznámý stav není mlčení"
 
 [[extra.items]]
 description = "Přítel podepíše, zda principála zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 path = "pravidla/atestace-pritele/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Přítel atestuje pod vlastní identitou"
 
 [[extra.items]]
 description = "Shoda je splněná, když aspoň k různých přátel s různými klíči atestuje, že principála nezastihli. Politika smí práh jen zvýšit."
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Shoda přátel: k různých přátel s různými klíči"
 
 [[extra.items]]
@@ -71,27 +71,27 @@ title = "Shoda uzlů na stejném stavu"
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.items]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-status_label = "implementováno"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+status_label = "implementováno v simulovaném jádře"
+title = "Bezpečná cesta k účinku"
 
 [[extra.items]]
 description = "Rhai politika vybírá cestu, délku ochranné lhůty a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 path = "pravidla/politika-navrhuje/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Politika navrhuje, hostitel rozhoduje"
 
 [[extra.items]]
 description = "Plán podepisuje principál přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Běží jen autorizovaná revize plánu"
 +++

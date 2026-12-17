@@ -22,14 +22,14 @@ path = "en/"
 description = "One versioned plan model: declared intent, inferred capabilities and paths, generated outputs and the invariants Rust enforces."
 path = "en/architecture/plan-model/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "What you declare, what is inferred and what the runtime enforces"
 
 [[extra.items]]
 description = "The Rust host keeps invariants, cryptography and transitions; Rhai proposes changeable decisions; the same core runs as WASM in the browser."
 path = "en/architecture/rust-rhai-wasm/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "Rust, Rhai and WASM: what runs where, and why"
 
 [[extra.items]]
@@ -50,13 +50,13 @@ title = "Threat model and privacy"
 description = "The exact integration state: AlgoGlyph as a pinned dependency, Majordomus as the repository's control layer, Prismatic with no public contract yet."
 path = "en/architecture/majordomus-prismatic-algoglyph/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 
 [[extra.items]]
 description = "How to run a plan locally today: the CLI, a state directory, a restart that replays the log and an effect executed once."
 path = "en/architecture/self-hosted-check-ins/"
-status = "implemented"
-status_label = "implemented"
+status = "simulated"
+status_label = "simulated"
 title = "Self-hosted check-in and escalation workflows"
 +++

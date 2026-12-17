@@ -25,46 +25,55 @@ path = "en/"
 
 [[extra.node_kinds]]
 kind = "schedule"
+name = "The schedule"
 outcomes = ["due"]
 text = "Opens every cycle on the recurrence it declares."
 
 [[extra.node_kinds]]
 kind = "challenge"
+name = "A check-in request"
 outcomes = ["issued", "unknown"]
 text = "Issues a fresh, cycle-bound challenge on the chosen channels."
 
 [[extra.node_kinds]]
 kind = "window"
+name = "Time to reply"
 outcomes = ["confirmed", "elapsed", "unknown"]
 text = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
 
 [[extra.node_kinds]]
 kind = "branch"
+name = "A rule decides"
 outcomes = ["unknown"]
 text = "Your rule picks one of the routes set in advance; any failure means unknown."
 
 [[extra.node_kinds]]
 kind = "attestation"
+name = "Friends are asked"
 outcomes = ["contact", "collected", "unknown"]
 text = "Escalates to registered friends and collects their signed attestations."
 
 [[extra.node_kinds]]
 kind = "quorum"
+name = "Friends agree"
 outcomes = ["met", "unmet", "unknown"]
 text = "k distinct friends attested no contact."
 
 [[extra.node_kinds]]
 kind = "action"
+name = "A pre-approved effect"
 outcomes = []
 text = "A pre-authorized simulated effect behind node agreement and a hold."
 
 [[extra.node_kinds]]
 kind = "pause"
+name = "Pause"
 outcomes = []
 text = "Stops the plan safely until a new authorized revision."
 
 [[extra.node_kinds]]
 kind = "complete"
+name = "End of the cycle"
 outcomes = []
 text = "Closes the cycle: confirmed resets the miss counter, missed increments it."
 
@@ -403,7 +412,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 15
 node = "release"
 offset = "+10d1h"
@@ -429,5 +438,5 @@ waiting = "The simulated effect ran; the plan has ended"
 
 [extra.timeline.rule]
 path = "en/rules/safe-path-to-an-effect/"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 +++

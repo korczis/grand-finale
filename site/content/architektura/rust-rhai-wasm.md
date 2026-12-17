@@ -18,7 +18,7 @@ og_image = "social/cs/architecture-rust-rhai-wasm.png"
 path = "architektura/rust-rhai-wasm/"
 question = "Proč stejný plán dává v CLI i v prohlížeči stejné rozhodnutí?"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Rust, Rhai a WASM: kde co běží a proč · Grand Finale"
 
 [extra.adr]

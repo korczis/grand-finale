@@ -41,7 +41,7 @@ og_alt = "Eskalace a ochranná lhůta"
 og_image = "social/cs/feature-escalation-grace.png"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Eskalace a ochranná lhůta · Grand Finale"
 
 [[extra.audiences]]

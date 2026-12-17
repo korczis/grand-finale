@@ -103,7 +103,7 @@ og_alt = "Visual plan editor"
 og_image = "social/en/feature-visual-editor.png"
 path = "en/features/visual-editor/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Visual plan editor · Grand Finale"
 
 [[extra.audiences]]
@@ -126,7 +126,7 @@ description = "Every path to an action passes verified silence and a met friends
 id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [[extra.rules]]
 description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."

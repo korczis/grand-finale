@@ -17,7 +17,7 @@ og_alt = "Only an authorized plan revision runs"
 og_image = "social/en/rule-authorized-revision.png"
 path = "en/rules/authorized-revision/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Only an authorized plan revision runs · Grand Finale"
 
 [extra.adr]

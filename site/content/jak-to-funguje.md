@@ -25,46 +25,55 @@ path = ""
 
 [[extra.node_kinds]]
 kind = "schedule"
+name = "Plán kontrol"
 outcomes = ["due"]
 text = "Otevře každý cyklus podle deklarovaného opakování."
 
 [[extra.node_kinds]]
 kind = "challenge"
+name = "Výzva k ozvání"
 outcomes = ["issued", "unknown"]
 text = "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech."
 
 [[extra.node_kinds]]
 kind = "window"
+name = "Čas na odpověď"
 outcomes = ["confirmed", "elapsed", "unknown"]
 text = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
 
 [[extra.node_kinds]]
 kind = "branch"
+name = "Rozhodne pravidlo"
 outcomes = ["unknown"]
 text = "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav."
 
 [[extra.node_kinds]]
 kind = "attestation"
+name = "Dotaz na přátele"
 outcomes = ["contact", "collected", "unknown"]
 text = "Eskaluje k registrovaným přátelům a sbírá jejich podepsané atestace."
 
 [[extra.node_kinds]]
 kind = "quorum"
+name = "Shoda přátel"
 outcomes = ["met", "unmet", "unknown"]
 text = "k různých přátel atestovalo, že principála nezastihli."
 
 [[extra.node_kinds]]
 kind = "action"
+name = "Předem schválený účinek"
 outcomes = []
 text = "Předem autorizovaný simulovaný účinek za shodou uzlů a ochrannou lhůtou."
 
 [[extra.node_kinds]]
 kind = "pause"
+name = "Pauza"
 outcomes = []
 text = "Bezpečně zastaví plán do nové autorizované revize."
 
 [[extra.node_kinds]]
 kind = "complete"
+name = "Konec cyklu"
 outcomes = []
 text = "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší."
 
@@ -403,7 +412,7 @@ engine_rule = "coordination.agreed"
 intervene = "Principál (odvoláním do konce ochranné lhůty) a uzly (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
-label = "Uzly se shodly, běží ochranná lhůta"
+label = "Servery plánu se shodly, běží ochranná lhůta"
 n = 15
 node = "release"
 offset = "+10d1h"
@@ -429,5 +438,5 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.timeline.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 +++

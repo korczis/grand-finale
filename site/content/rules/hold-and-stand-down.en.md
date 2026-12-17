@@ -16,7 +16,7 @@ og_alt = "The hold and the stand-down"
 og_image = "social/en/rule-hold-and-stand-down.png"
 path = "en/rules/hold-and-stand-down/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "The hold and the stand-down · Grand Finale"
 
 [extra.adr]

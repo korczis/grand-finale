@@ -32,7 +32,7 @@ sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.applied.steps]]
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 15
 offset = "+10d1h"
 
@@ -44,7 +44,7 @@ sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.applied.steps]]
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 15
 offset = "+10d1h"
 
@@ -66,7 +66,7 @@ n = 15
 offset = "+11d"
 
 [[extra.applied.steps]]
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 19
 offset = "+11d1h"
 

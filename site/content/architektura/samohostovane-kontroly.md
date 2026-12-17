@@ -17,8 +17,8 @@ og_alt = "Samohostovaný systém pravidelných kontrol a eskalací"
 og_image = "social/cs/architecture-self-hosted-workflows.png"
 path = "architektura/samohostovane-kontroly/"
 question = "Jak to provozovat u sebe?"
-status = "implemented"
-status_label = "implementováno"
+status = "simulated"
+status_label = "simulováno"
 title_tag = "Samohostovaný systém pravidelných kontrol a eskalací"
 
 [extra.adr]

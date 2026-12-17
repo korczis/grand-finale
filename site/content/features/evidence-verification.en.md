@@ -44,7 +44,7 @@ og_alt = "Evidence verification"
 og_image = "social/en/feature-evidence-verification.png"
 path = "en/features/evidence-verification/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Evidence verification · Grand Finale"
 
 [[extra.audiences]]

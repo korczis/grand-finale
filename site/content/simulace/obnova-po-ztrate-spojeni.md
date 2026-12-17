@@ -37,7 +37,7 @@ description = "Každá cesta k akci projde ověřeným mlčením a shodou přát
 id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [extra.sim]
 cycles = 1
@@ -388,7 +388,7 @@ engine_rule = "coordination.agreed"
 intervene = "Principál (odvoláním do konce ochranné lhůty) a uzly (potvrzením nebo pozdržením)"
 kind = "outcome"
 kind_label = "výsledek"
-label = "Uzly se shodly, běží ochranná lhůta"
+label = "Servery plánu se shodly, běží ochranná lhůta"
 n = 19
 node = "release"
 offset = "+11d1h"
@@ -414,7 +414,7 @@ waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.steps.rule]
 path = "pravidla/bezpecna-cesta-k-ucinku/"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [extra.use_case]
 description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."

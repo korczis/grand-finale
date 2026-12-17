@@ -142,8 +142,8 @@ en = "The round fails"
 
 [[label]]
 id = "coordination.agreed"
-cs = "Uzly se shodly, běží ochranná lhůta"
-en = "Nodes agree; the hold runs"
+cs = "Servery plánu se shodly, běží ochranná lhůta"
+en = "The plan's servers agree; the hold runs"
 
 [[label]]
 id = "coordination.hold"

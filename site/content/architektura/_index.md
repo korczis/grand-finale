@@ -22,14 +22,14 @@ path = ""
 description = "Jeden verzovaný model plánu: deklarované záměry, odvozené schopnosti a cesty, generované výstupy a invarianty, které vynucuje Rust."
 path = "architektura/model-planu/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 
 [[extra.items]]
 description = "Rust hostitel drží invarianty, kryptografii a přechody; Rhai navrhuje měnitelná rozhodnutí; stejné jádro běží ve WASM v prohlížeči."
 path = "architektura/rust-rhai-wasm/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Rust, Rhai a WASM: kde co běží a proč"
 
 [[extra.items]]
@@ -50,13 +50,13 @@ title = "Model hrozeb a soukromí"
 description = "Přesný stav integrace: AlgoGlyph jako připnutá závislost, Majordomus jako řídicí vrstva repozitáře, Prismatic zatím bez veřejného kontraktu."
 path = "architektura/majordomus-prismatic-algoglyph/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 
 [[extra.items]]
 description = "Jak dnes spustit plán lokálně: CLI, adresář se stavem, restart s přehráním logu a jednou provedený účinek."
 path = "architektura/samohostovane-kontroly/"
-status = "implemented"
-status_label = "implementováno"
+status = "simulated"
+status_label = "simulováno"
 title = "Samohostovaný systém pravidelných kontrol a eskalací"
 +++

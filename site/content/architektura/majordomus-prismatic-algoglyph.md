@@ -18,7 +18,7 @@ og_image = "social/cs/architecture-ecosystem.png"
 path = "architektura/majordomus-prismatic-algoglyph/"
 question = "Co z ekosystému Grand Finale skutečně používá?"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 
 [extra.adr]

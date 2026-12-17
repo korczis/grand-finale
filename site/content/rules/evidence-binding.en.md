@@ -16,7 +16,7 @@ og_alt = "Evidence is bound to plan, cycle, purpose and challenge"
 og_image = "social/en/rule-evidence-binding.png"
 path = "en/rules/evidence-binding/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Evidence is bound to plan, cycle, purpose and challenge"
 
 [extra.adr]

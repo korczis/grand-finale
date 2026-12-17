@@ -16,7 +16,7 @@ og_alt = "Unknown is not silence"
 og_image = "social/en/rule-unknown-is-not-silence.png"
 path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Unknown is not silence · Grand Finale"
 
 [extra.adr]

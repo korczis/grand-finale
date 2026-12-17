@@ -16,7 +16,7 @@ og_alt = "Politika navrhuje, hostitel rozhoduje"
 og_image = "social/cs/rule-policy-proposes-host-enforces.png"
 path = "pravidla/politika-navrhuje/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Politika navrhuje, hostitel rozhoduje · Grand Finale"
 
 [extra.adr]
