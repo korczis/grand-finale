@@ -111,6 +111,21 @@ test('comparison: two to four connectors side by side, kept in the URL', async (
   await expect(page).toHaveURL(REL);
 });
 
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test('the facets start folded, open on demand and open for a filtered view', async ({ page }) => {
+    await page.goto(REL);
+    const facets = page.locator('[data-atlas-facets]');
+    await expect(facets).not.toHaveAttribute('open', '');
+    await expect(page.locator('[data-facet=status]')).toBeHidden();
+    await facets.locator('summary').click();
+    await expect(page.locator('[data-facet=status]')).toBeVisible();
+    await page.goto(`${REL}?status=simulated`);
+    await expect(page.locator('[data-atlas-facets]')).toHaveAttribute('open', '');
+    expect(page.consoleErrors).toEqual([]);
+  });
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the family page lists every card and hides the controls', async ({ page }) => {

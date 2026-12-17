@@ -15,7 +15,9 @@
   <form class="hidden mb-6 rounded-base border border-default bg-neutral-primary p-4" :class="{ 'hidden': false }" role="search" @submit.prevent data-atlas-filters>
     <label for="atlas-q" class="mb-2 block text-base font-medium text-heading">{{ trans(key="c_search", lang=lang) }}</label>
     <input id="atlas-q" type="search" x-model="q" @input="sync()" class="block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand">
-    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <details class="group mt-4" x-init="$el.open = facetsOpen" data-atlas-facets>
+    <summary class="flex min-h-11 cursor-pointer items-center gap-2 text-base font-medium text-heading">{{ trans(key="c_filters", lang=lang) }}<svg class="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg></summary>
+    <div class="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {%- for f in ex.facets %}
       <fieldset data-facet="{{ f.name }}">
         <legend class="mb-1 text-base font-medium text-heading">{{ f.label }}</legend>
@@ -25,6 +27,7 @@
       </fieldset>
       {%- endfor %}
     </div>
+    </details>
     <div class="mt-4 flex flex-wrap items-center gap-3">
       <p class="text-base text-body" aria-live="polite"><span x-text="shown" data-atlas-count>{{ ex.items | length }}</span> / {{ ex.items | length }} {{ trans(key="c_shown", lang=lang) }}</p>
       <button type="button" @click="reset()" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base text-heading hover:bg-neutral-secondary-soft">{{ trans(key="c_filter_reset", lang=lang) }}</button>

@@ -64,6 +64,11 @@
         const hit = this.items.filter((it) => matches(it, this.q, this.sel));
         return new Set(hit.map((it) => it.id));
       },
+      // The facets start folded on a phone so the cards come first; a wide screen, or a view
+      // that already filters, opens them.
+      get facetsOpen() {
+        return matchMedia('(min-width: 768px)').matches || Object.keys(this.sel).length > 0;
+      },
       get shown() {
         return this.hits.size;
       },

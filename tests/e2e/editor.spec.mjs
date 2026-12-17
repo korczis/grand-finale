@@ -71,7 +71,9 @@ test('list fields, export, import and invalid input', async ({ page }, info) => 
   await expect(page.locator('[data-editor=simulate]')).toBeDisabled();
 
   await page.locator('[data-editor=reset]').click();
-  await expect(page.locator('[data-editor=status]')).not.toContainText('plan journalist');
+  // Reset reloads the reference plan: its scenarios return once it has landed.
+  await expect(page.locator('[data-editor=scenario] option').first()).toBeAttached();
+  await expect(page.locator('[data-field="window.duration"]')).toHaveValue('7d');
   await page.locator('[data-field="window.duration"]').fill('P8D');
   await page.locator('[data-field="window.duration"]').press('Tab');
   await expect(page.locator('[data-editor=status]')).toContainText('bad_span');
