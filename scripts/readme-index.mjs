@@ -50,6 +50,17 @@ export const EXEMPT = [
 // checkout (another worker's, too) never decides whether the staged tree is sound.
 const INDEX = process.argv.includes('--index');
 
+// Folders that must not carry a README.md file, though they keep their place in the index, the
+// site and the wiki (their page is rendered from the description below).
+export const NO_README = [
+  {
+    path: '.github',
+    description: 'GitHub configuration: the Actions workflows.',
+    because: 'GitHub shows .github/README.md as the repository README, in place of the root one.',
+  },
+];
+const noReadme = (dir) => NO_README.find((x) => x.path === dir);
+
 const isExempt = (dir) => EXEMPT.some((e) => dir === e.path || dir.startsWith(`${e.path}/`));
 
 function gitFiles() {
@@ -224,6 +235,7 @@ function derivedDescription(dir, node) {
 // --- the generated region -------------------------------------------------------------------
 
 const cell = (s) => (s || '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+const target = (index, d) => (index.get(d)?.skip ? `${d}/` : `${d}/README.md`);
 const rel = (from, to) => {
   const r = path.posix.relative(from || '.', to);
   return r || '.';
@@ -234,11 +246,12 @@ export function buildIndex() {
   const index = new Map();
   for (const [dir, node] of tree) {
     const readmeRel = dir ? `${dir}/README.md` : 'README.md';
-    const existing = read(readmeRel);
+    const skip = noReadme(dir);
+    const existing = skip ? null : read(readmeRel);
     const { fm, body } = existing ? parseReadme(existing) : { fm: {}, body: '' };
     const title = fm.title || (dir ? path.posix.basename(dir) : 'Grand Finale');
-    const description = derivedDescription(dir, node) || fm.description || '';
-    index.set(dir, { dir, readme: readmeRel, title, description, weight: fm.weight, node, existing, body });
+    const description = derivedDescription(dir, node) || fm.description || skip?.description || '';
+    index.set(dir, { dir, readme: readmeRel, title, description, weight: fm.weight, node, existing, body, skip });
   }
   return index;
 }
@@ -251,7 +264,7 @@ function region(entry, index) {
     const crumbs = [`[${cell(index.get('').title)}](${rel(dir, 'README.md')})`];
     for (let i = 0; i < parts.length - 1; i++) {
       const d = parts.slice(0, i + 1).join('/');
-      crumbs.push(`[${cell(index.get(d)?.title || parts[i])}](${rel(dir, `${d}/README.md`)})`);
+      crumbs.push(`[${cell(index.get(d)?.title || parts[i])}](${rel(dir, target(index, d))})`);
     }
     crumbs.push(cell(entry.title));
     out.push(`**Path:** ${crumbs.join(' / ')}`, '');
@@ -262,7 +275,7 @@ function region(entry, index) {
     out.push('| Folder | What it holds |', '|---|---|');
     for (const d of subs) {
       const e = index.get(d);
-      out.push(`| [${cell(path.posix.basename(d))}/](${rel(dir, `${d}/README.md`)}) | ${cell(e.description) || '—'} |`);
+      out.push(`| [${cell(path.posix.basename(d))}/](${rel(dir, target(index, d))}) | ${cell(e.description) || '—'} |`);
     }
     for (const d of exempt) {
       const why = EXEMPT.find((x) => x.path === d);
@@ -368,13 +381,13 @@ function main(argv) {
   if (flag === '--json') {
     const rows = [...index.values()].map((e) => ({
       path: e.dir,
-      readme: e.readme,
+      readme: e.skip ? null : e.readme,
       title: e.title,
       description: e.description,
       children: [...e.node.dirs].filter((d) => index.has(d)).sort(),
       files: [...e.node.files].sort(),
     }));
-    process.stdout.write(`${JSON.stringify({ exempt: EXEMPT, folders: rows }, null, 2)}\n`);
+    process.stdout.write(`${JSON.stringify({ exempt: EXEMPT, no_readme: NO_README, folders: rows }, null, 2)}\n`);
     return 0;
   }
   if (flag === '--site' || flag === '--wiki') {
@@ -387,6 +400,11 @@ function main(argv) {
   const problems = [];
   let written = 0;
   for (const e of index.values()) {
+    if (e.skip) {
+      const present = INDEX ? read(e.readme) !== null : fs.existsSync(path.join(ROOT, e.readme));
+      if (present) problems.push(`${e.readme}: must not exist (${e.skip.because})`);
+      continue;
+    }
     const want = render(e, index);
     if (!e.description) problems.push(`${e.readme}: empty description (write one in its front matter)`);
     if (e.existing === want) continue;

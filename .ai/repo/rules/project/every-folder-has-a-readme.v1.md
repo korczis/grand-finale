@@ -42,9 +42,12 @@ drift, because the gate refuses the commit that would let it.
 6. **Exemptions are declared, with a reason, in `EXEMPT` of `scripts/readme-index.mjs`** and
    printed in every index: today only `.ai/`, whose README files are Majordomus `context/v1`
    contracts validated by `majordomus doctor`.
-7. **Served folders keep their README out of the output**: `site/config.toml` sets
+7. **`.github/` carries no README.md file** (`NO_README` in the script): GitHub would show
+   `.github/README.md` as the repository README in place of the root one. The folder keeps its
+   row, its site page and its wiki page; --check refuses the file if it appears.
+8. **Served folders keep their README out of the output**: `site/config.toml` sets
    `ignored_static = ["**/README.md"]`.
-8. **One tree, three surfaces**: `--site` renders the READMEs as the Zola site (one section per
+9. **One tree, three surfaces**: `--site` renders the READMEs as the Zola site (one section per
    folder), `--wiki` as the GitHub wiki, `--json` as the index the site's repository map draws.
 
 # Enforcement
