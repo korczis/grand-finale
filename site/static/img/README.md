@@ -25,5 +25,7 @@ description: "Generated illustrations (seeded SVG, light and dark): the README b
 | [cycle-3-agree-light.svg](cycle-3-agree-light.svg) | — |
 | [cycle-4-release-dark.svg](cycle-4-release-dark.svg) | — |
 | [cycle-4-release-light.svg](cycle-4-release-light.svg) | — |
+| [terminal-dark.svg](terminal-dark.svg) | — |
+| [terminal-light.svg](terminal-light.svg) | — |
 
 <!-- readme-index:end -->

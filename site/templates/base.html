@@ -27,7 +27,7 @@
   } catch (e) {}
 </script>
 <script defer src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
-<script defer src="{{ get_url(path='vendor/alpine.min.js') }}"></script>
+<script defer src="{{ config.base_url }}/vendor/alpine.min.js"></script>
 </head>
 <body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ config.base_url ~ '/' }}">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-neutral-primary focus:px-4 focus:py-2 focus:text-heading focus:shadow">Skip to content</a>
@@ -39,14 +39,22 @@
       {% include "partials/tree.html" %}
     </div>
   </aside>
+  <aside id="sidebar" class="fixed start-0 top-0 z-50 h-screen w-72 -translate-x-full overflow-y-auto border-e border-default bg-neutral-primary p-4 transition-transform lg:hidden" aria-label="Sidebar" tabindex="-1">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-body-subtle">Repository</p>
+    {% include "partials/tree.html" %}
+  </aside>
   <main id="main" tabindex="-1" class="min-w-0 pb-16">
+    <button type="button" data-drawer-target="sidebar" data-drawer-toggle="sidebar" aria-controls="sidebar" class="mb-4 inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-base text-body hover:bg-neutral-secondary-soft lg:hidden">
+      <svg class="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+      Browse folders
+    </button>
     {% block content %}{% endblock content %}
   </main>
   {%- if ctx.toc | length > 0 %}
   <nav class="hidden xl:block" aria-label="On this page">
     <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pb-8">
       <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-body-subtle">On this page</p>
-      <ul class="space-y-1 border-s border-default text-sm">
+      <ul class="space-y-1 border-s border-default text-base">
         {%- for h in ctx.toc %}
         <li><a class="-ms-px block border-s border-transparent py-1 ps-3 text-body hover:border-brand hover:text-fg-brand" href="{{ h.permalink | safe }}">{{ h.title }}</a>
           {%- if h.children | length > 0 %}
@@ -60,6 +68,6 @@
   {%- endif %}
 </div>
 {% include "partials/footer.html" %}
-<script defer src="{{ get_url(path='vendor/flowbite.min.js') }}"></script>
+<script defer src="{{ config.base_url }}/vendor/flowbite.min.js"></script>
 </body>
 </html>

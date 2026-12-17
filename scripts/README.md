@@ -17,8 +17,9 @@ Repository scripts: the README signpost generator, the site build and vendored t
 
 | File | What it is |
 |---|---|
-| [illustrations.mjs](illustrations.mjs) | Illustrations of Grand Finale, generated as deterministic SVG (seeded, no clock): the README banner, the hero background and the four cycle slides of the landing carousel, light and dark. |
+| [illustrations.mjs](illustrations.mjs) | Illustrations of Grand Finale, generated as deterministic SVG (seeded, no clock): the README banner, the hero background, the four cycle slides of the landing carousel and an animated macOS-style terminal playing scripts/terminal-session.json, light and dark. |
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |
 | [site-build.mjs](site-build.mjs) | The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the tested build is the deployed build. |
+| [terminal-session.json](terminal-session.json) | The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows). |
 
 <!-- readme-index:end -->

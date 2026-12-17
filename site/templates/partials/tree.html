@@ -1,21 +1,21 @@
 {#- The folder tree of the sidebar, derived from the section tree (one section per README.md);
     a branch opens along the current page's path, five levels deep. -#}
 {%- set root = get_section(path="_index.md", metadata_only=true) -%}
-<ul class="space-y-0.5 text-sm">
+<ul class="space-y-0.5 text-base">
 {%- for sub1 in root.subsections %}{%- set c1 = get_section(path=sub1, metadata_only=true) %}
-<li><a href="{{ c1.permalink }}" class="flex min-h-9 items-center rounded-base px-2 {% if c1.permalink == ctx.permalink %}bg-brand-softer font-medium text-fg-brand{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c1.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c1.title }}</a>
+<li><a href="{{ c1.permalink }}" class="flex min-h-11 items-center rounded-base px-2 {% if c1.permalink == ctx.permalink %}bg-brand font-medium text-white{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c1.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c1.title }}</a>
 {%- if c1.subsections | length > 0 and c1.permalink in ctx.permalink %}<ul class="ms-3 space-y-0.5 border-s border-default ps-2">
 {%- for sub2 in c1.subsections %}{%- set c2 = get_section(path=sub2, metadata_only=true) %}
-<li><a href="{{ c2.permalink }}" class="flex min-h-9 items-center rounded-base px-2 {% if c2.permalink == ctx.permalink %}bg-brand-softer font-medium text-fg-brand{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c2.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c2.title }}</a>
+<li><a href="{{ c2.permalink }}" class="flex min-h-11 items-center rounded-base px-2 {% if c2.permalink == ctx.permalink %}bg-brand font-medium text-white{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c2.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c2.title }}</a>
 {%- if c2.subsections | length > 0 and c2.permalink in ctx.permalink %}<ul class="ms-3 space-y-0.5 border-s border-default ps-2">
 {%- for sub3 in c2.subsections %}{%- set c3 = get_section(path=sub3, metadata_only=true) %}
-<li><a href="{{ c3.permalink }}" class="flex min-h-9 items-center rounded-base px-2 {% if c3.permalink == ctx.permalink %}bg-brand-softer font-medium text-fg-brand{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c3.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c3.title }}</a>
+<li><a href="{{ c3.permalink }}" class="flex min-h-11 items-center rounded-base px-2 {% if c3.permalink == ctx.permalink %}bg-brand font-medium text-white{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c3.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c3.title }}</a>
 {%- if c3.subsections | length > 0 and c3.permalink in ctx.permalink %}<ul class="ms-3 space-y-0.5 border-s border-default ps-2">
 {%- for sub4 in c3.subsections %}{%- set c4 = get_section(path=sub4, metadata_only=true) %}
-<li><a href="{{ c4.permalink }}" class="flex min-h-9 items-center rounded-base px-2 {% if c4.permalink == ctx.permalink %}bg-brand-softer font-medium text-fg-brand{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c4.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c4.title }}</a>
+<li><a href="{{ c4.permalink }}" class="flex min-h-11 items-center rounded-base px-2 {% if c4.permalink == ctx.permalink %}bg-brand font-medium text-white{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c4.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c4.title }}</a>
 {%- if c4.subsections | length > 0 and c4.permalink in ctx.permalink %}<ul class="ms-3 space-y-0.5 border-s border-default ps-2">
 {%- for sub5 in c4.subsections %}{%- set c5 = get_section(path=sub5, metadata_only=true) %}
-<li><a href="{{ c5.permalink }}" class="flex min-h-9 items-center rounded-base px-2 {% if c5.permalink == ctx.permalink %}bg-brand-softer font-medium text-fg-brand{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c5.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c5.title }}</a></li>
+<li><a href="{{ c5.permalink }}" class="flex min-h-11 items-center rounded-base px-2 {% if c5.permalink == ctx.permalink %}bg-brand font-medium text-white{% else %}text-body hover:bg-neutral-secondary-soft hover:text-heading{% endif %}"{% if c5.permalink == ctx.permalink %} aria-current="page"{% endif %}>{{ c5.title }}</a></li>
 {%- endfor %}
 </ul>{%- endif %}</li>
 {%- endfor %}

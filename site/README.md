@@ -20,6 +20,6 @@ The Zola site: the README tree rendered as one page per folder, Flowbite 4, Alpi
 | File | What it is |
 |---|---|
 | [config.toml](config.toml) | Zola configuration of the Grand Finale site. |
-| [site-kit.json](site-kit.json) | A deterministic, verifiable dead man's switch: declared plans, signed evidence, quorum and coordination, simulated end to end. |
+| [site-kit.json](site-kit.json) | Your decisions, even when you can't make them: a programmable, verifiable safeguard for continuity, safety and digital legacy, simulated end to end. |
 
 <!-- readme-index:end -->
