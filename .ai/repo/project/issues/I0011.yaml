@@ -1,0 +1,25 @@
+id: I0011
+milestone: M001
+title: "Round-trip one scenario through the editor, the browser simulation and the CLI"
+slug: scenario-round-trip
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "One scenario is built in the editor, exported, reloaded and simulated with the same trace digest in gf-wasm and gf-cli."
+why: "The owner's first milestone, kept unchanged in the vision of 2026-12-17; see .ai/repo/knowledge/curated/product-vision.md."
+scope:
+  - "crates/"
+  - "site/"
+  - "fixtures/"
+depends_on: []
+acceptance_criteria:
+  - "The exported plan validates against grand-finale.plan/v1 and reloads to the same digest"
+  - "Browser and CLI give the same trace digest for the same plan, log and now"
+  - "A test runs the round trip in a real browser"
+validation:
+  - "cargo test --workspace"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17

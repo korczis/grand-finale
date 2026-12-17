@@ -1,0 +1,7 @@
+# The canonical project model: milestones are outcomes, issues are execution contracts, and the
+# dependency graph between issues decides what may be executed next. No status is stored; it is
+# derived by `majordomus plan` from each issue's recorded facts and its dependencies.
+schema_version: 1
+name: Grand Finale
+repository: korczis/grand-finale
+default_branch: main

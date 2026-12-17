@@ -1,0 +1,23 @@
+id: I0002
+milestone: M002
+title: "Generate localized routes for both languages and test the real URLs"
+slug: atlas-routes
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Implement the chosen prefix scheme on Zola 0.23.6 and test the generated URLs of both languages, with aliases for old routes."
+why: "The owner's atlas specification of 2026-12-17, decomposed into .ai/ on the owner's order; see .ai/repo/knowledge/curated/atlas-specification.md."
+scope:
+  - "site/"
+  - "xtask/"
+depends_on: [I0001]
+acceptance_criteria:
+  - "Every entity has one route per language"
+  - "The language switch lands on the same entity"
+  - "Old routes answer through aliases"
+validation:
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-17
+updated_at: 2026-12-17
