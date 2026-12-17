@@ -1,0 +1,24 @@
+id: M005
+title: "Shipped and closed: the connector atlas live, the engineers' door, the records and the owner's report"
+slug: m005
+order: 50
+priority: p0
+problem: "The owner asked three times to split the remaining work into smaller tasks (answer recorded in .ai/repo/knowledge/curated/owner-answers-2026-12-18.md): one long stream of steps was not visible as separate deliverables."
+outcome: "Each remaining deliverable is one issue with its own branch, pull request and CI, closed only when production serves it and a real browser has checked it."
+scope:
+  - "registry/"
+  - "site/"
+  - "xtask/"
+  - "scripts/"
+  - "docs/"
+  - ".ai/repo/"
+acceptance_criteria:
+  - "Every issue of this milestone is done with its served commit as evidence"
+  - "site-audit exits 0 on https://korczis.github.io/grand-finale/"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and a real-browser check of it"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18

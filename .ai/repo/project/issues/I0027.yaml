@@ -1,0 +1,23 @@
+id: I0027
+milestone: M005
+title: "Make site-audit exit 0 on production"
+slug: site-audit-clean
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The owner's measured site bar holds on the live site: tap targets, font size, axe light and dark, Flowbite S5."
+why: "Split out on the owner's answer of 2026-12-18: each remaining deliverable lands as its own small change."
+scope:
+  - "site/templates/"
+  - "site/static/"
+depends_on:
+  - "I0020"
+acceptance_criteria:
+  - "site-audit with --axe exits 0 on https://korczis.github.io/grand-finale/"
+  - "The run's report is attached as evidence"
+validation:
+  - "node ~/.claude/skills/site-audit/site-audit.cjs https://korczis.github.io/grand-finale/ --axe"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

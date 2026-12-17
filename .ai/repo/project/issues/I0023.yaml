@@ -1,0 +1,25 @@
+id: I0023
+milestone: M005
+title: "Map each Lean invariant INV-001..015 to the Rust test that checks it"
+slug: invariant-test-map
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A generated table pairs each formal invariant with the Rust tests that exercise it, so a gap is visible."
+why: "Split out on the owner's answer of 2026-12-18: each remaining deliverable lands as its own small change."
+scope:
+  - "xtask/"
+  - "crates/"
+  - "docs/"
+depends_on: []
+acceptance_criteria:
+  - "The table is derived from test annotations, not typed"
+  - "A missing pairing fails cargo xtask gen --check"
+  - "The Lean owner (mesh peer) reviews the mapping"
+validation:
+  - "cargo test --workspace"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
