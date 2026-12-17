@@ -1,0 +1,23 @@
+id: I0020
+milestone: M004
+title: "A live engine card on the landing: wasm and a Rhai policy on Run"
+slug: hero-live-demo
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "The landing's hero carries a card that runs the reference scenario in gf-wasm with its Rhai policy, with Run and Open."
+why: "Owner order 2026-12-18 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): the site looks like AlgoGlyph, derived through .ai, wasm + Rhai; split into small tasks."
+scope:
+  - "site/templates/gf/home.html"
+  - "site/static/js/"
+depends_on: [I0017]
+acceptance_criteria:
+  - "Run drives the engine in the browser and shows the trace"
+  - "Open leads to the full simulation"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

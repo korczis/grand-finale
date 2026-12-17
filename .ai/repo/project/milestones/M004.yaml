@@ -1,0 +1,24 @@
+id: M004
+title: "The site looks like AlgoGlyph, derived from it: palette, shell, live wasm and Rhai demos"
+slug: m004
+order: 40
+priority: p0
+problem: "The owner ordered on 2026-12-18 that https://korczis.github.io/grand-finale/ look the same as AlgoGlyph's site, derived, inferred, dynamic and generic through .ai, with wasm, Rhai and GitHub Pages."
+outcome: "The site's palette, fonts and surfaces are generated from the AlgoGlyph revision the workspace pins; the shell carries AlgoGlyph's anatomy (count badges, progress rings, a live demo card, tiles with live previews), the demos run the gf-wasm engine with Rhai policies, and a gate refuses drift."
+scope:
+  - "xtask/"
+  - "site/"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+acceptance_criteria:
+  - "No colour or font of the site is typed: cargo xtask gen derives them from the pinned AlgoGlyph and --check refuses drift"
+  - "A browser test compares the computed colours of the shell with AlgoGlyph's"
+  - "The landing runs the engine (wasm) with a Rhai policy on Run"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and a real-browser check of it"
+depends_on: [M003]
+created_at: 2026-12-18
+updated_at: 2026-12-18

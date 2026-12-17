@@ -1,10 +1,12 @@
 //! `cargo xtask <command>`: the repository's generators and gates.
 //!
 //! - `gen [--check]`: every derived file (fixture plans, schemas, docs references, wiki pages,
-//!   diagrams, site data and content). `--check` writes nothing and fails on drift.
+//!   diagrams, site data and content, the design derived from AlgoGlyph). `--check` writes nothing
+//!   and fails on drift.
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
 
+mod design;
 mod fixtures;
 mod portrait;
 mod site;
@@ -28,7 +30,9 @@ fn main() {
     let result = match args.first().map(String::as_str) {
         Some("gen") => {
             let mut out = Out::new(check);
-            let r = fixtures::run(&root, &mut out).and_then(|_| site::run(&root, &mut out));
+            let r = fixtures::run(&root, &mut out)
+                .and_then(|_| design::run(&root, &mut out))
+                .and_then(|_| site::run(&root, &mut out));
             r.and_then(|_| {
                 if check && !out.stale.is_empty() {
                     Err(format!(
