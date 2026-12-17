@@ -163,6 +163,14 @@ impl Catalog {
             .collect()
     }
 
+    /// Each kind's key and number of entries.
+    pub fn counts(&self) -> Vec<(String, usize)> {
+        self.kinds
+            .iter()
+            .map(|k| (k.kind.key.clone(), k.entry.len()))
+            .collect()
+    }
+
     /// One tile per kind for the landing page: name, description, icon, count and route.
     pub fn tiles(&self, lang: &str) -> Value {
         json!(self

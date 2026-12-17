@@ -41,6 +41,24 @@ repo_url = "https://github.com/korczis/grand-finale"
 branch = "main"
 site_name = "Grand Finale"
 
+[extra.nav_counts]
+audiences = 6
+use_cases = 11
+features = 10
+rules = 11
+simulate = 11
+architecture = 6
+faq = 8
+academy = 10
+people = 7
+actions = 10
+feedback = 10
+activity = 12
+
+[extra.nav_rings]
+features = "6 10"
+rules = "10 11"
+
 [translations]
 actors = "Aktéři"
 adr = "Rozhodnutí (ADR)"

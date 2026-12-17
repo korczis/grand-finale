@@ -1,0 +1,12 @@
+{#- A navigation entry's count and progress ring (config.extra.nav_counts and nav_rings, derived
+    by xtask from the registry), as AlgoGlyph's sidebar shows its wings: the ring is the share
+    already implemented, the badge the number of entries. Nothing for a key without a count. -#}
+{%- set c = config.extra.nav_counts[k] | default(value="") %}{% set r = config.extra.nav_rings[k] | default(value="") %}
+{%- if r %}{% set rp = r | split(pat=" ") %}{% set pct = (rp[0] | int) * 100 / (rp[1] | int) %}
+<span class="ms-auto inline-flex items-center gap-1.5" title="{{ rp[0] }} / {{ rp[1] }} {{ trans(key='status_implemented', lang=lang) }}" data-sidebar-ring="{{ rp[0] }}/{{ rp[1] }}">
+  <svg class="h-5 w-5 -rotate-90" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke-width="3" class="stroke-neutral-tertiary-medium"/><circle cx="12" cy="12" r="9" fill="none" stroke-width="3" stroke-linecap="round" pathLength="100" class="stroke-brand" stroke-dasharray="{{ pct | round }} 100"/></svg>
+  <span class="inline-flex h-6 items-center rounded-full bg-brand-softer px-2 text-xs font-medium text-fg-brand" data-sidebar-count>{{ rp[0] }} / {{ rp[1] }}</span>
+</span>
+{%- elif c %}
+<span class="ms-auto inline-flex h-6 items-center rounded-full bg-brand-softer px-2 text-xs font-medium text-fg-brand" data-sidebar-count>{{ c }}</span>
+{%- endif %}

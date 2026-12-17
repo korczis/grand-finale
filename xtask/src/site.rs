@@ -1899,6 +1899,42 @@ fn config(reg: &Registry) -> String {
         esc(&reg.site.repo),
         esc(SITE_NAME)
     ));
+    // Every navigation key's count (its entries) and, where entries carry an honest status, the
+    // share already implemented ("done total"): the sidebar shows both, as AlgoGlyph's wings.
+    let built = |st: Vec<&str>| -> String {
+        let done = st
+            .iter()
+            .filter(|s| matches!(**s, "implemented" | "verified"))
+            .count();
+        format!("{done} {}", st.len())
+    };
+    let mut counts: Vec<(String, usize)> = vec![
+        ("audiences".into(), reg.audiences.len()),
+        ("use_cases".into(), reg.use_cases.len()),
+        ("features".into(), reg.features.len()),
+        ("rules".into(), reg.rules.len()),
+        ("simulate".into(), reg.use_cases.len()),
+        ("architecture".into(), reg.arch.len()),
+        ("faq".into(), reg.site.faq.len()),
+    ];
+    counts.extend(reg.catalog.counts());
+    s.push_str("[extra.nav_counts]\n");
+    for (k, n) in &counts {
+        s.push_str(&format!("{k} = {n}\n"));
+    }
+    s.push_str("\n[extra.nav_rings]\n");
+    s.push_str(&format!(
+        "features = {}\n",
+        esc(&built(
+            reg.features.iter().map(|f| f.status.as_str()).collect()
+        ))
+    ));
+    s.push_str(&format!(
+        "rules = {}\n\n",
+        esc(&built(
+            reg.rules.iter().map(|r| r.status.as_str()).collect()
+        ))
+    ));
     let nav = |lang: &str| -> Vec<(String, String)> {
         let sec = reg.site.sections.get(lang);
         let mut v = vec![("how".to_string(), reg.site.how.get(lang).title.clone())];

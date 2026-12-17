@@ -14,6 +14,7 @@ Template partials: navbar, sidebar folder tree, page header, folder cards and th
 | File | What it is |
 |---|---|
 | [footer.html](footer.html) | Flowbite sitemap footer (adapted): the sections and audiences of the page's language, the engineers' door (engineers_keys, source, wiki, decisions) and the build that served the page. |
+| [nav-meta.html](nav-meta.html) | A navigation entry's count and progress ring (config.extra.nav_counts and nav_rings, derived by xtask from the registry), as AlgoGlyph's sidebar shows its wings: the ring is the share already implemented, the badge the number of entries. |
 | [navbar.html](navbar.html) | Flowbite Pro application shell: the top bar. |
 | [sidebar.html](sidebar.html) | Flowbite Pro application shell: the sidebar. |
 

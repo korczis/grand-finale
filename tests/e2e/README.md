@@ -15,6 +15,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 |---|---|
 | [coverage-setup.mjs](coverage-setup.mjs) | Clears the previous run's coverage so the gate judges this run only. |
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
+| [design.spec.mjs](design.spec.mjs) | The AlgoGlyph look (M004, xtask/src/design.rs): the shell's computed colours are the derived tokens, and every sidebar count and ring matches what its page lists. |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
 | [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, and per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs). |
 | [guide.spec.mjs](guide.spec.mjs) | The guide (registry/catalog/*.toml, xtask/src/catalog.rs): every kind is in the sidebar's guide group and in the kind tabs with its count; every entry page carries its motives, consequences, on-page navigation and related links, and every related link is shown back on its target. |
