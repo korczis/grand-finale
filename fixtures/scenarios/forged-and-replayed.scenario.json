@@ -1,0 +1,102 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "forged-and-replayed",
+  "title": "Forged and replayed responses",
+  "summary": "Cycle 0 is confirmed. In cycle 1 an attacker replays the old Git response, signs with the wrong key, guesses an SMS code and answers with a wrong nonce. Every attempt is rejected; nobody confirms; the plan pauses.",
+  "plan": "journalist",
+  "until": "26d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.git"
+    },
+    {
+      "cycle": 1,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 1,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 1,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 1,
+      "after": "1d",
+      "do": "replay",
+      "channel": "ch.git",
+      "of_cycle": 0
+    },
+    {
+      "cycle": 1,
+      "after": "1d1h",
+      "do": "confirm",
+      "channel": "ch.git",
+      "tamper": "wrong_key"
+    },
+    {
+      "cycle": 1,
+      "after": "2d",
+      "do": "confirm",
+      "channel": "ch.sms",
+      "tamper": "bad_proof"
+    },
+    {
+      "cycle": 1,
+      "after": "3d",
+      "do": "confirm",
+      "channel": "ch.email",
+      "tamper": "wrong_nonce"
+    },
+    {
+      "cycle": 1,
+      "after": "4d",
+      "do": "confirm",
+      "channel": "ch.git",
+      "tamper": "wrong_cycle"
+    },
+    {
+      "cycle": 1,
+      "after": "5d",
+      "do": "confirm",
+      "channel": "ch.git",
+      "tamper": "wrong_digest"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "confirmed",
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.duplicate",
+      "evidence.rejected.signature_mismatch",
+      "evidence.rejected.bad_code",
+      "evidence.rejected.wrong_nonce",
+      "evidence.rejected.wrong_cycle"
+    ]
+  }
+}

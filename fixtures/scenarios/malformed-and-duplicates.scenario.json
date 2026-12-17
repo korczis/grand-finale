@@ -1,0 +1,47 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "malformed-and-duplicates",
+  "title": "Malformed input and duplicates",
+  "summary": "Garbage arrives, a health report is delivered twice and the e-mail code reply is delivered twice. Duplicates count once, garbage is never interpreted, the confirmation holds.",
+  "plan": "journalist",
+  "until": "5d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "1h",
+      "do": "malformed",
+      "reason": "truncated MIME body"
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true,
+      "repeat": 2
+    },
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "confirm",
+      "channel": "ch.email",
+      "repeat": 2
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.duplicate",
+      "evidence.rejected.malformed",
+      "window.confirmed"
+    ]
+  }
+}

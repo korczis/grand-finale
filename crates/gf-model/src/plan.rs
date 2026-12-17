@@ -1,0 +1,364 @@
+//! The plan document `grand-finale.plan/v1`: declared intent as a typed, acyclic graph of one
+//! cycle. Recurrence lives in the schedule node, never in an edge.
+//!
+//! Unknown fields are refused everywhere (`deny_unknown_fields`); the editor keeps layout in each
+//! node's `ui`, which is excluded from the authorized digest (see [`crate::canonical`]).
+
+use serde::{Deserialize, Serialize};
+
+pub const PLAN_SCHEMA: &str = "grand-finale.plan/v1";
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Plan {
+    /// Always `grand-finale.plan/v1`.
+    pub schema: String,
+    /// Stable plan id, `^[a-z][a-z0-9._-]{0,63}$`.
+    pub id: String,
+    /// Monotonic revision; every authorized change increments it.
+    pub revision: u32,
+    /// Digest of the authorized revision this one replaces (absent for revision 1).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent_digest: Option<String>,
+    pub title: String,
+    /// The person whose deliberate confirmation keeps the plan idle.
+    pub principal: Principal,
+    /// Every key that may sign anything in this plan.
+    pub verifiers: Vec<Verifier>,
+    /// Response carriers. In this release every carrier is `simulated`.
+    pub channels: Vec<Channel>,
+    pub recipients: Vec<Recipient>,
+    /// Synthetic documents a simulated release may name. Never real content.
+    pub documents: Vec<Document>,
+    /// Rhai policy modules, pinned by the plan digest.
+    pub policies: Vec<Policy>,
+    pub nodes: Vec<Node>,
+    pub edges: Vec<Edge>,
+    /// The principal's signature over the plan digest. Without it the runtime pauses.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub authorization: Option<Authorization>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Principal {
+    pub label: String,
+    /// The verifier (role `principal`) whose key signs confirmations, cancellations and revisions.
+    pub verifier: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum Role {
+    Principal,
+    Friend,
+    Coordinator,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Verifier {
+    pub id: String,
+    pub label: String,
+    pub role: Role,
+    /// Always `ed25519`.
+    pub algorithm: String,
+    /// 32-byte public key, lowercase hex.
+    pub public_key: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum ChannelKind {
+    Email,
+    Sms,
+    Git,
+    Social,
+    Chain,
+}
+
+/// How a deliberate response proves itself on a channel.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum ResponseProof {
+    /// The reply carries the code derived from the fresh challenge statement.
+    Code,
+    /// The reply carries an Ed25519 signature by the principal over the challenge statement.
+    Signature,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Channel {
+    pub id: String,
+    pub label: String,
+    pub kind: ChannelKind,
+    pub proof: ResponseProof,
+    /// Always `simulated` in this release; real carriers are inert adapters.
+    pub carrier: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Recipient {
+    pub id: String,
+    pub label: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Document {
+    pub id: String,
+    pub label: String,
+    /// Must be `true`: the scaffold only ever releases synthetic documents.
+    pub synthetic: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Policy {
+    pub id: String,
+    /// Always `rhai`.
+    pub language: String,
+    /// Policy author's version label; the digest pins the exact source.
+    pub version: String,
+    pub source: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Authorization {
+    pub verifier: String,
+    /// The digest the signature covers (GF-CJ1 of the plan without `authorization` and `ui`).
+    pub digest: String,
+    /// Ed25519 over the statement `{"type":"gf.plan/v1","plan":id,"revision":n,"digest":d}`.
+    pub signature: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Ui {
+    pub x: i64,
+    pub y: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Node {
+    pub id: String,
+    pub label: String,
+    pub spec: NodeSpec,
+    /// Editor layout; excluded from the authorized digest.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ui: Option<Ui>,
+}
+
+/// A Rhai function the host calls, with the bounds it enforces on the answer.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct PolicyCall {
+    pub policy: String,
+    pub function: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Effect {
+    /// Release a synthetic document to recipients (simulated: written to a local outbox).
+    SimulatedRelease {
+        document: String,
+        recipients: Vec<String>,
+    },
+    /// Notify recipients (simulated: written to a local outbox).
+    SimulatedNotify {
+        recipients: Vec<String>,
+        message: String,
+    },
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Coordination {
+    /// Verifiers with role `coordinator`: independent simulated nodes.
+    pub coordinators: Vec<String>,
+    /// Matching `proceed` acknowledgments required.
+    pub threshold: u32,
+    /// How long one round waits for acknowledgments.
+    pub ack_window: String,
+    /// Rounds before the action pauses (a later round can recover from a partition).
+    pub rounds: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum NodeSpec {
+    /// Entry of every cycle. Cycle k is due at `first + k * every` (or at the first slot after the
+    /// previous cycle closed).
+    Schedule { every: String, first: String },
+    /// Issue a fresh challenge on the listed channels.
+    Challenge {
+        channels: Vec<String>,
+        purpose: String,
+    },
+    /// Wait for deliberate confirmation of `challenge`.
+    Window {
+        challenge: String,
+        duration: String,
+        /// Valid confirmations needed ("one is enough" = 1).
+        required_confirmations: u32,
+        /// Channels whose health must be verified for the whole window before silence counts as
+        /// an elapsed healthy observation.
+        min_healthy_channels: u32,
+    },
+    /// A Rhai policy chooses one of `routes`.
+    Branch {
+        call: PolicyCall,
+        routes: Vec<String>,
+    },
+    /// Escalate to registered friends and collect their signed attestations.
+    Attestation {
+        friends: Vec<String>,
+        /// Default grace period; `grace` may propose another within [min_grace, max_grace].
+        duration: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        grace: Option<PolicyCall>,
+        min_grace: String,
+        max_grace: String,
+        /// `contact` attestations that close the cycle as confirmed.
+        contact_threshold: u32,
+    },
+    /// k distinct friends attested `no_contact`.
+    Quorum {
+        attestation: String,
+        threshold: u32,
+        /// May raise (never lower) the threshold.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        raise: Option<PolicyCall>,
+    },
+    /// A pre-authorized simulated effect, behind coordination and a hold.
+    Action {
+        effect: Effect,
+        coordination: Coordination,
+        hold: String,
+    },
+    /// Stop the plan safely until a new authorized revision.
+    Pause { reason: String },
+    /// Close the cycle. `confirmed` resets the miss counter; `missed` increments it.
+    Complete { result: CycleResult },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum CycleResult {
+    Confirmed,
+    Missed,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Edge {
+    pub from: String,
+    pub to: String,
+    /// The outcome of `from` that takes this edge.
+    pub on: String,
+}
+
+/// The node kinds, in palette order: the one list the editor, validator and docs derive from.
+pub const NODE_KINDS: &[NodeKindInfo] = &[
+    NodeKindInfo { kind: "schedule", outcomes: &["due"], terminal: false, summary: "Opens every cycle on the recurrence it declares." },
+    NodeKindInfo { kind: "challenge", outcomes: &["issued", "unknown"], terminal: false, summary: "Issues a fresh, cycle-bound challenge on the chosen channels." },
+    NodeKindInfo { kind: "window", outcomes: &["confirmed", "elapsed", "unknown"], terminal: false, summary: "Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window." },
+    NodeKindInfo { kind: "branch", outcomes: &["unknown"], terminal: false, summary: "A Rhai policy picks one declared route; any failure is unknown." },
+    NodeKindInfo { kind: "attestation", outcomes: &["contact", "collected", "unknown"], terminal: false, summary: "Escalates to registered friends and collects signed attestations." },
+    NodeKindInfo { kind: "quorum", outcomes: &["met", "unmet", "unknown"], terminal: false, summary: "Counts distinct friends attesting no contact against the threshold." },
+    NodeKindInfo { kind: "action", outcomes: &[], terminal: true, summary: "A pre-authorized simulated effect behind coordination and a hold." },
+    NodeKindInfo { kind: "pause", outcomes: &[], terminal: true, summary: "Stops safely until the principal authorizes a new revision." },
+    NodeKindInfo { kind: "complete", outcomes: &[], terminal: true, summary: "Closes the cycle as confirmed or missed." },
+];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct NodeKindInfo {
+    pub kind: &'static str,
+    /// Fixed outcomes (a branch adds its declared routes).
+    pub outcomes: &'static [&'static str],
+    pub terminal: bool,
+    pub summary: &'static str,
+}
+
+impl NodeSpec {
+    pub fn kind(&self) -> &'static str {
+        match self {
+            NodeSpec::Schedule { .. } => "schedule",
+            NodeSpec::Challenge { .. } => "challenge",
+            NodeSpec::Window { .. } => "window",
+            NodeSpec::Branch { .. } => "branch",
+            NodeSpec::Attestation { .. } => "attestation",
+            NodeSpec::Quorum { .. } => "quorum",
+            NodeSpec::Action { .. } => "action",
+            NodeSpec::Pause { .. } => "pause",
+            NodeSpec::Complete { .. } => "complete",
+        }
+    }
+
+    pub fn info(&self) -> &'static NodeKindInfo {
+        let k = self.kind();
+        NODE_KINDS
+            .iter()
+            .find(|i| i.kind == k)
+            .expect("every kind is listed")
+    }
+
+    /// Every outcome this node can produce.
+    pub fn outcomes(&self) -> Vec<String> {
+        let mut v: Vec<String> = self.info().outcomes.iter().map(|s| s.to_string()).collect();
+        if let NodeSpec::Branch { routes, .. } = self {
+            v.extend(routes.iter().cloned());
+        }
+        v
+    }
+}
+
+impl Plan {
+    pub fn node(&self, id: &str) -> Option<&Node> {
+        self.nodes.iter().find(|n| n.id == id)
+    }
+    pub fn verifier(&self, id: &str) -> Option<&Verifier> {
+        self.verifiers.iter().find(|v| v.id == id)
+    }
+    pub fn channel(&self, id: &str) -> Option<&Channel> {
+        self.channels.iter().find(|c| c.id == id)
+    }
+    pub fn policy(&self, id: &str) -> Option<&Policy> {
+        self.policies.iter().find(|p| p.id == id)
+    }
+    /// The edge taken from `node` on `outcome`.
+    pub fn edge(&self, node: &str, outcome: &str) -> Option<&Edge> {
+        self.edges
+            .iter()
+            .find(|e| e.from == node && e.on == outcome)
+    }
+    pub fn schedule(&self) -> Option<&Node> {
+        self.nodes
+            .iter()
+            .find(|n| matches!(n.spec, NodeSpec::Schedule { .. }))
+    }
+}

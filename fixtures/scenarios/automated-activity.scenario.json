@@ -1,0 +1,78 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "automated-activity",
+  "title": "Activity is not confirmation",
+  "summary": "Commits, a scheduled post and a mail scanner fetching the challenge link all happen during the window. None of it confirms; the friends never reach a quorum, so the plan pauses.",
+  "plan": "journalist",
+  "until": "12d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.git",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "1d",
+      "do": "activity",
+      "source": "git_commit"
+    },
+    {
+      "cycle": 0,
+      "after": "2d",
+      "do": "activity",
+      "source": "scheduled_social_post"
+    },
+    {
+      "cycle": 0,
+      "after": "3h",
+      "do": "link_fetch",
+      "channel": "ch.email"
+    },
+    {
+      "cycle": 0,
+      "after": "4d",
+      "do": "activity",
+      "source": "chain_transaction"
+    }
+  ],
+  "expect": {
+    "state": "paused",
+    "cycles": [
+      "paused"
+    ],
+    "intents": {
+      "simulated_release": 0
+    },
+    "rules": [
+      "evidence.ignored.activity_is_not_confirmation",
+      "evidence.rejected.automated_link_fetch",
+      "quorum.unmet"
+    ],
+    "absent_rules": [
+      "window.confirmed"
+    ]
+  }
+}
