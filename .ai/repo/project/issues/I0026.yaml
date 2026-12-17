@@ -1,0 +1,23 @@
+id: I0026
+milestone: M005
+title: "The detector catalogue as AlgoGlyph tiles with counts, rings and filters"
+slug: detector-catalog-index
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "The detection family page shows every detector as a tile with its group, status ring and a live preview, filterable by group, with counts in the sidebar."
+why: "Owner order 2026-12-18 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): 'dotahni katalog detektoru, kazdy musi mit detailni page s grafem, lean, popisem, integraci'."
+scope:
+  - "site/templates/gf/"
+depends_on: [I0019, I0024]
+acceptance_criteria:
+  - "Counts and rings are derived from the registry"
+  - "A filter state lives in the URL"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

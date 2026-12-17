@@ -1,0 +1,23 @@
+id: I0027
+milestone: M005
+title: "A gate refuses a detector page without its four sections"
+slug: detector-page-gate
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "A project rule and a build check refuse a detector that lacks a graph, a Lean section (or a stated gap), a description or an integration section."
+why: "Owner order 2026-12-18 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): 'dotahni katalog detektoru, kazdy musi mit detailni page s grafem, lean, popisem, integraci'."
+scope:
+  - ".ai/repo/rules/project/"
+  - "xtask/src/"
+depends_on: [I0023, I0024, I0025]
+acceptance_criteria:
+  - "A negative fixture proves each refusal"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

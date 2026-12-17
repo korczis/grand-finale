@@ -1,0 +1,24 @@
+id: I0024
+milestone: M005
+title: "Each detector has a live graph: its pipeline and its demo scenario in the engine"
+slug: detector-live-graph
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "The detector page draws its pipeline as an interactive graph and runs its demo scenario in gf-wasm on Run, highlighting the trace events of the detector's engine rules (simulated_by)."
+why: "Owner order 2026-12-18 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): 'dotahni katalog detektoru, kazdy musi mit detailni page s grafem, lean, popisem, integraci'."
+scope:
+  - "site/templates/gf/"
+  - "site/static/js/"
+depends_on: [I0020]
+acceptance_criteria:
+  - "Run plays the demo scenario in the browser and the digest matches the CLI"
+  - "The events of the detector engine rules are marked in the graph"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
