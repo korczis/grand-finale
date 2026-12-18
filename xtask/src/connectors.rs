@@ -1959,6 +1959,10 @@ mod tests {
                 let t = if lang == "cs" { &mut c.cs } else { &mut c.en };
                 t.title = format!("Probe {id} {lang}");
                 t.description = format!("{id} ({lang}): a synthetic probe added by data alone to prove the atlas is generic.");
+                // Its limits are its own, as for every connector (I0174).
+                t.threats = format!("What can go wrong with {id} ({lang}).");
+                t.failure = format!("What happens when {id} fails ({lang}).");
+                t.not_built = format!("What {id} does not do yet ({lang}).");
             }
         }
         reg.connectors.push(det);
@@ -2155,6 +2159,21 @@ mod tests {
         assert!(all.contains("never released publicly"), "{all}");
         assert!(all.contains("is 'critical'"), "{all}");
         assert!(all.contains("nothing the engine has"), "{all}");
+    }
+
+    /// A connector on the page of an audience whose situation never uses its group is refused
+    /// (I0149): journalists once listed the handover of SSH keys.
+    #[test]
+    fn a_connector_outside_an_audiences_groups_is_refused() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let of = |id: &str| reg.connectors.iter().position(|c| c.id == id).unwrap();
+        let keys = of("ssh-key-handover");
+        reg.connectors[keys].audiences.push("journalists".into());
+        let mut c = ctx(&reg);
+        check(&mut c);
+        let all = c.problems.join("\n");
+        let want = "ssh-key-handover: audience 'journalists' uses no 'secrets' connectors";
+        assert!(all.contains(want), "{all}");
     }
 
     /// A page that leaves a question open is refused, whichever text or list is missing (I0174).
