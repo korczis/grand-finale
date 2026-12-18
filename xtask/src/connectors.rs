@@ -1690,8 +1690,8 @@ pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<
 }
 
 /// Writes one card: language, slug, kicker, title, description and an optional portrait.
-pub type CardWriter<'a> = dyn FnMut(&str, &str, &str, &str, &str, Option<&crate::portrait::Persona>) -> Result<(), String>
-    + 'a;
+pub type CardWriter<'a> =
+    dyn FnMut(&str, &str, &str, &str, &str, &[&str]) -> Result<(), String> + 'a;
 
 /// Social cards for the atlas pages.
 pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), String> {
@@ -1704,7 +1704,7 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
             super::SITE_NAME,
             &k(key),
             &k(&format!("{key}_desc")),
-            None,
+            &[],
         )?;
     }
     let idx = proven_index(reg);
@@ -1721,7 +1721,7 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
             &kicker,
             &c.get(lang).title,
             &c.get(lang).description,
-            None,
+            &c.audiences.iter().map(String::as_str).collect::<Vec<_>>(),
         )?;
     }
     for f in facets(reg) {
@@ -1732,10 +1732,17 @@ pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), S
         );
         let (title, desc) = hub_head(reg, lang, f.family, f.name);
         let name = format!("facet-{}-{}", f.family, f.name);
-        write(lang, &name, &kicker, &title, &desc, None)?;
+        write(lang, &name, &kicker, &title, &desc, &[])?;
         for (v, cs) in f.present() {
             let (title, desc) = value_head(reg, lang, f.family, f.name, v, cs.len());
-            write(lang, &format!("{name}-{v}"), &kicker, &title, &desc, None)?;
+            // The people a value page is for: the audiences of the connectors that have it.
+            let who: Vec<&str> = reg
+                .audiences
+                .iter()
+                .map(|a| a.id.as_str())
+                .filter(|a| cs.iter().any(|c| c.audiences.iter().any(|x| x == a)))
+                .collect();
+            write(lang, &format!("{name}-{v}"), &kicker, &title, &desc, &who)?;
         }
     }
     Ok(())

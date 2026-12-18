@@ -942,19 +942,24 @@ impl Page {
             .map(|(l, p)| json!({"label": l, "path": p}))
             .collect();
         extra.insert("crumbs".into(), json!(crumbs));
+        // Every page names its own card (`social`); the home card stands in only for a page that
+        // forgot, and tests/e2e/social.spec.mjs refuses two pages sharing one.
         let (card, card_alt) = self.social.clone().unwrap_or_else(|| {
             (
-                format!("social/{}/home.png", self.lang),
-                reg.ui(&self.lang, "og_alt"),
+                format!("social/{}/page-home.png", self.lang),
+                self.title.clone(),
             )
         });
         extra.insert("og_image".into(), json!(card));
-        // The card's alt text names what the card shows and what the page says, derived from
+        // The card's alt text names the card, the people on it and what the page says, derived from
         // the page's own unique description, so no two pages share it and a short section title
         // ("Otázky") still reads as a sentence to a screen reader.
         extra.insert(
             "og_alt".into(),
-            json!(card_alt_text(&card_alt, &self.description)),
+            json!(card_alt_text(
+                &format!("{card_alt} – {}", reg.ui(&self.lang, "og_alt")),
+                &self.description
+            )),
         );
         let mut fm = Map::new();
         fm.insert("title".into(), json!(self.title));
@@ -1362,7 +1367,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             template: "gf/home.html",
             weight: None,
             crumbs: vec![],
-            social: social("page", "home", lang, ui("og_alt")),
+            social: social("page", "home", lang, reg.site.home.get(lang).h1.clone()),
             extra,
             body: String::new(),
         });
@@ -2924,13 +2929,25 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
 }
 
 /// Social cards (SVG, 1200x630) for every page, written into site/static/social/ (ignored);
-/// scripts/site-build.mjs rasterizes them to PNG.
+/// scripts/site-build.mjs rasterizes them to PNG. Every card shows the people its page is for,
+/// derived from the registry, never chosen per card: an audience's own person; the audiences a
+/// lesson names; the audiences that cite a use case, rule, feature or connector, or share a rule
+/// with an architecture page. A page that concerns everyone (the home page, a section) shows a
+/// group of three, rotated through the audiences so neighbouring cards differ.
 pub fn cards(root: &Path) -> Result<usize, String> {
     let reg = Registry::load(root)?;
     // The outcome on each simulation card is what the engine returns for its scenario.
     let mut sims = BTreeMap::new();
     for u in &reg.use_cases {
         sims.insert(u.scenario.clone(), simulate(root, &u.scenario)?);
+    }
+    let people: Vec<(String, crate::portrait::Persona)> = reg
+        .audiences
+        .iter()
+        .map(|a| Ok((a.id.clone(), crate::portrait::persona(&a.motif)?)))
+        .collect::<Result<_, String>>()?;
+    if people.is_empty() {
+        return Err("registry/audiences.toml: no audience, so no card can show anyone".into());
     }
     let mut n = 0;
     let dir = root.join("site/static/social");
@@ -2939,22 +2956,43 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                      kicker: &str,
                      title: &str,
                      sub: &str,
-                     person: Option<&crate::portrait::Persona>|
+                     who: &[&str]|
      -> Result<(), String> {
+        let mut shown: Vec<&crate::portrait::Persona> = Vec::new();
+        for id in who {
+            let Some((_, p)) = people.iter().find(|(a, _)| a == id) else {
+                return Err(format!("card {lang}/{name}: unknown audience '{id}'"));
+            };
+            if shown.len() < 3 {
+                shown.push(p);
+            }
+        }
+        if shown.is_empty() {
+            shown = (0..3.min(people.len()))
+                .map(|i| &people[(n / 2 + i) % people.len()].1)
+                .collect();
+        }
         let d = dir.join(lang);
         std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
         std::fs::write(
             d.join(format!("{name}.svg")),
-            svg::card_with(kicker, title, sub, lang, person),
+            svg::card_with(kicker, title, sub, lang, &shown),
         )
         .map_err(|e| e.to_string())?;
         n += 1;
         Ok(())
     };
+    let cites = |pick: &dyn Fn(&Audience) -> bool| -> Vec<&str> {
+        reg.audiences
+            .iter()
+            .filter(|a| pick(a))
+            .map(|a| a.id.as_str())
+            .collect()
+    };
     for lang in LANGS {
         let sec = reg.site.sections.get(lang);
         let h = reg.site.home.get(lang);
-        write(lang, "page-home", SITE_NAME, &h.h1, &h.lead, None)?;
+        write(lang, "page-home", SITE_NAME, &h.h1, &h.lead, &[])?;
         let how = reg.site.how.get(lang);
         write(
             lang,
@@ -2962,7 +3000,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             SITE_NAME,
             &how.title,
             &how.description,
-            None,
+            &[],
         )?;
         for key in [
             "audiences",
@@ -2976,17 +3014,18 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
-            write(lang, &format!("page-{key}"), SITE_NAME, &t, &d, None)?;
+            write(lang, &format!("page-{key}"), SITE_NAME, &t, &d, &[])?;
         }
         let k = |key: &str| sec.get(key).cloned().unwrap_or_default();
         for lesson in &reg.academy.lesson {
+            let who: Vec<&str> = lesson.audiences.iter().map(String::as_str).collect();
             write(
                 lang,
                 &format!("lesson-{}", lesson.id),
                 &k("academy"),
                 &lesson.get(lang).title,
                 &lesson.get(lang).description,
-                None,
+                &who,
             )?;
         }
         for a in &reg.audiences {
@@ -2996,19 +3035,19 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("audiences"),
                 &a.get(lang).title,
                 &a.get(lang).description,
-                Some(&crate::portrait::persona(&a.motif)?),
+                &[a.id.as_str()],
             )?;
         }
-        // A use case and its simulation each get their own card with the person of the first
-        // audience that lives it (the same portrait as that audience's card), so every story
-        // preview shows a person, not only text. The simulation card names its outcome.
+        // A use case and its simulation each get their own card with the people whose
+        // story it is (the same portraits as their audience cards), so every story preview shows
+        // people, not only text. The simulation card names its outcome.
         for u in &reg.use_cases {
-            let who = reg
-                .audiences
-                .iter()
-                .find(|a| a.use_case == u.id || a.also.contains(&u.id))
-                .map(|a| crate::portrait::persona(&a.motif))
-                .transpose()?;
+            let mut who = cites(&|a| a.use_case == u.id);
+            who.extend(cites(&|a| {
+                a.use_case != u.id
+                    && (a.also.contains(&u.id)
+                        || a.rules.iter().filter(|r| u.rules.contains(r)).count() >= 2)
+            }));
             let t = u.get(lang);
             write(
                 lang,
@@ -3016,7 +3055,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("use_cases"),
                 &t.title,
                 &t.description,
-                who.as_ref(),
+                &who,
             )?;
             let state = sims
                 .get(&u.scenario)
@@ -3032,7 +3071,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 ),
                 &t.title,
                 &reg.ui(lang, "sim_card_sub"),
-                who.as_ref(),
+                &who,
             )?;
         }
         for f in &reg.features {
@@ -3047,7 +3086,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &kicker,
                 &f.get(lang).title,
                 &f.get(lang).description,
-                None,
+                &cites(&|a| a.features.contains(&f.id)),
             )?;
         }
         for r in &reg.rules {
@@ -3057,17 +3096,18 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("rules"),
                 &r.get(lang).title,
                 &r.get(lang).description,
-                None,
+                &cites(&|a| a.rules.contains(&r.id)),
             )?;
         }
         for a in &reg.arch {
+            let (rules, _) = arch_relations(&reg, a);
             write(
                 lang,
                 &format!("architecture-{}", a.id),
                 &k("architecture"),
                 &a.get(lang).title,
                 &a.get(lang).description,
-                None,
+                &cites(&|x| x.rules.iter().any(|r| rules.contains(r))),
             )?;
         }
         connectors::cards(&reg, lang, &mut write)?;
