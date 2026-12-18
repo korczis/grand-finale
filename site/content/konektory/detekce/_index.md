@@ -14,7 +14,9 @@ nav_name = "Vstupní konektory"
 og_alt = "Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je…"
 og_image = "social/cs/page-connectors_detection.png"
 path = "konektory/detekce/"
+readers = ["everyone"]
 title_tag = "Konektory detekce · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -106,13 +108,13 @@ path = "konektory/detekce/stav/navrzeno/"
 value = "proposed"
 
 [[extra.facets.values]]
-count = 1
+count = 4
 label = "popsáno"
 path = "konektory/detekce/stav/popsano/"
 value = "documented"
 
 [[extra.facets.values]]
-count = 10
+count = 7
 label = "simulováno"
 path = "konektory/detekce/stav/simulovano/"
 value = "simulated"
@@ -531,8 +533,8 @@ role = "evidence"
 role_label = "vnější důkaz"
 sensitivity = "low"
 sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Pravidelný heartbeat"
 use_case_titles = ["Aktivita není potvrzení", "Běžné potvrzení: odpovíš a nic se neděje"]
 use_cases = ["activity-not-proof", "regular-check-in"]
@@ -646,8 +648,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nouzový kontakt z rodiny"
 use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["friend-confirmation", "cautious-policy"]
@@ -669,8 +671,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nezávislý svědek"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "cautious-policy"]

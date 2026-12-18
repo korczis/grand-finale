@@ -22,9 +22,11 @@ og_image = "social/en/rule-safe-path-to-action.png"
 path = "en/rules/safe-path-to-an-effect/"
 proposed = false
 questions = []
+readers = ["digital-legacy", "self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A safe path to an effect · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."

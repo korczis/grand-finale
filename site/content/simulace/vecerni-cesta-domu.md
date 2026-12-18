@@ -17,8 +17,10 @@ lang = "cs"
 og_alt = "Večerní cesta domů: jedno upozornění a nic víc – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek…"
 og_image = "social/cs/simulation-evening-walk.png"
 path = "simulace/vecerni-cesta-domu/"
+readers = ["walking-home"]
 timeline_alt = "Časová osa (odvozená ze simulace): Večerní cesta domů: jedno upozornění a nic víc"
 title_tag = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Domů"

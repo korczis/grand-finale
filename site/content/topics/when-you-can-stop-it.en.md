@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 32
+count = 34
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -17,7 +17,9 @@ lead = "Before the plan does anything, a hold runs. Until it ends, you stop ever
 og_alt = "When you can stop it – A Grand Finale card illustrating the made-up people the page is for: The hold, a signed stand-down and a late reply: until when the last word is yours."
 og_image = "social/en/topic-stopping.png"
 path = "en/topics/when-you-can-stop-it/"
+readers = ["everyone"]
 title_tag = "When you can stop it · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "cancelled"
@@ -135,14 +137,14 @@ id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/early-stand-down.en.json"
-start = 21
+start = 6
 title = "You send the stand-down early, then again in time"
 
 [extra.cases.decided]
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -150,8 +152,8 @@ intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "You stand down: nothing happens"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+24d12h"
@@ -164,8 +166,13 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [extra.cases.story]
@@ -260,6 +267,11 @@ description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
 
+[[extra.groups.items]]
+description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/planned-absence/"
+title = "Simulation: A planned absence: a stand-down ahead is not enough"
+
 [[extra.groups]]
 at = "en/features/"
 title = "Features"
@@ -302,22 +314,22 @@ at = "en/connectors/"
 title = "Connectors"
 
 [[extra.groups.items]]
-description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+description = "Simulated. The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 path = "en/connectors/detection/sms-check-in/"
 title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
-description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+description = "Documented. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 path = "en/connectors/release/encrypted-archive/"
 title = "An encrypted evidence archive for an editor or a lawyer"
 
 [[extra.groups.items]]
-description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
+description = "Proposed. The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
 path = "en/connectors/release/public-document-release/"
 title = "Releasing a prepared statement or document to the public"
 
 [[extra.groups.items]]
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+description = "Proposed. A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 path = "en/connectors/release/cryptographic-key-handover/"
 title = "Handing over PGP and cryptographic keys to a successor"
 
@@ -396,6 +408,15 @@ title = "The hold is running: the last moment to stop everything"
 description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
+
+[[extra.groups]]
+at = "en/faq/"
+title = "FAQ"
+
+[[extra.groups.items]]
+description = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."

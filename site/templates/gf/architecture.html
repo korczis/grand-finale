@@ -28,7 +28,7 @@
   <ul class="divide-y divide-default rounded-base border border-default">
     {%- for e in g.edges %}
     <li class="px-4 py-1" data-edge="{{ e.id }}">
-      <div class="flex flex-wrap items-center gap-x-2"><a class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline" href="#part-{{ e.from }}">{{ e.from_label }}</a><span class="text-body" aria-hidden="true">→</span><a class="inline-flex min-h-11 items-center font-medium text-fg-brand underline hover:no-underline" href="#part-{{ e.to }}">{{ e.to_label }}</a></div>
+      <div class="flex flex-wrap items-center gap-x-2"><a class="inline-flex min-h-11 min-w-11 items-center font-medium text-fg-brand underline hover:no-underline" href="#part-{{ e.from }}">{{ e.from_label }}</a><span class="text-body" aria-hidden="true">→</span><a class="inline-flex min-h-11 min-w-11 items-center font-medium text-fg-brand underline hover:no-underline" href="#part-{{ e.to }}">{{ e.to_label }}</a></div>
       <p class="pb-2 text-base sm:text-sm text-body">{{ e.outcome }}</p>
     </li>
     {%- endfor %}

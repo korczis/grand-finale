@@ -28,7 +28,9 @@ limit = "No tool can hand anything over, sign, send or give out a key. They only
 og_alt = "API and tools for AI assistants – A Grand Finale card illustrating the made-up people the page is for: All public data of the site as JSON, tools for a browser or an assistant, and a place to try…"
 og_image = "social/en/page-api.png"
 path = "en/api/"
+readers = ["self-hosters", "maintainers-founders"]
 title_tag = "API and tools for AI assistants · Grand Finale"
+view = "developer"
 
 [[extra.crumbs]]
 label = "Home"
@@ -189,7 +191,7 @@ path = "en/simulate/"
 title = "Simulation"
 
 [[extra.more]]
-description = "The rules nobody can bypass: what starts them, who may step in, by when, what follows, and how each one is proven."
+description = "The rules the engine enforces in the simulation: what starts them, who may step in, by when, what follows, and which tests show it."
 path = "en/rules/"
 title = "Rules"
 

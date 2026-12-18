@@ -22,9 +22,11 @@ og_image = "social/en/rule-evidence-binding.png"
 path = "en/rules/evidence-binding/"
 proposed = false
 questions = []
+readers = ["whistleblowers", "human-rights-defenders", "solo-travellers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Evidence is bound to plan, cycle, purpose and challenge"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

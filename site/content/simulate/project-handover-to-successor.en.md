@@ -17,8 +17,10 @@ lang = "en"
 og_alt = "Handing a project to a named successor – A Grand Finale card illustrating the made-up people the page is for: Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command…"
 og_image = "social/en/simulation-maintainer-handover.png"
 path = "en/simulate/project-handover-to-successor/"
+readers = ["maintainers-founders"]
 timeline_alt = "Timeline (derived from the simulation): Handing a project to a named successor"
 title_tag = "Simulation: Handing a project to a named successor · Grand Finale"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Home"
@@ -840,7 +842,7 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [extra.story]
-outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule."
+outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. This plan does not hand over the source archive."
 situation = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
 
 [extra.story.audience]

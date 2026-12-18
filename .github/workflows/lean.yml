@@ -1,12 +1,11 @@
 # The formal model: build the Lean 4 proofs of INV-001 to INV-015, audit their axioms and validate
 # formal/invariants.toml. The Lean toolchain comes from formal/GrandFinale/lean-toolchain (elan
-# reads it), so CI and local builds use one pin. Runs only when formal/ or this file changes.
+# reads it), so CI and local builds use one pin. A pull request runs it only when formal/ or this
+# file changes; on main the Pages workflow calls it before every deploy (I0059).
 name: lean
 
 on:
-  push:
-    branches: [main]
-    paths: ['formal/**', '.github/workflows/lean.yml']
+  workflow_call:
   pull_request:
     paths: ['formal/**', '.github/workflows/lean.yml']
   workflow_dispatch:

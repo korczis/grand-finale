@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Kontinuita a provoz · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdo převezme provoz, kdo dostane upozornění a co se bez tebe znovu rozběhne…"
 og_image = "social/cs/facet-release-group-continuity.png"
 path = "konektory/predani/skupina/kontinuita-a-provoz/"
+readers = ["everyone"]
 title_tag = "Skupina: Kontinuita a provoz · Konektory předání · Grand Finale"
 value = "continuity"
 value_label = "Kontinuita a provoz"
 value_text = "Kdo převezme provoz, kdo dostane upozornění a co se bez tebe znovu rozběhne."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"
@@ -65,9 +67,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 2
-label = "simulováno"
-path = "konektory/predani/stav/simulovano/"
-value = "simulated"
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -215,8 +217,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Upozornění týmu"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
@@ -275,8 +277,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Balíček pro více příjemců"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"

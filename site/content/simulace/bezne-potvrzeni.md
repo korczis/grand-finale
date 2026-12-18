@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Běžné potvrzení: odpovíš a nic se neděje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „čeká“. Stejný…"
 og_image = "social/cs/simulation-regular-check-in.png"
 path = "simulace/bezne-potvrzeni/"
+readers = ["living-alone"]
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
 title_tag = "Simulace: Běžné potvrzení: odpovíš a nic se neděje · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

@@ -248,7 +248,7 @@ configure = [
   "U velkých sbírek zvol předání přístupem k úložišti s omezenou platností.",
   "Jednou za čas výběr aktualizuj; plán předá poslední verzi, kterou jsi schválil.",
 ]
-failure = "Když se předání nepovede, hostitel to zapíše a výběr dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
+failure = "Když se předání nepovede, hostitel to zapíše a výběr dál čeká; nikomu jinému se nepředá. Když se spojení přeruší a obnoví, výběr se nepředá dvakrát."
 timing = "Po předání mají příjemci svou kopii natrvalo. Když jde o přístup s omezenou platností, musí si soubory stáhnout, dokud platí. Hostitel účinek zapíše a znovu ho nespustí."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisky předaných souborů a čas. Fotky ani videa v deníku nejsou."
 interacts = "K předání se hodí krátké oznámení e-mailem nebo SMS. Velké sbírky lépe předá delegace cloudového disku nebo přístup k objektovému úložišti. Hlasový nebo obrazový vzkaz je osobní nahrávka."
@@ -292,7 +292,7 @@ configure = [
   "For large collections, choose delivery through storage access with a limited lifetime.",
   "Update the selection now and then; the plan hands over the latest version you approved.",
 ]
-failure = "When a delivery fails, the host records it and the selection keeps waiting; it is never handed to anyone else. After a network outage heals, the effect runs at most once."
+failure = "When a delivery fails, the host records it and the selection keeps waiting; it is never handed to anyone else. When the connection drops and comes back, the selection is not handed over twice."
 timing = "Once delivered, the recipients keep their copy for good. When it is time-limited access, they need to download the files while it lasts. The host records the effect and never runs it again."
 retention = "The effect log keeps the effect's id, the recipients, the fingerprints of the delivered files and the time. No photos or videos are in the log."
 interacts = "A short email or SMS notice suits the delivery. Large collections are better handed over by cloud drive delegation or object storage access. A voice or video message is a personal recording."

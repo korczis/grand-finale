@@ -21,9 +21,11 @@ og_alt = "Unknown is not silence – A Grand Finale card illustrating the made-u
 og_image = "social/en/rule-unknown-is-not-silence.png"
 path = "en/rules/unknown-is-not-silence/"
 proposed = false
+readers = ["away-for-a-while", "journalists", "conflict-zones", "living-alone", "walking-home"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Unknown is not silence · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -194,7 +196,7 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "Verified silence: channels healthy all window"
-n = 8
+n = 9
 offset = "+21d"
 
 [[extra.applied]]
@@ -416,10 +418,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 684
+line = 685
 name = "settled"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L684"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L685"
 
 [extra.enforced.test]
 line = 112

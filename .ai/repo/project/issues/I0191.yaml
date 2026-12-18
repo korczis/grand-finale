@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:54:59Z
+started_at: 2026-12-18T15:54:51Z
+started_event: sha256:c0ea833d63b6f5efe4ec5722056649cb371cb20a27180c21cf5f622eb6e62eb7
+verified_at: 2026-12-18T15:54:54Z
+verified_event: sha256:e1f9278b8a0d8b21857f81b91c0e07e23b7d055fd75ec4b65556ff4f2268ce17
+completed_at: 2026-12-18T15:54:59Z
+completed_event: sha256:ca62eb2a3f94d01e7c5d7d605aea645a3e94eaad2f5d1cfcf56292e0b480abcb
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: editor.spec.mjs:490 steps are added and removed, the validator judges each and undo brings the signed plan bac"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:54:57Z

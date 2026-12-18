@@ -21,8 +21,10 @@ og_alt = "A journalist in the field: a gateway outage is not silence – A Grand
 og_image = "social/en/audience-journalists.png"
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
+readers = ["journalists"]
 steps = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses, the friends are not asked and nothing is handed over."]
 title_tag = "A journalist in the field: a gateway outage is not silence"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -131,7 +133,7 @@ title = "PGP-signed challenge"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
 [[extra.connectors_detection]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -147,7 +149,7 @@ title = "Check-in window observer"
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.connectors_detection]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -189,8 +191,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 
@@ -227,8 +229,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "critical"
 sensitivity_label = "critical sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Encrypted archive"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
 visibility = "recipients"
@@ -267,8 +269,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Email message"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -287,8 +289,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Messenger notice"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -307,15 +309,15 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Team notification"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
+description = "A prepared page or small site, such as a memorial or a statement, goes live only after the plan's strict conditions. Once out, you cannot take it back."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -335,7 +337,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
-description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
+description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -415,7 +417,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
+description = "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -522,6 +524,12 @@ title = "Regular check-ins"
 path = "en/features/evidence-verification/"
 text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
+
+[extra.opens]
+label = "Flow"
+path = "en/use-cases/contact-outage/?view=flow"
+title = "Contact outage: unknown, not escalation"
+view = "flow"
 
 [[extra.related_audiences]]
 description = "Shares: Activity is not confirmation · Contact outage: unknown, not escalation · Neither activity nor a link fetch is a confirmation · Evidence verification · Regular check-ins"

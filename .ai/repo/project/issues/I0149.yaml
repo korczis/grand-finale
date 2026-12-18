@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the merged commit and the production walk with GF_LIVE=1"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:53:35Z
+started_at: 2026-12-18T15:53:28Z
+started_event: sha256:57dda8e1b2b993eced86722d704faa7d8af22b9f85203c39bb43e27409a09b07
+verified_at: 2026-12-18T15:53:30Z
+verified_event: sha256:92d7d19c7c5606d4f94feb45e2917f7958d0dcd9b5130da3d81278861acdb3aa
+completed_at: 2026-12-18T15:53:35Z
+completed_event: sha256:a59110bce591615fc039be5a488331e90793ed9cafd3ac811829214c35b1cee4
+evidence:
+  - covers: "the merged commit and the production walk with GF_LIVE=1"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: journeys.spec.mjs:28 journey 3: home → journalists → evidence transfer → detection → release rule → workflow st. refusal planted by hand: journalists added to ssh-key-handover: 'uses no secrets connectors (its connector_groups)', exit 1"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:53:33Z

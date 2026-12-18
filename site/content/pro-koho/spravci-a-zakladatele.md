@@ -21,8 +21,10 @@ og_alt = "Projekt, který nezůstane bez správce – Karta Grand Finale s ilust
 og_image = "social/cs/audience-maintainers-founders.png"
 path = "pro-koho/spravci-a-zakladatele/"
 portrait = "img/persona-maintainers-founders.webp"
+readers = ["maintainers-founders"]
 steps = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když do 7 dnů neodpoví a aspoň dvě ze tří cest k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity. Na odpověď mají 3 dny.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
 title_tag = "Projekt, který nezůstane bez správce · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -124,8 +126,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Archiv zdrojového kódu"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
@@ -233,6 +235,12 @@ title = "Samostatné podmínky každého účinku"
 path = "funkce/samohostovani/"
 text = "Žádný síťový provoz mezi servery."
 title = "Nezávislé servery, které si provozuješ sám"
+
+[extra.opens]
+label = "Pro vývojáře"
+path = "scenare/predani-projektu-nastupci/?view=developer"
+title = "Předání projektu jmenovanému nástupci"
+view = "developer"
 
 [[extra.related_audiences]]
 description = "Sdílí: Podvržená a znovu použitá odpověď · Ochranná lhůta a odvolání · Běží jen autorizovaná revize plánu · Samostatné podmínky každého účinku"

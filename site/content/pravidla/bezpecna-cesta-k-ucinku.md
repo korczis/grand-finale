@@ -22,9 +22,11 @@ og_image = "social/cs/rule-safe-path-to-action.png"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 proposed = false
 questions = []
+readers = ["digital-legacy", "self-hosters"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Bezpečná cesta k účinku · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."

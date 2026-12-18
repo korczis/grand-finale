@@ -17,7 +17,9 @@ lead = "Plán běží na několika serverech a účinek chce podpis většiny. O
 og_alt = "Servery se musí shodnout – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Proč jeden server sám nerozhodne, co se stane při výpadku a jak se plán po spojení vrátí."
 og_image = "social/cs/topic-server-agreement.png"
 path = "temata/shoda-serveru/"
+readers = ["everyone"]
 title_tag = "Servery se musí shodnout · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"
@@ -325,47 +327,47 @@ path = "konektory/predani/skupina/zpravy-a-upozorneni/"
 title = "Skupina: Zprávy a upozornění · Konektory předání"
 
 [[extra.groups.items]]
-description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+description = "Navrženo. Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
 path = "konektory/detekce/potvrzeni-pres-matrix/"
 title = "Potvrzení přes Matrix v šifrované místnosti"
 
 [[extra.groups.items]]
-description = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
+description = "Simulováno. Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
 path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
 title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
 
 [[extra.groups.items]]
-description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
+description = "Simulováno. Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
 title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
 
 [[extra.groups.items]]
-description = "Plán připraví a zahájí předání domény nebo správy DNS nástupci podle pravidel registrátora. Rozhoduje registrátor; nic se nepředává mimo jeho postup."
+description = "Navrženo. Plán připraví a zahájí předání domény nebo správy DNS nástupci podle pravidel registrátora. Rozhoduje registrátor; nic se nepředává mimo jeho postup."
 path = "konektory/predani/predani-domeny-a-dns/"
 title = "Předání domény a správy DNS nástupci podle registrátora"
 
 [[extra.groups.items]]
-description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
+description = "Popsáno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
 path = "konektory/predani/upozorneni-tymu/"
 title = "Upozornění týmu, když se člen přestane ozývat"
 
 [[extra.groups.items]]
-description = "Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
+description = "Navrženo. Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
 path = "konektory/predani/spusteni-schvaleneho-postupu/"
 title = "Spuštění předem schváleného automatického postupu"
 
 [[extra.groups.items]]
-description = "Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
+description = "Navrženo. Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
 path = "konektory/predani/spusteni-postupu-obnovy/"
 title = "Spuštění postupu obnovy, když správce chybí"
 
 [[extra.groups.items]]
-description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
+description = "Navrženo. Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
 path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
 title = "Časově omezené odkazy k souborům v úložišti typu S3"
 
 [[extra.groups.items]]
-description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
+description = "Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
 path = "konektory/predani/predani-api-tokenu/"
 title = "Přístup k API pro nástupce: nový token místo tvého"
 

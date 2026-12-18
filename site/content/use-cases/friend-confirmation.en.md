@@ -19,12 +19,14 @@ og_alt = "A friend's confirmation closes the cycle – A Grand Finale card illus
 og_image = "social/en/use-case-friend-confirmation.png"
 outcome = "The [cycle closes](/grand-finale/en/glossary/#complete) as confirmed; no [effect](/grand-finale/en/glossary/#action); the next challenge on [schedule](/grand-finale/en/glossary/#schedule)."
 path = "en/use-cases/friend-confirmation/"
+readers = ["family-friends", "living-alone"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/friend-confirmation/"
 situation = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
 table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule.", ["The cycle closes calmly"]], ["Exception", "Attestation for another plan revision", "Rejected", ["The system stops and waits for a person"]], ["Exception", "Attestation after the friends' window", "Not counted", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "not reached" and then "reached"', "Abstention and a flag, pause", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "reached" and then "not reached"', "The cycle is confirmed at once, the second signature changes nothing", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -66,8 +68,8 @@ title = "Trusted friend attestation"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
-coverage = "explains"
-coverage_label = "The run shows the same rule"
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 family = "detection"
 group = "people"
@@ -78,14 +80,14 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
 [[extra.connectors_release]]
-coverage = "explains"
-coverage_label = "The run shows the same rule"
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 family = "release"
 group = "continuity"
@@ -98,16 +100,16 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Team escalation"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-coverage = "explains"
-coverage_label = "The run shows the same rule"
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 family = "release"
 group = "messages"
@@ -120,8 +122,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Emergency escalation"
 use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"

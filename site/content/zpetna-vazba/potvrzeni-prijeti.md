@@ -24,8 +24,10 @@ og_alt = "Potvrzení přijetí: tvoje odpověď platí – Karta Grand Finale s 
 og_image = "social/cs/feedback-confirmation-receipt.png"
 path = "zpetna-vazba/potvrzeni-prijeti/"
 position = [2, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Potvrzení přijetí: tvoje odpověď platí · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

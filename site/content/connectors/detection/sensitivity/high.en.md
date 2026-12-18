@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Sensitivity: high sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A leak would hurt you or the people around you. So: encryption, the…"
 og_image = "social/en/facet-detection-sensitivity-high.png"
 path = "en/connectors/detection/sensitivity/high/"
+readers = ["everyone"]
 title_tag = "Sensitivity: high sensitivity · Detection connectors"
 value = "high"
 value_label = "high sensitivity"
 value_text = "A leak would hurt you or the people around you. So: encryption, the smallest possible circle and strict conditions."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -63,7 +65,13 @@ path = "en/connectors/detection/status/"
 title = "Status"
 
 [[extra.breakdown.values]]
-count = 4
+count = 2
+label = "documented"
+path = "en/connectors/detection/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 2
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"
@@ -155,8 +163,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
@@ -171,8 +179,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 

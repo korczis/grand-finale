@@ -21,9 +21,11 @@ og_alt = "Neither activity nor a link fetch is a confirmation – A Grand Finale
 og_image = "social/en/rule-activity-is-not-confirmation.png"
 path = "en/rules/activity-is-not-confirmation/"
 proposed = false
+readers = ["journalists", "researchers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Neither activity nor a link fetch is a confirmation"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -145,10 +147,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 720
+line = 721
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
 
 [extra.enforced.test]
 line = 60

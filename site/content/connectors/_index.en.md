@@ -12,7 +12,9 @@ lang = "en"
 og_alt = "Connectors – A Grand Finale card illustrating the made-up people the page is for: How Grand Finale learns you are still there, and how it then delivers what you prepared. Each connector with its…"
 og_image = "social/en/page-connectors.png"
 path = "en/connectors/"
+readers = ["everyone"]
 title_tag = "Connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"
@@ -51,7 +53,7 @@ path = "en/connectors/detection/group/observation/"
 
 [[extra.families]]
 count = 39
-description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover, a publication. Each effect under its own rule."
+description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover. Each says whether it is simulated or only described."
 family = "release"
 path = "en/connectors/release/"
 title = "Release connectors"

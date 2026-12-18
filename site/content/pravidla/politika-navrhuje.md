@@ -21,9 +21,11 @@ og_alt = "Politika navrhuje, hostitel rozhoduje – Karta Grand Finale s ilustra
 og_image = "social/cs/rule-policy-proposes-host-enforces.png"
 path = "pravidla/politika-navrhuje/"
 proposed = false
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Politika navrhuje, hostitel rozhoduje · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
@@ -260,17 +262,17 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Pravidlo vybralo další krok"
-n = 9
-offset = "+21d"
-
-[[extra.applied.steps]]
-label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 11
+offset = "+21d"
+
+[[extra.applied.steps]]
 label = "Pravidlo určilo, kolik přátel se musí shodnout"
-n = 15
+n = 16
 offset = "+24d"
 
 [[extra.audiences]]

@@ -21,9 +21,11 @@ og_alt = "For integrators and self-hosters: one plan, one decision – A Grand F
 og_image = "social/en/audience-self-hosters.png"
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
+readers = ["self-hosters"]
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
 templates = []
 title_tag = "For integrators and self-hosters: one plan, one decision"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -110,7 +112,7 @@ title = "PGP-signed challenge"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
 [[extra.connectors_detection]]
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
 group_label = "Cryptographic proof"
@@ -168,13 +170,13 @@ role = "evidence"
 role_label = "external evidence"
 sensitivity = "low"
 sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -190,7 +192,7 @@ title = "Check-in window observer"
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.connectors_detection]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -222,7 +224,7 @@ title = "Distributed node agreement"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.connectors_release]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -262,7 +264,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -314,15 +316,15 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Source code archive"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
+description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -342,7 +344,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
-description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
+description = "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -362,7 +364,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -414,15 +416,15 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Team escalation"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
+description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -442,7 +444,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -542,7 +544,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
+description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -554,8 +556,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "critical"
 sensitivity_label = "critical sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Recovery package"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "recipients"
@@ -653,6 +655,12 @@ title = "Plan editor"
 path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
+
+[extra.opens]
+label = "Decisions"
+path = "en/use-cases/no-node-agreement/?view=decisions"
+title = "Missing node agreement leads to a pause"
+view = "decisions"
 
 [[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"

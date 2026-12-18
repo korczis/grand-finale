@@ -24,8 +24,10 @@ og_alt = "Response received: your deliberate answer to the challenge – A Grand
 og_image = "social/en/activity-response-received.png"
 path = "en/activity/response-received/"
 position = [3, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Response received: your deliberate answer to the challenge"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

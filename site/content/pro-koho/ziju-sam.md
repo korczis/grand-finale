@@ -21,9 +21,11 @@ og_alt = "Žiješ sám: občas odpovíš a máš svůj klid – Karta Grand Fina
 og_image = "social/cs/audience-living-alone.png"
 path = "pro-koho/ziju-sam/"
 portrait = "img/persona-living-alone.webp"
+readers = ["living-alone"]
 steps = ["Každých 14 dní odejde Karlovi výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Na první odpoví po 2 dnech podpisem. Klíč i repozitář mu nastavila vnučka.", "Na druhou mu stačí za 1 den opsat kód z SMS.", "Cyklus se pokaždé zavře jako potvrzený. Přátel se nikdo neptal a nic se neodeslalo."]
 templates = []
 title_tag = "Žiješ sám: občas odpovíš a máš svůj klid · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -92,8 +94,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
@@ -110,8 +112,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nouzová eskalace"
 use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
@@ -178,6 +180,12 @@ title = "Pravidelné výzvy"
 path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
+
+[extra.opens]
+label = "Časová osa"
+path = "scenare/bezne-potvrzeni/?view=timeline"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+view = "timeline"
 
 [[extra.related_audiences]]
 description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy · Důvěryhodné kontakty"

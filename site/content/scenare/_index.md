@@ -12,7 +12,9 @@ lang = "cs"
 og_alt = "Scénáře – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
 og_image = "social/cs/page-use_cases.png"
 path = "scenare/"
+readers = ["everyone"]
 title_tag = "Scénáře · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

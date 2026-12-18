@@ -18,14 +18,16 @@ kind = "use_case"
 lang = "cs"
 og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze…"
 og_image = "social/cs/use-case-maintainer-handover.png"
-outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní [plán](/grand-finale/slovnik/#plan) a vlastní pravidlo."
+outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento [plán](/grand-finale/slovnik/#plan) nepředává."
 path = "scenare/predani-projektu-nastupci/"
+readers = ["maintainers-founders", "family-business"]
 recipients = "Předávací postup dostane jen jmenovaný nástupce (v simulaci). Repozitář, registr balíčků ani nasazení se nemění: převod podle pravidel forge je samostatný krok, který dnes nic neprovede."
 sim_path = "simulace/predani-projektu-nastupci/"
 situation = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
-table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo.", ["Dojde k předání (simulace)"]], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá", ["Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
+table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento plán nepředává.", ["Dojde k předání (simulace)"]], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá", ["Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
 title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
@@ -87,8 +89,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
-coverage = "explains"
-coverage_label = "Běh ukazuje stejné pravidlo"
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
 family = "release"
 group = "code"
@@ -101,8 +103,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Archiv zdrojového kódu"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"

@@ -22,9 +22,11 @@ og_image = "social/cs/rule-evidence-binding.png"
 path = "pravidla/vazba-dukazu/"
 proposed = false
 questions = []
+readers = ["whistleblowers", "human-rights-defenders", "solo-travellers"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Důkaz je vázaný na plán, cyklus, účel a výzvu · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

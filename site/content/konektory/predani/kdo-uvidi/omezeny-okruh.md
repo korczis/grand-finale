@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Kdo uvidí: omezený okruh · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy…"
 og_image = "social/cs/facet-release-visibility-restricted.png"
 path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
+readers = ["everyone"]
 title_tag = "Kdo uvidí: omezený okruh · Konektory předání · Grand Finale"
 value = "restricted"
 value_label = "omezený okruh"
 value_text = "Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy veřejnost."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -106,9 +108,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 2
-label = "simulováno"
-path = "konektory/predani/stav/simulovano/"
-value = "simulated"
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -299,8 +301,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Upozornění týmu"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
@@ -399,8 +401,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Oznámení týmu"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"

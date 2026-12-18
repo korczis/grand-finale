@@ -19,12 +19,14 @@ og_alt = "Forged and replayed replies – A Grand Finale card illustrating the m
 og_image = "social/en/use-case-forged-replies.png"
 outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a [friends' quorum](/grand-finale/en/glossary/#quorum) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/forged-replies/"
+readers = ["family-friends", "whistleblowers", "maintainers-founders", "human-rights-defenders"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/forged-replies/"
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
 table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The same reply delivered twice", "Counted once", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Forged and replayed replies · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -196,7 +198,7 @@ use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 [[extra.connectors_detection]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
 group_label = "Cryptographic proof"
@@ -232,7 +234,7 @@ use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"

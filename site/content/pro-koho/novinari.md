@@ -21,8 +21,10 @@ og_alt = "Novinář v terénu: výpadek brány není mlčení – Karta Grand Fi
 og_image = "social/cs/audience-journalists.png"
 path = "pro-koho/novinari/"
 portrait = "img/persona-journalists.webp"
+readers = ["journalists"]
 steps = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví, přátelé se neosloví a nic se nepředá."]
 title_tag = "Novinář v terénu: výpadek brány není mlčení · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -189,8 +191,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nezávislý svědek"
 use_cases = ["archive-handover", "cautious-policy"]
 
@@ -227,8 +229,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "critical"
 sensitivity_label = "kritická citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Šifrovaný archiv"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
 visibility = "recipients"
@@ -267,8 +269,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "E-mailová zpráva"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -287,8 +289,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Oznámení v messengeru"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -307,8 +309,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Oznámení týmu"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"
@@ -522,6 +524,12 @@ title = "Pravidelné výzvy"
 path = "funkce/overeni-dukazu/"
 text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
+
+[extra.opens]
+label = "Průběh"
+path = "scenare/vypadek-kontaktu/?view=flow"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+view = "flow"
 
 [[extra.related_audiences]]
 description = "Sdílí: Aktivita není potvrzení · Výpadek kontaktu: neznámý stav místo eskalace · Aktivita ani otevření odkazu nejsou potvrzení · Ověření důkazů · Pravidelné výzvy"

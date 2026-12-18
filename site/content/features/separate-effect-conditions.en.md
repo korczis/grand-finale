@@ -54,9 +54,11 @@ og_alt = "Separate conditions per effect – A Grand Finale card illustrating th
 og_image = "social/en/feature-separate-effect-conditions.png"
 path = "en/features/separate-effect-conditions/"
 questions = []
+readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
 status = "proposed"
 status_label = "proposed"
 title_tag = "Separate conditions per effect · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -515,11 +517,11 @@ coverage_label = "Not built yet; the run shows the decision before it"
 coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
 id = "planned-absence"
 label = "The plan's nodes agree; the hold runs"
-n = 20
+n = 21
 offset = "+24d1h"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
-step = "en/simulate/planned-absence/?step=20#s20"
+step = "en/simulate/planned-absence/?step=21#s21"
 title = "A planned absence: a stand-down ahead is not enough"
 watch = "The plan's nodes agree; the hold runs"
 +++

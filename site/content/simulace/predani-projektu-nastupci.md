@@ -17,8 +17,10 @@ lang = "cs"
 og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“…"
 og_image = "social/cs/simulation-maintainer-handover.png"
 path = "simulace/predani-projektu-nastupci/"
+readers = ["maintainers-founders"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
 title_tag = "Simulace: Předání projektu jmenovanému nástupci · Grand Finale"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -840,7 +842,7 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [extra.story]
-outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu má vlastní plán a vlastní pravidlo."
+outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento plán nepředává."
 situation = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
 
 [extra.story.audience]

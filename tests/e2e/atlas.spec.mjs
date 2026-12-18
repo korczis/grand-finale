@@ -29,6 +29,64 @@ test('the inventory is complete, public-safe and derived', () => {
   }
 });
 
+// A search result and llms.txt show no badge, so the description itself says how far it is (I0055).
+test('every connector tells search engines and language models its status first', () => {
+  const llms = siteText('llms.txt');
+  const decode = (s) => s.replaceAll('&#39;', "'").replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+  for (const c of all) {
+    for (const lang of ['cs', 'en']) {
+      const url = c.url[lang];
+      const html = siteText(`${url.slice(BASE.length)}index.html`);
+      const label = html.match(new RegExp(`data-status="${c.status}"[^>]*>[\\s\\S]*?</svg>([^<]+)</span>`))[1].trim();
+      for (const name of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+        const said = decode(html.match(new RegExp(`<meta ${name} content="([^"]*)"`))[1]);
+        expect(said.toLowerCase().startsWith(`${label}. `), `${url} ${name}: ${said}`).toBe(true);
+      }
+      const line = llms.split('\n').find((l) => l.includes(`](${url}): `));
+      expect(line.split('): ').pop().toLowerCase().startsWith(`${label}. `), line).toBe(true);
+    }
+  }
+});
+
+// No example publishes, notifies by message or hands over a key, so none of them may read as
+// simulated (I0058); what an example does give still does.
+test('a connector is simulated only when an example runs what is its own', () => {
+  const status = Object.fromEntries(all.map((c) => [c.id, c.status]));
+  for (const c of family('release').filter((x) => x.visibility === 'public')) expect(c.status, c.id).not.toBe('simulated');
+  for (const id of ['email-message', 'team-escalation', 'encrypted-archive', 'multi-recipient-package', 'recovery-package', 'independent-witness']) expect(status[id], id).toBe('documented');
+  for (const id of ['private-document-handover', 'photo-video-delivery', 'infrastructure-runbook']) expect(status[id], id).toBe('simulated');
+});
+
+// I0174: what every connector page answers. A run is shown only where the connector's own part ran;
+// elsewhere the walk is labelled as an explanation, and nothing on the page looks like a form to use.
+test('every connector page answers the same questions and shows a run only where one exists', () => {
+  const both = ['what', 'who', 'valid', 'story', 'path', 'threats', 'prepare', 'timing', 'failure', 'retention', 'demo', 'faq', 'status', 'io', 'use-cases', 'related', 'audiences'];
+  const asks = { detection: new Set(), release: new Set() };
+  for (const c of all) for (const url of Object.values(c.url)) {
+    const main = siteText(`${url.slice(BASE.length)}index.html`).split(/<main\b/)[1].split('</main>')[0];
+    const text = (id) => main.split(new RegExp(`<h2 id="${id}"[^>]*>`))[1]?.split('</h2>')[0].trim();
+    for (const id of [...both, ...(c.family === 'release' ? ['summary', 'payload'] : [])]) expect(text(id), `${url} #${id}`).toBeTruthy();
+    if (c.family === 'detection') expect(text('payload'), url).toBeUndefined();
+    asks[c.family].add(text('valid'));
+    const walks = [...main.matchAll(/data-walk="[^"]+" data-coverage="(\w+)"/g)].map((m) => m[1]);
+    if (c.status === 'simulated') expect(walks, url).toContain('direct');
+    else {
+      expect([...new Set(walks)], url).toEqual(['intended']);
+      // A reader sees it in words, above the title of the run and again below it.
+      const cards = main.split('data-coverage="intended"').slice(1);
+      const [label, hint] = url.startsWith(`${BASE}en/`) ? ['Not built yet; the run shows the decision', 'Do not look for it in the simulation.'] : ['Ještě není postavené, běh ukazuje rozhodnutí', 'V simulaci ho nehledej.'];
+      for (const card of cards) {
+        expect(card.split('<h3')[0], `${url}: label`).toContain(label);
+        expect(card.split('</li>')[0], `${url}: hint`).toContain(hint);
+      }
+    }
+    expect(main, `${url}: a form`).not.toMatch(/<(form|input|textarea|select)\b/);
+  }
+  // One question per family and language, and never the same one.
+  expect([...asks.detection, ...asks.release]).toHaveLength(4);
+  expect(new Set([...asks.detection, ...asks.release]).size).toBe(4);
+});
+
 test('no built page carries a credential-shaped string', () => {
   test.skip(LIVE, 'scans the local build');
   const bad = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}\b|\bxox[bp]-[0-9A-Za-z-]{10,}/;

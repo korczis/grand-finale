@@ -1,11 +1,11 @@
 # The Rust gates: format, lint, tests, the MSRV, the browser build, generated-file drift and every
 # fixture scenario. The toolchain comes from rust-toolchain.toml (rustup reads it), so CI, the wasm
-# build and local checks use one pin.
+# build and local checks use one pin. On main the Pages workflow calls it, so a deploy waits for it
+# (I0059) and it runs once per change.
 name: ci
 
 on:
-  push:
-    branches: [main]
+  workflow_call:
   pull_request:
   workflow_dispatch:
 
@@ -65,6 +65,11 @@ jobs:
         run: |
           python3 threats.py --check
           python3 threats_test.py
+
+      - name: The invariant table names tests and scenarios that exist
+        # lean.yml judges a pull request only when formal/ changes, and every deploy. A Rust test
+        # renamed in crates/ is refused here, before it can stop a deploy (I0059).
+        run: python3 formal/check.py --no-audit
 
       - name: wasm build (the browser engine)
         run: |

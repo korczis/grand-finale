@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: zveřejnění · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Zpřístupní obsah komukoli. Zveřejnění nejde vzít zpět. Konektory předání s touto…"
 og_image = "social/cs/facet-release-role-public-disclosure.png"
 path = "konektory/predani/co-dela/zverejneni/"
+readers = ["everyone"]
 title_tag = "Co dělá: zveřejnění · Konektory předání · Grand Finale"
 value = "public-disclosure"
 value_label = "zveřejnění"
 value_text = "Zpřístupní obsah komukoli. Zveřejnění nejde vzít zpět."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -167,7 +169,7 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.items]]
-description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
+description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"

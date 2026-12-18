@@ -21,9 +21,11 @@ og_alt = "A deliberate confirmation closes the cycle – A Grand Finale card ill
 og_image = "social/en/rule-deliberate-confirmation.png"
 path = "en/rules/deliberate-confirmation/"
 proposed = false
+readers = ["living-alone", "family-business", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A deliberate confirmation closes the cycle · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -258,7 +260,7 @@ title = "You send the stand-down early, then again in time"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -266,8 +268,8 @@ intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "You stand down: nothing happens"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+24d12h"
@@ -311,16 +313,16 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 614
+line = 615
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L614"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
 
 [extra.enforced.test]
-line = 1526
+line = 1629
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1526"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1629"
 
 [[extra.examples]]
 changes = []

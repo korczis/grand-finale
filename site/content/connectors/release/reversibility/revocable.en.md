@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Reversibility: revocable · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Access or rights can be withdrawn later. What someone has already seen or…"
 og_image = "social/en/facet-release-reversibility-revocable.png"
 path = "en/connectors/release/reversibility/revocable/"
+readers = ["everyone"]
 title_tag = "Reversibility: revocable · Release connectors · Grand Finale"
 value = "revocable"
 value_label = "revocable"
 value_text = "Access or rights can be withdrawn later. What someone has already seen or downloaded does not disappear with it."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -177,7 +179,7 @@ path = "en/connectors/release/reversibility/"
 title = "Reversibility"
 
 [[extra.items]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"

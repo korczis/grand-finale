@@ -14,7 +14,9 @@ nav_name = "Input connectors"
 og_alt = "Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What…"
 og_image = "social/en/page-connectors_detection.png"
 path = "en/connectors/detection/"
+readers = ["everyone"]
 title_tag = "Detection connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"
@@ -106,13 +108,13 @@ path = "en/connectors/detection/status/proposed/"
 value = "proposed"
 
 [[extra.facets.values]]
-count = 1
+count = 4
 label = "documented"
 path = "en/connectors/detection/status/documented/"
 value = "documented"
 
 [[extra.facets.values]]
-count = 10
+count = 7
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"
@@ -450,7 +452,7 @@ who = "Journalists, sources and system administrators who have and use a PGP key
 words = "Výzva podepsaná PGP PGP-signed challenge Výzva podepsaná PGP · Potvrzení výzvy podpisem PGP klíčem · PGP-signed challenge · Signing the challenge with your PGP key · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem Input connectors Confirm with a signature"
 
 [[extra.items]]
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
 group_label = "Cryptographic proof"
@@ -531,8 +533,8 @@ role = "evidence"
 role_label = "external evidence"
 sensitivity = "low"
 sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Scheduled heartbeat"
 use_case_titles = ["Activity is not confirmation", "A regular check-in: you answer and nothing happens"]
 use_cases = ["activity-not-proof", "regular-check-in"]
@@ -542,7 +544,7 @@ who = "Anyone who wishes the plan would confirm itself. This connector exists mo
 words = "Pravidelný heartbeat Scheduled heartbeat Pravidelný heartbeat · Pravidelný heartbeat: proč automat nepotvrdí, že žiješ · Scheduled heartbeat · A scheduled heartbeat, and why automation cannot confirm you Input connectors Watch systems and availability"
 
 [[extra.items]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -565,7 +567,7 @@ who = "Anyone who does not want a mail or network outage to look like their sile
 words = "Pozorovatel okna Check-in window observer Pozorovatel okna · Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo · Check-in window observer · A window observer: when silence is a miss, and when it is unknown Input connectors Watch systems and availability"
 
 [[extra.items]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -646,8 +648,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Family emergency contact"
 use_case_titles = ["A friend's confirmation closes the cycle", "The same silence, a more cautious rule"]
 use_cases = ["friend-confirmation", "cautious-policy"]
@@ -669,8 +671,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Independent witness"
 use_case_titles = ["Passing a digital archive to a designated recipient", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "cautious-policy"]

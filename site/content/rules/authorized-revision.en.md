@@ -21,9 +21,11 @@ og_alt = "Only an authorized plan revision runs – A Grand Finale card illustra
 og_image = "social/en/rule-authorized-revision.png"
 path = "en/rules/authorized-revision/"
 proposed = false
+readers = ["whistleblowers", "maintainers-founders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Only an authorized plan revision runs · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."

@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Who can see it: public · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Anyone can see the result. So it needs the strictest checks, and it never involves a…"
 og_image = "social/en/facet-release-visibility-public.png"
 path = "en/connectors/release/visibility/public/"
+readers = ["everyone"]
 title_tag = "Who can see it: public · Release connectors · Grand Finale"
 value = "public"
 value_label = "public"
 value_text = "Anyone can see the result. So it needs the strictest checks, and it never involves a secret."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -153,7 +155,7 @@ path = "en/connectors/release/visibility/"
 title = "Who can see it"
 
 [[extra.items]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -193,7 +195,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
+description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -213,7 +215,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
+description = "A prepared page or small site, such as a memorial or a statement, goes live only after the plan's strict conditions. Once out, you cannot take it back."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -233,7 +235,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
+description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -313,7 +315,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
+description = "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 family = "release"
 group = "publication"
 group_label = "Publication"

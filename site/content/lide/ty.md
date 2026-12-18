@@ -25,9 +25,11 @@ og_image = "social/cs/people-principal.png"
 path = "lide/ty/"
 portrait = "gen/person-principal.svg"
 position = [1, 7]
+readers = ["everyone"]
 steps = ["Napiš plán: kanály, lhůty, přátele a pravidlo pro každý účinek.", "Vyzkoušej ho v simulaci, krok po kroku.", "Odpovídej na výzvy svým podpisem.", "Každou změnu plánu podepiš; změna bez platného podpisu plán zastaví a nic nespustí."]
 title_tag = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 trace = []
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

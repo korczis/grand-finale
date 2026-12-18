@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: external evidence · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A document or record from outside. It can tighten the conditions, but it…"
 og_image = "social/en/facet-detection-role-evidence.png"
 path = "en/connectors/detection/role/evidence/"
+readers = ["everyone"]
 title_tag = "What it does: external evidence · Detection connectors"
 value = "evidence"
 value_label = "external evidence"
 value_text = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -53,9 +55,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 1
-label = "simulated"
-path = "en/connectors/detection/status/simulated/"
-value = "simulated"
+label = "documented"
+path = "en/connectors/detection/status/documented/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -129,8 +131,8 @@ role = "evidence"
 role_label = "external evidence"
 sensitivity = "low"
 sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

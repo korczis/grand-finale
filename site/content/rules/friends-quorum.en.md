@@ -21,9 +21,11 @@ og_alt = "Friends' quorum: at least as many friends as the plan asks – A Grand
 og_image = "social/en/rule-quorum-of-friends.png"
 path = "en/rules/friends-quorum/"
 proposed = false
+readers = ["family-friends", "maintainers-founders", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Friends' quorum: at least as many friends as the plan asks"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -141,7 +143,7 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "The friends' quorum is met"
-n = 16
+n = 17
 offset = "+24d"
 
 [[extra.audiences]]
@@ -361,10 +363,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 720
+line = 721
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
 
 [extra.enforced.test]
 line = 60

@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "pravidla/ochranna-lhuta-a-odvolani/"
 alt_lang = "cs"
-engine_rules = ["cancel.stand_down", "cancel.after_effect", "evidence.accepted.late_confirmation"]
+engine_rules = ["cancel.stand_down", "cancel.cycle_not_open", "cancel.after_effect", "evidence.accepted.late_confirmation"]
 examples_data = "sim/rule/hold-and-stand-down.json"
 graph_alt = "How it decides: The hold and the stand-down"
 graph_focus = ""
@@ -21,9 +21,11 @@ og_alt = "The hold and the stand-down – A Grand Finale card illustrating the m
 og_image = "social/en/rule-hold-and-stand-down.png"
 path = "en/rules/hold-and-stand-down/"
 proposed = false
+readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The hold and the stand-down · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
@@ -68,8 +70,13 @@ sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.applied.steps]]
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [[extra.audiences]]
@@ -223,14 +230,14 @@ id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/early-stand-down.en.json"
-start = 21
+start = 6
 title = "You send the stand-down early, then again in time"
 
 [extra.cases.decided]
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -238,8 +245,8 @@ intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "You stand down: nothing happens"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+24d12h"
@@ -252,8 +259,13 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [extra.cases.story]
@@ -278,16 +290,16 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 451
+line = 452
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L451"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L452"
 
 [extra.enforced.test]
-line = 1340
+line = 1443
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1340"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1443"
 
 [[extra.examples]]
 changes = []
@@ -498,7 +510,7 @@ text = "`cancelled` without [effect](/grand-finale/en/glossary/#action), or the 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "History is not rewritten: a stand-down after the effect undoes nothing."
+text = "History is not rewritten: a stand-down after the effect undoes nothing. One for a cycle that is not running stops nothing, and the [trace](/grand-finale/en/glossary/#trace) says so."
 
 [[extra.tags]]
 id = "stopping"

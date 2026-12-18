@@ -21,9 +21,11 @@ og_alt = "Aktivita ani otevření odkazu nejsou potvrzení – Karta Grand Final
 og_image = "social/cs/rule-activity-is-not-confirmation.png"
 path = "pravidla/aktivita-neni-potvrzeni/"
 proposed = false
+readers = ["journalists", "researchers"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Aktivita ani otevření odkazu nejsou potvrzení · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -145,10 +147,10 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 720
+line = 721
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
 
 [extra.enforced.test]
 line = 60

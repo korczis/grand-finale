@@ -21,9 +21,11 @@ og_alt = "A friend attests under their own identity – A Grand Finale card illu
 og_image = "social/en/rule-friend-attestation.png"
 path = "en/rules/friend-attestation/"
 proposed = false
+readers = ["away-for-a-while", "family-friends"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -183,12 +185,12 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "A friend attests: no contact (Ana)"
-n = 12
+n = 13
 offset = "+22d"
 
 [[extra.applied.steps]]
 label = "A friend attests: no contact (Ben)"
-n = 13
+n = 14
 offset = "+22d6h"
 
 [[extra.audiences]]
@@ -382,10 +384,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 720
+line = 721
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
 
 [extra.enforced.test]
 line = 60

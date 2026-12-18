@@ -24,8 +24,10 @@ og_alt = "Unknown state: the plan does not know, so it stops – A Grand Finale 
 og_image = "social/en/feedback-unknown-state.png"
 path = "en/feedback/unknown-state/"
 position = [4, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Unknown state: the plan does not know, so it stops · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

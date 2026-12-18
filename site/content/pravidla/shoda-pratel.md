@@ -21,9 +21,11 @@ og_alt = "Shoda přátel: aspoň tolik přátel, kolik plán žádá – Karta G
 og_image = "social/cs/rule-quorum-of-friends.png"
 path = "pravidla/shoda-pratel/"
 proposed = false
+readers = ["family-friends", "maintainers-founders", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Shoda přátel: aspoň tolik přátel, kolik plán žádá · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
@@ -141,7 +143,7 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Shoda přátel splněna"
-n = 16
+n = 17
 offset = "+24d"
 
 [[extra.audiences]]
@@ -361,10 +363,10 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 720
+line = 721
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
 
 [extra.enforced.test]
 line = 60

@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Aktivita není potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v…"
 og_image = "social/cs/simulation-activity-not-proof.png"
 path = "simulace/aktivita-neni-potvrzeni/"
+readers = ["journalists"]
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 title_tag = "Simulace: Aktivita není potvrzení · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

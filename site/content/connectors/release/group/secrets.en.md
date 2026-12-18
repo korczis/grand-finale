@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Keys and credentials · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Access that outlives you: passwords, keys, tokens and recovery codes. A secret…"
 og_image = "social/en/facet-release-group-secrets.png"
 path = "en/connectors/release/group/secrets/"
+readers = ["everyone"]
 title_tag = "Group: Keys and credentials · Release connectors · Grand Finale"
 value = "secrets"
 value_label = "Keys and credentials"
 value_text = "Access that outlives you: passwords, keys, tokens and recovery codes. A secret is never in the clear and never public."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"
@@ -59,9 +61,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 1
-label = "simulated"
-path = "en/connectors/release/status/simulated/"
-value = "simulated"
+label = "documented"
+path = "en/connectors/release/status/documented/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -225,7 +227,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -285,7 +287,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
+description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -297,8 +299,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "critical"
 sensitivity_label = "critical sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Recovery package"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "recipients"

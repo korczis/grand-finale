@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Předání důvěrného balíku a odvolání v ochranné lhůtě – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17…"
 og_image = "social/cs/simulation-confidential-bundle.png"
 path = "simulace/predani-duverneho-balicku/"
+readers = ["whistleblowers"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
 title_tag = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."

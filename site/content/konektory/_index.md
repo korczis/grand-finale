@@ -12,7 +12,9 @@ lang = "cs"
 og_alt = "Konektory – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Čím Grand Finale zjistí, že se ozýváš, a čím pak doručí, co jsi připravil. Každý konektor s vlastním příběhem a…"
 og_image = "social/cs/page-connectors.png"
 path = "konektory/"
+readers = ["everyone"]
 title_tag = "Konektory · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -51,7 +53,7 @@ path = "konektory/detekce/skupina/technicke-pozorovani/"
 
 [[extra.families]]
 count = 39
-description = "Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. Každý účinek s vlastním pravidlem."
+description = "Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. U každého vidíš, co je simulované a co jen popsané."
 family = "release"
 path = "konektory/predani/"
 title = "Konektory předání"

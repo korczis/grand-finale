@@ -17,7 +17,9 @@ lang = "cs"
 og_alt = "Co dělá · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom…"
 og_image = "social/cs/facet-release-role.png"
 path = "konektory/predani/co-dela/"
+readers = ["everyone"]
 title_tag = "Co dělá · Konektory předání · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -119,7 +121,7 @@ count = 12
 explore = "konektory/predani/?role=private-delivery"
 label = "soukromé doručení"
 path = "konektory/predani/co-dela/soukrome-doruceni/"
-text = "Doručí obsah jen určeným příjemcům, šifrovaný pro ně."
+text = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh."
 value = "private-delivery"
 
 [[extra.values]]

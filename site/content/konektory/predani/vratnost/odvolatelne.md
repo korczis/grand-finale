@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Vratnost: odvolatelné · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přístup nebo oprávnění jde později odebrat. Co už si někdo stihl prohlédnout nebo…"
 og_image = "social/cs/facet-release-reversibility-revocable.png"
 path = "konektory/predani/vratnost/odvolatelne/"
+readers = ["everyone"]
 title_tag = "Vratnost: odvolatelné · Konektory předání · Grand Finale"
 value = "revocable"
 value_label = "odvolatelné"
 value_text = "Přístup nebo oprávnění jde později odebrat. Co už si někdo stihl prohlédnout nebo stáhnout, tím ale nezmizí."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -317,7 +319,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.items]]
-description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
+description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití služba vydá nové a staré přestanou platit."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"

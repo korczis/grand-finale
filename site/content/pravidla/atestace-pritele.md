@@ -21,9 +21,11 @@ og_alt = "Přítel potvrzuje pod vlastní identitou – Karta Grand Finale s ilu
 og_image = "social/cs/rule-friend-attestation.png"
 path = "pravidla/atestace-pritele/"
 proposed = false
+readers = ["away-for-a-while", "family-friends"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Přítel potvrzuje pod vlastní identitou · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
@@ -183,12 +185,12 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Přítel potvrzuje: nezastihl/a (Ana)"
-n = 12
+n = 13
 offset = "+22d"
 
 [[extra.applied.steps]]
 label = "Přítel potvrzuje: nezastihl/a (Ben)"
-n = 13
+n = 14
 offset = "+22d6h"
 
 [[extra.audiences]]
@@ -382,10 +384,10 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 720
+line = 721
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L720"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
 
 [extra.enforced.test]
 line = 60

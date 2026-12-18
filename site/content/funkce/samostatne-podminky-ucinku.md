@@ -54,9 +54,11 @@ og_alt = "Samostatné podmínky každého účinku – Karta Grand Finale s ilus
 og_image = "social/cs/feature-separate-effect-conditions.png"
 path = "funkce/samostatne-podminky-ucinku/"
 questions = []
+readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Samostatné podmínky každého účinku · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -515,11 +517,11 @@ coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
 id = "planned-absence"
 label = "Servery plánu se shodly, běží ochranná lhůta"
-n = 20
+n = 21
 offset = "+24d1h"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
-step = "simulace/planovana-nepritomnost/?step=20#s20"
+step = "simulace/planovana-nepritomnost/?step=21#s21"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++

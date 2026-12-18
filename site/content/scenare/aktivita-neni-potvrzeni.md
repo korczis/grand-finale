@@ -20,12 +20,14 @@ og_alt = "Aktivita není potvrzení – Karta Grand Finale s ilustrací vymyšle
 og_image = "social/cs/use-case-activity-not-proof.png"
 outcome = "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez [shody přátel](/grand-finale/slovnik/#quorum) se [plán](/grand-finale/slovnik/#plan) pozastaví."
 path = "scenare/aktivita-neni-potvrzeni/"
+readers = ["journalists", "researchers"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/aktivita-neni-potvrzeni/"
 situation = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
 table = [["Běžný průběh", "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví.", "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Podepsaná odpověď nesená commitem", "Platná, pokud je vázaná na výzvu", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 title_tag = "Aktivita není potvrzení · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -157,8 +159,8 @@ title = "Obecný webhook událostí"
 use_cases = ["activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
-coverage = "explains"
-coverage_label = "Běh ukazuje stejné pravidlo"
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 family = "detection"
 group = "observation"
@@ -169,8 +171,8 @@ role = "evidence"
 role_label = "vnější důkaz"
 sensitivity = "low"
 sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Pravidelný heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

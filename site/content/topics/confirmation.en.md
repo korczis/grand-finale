@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 54
+count = 52
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -17,7 +17,9 @@ lead = "The plan asks regularly and the answer must be deliberate: the code from
 og_alt = "Deliberate confirmation – A Grand Finale card illustrating the made-up people the page is for: What counts as your answer that you are well, and why a login or an opened link is not enough."
 og_image = "social/en/topic-confirmation.png"
 path = "en/topics/confirmation/"
+readers = ["everyone"]
 title_tag = "Deliberate confirmation · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"
@@ -261,11 +263,6 @@ description = "A regular check-in: you answer and nothing happens: 10 steps, out
 path = "en/simulate/regular-check-in/"
 title = "Simulation: A regular check-in: you answer and nothing happens"
 
-[[extra.groups.items]]
-description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
-path = "en/simulate/planned-absence/"
-title = "Simulation: A planned absence: a stand-down ahead is not enough"
-
 [[extra.groups]]
 at = "en/features/"
 title = "Features"
@@ -290,7 +287,7 @@ path = "en/rules/activity-is-not-confirmation/"
 title = "Neither activity nor a link fetch is a confirmation"
 
 [[extra.groups.items]]
-description = "The rules nobody can bypass: what starts them, who may step in, by when, what follows, and how each one is proven."
+description = "The rules the engine enforces in the simulation: what starts them, who may step in, by when, what follows, and which tests show it."
 path = "en/rules/"
 title = "Rules"
 
@@ -346,11 +343,6 @@ description = "Short answers to common questions about Grand Finale: death, late
 path = "en/faq/"
 title = "FAQ"
 
-[[extra.groups.items]]
-description = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
-path = "en/glossary/"
-title = "Glossary"
-
 [[extra.groups]]
 at = "en/connectors/"
 title = "Connectors"
@@ -381,7 +373,7 @@ path = "en/connectors/detection/role/observer/"
 title = "What it does: observation · Detection connectors"
 
 [[extra.groups.items]]
-description = "Its contract is written and registered: the engine knows what it would need, but refuses to construct it. Nothing runs. Detection connectors with this value: 1."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Detection connectors with this value: 4."
 path = "en/connectors/detection/status/documented/"
 title = "Status: documented · Detection connectors"
 
@@ -391,57 +383,57 @@ path = "en/connectors/detection/sensitivity/medium/"
 title = "Sensitivity: medium sensitivity · Detection connectors"
 
 [[extra.groups.items]]
-description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+description = "Simulated. The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 path = "en/connectors/detection/email-check-in/"
 title = "Email check-in: answer the challenge, not just open it"
 
 [[extra.groups.items]]
-description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+description = "Proposed. The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
 path = "en/connectors/detection/mobile-push-check-in/"
 title = "Check in from a phone notification with one tap"
 
 [[extra.groups.items]]
-description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
+description = "Proposed. A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
 path = "en/connectors/detection/telegram-bot-check-in/"
 title = "Check in through a Telegram bot"
 
 [[extra.groups.items]]
-description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+description = "Proposed. The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
 path = "en/connectors/detection/matrix-check-in/"
 title = "Check in over Matrix in an encrypted room"
 
 [[extra.groups.items]]
-description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
+description = "Proposed. A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
 path = "en/connectors/detection/slack-discord-check-in/"
 title = "Check in from Slack or Discord"
 
 [[extra.groups.items]]
-description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
+description = "Simulated. Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
 path = "en/connectors/detection/signed-git-commit/"
 title = "Checking in with a signed Git commit"
 
 [[extra.groups.items]]
-description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
+description = "Proposed. Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
 path = "en/connectors/detection/passkey-check-in/"
 title = "Checking in with a passkey, no password"
 
 [[extra.groups.items]]
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Documented. Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 path = "en/connectors/detection/blockchain-signed-message/"
 title = "Checking in with a message signed by your wallet key"
 
 [[extra.groups.items]]
-description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
+description = "Proposed. Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
 path = "en/connectors/detection/signed-webhook/"
 title = "Checking in with a signed webhook from your own tool"
 
 [[extra.groups.items]]
-description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
+description = "Proposed. Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
 path = "en/connectors/detection/generic-event-webhook/"
 title = "An event webhook: what happens around you, not proof it is you"
 
 [[extra.groups.items]]
-description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
+description = "Documented. A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 

@@ -19,12 +19,14 @@ og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Fina
 og_image = "social/cs/use-case-contact-outage.png"
 outcome = "Pozorování je [neznámé](/grand-finale/slovnik/#unknown) a [plán](/grand-finale/slovnik/#plan) se pozastaví k lidské kontrole. [Přátelé](/grand-finale/slovnik/#friend) se neosloví, nic se nepředá."
 path = "scenare/vypadek-kontaktu/"
+readers = ["away-for-a-while", "journalists", "researchers"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/vypadek-kontaktu/"
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
 table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]], ["Výjimka", "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy", "Stav neznámý, plán se pozastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním", "Mlčení přestane platit, plán se pozastaví a nic se nepředá", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Že dva kanály v okně nefungovaly, se zjistí až po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 title_tag = "Výpadek kontaktu: neznámý stav místo eskalace · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -285,8 +287,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
-coverage = "explains"
-coverage_label = "Běh ukazuje stejné pravidlo"
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
 family = "release"
 group = "messages"
@@ -299,8 +301,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nouzová eskalace"
 use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"

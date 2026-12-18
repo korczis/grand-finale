@@ -21,9 +21,11 @@ og_alt = "A confidential bundle with its own handover conditions – A Grand Fin
 og_image = "social/en/audience-whistleblowers.png"
 path = "en/for/whistleblowers/"
 portrait = "img/persona-whistleblowers.webp"
+readers = ["whistleblowers"]
 steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, two of three friends attest they could not reach her, and the plan's nodes agree.", "A 24-hour hold runs; until it ends, Petra can stop everything.", "Petra signs a stand-down with her key: nothing is handed over and the cycle closes."]
 templates = []
 title_tag = "A confidential bundle with its own handover conditions"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -82,13 +84,13 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 
 [[extra.connectors_release]]
-description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
+description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -108,7 +110,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
+description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -120,8 +122,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Multi-recipient package"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -140,8 +142,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "critical"
 sensitivity_label = "critical sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Encrypted archive"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
 visibility = "recipients"
@@ -160,8 +162,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Messenger notice"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -208,7 +210,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
+description = "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -314,6 +316,12 @@ title = "Separate conditions per effect"
 path = "en/features/evidence-verification/"
 text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
+
+[extra.opens]
+label = "Story"
+path = "en/use-cases/confidential-bundle-release/?view=story"
+title = "A confidential bundle and a stand-down in the hold"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Shares: Forged and replayed replies · The hold and the stand-down · Only an authorized plan revision runs · Separate conditions per effect"

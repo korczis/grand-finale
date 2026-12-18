@@ -43,9 +43,11 @@ limits = "A rule sees no clock and nothing outside the plan, so nobody can sway 
 og_alt = "Escalation and grace periods – A Grand Finale card illustrating the made-up people the page is for: You decide when your friends are asked and how long to wait. Before any effect a hold runs, and…"
 og_image = "social/en/feature-escalation-grace.png"
 path = "en/features/escalation-and-grace/"
+readers = ["away-for-a-while", "digital-legacy", "family-friends", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Escalation and grace periods · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -535,11 +537,11 @@ coverage_label = "The run really uses it"
 coverage_text = "The step that opens is the work of this very part of the plan."
 id = "planned-absence"
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
-step = "en/simulate/planned-absence/?step=21#s21"
+step = "en/simulate/planned-absence/?step=22#s22"
 title = "A planned absence: a stand-down ahead is not enough"
 watch = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
 +++

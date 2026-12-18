@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Klíče a přístupy · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přístupy, které tě přežijí: hesla, klíče, tokeny a kódy pro obnovu. Tajemství…"
 og_image = "social/cs/facet-release-group-secrets.png"
 path = "konektory/predani/skupina/klice-a-pristupy/"
+readers = ["everyone"]
 title_tag = "Skupina: Klíče a přístupy · Konektory předání · Grand Finale"
 value = "secrets"
 value_label = "Klíče a přístupy"
 value_text = "Přístupy, které tě přežijí: hesla, klíče, tokeny a kódy pro obnovu. Tajemství nikdy neleží v čitelné podobě ani veřejně."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"
@@ -59,9 +61,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 1
-label = "simulováno"
-path = "konektory/predani/stav/simulovano/"
-value = "simulated"
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -225,7 +227,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.items]]
-description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
+description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto je přísné."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -245,7 +247,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
+description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití služba vydá nové a staré přestanou platit."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -285,7 +287,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.items]]
-description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno pravidlo, jedno předání, pak změna všech tajemství."
+description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -297,8 +299,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "critical"
 sensitivity_label = "kritická citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Balíček pro obnovu"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "recipients"

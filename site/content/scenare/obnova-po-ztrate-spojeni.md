@@ -19,12 +19,14 @@ og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta G
 og_image = "social/cs/use-case-recovery-after-outage.png"
 outcome = "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po [ochranné lhůtě](/grand-finale/slovnik/#hold) proběhne [simulovaný účinek](/grand-finale/slovnik/#simulated-effect) se stejným identifikátorem."
 path = "scenare/obnova-po-ztrate-spojeni/"
+readers = ["conflict-zones"]
 recipients = "Příjemci dostanou syntetický dokument až po shodě a ochranné lhůtě."
 sim_path = "simulace/obnova-po-ztrate-spojeni/"
 situation = "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená."
 table = [["Běžný průběh", "V prvním kole server C neodpovídá a server B potvrdí starší pozici důkazů. Ve druhém kole je síť obnovená.", "Kolo 0 selže pro neshodu, kolo 1 dosáhne shody, po ochranné lhůtě proběhne simulovaný účinek se stejným identifikátorem.", ["Dojde k předání (simulace)"]], ["Výjimka", "Neshoda i v posledním kole", "Pauza", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odvolání během kol, i po neshodě serverů", "Akce zrušena", ["Zastaveno včas, nic neodejde"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 title_tag = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -161,8 +163,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-coverage = "explains"
-coverage_label = "Běh ukazuje stejné pravidlo"
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
 family = "release"
 group = "documents"
@@ -175,8 +177,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Osobní nahrávka"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"
@@ -205,8 +207,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
-coverage = "explains"
-coverage_label = "Běh ukazuje stejné pravidlo"
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
@@ -219,8 +221,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Osobní dopisy"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"

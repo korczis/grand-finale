@@ -21,9 +21,11 @@ og_alt = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí – Kart
 og_image = "social/cs/audience-self-hosters.png"
 path = "pro-koho/integratori/"
 portrait = "img/persona-self-hosters.webp"
+readers = ["self-hosters"]
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
 templates = []
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -168,8 +170,8 @@ role = "evidence"
 role_label = "vnější důkaz"
 sensitivity = "low"
 sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Pravidelný heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 
@@ -314,15 +316,15 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Archiv zdrojového kódu"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
+description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
@@ -414,8 +416,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Upozornění týmu"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
@@ -542,7 +544,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
-description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno pravidlo, jedno předání, pak změna všech tajemství."
+description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -554,8 +556,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "critical"
 sensitivity_label = "kritická citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Balíček pro obnovu"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "recipients"
@@ -653,6 +655,12 @@ title = "Editor plánu"
 path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
+
+[extra.opens]
+label = "Rozhodnutí"
+path = "scenare/nedosazena-shoda-uzlu/?view=decisions"
+title = "Nedosažená shoda serverů vede na pauzu"
+view = "decisions"
 
 [[extra.related_audiences]]
 description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda serverů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"

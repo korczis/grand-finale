@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Who can see it: restricted · Release connectors – A Grand Finale card illustrating the made-up people the page is for: A restricted circle sees the result: a team, administrators or a service with…"
 og_image = "social/en/facet-release-visibility-restricted.png"
 path = "en/connectors/release/visibility/restricted/"
+readers = ["everyone"]
 title_tag = "Who can see it: restricted · Release connectors · Grand Finale"
 value = "restricted"
 value_label = "restricted"
 value_text = "A restricted circle sees the result: a team, administrators or a service with access. Never the public."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -106,9 +108,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 2
-label = "simulated"
-path = "en/connectors/release/status/simulated/"
-value = "simulated"
+label = "documented"
+path = "en/connectors/release/status/documented/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -227,7 +229,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -247,7 +249,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
+description = "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -299,15 +301,15 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Team escalation"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
+description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -327,7 +329,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -399,8 +401,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Team notification"
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "restricted"

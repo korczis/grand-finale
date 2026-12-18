@@ -14,7 +14,9 @@ og_alt = "Simulation – A Grand Finale card illustrating the made-up people the
 og_image = "social/en/page-simulate.png"
 path = "en/simulate/"
 plan = "sim/plan.json"
+readers = ["everyone"]
 title_tag = "Simulation · Grand Finale"
+view = "overview"
 wasm = "wasm/gf_wasm.wasm"
 
 [[extra.crumbs]]

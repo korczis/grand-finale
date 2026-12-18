@@ -47,9 +47,11 @@ limits = "Rotace klíčů přátel uprostřed [cyklu](/grand-finale/slovnik/#cyc
 og_alt = "Důvěryhodné kontakty – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus…"
 og_image = "social/cs/feature-trusted-contacts.png"
 path = "funkce/duveryhodne-kontakty/"
+readers = ["away-for-a-while", "family-friends", "maintainers-founders", "living-alone", "family-business", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Důvěryhodné kontakty · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."

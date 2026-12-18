@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 54
+count = 52
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -17,7 +17,9 @@ lead = "Plán se pravidelně ptá a odpověď musí být vědomá: kód z výzvy
 og_alt = "Vědomé potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."
 og_image = "social/cs/topic-confirmation.png"
 path = "temata/potvrzeni/"
+readers = ["everyone"]
 title_tag = "Vědomé potvrzení · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"
@@ -261,11 +263,6 @@ description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10
 path = "simulace/bezne-potvrzeni/"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
 
-[[extra.groups.items]]
-description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/planovana-nepritomnost/"
-title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
-
 [[extra.groups]]
 at = "funkce/"
 title = "Funkce"
@@ -290,7 +287,7 @@ path = "pravidla/aktivita-neni-potvrzeni/"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
 [[extra.groups.items]]
-description = "Pravidla, která nikdo neobejde: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a čím je to doloženo."
+description = "Pravidla, která engine vynucuje v simulaci: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a které testy to ukazují."
 path = "pravidla/"
 title = "Pravidla"
 
@@ -346,11 +343,6 @@ description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdn
 path = "otazky/"
 title = "Otázky"
 
-[[extra.groups.items]]
-description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
-path = "slovnik/"
-title = "Slovník pojmů"
-
 [[extra.groups]]
 at = "konektory/"
 title = "Konektory"
@@ -381,7 +373,7 @@ path = "konektory/detekce/co-dela/pozorovani/"
 title = "Co dělá: pozorování · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Rozhraní je popsané a zaregistrované: jádro ví, co by konektor potřeboval, ale odmítne ho spustit. Nic neběží. Konektory detekce s touto hodnotou: 1."
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory detekce s touto hodnotou: 4."
 path = "konektory/detekce/stav/popsano/"
 title = "Stav: popsáno · Konektory detekce"
 
@@ -391,57 +383,57 @@ path = "konektory/detekce/citlivost/stredni-citlivost/"
 title = "Citlivost: střední citlivost · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+description = "Simulováno. Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 path = "konektory/detekce/potvrzeni-e-mailem/"
 title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
 
 [[extra.groups.items]]
-description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
+description = "Navrženo. Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
 path = "konektory/detekce/oznameni-v-telefonu/"
 title = "Potvrzení přes oznámení v mobilu jedním dotykem"
 
 [[extra.groups.items]]
-description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
+description = "Navrženo. Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
 path = "konektory/detekce/telegram-bot/"
 title = "Potvrzení přes Telegram bota"
 
 [[extra.groups.items]]
-description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+description = "Navrženo. Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
 path = "konektory/detekce/potvrzeni-pres-matrix/"
 title = "Potvrzení přes Matrix v šifrované místnosti"
 
 [[extra.groups.items]]
-description = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
+description = "Navrženo. Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
 path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
 title = "Potvrzení přes Slack nebo Discord"
 
 [[extra.groups.items]]
-description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
+description = "Simulováno. Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
 path = "konektory/detekce/podepsany-git-commit/"
 title = "Potvrzení podepsaným Git commitem"
 
 [[extra.groups.items]]
-description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
+description = "Navrženo. Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
 path = "konektory/detekce/pristupovy-klic/"
 title = "Potvrzení přístupovým klíčem bez hesla"
 
 [[extra.groups.items]]
-description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
+description = "Popsáno. Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
 path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
 title = "Potvrzení zprávou podepsanou klíčem peněženky"
 
 [[extra.groups.items]]
-description = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
+description = "Navrženo. Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
 path = "konektory/detekce/podepsany-webhook/"
 title = "Potvrzení podepsaným webhookem z vlastního nástroje"
 
 [[extra.groups.items]]
-description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
+description = "Navrženo. Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
 path = "konektory/detekce/obecny-webhook-udalosti/"
 title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 
 [[extra.groups.items]]
-description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
+description = "Popsáno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
 

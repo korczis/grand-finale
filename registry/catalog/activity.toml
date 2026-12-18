@@ -674,9 +674,9 @@ actions = ["stand-down", "confirm-check-in"]
 feedback = ["cycle-closed"]
 activity = ["hold-running"]
 rules = ["hold-and-stand-down"]
-use_cases = ["late-reply", "confidential-bundle"]
+use_cases = ["late-reply", "confidential-bundle", "planned-absence"]
 academy = ["recipient-and-control"]
-trace = ["cancel.stand_down", "cancel.after_effect", "evidence.accepted.late_confirmation", "cycle."]
+trace = ["cancel.stand_down", "cancel.cycle_not_open", "cancel.after_effect", "evidence.accepted.late_confirmation", "cycle."]
 
 [entry.cs]
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
@@ -687,7 +687,7 @@ Odvolání je podepsané prohlášení, že tento cyklus má skončit. Je vázan
 
 Rozhoduje čas, kdy odvolání přijal plán; samo odvolání žádné datum nenese. Odvolání může přijít během okna, během čekání na přátele, během kola shody koordinátorů i během ochranné lhůty. Cyklus se pak uzavře jako odvolaný, počítadlo zmeškaných cyklů se vynuluje a plán čeká na další pravidelný cyklus.
 
-Odvolání přijaté po simulovaném účinku stopa zapíše, ale účinek nezmění: historie se nepřepisuje. Odvolání s neplatným podpisem nebo pro jiný cyklus nic nezastaví.
+Odvolání přijaté po simulovaném účinku stopa zapíše, ale účinek nezmění: historie se nepřepisuje. Odvolání s neplatným podpisem nic nezastaví. Nezastaví nic ani platné odvolání pro cyklus, který ještě nezačal nebo už skončil: stopa to napíše hned, jak přijde, a ty ho pošleš znovu, až cyklus poběží.
 """
 motives = [
   "Chceš jistotu, že tvůj jediný podpis má nad celým plánem poslední slovo.",
@@ -709,7 +709,7 @@ A stand-down is a signed statement that this cycle is to end. It is bound to the
 
 What counts is when the plan received the stand-down; the stand-down itself carries no date. It can arrive during the window, while the friends are asked, during a coordinators' round, or during the hold. The cycle then closes as stood down, the missed count resets, and the plan waits for the next regular cycle.
 
-A stand-down received after the simulated effect is recorded but changes nothing: history is not rewritten. A stand-down with an invalid signature, or for another cycle, stops nothing.
+A stand-down received after the simulated effect is recorded but changes nothing: history is not rewritten. A stand-down with an invalid signature stops nothing. Neither does a valid one for a cycle that has not begun or is over: the trace says so as soon as it arrives, and you send it again once the cycle runs.
 """
 motives = [
   "You want to be sure your one signature has the last word over the whole plan.",

@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Potvrzení přítelem uzavře cyklus – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „čeká“. Stejný engine jako…"
 og_image = "social/cs/simulation-friend-confirmation.png"
 path = "simulace/potvrzeni-pritelem/"
+readers = ["family-friends"]
 timeline_alt = "Časová osa (odvozená ze simulace): Potvrzení přítelem uzavře cyklus"
 title_tag = "Simulace: Potvrzení přítelem uzavře cyklus · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."

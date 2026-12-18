@@ -25,8 +25,10 @@ og_image = "social/cs/people-adversary.png"
 path = "lide/protivnik/"
 portrait = "gen/person-adversary.svg"
 position = [7, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

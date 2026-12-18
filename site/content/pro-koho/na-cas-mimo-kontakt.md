@@ -23,8 +23,10 @@ og_alt = "Na čas mimo kontakt: ozve se ti někdo, komu věříš – Karta Gran
 og_image = "social/cs/audience-away-for-a-while.png"
 path = "pro-koho/na-cas-mimo-kontakt/"
 portrait = "gen/persona-away.svg"
+readers = ["away-for-a-while"]
 steps = ["Jednou za 14 dní odejde výzva e-mailem a SMS (dnes jen v simulaci).", "Klára do 7 dní neodpoví, i když cesty k ní fungovaly.", "Plán požádá Lenku, Ondru a Hanu, aby se jí ozvali. Mají na to 3 dny.", "Lenka jí zavolá a podepíše, že ji zastihla. Cyklus se zavře."]
 title_tag = "Na čas mimo kontakt: ozve se ti někdo, komu věříš · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -96,6 +98,12 @@ title = "Důvěryhodné kontakty"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/ozve-se-ti-blizky-clovek/?view=story"
+title = "Ozve se ti člověk, kterému věříš"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Sdílí: Přítel potvrzuje pod vlastní identitou · Důvěryhodné kontakty · Eskalace a ochranná lhůta"

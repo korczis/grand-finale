@@ -226,7 +226,7 @@ configure = [
   "Zapni oznámení a vyzkoušej si jednu odpověď.",
   "Přidej záložní kanál pro případ ztráty telefonu.",
 ]
-failure = "Když doručovací služba oznámení nefunguje nebo telefon dlouho není online a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Podpis cizím klíčem se odmítne."
+failure = "Když doručovací služba oznámení nefunguje nebo telefon dlouho není online a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Klepnutí na staré oznámení po zavření okna se zapíše jako pozdní odpověď. Podpis cizím klíčem se odmítne."
 timing = "Oznámení obvykle dorazí během vteřin, ale telefon v úsporném režimu ho může doručit až po odemčení. Okno počítá s časem, kdy hostitel přijal podepsanou odpověď."
 retention = "Do neměnného deníku se zapíše otisk klíče telefonu, výsledek ověření podpisu a čas přijetí. O tvém telefonu se nic dalšího neukládá."
 interacts = "Dobře se doplňuje s SMS nebo e-mailem ve stejném okně. Klíč v telefonu je stejného druhu jako u přístupového klíče, takže oba mohou sdílet jedno zařízení."
@@ -265,7 +265,7 @@ configure = [
   "Turn on notifications and try one answer.",
   "Add a fallback channel in case the phone is lost.",
 ]
-failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A signature by another key is refused."
+failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A tap on an old notification after the window closes is recorded as a late reply. A signature by another key is refused."
 timing = "A notification usually arrives within seconds, but a phone in power saving may deliver it only once unlocked. The window counts the time the host received the signed answer."
 retention = "The append-only log keeps the phone key's fingerprint, the signature check result and the time of receipt. Nothing else about your phone is stored."
 interacts = "Pairs well with SMS or email in the same window. The key in the phone is of the same kind as a passkey, so both can share one device."
@@ -306,7 +306,7 @@ description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Faj
 what = "Plán má v Telegramu svého bota. Na začátku cyklu ti napíše výzvu s kódem a ty mu odpovíš zprávou s tímto kódem. Píšeš tam, kde stejně trávíš čas, a nepotřebuješ další aplikaci."
 who = "Lidé, pro které je Telegram hlavní komunikační nástroj, včetně těch v místech, kde jiné služby padají nebo jsou blokované. Kdo potřebuje důvěrnost, zvolí radši Matrix nebo podpis klíčem."
 valid = "Platí jen zpráva z tvého zaregistrovaného účtu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Dvě fajfky, stav naposledy online ani reakce na zprávu se nepočítají. Čas, který zprávě přiřadí Telegram nebo tvůj telefon, nerozhoduje; rozhoduje čas, kdy ji přijal hostitel plánu."
-threats = "Konverzace s botem není šifrovaná od konce ke konci: Telegram ji vidí a ukládá na svých serverech. Kdo převezme tvůj účet, třeba přes SMS kód při přihlášení, může odpovídat za tebe; zapni si proto heslo pro dvoufázové ověření. Zopakovaná stará zpráva neprojde, protože nese kód jiné výzvy. V zemi, kde je Telegram sledovaný, může samotný kontakt s botem něco prozradit."
+threats = "Konverzace s botem není šifrovaná od konce ke konci: Telegram ji vidí a ukládá na svých serverech. Kdo převezme tvůj účet, třeba přes SMS kód při přihlášení, může odpovídat za tebe; zapni si proto heslo pro dvoufázové ověření. Kdo znovu pošle tvou starší zprávu, neuspěje: plán čeká kód té poslední výzvy. V zemi, kde je Telegram sledovaný, může samotný kontakt s botem něco prozradit."
 permissions = [
   "Tvůj účet v Telegramu, spárovaný s plánem jednorázovým kódem.",
   "Bot vidí jen zprávy, které mu sám pošleš; do ostatních konverzací nevidí.",
@@ -344,7 +344,7 @@ description = "A bot sends you a challenge on Telegram and you reply with its co
 what = "The plan has its own Telegram bot. At the start of a cycle it sends you a challenge with a code, and you reply with that code. You answer where you already spend your time, with no extra app."
 who = "People for whom Telegram is the main way to talk, including those in places where other services fail or are blocked. Anyone who needs confidentiality is better served by Matrix or a key signature."
 valid = "Only a message from your registered account that carries the current challenge's code and that the host received while the window was open. Two ticks, a last-seen status or a reaction do not count. The time Telegram or your phone assigns to the message does not decide; the time the plan's host received it does."
-threats = "A chat with a bot is not end-to-end encrypted: Telegram sees it and stores it on its servers. Someone who takes over your account, for example through the SMS login code, can answer for you, so turn on a two-step verification password. A replayed old message fails, because it carries another challenge's code. In a country where Telegram is watched, contact with the bot can itself reveal something."
+threats = "A chat with a bot is not end-to-end encrypted: Telegram sees it and stores it on its servers. Someone who takes over your account, for example through the SMS login code, can answer for you, so turn on a two-step verification password. Someone who resends your older message fails: the plan expects the code of the latest challenge. In a country where Telegram is watched, contact with the bot can itself reveal something."
 permissions = [
   "Your Telegram account, paired with the plan by a one-time code.",
   "The bot sees only the messages you send it; it cannot see your other chats.",
@@ -500,7 +500,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Přidej kanál, který ti zůstane i po odchodu z prostoru, třeba e-mail.",
 ]
-failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
+failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Co v týmovém prostoru napíšeš až po zavření okna, se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
 timing = "Zprávy bývají okamžité. Okno počítá s časem, kdy hostitel odpověď přijal."
 retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly a čas přijetí. Obsah konverzace se neukládá, platforma ho ale drží podle pravidel prostoru."
 interacts = "Hodí se jako jeden z více kanálů. Týmová oznámení a eskalace ve stejném prostoru jsou samostatné konektory na straně předání a s potvrzením nesouvisí."
@@ -539,7 +539,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "Add a channel that stays with you after you leave the workspace, such as email.",
 ]
-failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A reply from another account is refused."
+failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. What you post in the workspace after the window closes is recorded as late. A reply from another account is refused."
 timing = "Messages are usually instant. The window counts the time the host received the reply."
 retention = "The append-only log keeps the message identifier, the check result and the time of receipt. The conversation is not stored, though the platform keeps it under the workspace's rules."
 interacts = "Works as one of several channels. Team notifications and escalations in the same workspace are separate release connectors and have nothing to do with confirmation."

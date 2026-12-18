@@ -33,9 +33,11 @@ limits = "No network traffic between nodes."
 og_alt = "Self-hosted independent nodes – A Grand Finale card illustrating the made-up people the page is for: The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated…"
 og_image = "social/en/feature-self-hosting.png"
 path = "en/features/self-hosting/"
+readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 status = "proposed"
 status_label = "proposed"
 title_tag = "Self-hosted independent nodes · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."

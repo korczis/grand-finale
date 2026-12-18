@@ -25,8 +25,10 @@ og_alt = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek – Kart
 og_image = "social/cs/feedback-friends-asked.png"
 path = "zpetna-vazba/zadost-pratelum/"
 position = [5, 10]
+readers = ["everyone"]
 steps = ["Přečti si, co plán ví a do kdy potřebuje odpověď.", "Zkus dotyčného zastihnout po svém: telefonem, osobně nebo jinou cestou, kterou znáš.", "Podepiš „zastihl“, jen když jsi s ním opravdu mluvil; jinak podepiš „nezastihl“."]
 title_tag = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

@@ -14,7 +14,9 @@ notice = "Projekt je ve fázi simulace: všechny kanály a účinky jsou simulov
 og_alt = "Pro koho – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci…"
 og_image = "social/cs/page-audiences.png"
 path = "pro-koho/"
+readers = ["everyone"]
 title_tag = "Pro koho · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

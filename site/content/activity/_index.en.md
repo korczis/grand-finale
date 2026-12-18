@@ -14,7 +14,9 @@ lead = "The events the plan decided on are in the decision trace. Here you learn
 og_alt = "Activity – A Grand Finale card illustrating the made-up people the page is for: What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and…"
 og_image = "social/en/page-activity.png"
 path = "en/activity/"
+readers = ["everyone"]
 title_tag = "Activity · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

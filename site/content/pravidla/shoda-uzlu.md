@@ -21,9 +21,11 @@ og_alt = "Shoda serverů na stejném stavu – Karta Grand Finale s ilustrací v
 og_image = "social/cs/rule-node-agreement.png"
 path = "pravidla/shoda-uzlu/"
 proposed = false
+readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Shoda serverů na stejném stavu · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -131,7 +133,7 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Servery plánu se shodly, běží ochranná lhůta"
-n = 20
+n = 21
 offset = "+24d1h"
 
 [[extra.applied]]
@@ -366,10 +368,10 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 1637
+line = 1638
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1637"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1638"
 
 [extra.enforced.test]
 line = 60

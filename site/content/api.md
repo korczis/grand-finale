@@ -28,7 +28,9 @@ limit = "Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klí�
 og_alt = "API a nástroje pro umělou inteligenci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si…"
 og_image = "social/cs/page-api.png"
 path = "api/"
+readers = ["self-hosters", "maintainers-founders"]
 title_tag = "API a nástroje pro umělou inteligenci · Grand Finale"
+view = "developer"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -189,7 +191,7 @@ path = "simulace/"
 title = "Simulace"
 
 [[extra.more]]
-description = "Pravidla, která nikdo neobejde: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a čím je to doloženo."
+description = "Pravidla, která engine vynucuje v simulaci: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a které testy to ukazují."
 path = "pravidla/"
 title = "Pravidla"
 

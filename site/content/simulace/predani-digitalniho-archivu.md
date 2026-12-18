@@ -17,8 +17,10 @@ lang = "cs"
 og_alt = "Předání digitálního archivu určenému příjemci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předání digitálního archivu určenému příjemci: počet kroků 16, výsledek…"
 og_image = "social/cs/simulation-archive-handover.png"
 path = "simulace/predani-digitalniho-archivu/"
+readers = ["digital-legacy"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
 title_tag = "Simulace: Předání digitálního archivu určenému příjemci"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."

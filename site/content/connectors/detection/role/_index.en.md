@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "What it does · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: What the connector does in the plan: it carries, proves, attests, watches, delivers or…"
 og_image = "social/en/facet-detection-role.png"
 path = "en/connectors/detection/role/"
+readers = ["everyone"]
 title_tag = "What it does · Detection connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

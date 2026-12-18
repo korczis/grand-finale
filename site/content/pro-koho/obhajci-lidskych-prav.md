@@ -21,9 +21,11 @@ og_alt = "Obhájci lidských práv: cizí odpověď neprojde – Karta Grand Fin
 og_image = "social/cs/audience-human-rights-defenders.png"
 path = "pro-koho/obhajci-lidskych-prav/"
 portrait = "img/persona-human-rights-defenders.webp"
+readers = ["human-rights-defenders"]
 steps = ["První výzvu Lucía podepíše za 1 den a cyklus se zavře. Další začne po 14 dnech.", "Někdo zopakuje její starou odpověď, podepíše se cizím klíčem a hádá kód. Plán nic z toho nezapočítá.", "Okno skončí po 7 dnech bez platné odpovědi. Plán se zeptá přátel a během 3 dnů nikdo nic nepodepíše.", "Bez shody přátel se plán zastaví a čeká na člověka. Nikdo nic nedostane."]
 templates = []
 title_tag = "Obhájci lidských práv: cizí odpověď neprojde · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -94,8 +96,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "critical"
 sensitivity_label = "kritická citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Šifrovaný archiv"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
 visibility = "recipients"
@@ -114,8 +116,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Oznámení v messengeru"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -182,6 +184,12 @@ title = "Ověření důkazů"
 path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/podvrzene-odpovedi/?view=story"
+title = "Podvržená a znovu použitá odpověď"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Sdílí: Předání důvěrného balíku a odvolání v ochranné lhůtě · Podvržená a znovu použitá odpověď · Důkaz je vázaný na plán, cyklus, účel a výzvu · Ověření důkazů"

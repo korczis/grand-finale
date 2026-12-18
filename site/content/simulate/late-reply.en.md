@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "A late reply stops the cycle – A Grand Finale card illustrating the made-up people the page is for: A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your…"
 og_image = "social/en/simulation-late-reply.png"
 path = "en/simulate/late-reply/"
+readers = ["digital-legacy"]
 timeline_alt = "Timeline (derived from the simulation): A late reply stops the cycle"
 title_tag = "Simulation: A late reply stops the cycle · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."

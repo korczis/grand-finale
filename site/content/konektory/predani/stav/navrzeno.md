@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Stav: navrženo · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí…"
 og_image = "social/cs/facet-release-status-proposed.png"
 path = "konektory/predani/stav/navrzeno/"
+readers = ["everyone"]
 title_tag = "Stav: navrženo · Konektory předání · Grand Finale"
 value = "proposed"
 value_label = "navrženo"
 value_text = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -293,7 +295,7 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.items]]
-description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
+description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
@@ -633,7 +635,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.items]]
-description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
+description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto je přísné."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -653,7 +655,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
+description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití služba vydá nové a staré přestanou platit."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -698,7 +700,13 @@ path = "konektory/detekce/stav/navrzeno/"
 title = "Konektory detekce"
 
 [[extra.siblings]]
-count = 15
+count = 12
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+value = "documented"
+
+[[extra.siblings]]
+count = 3
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"
 value = "simulated"

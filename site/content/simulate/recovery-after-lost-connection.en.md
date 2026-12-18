@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "Recovery after a lost connection – A Grand Finale card illustrating the made-up people the page is for: Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's…"
 og_image = "social/en/simulation-recovery-after-outage.png"
 path = "en/simulate/recovery-after-lost-connection/"
+readers = ["conflict-zones"]
 timeline_alt = "Timeline (derived from the simulation): Recovery after a lost connection"
 title_tag = "Simulation: Recovery after a lost connection · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."

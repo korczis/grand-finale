@@ -21,8 +21,10 @@ og_alt = "A project that is not left without a maintainer – A Grand Finale car
 og_image = "social/en/audience-maintainers-founders.png"
 path = "en/for/maintainers-and-founders/"
 portrait = "img/persona-maintainers-founders.webp"
+readers = ["maintainers-founders"]
 steps = ["Every 14 days a challenge goes out to Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
 title_tag = "A project that is not left without a maintainer · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -92,7 +94,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -124,15 +126,15 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Source code archive"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -233,6 +235,12 @@ title = "Separate conditions per effect"
 path = "en/features/self-hosting/"
 text = "No network traffic between nodes."
 title = "Self-hosted independent nodes"
+
+[extra.opens]
+label = "For developers"
+path = "en/use-cases/project-handover-to-successor/?view=developer"
+title = "Handing a project to a named successor"
+view = "developer"
 
 [[extra.related_audiences]]
 description = "Shares: Forged and replayed replies · The hold and the stand-down · Only an authorized plan revision runs · Separate conditions per effect"

@@ -22,4 +22,18 @@ validation:
 evidence_required:
   - "the merged commit and a green verify job of its Pages run"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:55:37Z
+started_at: 2026-12-18T15:55:29Z
+started_event: sha256:75a2261b37556920d067ea32d2635ecc27687a8e221a1afd9211c89373767c3c
+verified_at: 2026-12-18T15:55:32Z
+verified_event: sha256:5db2fefd7b3bbc4563a6a0c9954fb2152cd22d576692e55550a9a3cde1832e97
+completed_at: 2026-12-18T15:55:37Z
+completed_event: sha256:77d8e87b7d5c6a59b3a4d60bf466893fdafeb994a732bf0c5bb071486aa6c781
+evidence:
+  - covers: "the merged commit and a green verify job of its Pages run"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: home-navigable.spec.mjs:23 the live check asks again after a 5xx, and refuses one that stays and any 404; home-navigable.spec.mjs:35 a page the host refuses once is opened again, and one it keeps refusing is not; home-navigable.spec.mjs:122 every heading and card on the en home page leads to its page (and 1 more)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:55:35Z

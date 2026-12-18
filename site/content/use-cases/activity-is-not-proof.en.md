@@ -20,12 +20,14 @@ og_alt = "Activity is not confirmation – A Grand Finale card illustrating the 
 og_image = "social/en/use-case-activity-not-proof.png"
 outcome = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a [friends' quorum](/grand-finale/en/glossary/#quorum) the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/activity-is-not-proof/"
+readers = ["journalists", "researchers"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/activity-is-not-proof/"
 situation = "Routine automated activity happens during the window, but the principal does not deliberately answer."
 table = [["Normal course", "Routine automated activity happens during the window, but the principal does not deliberately answer.", "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "A signed reply carried by a commit", "Valid when bound to the challenge", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
 title_tag = "Activity is not confirmation · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -105,7 +107,7 @@ use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 [[extra.connectors_detection]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
 group_label = "Cryptographic proof"
@@ -157,8 +159,8 @@ title = "Generic event webhook"
 use_cases = ["activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
-coverage = "explains"
-coverage_label = "The run shows the same rule"
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 family = "detection"
 group = "observation"
@@ -169,8 +171,8 @@ role = "evidence"
 role_label = "external evidence"
 sensitivity = "low"
 sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

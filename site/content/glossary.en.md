@@ -13,7 +13,9 @@ lang = "en"
 og_alt = "Glossary – A Grand Finale card illustrating the made-up people the page is for: What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the…"
 og_image = "social/en/page-glossary.png"
 path = "en/glossary/"
+readers = ["everyone"]
 title_tag = "Glossary · Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Home"
@@ -1082,6 +1084,10 @@ path = "en/features/self-hosting/"
 title = "Self-hosted independent nodes"
 
 [[extra.groups.terms.uses]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.groups.terms.uses]]
 path = "en/architecture/self-hosted-check-ins/"
 title = "Self-hosted check-in and escalation workflows"
 
@@ -1155,7 +1161,7 @@ path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 +++

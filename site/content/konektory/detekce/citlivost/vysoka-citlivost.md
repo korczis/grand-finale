@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Citlivost: vysoká citlivost · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Únik by ublížil tobě nebo lidem kolem tebe. Proto šifrování, co nejmenší okruh…"
 og_image = "social/cs/facet-detection-sensitivity-high.png"
 path = "konektory/detekce/citlivost/vysoka-citlivost/"
+readers = ["everyone"]
 title_tag = "Citlivost: vysoká citlivost · Konektory detekce · Grand Finale"
 value = "high"
 value_label = "vysoká citlivost"
 value_text = "Únik by ublížil tobě nebo lidem kolem tebe. Proto šifrování, co nejmenší okruh a přísné podmínky."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -63,7 +65,13 @@ path = "konektory/detekce/stav/"
 title = "Stav"
 
 [[extra.breakdown.values]]
-count = 4
+count = 2
+label = "popsáno"
+path = "konektory/detekce/stav/popsano/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 2
 label = "simulováno"
 path = "konektory/detekce/stav/simulovano/"
 value = "simulated"
@@ -155,8 +163,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
@@ -171,8 +179,8 @@ role = "attestation"
 role_label = "svědectví člověka"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Nezávislý svědek"
 use_cases = ["archive-handover", "cautious-policy"]
 

@@ -25,8 +25,10 @@ og_image = "social/cs/people-recipient.png"
 path = "lide/prijemce/"
 portrait = "gen/person-recipient.svg"
 position = [4, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Příjemce: ten, komu je účinek určený · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

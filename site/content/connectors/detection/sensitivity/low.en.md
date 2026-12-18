@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Sensitivity: low sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: If the signal reached the wrong hands, little harm would follow: it reveals…"
 og_image = "social/en/facet-detection-sensitivity-low.png"
 path = "en/connectors/detection/sensitivity/low/"
+readers = ["everyone"]
 title_tag = "Sensitivity: low sensitivity · Detection connectors"
 value = "low"
 value_label = "low sensitivity"
 value_text = "If the signal reached the wrong hands, little harm would follow: it reveals no content and no secret of yours."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -75,7 +77,13 @@ path = "en/connectors/detection/status/proposed/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 5
+count = 1
+label = "documented"
+path = "en/connectors/detection/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 4
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"
@@ -231,13 +239,13 @@ role = "evidence"
 role_label = "external evidence"
 sensitivity = "low"
 sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 
 [[extra.items]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -253,7 +261,7 @@ title = "Check-in window observer"
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.items]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"

@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "Forged and replayed replies – A Grand Finale card illustrating the made-up people the page is for: Forged and replayed replies: 21 steps, outcome “paused”. The command line's engine, in your browser."
 og_image = "social/en/simulation-forged-replies.png"
 path = "en/simulate/forged-replies/"
+readers = ["family-friends"]
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Simulation: Forged and replayed replies · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

@@ -17,7 +17,9 @@ og_alt = "Odpověď je víc než aktivita na internetu – Karta Grand Finale s 
 og_image = "social/cs/lesson-confirmation-is-evidence.png"
 path = "akademie/vedome-potvrzeni/"
 prompt = "Během čekání se na sociální síti objevil naplánovaný příspěvek. Uzavře tím plán cyklus?"
+readers = ["journalists", "self-hosters"]
 title_tag = "Odpověď je víc než aktivita na internetu · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."

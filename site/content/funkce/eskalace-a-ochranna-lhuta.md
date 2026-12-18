@@ -43,9 +43,11 @@ limits = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní
 og_alt = "Eskalace a ochranná lhůta – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta…"
 og_image = "social/cs/feature-escalation-grace.png"
 path = "funkce/eskalace-a-ochranna-lhuta/"
+readers = ["away-for-a-while", "digital-legacy", "family-friends", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Eskalace a ochranná lhůta · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -535,11 +537,11 @@ coverage_label = "Běh to skutečně používá"
 coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
 id = "planned-absence"
 label = "Tvoje odvolání: nic se nestane"
-n = 21
+n = 22
 offset = "+24d12h"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
-step = "simulace/planovana-nepritomnost/?step=21#s21"
+step = "simulace/planovana-nepritomnost/?step=22#s22"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
 +++

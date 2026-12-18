@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: People and evidence · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: What the people you chose, and documents from outside, can say about you. They…"
 og_image = "social/en/facet-detection-group-people.png"
 path = "en/connectors/detection/group/people/"
+readers = ["everyone"]
 title_tag = "Group: People and evidence · Detection connectors · Grand Finale"
 value = "people"
 value_label = "People and evidence"
 value_text = "What the people you chose, and documents from outside, can say about you. They tighten the conditions but start nothing alone."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"
@@ -52,7 +54,13 @@ path = "en/connectors/detection/status/proposed/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 3
+count = 2
+label = "documented"
+path = "en/connectors/detection/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 1
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"
@@ -145,8 +153,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
@@ -161,8 +169,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 

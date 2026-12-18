@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:52:08Z
+started_at: 2026-12-18T15:51:57Z
+started_event: sha256:71e8b37b1adfaad03df09c29b0f7a4fb1af12310f8fd9f42dc833bf0a2b4efec
+verified_at: 2026-12-18T15:52:01Z
+verified_event: sha256:9e04b80b3b792226ccd448c117dc40b2f125bf12ddb3448be05506a699fcd5c4
+completed_at: 2026-12-18T15:52:08Z
+completed_event: sha256:ca58b8a7fe99c29e8f3b1cfb38e771ea9c29a20aba21726836ff97084ca34fe5
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: templates.spec.mjs:15 maintainers and founders cs: linked from the index, persona, steps, simulation (and 1 more); templates.spec.mjs:50 every template names a plan, its simulation file and a step text in both languages; landing-premium.spec.mjs:18 premium landing cs 320px (and 7 more). ci run 50322062583: site::templates::tests::a_carrier_above_simulated_is_refused, site::templates::tests::the_registry_templates_are_sound_and_emitted"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:52:05Z

@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Status · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How far the connector really is. Never estimated: derived from what the engine really has, and…"
 og_image = "social/en/facet-detection-status.png"
 path = "en/connectors/detection/status/"
+readers = ["everyone"]
 title_tag = "Status · Detection connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"
@@ -68,24 +70,24 @@ label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 
 [[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [[extra.values]]
 count = 10
@@ -96,11 +98,11 @@ text = "Designed in words, nothing built yet. It describes what the connector wo
 value = "proposed"
 
 [[extra.values]]
-count = 1
+count = 4
 explore = "en/connectors/detection/?status=documented"
 label = "documented"
 path = "en/connectors/detection/status/documented/"
-text = "Its contract is written and registered: the engine knows what it would need, but refuses to construct it. Nothing runs."
+text = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier."
 value = "documented"
 
 [[extra.values]]
@@ -110,7 +112,7 @@ text = "Shown by a picture or a walkthrough, not by the engine. It helps underst
 value = "illustrated"
 
 [[extra.values]]
-count = 10
+count = 7
 explore = "en/connectors/detection/?status=simulated"
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"

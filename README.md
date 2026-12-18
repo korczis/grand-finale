@@ -39,7 +39,8 @@ A **principal** declares a plan:
 - **how** it is verified: signed replies, signed attestations, independent evidence;
 - **what** happens: messages, handing over data, delegating access, publishing, starting another
   workflow;
-- **under which conditions**: each effect has its own policy, authorization and limits.
+- **under which conditions**: each effect has its own node agreement and hold. One cycle performs at
+  most one effect today; several with different conditions in one handover are a design.
 
 A pure, deterministic engine evaluates the plan against an append-only log of signed evidence. It
 produces a trace of what it *would* do, and it executes nothing.
@@ -97,8 +98,8 @@ The worst outcome is not a message that arrives late. The worst outcome is that 
 a source while the journalist is merely out of signal. So every plan holds to these rules:
 
 - Silence is never equated with death.
-- Each effect has its own policy and authorization.
-- Sensitive content is encrypted, and permissions are the least that are needed.
+- Each effect has its own node agreement and its own hold.
+- Documents are synthetic. Encrypting sensitive content to its recipient is a design (ADR 0009).
 - Replayed statements, compromised keys and coercion are part of the threat model.
 - Evidence, friends' attestations and the consensus of operating nodes are kept independent.
 - When evidence is insufficient, the safe default is to perform no irreversible effect.

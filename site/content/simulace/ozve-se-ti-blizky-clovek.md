@@ -17,8 +17,10 @@ lang = "cs"
 og_alt = "Ozve se ti člověk, kterému věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ozve se ti člověk, kterému věříš: počet kroků 7, výsledek „čeká“. Stejný engine jako…"
 og_image = "social/cs/simulation-trusted-person-reaches.png"
 path = "simulace/ozve-se-ti-blizky-clovek/"
+readers = ["away-for-a-while"]
 timeline_alt = "Časová osa (odvozená ze simulace): Ozve se ti člověk, kterému věříš"
 title_tag = "Simulace: Ozve se ti člověk, kterému věříš · Grand Finale"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Domů"

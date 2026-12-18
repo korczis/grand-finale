@@ -17,7 +17,9 @@ og_alt = "Rehearse your plan before you trust it – A Grand Finale card illustr
 og_image = "social/en/lesson-rehearse-then-review.png"
 path = "en/academy/rehearse-and-review/"
 prompt = "One scenario passed. Does that establish that production channels and encrypted delivery are secure?"
+readers = ["self-hosters", "family-friends"]
 title_tag = "Rehearse your plan before you trust it · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -199,7 +201,7 @@ path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 
 [[extra.connectors]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 id = "provider-health-observer"
 path = "en/connectors/detection/provider-health-observer/"
 title = "When mail or the SMS gateway is down, silence does not count"

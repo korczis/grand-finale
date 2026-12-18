@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: a person's attestation · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Someone you trust signs what they know: that they reached you, or…"
 og_image = "social/en/facet-detection-role-attestation.png"
 path = "en/connectors/detection/role/attestation/"
+readers = ["everyone"]
 title_tag = "What it does: a person's attestation · Detection connectors"
 value = "attestation"
 value_label = "a person's attestation"
 value_text = "Someone you trust signs what they know: that they reached you, or that they did not. It is testimony, not a decision."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -40,7 +42,13 @@ path = "en/connectors/detection/status/"
 title = "Status"
 
 [[extra.breakdown.values]]
-count = 3
+count = 2
+label = "documented"
+path = "en/connectors/detection/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 1
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"
@@ -127,8 +135,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
@@ -143,8 +151,8 @@ role = "attestation"
 role_label = "a person's attestation"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 

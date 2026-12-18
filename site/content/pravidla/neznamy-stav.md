@@ -21,9 +21,11 @@ og_alt = "Neznámý stav není mlčení – Karta Grand Finale s ilustrací vymy
 og_image = "social/cs/rule-unknown-is-not-silence.png"
 path = "pravidla/neznamy-stav/"
 proposed = false
+readers = ["away-for-a-while", "journalists", "conflict-zones", "living-alone", "walking-home"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Neznámý stav není mlčení · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -194,7 +196,7 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Ověřené mlčení: kanály zdravé po celé okno"
-n = 8
+n = 9
 offset = "+21d"
 
 [[extra.applied]]
@@ -416,10 +418,10 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 684
+line = 685
 name = "settled"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L684"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L685"
 
 [extra.enforced.test]
 line = 112

@@ -17,7 +17,9 @@ lang = "cs"
 og_alt = "Co dělá · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom…"
 og_image = "social/cs/facet-detection-role.png"
 path = "konektory/detekce/co-dela/"
+readers = ["everyone"]
 title_tag = "Co dělá · Konektory detekce · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -24,8 +24,10 @@ og_alt = "Zaregistrovat klíč: kdo smí v plánu podepisovat – Karta Grand Fi
 og_image = "social/cs/actions-register-key.png"
 path = "akce/zaregistrovat-klic/"
 position = [6, 10]
+readers = ["everyone"]
 steps = ["Každý účastník si vytvoří vlastní klíč a pošle autorovi plánu jen veřejnou část.", "Ty ji přidáš do plánu s rolí: přítel, nebo koordinátor.", "Podepíšeš novou verzi plánu; bez podpisu se plán pozastaví."]
 title_tag = "Zaregistrovat klíč: kdo smí v plánu podepisovat · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

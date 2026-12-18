@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Technické pozorování · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co hlídá okna, kanály a servery, a co z toho nesmí vyvodit. Bez pozorování…"
 og_image = "social/cs/facet-detection-group-observation.png"
 path = "konektory/detekce/skupina/technicke-pozorovani/"
+readers = ["everyone"]
 title_tag = "Skupina: Technické pozorování · Konektory detekce · Grand Finale"
 value = "observation"
 value_label = "Technické pozorování"
 value_text = "Co hlídá okna, kanály a servery, a co z toho nesmí vyvodit. Bez pozorování je ticho jen neznámý stav."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"
@@ -64,7 +66,13 @@ path = "konektory/detekce/stav/navrzeno/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 4
+count = 1
+label = "popsáno"
+path = "konektory/detekce/stav/popsano/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 3
 label = "simulováno"
 path = "konektory/detekce/stav/simulovano/"
 value = "simulated"
@@ -163,8 +171,8 @@ role = "evidence"
 role_label = "vnější důkaz"
 sensitivity = "low"
 sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Pravidelný heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 107
+count = 108
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "silence"
 kind = "topic"
@@ -17,7 +17,9 @@ lead = "Silence means something only when the ways to reach you verifiably worke
 og_alt = "Silence and doubt – A Grand Finale card illustrating the made-up people the page is for: When silence counts, when the state is unknown, and why the plan would rather stop when in doubt."
 og_image = "social/en/topic-silence.png"
 path = "en/topics/silence-and-doubt/"
+readers = ["everyone"]
 title_tag = "Silence and doubt · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "confirmed"
@@ -426,7 +428,7 @@ path = "en/connectors/detection/"
 title = "Detection connectors"
 
 [[extra.groups.items]]
-description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover, a publication. Each effect under its own rule."
+description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover. Each says whether it is simulated or only described."
 path = "en/connectors/release/"
 title = "Release connectors"
 
@@ -481,7 +483,7 @@ path = "en/connectors/detection/status/proposed/"
 title = "Status: proposed · Detection connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 10."
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 7."
 path = "en/connectors/detection/status/simulated/"
 title = "Status: simulated · Detection connectors"
 
@@ -546,7 +548,7 @@ path = "en/connectors/release/role/notification/"
 title = "What it does: notification · Release connectors"
 
 [[extra.groups.items]]
-description = "Delivers content only to named recipients, encrypted for them. Release connectors with this value: 12."
+description = "Delivers content only to named recipients. Encrypting it for them is still a design. Release connectors with this value: 12."
 path = "en/connectors/release/role/private-delivery/"
 title = "What it does: private delivery · Release connectors"
 
@@ -566,7 +568,12 @@ path = "en/connectors/release/status/proposed/"
 title = "Status: proposed · Release connectors"
 
 [[extra.groups.items]]
-description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 15."
+description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Release connectors with this value: 12."
+path = "en/connectors/release/status/documented/"
+title = "Status: documented · Release connectors"
+
+[[extra.groups.items]]
+description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Release connectors with this value: 3."
 path = "en/connectors/release/status/simulated/"
 title = "Status: simulated · Release connectors"
 
@@ -591,7 +598,7 @@ path = "en/connectors/release/visibility/"
 title = "Who can see it · Release connectors"
 
 [[extra.groups.items]]
-description = "Only the people you named can see the result. The content is encrypted for them alone. Release connectors with this value: 16."
+description = "Only the people you named can see the result. Encrypting it for them is still a design. Release connectors with this value: 16."
 path = "en/connectors/release/visibility/recipients/"
 title = "Who can see it: recipients only · Release connectors"
 
@@ -616,97 +623,97 @@ path = "en/connectors/release/reversibility/irreversible/"
 title = "Reversibility: irreversible · Release connectors"
 
 [[extra.groups.items]]
-description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+description = "Simulated. The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 path = "en/connectors/detection/email-check-in/"
 title = "Email check-in: answer the challenge, not just open it"
 
 [[extra.groups.items]]
-description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+description = "Simulated. The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 path = "en/connectors/detection/sms-check-in/"
 title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
-description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+description = "Proposed. The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
 path = "en/connectors/detection/mobile-push-check-in/"
 title = "Check in from a phone notification with one tap"
 
 [[extra.groups.items]]
-description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
+description = "Proposed. A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
 path = "en/connectors/detection/telegram-bot-check-in/"
 title = "Check in through a Telegram bot"
 
 [[extra.groups.items]]
-description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
+description = "Proposed. Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
 path = "en/connectors/detection/generic-event-webhook/"
 title = "An event webhook: what happens around you, not proof it is you"
 
 [[extra.groups.items]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "Simulated. It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 path = "en/connectors/detection/check-in-window-observer/"
 title = "A window observer: when silence is a miss, and when it is unknown"
 
 [[extra.groups.items]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "Simulated. It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 path = "en/connectors/detection/provider-health-observer/"
 title = "When mail or the SMS gateway is down, silence does not count"
 
 [[extra.groups.items]]
-description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
+description = "Simulated. Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
 path = "en/connectors/detection/trusted-friend-attestation/"
 title = "Friends you trust confirm whether they reached you"
 
 [[extra.groups.items]]
-description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
+description = "Documented. A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 path = "en/connectors/detection/emergency-contact/"
 title = "An emergency contact in your family reports what they know"
 
 [[extra.groups.items]]
-description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
+description = "Documented. A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
 path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
 
 [[extra.groups.items]]
-description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+description = "Documented. A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
 path = "en/connectors/release/source-code-archive/"
 title = "An encrypted source code archive for named successors"
 
 [[extra.groups.items]]
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+description = "Simulated. A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 path = "en/connectors/release/infrastructure-runbook-handover/"
 title = "A server runbook for whoever takes your infrastructure over"
 
 [[extra.groups.items]]
-description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
+description = "Proposed. When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
 path = "en/connectors/release/operational-handover/"
 title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
-description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
+description = "Documented. When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 path = "en/connectors/release/team-escalation/"
 title = "Alerting your team when a member stops checking in"
 
 [[extra.groups.items]]
-description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
+description = "Proposed. Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
+description = "Documented. When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 path = "en/connectors/release/emergency-escalation/"
 title = "Alerting your emergency contact when you stop answering"
 
 [[extra.groups.items]]
-description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
+description = "Proposed. Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
 path = "en/connectors/release/ssh-key-handover/"
 title = "SSH access to your servers without sharing your key"
 
 [[extra.groups.items]]
-description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
+description = "Proposed. Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
 path = "en/connectors/release/recovery-codes/"
 title = "Recovery codes and backup keys for the people close to you"
 
 [[extra.groups.items]]
-description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
+description = "Proposed. The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
 path = "en/connectors/release/password-manager-emergency-access/"
 title = "Password manager emergency access, with no password handed over"
 

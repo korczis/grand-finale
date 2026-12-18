@@ -17,7 +17,9 @@ og_alt = "Make your decisions before you make a plan – A Grand Finale card ill
 og_image = "social/en/lesson-plan-before-an-absence.png"
 path = "en/academy/plan-ahead/"
 prompt = "Your daughter should receive a letter and your brother the family archive. Should one decision govern both?"
+readers = ["digital-legacy", "family-friends"]
 title_tag = "Make your decisions before you make a plan · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -97,8 +99,8 @@ why = "A shared condition sends the letter and the archive together every time, 
 
 [[extra.choices]]
 right = true
-text = "Not necessarily, each handover can have its own conditions."
-why = "Each effect can have its own conditions, recipient and waiting period. The plan in the simulation hands over only the archive and only to the brother; the letter to the daughter would be a plan of its own."
+text = "Not necessarily, this plan hands over only the archive."
+why = "The plan in the simulation hands over only the archive and only to the brother. The letter to the daughter would be a plan of its own, with its own conditions, recipient and waiting period."
 
 [[extra.choices]]
 right = false
@@ -248,7 +250,7 @@ List three things worth preserving or passing on: perhaps a personal letter, fam
 
 1. Choose a recurring check-in and a response window.
 2. Choose trusted people and describe precisely what they may attest to.
-3. Give every intended effect its own conditions.
+3. Make a separate plan for every effect that needs conditions of its own.
 4. Consider what happens during uncertainty and when you may cancel.
 
 ## Your first rehearsal

@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: observation · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Watches whether the channels and the watching itself worked. Without it…"
 og_image = "social/en/facet-detection-role-observer.png"
 path = "en/connectors/detection/role/observer/"
+readers = ["everyone"]
 title_tag = "What it does: observation · Detection connectors · Grand Finale"
 value = "observer"
 value_label = "observation"
 value_text = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -101,7 +103,7 @@ path = "en/connectors/detection/role/"
 title = "What it does"
 
 [[extra.items]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -117,7 +119,7 @@ title = "Check-in window observer"
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.items]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"

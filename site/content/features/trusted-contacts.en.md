@@ -47,9 +47,11 @@ limits = "Rotating friends' keys mid-cycle is a design."
 og_alt = "Trusted contacts – A Grand Finale card illustrating the made-up people the page is for: Registered friends attest under their own key whether they reached you. One confirmed contact can close the…"
 og_image = "social/en/feature-trusted-contacts.png"
 path = "en/features/trusted-contacts/"
+readers = ["away-for-a-while", "family-friends", "maintainers-founders", "living-alone", "family-business", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Trusted contacts · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."

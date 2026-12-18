@@ -13,7 +13,9 @@ lang = "cs"
 og_alt = "Slovník pojmů – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách…"
 og_image = "social/cs/page-glossary.png"
 path = "slovnik/"
+readers = ["everyone"]
 title_tag = "Slovník pojmů · Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -1062,6 +1064,10 @@ path = "funkce/samohostovani/"
 title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.groups.terms.uses]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.groups.terms.uses]]
 path = "architektura/rust-rhai-wasm/"
 title = "Rust, Rhai a WASM: kde co běží a proč"
 
@@ -1139,7 +1145,7 @@ path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 +++

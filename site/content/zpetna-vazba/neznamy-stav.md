@@ -24,8 +24,10 @@ og_alt = "Neznámý stav: plán neví, a proto se zastaví – Karta Grand Final
 og_image = "social/cs/feedback-unknown-state.png"
 path = "zpetna-vazba/neznamy-stav/"
 position = [4, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Neznámý stav: plán neví, a proto se zastaví · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

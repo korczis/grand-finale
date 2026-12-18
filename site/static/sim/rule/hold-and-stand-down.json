@@ -1,6 +1,7 @@
 {
   "engine_rules": [
     "cancel.stand_down",
+    "cancel.cycle_not_open",
     "cancel.after_effect",
     "evidence.accepted.late_confirmation"
   ],

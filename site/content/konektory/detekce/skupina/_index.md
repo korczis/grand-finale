@@ -17,7 +17,9 @@ lang = "cs"
 og_alt = "Skupina · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou…"
 og_image = "social/cs/facet-detection-group.png"
 path = "konektory/detekce/skupina/"
+readers = ["everyone"]
 title_tag = "Skupina · Konektory detekce · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

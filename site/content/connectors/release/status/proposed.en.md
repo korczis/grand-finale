@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Status: proposed · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Designed in words, nothing built yet. It describes what the connector would do, not what…"
 og_image = "social/en/facet-release-status-proposed.png"
 path = "en/connectors/release/status/proposed/"
+readers = ["everyone"]
 title_tag = "Status: proposed · Release connectors · Grand Finale"
 value = "proposed"
 value_label = "proposed"
 value_text = "Designed in words, nothing built yet. It describes what the connector would do, not what it can already do."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -213,7 +215,7 @@ path = "en/connectors/release/status/"
 title = "Status"
 
 [[extra.items]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -253,7 +255,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -293,7 +295,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
+description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -313,7 +315,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
+description = "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -353,7 +355,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
+description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -373,7 +375,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -433,7 +435,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
+description = "A prepared page or small site, such as a memorial or a statement, goes live only after the plan's strict conditions. Once out, you cannot take it back."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -453,7 +455,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
+description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -533,7 +535,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
+description = "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -633,7 +635,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"
@@ -698,7 +700,13 @@ path = "en/connectors/detection/status/proposed/"
 title = "Detection connectors"
 
 [[extra.siblings]]
-count = 15
+count = 12
+label = "documented"
+path = "en/connectors/release/status/documented/"
+value = "documented"
+
+[[extra.siblings]]
+count = 3
 label = "simulated"
 path = "en/connectors/release/status/simulated/"
 value = "simulated"

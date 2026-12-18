@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Kdo uvidí: veřejné · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká…"
 og_image = "social/cs/facet-release-visibility-public.png"
 path = "konektory/predani/kdo-uvidi/verejne/"
+readers = ["everyone"]
 title_tag = "Kdo uvidí: veřejné · Konektory předání · Grand Finale"
 value = "public"
 value_label = "veřejné"
 value_text = "Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká tajemství."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"
@@ -193,7 +195,7 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.items]]
-description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
+description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"

@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Dokumenty a média · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co předá soubory, archivy, fotky nebo nahrávky jmenovaným lidem, nebo jim k nim…"
 og_image = "social/cs/facet-release-group-documents.png"
 path = "konektory/predani/skupina/dokumenty-a-media/"
+readers = ["everyone"]
 title_tag = "Skupina: Dokumenty a média · Konektory předání · Grand Finale"
 value = "documents"
 value_label = "Dokumenty a média"
 value_text = "Co předá soubory, archivy, fotky nebo nahrávky jmenovaným lidem, nebo jim k nim otevře přístup."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"
@@ -58,7 +60,13 @@ path = "konektory/predani/stav/navrzeno/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 4
+count = 2
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 2
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"
 value = "simulated"
@@ -203,8 +211,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "critical"
 sensitivity_label = "kritická citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Šifrovaný archiv"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
 visibility = "recipients"
@@ -243,8 +251,8 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Osobní nahrávka"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"

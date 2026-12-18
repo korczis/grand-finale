@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Cryptographic proof · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A reply signed with a key only you hold. It shows that it really is you…"
 og_image = "social/en/facet-detection-group-crypto.png"
 path = "en/connectors/detection/group/crypto/"
+readers = ["everyone"]
 title_tag = "Group: Cryptographic proof · Detection connectors · Grand Finale"
 value = "crypto"
 value_label = "Cryptographic proof"
 value_text = "A reply signed with a key only you hold. It shows that it really is you, answering this very challenge."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"
@@ -161,7 +163,7 @@ title = "PGP-signed challenge"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
 [[extra.items]]
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
 group_label = "Cryptographic proof"

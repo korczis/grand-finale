@@ -35,7 +35,7 @@ configure = [
   "Zvol, jak často přijde výzva a jak dlouho je okno na odpověď.",
   "Vyzkoušej si v simulaci jednu odpověď včas, jednu pozdě a jednu podvrženou.",
 ]
-failure = "Když je forge nedostupná nebo hostitel plánu repozitář nevidí, ticho se nepočítá jako tvoje mlčení: okno skončí stavem neznámo a plán počká. Odpověď, která dorazí po zavření okna, se zaznamená jako pozdní a cyklus už nepotvrdí."
+failure = "Když je forge nedostupná nebo hostitel plánu repozitář nevidí, ticho se nepočítá jako tvoje mlčení: okno skončí stavem neznámo a plán počká. Commit, který dorazí po zavření okna, se zaznamená jako pozdní a cyklus už nepotvrdí."
 timing = "Okno se otevře s výzvou a zavře po lhůtě z plánu. Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením; datum v commitu nic nemění."
 retention = "Hostitel si zapíše otisk commitu, výsledek ověření podpisu a čas přijetí do neměnného deníku. Obsah repozitáře si neukládá."
 interacts = "Bývá jedním z několika kanálů téhož okna: stačí platná odpověď kterýmkoli z nich. Zdraví kanálu hlídá pozorovatel kanálů; bez něj je ticho na Gitu jen neznámý stav."
@@ -74,7 +74,7 @@ configure = [
   "Choose how often a challenge comes and how long the window for an answer stays open.",
   "Try one timely, one late and one forged answer in the simulation.",
 ]
-failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A reply that arrives after the window closes is recorded as late and no longer confirms the cycle."
+failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A commit that arrives after the window closes is recorded as late and no longer confirms the cycle."
 timing = "The window opens with the challenge and closes after the plan's timeout. Only a reply the host received between opening and closing belongs to it; the date in the commit changes nothing."
 retention = "The host writes the commit's hash, the signature check result and the time of receipt to an append-only log. It keeps no copy of the repository."
 interacts = "Usually one of several channels in the same window: a valid answer on any of them is enough. A channel observer watches the channel's health; without one, silence on Git is only unknown."
@@ -219,7 +219,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Poznač si, kdy klíč vyprší, a obnov ho včas.",
 ]
-failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podpis přijatý po zavření okna se zapíše jako pozdní. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
+failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podepsaný text, který dojde po zavření okna, se zapíše jako pozdní. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
 timing = "Podpis vytvoříš za chvíli, doručení záleží na zvoleném kanálu. Okno počítá s časem přijetí u hostitele, ne s časem v podpisu."
 retention = "Do neměnného deníku se zapíše otisk klíče, výsledek ověření podpisu a čas přijetí. Tvůj soukromý klíč se nikam neukládá."
 interacts = "Podpis může jet po e-mailu nebo jiném kanálu, který plán sleduje; kanál ho jen doručí. Podepsaný Git commit je příbuzný postup pro ty, kdo pracují v Gitu."
@@ -258,7 +258,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "Note when your key expires and renew it in time.",
 ]
-failure = "When the channel you send the signature on is down and the observer records it, the window ends as unknown and the plan waits. A signature received after the window closes is recorded as late. An invalid signature, a foreign key or another text is refused with its reason."
+failure = "When the channel you send the signature on is down and the observer records it, the window ends as unknown and the plan waits. A signed text that arrives after the window closes is recorded as late. An invalid signature, a foreign key or another text is refused with its reason."
 timing = "Signing takes a moment; delivery depends on the channel. The window counts the time of receipt at the host, not the time inside the signature."
 retention = "The append-only log keeps the key's fingerprint, the signature check result and the time of receipt. Your private key is never stored anywhere."
 interacts = "The signature can travel by email or any other channel the plan watches; the channel only delivers it. A signed Git commit is the related route for people who work in Git."
@@ -335,7 +335,7 @@ a = "Ano, blockchain je veřejný a uvidí se, kdy zpráva vznikla. Proto použi
 [connector.en]
 name = "Signed blockchain message"
 title = "Checking in with a message signed by your wallet key"
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 what = "You answer the challenge with a message signed by your crypto wallet's key and carrying the challenge's code. A blockchain can carry the message, so it depends on no single operator. From the signature the plan learns that the holder of the registered key sent it and that it answers this challenge."
 who = "People who manage a wallet and its keys routinely and want a channel nobody can simply switch off. Anyone who does not work with crypto gains nothing here and chooses a passkey or email."
 valid = "Only a message signed by the key of an address you registered in the plan beforehand, carrying the plan's fingerprint, the cycle number and a nonce, and received by the host while the window was open. An ordinary transaction, an incoming payment or any movement on the account does not count: that is only activity, and automation can do it. Block time is set by the network, not the host, so the time the plan's host received the message decides."

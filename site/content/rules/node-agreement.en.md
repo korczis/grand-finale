@@ -21,9 +21,11 @@ og_alt = "Node agreement on the same state – A Grand Finale card illustrating 
 og_image = "social/en/rule-node-agreement.png"
 path = "en/rules/node-agreement/"
 proposed = false
+readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "simulated"
 status_label = "simulated"
 title_tag = "Node agreement on the same state · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -131,7 +133,7 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "The plan's nodes agree; the hold runs"
-n = 20
+n = 21
 offset = "+24d1h"
 
 [[extra.applied]]
@@ -366,10 +368,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 1637
+line = 1638
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1637"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1638"
 
 [extra.enforced.test]
 line = 60
