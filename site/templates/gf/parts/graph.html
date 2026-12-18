@@ -43,7 +43,7 @@
   </div>
   {%- endif %}
   <figcaption class="sr-only">{{ g_label }}</figcaption>
-  <div x-cloak x-show="selected{% if g_live is defined and g_live %} && !asking(){% endif %}" class="mt-3 rounded-base border border-default bg-neutral-primary p-4" aria-live="polite" data-graph-inspector>
+  <div x-cloak x-show="selected{% if g_live is defined and g_live %} && !asking(){% endif %}" class="mt-3 rounded-base border border-default bg-neutral-primary p-4" :class="full && 'max-h-[35vh] shrink-0 overflow-y-auto'" aria-live="polite" data-graph-inspector>
     <template x-if="selected">
       <div>
         <p class="flex flex-wrap items-center gap-2 text-base sm:text-sm"><span class="font-semibold text-fg-brand" x-text="selected.kind_name"></span><span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-body" x-text="selected.status_label ? selected.status_label : selected.status === 'simulated' ? '{{ trans(key='graph_status_simulated', lang=lang) }}' : '{{ trans(key='graph_status_implemented', lang=lang) }}'"></span></p>

@@ -678,7 +678,10 @@ test('a connection is drawn with the mouse, and one that skips a safeguard is re
 
   // A release beside every step ends the line; so does Escape, without leaving full screen.
   await figure.locator('[data-graph-full]').click();
-  await expect.poll(() => canvas(page, 'cy.height()')).toBeGreaterThan(500);
+  // The step chosen before is still explained below the drawing, which keeps the larger part.
+  await expect(figure.locator('[data-graph-inspector]')).toBeVisible();
+  await expect.poll(() => canvas(page, 'cy.height()')).toBeGreaterThan(300);
+  expect(await figure.locator('[data-graph-inspector]').evaluate((el) => el.offsetHeight / window.innerHeight)).toBeLessThanOrEqual(0.36);
   const again = await spot(page, 'port:window>elapsed');
   await page.mouse.move(again.x, again.y);
   await page.mouse.down();
