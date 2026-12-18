@@ -126,9 +126,69 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
 path = "en/for/maintainers-and-founders/"
-portrait = "gen/persona-successor.svg"
+portrait = "img/persona-maintainers-founders.webp"
 situation = "Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
 title = "A project that is not left without a maintainer"
+
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+image_alt = "Illustration: a phone with a confirmation, a calm row of check-ins with the first two in green, and a mug of tea."
+path = "en/for/living-alone/"
+portrait = "img/persona-living-alone.webp"
+situation = "Karel, a made-up character, lives alone, grows plants and makes his tea in his grandmother's pot. His children would like to call each morning, but to him that feels like being watched. He also knows that if he went quiet for long, nobody would notice at once. He wanted something in between: a short question he can answer when he has a moment."
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+image_alt = "Illustration: an open workshop ledger, an hourglass, the line of a deadline and, past it, a late signed reply that still counts."
+path = "en/for/family-business/"
+portrait = "img/persona-family-business.webp"
+situation = "Ester, a made-up character, runs a bookbinding workshop she took over from her parents. The open orders, the paper prices and the way into the accounts are in her head alone. If she were out of touch for long, someone should know what comes next. But before the fair she works from morning to night and her phone lies under a pile of paper. A missed deadline must not look as if she were closing the shop."
+title = "A family business: a late reply breaks nothing"
+
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+image_alt = "Illustration: a measuring station by the water sends three records by itself; they stop at a line and a question mark stays behind it."
+path = "en/for/field-researchers/"
+portrait = "img/persona-researchers.webp"
+situation = "Arjun, a made-up character, measures the water of a lake far from town. The station uploads its values by itself, his posts about the project are written in advance, and the storage is paid for automatically. So his colleagues at home see lively traffic even when Arjun himself has been out of contact for some time. He wants the plan to tell apart what a device did and what he did."
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+image_alt = "Illustration: three forged signatures refused with a cross, a shield with a key and a sealed file beside it."
+path = "en/for/human-rights-defenders/"
+portrait = "img/persona-human-rights-defenders.webp"
+situation = "Lucía, a made-up character, has a small law office and helps people nobody else wants to help. It would suit some if her silence raised no questions. So she wants a plan that a message from someone else cannot calm, and whose record her office can check."
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.audiences]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+image_alt = "Illustration: a path over a ridge; an envelope sent before the cycle opens leads nowhere, the second one sent in time is confirmed in green."
+path = "en/for/solo-travellers/"
+portrait = "img/persona-solo-travellers.webp"
+situation = "Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she signed in advance that the next cycle should do nothing, like telling people at home when you will be back. But a stand-down counts only for a cycle that is running."
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.audiences]]
+description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+image_alt = "Illustration: an evening street with lamps, a phone and two paths to two people, each of whom gets one notice."
+path = "en/for/walking-home-at-night/"
+portrait = "img/persona-walking-home.webp"
+situation = "Mai, a made-up character, finishes late on Fridays and has a short walk home. She knows the way and enjoys it. Still, she agreed with the people close to her that they would want to know if she did not check in. She does not want to share her position or write to each of them. Tonight the confirmation is missing. The plan does not know why and claims nothing about it."
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.connector_families]]
 count = 21
@@ -264,6 +324,26 @@ title = "Feedback"
 description = "What a cycle writes to its log: a new challenge, a reply, a channel report, an attestation, agreement, the hold, and rejected evidence."
 path = "en/activity/"
 title = "Activity"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"

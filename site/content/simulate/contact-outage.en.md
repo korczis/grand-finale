@@ -61,6 +61,12 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.counter]]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -125,6 +131,7 @@ state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-channel-outage.svg"
 trace_digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -214,6 +221,11 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [extra.use_case]
 description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."

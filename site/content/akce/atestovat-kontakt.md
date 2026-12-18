@@ -198,6 +198,11 @@ path = "pravidla/atestace-pritele/"
 status = "implemented"
 title = "Přítel potvrzuje pod vlastní identitou"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
 [[extra.trace]]
 id = "attestation.contact"
 label = "Přítel potvrzuje: zastihl/a"

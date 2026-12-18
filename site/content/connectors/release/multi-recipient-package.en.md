@@ -116,7 +116,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
@@ -229,6 +229,26 @@ visibility_label = "recipients only"
 [[extra.simulated_by]]
 kind = "effect type"
 ref = "effect.simulated_release"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.text]
 configure = ["Decide who should get what, and name a recipient for each part.", "Check each recipient's public key with them.", "Encrypt each part separately on your own device and store only the results in the plan.", "Put the more sensitive parts under a stricter rule, and walk the whole path in the simulation."]

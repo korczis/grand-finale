@@ -22,5 +22,5 @@
   </section>
   {%- endfor %}
 </div>
-<p class="mt-8 text-base text-body"><a href="{{ base }}data/connectors.json" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_inventory", lang=lang) }}</a></p>
+<p class="mt-8 text-base text-body"><a href="{{ base }}data/connectors.json" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_inventory", lang=lang) }}</a> · <a href="{{ base }}{{ trans(key="path_api", lang=lang) }}" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="nav_api", lang=lang) }}</a></p>
 {% endblock content %}

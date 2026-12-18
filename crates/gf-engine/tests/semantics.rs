@@ -3,7 +3,7 @@
 //! bounds, cancellation ordering, export/reimport, and property tests over adversarial noise.
 
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
-use gf_engine::eval::{evaluate, evaluate_with, Trace};
+use gf_engine::eval::{evaluate, evaluate_with, Intent, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
 use gf_model::time::{parse_instant, parse_span, DAY, HOUR};
 use gf_model::validate::{parse_and_validate, validate, AuthState, Issue};
@@ -556,15 +556,15 @@ fn a_weaker_quorum_behind_a_failed_one_is_reported() {
 
 /// The promise of every page and of the README: the principal stops the plan at any moment before
 /// the hold ends, by a signed stand-down or by a valid reply, whatever the servers are doing. It is
-/// swept hour by hour over every fixture that ends in a release, and over rounds in which a server
+/// swept hour by hour over every fixture that ends in an effect, a release or a safety notice alike,
+/// and over rounds in which a server
 /// saw a different position or voted hold, because the rest of such a round once went unread.
 #[test]
 fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
+    const EFFECTS: [&str; 2] = ["simulated_release", "simulated_safety_notice"];
     let releases = |t: &Trace| {
-        t.intents
-            .iter()
-            .filter(|i| i.kind == "simulated_release")
-            .count()
+        let is_effect = |i: &&Intent| EFFECTS.contains(&i.kind.as_str());
+        t.intents.iter().filter(is_effect).count()
     };
     let mut runs: Vec<(String, Scenario)> = all_scenarios()
         .into_iter()
@@ -577,17 +577,21 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     }))
     .unwrap();
     runs.push(("a server votes hold in the first round".into(), hold_vote));
-    assert!(runs.len() >= 4, "the fixtures that end in a release shrank");
+    assert!(runs.len() >= 4, "the fixtures that end in an effect shrank");
     let mut lost = Vec::new();
     for (name, base) in runs {
         let p = plan(&base.plan);
         let t = run(&p, &base).trace;
-        let effect = t.intents.iter().find(|i| i.kind == "simulated_release");
-        let at = parse_instant(&effect.expect("ends in a release").at).unwrap();
+        let effect = t
+            .intents
+            .iter()
+            .find(|i| EFFECTS.contains(&i.kind.as_str()));
+        let at = parse_instant(&effect.expect("ends in an effect").at).unwrap();
+        let channel = &p.channels.last().expect("a channel to answer on").id;
         for hour in 0..=(at - first(&p)) / HOUR {
             for act in [
                 serde_json::json!({"do": "cancel"}),
-                serde_json::json!({"do": "confirm", "channel": "ch.git"}),
+                serde_json::json!({"do": "confirm", "channel": channel}),
             ] {
                 let mut event = act.clone();
                 event["cycle"] = 0.into();
@@ -604,7 +608,7 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     }
     assert!(
         lost.is_empty(),
-        "released in spite of the principal:\n{}",
+        "an effect ran in spite of the principal:\n{}",
         lost.join("\n")
     );
 }

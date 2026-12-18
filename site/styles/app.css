@@ -198,11 +198,11 @@ main code {
   h2, h3 { break-after: avoid; }
 }
 
-/* A page with a story sheet prints that sheet alone, on one A4 page, whichever view is open and in
-   either theme (gf/parts/sheet.html). Everything that neither holds the sheet nor is in it goes. */
+/* A page with a story sheet prints that sheet alone, on one A4 page, whichever view is open, in
+   either theme and in whatever font the reader's system has (the wide ones need the spare room) (gf/parts/sheet.html). Everything that neither holds the sheet nor is in it goes. */
 @page sheet {
   size: A4;
-  margin: 12mm 15mm;
+  margin: 11mm 14mm;
 }
 @media print {
   body:has([data-sheet]) *:not(:has([data-sheet]), [data-sheet], [data-sheet] *) {
@@ -236,8 +236,11 @@ main code {
   [data-sheet] h4 { font-size: var(--print-base); }
   [data-sheet] [data-sheet-lead] { font-size: var(--print-lg); line-height: 1.35; }
   [data-sheet] section { break-inside: avoid; }
-  [data-sheet] [data-sheet-part] { margin-top: 3mm; }
+  [data-sheet] [data-sheet-part] { margin-top: 2.5mm; }
   [data-sheet] [data-sheet-run] { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; padding-top: 3mm; }
   [data-sheet] :is([data-sheet-moments], [data-sheet-else], [data-sheet-source]) { font-size: var(--print-xs); line-height: 1.35; }
+  /* A run has up to some twenty moments: set close, the longest still leaves room for its source. */
+  [data-sheet] [data-sheet-moments] { display: grid; row-gap: 0; }
+  [data-sheet] [data-sheet-moments] li { margin: 0; line-height: 1.25; }
   [data-sheet] [data-sheet-source] { margin-top: 4mm; }
 }

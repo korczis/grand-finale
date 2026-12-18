@@ -20,7 +20,7 @@ limit = "Grand Finale does not transfer a repository, registry rights or deploy 
 og_alt = "A project that is not left without a maintainer – A Grand Finale card illustrating the made-up people the page is for: Name a successor for your repository, package registry and deploys in advance…"
 og_image = "social/en/audience-maintainers-founders.png"
 path = "en/for/maintainers-and-founders/"
-portrait = "gen/persona-successor.svg"
+portrait = "img/persona-maintainers-founders.webp"
 steps = ["Every 14 days a challenge goes out to Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
 title_tag = "A project that is not left without a maintainer · Grand Finale"
 views = ["story", "a4"]
@@ -69,7 +69,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_release]]
 description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
@@ -249,11 +249,11 @@ path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.related_audiences]]
-description = "Shares: The hold and the stand-down · Separate conditions per effect"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
+description = "Shares: Handing a project to a named successor · The hold and the stand-down · Trusted contacts"
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
 
 [[extra.rules]]
 description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
@@ -388,6 +388,26 @@ name = "Marek"
 paragraph = "Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
 perex = "Dozens of projects depend on Marek's library and only he holds the rights to it. So he names a successor in advance. The plan asks Marek first, then his trusted contacts, and finally leaves Marek another 72 hours to stop it."
 sentence = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.templates]]
 editor = "en/simulate/?template=maintainer-handover#editor"

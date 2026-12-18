@@ -3,7 +3,7 @@
 // exactly one A4 page.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { BASE, expect, ROOT, test, widerFont } from './fixtures.mjs';
+import { BASE, expect, ROOT, test } from './fixtures.mjs';
 
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const text = (block, key) => block.match(new RegExp(`^${key} = "(.*)"$`, 'm'))[1].replaceAll('\\"', '"');
@@ -24,6 +24,7 @@ test('the story registry and the scenario pages cover each other', () => {
 
 for (const [lang, list] of Object.entries(LIST)) {
   test(`each length of a story is where a reader needs it (${lang})`, async ({ page }) => {
+    test.slow(); // walks a whole section of the site
     await page.goto(BASE + list);
     for (const c of cases) {
       await expect(page.locator(`main a[href$="/${c[lang]}/"]`).first(), c.id).toContainText(text(told[c.id], `${lang}.sentence`));
@@ -49,6 +50,7 @@ for (const [lang, list] of Object.entries(LIST)) {
   });
 
   test(`an audience tells its own story of a run in the same four lengths (${lang})`, async ({ page }) => {
+    test.slow(); // walks a whole section of the site
     await page.goto(BASE + HUB[lang]);
     for (const a of people) {
       await expect(page.locator(`main a[href$="/${a[lang]}/"]`).first(), a.id).toContainText(text(a.b, `${lang}.sentence`));
@@ -78,15 +80,17 @@ for (const [lang, list] of Object.entries(LIST)) {
     expect(page.consoleErrors).toEqual([]);
   });
 
-  for (const [c, at] of [...cases.map((x) => [x, list]), ...people.map((x) => [x, HUB[lang]])]) {
-    test(`prints on exactly one A4 page, in a wider font too: ${at}${c[lang]}`, async ({ page }) => {
-      await page.goto(`${BASE}${at}${c[lang]}/`);
-      for (const font of ['its own font', 'a wider font']) {
-        if (font === 'a wider font') await widerFont(page);
+  // The site uses the reader's own system font, so the sheet must also fit in a wide one.
+  for (const [font, css] of [['the system font', ''], ['a wide font', "* { font-family: Verdana, 'DejaVu Sans', sans-serif !important; }"]]) {
+    test(`every story prints on exactly one A4 page in ${font} (${lang})`, async ({ page }) => {
+      test.slow(); // walks every scenario and every audience
+      for (const [c, at] of [...cases.map((x) => [x, list]), ...people.map((x) => [x, HUB[lang]])]) {
+        await page.goto(`${BASE}${at}${c[lang]}/`);
+        if (css) await page.addStyleTag({ content: css });
         const pdf = await page.pdf({ preferCSSPageSize: true });
-        expect(pdfPages(pdf), font).toBe(1);
+        expect(pdfPages(pdf), c.id).toBe(1);
         const [, w, h] = pdf.toString('latin1').match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/);
-        expect([Math.round(w), Math.round(h)], font).toEqual([595, 842]);
+        expect([Math.round(w), Math.round(h)], c.id).toEqual([595, 842]);
       }
     });
   }

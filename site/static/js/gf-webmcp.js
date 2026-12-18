@@ -1,0 +1,54 @@
+// The site's tools in the browser: fetched once, run by gf-tools.js, and offered to the browser's
+// agent where it has WebMCP (window.toolManager, the WebMCP draft of 2026-12-16). base.html loads
+// this module only in such a browser; the API page loads it for its console when a tool is first
+// used. The engine and the data are fetched when a tool is called.
+import { toolbox } from './gf-tools.js';
+import { engineFrom } from './gf-wasm.js';
+
+const { base, lang } = document.body.dataset;
+const kept = new Map();
+
+async function load(path, as) {
+  const r = await fetch(base + path);
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return r[as]();
+}
+
+// Each file once; a failed load is forgotten, so the next call asks again.
+function once(key, make) {
+  if (!kept.has(key)) kept.set(key, make().catch((e) => { kept.delete(key); throw e; }));
+  return kept.get(key);
+}
+
+const read = (path) => once(path, () => load(path, 'json'));
+const engine = () => once('engine', async () => engineFrom(await load('wasm/gf_wasm.wasm', 'arrayBuffer')));
+
+export const tools = () => once('tools', async () => toolbox({ registry: await read(`api/v1/${lang}/tools.json`), read, engine }));
+export const sample = () => read('sim/plan.json');
+
+// How many tools the browser took, or null where it has no WebMCP.
+export const offer = () => once('offer', async () => {
+  const manager = window.toolManager;
+  if (!manager) return null;
+  const registering = (async () => {
+    const box = await tools();
+    await Promise.all(box.tools.map((t) => manager.registerTool({
+      name: t.name,
+      execute: (input, options) => box.call(t.name, input, options),
+      naturalLanguageProperties: {
+        title: t.title,
+        description: t.description,
+        inputSchema: t.inputSchema,
+        outputSchema: t.outputSchema,
+        annotations: {
+          readOnlyHint: t.annotations.readOnlyHint,
+          consequentialHint: t.annotations.consequentialHint,
+          untrustedContentHint: t.annotations.untrustedContentHint,
+        },
+      },
+    })));
+    return box.tools.length;
+  })();
+  manager.waitForToolsUntil(registering);
+  return registering;
+});
