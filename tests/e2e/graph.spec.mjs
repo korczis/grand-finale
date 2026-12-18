@@ -60,7 +60,7 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
 // The trunk's train was refused on Linux for words no Mac showed over each other (#117).
 test('an outcome gets the room its words take in a wide font', async ({ page }) => {
   await wideInter(page);
-  for (const [url, width] of [['jak-to-funguje/', 390], ['en/how-it-works/', 1440], ['architektura/model-planu/', 390], ['funkce/overeni-dukazu/', 1440]]) {
+  for (const [url, width] of [['jak-to-funguje/', 390], ['en/how-it-works/', 390], ['en/how-it-works/', 1440], ['architektura/model-planu/', 390], ['funkce/overeni-dukazu/', 1440]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(BASE + url);
     await ready(page);
@@ -74,12 +74,14 @@ test('an outcome gets the room its words take in a wide font', async ({ page }) 
       const words = cy.nodes('.port').map((n) => ({ text: n.data('text'), x: n.position('x'), box: n.boundingBox({ includeNodes: false }) }));
       const nodes = cy.nodes('.node').map((n) => n.boundingBox({ includeLabels: false }));
       return {
+        zoom: cy.zoom(),
         wider: inter / pen.measureText('handover in plain words').width,
         clash: words.flatMap((a, i) => words.slice(i + 1).filter((b) => meets(a.box, b.box)).map((b) => `${a.text} / ${b.text}`)),
         hidden: dir === 'RIGHT' ? words.filter((w) => nodes.some((n) => n.x1 > w.x && meets(w.box, n))).map((w) => w.text) : [],
       };
     });
     expect(seen.wider, 'this machine has no wide font to test with').toBeGreaterThan(1.1);
+    expect(seen.zoom, `${url}: readable at ${width} px`).toBeGreaterThanOrEqual(width < 500 ? 0.65 : 0.85);
     expect(seen.clash, `${url}: outcome words overlap`).toEqual([]);
     expect(seen.hidden, `${url}: words under a node`).toEqual([]);
   }

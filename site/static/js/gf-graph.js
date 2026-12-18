@@ -90,7 +90,7 @@
         const outs = n.outcomes.length;
         // Side by side (top to bottom) each port is as wide as its label, so ELK spaces them
         // apart; stacked (left to right) each takes one line.
-        const label = (o) => wide(said(n, o)) + 8;
+        const label = (o) => wide(said(n, o)) + 4;
         const need = dir === 'RIGHT' ? (outs + 1) * PORT : n.outcomes.reduce((sum, o) => sum + label(o) + 6, 16);
         const w = dir === 'RIGHT' ? size.w : Math.max(size.w, need);
         const h = Math.max(dir === 'RIGHT' ? need : 0, textHeight(n, w, size));
