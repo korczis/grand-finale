@@ -32,19 +32,19 @@
   <div class="mt-4" x-cloak x-show="trace">
     <p class="text-base text-body sm:text-sm">{{ trans(key="own_now", lang=lang) }}: <code x-text="now" data-own="now"></code></p>
     <div class="mt-3 rounded-base border border-brand-subtle bg-brand-softer p-5" role="status" data-own="says">
-      {%- for s in ["window", "attestation", "round", "hold", "confirmed", "cancelled", "paused", "effected"] %}
-      <template x-if="stage() === '{{ s }}'"><div><p class="text-lg font-semibold text-heading">{{ trans(key="own_" ~ s ~ "_h", lang=lang) }}</p><p class="mt-1 text-base text-body">{{ trans(key="own_" ~ s, lang=lang) }}</p></div></template>
+      {%- for s in ex.says %}
+      <template x-if="stage() === '{{ s.stage }}'"><div><p class="text-lg font-semibold text-heading">{{ s.title }}</p><p class="mt-1 text-base text-body">{{ s.text }}</p></div></template>
       {%- endfor %}
     </div>
     <div class="mt-4 flex flex-wrap gap-2" x-show="stage() === 'window'">
       <button type="button" @click="confirm()" class="{{ go }}" data-own="confirm">{{ trans(key="own_confirm", lang=lang) }}</button>
-      <button type="button" @click="wait()" class="{{ btn }}" data-own="silence">{{ trans(key="own_silence", lang=lang) }}</button>
+      <button type="button" @click="wait()" class="{{ btn }}" data-own="silence">{{ ex.silence }}</button>
     </div>
     <div class="mt-4" x-show="stage() === 'attestation'">
       <ul class="grid gap-3 md:grid-cols-3">
         <template x-for="f in friends()" :key="f"><li class="rounded-base border border-default bg-neutral-primary p-4" :data-friend="f">
           <p class="font-semibold text-heading" x-text="name(f)"></p>
-          <p class="mt-1 min-h-6 text-base text-body sm:text-sm" aria-live="polite" :data-heard="heard(f)?.kind"><span x-show="heard(f)?.kind === 'accepted'">{{ trans(key="own_heard_accepted", lang=lang) }}</span><span class="text-fg-danger-strong" x-show="heard(f)?.kind === 'rejected'">{{ trans(key="own_heard_rejected", lang=lang) }}</span> <code x-show="heard(f)" x-text="heard(f)?.rule"></code></p>
+          <p class="mt-1 min-h-6 text-base text-body sm:text-sm" aria-live="polite" :data-heard="heard(f)?.kind"><span x-show="heard(f)?.kind === 'accepted'">{{ trans(key="own_heard_accepted", lang=lang) }}</span><span class="text-fg-danger-strong" x-show="heard(f)?.kind === 'rejected'">{{ trans(key="own_heard_rejected", lang=lang) }}</span><span class="text-fg-danger-strong" x-show="heard(f)?.kind === 'conflicting'">{{ trans(key="own_heard_conflicting", lang=lang) }}</span><span x-show="heard(f)?.kind === 'kept'">{{ trans(key="own_heard_kept", lang=lang) }}</span><span x-show="heard(f)?.kind === 'ignored'">{{ trans(key="own_heard_ignored", lang=lang) }}</span> <code x-show="heard(f)" x-text="heard(f)?.rule"></code></p>
           <div class="mt-3 flex flex-col items-start gap-2">
             <button type="button" @click="attest(f, 'no_contact')" class="{{ btn }}" data-own="no-contact">{{ trans(key="own_no_contact", lang=lang) }}</button>
             <button type="button" @click="attest(f, 'contact')" class="{{ btn }}" data-own="contact">{{ trans(key="own_contact", lang=lang) }}</button>

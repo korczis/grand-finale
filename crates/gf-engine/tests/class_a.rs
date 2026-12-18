@@ -4,7 +4,7 @@
 //! paths.
 
 use gf_engine::sim::{parse_scenario, run, SimResult};
-use gf_model::crypto::test_signing_key;
+use gf_model::crypto::{test_signing_key, verify_statement};
 use gf_model::validate::{authorize, parse_and_validate, validate, AuthState};
 use gf_model::*;
 use serde_json::{json, Value};
@@ -129,6 +129,25 @@ fn a_verified_sos_raises_a_notice_without_a_friend_quorum() {
         assert!(n.reason.contains(word), "{}", n.reason);
     }
     assert!(!n.reason.contains("accident"));
+}
+
+/// The statement a key outside the engine is given to sign for an SOS is the one the engine
+/// verified here (I0097).
+#[test]
+fn an_sos_is_signed_over_the_statement_the_engine_verifies() {
+    let p = with_sos();
+    let digest = validate(&p).digest.unwrap();
+    let sent = json!({"cycle": 0, "after": "2h", "do": "sos"});
+    let expect = json!({"state": "effected", "rules": ["sos.verified"]});
+    let r = scenario(&p, "3d", vec![sent], expect);
+    let sos = r.log.iter().find(|e| e.evidence.kind() == "sos").unwrap();
+    let Evidence::Sos { signature, .. } = &sos.evidence else {
+        unreachable!()
+    };
+    let (signer, statement) = sos.evidence.statement(&p, &digest).unwrap();
+    assert_eq!(signer, p.principal.verifier);
+    let key = &p.verifier(&signer).unwrap().public_key;
+    assert!(verify_statement(key, &statement, signature).is_ok());
 }
 
 /// I0196: an SOS sent before its cycle opens must not make the engine drop the same one in time.

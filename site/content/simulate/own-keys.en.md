@@ -9,13 +9,14 @@ alt = "simulace/vlastni-klice/"
 alt_lang = "cs"
 example = "en/simulate/project-handover-to-successor/"
 graph_src = "gen/graph/maintainer-founder.en.json"
-intro = "In the other simulations public test keys sign. Here the keys are made in your browser, for you, three friends and the nodes. You decide who signs what and see what the engine does with it."
+intro = "In the other simulations public test keys sign. Here the keys are made in your browser, for you, your friends and the nodes. You decide who signs what and see what the engine does with it."
 kind = "own_keys"
 lang = "en"
 og_alt = "Walk a handover with your own keys – A Grand Finale card illustrating the made-up people the page is for: Your browser makes real signing keys. You sign the check-in, the friends’ answers and the…"
 og_image = "social/en/page-own-keys.png"
 path = "en/simulate/own-keys/"
 run = "sim/maintainer-handover.json"
+silence = "Stay silent for all 7 days"
 title_tag = "Walk a handover with your own keys · Grand Finale"
 
 [[extra.crumbs]]
@@ -25,4 +26,49 @@ path = "en/"
 [[extra.crumbs]]
 label = "Simulation"
 path = "en/simulate/"
+
+[[extra.says]]
+stage = "window"
+text = "You have 7 days to answer. A signed confirmation closes the cycle. Silence alone hands nothing over; the plan only asks your friends."
+title = "You were asked to check in. Are you all right?"
+
+[[extra.says]]
+stage = "attestation"
+text = "At least 2 of the 3 must sign that they could not reach you. One who did reach you is enough to stop the handover. Try a forged signature too."
+title = "The plan asks your friends"
+
+[[extra.says]]
+stage = "round"
+text = "At least 2 of the 3 nodes must sign that they saw the same evidence."
+title = "The friends agree. Now the nodes"
+
+[[extra.says]]
+stage = "hold"
+text = "The nodes agree. For another 72 hours you can stop the handover with a single signature."
+title = "The hold is running"
+
+[[extra.says]]
+stage = "confirmed"
+text = "Nothing is handed over. The next check-in comes on schedule."
+title = "The cycle ended with a confirmation"
+
+[[extra.says]]
+stage = "cancelled"
+text = "Your signature stopped the handover. Nothing is handed over."
+title = "Stood down"
+
+[[extra.says]]
+stage = "paused"
+text = "There was not enough evidence for a handover. The plan waits for a person and does nothing by itself."
+title = "The plan stopped safely"
+
+[[extra.says]]
+stage = "conflict"
+text = "One of the friends signed two opposite answers. The plan concludes nothing from that, even when the others agree, and waits for a person."
+title = "The plan stopped safely over a contradiction"
+
+[[extra.says]]
+stage = "effected"
+text = "The hold passed with no stand-down. The engine recorded the intent to hand the runbook to the successor; nothing was sent."
+title = "Handed over, in simulation only"
 +++

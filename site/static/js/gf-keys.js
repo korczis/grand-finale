@@ -64,7 +64,6 @@
             });
           }
           this.judge();
-          this.state = 'ready';
         } catch (e) {
           this.fail(e);
         }
@@ -83,6 +82,8 @@
        * step the cycle waits at, or the one it ended in. */
       judge() {
         this.trace = this.call({ op: 'evaluate', plan: this.plan, log: this.log, now: this.now });
+        this.state = 'ready';
+        this.error = '';
         window.dispatchEvent(new CustomEvent('gf:trace', { detail: this.trace }));
         const { path, result } = this.trace.cycles[0];
         const last = path.at(-1);
@@ -98,6 +99,7 @@
       stage() {
         if (!this.trace) return '';
         const { result } = this.trace.cycles[0];
+        if (result === 'paused' && this.trace.events.some((e) => e.rule === 'quorum.conflict')) return 'conflict';
         if (result !== 'pending') return result;
         const kind = this.plan.nodes.find((n) => n.id === this.trace.status.node).spec.type;
         if (kind !== 'action') return kind;
@@ -107,10 +109,11 @@
        * `forged`, by a key made for the attempt. */
       async send(evidence, field, forged = false) {
         try {
-          this.now = instant(Date.parse(this.now) + 10 * MINUTE);
           const { signer, text } = this.call({ op: 'statement', plan: this.plan, evidence: { ...evidence, [field]: '' } });
           const pair = forged ? await newKey() : this.keys[signer];
-          this.receive('browser', { ...evidence, [field]: await this.sign(pair, text) });
+          const signed = { ...evidence, [field]: await this.sign(pair, text) };
+          this.now = instant(Date.parse(this.now) + 10 * MINUTE);
+          this.receive('browser', signed);
           this.judge();
         } catch (e) {
           this.fail(e);
@@ -153,10 +156,17 @@
       name(id) {
         return this.plan.verifiers.find((v) => v.id === id).label;
       },
-      /** What the engine recorded about a friend's last message: accepted, rejected or nothing. */
+      /** What the engine recorded about a friend: that their answers contradict each other, which
+       * no later one repairs, else how it took the last one; null before the first. */
       heard(friend) {
         const own = this.log.filter((e) => e.evidence.friend === friend).map((e) => e.seq);
-        return this.trace.events.filter((e) => own.includes(e.evidence)).at(-1) || null;
+        const events = this.trace.events.filter((e) => own.includes(e.evidence));
+        const conflict = events.find((e) => e.rule === 'attestation.conflicting');
+        if (conflict) return { rule: conflict.rule, kind: 'conflicting' };
+        const last = events.at(-1) || null;
+        // A refused message takes nothing from the one accepted before it.
+        if (last?.kind === 'rejected' && events.some((e) => e.kind === 'accepted')) return { rule: last.rule, kind: 'kept' };
+        return last;
       },
       /** The records a reader follows: what was accepted, refused, decided and produced. */
       record() {

@@ -105,9 +105,41 @@ test('a forged signature is refused and does not count', async ({ page }) => {
   await expect(eva).toContainText('evidence.rejected.signature_mismatch');
   await friend(page, 'friend.filip').locator('[data-own="no-contact"]').click();
   await expect(friend(page, 'friend.filip').locator('[data-heard]')).toHaveAttribute('data-heard', 'accepted');
+  // A forgery in the name of a friend who did sign takes nothing from that signature.
+  const filip = friend(page, 'friend.filip');
+  await filip.locator('[data-own="forge"]').click();
+  await expect(filip.locator('[data-heard]')).toHaveAttribute('data-heard', 'kept');
+  await expect(filip).toContainText('The earlier signature stands');
   await own(page, 'collect').click();
   await stage(page, 'paused');
+  await expect(own(page, 'says')).toContainText('not enough evidence');
   await expect(own(page, 'record')).not.toContainText('effect.simulated_release');
+});
+
+test('a friend who answers twice counts once, and one who changes the answer does not count', async ({ page }) => {
+  await begin(page);
+  await own(page, 'silence').click();
+  const heard = (id) => friend(page, id).locator('[data-heard]');
+  await friend(page, 'friend.eva').locator('[data-own="no-contact"]').click();
+  await expect(heard('friend.eva')).toHaveAttribute('data-heard', 'accepted');
+  await friend(page, 'friend.eva').locator('[data-own="no-contact"]').click();
+  await expect(heard('friend.eva')).toHaveAttribute('data-heard', 'ignored');
+  await expect(heard('friend.eva')).toContainText('it counts once');
+  // The signature is valid and the page does not say otherwise; repeating either answer repairs nothing.
+  for (const answer of ['contact', 'no-contact']) {
+    await friend(page, 'friend.eva').locator(`[data-own="${answer}"]`).click();
+    await expect(heard('friend.eva')).toHaveAttribute('data-heard', 'conflicting');
+  }
+  await expect(heard('friend.eva').locator('span:visible')).toHaveText(['The answers contradict each other; none counts.']);
+  // Enough of the others agree, so the reason said is the contradiction, not a lack of evidence.
+  for (const id of ['friend.filip', 'friend.gita']) {
+    await friend(page, id).locator('[data-own="no-contact"]').click();
+    await expect(heard(id)).toHaveAttribute('data-heard', 'accepted');
+  }
+  await own(page, 'collect').click();
+  await stage(page, 'conflict');
+  await expect(own(page, 'says')).toContainText('signed two opposite answers');
+  await expect(own(page, 'record')).toContainText('quorum.conflict');
 });
 
 test('a browser without Ed25519 and a failure are said, and the next try can succeed', async ({ page }) => {
@@ -128,10 +160,22 @@ test('a browser without Ed25519 and a failure are said, and the next try can suc
   await own(page, 'start').click();
   await stage(page, 'window');
   // A key that fails while signing is said as well, and nothing is recorded.
-  await page.evaluate(() => { SubtleCrypto.prototype.sign = () => Promise.reject(new Error('the key is gone')); });
+  const now = await own(page, 'now').textContent();
+  await page.evaluate(() => {
+    const { sign } = SubtleCrypto.prototype;
+    SubtleCrypto.prototype.sign = function once() {
+      SubtleCrypto.prototype.sign = sign;
+      return Promise.reject(new Error('the key is gone'));
+    };
+  });
   await own(page, 'confirm').click();
   await expect(own(page, 'error')).toContainText('the key is gone');
   await stage(page, 'window');
+  await expect(own(page, 'now')).toHaveText(now);
+  // The next signature works, and the failure is no longer claimed.
+  await own(page, 'confirm').click();
+  await stage(page, 'confirmed');
+  await expect(own(page, 'error')).toHaveCount(0);
 });
 
 test('the simulations lead to it, and on a phone nothing reaches past the screen', async ({ page }) => {

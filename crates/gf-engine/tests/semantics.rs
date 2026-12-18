@@ -349,8 +349,10 @@ fn a_statement_to_sign_is_the_statement_that_is_verified() {
             };
             let v = serde_json::to_value(&e.evidence).unwrap();
             let sig = v.get("signature").or(v.get("proof")).unwrap();
-            let pk = &p.verifier(&signer).unwrap().public_key;
-            let good = verify_statement(pk, &st, sig.as_str().unwrap()).is_ok();
+            // A signer the plan does not register has no key here, so it must have been refused.
+            let good = p.verifier(&signer).is_some_and(|v| {
+                verify_statement(&v.public_key, &st, sig.as_str().unwrap()).is_ok()
+            });
             let refused = r
                 .trace
                 .events
@@ -360,7 +362,8 @@ fn a_statement_to_sign_is_the_statement_that_is_verified() {
             *kinds.entry(e.evidence.kind()).or_insert(0) += usize::from(good);
         }
     }
-    for kind in ["response", "attestation", "ack", "cancel", "sos"] {
+    // No fixture sends an SOS; its statement is held by class_a.rs.
+    for kind in ["response", "attestation", "ack", "cancel"] {
         assert!(kinds.get(kind).is_some_and(|n| *n > 0), "{kind}: {kinds:?}");
     }
 }

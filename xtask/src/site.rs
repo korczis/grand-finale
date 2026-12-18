@@ -32,7 +32,7 @@ use crate::svg;
 use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
 use gf_engine::sim::{parse_scenario, run as run_scenario};
-use gf_model::time::{format_span, parse_instant};
+use gf_model::time::{format_span, parse_instant, parse_span, DAY, HOUR};
 use gf_model::{Plan, NODE_KINDS};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
@@ -714,6 +714,49 @@ pub enum Kind {
 
 /// The scenario whose plan a reader can run with keys of their own (`Kind::OwnKeys`).
 const OWN_KEYS_RUN: &str = "maintainer-handover";
+
+/// Where that run can stand, as `stage()` in site/static/js/gf-keys.js names it.
+const OWN_KEYS_STAGES: [&str; 9] = [
+    "window",
+    "attestation",
+    "round",
+    "hold",
+    "confirmed",
+    "cancelled",
+    "paused",
+    "conflict",
+    "effected",
+];
+
+/// A text with the numbers of the plan it speaks about, so none is typed beside the plan.
+fn with_plan_numbers(text: &str, plan: &Value) -> String {
+    let nodes = plan["nodes"].as_array().expect("a plan has nodes");
+    let spec = |kind: &str| {
+        let of_kind = |n: &&Value| n["spec"]["type"] == kind;
+        &nodes.iter().find(of_kind).expect("the plan has the step")["spec"]
+    };
+    let span = |v: &Value| parse_span(v.as_str().expect("a span")).expect("validated");
+    let count = |v: &Value| v.as_array().expect("a list").len().to_string();
+    let round = &spec("action")["coordination"];
+    let filled = text
+        .replace(
+            "{days}",
+            &(span(&spec("window")["duration"]) / DAY).to_string(),
+        )
+        .replace("{quorum}", &spec("quorum")["threshold"].to_string())
+        .replace("{friends}", &count(&spec("attestation")["friends"]))
+        .replace("{acks}", &round["threshold"].to_string())
+        .replace("{nodes}", &count(&round["coordinators"]))
+        .replace(
+            "{hold}",
+            &(span(&spec("action")["hold"]) / HOUR).to_string(),
+        );
+    assert!(
+        !filled.contains('{'),
+        "no number of the plan fills '{filled}'"
+    );
+    filled
+}
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
     let cs = lang == "cs";
@@ -2198,6 +2241,16 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("intro".into(), json!(own.intro));
             extra.insert("graph_src".into(), json!(graph_src(sim, lang)));
             extra.insert("run".into(), json!(format!("sim/{OWN_KEYS_RUN}.json")));
+            let says: Vec<Value> = OWN_KEYS_STAGES
+                .iter()
+                .map(|s| {
+                    json!({"stage": s, "title": ui(&format!("own_{s}_h")),
+                           "text": with_plan_numbers(&ui(&format!("own_{s}")), &sim.plan_json)})
+                })
+                .collect();
+            extra.insert("says".into(), json!(says));
+            let silence = with_plan_numbers(&ui("own_silence"), &sim.plan_json);
+            extra.insert("silence".into(), json!(silence));
             let example = slug(lang, &played.slug_cs, &played.slug_en);
             extra.insert(
                 "example".into(),
