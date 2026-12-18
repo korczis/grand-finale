@@ -16,6 +16,7 @@ Fixture plans (grand-finale.plan/v1), signed with the published test keys by car
 | [family-legacy.plan.json](family-legacy.plan.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [journalist-cautious.plan.json](journalist-cautious.plan.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |
 | [journalist.plan.json](journalist.plan.json) | Synthetic journalist: check-in every 14 days |
+| [motorcycle-ride.plan.json](motorcycle-ride.plan.json) | Synthetic motorcycle ride: lost contact or an SOS raises only a safety notice |
 | [walk-home.plan.json](walk-home.plan.json) | Synthetic walk home: a missed check-in or an SOS raises only a safety notice |
 
 <!-- readme-index:end -->
