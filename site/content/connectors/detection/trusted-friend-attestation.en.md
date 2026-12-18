@@ -78,6 +78,22 @@ path = "en/connectors/detection/"
 path = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/people/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/attestation/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
+
 [[extra.other_family]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
 family = "release"

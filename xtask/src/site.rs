@@ -418,8 +418,14 @@ pub enum Kind {
     Connectors,
     DetectionConnectors,
     DetectionConnector,
+    /// A facet of the detection family (a section: its values with their counts).
+    DetectionFacet,
+    /// One value of a detection facet (a page: its connectors), below its facet.
+    DetectionFacetValue,
     ReleaseConnectors,
     ReleaseConnector,
+    ReleaseFacet,
+    ReleaseFacetValue,
 }
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
@@ -502,14 +508,20 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/connectors/"
             }
         }
-        Kind::DetectionConnectors | Kind::DetectionConnector => {
+        Kind::DetectionConnectors
+        | Kind::DetectionConnector
+        | Kind::DetectionFacet
+        | Kind::DetectionFacetValue => {
             if cs {
                 "konektory/detekce/"
             } else {
                 "en/connectors/detection/"
             }
         }
-        Kind::ReleaseConnectors | Kind::ReleaseConnector => {
+        Kind::ReleaseConnectors
+        | Kind::ReleaseConnector
+        | Kind::ReleaseFacet
+        | Kind::ReleaseFacetValue => {
             if cs {
                 "konektory/predani/"
             } else {
@@ -547,6 +559,8 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::Connectors
             | Kind::DetectionConnectors
             | Kind::ReleaseConnectors
+            | Kind::DetectionFacet
+            | Kind::ReleaseFacet
     );
     if is_section {
         if rel.is_empty() {

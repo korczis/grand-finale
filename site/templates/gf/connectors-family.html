@@ -1,6 +1,8 @@
 {#- One connector family: every connector as a card grouped by its group (complete without
     JavaScript), plus the explorer (search, facet filters, comparison) from js/gf-atlas.js, whose
-    state lives in the URL. Facets and items come from the generated front matter. -#}
+    state lives in the URL. Every facet value is also a page of its own: its label links there,
+    and the browse section lists them all without JavaScript. Facets and items come from the
+    generated front matter. -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
@@ -20,9 +22,9 @@
     <div class="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {%- for f in ex.facets %}
       <fieldset data-facet="{{ f.name }}">
-        <legend class="mb-1 text-base font-medium text-heading">{{ f.label }}</legend>
+        <legend class="mb-1 text-base font-medium text-heading">{% if f.path is defined %}<a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline" data-facet-hub>{{ f.label }}</a>{% else %}{{ f.label }}{% endif %}</legend>
         {%- for v in f.values %}
-        <label class="flex min-h-11 items-center gap-2 text-base text-body"><input type="checkbox" class="h-5 w-5 rounded-sm border-default-medium text-fg-brand focus:ring-brand" value="{{ v.value }}" :checked="has('{{ f.name }}', '{{ v.value }}')" @change="toggle('{{ f.name }}', '{{ v.value }}')">{{ v.label }}</label>
+        <div class="flex min-h-11 items-center gap-1 text-base text-body"><label class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center"><input type="checkbox" class="h-5 w-5 rounded-sm border-default-medium text-fg-brand focus:ring-brand" value="{{ v.value }}" aria-label="{{ trans(key='c_filter', lang=lang) }}: {{ v.label }}" :checked="has('{{ f.name }}', '{{ v.value }}')" @change="toggle('{{ f.name }}', '{{ v.value }}')"></label><a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center underline decoration-dotted underline-offset-4 hover:text-fg-brand" data-facet-link="{{ v.value }}">{{ v.label }}</a><span class="ms-auto rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-base sm:text-sm text-body">{{ v.count }}</span></div>
         {%- endfor %}
       </fieldset>
       {%- endfor %}
@@ -37,7 +39,7 @@
   <p class="hidden mb-6 rounded-base border border-default bg-neutral-primary p-4 text-base text-body" :class="{ 'hidden': shown !== 0 }" data-atlas-none>{{ trans(key="c_none", lang=lang) }}</p>
   {%- for g in ex.groups %}
   <section class="mb-10" aria-labelledby="g-{{ g.group }}" data-group="{{ g.group }}" x-show="groupShown('{{ g.group }}')">
-    <h2 id="g-{{ g.group }}" class="mb-4 text-2xl font-bold text-heading">{{ g.label }}</h2>
+    <h2 id="g-{{ g.group }}" class="mb-4 text-2xl font-bold text-heading"><a href="{{ base }}{{ g.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ g.label }}</a></h2>
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {%- for it in ex.items %}{% if it.group == g.group %}
       <li class="flex flex-col rounded-base border border-default bg-neutral-primary shadow-xs" data-connector="{{ it.id }}" x-show="visible('{{ it.id }}')">
@@ -77,6 +79,21 @@
     </div>
   </section>
 </div>
+<nav class="mb-10" aria-labelledby="browse" data-browse>
+  <h2 id="browse" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="cf_browse", lang=lang) }}</h2>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {%- for f in ex.facets %}
+    <section class="rounded-base border border-default bg-neutral-primary p-4" aria-labelledby="browse-{{ f.name }}" data-browse-facet="{{ f.name }}">
+      <h3 id="browse-{{ f.name }}" class="mb-2 text-lg font-semibold text-heading">{% if f.path is defined %}<a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ f.label }}</a>{% else %}<span class="inline-flex min-h-11 items-center">{{ f.label }}</span>{% endif %}</h3>
+      <ul class="flex flex-wrap gap-2">
+        {%- for v in f.values %}
+        <li><a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-base text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium" data-browse-value="{{ v.value }}">{{ v.label }}<span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-base sm:text-sm text-body">{{ v.count }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+</nav>
 <p class="mt-4 flex flex-wrap gap-4 text-base">
   <a href="{{ base }}{{ ex.other_family.path }}" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_other_family_link", lang=lang) }}: {{ ex.other_family.title }}</a>
   <a href="{{ base }}data/connectors.json" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_inventory", lang=lang) }}</a>

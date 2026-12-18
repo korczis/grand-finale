@@ -26,81 +26,117 @@ path = "konektory/"
 [[extra.facets]]
 label = "Skupina"
 name = "group"
+path = "konektory/detekce/skupina/"
 
 [[extra.facets.values]]
+count = 6
 label = "Komunikační kanály"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
 value = "channels"
 
 [[extra.facets.values]]
+count = 5
 label = "Kryptografické potvrzení"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 value = "crypto"
 
 [[extra.facets.values]]
+count = 5
 label = "Lidé a důkazy"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
 value = "people"
 
 [[extra.facets.values]]
+count = 5
 label = "Technické pozorování"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
 value = "observation"
 
 [[extra.facets]]
 label = "Co dělá"
 name = "role"
+path = "konektory/detekce/co-dela/"
 
 [[extra.facets.values]]
+count = 7
 label = "přenos"
+path = "konektory/detekce/co-dela/prenos/"
 value = "transport"
 
 [[extra.facets.values]]
+count = 5
 label = "ověření identity"
+path = "konektory/detekce/co-dela/overeni-identity/"
 value = "authenticator"
 
 [[extra.facets.values]]
+count = 3
+label = "svědectví člověka"
+path = "konektory/detekce/co-dela/svedectvi-cloveka/"
+value = "attestation"
+
+[[extra.facets.values]]
+count = 3
 label = "vnější důkaz"
+path = "konektory/detekce/co-dela/vnejsi-dukaz/"
 value = "evidence"
 
 [[extra.facets.values]]
+count = 2
 label = "pozorování"
+path = "konektory/detekce/co-dela/pozorovani/"
 value = "observer"
 
 [[extra.facets.values]]
+count = 1
 label = "shoda serverů"
+path = "konektory/detekce/co-dela/shoda-serveru/"
 value = "agreement"
-
-[[extra.facets.values]]
-label = "svědectví člověka"
-value = "attestation"
 
 [[extra.facets]]
 label = "Stav"
 name = "status"
+path = "konektory/detekce/stav/"
 
 [[extra.facets.values]]
+count = 10
 label = "navrženo"
+path = "konektory/detekce/stav/navrzeno/"
 value = "proposed"
 
 [[extra.facets.values]]
+count = 11
 label = "simulováno"
+path = "konektory/detekce/stav/simulovano/"
 value = "simulated"
 
 [[extra.facets]]
 label = "Citlivost"
 name = "sensitivity"
+path = "konektory/detekce/citlivost/"
 
 [[extra.facets.values]]
+count = 9
 label = "nízká citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
 value = "low"
 
 [[extra.facets.values]]
+count = 6
 label = "střední citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
 value = "medium"
 
 [[extra.facets.values]]
+count = 4
 label = "vysoká citlivost"
+path = "konektory/detekce/citlivost/vysoka-citlivost/"
 value = "high"
 
 [[extra.facets.values]]
+count = 2
 label = "kritická citlivost"
+path = "konektory/detekce/citlivost/kriticka-citlivost/"
 value = "critical"
 
 [[extra.facets]]
@@ -108,60 +144,84 @@ label = "Scénář"
 name = "use_case"
 
 [[extra.facets.values]]
+count = 13
 label = "Běžné potvrzení: odpovíš a nic se neděje"
+path = "scenare/bezne-potvrzeni/"
 value = "regular-check-in"
 
 [[extra.facets.values]]
+count = 7
 label = "Aktivita není potvrzení"
+path = "scenare/aktivita-neni-potvrzeni/"
 value = "activity-not-proof"
 
 [[extra.facets.values]]
+count = 6
 label = "Pozdní odpověď cyklus zastaví"
+path = "scenare/pozdni-odpoved/"
 value = "late-reply"
 
 [[extra.facets.values]]
+count = 9
 label = "Podvržená a znovu použitá odpověď"
+path = "scenare/podvrzene-odpovedi/"
 value = "forged-replies"
 
 [[extra.facets.values]]
+count = 10
 label = "Výpadek kontaktu: neznámý stav místo eskalace"
+path = "scenare/vypadek-kontaktu/"
 value = "contact-outage"
 
 [[extra.facets.values]]
+count = 3
 label = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+path = "scenare/obnova-po-ztrate-spojeni/"
 value = "recovery-after-outage"
 
 [[extra.facets.values]]
+count = 1
 label = "Nedosažená shoda serverů vede na pauzu"
+path = "scenare/nedosazena-shoda-uzlu/"
 value = "no-node-agreement"
 
 [[extra.facets.values]]
+count = 5
 label = "Předání digitálního archivu určenému příjemci"
+path = "scenare/predani-digitalniho-archivu/"
 value = "archive-handover"
 
 [[extra.facets.values]]
+count = 2
 label = "Potvrzení přítelem uzavře cyklus"
+path = "scenare/potvrzeni-pritelem/"
 value = "friend-confirmation"
 
 [[extra.facets.values]]
+count = 4
 label = "Stejné mlčení, opatrnější pravidlo"
+path = "scenare/opatrna-politika/"
 value = "cautious-policy"
 
 [[extra.groups]]
 group = "channels"
 label = "Komunikační kanály"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
 
 [[extra.groups]]
 group = "crypto"
 label = "Kryptografické potvrzení"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 
 [[extra.groups]]
 group = "people"
 label = "Lidé a důkazy"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
 
 [[extra.groups]]
 group = "observation"
 label = "Technické pozorování"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
 
 [[extra.items]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."

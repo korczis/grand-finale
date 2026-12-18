@@ -65,6 +65,22 @@ path = "en/connectors/detection/"
 path = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/observation/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/evidence/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/low/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
+
 [[extra.related]]
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
 family = "detection"
