@@ -101,6 +101,9 @@ pub enum Evidence {
     },
     /// The principal's signed stand-down for a cycle: cancels anything not yet executed.
     Cancel { cycle: u32, signature: String },
+    /// The principal's signed SOS for a cycle: a deliberate call for help, never inferred from
+    /// silence or activity. It can only raise a class A safety notice (ADR 0015 decision 4).
+    Sos { cycle: u32, signature: String },
     /// Input that could not be parsed as evidence; recorded, never interpreted.
     Malformed { reason: String },
 }
@@ -115,6 +118,7 @@ impl Evidence {
             Evidence::Attestation { .. } => "attestation",
             Evidence::Ack { .. } => "ack",
             Evidence::Cancel { .. } => "cancel",
+            Evidence::Sos { .. } => "sos",
             Evidence::Malformed { .. } => "malformed",
         }
     }
@@ -175,6 +179,11 @@ pub fn ack_statement(
 
 pub fn cancel_statement(plan_digest: &str, cycle: u32) -> Value {
     json!({"type": "gf.cancel/v1", "plan_digest": plan_digest, "cycle": cycle})
+}
+
+/// The statement the principal signs to raise an SOS in one cycle of one plan revision.
+pub fn sos_statement(plan_digest: &str, cycle: u32) -> Value {
+    json!({"type": "gf.sos/v1", "plan_digest": plan_digest, "cycle": cycle})
 }
 
 pub fn plan_statement(plan_id: &str, revision: u32, digest: &str) -> Value {

@@ -46,7 +46,7 @@ n = 2
 [[extra.node_kinds]]
 kind = "window"
 name = "Time to reply"
-outcomes = ["confirmed", "elapsed", "unknown"]
+outcomes = ["confirmed", "elapsed", "unknown", "sos"]
 text = "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window."
 
 [[extra.node_kinds.steps]]

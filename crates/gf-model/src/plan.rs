@@ -189,6 +189,39 @@ pub enum Effect {
         recipients: Vec<String>,
         message: String,
     },
+    /// A class A private safety notice (simulated). Its text is derived from `reason`, never
+    /// written by the plan, so it states only what the evidence shows.
+    SafetyNotice {
+        recipients: Vec<String>,
+        reason: NoticeReason,
+    },
+}
+
+/// Why a class A notice is raised; each reason has exactly one trigger.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "snake_case")]
+pub enum NoticeReason {
+    /// A verified SOS from the principal (a window's `sos` outcome), without a friend quorum.
+    Sos,
+    /// A missed check-in (a window's `elapsed` outcome): unable to establish contact, nothing
+    /// more.
+    ContactLost,
+}
+
+impl NoticeReason {
+    /// The notice text: what is known, what is not, labelled SIMULATED (ADR 0015 decision 5).
+    pub fn message(self) -> &'static str {
+        match self {
+            NoticeReason::Sos => {
+                "SIMULATED safety notice: the principal sent a verified SOS. This is an incident \
+                 candidate; the cause is unknown."
+            }
+            NoticeReason::ContactLost => {
+                "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+            }
+        }
+    }
 }
 
 /// The four authorization classes of ADR 0015 decision 4, each enforced separately.
@@ -248,6 +281,7 @@ impl Effect {
             Effect::SimulatedRelease { .. } | Effect::SimulatedNotify { .. } => {
                 EffectClass::SensitiveRelease
             }
+            Effect::SafetyNotice { .. } => EffectClass::SafetyNotice,
         }
     }
 }
@@ -347,7 +381,7 @@ pub struct Edge {
 pub const NODE_KINDS: &[NodeKindInfo] = &[
     NodeKindInfo { kind: "schedule", outcomes: &["due"], terminal: false, summary: "Opens every cycle on the recurrence it declares." },
     NodeKindInfo { kind: "challenge", outcomes: &["issued", "unknown"], terminal: false, summary: "Issues a fresh, cycle-bound challenge on the chosen channels." },
-    NodeKindInfo { kind: "window", outcomes: &["confirmed", "elapsed", "unknown"], terminal: false, summary: "Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window." },
+    NodeKindInfo { kind: "window", outcomes: &["confirmed", "elapsed", "unknown", "sos"], terminal: false, summary: "Waits for deliberate confirmation; silence counts only when channel health is verified for the whole window." },
     NodeKindInfo { kind: "branch", outcomes: &["unknown"], terminal: false, summary: "A Rhai policy picks one declared route; any failure is unknown." },
     NodeKindInfo { kind: "attestation", outcomes: &["contact", "collected", "unknown"], terminal: false, summary: "Escalates to registered friends and collects signed attestations." },
     NodeKindInfo { kind: "quorum", outcomes: &["met", "unmet", "unknown"], terminal: false, summary: "Counts distinct friends attesting no contact against the threshold." },

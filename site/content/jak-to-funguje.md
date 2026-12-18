@@ -46,7 +46,7 @@ n = 2
 [[extra.node_kinds]]
 kind = "window"
 name = "Čas na odpověď"
-outcomes = ["confirmed", "elapsed", "unknown"]
+outcomes = ["confirmed", "elapsed", "unknown", "sos"]
 text = "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno."
 
 [[extra.node_kinds.steps]]
