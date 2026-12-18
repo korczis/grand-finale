@@ -22,9 +22,9 @@ status_label = "implemented in the simulated core"
 title_tag = "Rust, Rhai and WASM: what runs where, and why · Grand Finale"
 
 [extra.adr]
-id = "0001"
-path = "docs/adr/0001-rhai-policies-no-native-libraries.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0001-rhai-policies-no-native-libraries.md"
+id = "0005"
+path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 
 [[extra.crumbs]]
 label = "Home"
@@ -50,4 +50,4 @@ The evaluator `evaluate(plan, log, now)` is a pure function: no clock, randomnes
 
 Rhai (`=1.27.0`, features `no_time`, `no_float`, `only_i64`) has no registered host function, no `eval` and no imports, and has limits on operations, depth and sizes. Any failure is an indeterminate outcome.
 
-No native dynamic library is loaded (ADR 0001): extensions are Rhai modules pinned by the plan digest, later a versioned WASM or subprocess boundary.
+No native dynamic library is loaded (ADR 0005): extensions are Rhai modules pinned by the plan digest, later a versioned WASM or subprocess boundary.

@@ -37,7 +37,7 @@ visibility_label = "jen příjemci"
 id = "action.encrypted_bundle"
 label = "plánovaný"
 status = "planned"
-summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0005)."
+summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."

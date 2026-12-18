@@ -37,7 +37,7 @@ visibility_label = "recipients only"
 id = "action.encrypted_bundle"
 label = "planned"
 status = "planned"
-summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0005)."
+summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."

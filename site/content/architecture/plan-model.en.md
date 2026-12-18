@@ -22,9 +22,9 @@ status_label = "implemented in the simulated core"
 title_tag = "What you declare, what is inferred and what the runtime enforces"
 
 [extra.adr]
-id = "0002"
-path = "docs/adr/0002-plan-model-and-authorization.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0002-plan-model-and-authorization.md"
+id = "0006"
+path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.crumbs]]
 label = "Home"

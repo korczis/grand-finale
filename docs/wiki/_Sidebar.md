@@ -40,7 +40,6 @@ Every effect is simulated. Product story:
   - [gf-model](crates-gf-model)
   - [gf-wasm](crates-gf-wasm)
 - [docs](docs)
-  - [Architecture decision records](docs-adr)
   - [Rychlý start (česky)](docs-cs)
   - [wiki](docs-wiki)
 - [fixtures](fixtures)

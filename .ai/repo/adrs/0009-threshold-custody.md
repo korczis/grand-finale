@@ -1,9 +1,17 @@
 ---
-title: "ADR 0005: Threshold custody of release material"
-description: "Why a logical quorum does not bind an operator holding plaintext, and the per-recipient, threshold-released design."
+schema: adr/v1
+id: adr-0009
+kind: adr
+title: "Threshold custody of release material"
+status: proposed
+date: 2026-12-17
+tags:
+  - engine
+provenance:
+  origin: authored
 ---
 
-# ADR 0005: Threshold custody of release material
+# 9. Threshold custody of release material
 
 - **Status:** proposed (design; nothing here is implemented)
 - **Date:** 2026-12-17
@@ -15,7 +23,7 @@ The runtime's k-of-n friends' quorum and node agreement are checks inside softwa
 holds the plaintext of a bundle and a credential that can publish it can skip them. Today the logical quorum is
 therefore advisory against the operator.
 
-## Decision (proposed)
+## Decision
 
 1. **Per-recipient encryption on the principal's device** (age or HPKE). The operator stores ciphertext only.
 2. **Threshold release of the content key.** The key is split *k*-of-*n* among friends or independent nodes. Each share
@@ -24,7 +32,7 @@ therefore advisory against the operator.
 3. **No operator holds a publishing credential.** A recipient decrypts locally; a public release, if a plan ever
    declares one, requires its own threshold.
 4. **Rotation:** re-encrypt when recipients or shares change. Friend rotation takes effect at the next cycle.
-5. **Reauthorization** for riskier changes (see ADR 0002): a signature plus a second channel, a cooling-off period and
+5. **Reauthorization** for riskier changes (see ADR 0006): a signature plus a second channel, a cooling-off period and
    notice.
 
 ## Consequences

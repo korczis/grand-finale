@@ -1,9 +1,17 @@
 ---
-title: "ADR 0006: Ecosystem integration: AlgoGlyph, Majordomus, Prismatic"
-description: "What is reused from the owner's ecosystem, at which revision and licence, and what stays a design."
+schema: adr/v1
+id: adr-0010
+kind: adr
+title: "Ecosystem integration: AlgoGlyph, Majordomus, Prismatic"
+status: accepted
+date: 2026-12-17
+tags:
+  - engine
+provenance:
+  origin: authored
 ---
 
-# ADR 0006: Ecosystem integration: AlgoGlyph, Majordomus, Prismatic
+# 10. Ecosystem integration: AlgoGlyph, Majordomus, Prismatic
 
 - **Status:** accepted
 - **Date:** 2026-12-17

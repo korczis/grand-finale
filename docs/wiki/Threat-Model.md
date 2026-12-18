@@ -6,7 +6,7 @@ the trace and the fixture or test that proves it, then the limits nothing in the
 defences below are proven in simulation and tests only.
 
 > **Landing note.** Facts come from `crates/gf-model`, `crates/gf-engine` and the fixtures
-> (PR #1, `feat/engine-simulator`) and from ADRs 0003 to 0005 under `docs/adr/` (PR #2).
+> (PR #1, `feat/engine-simulator`) and from ADRs 0007 to 0009 under `.ai/repo/adrs/`.
 > The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status
@@ -50,7 +50,7 @@ defences below are proven in simulation and tests only.
 
 - **The operator.** Every quorum and agreement check runs inside software an operator runs. An
   operator who holds plaintext and a credential that can publish can skip them; today the logical
-  quorum is advisory against the operator (ADR 0005). The proposed answer, threshold custody, is
+  quorum is advisory against the operator (ADR 0009). The proposed answer, threshold custody, is
   not built.
 - **Code channels do not authenticate.** On e-mail and SMS the confirmation code is derived from
   the challenge statement the challenge delivers. It distinguishes a deliberate reply from a
@@ -64,12 +64,12 @@ defences below are proven in simulation and tests only.
   coerced (rule `project.publication-safety`).
 - **Byzantine coordinators** are bounded only by a threshold above half; the validator warns at
   half or less.
-- **Key custody and rotation** of friends and nodes are open (ADR 0004).
+- **Key custody and rotation** of friends and nodes are open (ADR 0008).
 
 ## Privacy
 
 - **Metadata leaks even when content is encrypted.** Challenge timing, escalation and public
-  coordination reveal patterns (ADR 0004). A chain carrier makes response timing public (the
+  coordination reveal patterns (ADR 0008). A chain carrier makes response timing public (the
   inert adapter `channel.chain` says so).
 - **Publication can endanger third parties.** A plan that names sources, witnesses or
   colleagues can harm them when released. Confidentiality is the default, and disclosure is never
@@ -83,7 +83,7 @@ defences below are proven in simulation and tests only.
 
 ## Never claimed
 
-From ADR 0005 and rule `project.honest-status`: Grand Finale does not claim anonymity, censorship
+From ADR 0009 and rule `project.honest-status`: Grand Finale does not claim anonymity, censorship
 resistance or security of any deployment. It makes no claim of an audit, a certification, a
 supported provider, a production execution or compliance. It is not a legal will and transfers no
 legal ownership.

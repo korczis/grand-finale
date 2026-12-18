@@ -50,7 +50,7 @@ id = "friends"
 q = "Co přátelé vidí a co potvrzují?"
 
 [[extra.faq]]
-a = "Provozovatel s čitelným obsahem a publikačním oprávněním ano, proto je návrhem šifrování pro příjemce a prahové uvolnění klíče (ADR 0005)."
+a = "Provozovatel s čitelným obsahem a publikačním oprávněním ano, proto je návrhem šifrování pro příjemce a prahové uvolnění klíče (ADR 0009)."
 id = "operator"
 q = "Může provozovatel obejít pravidla?"
 

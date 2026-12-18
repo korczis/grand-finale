@@ -9,7 +9,7 @@ cannot weaken an invariant or reach outside the evaluator.
 
 > **Landing note.** The policy host is `crates/gf-engine/src/policy.rs` and the fixture policies
 > are `fixtures/policies/*.rhai`, both landing with PR #1 (`feat/engine-simulator`). The decision
-> is [ADR 0001](https://github.com/korczis/grand-finale/blob/main/docs/adr/0001-rhai-policies-no-native-libraries.md),
+> is [ADR 0005](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md),
 > which lands with PR #2.
 > The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
@@ -45,7 +45,7 @@ the rule `rhai.<policy>.<function>` with the decision or the refusal.
 
 ## The sandbox
 
-From `policy.rs` and ADR 0001:
+From `policy.rs` and ADR 0005:
 
 - No host function is registered: no file system, network, shell, credentials, clock or
   randomness exist in the engine at all.

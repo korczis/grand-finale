@@ -74,4 +74,4 @@ path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 +++
-Shoda k z n existuje jen jako kontrola v softwaru, který provozovatel spouští. Kdo drží čitelný obsah a publikační oprávnění, publikuje bez ní. Návrh: šifrování na straně uživatele pro každého příjemce, klíč obsahu rozdělený mezi přátele nebo nezávislé servery, provozovatel bez publikačního oprávnění (ADR 0005).
+Shoda k z n existuje jen jako kontrola v softwaru, který provozovatel spouští. Kdo drží čitelný obsah a publikační oprávnění, publikuje bez ní. Návrh: šifrování na straně uživatele pro každého příjemce, klíč obsahu rozdělený mezi přátele nebo nezávislé servery, provozovatel bez publikačního oprávnění (ADR 0009).

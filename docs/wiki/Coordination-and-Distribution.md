@@ -7,7 +7,7 @@ implements from what is open.
 
 > **Landing note.** The simulated coordination is in `crates/gf-engine/src/eval.rs` and
 > `crates/gf-engine/src/sim.rs` (PR #1, `feat/engine-simulator`). The decision is
-> [ADR 0004](https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md),
+> [ADR 0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md),
 > landing with PR #2; its status is "accepted for the simulation; the production protocol is a
 > design".
 > The reader's version: [Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) in Mechanisms and principles.
@@ -69,7 +69,7 @@ sequenceDiagram
   the action pauses (`coordination.pause`).
 - The effect id is stable across rounds, so a retried round can never produce a second effect.
 
-**Assumptions** (ADR 0004): nodes are unavailable, or honest with a stale view. Byzantine nodes
+**Assumptions** (ADR 0008): nodes are unavailable, or honest with a stale view. Byzantine nodes
 are bounded only by a threshold above half; the validator warns at a threshold of half the
 coordinators or less (`minority_threshold`).
 
@@ -79,23 +79,23 @@ stale in given rounds (`stale_rounds`) or vote hold (`hold_rounds`). The scenari
 
 ## What a real deployment needs (open)
 
-These items are named in ADR 0004, ADR 0005 and the adapter registry, and none is designed in
+These items are named in ADR 0008, ADR 0009 and the adapter registry, and none is designed in
 detail yet:
 
 | Open item | Source |
 |---|---|
-| The agreement protocol between independent self-hosted deployments | ADR 0004 |
-| Distributed time: today the host's receive time orders evidence within one log | ADR 0004 |
-| Witness storage for the evidence log | ADR 0004 |
-| Key custody and rotation of friends and nodes | ADR 0004 |
-| The metadata (timing patterns) that public coordination reveals | ADR 0004 |
+| The agreement protocol between independent self-hosted deployments | ADR 0008 |
+| Distributed time: today the host's receive time orders evidence within one log | ADR 0008 |
+| Witness storage for the evidence log | ADR 0008 |
+| Key custody and rotation of friends and nodes | ADR 0008 |
+| The metadata (timing patterns) that public coordination reveals | ADR 0008 |
 | Carrier health attestation, so silence on a real channel can be verified | `channel.email.smtp` (inert) |
 | Delivery receipts as a verified observation | `channel.sms.gateway` (inert) |
 | Key custody and host attestation for signed responses on a Git host | `channel.git.signed` (inert) |
-| Release material no single operator can publish (threshold custody) | ADR 0005 |
+| Release material no single operator can publish (threshold custody) | ADR 0009 |
 
 Until these exist, a single self-hosted process cannot protect against its own operator: a
-logical quorum inside software an operator runs is advisory against that operator (ADR 0005). See
+logical quorum inside software an operator runs is advisory against that operator (ADR 0009). See
 [[Threat Model]].
 
 ## Related

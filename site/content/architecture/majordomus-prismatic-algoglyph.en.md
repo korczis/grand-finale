@@ -22,9 +22,9 @@ status_label = "implemented in the simulated core"
 title_tag = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 
 [extra.adr]
-id = "0006"
-path = "docs/adr/0006-majordomus-prismatic-algoglyph.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0006-majordomus-prismatic-algoglyph.md"
+id = "0010"
+path = ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
 
 [[extra.crumbs]]
 label = "Home"
@@ -44,6 +44,6 @@ url = "https://github.com/korczis/grand-finale/blob/main/.ai/manifest.yaml"
 +++
 **AlgoGlyph** (MIT, github.com/korczis/algoglyph, revision `bc0e3f06`): the `algoglyph-kernels` crate with its `workflow` feature is a pinned dependency; the validator uses its `topo_order` (Kahn's order) to check acyclicity and derive the node order. Adopted pattern: WASM over a raw C ABI without wasm-bindgen, and the Rhai sandbox.
 
-**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, policy, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0006.
+**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): the repository is supervised by it: the `.ai/` layer (manifest `ai-repository/v1`, policy, rules), the `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` projections, the task lifecycle and decision records. A runtime integration (Grand Finale as an evidence source for Majordomus) is a design in ADR 0010.
 
 **Prismatic**: no public reusable contract for this domain was found (the only public package is an Elixir SDK for another API). No "powered by Prismatic" claim; the adapter boundary and the issue stay open.

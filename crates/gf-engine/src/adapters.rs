@@ -238,7 +238,7 @@ pub const REGISTRY: &[AdapterInfo] = &[
         kind: "action",
         status: "planned",
         provides: &[],
-        summary: "Recipient-scoped encrypted bundles with threshold key release (ADR 0005).",
+        summary: "Recipient-scoped encrypted bundles with threshold key release (ADR 0009).",
     },
 ];
 

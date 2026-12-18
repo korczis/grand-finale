@@ -37,7 +37,7 @@ visibility_label = "recipients only"
 id = "action.encrypted_bundle"
 label = "planned"
 status = "planned"
-summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0005)."
+summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."

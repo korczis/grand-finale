@@ -1,9 +1,17 @@
 ---
-title: "ADR 0003: Evidence binding, deliberate confirmation and the stand-down"
-description: "What counts as confirmation, how statements are bound and verified, and how a stand-down orders against an effect."
+schema: adr/v1
+id: adr-0007
+kind: adr
+title: "Evidence binding, deliberate confirmation and the stand-down"
+status: accepted
+date: 2026-12-17
+tags:
+  - engine
+provenance:
+  origin: authored
 ---
 
-# ADR 0003: Evidence binding, deliberate confirmation and the stand-down
+# 7. Evidence binding, deliberate confirmation and the stand-down
 
 - **Status:** accepted
 - **Date:** 2026-12-17

@@ -22,9 +22,9 @@ status_label = "simulováno"
 title_tag = "Distribuovaná koordinace: co je simulované a co je návrh"
 
 [extra.adr]
-id = "0004"
-path = "docs/adr/0004-unknown-state-and-coordination.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md"
+id = "0008"
+path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -44,6 +44,6 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 +++
 Potvrzení uzlu je podepsané prohlášení s revizí plánu (otiskem), cyklem, akcí, kolem, pozicí důkazů a termínem. Pozici počítá hostitel jako počet záznamů logu přijatých do otevření kola. Uzel s jiným pohledem kolo shodí; po posledním neúspěšném kole nastává pauza. Odvolání během kol akci zruší.
 
-Předpoklady: uzly jsou buď nedostupné, nebo poctivé se zastaralým pohledem; zlovolné uzly omezuje práh vyšší než polovina (validátor varuje před prahem ≤ n/2). Výběr protokolu, distribuovaný čas, úložiště svědků, správa klíčů a nezávislé nasazení jsou v ADR 0004 a v milnících.
+Předpoklady: uzly jsou buď nedostupné, nebo poctivé se zastaralým pohledem; zlovolné uzly omezuje práh vyšší než polovina (validátor varuje před prahem ≤ n/2). Výběr protokolu, distribuovaný čas, úložiště svědků, správa klíčů a nezávislé nasazení jsou v ADR 0008 a v milnících.
 
 Veřejná metadata (časy výzev, počty potvrzení) prozrazují vzorce; v ukázkách se ukládají jen otisky.

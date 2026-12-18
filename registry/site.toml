@@ -726,8 +726,8 @@ en.a = "A request with its validity, whom they confirm for and what their answer
 id = "operator"
 cs.q = "Může provozovatel obejít pravidla?"
 en.q = "Can the operator bypass the rules?"
-cs.a = "Provozovatel s čitelným obsahem a publikačním oprávněním ano, proto je návrhem šifrování pro příjemce a prahové uvolnění klíče (ADR 0005)."
-en.a = "An operator holding plaintext and a publishing credential can, which is why per-recipient encryption and threshold key release are the design (ADR 0005)."
+cs.a = "Provozovatel s čitelným obsahem a publikačním oprávněním ano, proto je návrhem šifrování pro příjemce a prahové uvolnění klíče (ADR 0009)."
+en.a = "An operator holding plaintext and a publishing credential can, which is why per-recipient encryption and threshold key release are the design (ADR 0009)."
 
 [[faq]]
 id = "same"

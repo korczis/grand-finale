@@ -22,9 +22,9 @@ status_label = "implementováno v simulovaném jádře"
 title_tag = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 
 [extra.adr]
-id = "0006"
-path = "docs/adr/0006-majordomus-prismatic-algoglyph.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0006-majordomus-prismatic-algoglyph.md"
+id = "0010"
+path = ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -44,6 +44,6 @@ url = "https://github.com/korczis/grand-finale/blob/main/.ai/manifest.yaml"
 +++
 **AlgoGlyph** (MIT, github.com/korczis/algoglyph, revize `bc0e3f06`): crate `algoglyph-kernels` s funkcí `workflow` je připnutá závislost; validátor jejím `topo_order` (Kahnovo řazení) ověřuje acykličnost a odvozuje pořadí uzlů. Převzatý vzor: WASM přes surové C ABI bez wasm-bindgen a sandbox Rhai.
 
-**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, politika, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní cyklus úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0006.
+**Majordomus** (MIT, github.com/korczis/prismatic-majordomus): repozitář je pod jeho dohledem: vrstva `.ai/` (manifest `ai-repository/v1`, politika, pravidla), projekce `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, životní cyklus úkolů a záznamy rozhodnutí. Běhová integrace (Grand Finale jako zdroj důkazů pro Majordomus) je návrh v ADR 0010.
 
 **Prismatic**: veřejný znovupoužitelný kontrakt pro tuto doménu se nenašel (jediný veřejný balík je Elixir SDK pro jiné API). Žádné tvrzení „powered by Prismatic“; hranice adaptéru a issue zůstávají otevřené.

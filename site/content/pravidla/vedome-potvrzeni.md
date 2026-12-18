@@ -22,8 +22,8 @@ title_tag = "Vědomé potvrzení uzavře cyklus · Grand Finale"
 
 [extra.adr]
 id = "0003"
-path = "docs/adr/0003-evidence-and-confirmation.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0003-evidence-and-confirmation.md"
+path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
 
 [[extra.applied]]
 description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."

@@ -2,7 +2,7 @@
 
 Grand Finale reuses parts of its owner's ecosystem where the code and licence allow, and states
 each integration exactly as it is. This page follows
-[ADR 0006](https://github.com/korczis/grand-finale/blob/main/docs/adr/0006-majordomus-prismatic-algoglyph.md)
+[ADR 0010](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md)
 (landing with PR #2). The reader's version:
 [Majordomus, Prismatic and AlgoGlyph](https://korczis.github.io/grand-finale/en/architecture/majordomus-prismatic-algoglyph/)
 in Mechanisms and principles.
@@ -54,7 +54,7 @@ once a versioned contract exists on both sides.
 ## Prismatic
 
 No public, reusable Prismatic contract for this domain was found, so nothing is used and no page
-claims an integration. This stays an open issue in ADR 0006.
+claims an integration. This stays an open issue in ADR 0010.
 
 ## The `.ai` decisions that shape the ecosystem's role
 

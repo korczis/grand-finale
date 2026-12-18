@@ -22,9 +22,9 @@ status_label = "simulated"
 title_tag = "Distributed coordination: what is simulated and what is a design"
 
 [extra.adr]
-id = "0004"
-path = "docs/adr/0004-unknown-state-and-coordination.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md"
+id = "0008"
+path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.crumbs]]
 label = "Home"
@@ -44,6 +44,6 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 +++
 A node acknowledgment is a signed statement of the plan revision (digest), cycle, action, round, evidence position and deadline. The host computes the position as the count of log entries received by the time the round opens. A node with a different view fails the round; after the last failed round the plan pauses. A stand-down during the rounds cancels the action.
 
-Assumptions: nodes are either unavailable or honest with a stale view; malicious nodes are bounded by a threshold above one half (the validator warns about a threshold ≤ n/2). Protocol choice, distributed time, witness storage, key custody and independent deployment are in ADR 0004 and the milestones.
+Assumptions: nodes are either unavailable or honest with a stale view; malicious nodes are bounded by a threshold above one half (the validator warns about a threshold ≤ n/2). Protocol choice, distributed time, witness storage, key custody and independent deployment are in ADR 0008 and the milestones.
 
 Public metadata (challenge times, acknowledgment counts) reveals patterns; the examples store digests only.
