@@ -1,0 +1,25 @@
+id: M014
+title: "Safety Sessions and geofencing"
+slug: m014
+order: 140
+priority: p2
+problem: "The owner ordered time-bounded safety monitoring, delegated guardians, geofencing, check-ins, incident evidence and privacy-scoped alerts (ADR 0015, proposed) and ordered it built the same day."
+outcome: "Safety sessions run on the same engine and invariants: silence, a lost fix or a missed check-in is unknown, a candidate is called a candidate, alerts are scoped and simulated, and location never reaches a public surface."
+scope:
+  - "crates/"
+  - "fixtures/"
+  - "registry/"
+  - "site/"
+  - "tests/e2e/"
+  - ".ai/repo/"
+acceptance_criteria:
+  - "Every issue of M014 is merged and verified on production"
+  - "A user can run Child walking home and Motorcycle ride end to end and replay each in the CLI with the same trace digest"
+  - "No public page, JSON or index carries a real location"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

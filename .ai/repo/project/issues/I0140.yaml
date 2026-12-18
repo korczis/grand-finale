@@ -1,0 +1,22 @@
+id: I0140
+milestone: M014
+title: "Child-facing session view"
+slug: child-view
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The child sees the active session, who is told, time left, and complete or SOS controls, all from the session data."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "site/"
+  - "tests/e2e/"
+depends_on: ["I0114"]
+acceptance_criteria:
+  - "Playwright drives complete and SOS and reads every value from the fixture"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

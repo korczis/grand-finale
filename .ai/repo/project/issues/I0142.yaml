@@ -1,0 +1,22 @@
+id: I0142
+milestone: M014
+title: "Rider view: glanceable, no handling while riding"
+slug: ride-view
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Status the rider can read at a glance, cancellation without handling the phone where supported, and the no-observer limit stated."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "site/"
+  - "tests/e2e/"
+depends_on: ["I0115"]
+acceptance_criteria:
+  - "Playwright reads the status from the fixture and the limit text is present"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

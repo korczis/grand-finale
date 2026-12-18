@@ -1,0 +1,22 @@
+id: I0114
+milestone: M014
+title: "Child walking home: plan and fixtures"
+slug: child-fixture
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Synthetic session 15:00 to 15:40, home destination fence, reminder 15:45, escalation 15:50, parent and optional guardian, explicit expiry and retention; fictional people and coordinates."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "fixtures/safety/"
+  - "crates/gf-engine/"
+depends_on: ["I0130", "I0133", "I0137"]
+acceptance_criteria:
+  - "The fixture validates and runs through the engine"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

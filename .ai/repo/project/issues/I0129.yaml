@@ -1,0 +1,20 @@
+id: I0129
+milestone: M014
+title: "Enter, exit, dwell, arrival and deviation events"
+slug: geo-events
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "geo_evaluate(session, observations, now) emits enter, exit, dwell after min_dwell_s, arrival at a destination and deviation from a corridor, in log order, with whole-metre distances."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: ["I0112", "I0127", "I0128"]
+acceptance_criteria:
+  - "Synthetic tracks produce exactly the expected events, and noise smaller than the hysteresis band never flips a state"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

@@ -1,0 +1,23 @@
+id: I0121
+milestone: M014
+title: "Native adapter contracts, inert until tested on devices"
+slug: native-adapter-contracts
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Versioned inert contracts for iOS Core Location, Android Geofencing, wearable incident evidence and independent delivery, each with its verified platform permission and entitlement terms (wearable fall detection included) and sources."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day; split further by its owner when started."
+scope:
+  - "crates/gf-engine/src/adapters.rs"
+  - "registry/connectors.toml"
+  - ".ai/repo/knowledge/"
+depends_on: ["I0113"]
+acceptance_criteria:
+  - "Each adapter is registered inert with its sourced platform requirements, and the site shows it as not built"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

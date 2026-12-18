@@ -1,0 +1,22 @@
+id: I0141
+milestone: M014
+title: "Motorcycle ride: the seven outcomes"
+slug: ride-cases
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Normal completion, late return, lost connectivity, possible incident, false-positive cancellation, route deviation, no observer available."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "fixtures/safety/"
+  - "crates/gf-engine/"
+depends_on: ["I0115"]
+acceptance_criteria:
+  - "Each outcome has a scenario with a recorded trace; lost connectivity reads unknown, never accident"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18
