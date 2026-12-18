@@ -116,7 +116,8 @@ test('how it works: pictures follow the theme at real size, markers never overla
   for (const url of ['jak-to-funguje/', 'en/how-it-works/']) {
     await page.goto(`${BASE}${url}`);
     await page.evaluate(() => { document.documentElement.classList.add('dark'); });
-    for (const sel of ['[data-how-graph]', '[data-how-timeline]']) {
+    // The plan graph is the graph component (graph.spec.mjs); the timeline is inlined SVG.
+    for (const sel of ['[data-how-timeline]']) {
       const fig = page.locator(sel);
       await expect(fig.locator('svg')).toHaveCount(1);
       const look = await fig.evaluate((f) => {
@@ -226,7 +227,7 @@ test('a code window copies its code and says so', async ({ page }) => {
   await page.goto(`${BASE}funkce/pravidelne-vyzvy/`);
   // The configuration sits behind the engineers' door; open it first.
   await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
-  const copy = page.locator('main figure button').first();
+  const copy = page.locator('main figure:not([data-graph]) button').first();
   await copy.click();
   await expect(copy).toHaveText('Copied');
   const code = await page.locator('main figure pre').first().innerText();
@@ -239,7 +240,7 @@ test('a refused clipboard says so and selects the code', async ({ page }) => {
   await page.goto(`${BASE}funkce/pravidelne-vyzvy/`);
   // The configuration sits behind the engineers' door; open it first.
   await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
-  const copy = page.locator('main figure button').first();
+  const copy = page.locator('main figure:not([data-graph]) button').first();
   await copy.click();
   await expect(copy).toHaveText('Copy failed: selected');
   const code = await page.locator('main figure pre').first().innerText();
@@ -278,4 +279,42 @@ test('the plan editor is described as the form it is, never as a diagram builder
     expect(text).toContain(form);
     expect(text).not.toMatch(/Build your plan as a diagram|Sestav si plán jako schéma|Visual plan editor|Vizuální editor/);
   }
+});
+
+test.describe('phone crumbs', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  test('the page title is not repeated above its h1 on a phone, and stays for screen readers', async ({ page }) => {
+    await page.goto(`${BASE}en/use-cases/friend-confirmation/`);
+    const current = page.locator('[data-crumb-current]');
+    await expect(current).toHaveText(await page.locator('h1').innerText());
+    await expect(current).toHaveCSS('position', 'absolute');
+    await expect(current).toHaveAttribute('aria-current', 'page');
+    const chevrons = page.locator('nav[aria-label=Breadcrumb] svg');
+    await expect(chevrons.last()).toBeHidden();
+    if (await chevrons.count() > 1) await expect(chevrons.first()).toBeVisible();
+  });
+});
+
+test('the current crumb is shown from sm up', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto(`${BASE}en/use-cases/friend-confirmation/`);
+  await expect(page.locator('[data-crumb-current]')).toBeVisible();
+  await expect(page.locator('nav[aria-label=Breadcrumb] svg').last()).toBeVisible();
+});
+
+test('persona illustrations have a dark twin that the dark theme shows', async ({ page }) => {
+  await page.goto(`${BASE}en/for/`);
+  const twin = page.locator('img[data-dark-twin]').first();
+  await expect(twin).toBeHidden();
+  await page.evaluate(() => { document.documentElement.classList.add('dark'); });
+  await expect(twin).toBeVisible();
+  await expect(twin).toHaveAttribute('src', /gen\/audience-[a-z]+-dark\.svg$/);
+  // Fetched by the page, so the test server answers for the production address in the markup.
+  const svg = await twin.evaluate(async (img) => { const r = await fetch(img.src); return { status: r.status, text: await r.text() }; });
+  expect(svg.status).toBe(200);
+  expect(svg.text).not.toContain('"#fff"');
+  await expect.poll(() => twin.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await page.goto(`${BASE}pro-koho/novinari/`);
+  await page.evaluate(() => { document.documentElement.classList.add('dark'); });
+  await expect(page.locator('main img[data-dark-twin]')).toBeVisible();
 });

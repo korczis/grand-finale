@@ -1,0 +1,221 @@
+// The graph component (js/gf-graph.js, rule project.graphs-are-responsive): every node graph
+// fits its reader's width with no sideways page scroll, reads at full size on a desktop, keeps
+// the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag,
+// buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
+// says; the engine's trace marks the path it took; a failure is said, never hidden.
+import { BASE, expect, test } from './fixtures.mjs';
+
+const ready = async (page) => {
+  await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-graph]').first()).toHaveAttribute('data-dir', /RIGHT|DOWN/, { timeout: 15000 });
+};
+const view = (page) => page.evaluate(() => {
+  const g = document.querySelector('[data-graph-canvas]').__gf;
+  return { zoom: g.cy.zoom(), pan: g.cy.pan(), dir: g.dir, full: g.full, selected: g.selected && g.selected.id };
+});
+
+for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
+  for (const url of ['jak-to-funguje/', 'en/how-it-works/', 'simulace/bezne-potvrzeni/', 'funkce/', 'architektura/model-planu/']) {
+    test(`fits ${w}px, no sideways scroll, nodes apart: ${url}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(`${BASE}${url}`);
+      if (url === 'funkce/') await page.locator('main a[href*="/funkce/"]').first().click();
+      await ready(page);
+      const m = await page.evaluate(() => {
+        const fig = document.querySelector('[data-graph]');
+        const g = fig.querySelector('[data-graph-canvas]').__gf;
+        const boxes = g.cy.nodes('.node').map((n) => n.renderedBoundingBox({ includeLabels: false }));
+        const canvas = fig.querySelector('[data-graph-canvas]').getBoundingClientRect();
+        return {
+          scroll: document.scrollingElement.scrollWidth, inner: innerWidth, zoom: g.cy.zoom(),
+          nodes: boxes.length, plan: g.graph.nodes.length, boxes, canvas: { w: canvas.width, h: canvas.height },
+          items: fig.querySelectorAll('[data-graph-text] > ol > li').length,
+        };
+      });
+      expect(m.scroll, 'no sideways scroll').toBeLessThanOrEqual(m.inner);
+      expect(m.nodes).toBe(m.plan);
+      expect(m.items, 'the text version lists every node').toBe(m.plan);
+      expect(m.zoom, 'readable').toBeGreaterThanOrEqual(w < 500 ? 0.65 : 0.85);
+      for (const b of m.boxes) {
+        expect(b.x1, 'inside the canvas').toBeGreaterThanOrEqual(-1);
+        expect(b.x2).toBeLessThanOrEqual(m.canvas.w + 1);
+      }
+      for (let i = 0; i < m.boxes.length; i++) {
+        for (let j = i + 1; j < m.boxes.length; j++) {
+          const [a, b] = [m.boxes[i], m.boxes[j]];
+          const apart = a.x2 <= b.x1 || b.x2 <= a.x1 || a.y2 <= b.y1 || b.y2 <= a.y1;
+          expect(apart, `nodes ${i} and ${j} overlap`).toBe(true);
+        }
+      }
+    });
+  }
+}
+
+test('the page keeps its wheel; Ctrl + wheel, buttons, keys and a drag zoom and pan', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await ready(page);
+  const canvas = page.locator('[data-graph-canvas]');
+  const box = await canvas.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + 200);
+  const before = await view(page);
+  await page.mouse.wheel(0, 200);
+  await expect(page.locator('[data-graph-hint]')).toBeVisible();
+  expect((await view(page)).zoom, 'a plain wheel does not zoom').toBe(before.zoom);
+  await expect(page.locator('[data-graph-hint]')).toBeHidden({ timeout: 4000 });
+  await canvas.dispatchEvent('wheel', { deltaY: -240, ctrlKey: true, clientX: box.x + 300, clientY: box.y + 200 });
+  expect((await view(page)).zoom, 'Ctrl + wheel zooms in').toBeGreaterThan(before.zoom);
+  await page.locator('[data-graph-fit]').click();
+  const fitted = await view(page);
+  await page.locator('[data-graph-in]').click();
+  expect((await view(page)).zoom).toBeGreaterThan(fitted.zoom);
+  await page.locator('[data-graph-out]').click();
+  await page.locator('[data-graph-out]').click();
+  expect((await view(page)).zoom).toBeLessThan(fitted.zoom);
+  const p0 = (await view(page)).pan;
+  const now = await canvas.boundingBox();
+  await page.mouse.move(now.x + 40, now.y + 40);
+  await page.mouse.down();
+  await page.mouse.move(now.x + 140, now.y + 90, { steps: 4 });
+  await page.mouse.up();
+  const p1 = (await view(page)).pan;
+  expect(Math.round(p1.x - p0.x), 'a mouse drag pans').toBe(100);
+  await canvas.focus();
+  for (const key of ['+', '=', '-', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'x']) await page.keyboard.press(key);
+  await page.keyboard.press('0');
+  expect((await view(page)).zoom).toBeCloseTo(fitted.zoom, 5);
+});
+
+test('two fingers pinch and pan; one finger is left to the page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await ready(page);
+  const box = await page.locator('[data-graph-canvas]').boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x: box.x + x, y: box.y + y, id })) });
+  const before = await view(page);
+  await touch('touchStart', [[100, 100]]);
+  await touch('touchMove', [[100, 60]]);
+  await touch('touchEnd', []);
+  expect((await view(page)).zoom, 'one finger does not zoom').toBe(before.zoom);
+  await touch('touchStart', [[120, 120], [200, 120]]);
+  await touch('touchMove', [[100, 130], [240, 130]]);
+  await touch('touchMove', [[80, 140], [280, 140]]);
+  await touch('touchEnd', []);
+  const after = await view(page);
+  expect(after.zoom, 'a pinch zooms in').toBeGreaterThan(before.zoom);
+});
+
+test('full screen frees every gesture, lays out for the screen and closes on Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 2560, height: 1300 });
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await ready(page);
+  await page.locator('[data-graph-full]').click();
+  await expect(page.locator('[data-graph]')).toHaveAttribute('data-dir', 'RIGHT');
+  expect((await view(page)).full).toBe(true);
+  const box = await page.locator('[data-graph-canvas]').boundingBox();
+  const z = (await view(page)).zoom;
+  await page.locator('[data-graph-canvas]').dispatchEvent('wheel', { deltaY: 200, clientX: box.x + 100, clientY: box.y + 100 });
+  expect((await view(page)).zoom, 'in full screen a plain wheel zooms').toBeLessThan(z);
+  expect(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.keyboard.press('Escape');
+  expect((await view(page)).full).toBe(false);
+});
+
+test('the text version and the inspector select nodes and follow outcomes', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}en/how-it-works/`);
+  await ready(page);
+  await page.locator('[data-graph-text] summary').click();
+  // The text version and the inspector word each node from its spec in the page's language; the
+  // plan's own label (the principal's text) is shown beside it as written.
+  await page.locator('[data-graph-text] button', { hasText: 'Time to reply: 7 days to answer' }).click();
+  const inspector = page.locator('[data-graph-inspector]');
+  await expect(inspector.locator('h3')).toHaveText('7 days to answer');
+  await expect(inspector.locator('[data-plan-label]')).toHaveText('7-day answer window');
+  await expect(inspector).toContainText('evaluated by the engine');
+  await inspector.locator('button', { hasText: 'elapsed' }).click();
+  await expect(inspector.locator('h3')).toHaveText('a policy picks the route');
+  await expect(inspector.locator('a[href$="how-it-works/#kind-branch"]')).toHaveCount(1);
+  // A block body: an evaluate that returns the collection `emit` gives back serialises the
+  // whole graph, seconds on a slow runner.
+  await page.evaluate(() => { document.querySelector('[data-graph-canvas]').__gf.cy.$id('release').emit('tap'); });
+  await expect(inspector).toContainText('simulated effect');
+  await page.evaluate(() => { const g = document.querySelector('[data-graph-canvas]').__gf; g.cy.emit('tap'); });
+  await expect(inspector).toBeHidden();
+  await page.evaluate(() => { document.querySelector('[data-graph-canvas]').__gf.select('no-such-node', false); });
+  await expect(inspector).toBeHidden();
+});
+
+test('a feature page opens with its node selected', async ({ page }) => {
+  await page.goto(`${BASE}en/features/`);
+  const links = page.locator('main a[href*="/en/features/"]');
+  for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+    await page.goto(href);
+    if ((await page.locator('[data-graph]').count()) === 0) continue;
+    await ready(page);
+    const focus = await page.evaluate(() => document.querySelector('[data-graph]').getAttribute('x-data'));
+    if (/, ''\)$/.test(focus)) continue;
+    expect((await view(page)).selected).toBeTruthy();
+    await expect(page.locator('[data-graph-inspector]')).toBeVisible();
+    return;
+  }
+  throw new Error('no feature page focuses a node');
+});
+
+test('the engine trace marks the path it took and survives a re-layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}simulace/predani-digitalniho-archivu/`);
+  await ready(page);
+  await page.locator('[data-run]').click();
+  await expect(page.locator('[data-graph]')).toHaveAttribute('data-traced', /\d+/);
+  const marked = () => page.evaluate(() => {
+    const cy = document.querySelector('[data-graph-canvas]').__gf.cy;
+    return { on: cy.edges('.on').length, dim: cy.nodes('.node.dim').length, ports: cy.nodes('.port.on').length };
+  });
+  const m = await marked();
+  expect(m.on).toBeGreaterThan(2);
+  expect(m.ports).toBe(m.on);
+  await page.setViewportSize({ width: 600, height: 900 });
+  await expect(page.locator('[data-graph]')).toHaveAttribute('data-dir', 'DOWN');
+  expect((await marked()).on).toBe(m.on);
+});
+
+test('a later layout overtakes an earlier one, and the theme restyles the drawing', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await ready(page);
+  const dir = await page.evaluate(async () => {
+    const g = document.querySelector('[data-graph-canvas]').__gf;
+    await Promise.all([g.layout(), g.layout()]);
+    return g.dir;
+  });
+  expect(dir).toMatch(/RIGHT|DOWN/);
+  const bg = () => page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.node').first().style('background-color'));
+  await page.evaluate(() => document.documentElement.classList.remove('dark'));
+  const light = await bg();
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await expect.poll(bg).not.toBe(light);
+});
+
+test('a library or a projection that fails to load is said, and the text version stays', async ({ page }) => {
+  await page.route('**/vendor/cytoscape.min.js', (r) => r.abort());
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await page.locator('[data-graph]').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-graph-error]')).toContainText('cytoscape.min.js');
+  await expect(page.locator('[data-graph-text] li').first()).toBeAttached();
+  await page.unroute('**/vendor/cytoscape.min.js');
+  await page.route('**/gen/graph/*.json', (r) => r.fulfill({ status: 404, body: 'gone' }));
+  await page.evaluate(() => document.querySelector('[data-graph]')._x_dataStack[0].mount());
+  await expect(page.locator('[data-graph-error]')).toContainText('HTTP 404');
+});
+
+test('a Czech page draws and lists every node in Czech', async ({ page }) => {
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await ready(page);
+  const texts = await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.node').map((n) => n.data('text')));
+  expect(texts).toContain('Plán kontrol\njednou za 14 dní');
+  expect(texts).toContain('Čas na odpověď\n7 dní na odpověď');
+  for (const t of texts) expect(t, 'no English second line').not.toMatch(/\b(days?|friends?|answer|challenge|policy|Every)\b/);
+  await expect(page.locator('[data-graph-text] li').first()).toContainText('Plán kontrol: jednou za 14 dní');
+});

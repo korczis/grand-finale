@@ -1,0 +1,468 @@
+// The one node-graph component of the site (rule project.graphs-are-responsive). It draws a
+// grand-finale.graph/v1 projection (cargo xtask gen, site/static/gen/graph/) with Cytoscape.js,
+// laid out by ELK Layered in a web worker: crossing minimisation, orthogonal edges, one centred
+// port per side, outcome labels placed by ELK so none overlaps. The orientation follows the
+// width (left to right where it reads at full size, top to bottom otherwise), the drawing fits
+// its box, and the page never scrolls sideways. Gestures follow the map convention: the page
+// keeps one-finger and plain-wheel scrolling; two fingers, Ctrl/Cmd + wheel, a trackpad pinch,
+// a mouse drag, the buttons and the keyboard zoom and pan the graph; full screen frees every
+// gesture. The libraries load on use, when the figure nears the viewport.
+(() => {
+  const base = () => document.body.dataset.base || '/';
+  const loaded = new Map();
+
+  function script(src) {
+    if (!loaded.has(src)) {
+      loaded.set(src, new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = () => {
+          loaded.delete(src);
+          reject(new Error(`${src}: not loaded`));
+        };
+        document.head.append(s);
+      }));
+    }
+    return loaded.get(src);
+  }
+
+  let elk = null;
+  async function libs() {
+    await Promise.all([script(`${base()}vendor/cytoscape.min.js`), script(`${base()}vendor/elk-api.js`)]);
+    elk ??= new window.ELK({ workerUrl: `${base()}vendor/elk-worker.min.js` });
+    return { cytoscape: window.cytoscape, elk };
+  }
+
+  // Node sizes (a compact set below 640 px of canvas) and the narrowest scale at which a
+  // layout still reads; below it the other orientation is tried, and the canvas grows in height
+  // rather than ever scrolling sideways.
+  const SIZES = { wide: { w: 188, h: 60, font: 13, gap: 64 }, compact: { w: 140, h: 58, font: 12, gap: 52 } };
+  const READABLE = 0.85;
+  const PORT = 26;
+  // The width of one character of a port label (10.5 px monospace).
+  const CHAR = 6.4;
+  const KIND_ACCENT = {
+    schedule: '--color-fg-brand', challenge: '--color-fg-brand', window: '--color-fg-brand',
+    branch: '--color-fg-purple', attestation: '--color-fg-warning', quorum: '--color-fg-warning',
+    action: '--color-fg-danger', pause: '--color-body-subtle', complete: '--color-fg-success',
+  };
+
+  /** The ELK input: a node per plan node with one input port and one output port per outcome
+   * (typed ports, in the kind's outcome order), so every edge leaves from its own outcome. */
+  function elkGraph(g, dir, size) {
+    const [inSide, outSide] = dir === 'RIGHT' ? ['WEST', 'EAST'] : ['NORTH', 'SOUTH'];
+    return {
+      id: 'root',
+      layoutOptions: {
+        'elk.algorithm': 'layered',
+        'elk.direction': dir,
+        'elk.edgeRouting': 'ORTHOGONAL',
+        'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
+        'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
+        'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
+        'elk.spacing.nodeNode': '24',
+        'elk.spacing.edgeNode': '14',
+        'elk.spacing.edgeEdge': '10',
+        'elk.layered.spacing.nodeNodeBetweenLayers': String(size.gap),
+        'elk.layered.spacing.edgeNodeBetweenLayers': '16',
+        'elk.padding': '[top=20,left=20,bottom=20,right=20]',
+      },
+      children: g.nodes.map((n) => {
+        const outs = n.outcomes.length;
+        // Side by side (top to bottom) each port is as wide as its label, so ELK spaces them
+        // apart; stacked (left to right) each takes one line.
+        const label = (o) => o.length * CHAR + 10;
+        const need = dir === 'RIGHT' ? outs * PORT + 16 : n.outcomes.reduce((sum, o) => sum + label(o) + 6, 16);
+        const w = dir === 'RIGHT' ? size.w : Math.max(size.w, need);
+        const h = Math.max(dir === 'RIGHT' ? need : 0, textHeight(n, w, size));
+        return {
+          id: n.id,
+          width: w,
+          height: h,
+          layoutOptions: { 'elk.portConstraints': 'FIXED_ORDER', 'elk.portAlignment.default': 'DISTRIBUTED' },
+          ports: [
+            { id: `${n.id}>in`, width: 1, height: 1, layoutOptions: { 'elk.port.side': inSide, 'elk.port.index': '0' } },
+            ...n.outcomes.map((o, i) => ({
+              id: `${n.id}>${o}`, width: dir === 'RIGHT' ? 1 : label(o), height: 1,
+              layoutOptions: { 'elk.port.side': outSide, 'elk.port.index': String(dir === 'RIGHT' ? outs - i : i) },
+            })),
+          ],
+        };
+      }),
+      edges: g.edges.map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
+    };
+  }
+
+  /** A node's height: the kind's name and the plan's label, wrapped to the node's width. */
+  function textHeight(n, w, size) {
+    const perLine = Math.max(8, Math.floor((w - 24) / (size.font * 0.56)));
+    const lines = Math.ceil(n.kind_name.length / perLine) + Math.ceil(n.sub.length / perLine);
+    return Math.max(size.h, Math.ceil(lines * size.font * 1.3 + 22));
+  }
+
+  /** Cytoscape segment weights and distances of bend points, relative to the endpoint line. */
+  function segments(s, t, points) {
+    const dx = t.x - s.x;
+    const dy = t.y - s.y;
+    const len2 = dx * dx + dy * dy || 1;
+    const len = Math.sqrt(len2);
+    const weights = [];
+    const distances = [];
+    for (const p of points) {
+      weights.push(((p.x - s.x) * dx + (p.y - s.y) * dy) / len2);
+      distances.push(((p.y - s.y) * dx - (p.x - s.x) * dy) / len);
+    }
+    return { weights, distances };
+  }
+
+  /** Cytoscape elements from a projection and its ELK layout: nodes, a labelled dot per output
+   * port (hollow when the plan wires nothing to it) and edges pinned to their ports. */
+  function elements(g, laid, dir, size) {
+    const box = new Map(laid.children.map((c) => [c.id, c]));
+    const centre = (c) => ({ x: c.x + c.width / 2, y: c.y + c.height / 2 });
+    const els = [];
+    for (const n of g.nodes) {
+      const c = box.get(n.id);
+      els.push({
+        group: 'nodes',
+        data: { ...n, text: `${n.kind_name}\n${n.sub}`, w: c.width, h: c.height, font: size.font },
+        position: centre(c),
+        classes: `node kind-${n.kind}${n.status === 'simulated' ? ' simulated' : ''}`,
+      });
+      for (const p of c.ports.filter((q) => !q.id.endsWith('>in'))) {
+        const outcome = p.id.slice(n.id.length + 1);
+        els.push({
+          group: 'nodes',
+          data: { id: `port:${p.id}`, text: outcome, node: n.id, edge: `${n.id}:${outcome}` },
+          position: { x: c.x + p.x + p.width / 2, y: c.y + p.y + p.height / 2 },
+          classes: `port ${dir === 'RIGHT' ? 'port-right' : 'port-down'}${n.unwired.includes(outcome) ? ' open' : ''}`,
+          grabbable: false,
+          selectable: false,
+        });
+      }
+    }
+    for (const le of laid.edges) {
+      const e = g.edges.find((x) => x.id === le.id);
+      const sec = (le.sections || [])[0];
+      const a = centre(box.get(e.from));
+      const b = centre(box.get(e.to));
+      const s = sec.startPoint;
+      const t = sec.endPoint;
+      const { weights, distances } = segments(s, t, sec.bendPoints || []);
+      els.push({
+        group: 'edges',
+        data: {
+          ...e, source: e.from, target: e.to, weights, distances,
+          se: `${s.x - a.x}px ${s.y - a.y}px`, te: `${t.x - b.x}px ${t.y - b.y}px`,
+        },
+        classes: `edge${(sec.bendPoints || []).length ? ' bent' : ''}${e.outcome === 'unknown' ? ' fallback' : ''}`,
+      });
+    }
+    return els;
+  }
+
+  // Tailwind 4 tokens are oklch(); Cytoscape reads only hex, rgb and hsl. A 1x1 canvas paints
+  // the token and reads the pixel back as sRGB.
+  let paint = null;
+  function token(name, fallback) {
+    const css = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+    paint ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    paint.clearRect(0, 0, 1, 1);
+    paint.fillStyle = fallback;
+    paint.fillStyle = css;
+    paint.fillRect(0, 0, 1, 1);
+    const [r, g, b] = paint.getImageData(0, 0, 1, 1).data;
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  function style() {
+    const ink = token('--color-heading', '#111827');
+    const body = token('--color-body', '#4b5563');
+    const card = token('--color-neutral-primary', '#ffffff');
+    const line = token('--color-default-medium', '#d1d5db');
+    const edge = token('--color-body-subtle', '#6b7280');
+    const brand = token('--color-fg-brand', '#1d4ed8');
+    const s = [
+      { selector: 'node.node', style: {
+        shape: 'round-rectangle', width: 'data(w)', height: 'data(h)', 'background-color': card,
+        'border-width': 1.5, 'border-color': line, label: 'data(text)', color: ink,
+        'font-family': 'Inter, ui-sans-serif, system-ui, sans-serif', 'font-size': 'data(font)',
+        'font-weight': 600, 'text-wrap': 'wrap', 'text-max-width': (n) => `${n.data('w') - 24}px`,
+        'text-valign': 'center', 'text-halign': 'center', 'line-height': 1.3,
+        'background-fill': 'linear-gradient', 'background-gradient-direction': 'to-right',
+        'background-gradient-stop-positions': [0, 3, 3, 100],
+      } },
+      { selector: 'node.simulated', style: { 'border-style': 'dashed' } },
+      { selector: 'node.port', style: {
+        shape: 'ellipse', width: 7, height: 7, 'background-color': edge, 'border-width': 0,
+        label: 'data(text)', color: body, 'font-size': 10.5,
+        'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace', events: 'no',
+        'text-background-color': card, 'text-background-opacity': 0.85, 'text-background-padding': 1,
+      } },
+      { selector: 'node.port-right', style: { 'text-halign': 'right', 'text-valign': 'top', 'text-margin-x': 3, 'text-margin-y': -1 } },
+      { selector: 'node.port-down', style: { 'text-halign': 'center', 'text-valign': 'bottom', 'text-margin-y': 3 } },
+      { selector: 'node.port.open', style: { 'background-color': card, 'border-width': 1.5, 'border-color': edge, opacity: 0.7 } },
+      { selector: 'edge', style: {
+        width: 1.5, 'line-color': edge, 'target-arrow-color': edge, 'target-arrow-shape': 'triangle',
+        'arrow-scale': 0.8, 'curve-style': 'straight', 'source-endpoint': 'data(se)',
+        'target-endpoint': 'data(te)',
+      } },
+      { selector: 'edge.bent', style: {
+        'curve-style': 'segments', 'edge-distances': 'endpoints', 'segment-weights': 'data(weights)',
+        'segment-distances': 'data(distances)',
+      } },
+      { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.7 } },
+      { selector: 'node.node:selected', style: { 'border-width': 3, 'border-color': brand } },
+      { selector: '.dim', style: { opacity: 0.22 } },
+      { selector: 'node.on', style: { 'border-width': 2.5, 'border-color': brand } },
+      { selector: 'edge.on', style: { width: 3, 'line-color': brand, 'target-arrow-color': brand, opacity: 1 } },
+      { selector: 'node.port.on', style: { 'background-color': brand, color: brand, opacity: 1 } },
+      { selector: 'node.node.now', style: {
+        'border-width': 3, 'border-color': brand, opacity: 1, 'underlay-color': brand,
+        'underlay-opacity': 0.16, 'underlay-padding': 8, 'underlay-shape': 'round-rectangle',
+      } },
+    ];
+    for (const [kind, v] of Object.entries(KIND_ACCENT)) {
+      const c = token(v, brand);
+      s.push({ selector: `node.kind-${kind}`, style: { 'background-gradient-stop-colors': [c, c, card, card] } });
+    }
+    return s;
+  }
+
+  document.addEventListener('alpine:init', () => {
+    window.Alpine.data('gfGraph', (src, focus = '', max = 0) => ({
+      state: 'idle',
+      error: '',
+      dir: '',
+      full: false,
+      hint: false,
+      graph: null,
+      selected: null,
+      seq: 0,
+      cy: null,
+      init() {
+        this.fig = this.$el;
+        const io = new IntersectionObserver((seen) => {
+          if (!seen.some((s) => s.isIntersecting)) return;
+          io.disconnect();
+          this.mount();
+        }, { rootMargin: '400px' });
+        io.observe(this.fig);
+        this.ro = new ResizeObserver(() => this.cy && this.layout());
+        window.addEventListener('gf:step', (ev) => this.mark(ev.detail.node));
+        // A trace or a step may arrive before the drawing exists; it is kept and applied after.
+        window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
+        new MutationObserver(() => this.cy && this.cy.style(style()))
+          .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      },
+      async mount() {
+        this.state = 'loading';
+        this.error = '';
+        try {
+          const [{ cytoscape }, g] = await Promise.all([libs(), fetch(`${base()}${src}`).then((r) => {
+            if (!r.ok) throw new Error(`${src}: HTTP ${r.status}`);
+            return r.json();
+          })]);
+          this.graph = g;
+          const cy = cytoscape({
+            container: this.$refs.canvas, style: style(), elements: [],
+            userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false,
+            autoungrabify: true, minZoom: 0.2, maxZoom: 3,
+          });
+          // Kept out of Alpine's reactivity: a proxied instance is slower and is never equal
+          // to the one Cytoscape hands its events.
+          cy.__v_skip = true;
+          this.cy = cy;
+          this.cy.on('tap', 'node.node', (ev) => this.pick(ev.target.id(), false));
+          this.cy.on('tap', (ev) => ev.target === ev.cy && this.select(null, false));
+          this.$refs.canvas.__gf = this;
+          await this.layout();
+          this.ro.observe(this.$refs.canvas);
+          if (focus) this.select(focus, false);
+          this.state = 'ready';
+        } catch (e) {
+          this.state = 'error';
+          this.error = String(e.message || e);
+        }
+      },
+      /** Lay out for the current width: left to right when that reads at full size, else top
+       * to bottom; the canvas takes the drawing's height (the page scrolls down, never sideways).
+       * A result that a later call overtook is dropped. */
+      async layout() {
+        const run = ++this.seq;
+        const width = this.$refs.canvas.clientWidth || 320;
+        const size = width < 640 ? SIZES.compact : SIZES.wide;
+        let dir = 'RIGHT';
+        let laid = await elk.layout(elkGraph(this.graph, dir, size));
+        if (width / laid.width < READABLE) {
+          const down = await elk.layout(elkGraph(this.graph, 'DOWN', size));
+          if (width / down.width > width / laid.width) {
+            dir = 'DOWN';
+            laid = down;
+          }
+        }
+        if (run !== this.seq) return;
+        const scale = Math.min(1, width / laid.width);
+        let h = this.full ? window.innerHeight - 72 : Math.max(220, Math.ceil(laid.height * scale) + 4);
+        // On a phone or tablet the drawing takes about half the screen, so the narration beside
+        // it stays in view.
+        if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.round(innerHeight / 2)) : max);
+        this.$refs.canvas.style.height = `${h}px`;
+        const sel = this.selected && this.selected.id;
+        this.cy.batch(() => {
+          this.cy.elements().remove();
+          this.cy.add(elements(this.graph, laid, dir, size));
+        });
+        this.cy.resize();
+        this.dir = dir;
+        this.fit();
+        if (sel) this.cy.$id(sel).select();
+        if (this.traced) this.trace(this.traced);
+        if (this.now) this.mark(this.now);
+        this.fig.dataset.dir = dir;
+        this.fig.dataset.scale = this.cy.zoom().toFixed(2);
+      },
+      /** The whole drawing; one taller than the canvas (a height limit) fits the width and
+       * starts at the top, the current step then keeps itself in view. */
+      fit() {
+        const w = this.cy.width();
+        const bb = this.cy.elements().boundingBox();
+        // The margin holds the current step's highlight (border and underlay), so it never
+        // reaches past the canvas.
+        const pad = 12;
+        const z = Math.min(1, (w - 2 * pad) / bb.w);
+        if (!this.full && bb.h * z > this.cy.height() - 2 * pad) {
+          this.cy.zoom(z);
+          this.cy.pan({ x: (w - bb.w * z) / 2 - bb.x1 * z, y: pad - bb.y1 * z });
+        } else {
+          this.cy.fit(undefined, pad);
+          if (this.cy.zoom() > 1 && !this.full) this.cy.zoom(1) && this.cy.center();
+        }
+        this.home = this.cy.zoom();
+        this.cy.minZoom(this.home / 2);
+      },
+      zoom(f, at) {
+        const r = this.$refs.canvas.getBoundingClientRect();
+        const level = Math.min(this.cy.maxZoom(), Math.max(this.cy.minZoom(), this.cy.zoom() * f));
+        this.cy.zoom({ level, renderedPosition: at || { x: r.width / 2, y: r.height / 2 } });
+      },
+      /** Ctrl/Cmd + wheel and a trackpad pinch zoom at the pointer; a plain wheel scrolls the
+       * page, except in full screen, and briefly says how to zoom. */
+      wheel(ev) {
+        if (!(ev.ctrlKey || ev.metaKey || this.full)) {
+          this.hint = true;
+          clearTimeout(this.hintTimer);
+          this.hintTimer = setTimeout(() => { this.hint = false; }, 1400);
+          return;
+        }
+        ev.preventDefault();
+        const r = this.$refs.canvas.getBoundingClientRect();
+        this.zoom(Math.exp(-ev.deltaY / 300), { x: ev.clientX - r.left, y: ev.clientY - r.top });
+      },
+      /** Two fingers pinch and pan; one finger is left to the page unless in full screen. */
+      touch(ev) {
+        const t = ev.touches;
+        if (t.length !== 2) {
+          this.pinch = null;
+          return;
+        }
+        ev.preventDefault();
+        const r = this.$refs.canvas.getBoundingClientRect();
+        const mid = { x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top };
+        const dist = Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+        if (ev.type === 'touchmove' && this.pinch) {
+          this.cy.panBy({ x: mid.x - this.pinch.mid.x, y: mid.y - this.pinch.mid.y });
+          this.zoom(dist / this.pinch.dist, mid);
+        }
+        this.pinch = { mid, dist };
+      },
+      key(ev) {
+        const step = 60;
+        const act = {
+          '+': () => this.zoom(1.25), '=': () => this.zoom(1.25), '-': () => this.zoom(0.8),
+          0: () => this.fit(), ArrowLeft: () => this.cy.panBy({ x: step, y: 0 }),
+          ArrowRight: () => this.cy.panBy({ x: -step, y: 0 }), ArrowUp: () => this.cy.panBy({ x: 0, y: step }),
+          ArrowDown: () => this.cy.panBy({ x: 0, y: -step }),
+        }[ev.key];
+        if (!act) return;
+        ev.preventDefault();
+        act();
+      },
+      /** A mouse or pen drag pans; a touch is left to touch(). */
+      drag(ev) {
+        if (ev.pointerType === 'touch') return;
+        if (ev.type === 'pointerdown' && ev.button === 0) {
+          this.from = { x: ev.clientX, y: ev.clientY };
+          return;
+        }
+        if (ev.type === 'pointermove' && this.from) {
+          this.cy.panBy({ x: ev.clientX - this.from.x, y: ev.clientY - this.from.y });
+          this.from = { x: ev.clientX, y: ev.clientY };
+          return;
+        }
+        this.from = null;
+      },
+      toggleFull() {
+        this.full = !this.full;
+        document.documentElement.classList.toggle('overflow-hidden', this.full);
+        this.cy.userZoomingEnabled(this.full);
+        this.cy.userPanningEnabled(this.full);
+        this.$nextTick(() => this.layout());
+      },
+      /** Select a node (or none), show it in the inspector and, when asked, centre it. */
+      select(id, center) {
+        this.cy.$(':selected').unselect();
+        const n = id && this.cy.$id(id);
+        if (!n || n.empty()) {
+          this.selected = null;
+          return;
+        }
+        n.select();
+        const out = this.graph.edges.filter((e) => e.from === id).map((e) => ({ ...e, label: e.to_label }));
+        this.selected = { ...this.graph.nodes.find((x) => x.id === id), out };
+        if (center) this.cy.animate({ center: { eles: n } }, { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250 });
+      },
+      /** A reader chose a node (a tap, the text version, the inspector): select it and say so,
+       * so a simulation on the page can move to the step on it. */
+      pick(id, center) {
+        this.select(id, center);
+        window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id } }));
+      },
+      /** Mark the node the simulation's current step is on, and bring it into view when it is
+       * outside the canvas. */
+      mark(node) {
+        this.now = node;
+        if (!this.cy) return;
+        this.cy.nodes('.now').removeClass('now');
+        const n = node && this.cy.$id(node);
+        if (!n || n.empty()) return;
+        n.addClass('now');
+        const b = n.renderedBoundingBox();
+        if (b.x1 >= 0 && b.y1 >= 0 && b.x2 <= this.cy.width() && b.y2 <= this.cy.height()) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.cy.animate({ center: { eles: n } }, { duration: reduce ? 0 : 300 });
+      },
+      /** Mark the path an engine trace took; everything it did not touch is dimmed. */
+      trace(t) {
+        this.traced = t;
+        if (!this.cy) return;
+        const on = new Set();
+        const edges = new Set();
+        for (const c of t.cycles) {
+          c.path.forEach((s, i) => {
+            on.add(s.node);
+            if (i + 1 < c.path.length) edges.add(`${s.node}:${s.outcome}`);
+          });
+        }
+        this.cy.batch(() => {
+          this.cy.elements().removeClass('on dim');
+          this.cy.nodes('.node').forEach((n) => n.addClass(on.has(n.id()) ? 'on' : 'dim'));
+          this.cy.edges().forEach((e) => e.addClass(edges.has(e.id()) ? 'on' : 'dim'));
+          this.cy.nodes('.port').forEach((p) => p.addClass(edges.has(p.data('edge')) ? 'on' : 'dim'));
+        });
+        this.fig.dataset.traced = String(on.size);
+      },
+    }));
+  });
+})();

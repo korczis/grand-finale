@@ -551,15 +551,16 @@ status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
+graph = "gen/graph/journalist-cautious.cs.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist-cautious"
 plan_digest = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"
@@ -614,6 +615,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -629,6 +631,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -644,6 +647,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -663,6 +667,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -682,6 +687,7 @@ n = 5
 node = "missed"
 node_kind = "complete"
 offset = "+7d"
+then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
 [[extra.steps]]
@@ -697,6 +703,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
 [[extra.steps]]
@@ -712,6 +719,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
 [[extra.steps]]
@@ -727,6 +735,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+21d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
 [extra.steps.rule]
@@ -746,6 +755,7 @@ n = 9
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
 [extra.steps.rule]
@@ -765,6 +775,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
 [extra.steps.rule]
@@ -784,6 +795,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
 [[extra.steps]]
@@ -799,6 +811,7 @@ n = 12
 node = "friends"
 node_kind = "attestation"
 offset = "+22d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d6h)"
 
 [extra.steps.rule]
@@ -818,6 +831,7 @@ n = 13
 node = "friends"
 node_kind = "attestation"
 offset = "+22d6h"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+26d)"
 
 [extra.steps.rule]
@@ -837,6 +851,7 @@ n = 14
 node = "friends"
 node_kind = "attestation"
 offset = "+26d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [[extra.steps]]
@@ -852,6 +867,7 @@ n = 15
 node = "quorum"
 node_kind = "quorum"
 offset = "+26d"
+then = "Shoda přátel nesplněna"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -871,11 +887,12 @@ n = 16
 node = "quorum"
 node_kind = "quorum"
 offset = "+26d"
+then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.steps]]
 at = "2027-01-30T09:00:00Z"
@@ -890,5 +907,6 @@ n = 17
 node = "review"
 node_kind = "pause"
 offset = "+26d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 +++

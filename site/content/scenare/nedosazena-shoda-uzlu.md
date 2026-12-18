@@ -44,6 +44,13 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
+[[extra.audiences]]
+description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
 [[extra.connectors_detection]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
@@ -492,6 +499,7 @@ title = "Shoda serverů na stejném stavu"
 [extra.sim]
 cycles = 1
 data = "sim/no-agreement.json"
+graph = "gen/graph/journalist.cs.json"
 now = "2027-01-18T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -536,6 +544,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -551,6 +560,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -566,6 +576,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -585,6 +596,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -604,6 +616,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -623,6 +636,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.steps]]
@@ -638,6 +652,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
 [extra.steps.rule]
@@ -657,6 +672,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -676,6 +692,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
@@ -691,6 +708,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Shoda přátel splněna"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
@@ -710,11 +728,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -729,6 +748,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "Servery se neshodly: pauza"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
@@ -744,6 +764,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
@@ -763,6 +784,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Kolo bez shody"
 waiting = "Kolo bez shody (+11d)"
 
 [[extra.steps]]
@@ -778,6 +800,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
 [extra.steps.rule]
@@ -797,6 +820,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
 [[extra.steps]]
@@ -812,6 +836,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Kolo bez shody"
 waiting = "Kolo bez shody (+12d)"
 
 [[extra.steps]]
@@ -827,6 +852,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+12d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]

@@ -10,6 +10,7 @@ alt = "architektura/samohostovane-kontroly/"
 alt_lang = "cs"
 graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Self-hosted check-in and escalation workflows"
+graph_src = "gen/graph/journalist.en.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "en"
@@ -94,11 +95,11 @@ status = "implemented"
 title = "Unknown is not silence"
 
 [[extra.arch_rules]]
-description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: at least as many friends as the plan asks"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.arch_rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

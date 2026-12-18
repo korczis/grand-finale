@@ -11,14 +11,26 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 
 **Path:** [Grand Finale](../../../README.md) / [site](../../README.md) / [static](../README.md) / gen
 
+| Folder | What it holds |
+|---|---|
+| [graph/](graph/README.md) | Graph projections (grand-finale.graph/v1), one per plan and language, that cargo xtask gen derives for the graph component gfGraph. |
+
 | File | What it is |
 |---|---|
+| [audience-archive-dark.svg](audience-archive-dark.svg) | — |
 | [audience-archive.svg](audience-archive.svg) | — |
+| [audience-bundle-dark.svg](audience-bundle-dark.svg) | — |
 | [audience-bundle.svg](audience-bundle.svg) | — |
+| [audience-friend-dark.svg](audience-friend-dark.svg) | — |
 | [audience-friend.svg](audience-friend.svg) | — |
+| [audience-nodes-dark.svg](audience-nodes-dark.svg) | — |
 | [audience-nodes.svg](audience-nodes.svg) | — |
+| [audience-outage-dark.svg](audience-outage-dark.svg) | — |
 | [audience-outage.svg](audience-outage.svg) | — |
+| [audience-partition-dark.svg](audience-partition-dark.svg) | — |
 | [audience-partition.svg](audience-partition.svg) | — |
+| [audience-successor-dark.svg](audience-successor-dark.svg) | — |
+| [audience-successor.svg](audience-successor.svg) | — |
 | [connector-api-token-handover-cs.svg](connector-api-token-handover-cs.svg) | — |
 | [connector-api-token-handover-en.svg](connector-api-token-handover-en.svg) | — |
 | [connector-authorized-workflow-cs.svg](connector-authorized-workflow-cs.svg) | — |
@@ -140,6 +152,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [connector-trusted-friend-attestation-cs.svg](connector-trusted-friend-attestation-cs.svg) | — |
 | [connector-trusted-friend-attestation-en.svg](connector-trusted-friend-attestation-en.svg) | — |
 | [hero.svg](hero.svg) | — |
+| [persona-successor.svg](persona-successor.svg) | — |
 | [plan-challenge.svg](plan-challenge.svg) | — |
 | [plan-confirmed.svg](plan-confirmed.svg) | — |
 | [plan-friends.svg](plan-friends.svg) | — |
@@ -162,6 +175,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-forged-attestations.svg](timeline-forged-attestations.svg) | — |
 | [timeline-friend-confirms-contact.svg](timeline-friend-confirms-contact.svg) | — |
 | [timeline-late-confirmation.svg](timeline-late-confirmation.svg) | — |
+| [timeline-maintainer-handover.svg](timeline-maintainer-handover.svg) | — |
 | [timeline-malformed-and-duplicates.svg](timeline-malformed-and-duplicates.svg) | — |
 | [timeline-no-agreement.svg](timeline-no-agreement.svg) | — |
 | [timeline-partition-recovery.svg](timeline-partition-recovery.svg) | — |

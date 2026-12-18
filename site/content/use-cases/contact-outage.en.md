@@ -315,6 +315,7 @@ title = "Unknown is not silence"
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
+graph = "gen/graph/journalist.en.json"
 now = "2027-01-12T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -349,6 +350,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
 [[extra.steps]]
@@ -364,6 +366,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Unknown: the observation is incomplete"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
 [[extra.steps]]
@@ -379,6 +382,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
@@ -398,5 +402,6 @@ n = 4
 node = "review"
 node_kind = "pause"
 offset = "+7d"
+then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 +++

@@ -37,6 +37,8 @@ config = """
 config_pointer = "/nodes/4"
 graph = "gen/plan-friends.svg"
 graph_alt = "Graf referenčního plánu: Důvěryhodné kontakty"
+graph_focus = "friends"
+graph_src = "gen/graph/journalist.cs.json"
 id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
@@ -61,6 +63,13 @@ image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
+[[extra.audiences]]
+description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -81,11 +90,11 @@ status = "implemented"
 title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.use_cases]]
 description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
@@ -93,5 +102,12 @@ id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.use_cases]]
+description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
 +++
 Každý přítel je ověřovatel s rolí `friend` a vlastním veřejným klíčem Ed25519. Plán se dvěma přáteli se stejným klíčem neprojde. Potvrzení nese otisk důvodu pozorování; text důvodu zůstává u přítele. Svědectví lidí je oddělené od shody serverů.

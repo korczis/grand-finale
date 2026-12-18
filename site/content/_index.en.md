@@ -56,6 +56,7 @@ id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
 path = "en/for/digital-legacy/"
+portrait = "img/persona-digital-legacy.webp"
 situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
 title = "A digital legacy you stay in control of"
 
@@ -65,6 +66,7 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Illustration: a phone with a question mark and a friend who answers with a signed confirmation that she reached you."
 path = "en/for/family-and-friends/"
+portrait = "img/persona-family-friends.webp"
 situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 title = "What a friend sees when asked to confirm"
 
@@ -74,6 +76,7 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 path = "en/for/journalists/"
+portrait = "img/persona-journalists.webp"
 situation = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
 title = "A journalist off the grid: an outage is not silence"
 
@@ -83,6 +86,7 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Illustration: a sealed envelope with a lock, the hold and a single designated recipient."
 path = "en/for/whistleblowers/"
+portrait = "img/persona-whistleblowers.webp"
 situation = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
 title = "A confidential bundle with its own handover conditions"
 
@@ -92,6 +96,7 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 path = "en/for/conflict-zones/"
+portrait = "img/persona-conflict-zones.webp"
 situation = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 title = "When infrastructure fails and then comes back"
 
@@ -101,8 +106,19 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
 path = "en/for/self-hosters/"
+portrait = "img/persona-self-hosters.webp"
 situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.audiences]]
+description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
+path = "en/for/maintainers-and-founders/"
+portrait = "gen/persona-successor.svg"
+situation = "Marek maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
+title = "A project that is not left without a maintainer"
 
 [[extra.connector_families]]
 count = 21
@@ -195,6 +211,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.timeline]]
@@ -210,6 +227,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.timeline.rule]
@@ -229,6 +247,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d)"
 
 [[extra.timeline]]
@@ -244,11 +263,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: at least as many friends as the plan asks"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.timeline]]
 at = "2027-01-14T10:00:00Z"
@@ -263,6 +283,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Simulated effect (nothing is sent)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
 [extra.timeline.rule]
@@ -282,6 +303,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
 [extra.timeline.rule]

@@ -54,11 +54,11 @@ status_label = "implementováno v simulovaném jádře"
 title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.items]]
-description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 path = "pravidla/shoda-pratel/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.items]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

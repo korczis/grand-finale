@@ -10,6 +10,7 @@ alt = "en/architecture/self-hosted-check-ins/"
 alt_lang = "en"
 graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Pravidelné kontroly a eskalace na vlastním počítači"
+graph_src = "gen/graph/journalist.cs.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "cs"
@@ -94,11 +95,11 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [[extra.arch_rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.arch_rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

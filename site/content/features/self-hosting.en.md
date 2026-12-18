@@ -23,6 +23,8 @@ config = """
 config_pointer = "/nodes/6/spec/coordination"
 graph = "gen/plan-release.svg"
 graph_alt = "Graph of the reference plan: Self-hosted independent nodes"
+graph_focus = "release"
+graph_src = "gen/graph/journalist.en.json"
 id = "self-hosting"
 kind = "feature"
 lang = "en"
@@ -47,6 +49,13 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.audiences]]
+description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
 
 [[extra.crumbs]]
 label = "Home"

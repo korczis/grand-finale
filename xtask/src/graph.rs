@@ -1,0 +1,333 @@
+//! The graph projection `grand-finale.graph/v1`: a plan as the nodes and labelled edges the
+//! site's graph component draws, one file per plan and language under `site/static/gen/graph/`.
+//! It is derived from the typed plan and gf-model's node-kind registry, never written by hand,
+//! and carries no layout: the browser lays it out with ELK, and the plan's `ui` positions (which
+//! the authorized digest excludes) are not read, so no visual field can reach authorization.
+
+use gf_model::time::parse_span;
+use gf_model::{CycleResult, Effect, NodeSpec, Plan, NODE_KINDS};
+use serde_json::{json, Value};
+
+/// The contract name every projection file carries.
+pub const SCHEMA: &str = "grand-finale.graph/v1";
+
+/// One plan projected for one language. `ui` reads the language's strings: `nodename_<kind>` and
+/// `node_<kind>` name and describe a kind, `graph_sub_*` and `unit_*` word a node's parameters
+/// (see [`sub`]); `source` is the plan file the projection was read from.
+pub fn project(plan: &Plan, digest: &str, source: &str, ui: impl Fn(&str) -> String) -> Value {
+    let nodes: Vec<Value> = plan
+        .nodes
+        .iter()
+        .enumerate()
+        .map(|(i, n)| {
+            let kind = n.spec.kind();
+            let info = n.spec.info();
+            // A terminal action's effect is simulated in this release; every other node is
+            // evaluated by the engine itself.
+            let status = if kind == "action" {
+                "simulated"
+            } else {
+                "implemented"
+            };
+            let wired: Vec<&str> = plan
+                .edges
+                .iter()
+                .filter(|e| e.from == n.id)
+                .map(|e| e.on.as_str())
+                .collect();
+            let open: Vec<String> = n
+                .spec
+                .outcomes()
+                .into_iter()
+                .filter(|o| !wired.contains(&o.as_str()))
+                .collect();
+            json!({
+                "id": n.id,
+                "kind": kind,
+                "kind_name": ui(&format!("nodename_{kind}")),
+                "kind_text": ui(&format!("node_{kind}")),
+                "label": n.label,
+                "sub": sub(&n.spec, plan, &ui),
+                "status": status,
+                "terminal": info.terminal,
+                "outcomes": n.spec.outcomes(),
+                "unwired": open,
+                "source": format!("{source}#/nodes/{i}"),
+            })
+        })
+        .collect();
+    let edges: Vec<Value> = plan
+        .edges
+        .iter()
+        .map(|e| {
+            // The target in the page's language: its kind's name, never the plan's own label.
+            let to_label = plan
+                .node(&e.to)
+                .map(|n| ui(&format!("nodename_{}", n.spec.kind())))
+                .unwrap_or_default();
+            json!({"id": edge_id(&e.from, &e.on), "from": e.from, "to": e.to, "outcome": e.on,
+                   "to_label": to_label})
+        })
+        .collect();
+    json!({
+        "schema": SCHEMA,
+        "plan": plan.id,
+        "revision": plan.revision,
+        "title": plan.title,
+        "plan_digest": digest,
+        "source": source,
+        "kinds": NODE_KINDS.iter().map(|k| k.kind).collect::<Vec<_>>(),
+        "nodes": nodes,
+        "edges": edges,
+    })
+}
+
+/// A node's parameters in words, in the language `ui` reads: the drawing's second line. The plan's
+/// own `label` is the principal's text in whatever language they wrote it; this line is derived
+/// from the typed spec, so both languages say the same thing and it cannot go stale. A template
+/// (`graph_sub_<kind>`) names its values in braces; a count takes its noun from `unit_<noun>`
+/// (`one|few|many`, the Czech three forms; English repeats its plural).
+pub fn sub(spec: &NodeSpec, plan: &Plan, ui: &impl Fn(&str) -> String) -> String {
+    let fill = |key: &str, vals: &[(&str, String)]| {
+        vals.iter()
+            .fold(ui(key), |t, (k, v)| t.replace(&format!("{{{k}}}"), v))
+    };
+    let span = |s: &str| match parse_span(s) {
+        Ok(secs) if secs % 86_400 == 0 => count(secs / 86_400, &ui("unit_day")),
+        Ok(secs) if secs % 3_600 == 0 => count(secs / 3_600, &ui("unit_hour")),
+        Ok(secs) => count(secs / 60, &ui("unit_minute")),
+        Err(_) => s.to_string(),
+    };
+    match spec {
+        NodeSpec::Schedule { every, .. } => fill("graph_sub_schedule", &[("every", span(every))]),
+        NodeSpec::Challenge { channels, .. } => fill(
+            "graph_sub_challenge",
+            &[(
+                "channels",
+                count(channels.len() as i64, &ui("unit_channel")),
+            )],
+        ),
+        NodeSpec::Window { duration, .. } => {
+            fill("graph_sub_window", &[("duration", span(duration))])
+        }
+        NodeSpec::Branch { .. } => ui("graph_sub_branch"),
+        NodeSpec::Attestation {
+            friends, duration, ..
+        } => fill(
+            "graph_sub_attestation",
+            &[
+                ("friends", count(friends.len() as i64, &ui("unit_friend"))),
+                ("duration", span(duration)),
+            ],
+        ),
+        NodeSpec::Quorum {
+            attestation,
+            threshold,
+            ..
+        } => {
+            let n = plan
+                .node(attestation)
+                .map(|a| match &a.spec {
+                    NodeSpec::Attestation { friends, .. } => friends.len(),
+                    _ => 0,
+                })
+                .unwrap_or_default();
+            fill(
+                "graph_sub_quorum",
+                &[("threshold", threshold.to_string()), ("n", n.to_string())],
+            )
+        }
+        NodeSpec::Action { effect, hold, .. } => {
+            let recipients = match effect {
+                Effect::SimulatedRelease { recipients, .. }
+                | Effect::SimulatedNotify { recipients, .. } => recipients.len(),
+            };
+            fill(
+                "graph_sub_action",
+                &[
+                    ("hold", span(hold)),
+                    (
+                        "recipients",
+                        count(recipients as i64, &ui("unit_recipient")),
+                    ),
+                ],
+            )
+        }
+        NodeSpec::Pause { .. } => ui("graph_sub_pause"),
+        NodeSpec::Complete { result } => ui(match result {
+            CycleResult::Confirmed => "graph_sub_complete_confirmed",
+            CycleResult::Missed => "graph_sub_complete_missed",
+        }),
+    }
+}
+
+/// `n` with its noun: `forms` is `one|few|many` (1; 2 to 4; anything else).
+fn count(n: i64, forms: &str) -> String {
+    let f: Vec<&str> = forms.split('|').collect();
+    let pick = match n {
+        1 => 0,
+        2..=4 => 1,
+        _ => 2,
+    };
+    format!(
+        "{n} {}",
+        f.get(pick).or(f.last()).copied().unwrap_or_default()
+    )
+}
+
+/// An edge is named by where it starts and the outcome that takes it: the plan allows one edge
+/// per (node, outcome), so this is unique and stable across revisions that keep the wiring.
+pub fn edge_id(from: &str, outcome: &str) -> String {
+    format!("{from}:{outcome}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn reference() -> Plan {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let text =
+            std::fs::read_to_string(root.join("fixtures/plans/journalist.plan.json")).unwrap();
+        serde_json::from_str(&text).unwrap()
+    }
+
+    #[test]
+    fn every_node_and_edge_is_projected_with_unique_ids_and_no_layout() {
+        let plan = reference();
+        let g = project(&plan, "d", "fixtures/plans/journalist.plan.json", |k| {
+            format!("N {k}")
+        });
+        assert_eq!(g["schema"], SCHEMA);
+        assert_eq!(g["nodes"].as_array().unwrap().len(), plan.nodes.len());
+        assert_eq!(g["edges"].as_array().unwrap().len(), plan.edges.len());
+        let mut ids: Vec<&str> = g["edges"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|e| e["id"].as_str().unwrap())
+            .collect();
+        ids.sort_unstable();
+        ids.dedup();
+        assert_eq!(ids.len(), plan.edges.len(), "edge ids are unique");
+        let text = g.to_string();
+        assert!(
+            !text.contains("\"ui\""),
+            "no layout field reaches the projection"
+        );
+        let action = g["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|n| n["kind"] == "action")
+            .unwrap();
+        assert_eq!(action["status"], "simulated");
+        assert_eq!(action["kind_name"], "N nodename_action");
+        assert_eq!(action["kind_text"], "N node_action");
+        assert!(action["source"].as_str().unwrap().contains("#/nodes/"));
+    }
+
+    /// The Czech and English words the site uses, for every node kind of every fixture plan.
+    fn words(lang: &str) -> impl Fn(&str) -> String {
+        let cs = lang == "cs";
+        move |k: &str| {
+            match (k, cs) {
+                ("graph_sub_schedule", true) => "jednou za {every}",
+                ("graph_sub_schedule", false) => "once every {every}",
+                ("graph_sub_challenge", true) => "na {channels}",
+                ("graph_sub_window", true) => "{duration} na odpověď",
+                ("graph_sub_attestation", true) => "{friends}, {duration}",
+                ("graph_sub_quorum", true) => "stačí {threshold} z {n}",
+                ("graph_sub_action", true) => "lhůta {hold}, {recipients}",
+                ("unit_day", true) => "den|dny|dní",
+                ("unit_day", false) => "day|days|days",
+                ("unit_hour", true) => "hodina|hodiny|hodin",
+                ("unit_minute", true) => "minuta|minuty|minut",
+                ("unit_channel", true) => "kanál|kanály|kanálů",
+                ("unit_friend", true) => "přítel|přátelé|přátel",
+                ("unit_recipient", true) => "příjemce|příjemci|příjemců",
+                (other, _) => other,
+            }
+            .to_string()
+        }
+    }
+
+    #[test]
+    fn the_second_line_is_worded_from_the_spec_in_each_language() {
+        let plan = reference();
+        let cs = project(&plan, "d", "s", words("cs"));
+        let en = project(&plan, "d", "s", words("en"));
+        let sub = |g: &Value, id: &str| {
+            g["nodes"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|n| n["id"] == id)
+                .unwrap()["sub"]
+                .as_str()
+                .unwrap()
+                .to_string()
+        };
+        assert_eq!(sub(&cs, "schedule"), "jednou za 14 dní");
+        assert_eq!(sub(&en, "schedule"), "once every 14 days");
+        assert_eq!(sub(&cs, "window"), "7 dní na odpověď");
+        assert!(
+            sub(&cs, "challenge").starts_with("na "),
+            "{}",
+            sub(&cs, "challenge")
+        );
+        for g in [&cs, &en] {
+            for n in g["nodes"].as_array().unwrap() {
+                let s = n["sub"].as_str().unwrap();
+                assert!(!s.is_empty() && !s.contains('{'), "{}: {s}", n["id"]);
+            }
+        }
+    }
+
+    #[test]
+    fn counts_take_their_form_and_spans_their_unit() {
+        let forms = "den|dny|dní";
+        assert_eq!(count(1, forms), "1 den");
+        assert_eq!(count(3, forms), "3 dny");
+        assert_eq!(count(5, forms), "5 dní");
+        assert_eq!(count(0, forms), "0 dní");
+        assert_eq!(count(2, "day|days|days"), "2 days");
+        assert_eq!(
+            count(7, "only"),
+            "7 only",
+            "a missing form falls back to the last one"
+        );
+        let plan = reference();
+        let w = words("cs");
+        let mut spec = plan.nodes[0].spec.clone();
+        for (every, want) in [
+            ("6h", "jednou za 6 hodin"),
+            ("90m", "jednou za 90 minut"),
+            ("nonsense", "jednou za nonsense"),
+        ] {
+            if let NodeSpec::Schedule { every: e, .. } = &mut spec {
+                *e = every.to_string();
+            }
+            assert_eq!(sub(&spec, &plan, &w), want);
+        }
+    }
+
+    #[test]
+    fn reader_text_names_the_threshold_in_words() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../registry");
+        for file in ["site.toml", "rules.toml"] {
+            let text = std::fs::read_to_string(root.join(file)).unwrap();
+            let words: Vec<&str> = text
+                .split(|c: char| !c.is_alphanumeric())
+                .filter(|w| !w.is_empty())
+                .collect();
+            for pair in words.windows(2) {
+                assert!(
+                    !(pair[0] == "k" && ["různých", "distinct"].contains(&pair[1])),
+                    "{file}: `k {}` reads as a broken template",
+                    pair[1]
+                );
+            }
+        }
+    }
+}

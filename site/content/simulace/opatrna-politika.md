@@ -8,6 +8,9 @@ weight = 10
 [extra]
 alt = "en/simulate/cautious-policy/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/cautious-policy.scenario.json --json"
+counter = []
+editor = "simulace/"
 id = "cautious-policy"
 kind = "simulation"
 lang = "cs"
@@ -31,6 +34,22 @@ path = ""
 label = "Simulace"
 path = "simulace/"
 
+[extra.next]
+path = "simulace/bezne-potvrzeni/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
+
+[extra.prev]
+path = "simulace/aktivita-neni-potvrzeni/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Aktivita není potvrzení"
+
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"
@@ -39,15 +58,16 @@ status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
+graph = "gen/graph/journalist-cautious.cs.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist-cautious"
 plan_digest = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"
@@ -102,6 +122,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -117,6 +138,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -132,6 +154,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -151,6 +174,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -170,6 +194,7 @@ n = 5
 node = "missed"
 node_kind = "complete"
 offset = "+7d"
+then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
 [[extra.steps]]
@@ -185,6 +210,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
 [[extra.steps]]
@@ -200,6 +226,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
 
 [[extra.steps]]
@@ -215,6 +242,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+21d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
 [extra.steps.rule]
@@ -234,6 +262,7 @@ n = 9
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
 [extra.steps.rule]
@@ -253,6 +282,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
 [extra.steps.rule]
@@ -272,6 +302,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d)"
 
 [[extra.steps]]
@@ -287,6 +318,7 @@ n = 12
 node = "friends"
 node_kind = "attestation"
 offset = "+22d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+22d6h)"
 
 [extra.steps.rule]
@@ -306,6 +338,7 @@ n = 13
 node = "friends"
 node_kind = "attestation"
 offset = "+22d6h"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+26d)"
 
 [extra.steps.rule]
@@ -325,6 +358,7 @@ n = 14
 node = "friends"
 node_kind = "attestation"
 offset = "+26d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [[extra.steps]]
@@ -340,6 +374,7 @@ n = 15
 node = "quorum"
 node_kind = "quorum"
 offset = "+26d"
+then = "Shoda přátel nesplněna"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
@@ -359,11 +394,12 @@ n = 16
 node = "quorum"
 node_kind = "quorum"
 offset = "+26d"
+then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.steps]]
 at = "2027-01-30T09:00:00Z"
@@ -378,7 +414,19 @@ n = 17
 node = "review"
 node_kind = "pause"
 offset = "+26d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.story]
+outcome = "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví."
+situation = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
+
+[extra.story.audience]
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+id = "self-hosters"
+image = "gen/audience-nodes.svg"
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [extra.use_case]
 description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."

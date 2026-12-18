@@ -881,11 +881,11 @@ status = "implemented"
 title = "Neznámý stav není mlčení"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
@@ -911,6 +911,7 @@ title = "Bezpečná cesta k účinku"
 [extra.sim]
 cycles = 1
 data = "sim/family-archive-handover.json"
+graph = "gen/graph/family-legacy.cs.json"
 now = "2027-01-16T09:00:00Z"
 plan = "family-legacy"
 plan_digest = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"
@@ -974,6 +975,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -989,6 +991,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -1004,6 +1007,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -1023,6 +1027,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -1042,6 +1047,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.steps.rule]
@@ -1061,6 +1067,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.steps]]
@@ -1076,6 +1083,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
 [extra.steps.rule]
@@ -1095,6 +1103,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.steps.rule]
@@ -1114,6 +1123,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
@@ -1129,6 +1139,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Shoda přátel splněna"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
@@ -1148,11 +1159,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -1167,6 +1179,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.steps]]
@@ -1182,6 +1195,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [[extra.steps]]
@@ -1197,6 +1211,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [[extra.steps]]
@@ -1212,6 +1227,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [extra.steps.rule]
@@ -1231,6 +1247,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.steps.rule]

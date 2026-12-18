@@ -4,7 +4,8 @@
   {%- for it in items %}
   <li class="flex">
     <a href="{{ base }}{{ it.path }}" class="group flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium">
-      {%- if it.image %}<img src="{{ base }}{{ it.image }}" alt="" width="640" height="400" loading="lazy" class="aspect-[16/10] w-full object-cover">{% endif %}
+      {%- if it.image %}<img src="{{ base }}{{ it.image }}" alt="" width="640" height="400" loading="lazy" class="aspect-[16/10] w-full object-cover{% if it.image is starting_with(pat="gen/audience-") %} dark:hidden{% endif %}">
+      {%- if it.image is starting_with(pat="gen/audience-") %}<img src="{{ base }}{{ it.image | replace(from=".svg", to="-dark.svg") }}" alt="" width="640" height="400" loading="lazy" class="hidden aspect-[16/10] w-full object-cover dark:block" data-dark-twin>{% endif %}{% endif %}
       <span class="flex flex-1 flex-col gap-2 p-5">
         {%- if it.status %}<span>{% set st = it.status %}{% set stl = it.status_label %}{% include "gf/parts/status.html" %}</span>{% endif %}
         {%- if it.state %}<span>{% set sv = it.state %}{% set svl = it.state_label %}{% include "gf/parts/state.html" %}</span>{% endif %}

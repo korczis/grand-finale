@@ -8,6 +8,8 @@ weight = 7
 [extra]
 alt = "en/simulate/late-reply/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/late-confirmation.scenario.json --json"
+editor = "simulace/"
 id = "late-reply"
 kind = "simulation"
 lang = "cs"
@@ -23,6 +25,36 @@ id = "recipient-and-control"
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
+[[extra.counter]]
+path = "simulace/vypadek-kontaktu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.counter]]
+path = "simulace/obnova-po-ztrate-spojeni/"
+state = "effected"
+state_label = "Předáno"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.counter]]
+path = "simulace/nedosazena-shoda-uzlu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.counter]]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.counter]]
+path = "simulace/aktivita-neni-potvrzeni/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Aktivita není potvrzení"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -30,6 +62,22 @@ path = ""
 [[extra.crumbs]]
 label = "Simulace"
 path = "simulace/"
+
+[extra.next]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
+
+[extra.prev]
+path = "simulace/nedosazena-shoda-uzlu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -48,6 +96,7 @@ title = "Vědomé potvrzení uzavře cyklus"
 [extra.sim]
 cycles = 1
 data = "sim/late-confirmation.json"
+graph = "gen/graph/journalist.cs.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -92,6 +141,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -107,6 +157,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.steps]]
@@ -122,6 +173,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
 [extra.steps.rule]
@@ -141,6 +193,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
 [extra.steps.rule]
@@ -160,6 +213,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
 [extra.steps.rule]
@@ -179,6 +233,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
 [[extra.steps]]
@@ -194,6 +249,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+7d2h"
+then = "Pozdní platná odpověď: odvolání"
 waiting = "Pozdní platná odpověď: odvolání (+8d)"
 
 [extra.steps.rule]
@@ -213,6 +269,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.steps.rule]
@@ -232,7 +289,19 @@ n = 9
 node = ""
 node_kind = "schedule"
 offset = "+8d"
+then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.story]
+outcome = "Cyklus je odvolaný, předání se nespustí."
+situation = "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď."
+
+[extra.story.audience]
+description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [extra.use_case]
 description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."

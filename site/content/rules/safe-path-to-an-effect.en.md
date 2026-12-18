@@ -61,6 +61,18 @@ label = "Simulated effect (nothing is sent)"
 n = 20
 offset = "+12d1h"
 
+[[extra.applied]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.applied.steps]]
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
+
 [[extra.audiences]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
 id = "digital-legacy"
@@ -148,4 +160,11 @@ id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[[extra.use_cases]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+id = "maintainer-handover"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 +++

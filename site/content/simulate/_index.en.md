@@ -118,4 +118,13 @@ scenario = "timely-confirmation"
 state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.items]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+path = "en/simulate/project-handover-to-successor/"
+plan = "maintainer-founder"
+scenario = "maintainer-handover"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "Handing a project to a named successor"
 +++

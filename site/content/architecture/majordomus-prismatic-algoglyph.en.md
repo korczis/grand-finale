@@ -12,6 +12,7 @@ arch_features = []
 arch_rules = []
 graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+graph_src = "gen/graph/journalist.en.json"
 id = "ecosystem"
 kind = "architecture"
 lang = "en"

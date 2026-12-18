@@ -1,0 +1,25 @@
+id: I0165
+milestone: M001
+title: "Every story opens its plan in the editor as a template"
+slug: editor-templates
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "A reader goes from a story straight to the editor holding that story's plan: the template is named in the URL (?template=<scenario>), comes from the same fixture the story ran, wins over a plan saved in the browser, is what Reset returns to, and simulates to the story's own end state; an unknown template opens the reference plan."
+why: "The owner's brief of 2026-12-18 (landing, a person's story, a pre-filled plan, the editor, a preview of the conditions, the simulation, export, import and the CLI): the step from the story to the pre-filled editor."
+scope:
+  - "site/"
+  - "xtask/"
+  - "registry/"
+  - "tests/"
+depends_on: []
+acceptance_criteria:
+  - "Every simulation page links its plan into the editor through one derived route"
+  - "The editor holds the story's plan and offers the story's scenario; simulating it reaches the story's end state, in both languages"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

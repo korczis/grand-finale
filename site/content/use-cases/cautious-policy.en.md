@@ -551,15 +551,16 @@ status = "implemented"
 title = "The policy proposes, the host enforces"
 
 [[extra.rules]]
-description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: at least as many friends as the plan asks"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
+graph = "gen/graph/journalist-cautious.en.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist-cautious"
 plan_digest = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"
@@ -614,6 +615,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -629,6 +631,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -644,6 +647,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -663,6 +667,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -682,6 +687,7 @@ n = 5
 node = "missed"
 node_kind = "complete"
 offset = "+7d"
+then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
 [[extra.steps]]
@@ -697,6 +703,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
 [[extra.steps]]
@@ -712,6 +719,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
 [[extra.steps]]
@@ -727,6 +735,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+21d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+22d)"
 
 [extra.steps.rule]
@@ -746,6 +755,7 @@ n = 9
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+22d)"
 
 [extra.steps.rule]
@@ -765,6 +775,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Registered friends asked"
 waiting = "A friend attests: no contact (+22d)"
 
 [extra.steps.rule]
@@ -784,6 +795,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+22d)"
 
 [[extra.steps]]
@@ -799,6 +811,7 @@ n = 12
 node = "friends"
 node_kind = "attestation"
 offset = "+22d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+22d6h)"
 
 [extra.steps.rule]
@@ -818,6 +831,7 @@ n = 13
 node = "friends"
 node_kind = "attestation"
 offset = "+22d6h"
+then = "The friends' window ends"
 waiting = "The friends' window ends (+26d)"
 
 [extra.steps.rule]
@@ -837,6 +851,7 @@ n = 14
 node = "friends"
 node_kind = "attestation"
 offset = "+26d"
+then = "The policy proposes, the host checked bounds"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [[extra.steps]]
@@ -852,6 +867,7 @@ n = 15
 node = "quorum"
 node_kind = "quorum"
 offset = "+26d"
+then = "The friends' quorum is not met"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
@@ -871,11 +887,12 @@ n = 16
 node = "quorum"
 node_kind = "quorum"
 offset = "+26d"
+then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: at least as many friends as the plan asks"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.steps]]
 at = "2027-01-30T09:00:00Z"
@@ -890,5 +907,6 @@ n = 17
 node = "review"
 node_kind = "pause"
 offset = "+26d"
+then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 +++

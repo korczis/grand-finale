@@ -20,8 +20,10 @@ limit = "Grand Finale tě v terénu nechrání: nevolá pomoc, nikoho nevaruje v
 og_alt = "Když vypadne infrastruktura a pak se obnoví"
 og_image = "social/cs/audience-conflict-zones.png"
 path = "pro-koho/konfliktni-oblasti/"
+portrait = "img/persona-conflict-zones.webp"
 situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
 steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
+templates = []
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
 
 [[extra.academy_links]]
@@ -319,18 +321,18 @@ path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.related_audiences]]
+description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Nezávislé servery, které si provozuješ sám"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
-
-[[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

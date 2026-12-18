@@ -141,11 +141,11 @@ status = "implemented"
 title = "A friend attests under their own identity"
 
 [[extra.faq.links]]
-description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: at least as many friends as the plan asks"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.faq.links]]
 description = "Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."

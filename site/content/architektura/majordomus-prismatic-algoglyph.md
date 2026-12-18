@@ -12,6 +12,7 @@ arch_features = []
 arch_rules = []
 graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+graph_src = "gen/graph/journalist.cs.json"
 id = "ecosystem"
 kind = "architecture"
 lang = "cs"

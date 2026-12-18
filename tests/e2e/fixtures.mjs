@@ -39,10 +39,13 @@ export async function serveBuild(context) {
   });
 }
 
-// Text of a site file: from the build, or from production in live mode.
+// Text of a site file: from the build, or from production in live mode. A CDN edge that answers
+// 5xx or drops the connection right after a deploy is retried (3 times, 2 s apart, 30 s per try);
+// a 404 still fails at once.
+const CURL = ['-fsSL', '--retry', '3', '--retry-delay', '2', '--retry-connrefused', '--max-time', '30'];
 export function siteText(rel) {
   if (!LIVE) return fs.readFileSync(path.join(PUBLIC, rel), 'utf8');
-  return execFileSync('curl', ['-fsSL', BASE + rel], { encoding: 'utf8' });
+  return execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8' });
 }
 
 // Every page the sitemap lists.
@@ -63,7 +66,7 @@ export const test = base.extend({
     // V8 keeps one document's counts: a navigation or reload drops them. So coverage is taken per
     // load: stopped and kept before every goto and reload, then restarted.
     const kept = [];
-    const mine = (e) => /\/js\/(gf-sim|gf-atlas|site)\.js/.test(e.url);
+    const mine = (e) => /\/js\/(gf-sim|gf-atlas|gf-graph|site)\.js/.test(e.url);
     const flush = async (restart) => {
       kept.push(...(await page.coverage.stopJSCoverage()).filter(mine));
       if (restart) await page.coverage.startJSCoverage({ resetOnNavigation: false });

@@ -9,6 +9,7 @@ weight = 1
 alt = "jak-to-funguje/"
 alt_lang = "cs"
 graph = "gen/plan.svg"
+graph_src = "gen/graph/journalist.en.json"
 intro = "A plan is the graph of one cycle. The scheduler repeats it; the runtime evaluates it over a log of signed evidence and produces intents only, it never sends anything by itself."
 kind = "how"
 lang = "en"
@@ -93,7 +94,7 @@ n = 9
 kind = "quorum"
 name = "Friends agree"
 outcomes = ["met", "unmet", "unknown"]
-text = "k distinct friends attested no contact."
+text = "As many distinct friends as the plan asks for attested no contact."
 
 [[extra.node_kinds.steps]]
 label = "The policy proposes, the host checked bounds"
@@ -196,6 +197,7 @@ label = "Missed: check again next cycle"
 [extra.sim]
 cycles = 1
 data = "sim/silent-release.json"
+graph = "gen/graph/journalist.en.json"
 now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -259,6 +261,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.timeline]]
@@ -274,6 +277,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.timeline]]
@@ -289,6 +293,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.timeline.rule]
@@ -308,6 +313,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.timeline.rule]
@@ -327,6 +333,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.timeline.rule]
@@ -346,6 +353,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d)"
 
 [[extra.timeline]]
@@ -361,6 +369,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+8d6h)"
 
 [extra.timeline.rule]
@@ -380,6 +389,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
 [extra.timeline.rule]
@@ -399,6 +409,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.timeline]]
@@ -414,6 +425,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
@@ -433,11 +445,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: at least as many friends as the plan asks"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
@@ -452,6 +465,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "A node acknowledges the same state"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.timeline]]
@@ -467,6 +481,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "A node acknowledges the same state"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
 [[extra.timeline]]
@@ -482,6 +497,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
 [[extra.timeline]]
@@ -497,6 +513,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Simulated effect (nothing is sent)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
 [extra.timeline.rule]
@@ -516,6 +533,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
 [extra.timeline.rule]

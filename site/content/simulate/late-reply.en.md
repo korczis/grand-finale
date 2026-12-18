@@ -8,6 +8,8 @@ weight = 7
 [extra]
 alt = "simulace/pozdni-odpoved/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/late-confirmation.scenario.json --json"
+editor = "en/simulate/"
 id = "late-reply"
 kind = "simulation"
 lang = "en"
@@ -23,6 +25,36 @@ id = "recipient-and-control"
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
+[[extra.counter]]
+path = "en/simulate/contact-outage/"
+state = "paused"
+state_label = "Paused"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.counter]]
+path = "en/simulate/recovery-after-lost-connection/"
+state = "effected"
+state_label = "Handed over"
+title = "Recovery after a lost connection"
+
+[[extra.counter]]
+path = "en/simulate/no-node-agreement/"
+state = "paused"
+state_label = "Paused"
+title = "Missing node agreement leads to a pause"
+
+[[extra.counter]]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[[extra.counter]]
+path = "en/simulate/activity-is-not-proof/"
+state = "paused"
+state_label = "Paused"
+title = "Activity is not confirmation"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -30,6 +62,22 @@ path = "en/"
 [[extra.crumbs]]
 label = "Simulation"
 path = "en/simulate/"
+
+[extra.next]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
+
+[extra.prev]
+path = "en/simulate/no-node-agreement/"
+state = "paused"
+state_label = "Paused"
+title = "Missing node agreement leads to a pause"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -48,6 +96,7 @@ title = "A deliberate confirmation closes the cycle"
 [extra.sim]
 cycles = 1
 data = "sim/late-confirmation.json"
+graph = "gen/graph/journalist.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -92,6 +141,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -107,6 +157,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
 [[extra.steps]]
@@ -122,6 +173,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+7d2h)"
 
 [extra.steps.rule]
@@ -141,6 +193,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "The policy proposes, the host checked bounds"
 waiting = "A friend attests: no contact (+7d2h)"
 
 [extra.steps.rule]
@@ -160,6 +213,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Registered friends asked"
 waiting = "A friend attests: no contact (+7d2h)"
 
 [extra.steps.rule]
@@ -179,6 +233,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "A friend attests: no contact"
 waiting = "A friend attests: no contact (+7d2h)"
 
 [[extra.steps]]
@@ -194,6 +249,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+7d2h"
+then = "Valid late reply: stand-down"
 waiting = "Valid late reply: stand-down (+8d)"
 
 [extra.steps.rule]
@@ -213,6 +269,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.steps.rule]
@@ -232,7 +289,19 @@ n = 9
 node = ""
 node_kind = "schedule"
 offset = "+8d"
+then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+outcome = "The cycle is stood down; no release starts."
+situation = "The window ended as verified silence and friends were asked. A day later a signed reply arrives."
+
+[extra.story.audience]
+description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
 
 [extra.use_case]
 description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."

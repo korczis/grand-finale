@@ -9,6 +9,7 @@ weight = 1
 alt = "en/how-it-works/"
 alt_lang = "en"
 graph = "gen/plan.svg"
+graph_src = "gen/graph/journalist.cs.json"
 intro = "Plán je graf jednoho cyklu. Plánovač ho opakuje, systém ho vyhodnocuje nad deníkem podepsaných důkazů a vytváří jen záměry; sám nikdy nic neodešle."
 kind = "how"
 lang = "cs"
@@ -55,7 +56,7 @@ n = 3
 
 [[extra.node_kinds]]
 kind = "branch"
-name = "Rozhodne pravidlo"
+name = "Rozhodné pravidlo"
 outcomes = ["unknown"]
 text = "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav."
 
@@ -93,7 +94,7 @@ n = 9
 kind = "quorum"
 name = "Shoda přátel"
 outcomes = ["met", "unmet", "unknown"]
-text = "k různých přátel potvrdilo, že tě nezastihli."
+text = "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli."
 
 [[extra.node_kinds.steps]]
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -196,6 +197,7 @@ label = "Missed: check again next cycle"
 [extra.sim]
 cycles = 1
 data = "sim/silent-release.json"
+graph = "gen/graph/journalist.cs.json"
 now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -259,6 +261,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.timeline]]
@@ -274,6 +277,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
 [[extra.timeline]]
@@ -289,6 +293,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.timeline.rule]
@@ -308,6 +313,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.timeline.rule]
@@ -327,6 +333,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [extra.timeline.rule]
@@ -346,6 +353,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
 [[extra.timeline]]
@@ -361,6 +369,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+then = "Přítel potvrzuje: nezastihl/a"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
 [extra.timeline.rule]
@@ -380,6 +389,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
 [extra.timeline.rule]
@@ -399,6 +409,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+then = "Pravidlo navrhuje, hostitel ověřil meze"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.timeline]]
@@ -414,6 +425,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Shoda přátel splněna"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
@@ -433,11 +445,12 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
@@ -452,6 +465,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [[extra.timeline]]
@@ -467,6 +481,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Server plánu potvrzuje stejný stav"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [[extra.timeline]]
@@ -482,6 +497,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [[extra.timeline]]
@@ -497,6 +513,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
 [extra.timeline.rule]
@@ -516,6 +533,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
 [extra.timeline.rule]

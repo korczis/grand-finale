@@ -263,7 +263,8 @@
       },
       "audiences": [
         "self-hosters",
-        "journalists"
+        "journalists",
+        "maintainers-founders"
       ],
       "family": "detection",
       "group": "crypto",
@@ -673,7 +674,8 @@
         "family-friends",
         "digital-legacy",
         "journalists",
-        "conflict-zones"
+        "conflict-zones",
+        "maintainers-founders"
       ],
       "family": "detection",
       "group": "people",
@@ -912,7 +914,8 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "code",
@@ -951,7 +954,8 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "code",
@@ -1032,7 +1036,8 @@
         "status": "planned"
       },
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "code",
@@ -1154,7 +1159,8 @@
         "status": "planned"
       },
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "code",
@@ -1195,7 +1201,8 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters"
+        "self-hosters",
+        "maintainers-founders"
       ],
       "family": "release",
       "group": "continuity",

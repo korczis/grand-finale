@@ -75,6 +75,9 @@ fs.mkdirSync(vendor, { recursive: true });
 for (const [from, to] of [
   ['flowbite/dist/flowbite.min.js', 'flowbite.min.js'],
   ['alpinejs/dist/cdn.min.js', 'alpine.min.js'],
+  ['cytoscape/dist/cytoscape.min.js', 'cytoscape.min.js'],
+  ['elkjs/lib/elk-api.js', 'elk-api.js'],
+  ['elkjs/lib/elk-worker.min.js', 'elk-worker.min.js'],
 ]) {
   fs.copyFileSync(path.join(ROOT, 'node_modules', from), path.join(vendor, to));
 }

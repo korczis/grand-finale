@@ -8,6 +8,8 @@ weight = 8
 [extra]
 alt = "simulace/podvrzene-odpovedi/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/forged-and-replayed.scenario.json --json"
+editor = "en/simulate/"
 id = "forged-replies"
 kind = "simulation"
 lang = "en"
@@ -29,6 +31,36 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[[extra.counter]]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.counter]]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.counter]]
+path = "en/simulate/recovery-after-lost-connection/"
+state = "effected"
+state_label = "Handed over"
+title = "Recovery after a lost connection"
+
+[[extra.counter]]
+path = "en/simulate/late-reply/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A late reply stops the cycle"
+
+[[extra.counter]]
+path = "en/simulate/regular-check-in/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A regular check-in: you answer and nothing happens"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -36,6 +68,22 @@ path = "en/"
 [[extra.crumbs]]
 label = "Simulation"
 path = "en/simulate/"
+
+[extra.next]
+path = "en/simulate/activity-is-not-proof/"
+state = "paused"
+state_label = "Paused"
+title = "Activity is not confirmation"
+
+[extra.player]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
+[extra.prev]
+path = "en/simulate/late-reply/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A late reply stops the cycle"
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
@@ -54,6 +102,7 @@ title = "A deliberate confirmation closes the cycle"
 [extra.sim]
 cycles = 2
 data = "sim/forged-and-replayed.json"
+graph = "gen/graph/journalist.en.json"
 now = "2027-01-30T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -108,6 +157,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+1d)"
 
 [[extra.steps]]
@@ -123,6 +173,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+1d)"
 
 [[extra.steps]]
@@ -138,6 +189,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1d"
+then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -157,6 +209,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
 [extra.steps.rule]
@@ -176,6 +229,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+1d"
+then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
 [[extra.steps]]
@@ -191,6 +245,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Challenge issued (simulated)"
 waiting = "Duplicate entry counted once (+15d)"
 
 [[extra.steps]]
@@ -206,6 +261,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Duplicate entry counted once"
 waiting = "Duplicate entry counted once (+15d)"
 
 [[extra.steps]]
@@ -221,6 +277,7 @@ n = 8
 node = ""
 node_kind = "schedule"
 offset = "+15d"
+then = "Evidence rejected"
 waiting = "Evidence rejected (+15d1h)"
 
 [extra.steps.rule]
@@ -240,6 +297,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d1h"
+then = "Evidence rejected"
 waiting = "Evidence rejected (+16d)"
 
 [extra.steps.rule]
@@ -259,6 +317,7 @@ n = 10
 node = "window"
 node_kind = "window"
 offset = "+16d"
+then = "Evidence rejected"
 waiting = "Evidence rejected (+17d)"
 
 [extra.steps.rule]
@@ -278,6 +337,7 @@ n = 11
 node = "window"
 node_kind = "window"
 offset = "+17d"
+then = "Evidence rejected"
 waiting = "Evidence rejected (+18d)"
 
 [extra.steps.rule]
@@ -297,6 +357,7 @@ n = 12
 node = "window"
 node_kind = "window"
 offset = "+18d"
+then = "Evidence rejected"
 waiting = "Evidence rejected (+19d)"
 
 [extra.steps.rule]
@@ -316,6 +377,7 @@ n = 13
 node = "window"
 node_kind = "window"
 offset = "+19d"
+then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
 [extra.steps.rule]
@@ -335,6 +397,7 @@ n = 14
 node = "window"
 node_kind = "window"
 offset = "+21d"
+then = "The policy proposes, the host checked bounds"
 waiting = "The friends' window ends (+24d)"
 
 [extra.steps.rule]
@@ -354,6 +417,7 @@ n = 15
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
+then = "The policy proposes, the host checked bounds"
 waiting = "The friends' window ends (+24d)"
 
 [extra.steps.rule]
@@ -373,6 +437,7 @@ n = 16
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "Registered friends asked"
 waiting = "The friends' window ends (+24d)"
 
 [extra.steps.rule]
@@ -392,6 +457,7 @@ n = 17
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+then = "The friends' window ends"
 waiting = "The friends' window ends (+24d)"
 
 [[extra.steps]]
@@ -407,6 +473,7 @@ n = 18
 node = "friends"
 node_kind = "attestation"
 offset = "+24d"
+then = "The policy proposes, the host checked bounds"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [[extra.steps]]
@@ -422,6 +489,7 @@ n = 19
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+then = "The friends' quorum is not met"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
@@ -441,11 +509,12 @@ n = 20
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: at least as many friends as the plan asks"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.steps]]
 at = "2027-01-28T09:00:00Z"
@@ -460,7 +529,19 @@ n = 21
 node = "review"
 node_kind = "pause"
 offset = "+24d"
+then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.story]
+outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses."
+situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
+
+[extra.story.audience]
+description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
 
 [extra.use_case]
 description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."

@@ -7,13 +7,12 @@
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.intro }}</p>
 </header>
-{#- The plan graph and the timeline are inlined (not <img>), so they take the theme's colours and
-    keep their labels at real size; the same files serve README and wiki as images. -#}
-<figure class="gf-svg overflow-x-auto rounded-base border border-default" role="group" aria-label="{{ trans(key='graph_alt', lang=lang) }}" data-how-graph>{{ load_data(path="static/" ~ ex.graph, format="plain") | safe }}</figure>
+{#- The plan graph is the site's one graph component, laid out to fit the reader's width. -#}
+<div data-how-graph>{% set g_src = ex.graph_src %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}</div>
 <section class="mt-8" aria-labelledby="kinds">
   <h2 id="kinds" class="mb-3 text-2xl font-bold text-heading"><a href="#kinds" class="hover:text-fg-brand">{{ trans(key="node_kinds", lang=lang) }}</a></h2>
   <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-steps>{% for k in ex.node_kinds %}
-    <li id="kind-{{ k.kind }}" class="scroll-mt-24 rounded-base border border-default bg-neutral-primary p-4" data-kind="{{ k.kind }}"><h3 class="text-base font-semibold text-heading"><a href="#kind-{{ k.kind }}" class="hover:text-fg-brand hover:underline">{{ loop.index }}. {{ k.name }}</a></h3><p class="mt-1 text-base text-body">{{ k.text }}</p>
+    <li id="kind-{{ k.kind }}" class="rounded-base border border-default bg-neutral-primary p-4" data-kind="{{ k.kind }}"><h3 class="text-base font-semibold text-heading"><a href="#kind-{{ k.kind }}" class="hover:text-fg-brand hover:underline">{{ loop.index }}. {{ k.name }}</a></h3><p class="mt-1 text-base text-body">{{ k.text }}</p>
       {%- if k.steps | length > 0 %}<p class="mt-2 flex flex-wrap gap-1" data-kind-steps>{% for t in k.steps %}<a href="#s{{ t.n }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base bg-neutral-secondary-medium px-2 text-sm font-semibold text-heading hover:bg-brand-softer hover:text-fg-brand" title="{{ t.label }}">{{ trans(key="sim_step", lang=lang) }} {{ t.n }}</a>{% endfor %}</p>{% endif %}</li>{% endfor %}
   </ol>
   <details class="mt-3 text-base sm:text-sm" data-engineers>
@@ -29,7 +28,7 @@
 </section>
 <section class="mt-10" aria-labelledby="ref">
   <h2 id="ref" class="mb-3 text-2xl font-bold text-heading"><a href="#ref" class="hover:text-fg-brand">{{ trans(key="timeline", lang=lang) }}</a></h2>
-  <figure class="gf-svg mb-4 overflow-x-auto rounded-base border border-default" role="group" aria-label="{{ trans(key='timeline', lang=lang) }}" data-how-timeline>{{ load_data(path="static/" ~ ex.sim.timeline, format="plain") | safe }}</figure>
+  <figure class="gf-svg mb-4 hidden overflow-hidden rounded-base border border-default sm:block" role="group" aria-label="{{ trans(key='timeline', lang=lang) }}" data-how-timeline>{{ load_data(path="static/" ~ ex.sim.timeline, format="plain") | safe }}</figure>
   <ol class="space-y-3">{% for s in ex.timeline %}{% include "gf/parts/step.html" %}{% endfor %}</ol>
 </section>
 {% endblock content %}

@@ -20,8 +20,10 @@ limit = "Grand Finale nechrání tvou anonymitu ani tvé dokumenty a nenahradí 
 og_alt = "Důvěrný balík s vlastními podmínkami předání"
 og_image = "social/cs/audience-whistleblowers.png"
 path = "pro-koho/whistlebloweri/"
+portrait = "img/persona-whistleblowers.webp"
 situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka, které si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
 steps = ["Plán je podepsaný Petřiným klíčem; každá změna vyžaduje nový podpis.", "Okno vyprší, dva ze tří přátel potvrdí, že ji nezastihli, a servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta; do jejího konce může Petra vše zastavit.", "Petra podepíše odvolání svým klíčem: nic se nepředá a cyklus se uzavře."]
+templates = []
 title_tag = "Důvěrný balík s vlastními podmínkami předání · Grand Finale"
 
 [[extra.academy_links]]
@@ -289,6 +291,13 @@ text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
 
 [[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď · Ochranná lhůta a odvolání · Běží jen autorizovaná revize plánu · Samostatné podmínky každého účinku"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.related_audiences]]
 description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Předání šifrovaného balíku"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
@@ -301,13 +310,6 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
-
-[[extra.related_audiences]]
-description = "Sdílí: Ověření důkazů"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

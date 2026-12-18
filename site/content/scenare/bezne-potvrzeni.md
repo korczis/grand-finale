@@ -279,6 +279,7 @@ title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 [extra.sim]
 cycles = 2
 data = "sim/timely-confirmation.json"
+graph = "gen/graph/journalist.cs.json"
 now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -323,6 +324,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
 [[extra.steps]]
@@ -338,6 +340,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
 [[extra.steps]]
@@ -353,6 +356,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "Okno skončilo potvrzením"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -372,6 +376,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+2d"
+then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
 [extra.steps.rule]
@@ -391,6 +396,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+2d"
+then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
 [[extra.steps]]
@@ -406,6 +412,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
 [[extra.steps]]
@@ -421,6 +428,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
 [[extra.steps]]
@@ -436,6 +444,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.steps.rule]
@@ -455,6 +464,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d"
+then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.steps.rule]
@@ -474,5 +484,6 @@ n = 10
 node = "confirmed"
 node_kind = "complete"
 offset = "+15d"
+then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 +++

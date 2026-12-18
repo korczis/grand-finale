@@ -20,8 +20,10 @@ limit = "Grand Finale za tebe nic neprovozuje: žádná hostovaná služba, žá
 og_alt = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 og_image = "social/cs/audience-self-hosters.png"
 path = "pro-koho/integratori/"
+portrait = "img/persona-self-hosters.webp"
 situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
+templates = []
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.academy_links]]
@@ -640,6 +642,13 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.related_audiences]]
+description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Nezávislé servery, které si provozuješ sám"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
 description = "Sdílí: Bezpečná cesta k účinku"

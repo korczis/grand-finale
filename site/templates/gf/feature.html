@@ -10,9 +10,7 @@
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
 </header>
 <article class="format format-blue dark:format-invert max-w-3xl">{{ ctx.content | safe }}</article>
-<figure class="mt-8">
-  <img src="{{ base }}{{ ex.graph }}" alt="{{ ex.graph_alt }}" loading="lazy" class="w-full rounded-base border border-default">
-</figure>
+<div class="mt-8">{% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}</div>
 <details class="mt-8 rounded-base border border-default bg-neutral-primary p-5" data-engineers>
   <summary class="flex min-h-11 cursor-pointer items-center text-lg font-bold text-heading">{{ trans(key="c_engineers", lang=lang) }}: {{ trans(key="config_example", lang=lang) }}</summary>
   <p class="mt-2 mb-2 text-base sm:text-sm text-body-subtle"><code class="break-all">fixtures/plans/journalist.plan.json{{ ex.config_pointer }}</code></p>

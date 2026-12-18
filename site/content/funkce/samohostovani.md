@@ -23,6 +23,8 @@ config = """
 config_pointer = "/nodes/6/spec/coordination"
 graph = "gen/plan-release.svg"
 graph_alt = "Graf referenčního plánu: Nezávislé servery, které si provozuješ sám"
+graph_focus = "release"
+graph_src = "gen/graph/journalist.cs.json"
 id = "self-hosting"
 kind = "feature"
 lang = "cs"
@@ -47,6 +49,13 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.audiences]]
+description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -20,7 +20,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [academy-index.html](academy-index.html) | The bilingual learning path. |
 | [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and linked real simulation scenarios. |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
-| [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, the way into the simulation and the exact rules. |
+| [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules. |
 | [connector.html](connector.html) | One connector, customer first: what it does for you, who it is for, what counts (or what triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next, a way into the simulation, and its derived status. |
 | [connectors-family.html](connectors-family.html) | One connector family: every connector as a card grouped by its group (complete without JavaScript), plus the explorer (search, facet filters, comparison) from js/gf-atlas.js, whose state lives in the URL. |
 | [connectors.html](connectors.html) | The connector atlas: the two families (detection, release), each with its groups and counts, derived from registry/connectors/*.toml by cargo xtask gen. |
@@ -31,7 +31,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [list.html](list.html) | A section's index: its items with status or simulated state, from the generated front matter. |
 | [rule.html](rule.html) | A rule: trigger, conditions, authority, time boundary, result and exceptions as a table; the engine's rule ids; source, tests and ADR; every simulation step where it decided. |
 | [simulate.html](simulate.html) | The simulation index: every branch (one per use case, its simulated end state) and the plan editor, which runs the same engine in the browser. |
-| [simulation.html](simulation.html) | One simulation: every step of the reference engine's trace for this use case (computed when the site was built), readable without JavaScript. |
+| [simulation.html](simulation.html) | One simulation as a story (knowledge simulation-design-brief-2026-12-18): who, what happened and how it ended first; the plan graph plays the engine's steps with a narration; the proof (digest, command line, input) last. |
 | [use_case.html](use_case.html) | A use case: situation, actors and inputs, the timeline derived from its simulation, the decision table, consequences for recipients, the simulation and the rules. |
 
 <!-- readme-index:end -->
