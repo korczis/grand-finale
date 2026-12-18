@@ -535,7 +535,7 @@ limit = "integer"
 query = "string"
 
 [[extra.tools]]
-description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest and whether it is authorized. The plan is neither sent nor stored."
+description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest, whether it is authorized and how soon after a challenge anything can happen. It adds a ready question with which AlgoGlyph's own server can verify that time. The plan is neither sent nor stored."
 name = "validate_plan"
 title = "Check a plan"
 
