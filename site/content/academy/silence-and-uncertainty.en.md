@@ -160,13 +160,13 @@ path = "en/connectors/detection/sms-check-in/"
 title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.connectors]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 id = "monitoring-window-observer"
 path = "en/connectors/detection/check-in-window-observer/"
 title = "A window observer: when silence is a miss, and when it is unknown"
 
 [[extra.connectors]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 id = "provider-health-observer"
 path = "en/connectors/detection/provider-health-observer/"
 title = "When mail or the SMS gateway is down, silence does not count"

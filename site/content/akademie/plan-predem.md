@@ -97,8 +97,8 @@ why = "Společná podmínka znamená, že dopis i archiv odejdou vždy zároveň
 
 [[extra.choices]]
 right = true
-text = "Ne nutně, každé předání může mít vlastní podmínky."
-why = "Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Plán v simulaci předává jen archiv a jen bratrovi; dopis dceři by byl samostatný plán."
+text = "Ne nutně, tenhle plán předává jen archiv."
+why = "Plán v simulaci předává jen archiv a jen bratrovi. Dopis dceři by byl samostatný plán s vlastními podmínkami, příjemcem i lhůtou."
 
 [[extra.choices]]
 right = false
@@ -248,7 +248,7 @@ Napiš si tři věci, které stojí za to uchovat nebo předat: například osob
 
 1. Urči pravidelnou kontrolu dosažitelnosti a čas na odpověď.
 2. Vyber důvěryhodné osoby a přesně popiš, co smějí potvrdit.
-3. Definuj vlastní podmínky pro každý zamýšlený účinek.
+3. Pro každý účinek, který má mít jiné podmínky, si připrav samostatný plán.
 4. Promysli, co se stane při nejistotě a kdy můžeš plán odvolat.
 
 ## Tvoje první zkouška

@@ -231,7 +231,7 @@ a = "Pokud byl výpadek zaznamenaný, okno skončí jako neznámo a plán počk�
 [connector.en]
 name = "Check-in window observer"
 title = "A window observer: when silence is a miss, and when it is unknown"
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 what = "Every challenge opens a window in which you can answer. The window observer watches when it opened and closed, what arrived in it, and whether the channels were provably healthy throughout. That gives one of three outcomes: confirmed, missed or unknown. Missed is only silence on channels that worked for the whole window; everything else is unknown, and the plan waits."
 who = "Anyone who does not want a mail or network outage to look like their silence. Especially people with unreliable connections: journalists on the road, people in conflict zones."
 valid = "Only an answer the host received between opening and closing belongs to the window. A miss counts only when the health of every challenge channel was verified for the whole window. An answer received after closing is recorded as late and no longer confirms the window."
@@ -320,7 +320,7 @@ a = "Plán stojí, dokud se zdraví kanálu neprokáže nebo dokud nezměníš p
 [connector.en]
 name = "Provider health observer"
 title = "When mail or the SMS gateway is down, silence does not count"
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 what = "A challenge reaches you through other people's services: a mail provider, an SMS gateway, a messenger. Sometimes they go down. The health observer checks each service for the whole window with its own test messages, and records when it worked and when it did not. When a service fails, the plan knows your silence means nothing."
 who = "Anyone who relies on other people's services, which is practically everyone. Most of all people in places where the network is switched off or filtered."
 valid = "A channel is healthy only when the test messages went through for the whole window. What counts is when the host received each test. A provider's own status page is only a hint: the provider writes it about itself, and it does not see an outage at your home."

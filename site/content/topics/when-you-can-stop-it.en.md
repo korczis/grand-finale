@@ -302,22 +302,22 @@ at = "en/connectors/"
 title = "Connectors"
 
 [[extra.groups.items]]
-description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+description = "Simulated. The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 path = "en/connectors/detection/sms-check-in/"
 title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
-description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+description = "Documented. Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 path = "en/connectors/release/encrypted-archive/"
 title = "An encrypted evidence archive for an editor or a lawyer"
 
 [[extra.groups.items]]
-description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
+description = "Proposed. The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
 path = "en/connectors/release/public-document-release/"
 title = "Releasing a prepared statement or document to the public"
 
 [[extra.groups.items]]
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+description = "Proposed. A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 path = "en/connectors/release/cryptographic-key-handover/"
 title = "Handing over PGP and cryptographic keys to a successor"
 

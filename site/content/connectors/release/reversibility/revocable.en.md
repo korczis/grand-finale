@@ -177,7 +177,7 @@ path = "en/connectors/release/reversibility/"
 title = "Reversibility"
 
 [[extra.items]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"

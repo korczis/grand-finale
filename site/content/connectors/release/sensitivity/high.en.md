@@ -111,7 +111,13 @@ path = "en/connectors/release/status/proposed/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 8
+count = 5
+label = "documented"
+path = "en/connectors/release/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 3
 label = "simulated"
 path = "en/connectors/release/status/simulated/"
 value = "simulated"
@@ -213,7 +219,7 @@ path = "en/connectors/release/sensitivity/"
 title = "Sensitivity"
 
 [[extra.items]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -253,7 +259,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -305,15 +311,15 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Source code archive"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.items]]
-description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
+description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -333,7 +339,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -373,7 +379,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
+description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -385,8 +391,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Multi-recipient package"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"
@@ -445,8 +451,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Personal recording"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"
@@ -505,8 +511,8 @@ role = "notification"
 role_label = "notification"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Emergency escalation"
 use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
@@ -525,15 +531,15 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Personal letters"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.items]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
+description = "A prepared page or small site, such as a memorial or a statement, goes live only after the plan's strict conditions. Once out, you cannot take it back."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -553,7 +559,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
+description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
 family = "release"
 group = "publication"
 group_label = "Publication"

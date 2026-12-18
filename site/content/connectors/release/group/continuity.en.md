@@ -65,9 +65,9 @@ value = "proposed"
 
 [[extra.breakdown.values]]
 count = 2
-label = "simulated"
-path = "en/connectors/release/status/simulated/"
-value = "simulated"
+label = "documented"
+path = "en/connectors/release/status/documented/"
+value = "documented"
 
 [[extra.breakdown]]
 facet = "sensitivity"
@@ -215,15 +215,15 @@ role = "notification"
 role_label = "notification"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Team escalation"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
+description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -243,7 +243,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -263,7 +263,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
+description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -275,8 +275,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Multi-recipient package"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
 visibility = "recipients"

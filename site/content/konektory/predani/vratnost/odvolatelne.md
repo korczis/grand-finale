@@ -317,7 +317,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.items]]
-description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
+description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití služba vydá nové a staré přestanou platit."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"

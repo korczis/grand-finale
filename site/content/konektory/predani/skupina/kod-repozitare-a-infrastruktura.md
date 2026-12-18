@@ -70,7 +70,13 @@ path = "konektory/predani/stav/navrzeno/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 2
+count = 1
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 1
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"
 value = "simulated"
@@ -281,15 +287,15 @@ role = "private-delivery"
 role_label = "soukromé doručení"
 sensitivity = "high"
 sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Archiv zdrojového kódu"
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
+description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
 family = "release"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"

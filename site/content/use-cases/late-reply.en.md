@@ -65,7 +65,7 @@ title = "Travelling solo: a stand-down sent ahead is not enough"
 [[extra.connectors_detection]]
 coverage = "direct"
 coverage_label = "The run really uses it"
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"

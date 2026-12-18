@@ -312,15 +312,15 @@ en = ["a", "an", "and", "are", "can", "do", "does", "for", "from", "happens", "h
 # signal or content yet, so a run only shows the rule it follows.
 [[stands_for]]
 id = "private-document-handover"
-documents = ["doc.archive", "doc.dossier"]
+documents = ["family-legacy/doc.archive", "journalist/doc.dossier", "journalist-cautious/doc.dossier"]
 
 [[stands_for]]
 id = "photo-video-delivery"
-documents = ["doc.archive"]
+documents = ["family-legacy/doc.archive"]
 
 [[stands_for]]
 id = "infrastructure-runbook"
-documents = ["doc.runbook"]
+documents = ["maintainer-founder/doc.runbook"]
 
 [[stands_for]]
 id = "encrypted-archive"

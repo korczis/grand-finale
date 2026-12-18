@@ -119,7 +119,7 @@ count = 12
 explore = "konektory/predani/?role=private-delivery"
 label = "soukromé doručení"
 path = "konektory/predani/co-dela/soukrome-doruceni/"
-text = "Doručí obsah jen určeným příjemcům, šifrovaný pro ně."
+text = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh."
 value = "private-delivery"
 
 [[extra.values]]

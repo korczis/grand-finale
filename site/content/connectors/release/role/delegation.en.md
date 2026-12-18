@@ -165,7 +165,7 @@ path = "en/connectors/release/role/"
 title = "What it does"
 
 [[extra.items]]
-description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
+description = "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
