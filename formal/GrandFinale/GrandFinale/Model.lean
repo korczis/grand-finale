@@ -121,9 +121,11 @@ def Evidence.isAck : Evidence → Bool
   | .ack .. => true
   | _ => false
 
-/-- Is this evidence the principal's stand-down? -/
-def Evidence.isCancel : Evidence → Bool
+/-- Is this evidence never counted, so that a repeat of it is read and not dropped as a duplicate?
+A stand-down acts once, and a channel health report says more when it is received later. -/
+def Evidence.mayRepeat : Evidence → Bool
   | .cancel .. => true
+  | .channelHealth .. => true
   | _ => false
 
 /-- `evidence.rs`, `LogEntry` as received: the receive time may fail to parse (`none`). -/

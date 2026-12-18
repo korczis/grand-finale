@@ -89,7 +89,7 @@ title = "Výpadek kontaktu: neznámý stav místo eskalace"
 [[extra.applied.steps]]
 label = "Neznámý stav: pozorování neúplné"
 n = 3
-offset = "+7d"
+offset = "+7d1h"
 
 [[extra.applied]]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."

@@ -6,7 +6,7 @@
 
 use crate::graph::count;
 use crate::plan::{CycleResult, Effect, Node, NodeSpec, NoticeReason, Plan, ResponseProof};
-use crate::time::{format_instant, parse_instant, parse_span};
+use crate::time::{format_instant, format_span, parse_instant, parse_span, HEALTH_SETTLE};
 use crate::validate::Report;
 use serde_json::{json, Value};
 
@@ -146,6 +146,8 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 ];
                 let key = ["say_healthy", "say_healthy_one"][usize::from(all == 1)];
                 self.line("outage", id, key, &vals);
+                let wait = self.span(&format_span(HEALTH_SETTLE));
+                self.line("outage", id, "say_settle", &[("wait", wait)]);
             }
             NodeSpec::Branch { routes, .. } => {
                 let mut thens: Vec<String> = Vec::new();
@@ -460,6 +462,10 @@ mod tests {
         let outage = section(&cs, "outage");
         assert!(
             outage.contains("aspoň 2 z celkem 3. Jinak nejde poznat"),
+            "{outage}"
+        );
+        assert!(
+            outage.contains("po uplynutí času na odpověď čeká nejvýš 1 hodinu"),
             "{outage}"
         );
         assert!(outage.contains("Nejistota nikdy nevede k předání"));

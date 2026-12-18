@@ -44,9 +44,9 @@ src = "gen/cases/channel-outage.cs.json"
 title = "Vypadne poskytovatel spojení"
 
 [extra.cases.decided]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
-detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
 edge = "challenge:issued"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
@@ -59,7 +59,7 @@ n = 3
 node = "window"
 node_kind = "window"
 node_name = "Čas na odpověď"
-offset = "+7d"
+offset = "+7d1h"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -364,7 +364,7 @@ title = "Odpověď je víc než aktivita na internetu"
 [extra.proof]
 alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 label = "Neznámý stav: pozorování neúplné"
-offset = "+7d"
+offset = "+7d1h"
 path = "simulace/vypadek-kontaktu/?step=3#s3"
 timeline = "gen/timeline-channel-outage.svg"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"

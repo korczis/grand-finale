@@ -8,7 +8,7 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 164
+count = 165
 graphs = ["gen/graph/away-for-a-while.cs.json", "gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "trusted-people"
 kind = "topic"
@@ -361,6 +361,11 @@ title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 description = "Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."
 path = "simulace/"
 title = "Simulace"
+
+[[extra.groups.items]]
+description = "Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i odvolání a engine každý podpis ověří. Předání zůstává simulované."
+path = "simulace/vlastni-klice/"
+title = "Projdi si předání s vlastními klíči"
 
 [[extra.groups]]
 at = "funkce/"
