@@ -13,7 +13,7 @@ engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
 id = "deliberate-confirmation"
 kind = "rule"
 lang = "cs"
-og_alt = "Vědomé potvrzení uzavře cyklus"
+og_alt = "Vědomé potvrzení uzavře cyklus – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód…"
 og_image = "social/cs/rule-deliberate-confirmation.png"
 path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
@@ -89,6 +89,14 @@ id = "regular-challenges"
 path = "funkce/pravidelne-vyzvy/"
 status = "simulated"
 title = "Pravidelné výzvy"
+
+[[extra.questions]]
+path = "otazky/#activity"
+title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
+
+[[extra.questions]]
+path = "otazky/#late"
+title = "Co když odpovím pozdě?"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

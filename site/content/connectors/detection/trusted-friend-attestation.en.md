@@ -16,7 +16,7 @@ group_label = "People and evidence"
 id = "trusted-friend-attestation"
 kind = "connector"
 lang = "en"
-og_alt = "Friends you trust confirm whether they reached you"
+og_alt = "Friends you trust confirm whether they reached you – A Grand Finale card illustrating the made-up people the page is for: Friends you chose in advance sign what they know: we talked, or we cannot…"
 og_image = "social/en/connector-trusted-friend-attestation.png"
 path = "en/connectors/detection/trusted-friend-attestation/"
 role = "attestation"
@@ -29,7 +29,7 @@ status_label = "simulated"
 title_tag = "Friends you trust confirm whether they reached you · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -53,7 +53,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
@@ -84,6 +84,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/people/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/attestation/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
 
 [[extra.other_family]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
@@ -945,7 +961,7 @@ sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

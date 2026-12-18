@@ -17,7 +17,7 @@ id = "credential-handover"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Handing over a password to someone you trust"
+og_alt = "Handing over a password to someone you trust – A Grand Finale card illustrating the made-up people the page is for: The password to an account with no emergency access goes only to a named person…"
 og_image = "social/en/connector-credential-handover.png"
 path = "en/connectors/release/credential-handover/"
 reversibility = "revocable"
@@ -70,6 +70,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/secrets/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/revocable/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/private-delivery/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/recipients/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -285,14 +309,14 @@ id = "q3"
 q = "When should I not use this?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

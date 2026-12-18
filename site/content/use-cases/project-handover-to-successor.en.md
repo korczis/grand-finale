@@ -15,7 +15,7 @@ id = "maintainer-handover"
 inputs = ["A challenge every 14 days, 7 days to answer", "Proof that every channel worked the whole time", 'Two signed "I could not reach him" attestations', "Two of three servers agreeing, then a 72-hour hold"]
 kind = "use_case"
 lang = "en"
-og_alt = "Handing a project to a named successor"
+og_alt = "Handing a project to a named successor – A Grand Finale card illustrating the made-up people the page is for: The whole path from a challenge to a successor's handover runbook: verified silence, two…"
 og_image = "social/en/use-case-maintainer-handover.png"
 outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule."
 path = "en/use-cases/project-handover-to-successor/"
@@ -77,11 +77,11 @@ status = "implemented"
 title = "Unknown is not silence"
 
 [[extra.rules]]
-description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends with distinct keys as the plan sets attest no contact. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -360,7 +360,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -407,7 +407,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
-then = "The plan's servers agree; the hold runs"
+then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+13d1h)"
 
 [[extra.steps]]
@@ -418,7 +418,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 15
 node = "release"
 node_kind = "action"

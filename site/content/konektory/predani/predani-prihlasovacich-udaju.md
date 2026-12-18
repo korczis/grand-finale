@@ -17,7 +17,7 @@ id = "credential-handover"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Předání hesla a přihlášení důvěryhodné osobě"
+og_alt = "Předání hesla a přihlášení důvěryhodné osobě – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk…"
 og_image = "social/cs/connector-credential-handover.png"
 path = "konektory/predani/predani-prihlasovacich-udaju/"
 reversibility = "revocable"
@@ -70,6 +70,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/klice-a-pristupy/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/soukrome-doruceni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

@@ -16,7 +16,7 @@ group_label = "Lidé a důkazy"
 id = "emergency-contact"
 kind = "connector"
 lang = "cs"
-og_alt = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+og_alt = "Nouzový kontakt: rodina potvrdí, co se s tebou děje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co…"
 og_image = "social/cs/connector-emergency-contact.png"
 path = "konektory/detekce/nouzovy-kontakt/"
 role = "attestation"
@@ -57,6 +57,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/svedectvi-cloveka/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.other_family]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."

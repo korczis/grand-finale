@@ -17,7 +17,7 @@ id = "api-token-handover"
 idempotent = false
 kind = "connector"
 lang = "cs"
-og_alt = "Přístup k API pro nástupce: nový token místo tvého"
+og_alt = "Přístup k API pro nástupce: nový token místo tvého – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba…"
 og_image = "social/cs/connector-api-token-handover.png"
 path = "konektory/predani/predani-api-tokenu/"
 reversibility = "revocable"
@@ -56,6 +56,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/klice-a-pristupy/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/rizeny-pristup/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

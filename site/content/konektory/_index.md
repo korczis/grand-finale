@@ -9,7 +9,7 @@ alt = "en/connectors/"
 alt_lang = "en"
 kind = "connectors"
 lang = "cs"
-og_alt = "Konektory"
+og_alt = "Konektory – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Čím Grand Finale zjistí, že se ozýváš, a čím pak doručí, co jsi připravil. Každý konektor s vlastním příběhem a…"
 og_image = "social/cs/page-connectors.png"
 path = "konektory/"
 title_tag = "Konektory · Grand Finale"
@@ -29,21 +29,25 @@ title = "Konektory detekce"
 count = 6
 group = "channels"
 label = "Komunikační kanály"
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
 
 [[extra.families.groups]]
 count = 5
 group = "crypto"
 label = "Kryptografické potvrzení"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 
 [[extra.families.groups]]
 count = 5
 group = "people"
 label = "Lidé a důkazy"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
 
 [[extra.families.groups]]
 count = 5
 group = "observation"
 label = "Technické pozorování"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
 
 [[extra.families]]
 count = 39
@@ -56,29 +60,35 @@ title = "Konektory předání"
 count = 6
 group = "messages"
 label = "Zprávy a upozornění"
+path = "konektory/predani/skupina/zpravy-a-upozorneni/"
 
 [[extra.families.groups]]
 count = 6
 group = "documents"
 label = "Dokumenty a média"
+path = "konektory/predani/skupina/dokumenty-a-media/"
 
 [[extra.families.groups]]
 count = 7
 group = "secrets"
 label = "Klíče a přístupy"
+path = "konektory/predani/skupina/klice-a-pristupy/"
 
 [[extra.families.groups]]
 count = 8
 group = "code"
 label = "Kód, repozitáře a infrastruktura"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
 
 [[extra.families.groups]]
 count = 7
 group = "publication"
 label = "Zveřejnění"
+path = "konektory/predani/skupina/zverejneni/"
 
 [[extra.families.groups]]
 count = 5
 group = "continuity"
 label = "Kontinuita a provoz"
+path = "konektory/predani/skupina/kontinuita-a-provoz/"
 +++

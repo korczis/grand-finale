@@ -1,0 +1,22 @@
+id: I0138
+milestone: M014
+title: "Session lifecycle apart from observation and delivery status"
+slug: session-lifecycle
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Draft to authorized, scheduled, active, check-in pending, attention, escalating, resolved, expired, cancelled or paused unknown, kept separate from observation and delivery status."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+depends_on: ["I0111"]
+acceptance_criteria:
+  - "Transition tests refuse illegal moves, and an expired session emits nothing new"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

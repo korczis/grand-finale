@@ -16,7 +16,7 @@ group_label = "Kryptografické potvrzení"
 id = "signed-webhook"
 kind = "connector"
 lang = "cs"
-og_alt = "Potvrzení podepsaným webhookem z vlastního nástroje"
+og_alt = "Potvrzení podepsaným webhookem z vlastního nástroje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když…"
 og_image = "social/cs/connector-signed-webhook.png"
 path = "konektory/detekce/podepsany-webhook/"
 role = "authenticator"
@@ -51,6 +51,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/overeni-identity/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."

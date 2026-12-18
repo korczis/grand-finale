@@ -1,0 +1,65 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "revoked-permission",
+  "title": "Revoked permission",
+  "summary": "At 15:18 Ema withdraws location permission on her phone. The session keeps its deadlines, and no later alert carries a position.",
+  "session": "walk-home-2027-03-01",
+  "steps": [
+    {
+      "at": "15:00",
+      "act": {
+        "fix": {
+          "lat_e7": 1200000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:05",
+      "act": {
+        "fix": {
+          "lat_e7": 1175000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:10",
+      "act": {
+        "fix": {
+          "lat_e7": 1150000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:15",
+      "act": {
+        "fix": {
+          "lat_e7": 1125000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:18",
+      "act": "permission_revoked"
+    }
+  ],
+  "now": "16:00",
+  "expect": {
+    "phase": "escalating",
+    "alerts": {
+      "reminder": 1,
+      "overdue": 2
+    },
+    "located": false,
+    "rules": [
+      "geo.permission_revoked"
+    ]
+  }
+}

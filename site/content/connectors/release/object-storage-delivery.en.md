@@ -17,7 +17,7 @@ id = "object-storage-delivery"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Time-limited links to files in S3-compatible storage"
+og_alt = "Time-limited links to files in S3-compatible storage – A Grand Finale card illustrating the made-up people the page is for: Named people receive signed links to chosen files in S3-compatible storage…"
 og_image = "social/en/connector-object-storage-delivery.png"
 path = "en/connectors/release/object-storage-delivery/"
 reversibility = "revocable"
@@ -35,18 +35,11 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
-id = "self-hosters"
-image = "gen/audience-nodes.svg"
-path = "en/for/self-hosters/"
-title = "For integrators and self-hosters: one plan, one decision"
-
-[[extra.audiences]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
@@ -70,6 +63,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/documents/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/revocable/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/controlled-access/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
@@ -276,7 +293,7 @@ id = "q2"
 q = "Does the recipient need a storage account?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

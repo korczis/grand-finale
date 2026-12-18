@@ -9,7 +9,7 @@ alt = "en/rules/"
 alt_lang = "en"
 kind = "list-rules"
 lang = "cs"
-og_alt = "Pravidla"
+og_alt = "Pravidla – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pravidla, která nikdo neobejde: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a čím je to doloženo."
 og_image = "social/cs/page-rules.png"
 path = "pravidla/"
 title_tag = "Pravidla · Grand Finale"
@@ -54,18 +54,18 @@ status_label = "implementováno v simulovaném jádře"
 title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.items]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 path = "pravidla/shoda-pratel/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.items]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
 status_label = "simulováno"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.items]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

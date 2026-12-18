@@ -12,7 +12,7 @@ engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
 id = "unknown-is-not-silence"
 kind = "rule"
 lang = "cs"
-og_alt = "Neznámý stav není mlčení"
+og_alt = "Neznámý stav není mlčení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně…"
 og_image = "social/cs/rule-unknown-is-not-silence.png"
 path = "pravidla/neznamy-stav/"
 status = "implemented"
@@ -172,7 +172,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
@@ -195,6 +195,14 @@ id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
+
+[[extra.questions]]
+path = "otazky/#death"
+title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
+
+[[extra.questions]]
+path = "otazky/#outage"
+title = "Co když vypadne SMS brána nebo e-mail?"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

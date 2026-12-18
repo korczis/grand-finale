@@ -16,7 +16,7 @@ group_label = "Technické pozorování"
 id = "event-webhook"
 kind = "connector"
 lang = "cs"
-og_alt = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+og_alt = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu…"
 og_image = "social/cs/connector-event-webhook.png"
 path = "konektory/detekce/obecny-webhook-udalosti/"
 role = "transport"
@@ -51,6 +51,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/prenos/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
 
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."

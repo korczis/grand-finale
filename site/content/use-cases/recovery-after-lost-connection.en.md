@@ -13,7 +13,7 @@ id = "recovery-after-outage"
 inputs = ["Node C offline in round 0", "Node B with a stale view in round 0"]
 kind = "use_case"
 lang = "en"
-og_alt = "Recovery after a lost connection"
+og_alt = "Recovery after a lost connection – A Grand Finale card illustrating the made-up people the page is for: A divided network: one node unreachable, another with an older view. The round fails; after…"
 og_image = "social/en/use-case-recovery-after-outage.png"
 outcome = "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id."
 path = "en/use-cases/recovery-after-lost-connection/"
@@ -497,7 +497,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: enough distinct friends, each with their own key"
+title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -616,7 +616,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
-then = "The plan's servers agree; the hold runs"
+then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+12d1h)"
 
 [[extra.steps]]
@@ -627,7 +627,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "The plan's servers agree; the hold runs"
+label = "The plan's nodes agree; the hold runs"
 n = 19
 node = "release"
 node_kind = "action"

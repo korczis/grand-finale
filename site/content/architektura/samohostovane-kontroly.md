@@ -14,7 +14,7 @@ graph_src = "gen/graph/journalist.cs.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "cs"
-og_alt = "Pravidelné kontroly a eskalace na vlastním počítači"
+og_alt = "Pravidelné kontroly a eskalace na vlastním počítači – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak dnes spustit plán lokálně: CLI, adresář se stavem, restart s přehráním…"
 og_image = "social/cs/architecture-self-hosted-workflows.png"
 path = "architektura/samohostovane-kontroly/"
 question = "Jak to provozovat u sebe?"
@@ -26,6 +26,87 @@ title_tag = "Pravidelné kontroly a eskalace na vlastním počítači"
 id = "0008"
 path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.arch_features]]
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+id = "trusted-contacts"
+path = "funkce/duveryhodne-kontakty/"
+status = "implemented"
+title = "Důvěryhodné kontakty"
+
+[[extra.arch_features]]
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+id = "evidence-verification"
+path = "funkce/overeni-dukazu/"
+status = "implemented"
+title = "Ověření důkazů"
+
+[[extra.arch_features]]
+description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
+id = "separate-effect-conditions"
+path = "funkce/samostatne-podminky-ucinku/"
+status = "proposed"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.arch_features]]
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+id = "simulator"
+path = "funkce/simulator/"
+status = "implemented"
+title = "Simulátor s virtuálním časem"
+
+[[extra.arch_features]]
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
+id = "self-hosting"
+path = "funkce/samohostovani/"
+status = "proposed"
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.arch_more]]
+description = "Co deklaruješ, co se odvodí a co vynucuje běh"
+path = "architektura/model-planu/"
+title = "Kdo rozhoduje: formulář, graf, nebo runtime?"
+
+[[extra.arch_more]]
+description = "Rust, Rhai a WASM: kde co běží a proč"
+path = "architektura/rust-rhai-wasm/"
+title = "Proč stejný plán dává v CLI i v prohlížeči stejné rozhodnutí?"
+
+[[extra.arch_more]]
+description = "Distribuovaná koordinace: co je simulované a co je návrh"
+path = "architektura/distribuovana-koordinace/"
+title = "Co když se uzly neshodnou?"
+
+[[extra.arch_more]]
+description = "Model hrozeb a soukromí"
+path = "architektura/model-hrozeb/"
+title = "Proti čemu Grand Finale chrání a proti čemu ne?"
+
+[[extra.arch_more]]
+description = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Co z ekosystému Grand Finale skutečně používá?"
+
+[[extra.arch_rules]]
+description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
+id = "unknown-is-not-silence"
+path = "pravidla/neznamy-stav/"
+status = "implemented"
+title = "Neznámý stav není mlčení"
+
+[[extra.arch_rules]]
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
+id = "quorum-of-friends"
+path = "pravidla/shoda-pratel/"
+status = "implemented"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.arch_rules]]
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+id = "node-agreement"
+path = "pravidla/shoda-uzlu/"
+status = "simulated"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.crumbs]]
 label = "Domů"

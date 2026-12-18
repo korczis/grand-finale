@@ -1,0 +1,134 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "arrives-and-confirms",
+  "title": "Arrives and confirms",
+  "summary": "Ema walks home, the home fence records her arrival, and she ends the session herself. Nobody is alerted.",
+  "session": "walk-home-2027-03-01",
+  "steps": [
+    {
+      "at": "15:00",
+      "act": {
+        "fix": {
+          "lat_e7": 1200000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:05",
+      "act": {
+        "fix": {
+          "lat_e7": 1175000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:10",
+      "act": {
+        "fix": {
+          "lat_e7": 1150000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:15",
+      "act": {
+        "fix": {
+          "lat_e7": 1125000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:20",
+      "act": {
+        "fix": {
+          "lat_e7": 1100000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:25",
+      "act": {
+        "fix": {
+          "lat_e7": 1075000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:30",
+      "act": {
+        "fix": {
+          "lat_e7": 1050000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:33",
+      "act": {
+        "fix": {
+          "lat_e7": 1020000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:36",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:37",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:38",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:38:30",
+      "act": "completion"
+    }
+  ],
+  "now": "16:00",
+  "expect": {
+    "phase": "resolved",
+    "rules": [
+      "geo.arrival",
+      "completion.accepted"
+    ],
+    "absent_rules": [
+      "deadline.reminder"
+    ]
+  }
+}

@@ -29,7 +29,8 @@
 
 /* Zola 0.23 wraps the actual heading text in its anchor. Never hide the text;
    a normal heading remains readable without hover, including on touch and keyboard. */
-.zola-anchor { color: inherit; text-decoration: none; opacity: 1; }
+/* The anchor is the heading's link, so it is a 44 px tap target on phones like any other. */
+.zola-anchor { color: inherit; text-decoration: none; opacity: 1; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .zola-anchor:hover, .zola-anchor:focus-visible { text-decoration: underline; }
 
 /* Mobile first: prose and tables at 16 px, code and tables scroll inside the article, never the

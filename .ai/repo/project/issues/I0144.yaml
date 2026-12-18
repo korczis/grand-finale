@@ -1,0 +1,22 @@
+id: I0144
+milestone: M014
+title: "WebMCP tools for safety sessions"
+slug: safety-webmcp
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Inspect, validate, simulate, describe geometry, explain trace and inspect permissions, feature-detected, never activating tracking or widening disclosure."
+why: "The owner's Safety, Geofencing and Guardianship mission of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "site/"
+  - "tests/e2e/"
+depends_on: ["I0132"]
+acceptance_criteria:
+  - "Playwright lists the tools and each answers a fixture; none can start tracking"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

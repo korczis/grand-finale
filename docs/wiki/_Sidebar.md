@@ -45,6 +45,7 @@ Every effect is simulated. Product story:
 - [fixtures](fixtures)
   - [plans](fixtures-plans)
   - [policies](fixtures-policies)
+  - [safety](fixtures-safety)
   - [scenarios](fixtures-scenarios)
 - [formal](formal)
   - [GrandFinale](formal-GrandFinale)

@@ -1,0 +1,28 @@
+id: I0087
+milestone: M009
+title: "Threat model data: a derived threats table backed by the code, joined with the invariants"
+slug: threat-model-data
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Write each threat once in formal/threats.toml (category, failure, mitigation, rule ids, invariants, Rust tests, scenarios, honest status, gap) and derive formal/threats.json, the threat -> failure -> mitigation -> invariant -> test -> status graph the architecture page draws, refusing any row the code does not back."
+why: "The pre-alpha ship mission (2026-12-18) asks for /architektura/model-hrozeb/ as an interactive graph filterable by forgery, replay, lost connectivity, compromised key, partition, incomplete observation, early disclosure, plaintext exposure, malicious coordinator and metadata leakage, where a proposed control never looks operational. The threat table lived only as hand-typed Markdown in docs/wiki/Threat-Model.md, checked against nothing."
+scope:
+  - "formal/threats.toml"
+  - "formal/threats.py"
+  - "formal/threats_test.py"
+  - "formal/threats.json"
+  - ".github/workflows/ci.yml"
+depends_on: []
+acceptance_criteria:
+  - "Every one of the ten categories holds at least one threat"
+  - "threats.py refuses a Rust test, scenario, rule id or invariant the code or invariants.toml does not hold, a status above simulated, an operational status without a test or scenario, a low status without a gap, and a proposed control that names a test, scenario or rule"
+  - "threats.json is derived and refused when stale; ci.yml judges it on every change, crates/ and fixtures/ included"
+  - "Each refusal has a case in threats_test.py"
+validation:
+  - "python3 formal/threats.py --check"
+  - "python3 formal/threats_test.py"
+evidence_required:
+  - "the ci run of the merge commit passing the threat-table step"
+created_at: 2026-12-18
+updated_at: 2026-12-18

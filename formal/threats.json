@@ -1,0 +1,1091 @@
+{
+  "schema": "grand-finale.threats/v1",
+  "generated_by": "formal/threats.py from formal/threats.toml and formal/invariants.toml",
+  "categories": [
+    {
+      "id": "forgery",
+      "label": "Forgery",
+      "cs": {
+        "label": "Padělání"
+      },
+      "threats": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ]
+    },
+    {
+      "id": "replay",
+      "label": "Replay",
+      "cs": {
+        "label": "Přehrání"
+      },
+      "threats": [
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "lost-connectivity",
+      "label": "Lost connectivity",
+      "cs": {
+        "label": "Ztráta spojení"
+      },
+      "threats": [
+        "T08"
+      ]
+    },
+    {
+      "id": "compromised-key",
+      "label": "Compromised key",
+      "cs": {
+        "label": "Kompromitovaný klíč"
+      },
+      "threats": [
+        "T09",
+        "T10"
+      ]
+    },
+    {
+      "id": "partition",
+      "label": "Partition",
+      "cs": {
+        "label": "Rozdělení sítě"
+      },
+      "threats": [
+        "T11",
+        "T12"
+      ]
+    },
+    {
+      "id": "incomplete-observation",
+      "label": "Incomplete observation",
+      "cs": {
+        "label": "Neúplné pozorování"
+      },
+      "threats": [
+        "T13",
+        "T14",
+        "T15"
+      ]
+    },
+    {
+      "id": "early-disclosure",
+      "label": "Early disclosure",
+      "cs": {
+        "label": "Předčasné zveřejnění"
+      },
+      "threats": [
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ]
+    },
+    {
+      "id": "plaintext-exposure",
+      "label": "Plaintext exposure",
+      "cs": {
+        "label": "Odhalení otevřeného textu"
+      },
+      "threats": [
+        "T20",
+        "T21",
+        "T22",
+        "T23"
+      ]
+    },
+    {
+      "id": "malicious-coordinator",
+      "label": "Malicious coordinator",
+      "cs": {
+        "label": "Zlovolný koordinátor"
+      },
+      "threats": [
+        "T24",
+        "T25"
+      ]
+    },
+    {
+      "id": "metadata-leakage",
+      "label": "Metadata leakage",
+      "cs": {
+        "label": "Únik metadat"
+      },
+      "threats": [
+        "T26"
+      ]
+    }
+  ],
+  "statuses": {
+    "proposed": 5,
+    "documented": 5,
+    "simulated": 16
+  },
+  "threats": [
+    {
+      "id": "T01",
+      "category": "forgery",
+      "threat": "A forged response: a wrong key, a guessed code or a wrong nonce",
+      "failure": "A forger confirms the principal's life, or a stand-down, in their name",
+      "mitigation": "Strict verification of the statement the challenge bound: key, code and nonce",
+      "cs": {
+        "threat": "Padělaná odpověď: cizí klíč, uhodnutý kód nebo špatná nonce",
+        "failure": "Padělatel potvrdí za principála, že žije, nebo jeho jménem odvolá účinek",
+        "mitigation": "Přísné ověření výroku, který výzva svázala: klíče, kódu i nonce"
+      },
+      "rules": [
+        "evidence.rejected.signature_mismatch",
+        "evidence.rejected.bad_code",
+        "evidence.rejected.wrong_nonce"
+      ],
+      "invariants": [
+        {
+          "id": "INV-005",
+          "title": "Identity binding of responses, attestations and acknowledgments",
+          "cs": {
+            "title": "Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+          },
+          "theorem": "GrandFinale.inv005_identity_binding",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "sign_and_verify_with_test_keys",
+        "code_is_bound_to_the_statement"
+      ],
+      "scenarios": [
+        "forged-and-replayed"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T02",
+      "category": "forgery",
+      "threat": "Forged or unregistered friend attestations",
+      "failure": "An outsider's attestation counts toward the quorum that authorizes a release",
+      "mitigation": "Friends are registered keys; each statement is bound to the plan digest and the cycle",
+      "cs": {
+        "threat": "Padělaná nebo neregistrovaná potvrzení přátel",
+        "failure": "Potvrzení cizího člověka se započítá do kvóra, které povoluje uvolnění",
+        "mitigation": "Přátelé jsou registrované klíče; každý výrok je svázaný s otiskem plánu a cyklem"
+      },
+      "rules": [
+        "evidence.rejected.not_registered_friend",
+        "evidence.rejected.signature_mismatch"
+      ],
+      "invariants": [
+        {
+          "id": "INV-005",
+          "title": "Identity binding of responses, attestations and acknowledgments",
+          "cs": {
+            "title": "Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+          },
+          "theorem": "GrandFinale.inv005_identity_binding",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-012",
+          "title": "Insufficient evidence never authorizes an irreversible effect",
+          "cs": {
+            "title": "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+          },
+          "theorem": "GrandFinale.inv012_insufficient_evidence_never_authorizes",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "every_fixture_scenario_meets_its_expectation"
+      ],
+      "scenarios": [
+        "forged-attestations"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T03",
+      "category": "forgery",
+      "threat": "A tampered plan or a stale signature over it",
+      "failure": "The engine runs effects the principal never authorized",
+      "mitigation": "The digest covers everything except layout; an unauthorized or stale revision pauses the runtime",
+      "cs": {
+        "threat": "Pozměněný plán nebo zastaralý podpis pod ním",
+        "failure": "Engine spustí účinky, které principál nikdy nepovolil",
+        "mitigation": "Otisk pokrývá vše kromě rozložení; nepovolená nebo zastaralá revize běh pozastaví"
+      },
+      "rules": [
+        "plan.unauthorized"
+      ],
+      "invariants": [
+        {
+          "id": "INV-008",
+          "title": "An active cycle keeps its pinned plan version",
+          "cs": {
+            "title": "Aktivní cyklus si drží připnutou verzi plánu",
+            "gap": "Slabší než specifikace: věta dokazuje jen to, že nepovolená revize nevytvoří žádné záměry a že identifikátory záměrů vycházejí z otisku vyhodnoceného plánu. Povolená revize znovu vyhodnotí celý záznam pod novým plánem (evaluate_with) a identifikátory účinků obsahují otisk, takže odstranění duplicit v evidenci revize nepřekračuje; žádný důkaz, test v Rustu ani scénář neukazuje, že povolená revize nemůže znovu vyvolat účinek minulého cyklu (audit tvrzení 100e21b, zjištění 5)."
+          },
+          "theorem": "GrandFinale.inv008_cycle_keeps_pinned_plan",
+          "status": "documented",
+          "gap": "Weaker than the spec: the theorem proves only that an unauthorized revision yields no intents and that intent ids derive from the evaluated plan's digest. An authorized revision re-evaluates the whole log under the new plan (evaluate_with), and effect ids hash the digest, so the ledger's dedupe does not span revisions; no proof, Rust test or scenario shows that an authorized revision cannot re-effect a past cycle (claims audit of 100e21b, finding 5)."
+        }
+      ],
+      "rust_tests": [
+        "unauthorized_or_stale_revisions_pause",
+        "layout_does_not_change_the_digest_but_content_does"
+      ],
+      "scenarios": [],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T04",
+      "category": "forgery",
+      "threat": "A sender lying about time or position",
+      "failure": "A late response is placed inside a window it missed",
+      "mitigation": "The host assigns receive time and position; non-monotonic entries are refused",
+      "cs": {
+        "threat": "Odesílatel lže o čase nebo pořadí",
+        "failure": "Pozdní odpověď se zařadí do okna, které zmeškala",
+        "mitigation": "Čas přijetí a pořadí přiděluje hostitel; záznamy mimo pořadí jsou odmítnuty"
+      },
+      "rules": [
+        "evidence.rejected.non_monotonic"
+      ],
+      "invariants": [
+        {
+          "id": "INV-014",
+          "title": "Well-formed state is preserved",
+          "cs": {
+            "title": "Správně utvořený stav se zachová"
+          },
+          "theorem": "GrandFinale.inv014_wellformed_state_preserved",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "non_monotonic_and_misnumbered_entries_are_refused"
+      ],
+      "scenarios": [
+        "malformed-and-duplicates"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T05",
+      "category": "replay",
+      "threat": "A response replayed from an earlier cycle",
+      "failure": "An old confirmation keeps a plan quiet, or an old stand-down cancels a new release",
+      "mitigation": "Every response is bound to cycle and nonce; an identical entry counts once",
+      "cs": {
+        "threat": "Odpověď přehraná z dřívějšího cyklu",
+        "failure": "Staré potvrzení udrží plán v klidu, nebo staré odvolání zruší nové uvolnění",
+        "mitigation": "Každá odpověď je svázaná s cyklem a nonce; shodný záznam se počítá jednou"
+      },
+      "rules": [
+        "evidence.rejected.wrong_cycle",
+        "evidence.duplicate"
+      ],
+      "invariants": [
+        {
+          "id": "INV-004",
+          "title": "Replay isolation by nonce, cycle and plan digest",
+          "cs": {
+            "title": "Izolace přehrání pomocí nonce, cyklu a otisku plánu"
+          },
+          "theorem": "GrandFinale.inv004_replay_isolation",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "code_is_bound_to_the_statement"
+      ],
+      "scenarios": [
+        "forged-and-replayed",
+        "cancel-after-effect"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T06",
+      "category": "replay",
+      "threat": "A restart that replays the log",
+      "failure": "An effect that already ran runs a second time",
+      "mitigation": "Effect intents are idempotent: the log replays to the same intents and the ledger runs each once",
+      "cs": {
+        "threat": "Restart, který přehraje záznam",
+        "failure": "Účinek, který už proběhl, proběhne podruhé",
+        "mitigation": "Záměry účinků jsou idempotentní: záznam se přehraje na tytéž záměry a evidence každý spustí jednou"
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-013",
+          "title": "Idempotent effect intent",
+          "cs": {
+            "title": "Idempotentní záměr účinku"
+          },
+          "theorem": "GrandFinale.inv013_idempotent_effect_intent",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "restart_replays_the_log_and_runs_each_effect_once",
+        "store_is_append_only"
+      ],
+      "scenarios": [
+        "silent-release",
+        "partition-recovery"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T07",
+      "category": "replay",
+      "threat": "An authorized plan revision that re-evaluates a past cycle",
+      "failure": "An effect of a closed cycle runs again under the new plan's digest",
+      "mitigation": "Attestations and acknowledgments bind the plan digest, which makes a re-effect unlikely",
+      "cs": {
+        "threat": "Povolená revize plánu, která znovu vyhodnotí minulý cyklus",
+        "failure": "Účinek uzavřeného cyklu proběhne znovu pod otiskem nového plánu",
+        "mitigation": "Potvrzení přátel i koordinátorů se vážou na otisk plánu, takže opakovaný účinek je nepravděpodobný",
+        "gap": "Nic nedokazuje ani nespouští, že povolená revize nemůže znovu vyvolat účinek minulého cyklu: evaluate_with přehraje celý záznam pod novým plánem a identifikátory účinků obsahují otisk, takže odstranění duplicit v evidenci revize nepřekračuje."
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-008",
+          "title": "An active cycle keeps its pinned plan version",
+          "cs": {
+            "title": "Aktivní cyklus si drží připnutou verzi plánu",
+            "gap": "Slabší než specifikace: věta dokazuje jen to, že nepovolená revize nevytvoří žádné záměry a že identifikátory záměrů vycházejí z otisku vyhodnoceného plánu. Povolená revize znovu vyhodnotí celý záznam pod novým plánem (evaluate_with) a identifikátory účinků obsahují otisk, takže odstranění duplicit v evidenci revize nepřekračuje; žádný důkaz, test v Rustu ani scénář neukazuje, že povolená revize nemůže znovu vyvolat účinek minulého cyklu (audit tvrzení 100e21b, zjištění 5)."
+          },
+          "theorem": "GrandFinale.inv008_cycle_keeps_pinned_plan",
+          "status": "documented",
+          "gap": "Weaker than the spec: the theorem proves only that an unauthorized revision yields no intents and that intent ids derive from the evaluated plan's digest. An authorized revision re-evaluates the whole log under the new plan (evaluate_with), and effect ids hash the digest, so the ledger's dedupe does not span revisions; no proof, Rust test or scenario shows that an authorized revision cannot re-effect a past cycle (claims audit of 100e21b, finding 5)."
+        }
+      ],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "documented",
+      "operational": false,
+      "gap": "Nothing proves or runs that an authorized revision cannot re-effect a past cycle: evaluate_with replays the whole log under the new plan and effect ids hash the digest, so the ledger's dedupe does not span revisions."
+    },
+    {
+      "id": "T08",
+      "category": "lost-connectivity",
+      "threat": "A provider outage that looks like silence",
+      "failure": "Missed check-ins on a dead channel are read as the principal's silence",
+      "mitigation": "Silence counts only on channels verified healthy and complete for the whole window; otherwise the window is unknown and the plan pauses",
+      "cs": {
+        "threat": "Výpadek poskytovatele, který vypadá jako mlčení",
+        "failure": "Zmeškaná potvrzení na mrtvém kanálu se vyloží jako mlčení principála",
+        "mitigation": "Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno; jinak je okno nerozhodnutelné a plán se pozastaví"
+      },
+      "rules": [
+        "window.unknown_observation"
+      ],
+      "invariants": [
+        {
+          "id": "INV-003",
+          "title": "Unknown completeness never satisfies verified completeness; unknown pauses",
+          "cs": {
+            "title": "Neznámá úplnost nikdy nesplní ověřenou úplnost; nerozhodnutelné pozastavuje"
+          },
+          "theorem": "GrandFinale.inv003_unknown_completeness_pauses",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-012",
+          "title": "Insufficient evidence never authorizes an irreversible effect",
+          "cs": {
+            "title": "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+          },
+          "theorem": "GrandFinale.inv012_insufficient_evidence_never_authorizes",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "every_fixture_scenario_meets_its_expectation"
+      ],
+      "scenarios": [
+        "channel-outage"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T09",
+      "category": "compromised-key",
+      "threat": "A revoked or stolen key used after revocation",
+      "failure": "Proofs signed with a key the principal or a friend revoked are accepted",
+      "mitigation": "Proposed: key revocation; today invalid proofs are refused, but the engine has no revocation",
+      "cs": {
+        "threat": "Odvolaný nebo ukradený klíč použitý po odvolání",
+        "failure": "Důkazy podepsané klíčem, který principál nebo přítel odvolal, se přijmou",
+        "mitigation": "Navrženo: odvolání klíčů; dnes se neplatné důkazy odmítají, ale engine odvolání nemá",
+        "gap": "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu, testu i scénáře."
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-006",
+          "title": "An invalid or revoked proof is never accepted",
+          "cs": {
+            "title": "Neplatný nebo odvolaný důkaz se nikdy nepřijme",
+            "gap": "Engine nemá odvolání klíčů: odvolaná polovina je modelované rozšíření (Crypto.revoking v Extensions.lean) bez kódu v Rustu, testu i scénáře. Neplatné důkazy se odmítají a jsou otestované."
+          },
+          "theorem": "GrandFinale.inv006_invalid_or_revoked_proof_rejected",
+          "status": "documented",
+          "gap": "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested."
+        }
+      ],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "proposed",
+      "operational": false,
+      "gap": "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no code, test or scenario."
+    },
+    {
+      "id": "T10",
+      "category": "compromised-key",
+      "threat": "The public test keys",
+      "failure": "Anyone derives the fixtures' keys and signs as any verifier",
+      "mitigation": "The test keys are valid against no service and protect nothing real; real key custody and rotation are open (ADR 0008)",
+      "cs": {
+        "threat": "Veřejné testovací klíče",
+        "failure": "Kdokoli odvodí klíče z testovacích dat a podepíše se za libovolného ověřovatele",
+        "mitigation": "Testovací klíče neplatí u žádné služby a nechrání nic skutečného; správa a rotace skutečných klíčů jsou otevřené (ADR 0008)",
+        "gap": "Není registrovaný žádný skutečný klíč a správa ani rotace klíčů přátel a uzlů nejsou postavené."
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-005",
+          "title": "Identity binding of responses, attestations and acknowledgments",
+          "cs": {
+            "title": "Vazba identity u odpovědí, potvrzení přátel a potvrzení koordinátorů"
+          },
+          "theorem": "GrandFinale.inv005_identity_binding",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "sign_and_verify_with_test_keys"
+      ],
+      "scenarios": [],
+      "status": "documented",
+      "operational": false,
+      "gap": "No real key is registered, and key custody and rotation of friends and nodes are not built."
+    },
+    {
+      "id": "T11",
+      "category": "partition",
+      "threat": "A partitioned or stale coordinator",
+      "failure": "Coordinators acknowledge different evidence and authorize on views that disagree",
+      "mitigation": "Acknowledgments bind the evidence position; a mismatch fails the round",
+      "cs": {
+        "threat": "Odříznutý nebo zastaralý koordinátor",
+        "failure": "Koordinátoři potvrdí různé důkazy a povolí účinek nad pohledy, které se neshodují",
+        "mitigation": "Potvrzení koordinátorů se vážou na pozici v důkazech; neshoda kolo shodí"
+      },
+      "rules": [
+        "coordination.disagreement"
+      ],
+      "invariants": [
+        {
+          "id": "INV-001",
+          "title": "No effect without authorization (runtime invariant R1)",
+          "cs": {
+            "title": "Žádný účinek bez povolení (běhový invariant R1)"
+          },
+          "theorem": "GrandFinale.inv001_no_effect_without_authorization",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-013",
+          "title": "Idempotent effect intent",
+          "cs": {
+            "title": "Idempotentní záměr účinku"
+          },
+          "theorem": "GrandFinale.inv013_idempotent_effect_intent",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "every_fixture_scenario_meets_its_expectation"
+      ],
+      "scenarios": [
+        "partition-recovery"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T12",
+      "category": "partition",
+      "threat": "Coordinators that never agree",
+      "failure": "An action waits forever, or one side acts alone",
+      "mitigation": "Rounds run out and the action pauses",
+      "cs": {
+        "threat": "Koordinátoři, kteří se nikdy neshodnou",
+        "failure": "Účinek čeká navždy, nebo jedna strana jedná sama",
+        "mitigation": "Kola dojdou a účinek se pozastaví"
+      },
+      "rules": [
+        "coordination.pause"
+      ],
+      "invariants": [
+        {
+          "id": "INV-007",
+          "title": "Friend attestation is not node agreement",
+          "cs": {
+            "title": "Potvrzení přátel není shoda uzlů"
+          },
+          "theorem": "GrandFinale.inv007_attestation_is_not_agreement",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-001",
+          "title": "No effect without authorization (runtime invariant R1)",
+          "cs": {
+            "title": "Žádný účinek bez povolení (běhový invariant R1)"
+          },
+          "theorem": "GrandFinale.inv001_no_effect_without_authorization",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "every_fixture_scenario_meets_its_expectation"
+      ],
+      "scenarios": [
+        "no-agreement"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T13",
+      "category": "incomplete-observation",
+      "threat": "Automated activity mistaken for life: commits, scheduled posts, chain transactions",
+      "failure": "A plan never releases because bots keep the principal looking alive, or a policy reads activity as consent",
+      "mitigation": "Activity never confirms; it is recorded and passed to policies only as a count",
+      "cs": {
+        "threat": "Automatická aktivita zaměněná za život: commity, plánované příspěvky, transakce na řetězci",
+        "failure": "Plán se nikdy neuvolní, protože roboti udržují principála zdánlivě naživu, nebo politika vyloží aktivitu jako souhlas",
+        "mitigation": "Aktivita nikdy nepotvrzuje; zaznamená se a politikám se předá jen jako počet"
+      },
+      "rules": [
+        "evidence.ignored.activity_is_not_confirmation"
+      ],
+      "invariants": [
+        {
+          "id": "INV-002",
+          "title": "A missed check-in never yields a death assertion",
+          "cs": {
+            "title": "Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+          },
+          "theorem": "GrandFinale.inv002_missed_checkin_never_asserts_death",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-012",
+          "title": "Insufficient evidence never authorizes an irreversible effect",
+          "cs": {
+            "title": "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+          },
+          "theorem": "GrandFinale.inv012_insufficient_evidence_never_authorizes",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "every_fixture_scenario_meets_its_expectation"
+      ],
+      "scenarios": [
+        "automated-activity"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T14",
+      "category": "incomplete-observation",
+      "threat": "A mail scanner or preview bot fetching the challenge link",
+      "failure": "The fetch is counted as the principal's reply",
+      "mitigation": "Rejected: a link fetch carries no code",
+      "cs": {
+        "threat": "Skener pošty nebo robot náhledů, který otevře odkaz výzvy",
+        "failure": "Otevření odkazu se započítá jako odpověď principála",
+        "mitigation": "Odmítnuto: otevření odkazu nenese žádný kód"
+      },
+      "rules": [
+        "evidence.rejected.automated_link_fetch"
+      ],
+      "invariants": [
+        {
+          "id": "INV-002",
+          "title": "A missed check-in never yields a death assertion",
+          "cs": {
+            "title": "Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+          },
+          "theorem": "GrandFinale.inv002_missed_checkin_never_asserts_death",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "every_fixture_scenario_meets_its_expectation"
+      ],
+      "scenarios": [
+        "automated-activity"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T15",
+      "category": "incomplete-observation",
+      "threat": "A friend who changes their answer",
+      "failure": "The quorum counts the same friend for both outcomes",
+      "mitigation": "The friend counts as an abstention and is flagged; the quorum becomes unknown",
+      "cs": {
+        "threat": "Přítel, který změní odpověď",
+        "failure": "Kvórum započítá téhož přítele pro oba výsledky",
+        "mitigation": "Přítel se počítá jako zdržení se a je označen; kvórum je nerozhodnutelné"
+      },
+      "rules": [
+        "attestation.conflicting",
+        "quorum.conflict"
+      ],
+      "invariants": [
+        {
+          "id": "INV-007",
+          "title": "Friend attestation is not node agreement",
+          "cs": {
+            "title": "Potvrzení přátel není shoda uzlů"
+          },
+          "theorem": "GrandFinale.inv007_attestation_is_not_agreement",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-012",
+          "title": "Insufficient evidence never authorizes an irreversible effect",
+          "cs": {
+            "title": "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+          },
+          "theorem": "GrandFinale.inv012_insufficient_evidence_never_authorizes",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "every_fixture_scenario_meets_its_expectation"
+      ],
+      "scenarios": [
+        "conflicting-attestations"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T16",
+      "category": "early-disclosure",
+      "threat": "A missed check-in read as a death",
+      "failure": "Material is released while the principal lives",
+      "mitigation": "A missed check-in never yields a death assertion; release needs the plan's whole path",
+      "cs": {
+        "threat": "Zmeškané potvrzení vyložené jako smrt",
+        "failure": "Materiál se uvolní, zatímco principál žije",
+        "mitigation": "Zmeškané potvrzení nikdy nevede k tvrzení o smrti; uvolnění vyžaduje celou cestu plánu"
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-002",
+          "title": "A missed check-in never yields a death assertion",
+          "cs": {
+            "title": "Zmeškané potvrzení nikdy nevede k tvrzení o smrti"
+          },
+          "theorem": "GrandFinale.inv002_missed_checkin_never_asserts_death",
+          "status": "simulated",
+          "gap": null
+        },
+        {
+          "id": "INV-012",
+          "title": "Insufficient evidence never authorizes an irreversible effect",
+          "cs": {
+            "title": "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+          },
+          "theorem": "GrandFinale.inv012_insufficient_evidence_never_authorizes",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "no_release_without_the_full_path"
+      ],
+      "scenarios": [
+        "timely-confirmation",
+        "automated-activity"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T17",
+      "category": "early-disclosure",
+      "threat": "A stand-down that arrives during the hold",
+      "failure": "A release runs although the principal cancelled it in time",
+      "mitigation": "A signed stand-down before the end of the hold wins, inclusive of a tie",
+      "cs": {
+        "threat": "Odvolání, které dorazí během ochranné lhůty",
+        "failure": "Uvolnění proběhne, ačkoli je principál včas odvolal",
+        "mitigation": "Podepsané odvolání přijaté před koncem ochranné lhůty vyhrává, i při shodném čase"
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-011",
+          "title": "Cancel before the end of the hold wins (inclusive tie)",
+          "cs": {
+            "title": "Odvolání před koncem ochranné lhůty vyhrává (shodný čas včetně)"
+          },
+          "theorem": "GrandFinale.inv011_cancel_before_hold_end_wins",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "cancellation_versus_decision_ordering"
+      ],
+      "scenarios": [
+        "cancel-during-hold",
+        "late-confirmation"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T18",
+      "category": "early-disclosure",
+      "threat": "An unsafe plan graph or noise in the log",
+      "failure": "A path reaches an effect without the authorization the plan requires",
+      "mitigation": "Static invariant S1 refuses the graph; runtime invariant R1 catches it again",
+      "cs": {
+        "threat": "Nebezpečný graf plánu nebo šum v záznamu",
+        "failure": "Cesta dojde k účinku bez povolení, které plán vyžaduje",
+        "mitigation": "Statický invariant S1 graf odmítne; běhový invariant R1 ho zachytí znovu"
+      },
+      "rules": [
+        "unsafe_path",
+        "invariant.r1"
+      ],
+      "invariants": [
+        {
+          "id": "INV-001",
+          "title": "No effect without authorization (runtime invariant R1)",
+          "cs": {
+            "title": "Žádný účinek bez povolení (běhový invariant R1)"
+          },
+          "theorem": "GrandFinale.inv001_no_effect_without_authorization",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "static_invariant_s1_refuses_unsafe_graphs",
+        "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
+        "no_release_without_the_full_path"
+      ],
+      "scenarios": [
+        "silent-release"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T19",
+      "category": "early-disclosure",
+      "threat": "A malicious or buggy policy",
+      "failure": "A policy authorizes a release the evidence does not support",
+      "mitigation": "No host function, bounded operations and sizes, answers checked against bounds; a failure is unknown",
+      "cs": {
+        "threat": "Zlovolná nebo chybná politika",
+        "failure": "Politika povolí uvolnění, které důkazy nepodporují",
+        "mitigation": "Žádná hostitelská funkce, omezené operace a velikosti, odpovědi kontrolované proti mezím; selhání je nerozhodnutelné"
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-012",
+          "title": "Insufficient evidence never authorizes an irreversible effect",
+          "cs": {
+            "title": "Nedostatečné důkazy nikdy nepovolí nevratný účinek"
+          },
+          "theorem": "GrandFinale.inv012_insufficient_evidence_never_authorizes",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [
+        "policies_only_propose_and_the_host_enforces_bounds"
+      ],
+      "scenarios": [
+        "cautious-policy"
+      ],
+      "status": "simulated",
+      "operational": true,
+      "gap": null
+    },
+    {
+      "id": "T20",
+      "category": "plaintext-exposure",
+      "threat": "An operator who holds plaintext and a credential that can publish",
+      "failure": "The operator skips every quorum and agreement check and publishes",
+      "mitigation": "Proposed: threshold custody, so no single operator holds plaintext; today the logical quorum is advisory against the operator (ADR 0009)",
+      "cs": {
+        "threat": "Provozovatel, který drží otevřený text a oprávnění publikovat",
+        "failure": "Provozovatel přeskočí každou kontrolu kvóra a shody a zveřejní",
+        "mitigation": "Navrženo: prahová úschova, aby otevřený text nedržel žádný jednotlivý provozovatel; dnes je logické kvórum proti provozovateli jen poradní (ADR 0009)",
+        "gap": "Prahová úschova není postavená; každá kontrola běží v softwaru, který provozovatel spouští."
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-001",
+          "title": "No effect without authorization (runtime invariant R1)",
+          "cs": {
+            "title": "Žádný účinek bez povolení (běhový invariant R1)"
+          },
+          "theorem": "GrandFinale.inv001_no_effect_without_authorization",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "proposed",
+      "operational": false,
+      "gap": "Threshold custody is not built; every check runs inside software an operator runs."
+    },
+    {
+      "id": "T21",
+      "category": "plaintext-exposure",
+      "threat": "A secret released through a public connector",
+      "failure": "Classified material is published without a declassification",
+      "mitigation": "The validator refuses a real or unknown document; classification and declassification are a modelled extension",
+      "cs": {
+        "threat": "Tajemství uvolněné přes veřejný konektor",
+        "failure": "Utajovaný materiál se zveřejní bez odtajnění",
+        "mitigation": "Validátor odmítne skutečný nebo neznámý dokument; utajení a odtajnění jsou modelované rozšíření",
+        "gap": "validate.rs odmítne skutečný dokument, ale žádný test v Rustu ani scénář ho nepodá; engine nemá utajení ani odtajnění."
+      },
+      "rules": [
+        "real_document"
+      ],
+      "invariants": [
+        {
+          "id": "INV-015",
+          "title": "A secret is never released through a public connector without declassification",
+          "cs": {
+            "title": "Tajemství se nikdy neuvolní přes veřejný konektor bez odtajnění",
+            "gap": "Modelované rozšíření: engine nemá utajení, okruh konektoru ani odtajnění (Extensions.lean). Ani jeho část v enginu, odmítnutí skutečného dokumentu ve validate.rs (real_document, unknown_document), nemá test v Rustu ani scénář."
+          },
+          "theorem": "GrandFinale.inv015_secret_needs_declassification",
+          "status": "documented",
+          "gap": "Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Its engine half, validate.rs refusing a real document (real_document, unknown_document), has no Rust test or scenario either."
+        }
+      ],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "documented",
+      "operational": false,
+      "gap": "validate.rs refuses a real document, but no Rust test or scenario feeds one; the engine has no classification or declassification."
+    },
+    {
+      "id": "T22",
+      "category": "plaintext-exposure",
+      "threat": "A release to an undeclared recipient",
+      "failure": "Material reaches someone the plan never named",
+      "mitigation": "The validator refuses an undeclared recipient",
+      "cs": {
+        "threat": "Uvolnění neohlášenému příjemci",
+        "failure": "Materiál se dostane k někomu, koho plán nikdy nejmenoval",
+        "mitigation": "Validátor odmítne neohlášeného příjemce",
+        "gap": "Žádný test v Rustu ani scénář nepodá neohlášeného příjemce."
+      },
+      "rules": [
+        "unknown_recipient"
+      ],
+      "invariants": [
+        {
+          "id": "INV-009",
+          "title": "Recipient authorization",
+          "cs": {
+            "title": "Povolení příjemce",
+            "gap": "validate.rs odmítne neohlášeného příjemce (unknown_recipient), ale žádný test v Rustu ani scénář ho nepodá; scénáře uvolňují jen ohlášeným příjemcům."
+          },
+          "theorem": "GrandFinale.inv009_recipient_authorization",
+          "status": "documented",
+          "gap": "validate.rs refuses an undeclared recipient (unknown_recipient), but no Rust test or scenario feeds one; the scenarios only release to declared recipients."
+        }
+      ],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "documented",
+      "operational": false,
+      "gap": "No Rust test or scenario feeds an undeclared recipient."
+    },
+    {
+      "id": "T23",
+      "category": "plaintext-exposure",
+      "threat": "A private delivery that becomes public",
+      "failure": "Material meant for one recipient reaches a public audience",
+      "mitigation": "Proposed: delivery audiences and grants, modelled in Lean only",
+      "cs": {
+        "threat": "Soukromé doručení, které se stane veřejným",
+        "failure": "Materiál určený jednomu příjemci se dostane k veřejnosti",
+        "mitigation": "Navrženo: okruhy doručení a oprávnění, zatím jen modelované v Leanu",
+        "gap": "Engine nemá okruh doručení; Audience, Grant a permits existují jen v Extensions.lean."
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-010",
+          "title": "Private-delivery authorization never implies public",
+          "cs": {
+            "title": "Povolení soukromého doručení nikdy neznamená veřejné",
+            "gap": "Modelované rozšíření: engine nemá okruh doručení; Audience, Grant a permits existují jen v Extensions.lean."
+          },
+          "theorem": "GrandFinale.inv010_private_never_implies_public",
+          "status": "documented",
+          "gap": "Modelled extension: the engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean."
+        }
+      ],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "proposed",
+      "operational": false,
+      "gap": "The engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean."
+    },
+    {
+      "id": "T24",
+      "category": "malicious-coordinator",
+      "threat": "Byzantine coordinators",
+      "failure": "Colluding coordinators acknowledge evidence that was never received",
+      "mitigation": "Agreement needs a threshold above half; the validator warns at half or less",
+      "cs": {
+        "threat": "Byzantští koordinátoři",
+        "failure": "Spolčení koordinátoři potvrdí důkazy, které nikdy nepřišly",
+        "mitigation": "Shoda vyžaduje práh nad polovinou; validátor varuje při polovině a méně",
+        "gap": "Omezeno jen prahem; žádný test ani scénář nespouští koordinátora, který lže."
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-007",
+          "title": "Friend attestation is not node agreement",
+          "cs": {
+            "title": "Potvrzení přátel není shoda uzlů"
+          },
+          "theorem": "GrandFinale.inv007_attestation_is_not_agreement",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "documented",
+      "operational": false,
+      "gap": "Bounded only by the threshold; no test or scenario runs a coordinator that lies."
+    },
+    {
+      "id": "T25",
+      "category": "malicious-coordinator",
+      "threat": "The operator of every coordinator",
+      "failure": "One party running all nodes satisfies any agreement it wants",
+      "mitigation": "Proposed: independent operators and threshold custody (ADR 0009)",
+      "cs": {
+        "threat": "Provozovatel všech koordinátorů",
+        "failure": "Jeden subjekt, který provozuje všechny uzly, splní jakoukoli shodu, kterou chce",
+        "mitigation": "Navrženo: nezávislí provozovatelé a prahová úschova (ADR 0009)",
+        "gap": "Každý uzel běží v softwaru, který může spouštět jediný provozovatel; shoda je proti němu jen poradní."
+      },
+      "rules": [],
+      "invariants": [
+        {
+          "id": "INV-007",
+          "title": "Friend attestation is not node agreement",
+          "cs": {
+            "title": "Potvrzení přátel není shoda uzlů"
+          },
+          "theorem": "GrandFinale.inv007_attestation_is_not_agreement",
+          "status": "simulated",
+          "gap": null
+        }
+      ],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "proposed",
+      "operational": false,
+      "gap": "Every node runs software one operator can run; the agreement is advisory against that operator."
+    },
+    {
+      "id": "T26",
+      "category": "metadata-leakage",
+      "threat": "Challenge timing, escalation and public coordination",
+      "failure": "Patterns reveal that a plan exists, how often it checks and when it escalates; a chain carrier makes response timing public",
+      "mitigation": "Proposed: confidentiality by default, never disclosure as the first step (ADR 0008, rule project.publication-safety); no timing defence is built",
+      "cs": {
+        "threat": "Načasování výzev, eskalace a veřejná koordinace",
+        "failure": "Vzorce prozradí, že plán existuje, jak často kontroluje a kdy eskaluje; kanál na řetězci zveřejní načasování odpovědí",
+        "mitigation": "Navrženo: důvěrnost jako výchozí stav, zveřejnění nikdy jako první krok (ADR 0008, pravidlo project.publication-safety); žádná obrana proti načasování postavená není",
+        "gap": "Metadata nepokrývá žádný invariant, kód ani test; únik je popsaný, ne zodpovězený."
+      },
+      "rules": [],
+      "invariants": [],
+      "rust_tests": [],
+      "scenarios": [],
+      "status": "proposed",
+      "operational": false,
+      "gap": "No invariant, code or test covers metadata; the leak is stated, not answered."
+    }
+  ]
+}

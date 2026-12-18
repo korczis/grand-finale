@@ -13,7 +13,7 @@ id = "rehearse-then-review"
 kind = "academy-lesson"
 lang = "en"
 minutes = 6
-og_alt = "Rehearse your plan before you trust it"
+og_alt = "Rehearse your plan before you trust it – A Grand Finale card illustrating the made-up people the page is for: Test normal confirmation, forgery, outages, late replies and your own expectations…"
 og_image = "social/en/lesson-rehearse-then-review.png"
 path = "en/academy/rehearse-and-review/"
 prompt = "One scenario passed. Does that establish that production channels and encrypted delivery are secure?"
@@ -89,7 +89,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.lessons]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"

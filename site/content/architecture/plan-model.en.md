@@ -14,7 +14,7 @@ graph_src = "gen/graph/journalist.en.json"
 id = "plan-model"
 kind = "architecture"
 lang = "en"
-og_alt = "What you declare, what is inferred and what the runtime enforces"
+og_alt = "What you declare, what is inferred and what the runtime enforces – A Grand Finale card illustrating the made-up people the page is for: One versioned plan model: declared intent, inferred…"
 og_image = "social/en/architecture-plan-model.png"
 path = "en/architecture/plan-model/"
 question = "Who decides: the form, the graph or the runtime?"
@@ -26,6 +26,66 @@ title_tag = "What you declare, what is inferred and what the runtime enforces"
 id = "0006"
 path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
+
+[[extra.arch_features]]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+id = "separate-effect-conditions"
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+title = "Separate conditions per effect"
+
+[[extra.arch_features]]
+description = "A bundle encrypted to one recipient and a key released only by threshold agreement: a design that addresses why one operator with plaintext bypasses a logical quorum."
+id = "encrypted-bundle"
+path = "en/features/encrypted-bundle/"
+status = "proposed"
+title = "Encrypted bundle handover"
+
+[[extra.arch_features]]
+description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
+id = "visual-editor"
+path = "en/features/visual-editor/"
+status = "implemented"
+title = "Plan editor"
+
+[[extra.arch_more]]
+description = "Rust, Rhai and WASM: what runs where, and why"
+path = "en/architecture/rust-rhai-wasm/"
+title = "Why does the same plan give the same decision in the CLI and the browser?"
+
+[[extra.arch_more]]
+description = "Distributed coordination: what is simulated and what is a design"
+path = "en/architecture/distributed-coordination/"
+title = "What if the nodes disagree?"
+
+[[extra.arch_more]]
+description = "Threat model and privacy"
+path = "en/architecture/threat-model/"
+title = "What does Grand Finale protect against, and what not?"
+
+[[extra.arch_more]]
+description = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
+path = "en/architecture/majordomus-prismatic-algoglyph/"
+title = "What from the ecosystem does Grand Finale actually use?"
+
+[[extra.arch_more]]
+description = "Self-hosted check-in and escalation workflows"
+path = "en/architecture/self-hosted-check-ins/"
+title = "How do I run it myself?"
+
+[[extra.arch_rules]]
+description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
+id = "safe-path-to-action"
+path = "en/rules/safe-path-to-an-effect/"
+status = "implemented"
+title = "A safe path to an effect"
+
+[[extra.arch_rules]]
+description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."
+id = "authorized-revision"
+path = "en/rules/authorized-revision/"
+status = "implemented"
+title = "Only an authorized plan revision runs"
 
 [[extra.crumbs]]
 label = "Home"

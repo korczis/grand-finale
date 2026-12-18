@@ -165,13 +165,16 @@
       "outcomes": [
         "confirmed",
         "elapsed",
-        "unknown"
+        "unknown",
+        "sos"
       ],
       "source": "fixtures/plans/journalist.plan.json#/nodes/2",
       "status": "implemented",
       "sub": "7 days to answer",
       "terminal": false,
-      "unwired": []
+      "unwired": [
+        "sos"
+      ]
     },
     {
       "id": "policy",

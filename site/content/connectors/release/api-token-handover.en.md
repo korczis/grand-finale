@@ -17,7 +17,7 @@ id = "api-token-handover"
 idempotent = false
 kind = "connector"
 lang = "en"
-og_alt = "API access for your successor: a new token, not yours"
+og_alt = "API access for your successor: a new token, not yours – A Grand Finale card illustrating the made-up people the page is for: Your successor gets a scoped API token of their own, not yours. Where a…"
 og_image = "social/en/connector-api-token-handover.png"
 path = "en/connectors/release/api-token-handover/"
 reversibility = "revocable"
@@ -56,6 +56,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/secrets/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/revocable/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/controlled-access/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -246,7 +270,7 @@ id = "q2"
 q = "What if the service has no team accounts?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

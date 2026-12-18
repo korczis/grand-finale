@@ -1,0 +1,26 @@
+id: I0160
+milestone: M015
+title: "Baseline, derivation map and seam map (S00-S03)"
+slug: derivation-and-seam-maps
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "PROGRESS.md at the root with the baseline of every gate; docs/wiki/Derivation-Map.md listing every table, list, count, page, badge and status a reader sees with its source, generator and drift check (hand-written ones marked as candidates); its seam section saying where engine, browser, fixtures, Lean, registry, pages and the terminal recording meet and which test proves they agree."
+why: "Steps S00-S03 of the owner's plan of 2026-12-18 (knowledge next-clean-push-2026-12-18); every later derivation and integration step starts from these maps."
+scope:
+  - "PROGRESS.md"
+  - "README.md"
+  - "docs/wiki/"
+  - ".ai/repo/"
+depends_on: []
+acceptance_criteria:
+  - "PROGRESS.md holds the baseline table: every gate the plan's S00 names, with its exit code on the trunk commit it was run on"
+  - "Derivation-Map.md lists at least the README tables, the threat-model table, the roadmap work-in-flight table, the node-kind table, the rule-id list and the validator issue codes"
+  - "Every seam the plan's S02 names has a row saying which test proves both sides agree, or that none does"
+validation:
+  - "node scripts/readme-index.mjs --check"
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

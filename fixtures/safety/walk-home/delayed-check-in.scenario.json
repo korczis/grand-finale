@@ -1,0 +1,146 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "delayed-check-in",
+  "title": "Delayed check-in",
+  "summary": "Ema confirms at 15:47, after the reminder and before the 15:50 escalation. Only she was reminded; nobody else hears anything.",
+  "session": "walk-home-2027-03-01",
+  "steps": [
+    {
+      "at": "15:00",
+      "act": {
+        "fix": {
+          "lat_e7": 1200000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:05",
+      "act": {
+        "fix": {
+          "lat_e7": 1175000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:10",
+      "act": {
+        "fix": {
+          "lat_e7": 1150000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:15",
+      "act": {
+        "fix": {
+          "lat_e7": 1125000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:20",
+      "act": {
+        "fix": {
+          "lat_e7": 1100000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:25",
+      "act": {
+        "fix": {
+          "lat_e7": 1075000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:30",
+      "act": {
+        "fix": {
+          "lat_e7": 1050000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:33",
+      "act": {
+        "fix": {
+          "lat_e7": 1020000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:36",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:37",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:38",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:43",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:47",
+      "act": "completion"
+    }
+  ],
+  "now": "16:00",
+  "expect": {
+    "phase": "resolved",
+    "alerts": {
+      "reminder": 1
+    },
+    "rules": [
+      "completion.accepted"
+    ],
+    "absent_rules": [
+      "deadline.escalation"
+    ]
+  }
+}

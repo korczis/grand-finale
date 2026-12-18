@@ -12,7 +12,7 @@ engine_rules = ["rhai."]
 id = "policy-proposes-host-enforces"
 kind = "rule"
 lang = "en"
-og_alt = "The policy proposes, the host enforces"
+og_alt = "The policy proposes, the host enforces – A Grand Finale card illustrating the made-up people the page is for: A Rhai policy picks a route and the friends' window and may raise a threshold. No clock…"
 og_image = "social/en/rule-policy-proposes-host-enforces.png"
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
@@ -31,7 +31,7 @@ path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -70,7 +70,7 @@ n = 5
 offset = "+7d"
 
 [[extra.applied]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -273,6 +273,10 @@ id = "rhai-policies"
 path = "en/features/rhai-policies/"
 status = "implemented"
 title = "Your own plan rules"
+
+[[extra.questions]]
+path = "en/faq/#operator"
+title = "Can the operator bypass the rules?"
 
 [extra.source]
 path = "crates/gf-engine/src/policy.rs"

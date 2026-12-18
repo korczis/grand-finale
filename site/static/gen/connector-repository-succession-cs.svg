@@ -14,8 +14,8 @@
 <path d="M588.8 95 h18.0" stroke="#64748b" stroke-width="2"/><path d="M602.8 89 l7 6 l-7 6" fill="none" stroke="#64748b" stroke-width="2"/>
 <rect x="612.8" y="50" width="169.6" height="90" rx="12" fill="#047857" stroke="#047857" stroke-width="2"/>
 <text x="697.6" y="38" font-size="13" fill="#64748b" text-anchor="middle">4</text>
-<text x="697.6" y="91.0" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Žádost u forge a</text>
-<text x="697.6" y="109.0" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">přijetí</text>
+<text x="697.6" y="91.0" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Žádost u forge</text>
+<text x="697.6" y="109.0" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">a přijetí</text>
 <path d="M786.4 95 h18.0" stroke="#64748b" stroke-width="2"/><path d="M800.4 89 l7 6 l-7 6" fill="none" stroke="#64748b" stroke-width="2"/>
 <rect x="810.4" y="50" width="169.6" height="90" rx="12" fill="#ffffff" stroke="#047857" stroke-width="2"/>
 <text x="895.2" y="38" font-size="13" fill="#64748b" text-anchor="middle">5</text>

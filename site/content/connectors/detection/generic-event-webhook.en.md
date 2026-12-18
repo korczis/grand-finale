@@ -16,7 +16,7 @@ group_label = "Technical observation"
 id = "event-webhook"
 kind = "connector"
 lang = "en"
-og_alt = "An event webhook: what happens around you, not proof it is you"
+og_alt = "An event webhook: what happens around you, not proof it is you – A Grand Finale card illustrating the made-up people the page is for: Your systems can send the plan events: a login, a backup, a home…"
 og_image = "social/en/connector-event-webhook.png"
 path = "en/connectors/detection/generic-event-webhook/"
 role = "transport"
@@ -51,6 +51,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/observation/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/transport/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/medium/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/proposed/"
 
 [[extra.other_family]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."

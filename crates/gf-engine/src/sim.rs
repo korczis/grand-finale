@@ -95,6 +95,11 @@ pub enum Act {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         tamper: Option<String>,
     },
+    /// The principal's signed SOS for this cycle.
+    Sos {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tamper: Option<String>,
+    },
     /// Garbage on an input channel.
     Malformed { reason: String },
 }
@@ -538,6 +543,19 @@ fn materialize(
             };
             let st = cancel_statement(digest, e.cycle);
             Evidence::Cancel {
+                cycle: e.cycle,
+                signature: sign_statement(&test_signing_key(&signer), &st),
+            }
+        }
+        Act::Sos { tamper } => {
+            let (signer, cycle) = match tamper.as_deref() {
+                None => (principal.clone(), e.cycle),
+                Some("wrong_key") => ("key.attacker".to_string(), e.cycle),
+                Some("wrong_cycle") => (principal.clone(), e.cycle + 1),
+                Some(t) => return Err(Missing::Invalid(format!("unknown tamper '{t}'"))),
+            };
+            let st = sos_statement(digest, cycle);
+            Evidence::Sos {
                 cycle: e.cycle,
                 signature: sign_statement(&test_signing_key(&signer), &st),
             }

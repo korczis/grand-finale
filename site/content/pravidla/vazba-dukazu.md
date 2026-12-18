@@ -12,9 +12,10 @@ engine_rules = ["evidence.rejected.wrong_nonce", "evidence.rejected.wrong_cycle"
 id = "evidence-binding"
 kind = "rule"
 lang = "cs"
-og_alt = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+og_alt = "Důkaz je vázaný na plán, cyklus, účel a výzvu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho…"
 og_image = "social/cs/rule-evidence-binding.png"
 path = "pravidla/vazba-dukazu/"
+questions = []
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Důkaz je vázaný na plán, cyklus, účel a výzvu · Grand Finale"
@@ -110,7 +111,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Jakákoli odpověď, potvrzení přítele, potvrzení uzlu nebo odvolání."
+text = "Jakákoli odpověď, potvrzení přítele, potvrzení serveru nebo odvolání."
 
 [[extra.table]]
 key = "conditions"

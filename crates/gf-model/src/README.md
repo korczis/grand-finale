@@ -11,6 +11,10 @@ Grand Finale contracts.
 
 **Path:** [Grand Finale](../../../README.md) / [crates](../../README.md) / [gf-model](../README.md) / src
 
+| Folder | What it holds |
+|---|---|
+| [safety/](safety/README.md) | Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence, decided in Rust only. |
+
 | File | What it is |
 |---|---|
 | [canonical.rs](canonical.rs) | GF-CJ1, the canonical JSON profile every digest and signature is computed over. |
