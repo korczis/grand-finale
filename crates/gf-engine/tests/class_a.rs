@@ -158,6 +158,44 @@ fn an_early_sos_does_not_swallow_the_same_one_in_time() {
     assert!(t.events.iter().all(|e| e.rule != "evidence.duplicate"));
 }
 
+/// A refused SOS delivered again is one refusal: a policy that reads how many entries a window
+/// refused must not be steered by the same message arriving twice.
+#[test]
+fn a_refused_sos_counts_once_however_often_it_arrives() {
+    let p = with_sos();
+    let mut events = healthy_week();
+    events.push(json!({"cycle": 0, "after": "2d", "do": "sos"}));
+    let r = scenario(&p, "5d", events, json!({"state": "effected"}));
+    let now = gf_model::time::parse_instant(&r.trace.now).unwrap();
+    let at = r
+        .log
+        .iter()
+        .position(|e| matches!(e.evidence, Evidence::Sos { .. }))
+        .unwrap();
+    for copies in 1..=5 {
+        let mut log = r.log.clone();
+        // The signature no longer matches the cycle it names.
+        if let Evidence::Sos { cycle, .. } = &mut log[at].evidence {
+            *cycle = 7;
+        }
+        let forged = log[at].clone();
+        for _ in 1..copies {
+            log.insert(at, forged.clone());
+        }
+        for (i, e) in log.iter_mut().enumerate() {
+            e.seq = i as u64;
+        }
+        let t = gf_engine::eval::evaluate(&p, &log, now);
+        let seen = |kind: &str, rule: &str| {
+            let hit = |e: &&gf_engine::eval::Event| e.kind == kind && e.rule == rule;
+            t.events.iter().filter(hit).count()
+        };
+        assert_eq!(seen("rejected", "evidence.rejected.wrong_cycle"), 1);
+        assert_eq!(seen("ignored", "evidence.duplicate"), copies - 1);
+        assert_eq!(seen("accepted", "sos.verified"), 0);
+    }
+}
+
 #[test]
 fn a_missed_check_in_raises_only_a_lost_contact_notice() {
     let r = scenario(
