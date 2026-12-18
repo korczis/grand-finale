@@ -12,8 +12,8 @@
     {%- if m.gap %}<p class="pb-1 text-sm text-body-subtle" data-gap>{{ m.gap }}</p>{% endif %}
     <a href="#s{{ m.first }}" @click.prevent="{% if t_play %}pause(); go({{ m.first }}){% else %}show('flow', () => go({{ m.first }})){% endif %}" class="group flex min-h-11 items-start gap-3 rounded-base py-1 focus-visible:outline-2 focus-visible:outline-brand">
       <span class="absolute -start-[7px] mt-1.5 size-3.5 rounded-full border-2 border-buffer{% if m.refused %} bg-warning{% else %} bg-neutral-quaternary{% endif %}" :class="step >= {{ m.first }} && '!bg-brand'{% if t_play %} + (step >= {{ m.first }} && step <= {{ m.last }} ? ' ring-4 ring-brand-medium' : ''){% endif %}" aria-hidden="true"></span>
-      <span class="min-w-0 flex-1"><strong class="block text-base font-semibold text-heading group-hover:text-fg-brand">{{ m.name }}</strong>
-        <span class="block text-sm text-body"><time datetime="{{ m.at }}">{{ m.date }}</time> · <span class="font-mono">{{ m.offset }}</span>{% if m.refused %} · {{ trans(key="moment_refused", lang=lang) }}{% endif %}</span></span>
+      <span class="min-w-0 flex-1"><strong class="block text-base leading-tight font-semibold text-heading group-hover:text-fg-brand">{{ m.name }}</strong>
+        <span class="block text-sm leading-snug text-body"><time datetime="{{ m.at }}">{{ m.date }}</time> · <span class="font-mono">{{ m.offset }}</span>{% if m.refused %} · {{ trans(key="moment_refused", lang=lang) }}{% endif %}</span></span>
     </a>
     <div data-moment-body{% if not t_play or loop.first %} data-open{% endif %}{% if t_play %} :data-open="step >= {{ m.first }} && step <= {{ m.last }}"{% endif %}>
       {%- if m.intervene %}<p class="mt-1 text-sm text-body" data-who><span class="text-body-subtle">{{ trans(key="sim_intervene", lang=lang) }}:</span> {{ m.intervene }}</p>{% endif %}
