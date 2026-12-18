@@ -88,8 +88,39 @@ state_label = "Pozastaveno"
 title = "Nedosažená shoda serverů vede na pauzu"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
 
 [extra.prev]
 path = "simulace/predani-duverneho-balicku/"
@@ -541,7 +572,7 @@ path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [extra.use_case]
-description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto počká, až se dva ze tří shodnou."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"

@@ -169,8 +169,39 @@ status = "implemented"
 title = "Ověření důkazů"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
 nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."

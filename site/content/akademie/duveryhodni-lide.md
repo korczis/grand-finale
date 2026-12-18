@@ -9,6 +9,7 @@ weight = 4
 alt = "en/academy/trusted-people/"
 alt_lang = "en"
 answer = "Ne. Shoda serverů řeší koordinaci. Svědectví přítele je samostatný důkaz od oprávněné osoby."
+graphs = ["gen/graph/journalist.cs.json"]
 id = "trusted-people"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +33,96 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář bez signálu: výpadek není mlčení"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/journalist.cs.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.cs.json"
+title = "Přítel tě zastihne"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "policy:escalate"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a"
+n = 7
+node = "friends"
+node_kind = "attestation"
+node_name = "Dotaz na přátele"
+offset = "+8d"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.story]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.cases.use_case]
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+id = "friend-confirmation"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
+id = "no-agreement"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/no-agreement.cs.json"
+title = "Odpoví příliš málo serverů"
+
+[extra.cases.decided]
+at = "2027-01-16T09:00:00Z"
+cycle = 0
+detail = "round 1 failed: 1/2 acknowledgments by the deadline"
+edge = "quorum:met"
+engine_rule = "coordination.round_failed"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Kolo bez shody"
+n = 18
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+12d"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[extra.cases.story]
+path = "simulace/nedosazena-shoda-uzlu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[extra.cases.use_case]
+description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
+id = "no-node-agreement"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.connectors]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
@@ -129,20 +220,6 @@ id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
 title = "Shoda serverů na stejném stavu"
-
-[[extra.use_cases]]
-description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
-id = "friend-confirmation"
-path = "scenare/potvrzeni-pritelem/"
-sim = "simulace/potvrzeni-pritelem/"
-title = "Potvrzení přítelem uzavře cyklus"
-
-[[extra.use_cases]]
-description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
-id = "no-node-agreement"
-path = "scenare/nedosazena-shoda-uzlu/"
-sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda serverů vede na pauzu"
 +++
 ## Souhlas s rolí
 

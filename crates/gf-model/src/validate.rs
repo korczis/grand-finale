@@ -420,8 +420,13 @@ pub fn validate(plan: &Plan) -> Report {
                 min_healthy_channels,
             } => {
                 span(duration, p("duration"), HOUR, 90 * DAY, &mut errors);
+                // Confirmations are counted per channel, so more than the challenge uses could
+                // never be given and every cycle would end in silence.
+                let mut most = 3;
                 match plan.node(challenge).map(|c| &c.spec) {
                     Some(NodeSpec::Challenge { channels, .. }) => {
+                        let distinct: BTreeSet<&String> = channels.iter().collect();
+                        most = distinct.len().clamp(1, 3);
                         if *min_healthy_channels == 0
                             || *min_healthy_channels as usize > channels.len()
                         {
@@ -438,11 +443,11 @@ pub fn validate(plan: &Plan) -> Report {
                         format!("'{challenge}' is not a challenge node"),
                     )),
                 }
-                if *required_confirmations == 0 || *required_confirmations > 3 {
+                if *required_confirmations == 0 || *required_confirmations as usize > most {
                     errors.push(issue(
                         "bad_confirmations",
                         p("required_confirmations"),
-                        "1..=3",
+                        format!("1..={most}"),
                     ));
                 }
             }

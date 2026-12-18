@@ -10,7 +10,7 @@ alt = "en/for/maintainers-and-founders/"
 alt_lang = "en"
 at_risk = false
 decision = "Rozhoduje konec ochranné lhůty 72 hodin. Do té chvíle Marek vše zastaví svým podpisem: odvoláním, nebo platnou odpovědí, i když přijde pozdě."
-helps = "Ty určíš, kdo a kdy. Nástupce jmenuješ předem. Předání pak stojí na důkazech: ověřené ticho, podpis dvou ze tří strážců, shoda serverů a ochranná lhůta. Samotné ticho nic nedokazuje. Případ xz-utils (2024) ukázal, že převzít správu projektu je samo o sobě cesta útoku. Proto o něm nerozhoduje jeden hlas."
+helps = "Ty určíš, kdo a kdy. Nástupce jmenuješ předem. Předání pak stojí na důkazech: ověřené ticho, podpis dvou ze tří strážců, shoda serverů a ochranná lhůta. Samotné ticho nic nedokazuje. Převzetí projektu může být samo cestou útoku, proto ho jeden hlas nespustí. Zastavit ho ale jeden hlas může: stačí, aby jeden strážce potvrdil, že s Markem mluvil."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak větev repozitáře, která po předem dohodnuté cestě přejde k jedinému jmenovanému nástupci."
@@ -21,7 +21,7 @@ og_alt = "Projekt, který nezůstane bez správce – Karta Grand Finale s ilust
 og_image = "social/cs/audience-maintainers-founders.png"
 path = "pro-koho/spravci-a-zakladatele/"
 portrait = "gen/persona-successor.svg"
-steps = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když neodpoví a cesty k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
+steps = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když do 7 dnů neodpoví a aspoň dvě ze tří cest k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity. Na odpověď mají 3 dny.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
 title_tag = "Projekt, který nezůstane bez správce · Grand Finale"
 views = ["story", "a4"]
 
@@ -179,7 +179,7 @@ text = "Cyklus se uzavře a nic se nepředá."
 [[extra.consequences]]
 key = "unknown"
 label = "Při neznámém stavu"
-text = "Když nejde ověřit, že cesty k Markovi fungovaly, je stav neznámý: plán se pozastaví a čeká na člověka."
+text = "Když nejde ověřit, že aspoň dvě ze tří cest k Markovi fungovaly, je stav neznámý: plán se pozastaví a čeká na člověka."
 
 [[extra.consequences]]
 key = "effect"
@@ -287,7 +287,7 @@ then = "Cyklus se uzavře a nic se nepředá."
 when = "Po platném potvrzení"
 
 [[extra.sheet.else]]
-then = "Když nejde ověřit, že cesty k Markovi fungovaly, je stav neznámý: plán se pozastaví a čeká na člověka."
+then = "Když nejde ověřit, že aspoň dvě ze tří cest k Markovi fungovaly, je stav neznámý: plán se pozastaví a čeká na člověka."
 when = "Při neznámém stavu"
 
 [[extra.sheet.else]]
@@ -361,12 +361,12 @@ title = "O co jde"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Ty určíš, kdo a kdy. Nástupce jmenuješ předem. Předání pak stojí na důkazech: ověřené ticho, podpis dvou ze tří strážců, shoda serverů a ochranná lhůta. Samotné ticho nic nedokazuje. Případ xz-utils (2024) ukázal, že převzít správu projektu je samo o sobě cesta útoku. Proto o něm nerozhoduje jeden hlas."]
+text = ["Ty určíš, kdo a kdy. Nástupce jmenuješ předem. Předání pak stojí na důkazech: ověřené ticho, podpis dvou ze tří strážců, shoda serverů a ochranná lhůta. Samotné ticho nic nedokazuje. Převzetí projektu může být samo cestou útoku, proto ho jeden hlas nespustí. Zastavit ho ale jeden hlas může: stačí, aby jeden strážce potvrdil, že s Markem mluvil."]
 title = "Jak plán pomáhá"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když neodpoví a cesty k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
+text = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když do 7 dnů neodpoví a aspoň dvě ze tří cest k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity. Na odpověď mají 3 dny.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
 title = "Krok za krokem"
 
 [[extra.sheet.parts]]
@@ -390,6 +390,7 @@ perex = "Na Markově knihovně stojí desítky projektů a práva k ní má jen 
 sentence = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 
 [[extra.templates]]
+editor = "simulace/?template=maintainer-handover#editor"
 id = "maintainer-founder"
 persona = "Marek (vymyšlená postava) sám spravuje knihovnu, na které stojí jiné projekty. Jen on drží práva k forge, registru balíčků a nasazení. Nechce, aby projekt zůstal bez správce, ani aby ho převzal kdokoli jen proto, že Marek chvíli mlčí. Tohle NENÍ závěť. Tohle JE předem podepsaný postup: Marek určí, kdo projekt převezme a za jakých podmínek."
 status = "simulated"

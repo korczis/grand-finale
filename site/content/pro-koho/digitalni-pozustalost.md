@@ -664,6 +664,7 @@ perex = "Jana roky třídí rodinný archiv a ví, kdo ho má jednou dostat. Nec
 sentence = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
 
 [[extra.templates]]
+editor = "simulace/?template=family-archive-handover#editor"
 id = "family-legacy"
 persona = "Jana (vymyšlená postava) připravuje rodinný archiv pro bratra a osobní dopis pro dceru. Chce předem rozhodnout, kdo co dostane a co musí platit, než se cokoli pohne."
 status = "simulated"
@@ -740,7 +741,7 @@ node = "missed"
 text = "Cyklus se uzavře jako zmeškaný a plán to zkusí znovu v dalším cyklu."
 
 [extra.use_case]
-description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po hlasu dvou přátel, shodě serverů a ochranné lhůtě."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"

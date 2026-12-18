@@ -10,6 +10,7 @@ alt = "jak-to-funguje/"
 alt_lang = "cs"
 graph = "gen/plan.svg"
 graph_src = "gen/graph/journalist.en.json"
+graphs = ["gen/graph/journalist.en.json"]
 intro = "A plan is the graph of one cycle. The scheduler repeats it; the runtime evaluates it over a log of signed evidence and produces intents only, it never sends anything by itself."
 kind = "how"
 lang = "en"
@@ -24,6 +25,7 @@ title_tag = "How it works · Grand Finale"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
+graph = "gen/graph/journalist.en.json"
 id = "malformed-and-duplicates"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -57,6 +59,7 @@ title = "A deliberate confirmation closes the cycle"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
+graph = "gen/graph/journalist.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -92,6 +95,7 @@ title = "A friend's confirmation closes the cycle"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
+graph = "gen/graph/journalist.en.json"
 id = "friends-disagree"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -121,6 +125,7 @@ waiting = "Waiting for the next cycle or evidence"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
+graph = "gen/graph/journalist.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -160,6 +165,7 @@ title = "A regular check-in: you answer and nothing happens"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -199,6 +205,7 @@ title = "A late reply stops the cycle"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -238,6 +245,7 @@ title = "A confidential bundle and a stand-down in the hold"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -277,6 +285,7 @@ title = "Contact outage: unknown, not escalation"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
 id = "conflicting-attestations"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -310,6 +319,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -349,6 +359,7 @@ title = "Activity is not confirmation"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
 id = "forged-attestations"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -382,6 +393,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -421,6 +433,7 @@ title = "Missing node agreement leads to a pause"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -460,6 +473,7 @@ title = "Forged and replayed replies"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
+graph = "gen/graph/journalist.en.json"
 id = "silent-release"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/silent-release.en.json"
@@ -502,6 +516,7 @@ recipients = ["rcpt.editor", "rcpt.lawyer"]
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
+graph = "gen/graph/journalist.en.json"
 id = "cancel-after-effect"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/cancel-after-effect.en.json"
@@ -544,6 +559,7 @@ recipients = ["rcpt.editor", "rcpt.lawyer"]
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
+graph = "gen/graph/journalist.en.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.en.json"

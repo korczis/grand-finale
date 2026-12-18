@@ -1,0 +1,26 @@
+id: I0175
+milestone: M016
+title: "A feature page connects the benefit to its mechanism and its proof"
+slug: feature-evidence
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each feature page shows its status, prerequisites, supported scenarios, limits, the code and tests behind it, and a demonstration link."
+why: "Mission section 4G: an illustrated concept is not an implemented capability."
+scope:
+  - "registry/"
+  - "xtask/src/site.rs"
+  - "site/templates/gf/feature.html"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Every feature marked simulated or implemented links a scenario, a source and a test that exist"
+  - "Its prerequisites and limits are its own, not shared boilerplate"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

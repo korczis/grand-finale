@@ -877,8 +877,39 @@ status = "implemented"
 title = "Simulátor s virtuálním časem"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
@@ -995,7 +1026,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Jana, vymyšlená postava, roky třídí rodinné fotografie, nahrávky a dopisy. Ví přesně, kdo je má jednou dostat: její bratr a nikdo jiný. Bojí se dvou věcí. Že archiv skončí zamčený za heslem, které nikdo nezná. A že se vydá na cestu omylem, jen proto, že byla chvíli bez signálu."]
+text = ["Jana, vymyšlená postava, roky třídí rodinné fotografie, nahrávky a dopisy. Ví přesně, kdo je má jednou dostat: její bratr a nikdo jiný. Bojí se dvou věcí. Že archiv skončí zamčený za heslem, které nikdo nezná. A že ho někdo dostane omylem, jen proto, že se chvíli neozvala."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
@@ -1365,7 +1396,7 @@ title = "Bezpečná cesta k účinku"
 
 [extra.story]
 name = "Jana"
-paragraph = "Janě přišla výzva e-mailem, SMS a do Git repozitáře. Sedm dní neodpověděla, i když všechny tři cesty fungovaly. Plán se proto zeptal Any, Bena a Cyrila. Ana a Ben podepsali, že Janu nezastihli. Po třech dnech se okno přátel zavřelo a dva ze tří serverů potvrdily stejný stav. Pak běžela ochranná lhůta 24 hodin, ve které by Jana všechno zastavila jedním podpisem. Neozvala se, a tak archiv dostal její bratr. Archiv je vymyšlený a nic se doopravdy neodeslalo."
+paragraph = "Plán poslal Janě výzvu e-mailem, SMS a do Git repozitáře. Sedm dní neodpověděla, i když všechny tři cesty fungovaly. Plán se proto zeptal Any, Bena a Cyrila. Ana a Ben podepsali, že Janu nezastihli. Po třech dnech se okno přátel zavřelo a dva ze tří serverů potvrdily stejný stav. Pak běžela ochranná lhůta 24 hodin, ve které by Jana všechno zastavila jedním podpisem. Neozvala se, a tak archiv dostal její bratr. Archiv je vymyšlený a všechno proběhlo jen v simulaci."
 perex = "Jana chce, aby rodinné fotografie dostal jednou její bratr a nikdo jiný. Samotné ticho ale nic neznamená. Plán proto nejdřív ověří, že cesty k ní fungovaly, zeptá se přátel a ještě den počká."
-sentence = "Jana se neozve a rodinný archiv dostane její bratr, ale až po hlasu dvou přátel, shodě serverů a ochranné lhůtě."
+sentence = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 +++

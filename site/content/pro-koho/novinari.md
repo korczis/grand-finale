@@ -607,6 +607,7 @@ perex = "Tomáš je na reportáži a signál je slabý. Když spadne spojení, z
 sentence = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
 
 [[extra.templates]]
+editor = "simulace/?template=channel-outage#editor"
 id = "journalist"
 persona = "Tomáš (vymyšlená postava) je na reportáži a nemá vždy signál. O jeho podkladech se smí rozhodnout jen na základě důkazů: zmeškaná výzva sama nic neznamená a neznámý stav plán pozastaví."
 status = "simulated"
@@ -683,6 +684,7 @@ node = "missed"
 text = "Cyklus se uzavře jako zmeškaný a plán to zkusí znovu v dalším cyklu."
 
 [[extra.templates]]
+editor = "simulace/?template=cautious-policy#editor"
 id = "journalist-cautious"
 persona = "Tomáš (vymyšlená postava) chce stejný plán, jen opatrnější: eskalovat až po druhém zmeškaném cyklu, žádat potvrzení všech tří přátel a jakoukoli nejasnou aktivitu předat člověku k posouzení."
 status = "simulated"

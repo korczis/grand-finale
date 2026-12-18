@@ -266,8 +266,45 @@ status = "implemented"
 title = "Ověření důkazů"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed"]
 nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
 offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
@@ -349,7 +386,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Klára, vymyšlená postava, chce mít plán pro případ, že se dlouho neozve. Nechce ale, aby jí každodenní život zabral víc než pár vteřin. A nechce, aby přátelé dostávali zprávy pokaždé, když má plno práce."]
+text = ["Klára, vymyšlená postava, chce mít plán pro případ, že se dlouho neozve. Nechce ale, aby ji stál víc než pár vteřin. A nechce, aby přátelé dostávali zprávy pokaždé, když má plno práce."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
@@ -359,7 +396,7 @@ title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Na první výzvu odpověděla Klára po 2 dnech podepsaným commitem. Plán podpis ověřil a cyklus zavřel jako potvrzený. Druhá výzva přišla přesně podle plánu. Klára na ni odepsala kódem z SMS, tentokrát za 1 den. I tento cyklus se zavřel. Další začne zase ve svém termínu."]
+text = ["Na první výzvu odpověděla Klára po 2 dnech podepsaným commitem. Plán podpis ověřil a cyklus zavřel jako potvrzený. Druhá výzva odešla přesně podle plánu. Klára na ni odepsala kódem z SMS, tentokrát za 1 den. I tento cyklus se zavřel. Další začne zase ve svém termínu."]
 title = "Co se stalo"
 
 [[extra.sheet.parts]]
@@ -584,7 +621,7 @@ waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.story]
 name = "Klára"
-paragraph = "Kláře přišla výzva e-mailem, SMS a do Git repozitáře. Po 2 dnech na ni odpověděla podepsaným commitem. Plán ověřil, že odpověď patří k této výzvě, a cyklus zavřel. Za 14 dní od první výzvy přišla další a Klára na ni za 1 den odpověděla kódem z SMS. Přátel se plán neptal, servery zůstaly v klidu a nikdo nic nedostal."
+paragraph = "Plán poslal Kláře výzvu e-mailem, SMS a do Git repozitáře. Po 2 dnech na ni odpověděla podepsaným commitem. Plán ověřil, že odpověď patří k této výzvě, a cyklus zavřel. Za 14 dní od první výzvy odešla další a Klára na ni za 1 den odpověděla kódem z SMS. Přátel se plán neptal, servery zůstaly v klidu a nikdo nic nedostal."
 perex = "Takhle vypadá skoro každý cyklus. Kláře přijde výzva, ona na ni během pár dní odpoví a tím to končí. Přátelé o ničem nevědí a nic se neodesílá."
 sentence = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 +++

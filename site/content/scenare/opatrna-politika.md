@@ -547,8 +547,61 @@ status = "implemented"
 title = "Editor plánu"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:recheck", "", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
 nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "recheck"
+
+[[extra.player.path.cycles.path]]
+node = "missed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
@@ -566,7 +619,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [extra.sheet]
 else_title = "Když to jde jinak"
-lead = "Stejný plán, stejné ticho, jiné pravidlo. Tomáš chce, aby se přátelé ptali až po druhém zmeškaném cyklu a aby souhlasili všichni tři. Dva podpisy tu nestačí."
+lead = "Stejné kroky, stejné ticho, jiné pravidlo. Tomáš chce, aby se přátelé ptali až po druhém zmeškaném cyklu a aby souhlasili všichni tři. Dva podpisy tu nestačí."
 name = "Tomáš"
 source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
@@ -646,12 +699,12 @@ title = "O co jde"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Plán zůstal stejný, změnilo se jen jeho pravidlo. Po prvním zmeškaném cyklu se má zkusit další výzva. Po druhém se plán zeptá přátel, dá jim 5 dní a čeká na všechny tři podpisy. Pravidlo jen navrhuje. Plán hlídá meze: počet podpisů smí pravidlo zvýšit, nikdy snížit."]
+text = ["Kroky zůstaly stejné, změnilo se pravidlo, a Tomáš proto musel plán znovu podepsat. Po prvním zmeškaném cyklu se zkusí další výzva. Po druhém se plán zeptá přátel, dá jim 5 dní a čeká na všechny tři podpisy. Když se místo odpovědi objeví jen aktivita, třeba commit, plán se zastaví a počká na člověka. Pravidlo jen navrhuje. Plán hlídá meze: počet podpisů smí pravidlo zvýšit, nikdy snížit."]
 title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Prvních 7 dní uplynulo bez odpovědi a cyklus se zavřel jako zmeškaný. Nikdo další se nic nedozvěděl. Druhý cyklus dopadl stejně a přátelé dostali žádost. Ana podepsala po 1 dni, Ben o 6 hodin později. Cyril během 5 dnů neodpověděl. Třetí podpis chyběl, servery se neptaly a plán se zastavil."]
+text = ["Prvních 7 dní uplynulo bez odpovědi a cyklus se zavřel jako zmeškaný. Nikdo další se nic nedozvěděl. Druhý cyklus dopadl stejně a přátelé dostali žádost. Ana podepsala po 1 dni, Ben o 6 hodin později. Cyril během 5 dnů neodpověděl. Třetí podpis chyběl, serverů se plán neptal a zastavil se."]
 title = "Co se stalo"
 
 [[extra.sheet.parts]]
@@ -1018,7 +1071,7 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.story]
 name = "Tomáš"
-paragraph = "Tomáš první výzvu zmeškal a plán jen zavřel cyklus a zkusil to znovu. Po 14 dnech přišla druhá výzva a zase bez odpovědi. Teprve teď dostali přátelé žádost a na podpis měli 5 dní. Ana a Ben podepsali, že Tomáše nezastihli, Cyril nepodepsal nic. U běžného pravidla by dva podpisy stačily. Tady jsou potřeba tři, a tak se plán zastavil a čeká na člověka."
-perex = "Stejný plán, stejné ticho, jiné pravidlo. Tomáš chce, aby se přátelé ptali až po druhém zmeškaném cyklu a aby souhlasili všichni tři. Dva podpisy tu nestačí."
-sentence = "Tomáš si nastaví přísnější pravidlo a dva podpisy, které by jinde stačily, tady skončí pauzou."
+paragraph = "Tomáš první výzvu zmeškal a plán jen zavřel cyklus a zkusil to znovu. Po 14 dnech odešla druhá výzva a zase bez odpovědi. Teprve teď dostali přátelé žádost a na podpis měli 5 dní. Ana a Ben podepsali, že Tomáše nezastihli, Cyril nepodepsal nic. U běžného pravidla by dva podpisy stačily. Tady jsou potřeba tři, a tak se plán zastavil a čeká na člověka."
+perex = "Stejné kroky, stejné ticho, jiné pravidlo. Tomáš chce, aby se přátelé ptali až po druhém zmeškaném cyklu a aby souhlasili všichni tři. Dva podpisy tu nestačí."
+sentence = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 +++

@@ -9,6 +9,7 @@ weight = 6
 alt = "en/academy/rehearse-and-review/"
 alt_lang = "en"
 answer = "Ne. Simulace dokládá chování v testovaném scénáři se syntetickými daty, nikoli připravenost produkční služby."
+graphs = ["gen/graph/journalist-cautious.cs.json", "gen/graph/journalist.cs.json"]
 id = "rehearse-then-review"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +33,147 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist-cautious.cs.json"
+id = "cautious-policy"
+nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/cautious-policy.cs.json"
+title = "Opatrnější pravidlo plán zastaví"
+
+[extra.cases.decided]
+at = "2027-01-30T09:00:00Z"
+cycle = 1
+detail = "2 of 3 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 16
+node = "quorum"
+node_kind = "quorum"
+node_name = "Shoda přátel"
+offset = "+26d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[extra.cases.story]
+path = "simulace/opatrna-politika/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[extra.cases.use_case]
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
+id = "cautious-policy"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.cs.json"
+title = "Někdo podvrhne tvou odpověď"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Shoda přátel"
+offset = "+24d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[extra.cases.story]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[extra.cases.use_case]
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+id = "forged-replies"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
+id = "channel-outage"
+nodes = ["schedule", "challenge", "window", "review"]
+released = []
+src = "gen/cases/channel-outage.cs.json"
+title = "Vypadne poskytovatel spojení"
+
+[extra.cases.decided]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+edge = "challenge:issued"
+engine_rule = "window.unknown_observation"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+node = "window"
+node_kind = "window"
+node_name = "Čas na odpověď"
+offset = "+7d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[extra.cases.story]
+path = "simulace/vypadek-kontaktu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[extra.cases.use_case]
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
+id = "contact-outage"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.connectors]]
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
@@ -122,27 +264,6 @@ id = "policy-proposes-host-enforces"
 path = "pravidla/politika-navrhuje/"
 status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
-
-[[extra.use_cases]]
-description = "Tomáš si nastaví přísnější pravidlo a dva podpisy, které by jinde stačily, tady skončí pauzou."
-id = "cautious-policy"
-path = "scenare/opatrna-politika/"
-sim = "simulace/opatrna-politika/"
-title = "Stejné mlčení, opatrnější pravidlo"
-
-[[extra.use_cases]]
-description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
-id = "forged-replies"
-path = "scenare/podvrzene-odpovedi/"
-sim = "simulace/podvrzene-odpovedi/"
-title = "Podvržená a znovu použitá odpověď"
-
-[[extra.use_cases]]
-description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
-id = "contact-outage"
-path = "scenare/vypadek-kontaktu/"
-sim = "simulace/vypadek-kontaktu/"
-title = "Výpadek kontaktu: neznámý stav místo eskalace"
 +++
 ## Testuj i to, co nechceš zažít
 

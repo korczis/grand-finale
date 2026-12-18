@@ -9,6 +9,7 @@ weight = 1
 alt = "en/academy/plan-ahead/"
 alt_lang = "en"
 answer = "Ne nutně. Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Oddělením omezíš nechtěné předání."
+graphs = ["gen/graph/family-legacy.cs.json"]
 id = "plan-before-an-absence"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +33,62 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/family-legacy.cs.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.cs.json"
+title = "Archiv převezme určený příjemce"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "Předání proběhlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "Předem schválený účinek"
+offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.cases.decided.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["bratr"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "simulace/predani-digitalniho-archivu/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání digitálního archivu určenému příjemci"
+
+[extra.cases.use_case]
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+id = "archive-handover"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.connectors]]
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
@@ -121,13 +178,6 @@ id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
-
-[[extra.use_cases]]
-description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po hlasu dvou přátel, shodě serverů a ochranné lhůtě."
-id = "archive-handover"
-path = "scenare/predani-digitalniho-archivu/"
-sim = "simulace/predani-digitalniho-archivu/"
-title = "Předání digitálního archivu určenému příjemci"
 +++
 ## Začni lidmi, ne technologií
 

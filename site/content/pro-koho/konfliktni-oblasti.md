@@ -482,7 +482,7 @@ perex = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť me
 sentence = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 
 [extra.use_case]
-description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto počká, až se dva ze tří shodnou."
+description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"

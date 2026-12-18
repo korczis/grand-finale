@@ -877,8 +877,39 @@ status = "implemented"
 title = "Simulator with virtual time"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -995,7 +1026,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Jana, a made-up character, has spent years sorting family photographs, recordings and letters. She knows who should have them one day: her brother and nobody else. She fears two things. That the archive ends up locked behind a password nobody knows. And that it sets off by mistake, only because she had no signal for a while."]
+text = ["Jana, a made-up character, has spent years sorting family photographs, recordings and letters. She knows who should have them one day: her brother and nobody else. She fears two things. That the archive ends up locked behind a password nobody knows. And that someone gets it by mistake, only because she was quiet for a while."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
@@ -1365,7 +1396,7 @@ title = "A safe path to an effect"
 
 [extra.story]
 name = "Jana"
-paragraph = "A challenge reached Jana by e-mail, SMS and in a Git repository. She did not answer for seven days, although all three ways worked. So the plan asked Ana, Ben and Cyril. Ana and Ben signed that they could not reach her. After three days the friends' window closed and two of the three nodes confirmed the same state. Then a hold of 24 hours ran, in which one signature from Jana would have stopped everything. She did not write, so her brother received the archive. The archive is made up and nothing was really sent."
+paragraph = "The plan sent Jana a challenge by e-mail, SMS and in a Git repository. She did not answer for seven days, although all three ways worked. So the plan asked Ana, Ben and Cyril. Ana and Ben signed that they could not reach her. After three days the friends' window closed and two of the three nodes confirmed the same state. Then a hold of 24 hours ran, in which one signature from Jana would have stopped everything. She did not write, so her brother received the archive. The archive is made up and all of this was only simulated."
 perex = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
-sentence = "Jana does not answer and her brother receives the family archive, but only after two friends, the nodes and the hold."
+sentence = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 +++

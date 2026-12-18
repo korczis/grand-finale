@@ -175,8 +175,35 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:contact"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "contact"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
@@ -194,7 +221,7 @@ title = "Unknown is not silence"
 
 [extra.sheet]
 else_title = "If it goes another way"
-lead = "Jana did not answer the challenge, so the plan turned to her friends. But Ana has just spoken with her. One signature from Ana is enough, and nothing else happens."
+lead = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
 name = "Ana"
 source = "The times, the exceptions and this digest come from the simulated run:"
 
@@ -251,7 +278,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Ana, a made-up character, is Jana's friend. One day she is asked to confirm whether she has reached Jana. She does not want to guess, and she does not want to spoil anything. She needs to know what she signs, for whom she speaks and what comes next. Jana, for her part, wants a plain delay to set off no more than it must."]
+text = ["Ana, a made-up character, is Jana's friend. One day she is asked to confirm whether she has reached Jana. She does not want to guess, and she does not want to spoil anything. She needs to know what she signs, what it says about Jana and what comes next. Jana, for her part, wants a plain delay to set off no more than it must."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
@@ -471,6 +498,6 @@ waiting = "Waiting for the next cycle or evidence"
 [extra.story]
 name = "Ana"
 paragraph = "Jana did not manage to answer within 7 days, although the ways to reach her worked. So the plan asked Ana, Ben and Cyril to confirm. Ana got in touch with Jana and signed the next day that she had reached her. She kept her reason to herself; the plan holds only its digest. The cycle closed at once. Ben and Cyril no longer had to answer, nobody received anything, and the next challenge comes on schedule."
-perex = "Jana did not answer the challenge, so the plan turned to her friends. But Ana has just spoken with her. One signature from Ana is enough, and nothing else happens."
+perex = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
 sentence = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 +++

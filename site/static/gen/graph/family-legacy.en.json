@@ -207,7 +207,7 @@
       ],
       "source": "fixtures/plans/family-legacy.plan.json#/nodes/4",
       "status": "implemented",
-      "sub": "3 friends, 3 days",
+      "sub": "3 friends, 1 day to 7 days, set by the policy",
       "terminal": false,
       "unwired": []
     },
@@ -224,7 +224,7 @@
       ],
       "source": "fixtures/plans/family-legacy.plan.json#/nodes/5",
       "status": "implemented",
-      "sub": "2 of 3 needed",
+      "sub": "at least 2 of 3, the policy may ask for more",
       "terminal": false,
       "unwired": []
     },

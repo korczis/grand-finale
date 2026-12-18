@@ -547,8 +547,61 @@ status = "implemented"
 title = "Plan editor"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:recheck", "", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
 nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "recheck"
+
+[[extra.player.path.cycles.path]]
+node = "missed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
@@ -566,7 +619,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 
 [extra.sheet]
 else_title = "If it goes another way"
-lead = "The same plan, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
+lead = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
 name = "Tomáš"
 source = "The times, the exceptions and this digest come from the simulated run:"
 
@@ -646,7 +699,7 @@ title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["The plan stayed the same and only its rule changed. After a first missed cycle another challenge should be tried. After a second one the plan asks the friends, gives them 5 days and waits for all three signatures. The rule only proposes. The plan guards the limits: a rule may raise the number of signatures but never lower it."]
+text = ["The steps stayed the same and the rule changed, so Tomáš had to sign the plan again. After a first missed cycle another challenge is tried. After a second one the plan asks the friends, gives them 5 days and waits for all three signatures. If there is only activity instead of an answer, such as a commit, the plan stops and waits for a person. The rule only proposes. The plan guards the limits: a rule may raise the number of signatures but never lower it."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]
@@ -1018,7 +1071,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.story]
 name = "Tomáš"
-paragraph = "Tomáš missed the first challenge, and the plan only closed the cycle and tried again. After 14 days a second challenge came and again there was no answer. Only now did his friends get a request, with 5 days to sign. Ana and Ben signed that they could not reach Tomáš, and Cyril signed nothing. With the usual rule two signatures would do. Here it takes three, so the plan stopped and waits for a person."
-perex = "The same plan, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
-sentence = "Tomáš sets a stricter rule, and two signatures that would do elsewhere end in a pause here."
+paragraph = "Tomáš missed the first challenge, and the plan only closed the cycle and tried again. After 14 days a second challenge went out and again there was no answer. Only now did his friends get a request, with 5 days to sign. Ana and Ben signed that they could not reach Tomáš, and Cyril signed nothing. With the usual rule two signatures would do. Here it takes three, so the plan stopped and waits for a person."
+perex = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
+sentence = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 +++

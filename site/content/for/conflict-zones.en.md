@@ -482,7 +482,7 @@ perex = "Amira has not been in touch and her friends could not reach her. Then t
 sentence = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 
 [extra.use_case]
-description = "After a network outage the nodes of Amira's plan each see something else, so the plan waits until two of three agree."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"

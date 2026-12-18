@@ -231,8 +231,39 @@ status = "implemented"
 title = "Simulator with virtual time"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "effected"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -786,7 +817,7 @@ title = "A safe path to an effect"
 
 [extra.story]
 name = "Amira"
-paragraph = "Amira's plan runs on three nodes and may go on only when two of them see the same thing. In the first round one node was silent and another worked with an older state of the evidence. One valid vote was left, and that is not enough. The round ended after 1 day and a new one began. The network was back, two nodes agreed and a hold of 24 hours started. No stand-down came, so the editor and the lawyer received a made-up document, once each."
+paragraph = "Amira's plan runs on three nodes and may go on only when two of them see the same thing. In the first round one node was silent and another worked with an older state of the evidence. One valid vote was left, and that is not enough. The round ended after 1 day and a new one began. The network was back, two nodes agreed and a hold of 24 hours started. No stand-down came, so in the simulation the editor and the lawyer received a made-up document, once each."
 perex = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
-sentence = "After a network outage the nodes of Amira's plan each see something else, so the plan waits until two of three agree."
+sentence = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 +++

@@ -18,7 +18,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | File | What it is |
 |---|---|
 | [academy-index.html](academy-index.html) | The bilingual learning path. |
-| [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and linked real simulation scenarios. |
+| [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and its situations played in place: each card and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules; and the same story on one A4 sheet (?view=a4). |
 | [connector-facet.html](connector-facet.html) | A facet of the connector atlas (kind connector-facet: every value with its explanation and count) and one value of it (kind connector-facet-value: what it means, its connectors, how they divide along the family's other facets, the sibling values, the same value in the other family and their use cases), each with a way into the explorer filtered to it. |

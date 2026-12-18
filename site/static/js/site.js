@@ -18,13 +18,16 @@
     // Every code block (a configuration example, a policy, a trace) becomes a macOS-style window:
     // traffic lights, its language, a copy button. A template's own surface classes give way to
     // the window's dark surface, so every block on every page reads the same.
+    const say = document.documentElement.lang === 'cs'
+      ? { code: 'Kód', copy: 'Kopírovat', label: 'Kopírovat kód', done: 'Zkopírováno', failed: 'Nešlo zkopírovat: označeno' }
+      : { code: 'Code', copy: 'Copy', label: 'Copy the code', done: 'Copied', failed: 'Copy failed: selected' };
     for (const pre of document.querySelectorAll('main pre')) {
       const lang = pre.dataset.lang || pre.querySelector('code')?.dataset.lang || 'text';
-      pre.classList.remove('bg-neutral-secondary-soft', 'text-heading', 'border', 'border-default', 'rounded-base');
+      pre.classList.remove(...[...pre.classList].filter((c) => /^(bg-|border|rounded|text-(heading|body))/.test(c)));
       pre.classList.add('bg-[#0d1117]', 'text-[#e6edf3]');
       pre.tabIndex = 0;
       pre.setAttribute('role', 'region');
-      pre.setAttribute('aria-label', `Code (${lang})`);
+      pre.setAttribute('aria-label', `${say.code} (${lang})`);
       const frame = document.createElement('figure');
       frame.className = 'not-format my-6 overflow-hidden rounded-base border border-[#30363d] bg-[#0d1117] shadow-xl';
       const bar = document.createElement('figcaption');
@@ -36,19 +39,19 @@
       const copy = document.createElement('button');
       copy.type = 'button';
       copy.className = 'min-h-11 min-w-11 rounded-base px-2 text-sm text-[#c9d1d9] hover:bg-[#30363d]';
-      copy.textContent = 'Copy';
-      copy.setAttribute('aria-label', `Copy the ${lang} code`);
+      copy.textContent = say.copy;
+      copy.setAttribute('aria-label', `${say.label} (${lang})`);
       copy.addEventListener('click', async () => {
         // A refused clipboard (no permission, no focus) says so and selects the code instead,
         // so the reader can copy it by hand.
         try {
           await navigator.clipboard.writeText(pre.innerText);
-          copy.textContent = 'Copied';
+          copy.textContent = say.done;
         } catch {
-          copy.textContent = 'Copy failed: selected';
+          copy.textContent = say.failed;
           getSelection().selectAllChildren(pre);
         }
-        setTimeout(() => (copy.textContent = 'Copy'), 1500);
+        setTimeout(() => (copy.textContent = say.copy), 1500);
       });
       bar.append(copy);
       pre.replaceWith(frame);

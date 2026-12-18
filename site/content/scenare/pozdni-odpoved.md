@@ -167,8 +167,27 @@ status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", ""]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -235,7 +254,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Klára, vymyšlená postava, fotí v horách a občas je pár dní mimo dosah. Kdyby se odmlčela nadlouho, mají její podklady dostat redaktor a právník. Nechce ale, aby se rozjely jen kvůli zpožděnému sestupu. A nechce kvůli tomu každý týden hlídat hodiny."]
+text = ["Klára, vymyšlená postava, fotí v horách a občas je pár dní mimo dosah. Kdyby se odmlčela nadlouho, mají její podklady dostat redaktor a právník. Nechce ale, aby se rozjely jen kvůli zpožděnému sestupu. A nechce kvůli tomu pořád hlídat termín."]
 title = "O co jde"
 
 [[extra.sheet.parts]]

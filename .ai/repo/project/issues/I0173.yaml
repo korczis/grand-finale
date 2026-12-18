@@ -1,0 +1,27 @@
+id: I0173
+milestone: M016
+title: "A rule page shows what it accepts, what it refuses and why"
+slug: rule-decision-explorer
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each rule page shows what the rule protects, its trigger, accepted and rejected evidence, who may act, time limits, the transitions it causes, its code and tests, and an example the reader can change."
+why: "Mission section 4F: a reader should see why a complete answer can still be refused, for example because it belongs to another cycle."
+scope:
+  - "registry/rules.toml"
+  - "xtask/src/"
+  - "site/templates/gf/rule.html"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Every implemented rule links the function that enforces it and a test that exercises it, and the generator refuses a missing one"
+  - "The accepted and the rejected example are both engine results"
+  - "A proposed rule says so and offers no example run"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

@@ -584,8 +584,35 @@ status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -610,7 +637,7 @@ title = "Běží jen autorizovaná revize plánu"
 
 [extra.sheet]
 else_title = "Když to jde jinak"
-lead = "Petra byla pár dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
+lead = "Petra byla přes deset dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
 name = "Petra"
 source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
@@ -1057,6 +1084,6 @@ waiting = "Čeká na další cyklus nebo důkaz"
 [extra.story]
 name = "Petra"
 paragraph = "Petra 7 dní neodpověděla a dva přátelé podepsali, že ji nezastihli. Shodly se i servery a začala běžet ochranná lhůta 24 hodin. Po 11 hodinách se Petra dostala ke svému klíči. Je v pořádku a o balíku chce rozhodnout sama. Podepsala odvolání, plán ho přijal a cyklus zavřel. Redaktor ani právník nic nedostali a Petra nemusela nikomu nic vysvětlovat."
-perex = "Petra byla pár dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
+perex = "Petra byla přes deset dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
 sentence = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 +++

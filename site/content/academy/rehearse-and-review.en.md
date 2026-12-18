@@ -9,6 +9,7 @@ weight = 6
 alt = "akademie/zkouska-a-revize/"
 alt_lang = "cs"
 answer = "No. A simulation demonstrates behaviour in the tested case with synthetic data, not production readiness."
+graphs = ["gen/graph/journalist-cautious.en.json", "gen/graph/journalist.en.json"]
 id = "rehearse-then-review"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +33,147 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist-cautious.en.json"
+id = "cautious-policy"
+nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/cautious-policy.en.json"
+title = "A more cautious rule stops the plan"
+
+[extra.cases.decided]
+at = "2027-01-30T09:00:00Z"
+cycle = 1
+detail = "2 of 3 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 16
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+26d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[extra.cases.story]
+path = "en/simulate/cautious-policy/"
+state = "paused"
+state_label = "Paused"
+title = "The same silence, a more cautious rule"
+
+[extra.cases.use_case]
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
+id = "cautious-policy"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.en.json"
+title = "Someone forges your reply"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+24d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[extra.cases.story]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[extra.cases.use_case]
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
+id = "forged-replies"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "channel-outage"
+nodes = ["schedule", "challenge", "window", "review"]
+released = []
+src = "gen/cases/channel-outage.en.json"
+title = "A provider goes down"
+
+[extra.cases.decided]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+edge = "challenge:issued"
+engine_rule = "window.unknown_observation"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "Unknown: the observation is incomplete"
+n = 3
+node = "window"
+node_kind = "window"
+node_name = "Time to reply"
+offset = "+7d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[extra.cases.story]
+path = "en/simulate/contact-outage/"
+state = "paused"
+state_label = "Paused"
+title = "Contact outage: unknown, not escalation"
+
+[extra.cases.use_case]
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
+id = "contact-outage"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+title = "Contact outage: unknown, not escalation"
 
 [[extra.connectors]]
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
@@ -122,27 +264,6 @@ id = "policy-proposes-host-enforces"
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
 title = "The policy proposes, the host enforces"
-
-[[extra.use_cases]]
-description = "Tomáš sets a stricter rule, and two signatures that would do elsewhere end in a pause here."
-id = "cautious-policy"
-path = "en/use-cases/cautious-policy/"
-sim = "en/simulate/cautious-policy/"
-title = "The same silence, a more cautious rule"
-
-[[extra.use_cases]]
-description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
-id = "forged-replies"
-path = "en/use-cases/forged-replies/"
-sim = "en/simulate/forged-replies/"
-title = "Forged and replayed replies"
-
-[[extra.use_cases]]
-description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
-id = "contact-outage"
-path = "en/use-cases/contact-outage/"
-sim = "en/simulate/contact-outage/"
-title = "Contact outage: unknown, not escalation"
 +++
 ## Test what you hope never happens
 

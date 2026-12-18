@@ -240,8 +240,57 @@ status = "implemented"
 title = "Ověření důkazů"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
 nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
@@ -369,12 +418,12 @@ title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Podvrhy chodily během 5 dnů. Zopakovanou odpověď plán poznal jako dvojí doručení. Dalších pět pokusů odmítl, každý z jiného důvodu: cizí klíč, špatný kód, jiná výzva, jiný cyklus, jiná verze plánu. Okno proto skončilo bez platné odpovědi. Přátelé dostali 3 dny a nepodepsal nikdo. Bez shody přátel se plán zastavil."]
+text = ["Podvrhy chodily během 5 dnů. Zopakovanou odpověď plán poznal jako dvojí doručení. Dalších pět pokusů odmítl: cizí klíč, špatný kód, jiná výzva, jiný cyklus, jiná verze plánu. U cizího klíče i jiné verze zapsal, že podpis nesedí. Okno proto skončilo bez platné odpovědi. Přátelé dostali 3 dny a nepodepsal nikdo. Bez shody přátel se plán zastavil."]
 title = "Co se stalo"
 
 [[extra.sheet.parts]]
 key = "limit"
-text = ["Plán posuzuje podpis a kód, ne člověka. Neví, kdo podvrhy poslal, a nikoho nestíhá. Kdyby někdo získal Petřin klíč, uměl by odpovědět místo ní. O klíč se proto musí starat ona a při podezření vydat novou verzi plánu."]
+text = ["Plán posuzuje podpis a kód, ne člověka. Neví, kdo podvrhy poslal, a nikoho nestíhá. Kdo by získal Petřin klíč nebo četl kód v jejím e-mailu či SMS, uměl by odpovědět místo ní. O klíč i schránku se proto musí starat ona a při podezření vydat novou verzi plánu."]
 title = "Kde záruka končí"
 
 [extra.sheet.run]

@@ -240,8 +240,57 @@ status = "implemented"
 title = "Evidence verification"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
 nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
@@ -369,12 +418,12 @@ title = "How the plan is set"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["The forgeries came within 5 days. The plan saw the repeated answer as a second delivery. It rejected the other five, each for its own reason: a stranger's key, a wrong code, another challenge, another cycle, another version of the plan. So the window ended with no valid answer. The friends had 3 days and nobody signed. With no agreement among the friends, the plan stopped."]
+text = ["The forgeries came within 5 days. The plan saw the repeated answer as a second delivery. It rejected the other five: a stranger's key, a wrong code, another challenge, another cycle, another version of the plan. For the stranger's key and the other version it wrote down that the signature does not fit. So the window ended with no valid answer. The friends had 3 days and nobody signed. With no agreement among the friends, the plan stopped."]
 title = "What happened"
 
 [[extra.sheet.parts]]
 key = "limit"
-text = ["The plan judges a signature and a code, not a person. It does not know who sent the forgeries and it pursues nobody. Anyone who got hold of Petra's key could answer in her place. So she has to look after the key and, if in doubt, issue a new version of the plan."]
+text = ["The plan judges a signature and a code, not a person. It does not know who sent the forgeries and it pursues nobody. Anyone who got hold of Petra's key, or could read the code in her e-mail or SMS, could answer in her place. So she has to look after the key and the mailbox and, if in doubt, issue a new version of the plan."]
 title = "Where the guarantee ends"
 
 [extra.sheet.run]

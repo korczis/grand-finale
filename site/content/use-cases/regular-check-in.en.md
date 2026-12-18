@@ -266,8 +266,45 @@ status = "implemented"
 title = "Evidence verification"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed"]
 nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
 offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
@@ -584,7 +621,7 @@ waiting = "Waiting for the next cycle or evidence"
 
 [extra.story]
 name = "Klára"
-paragraph = "A challenge reached Klára by e-mail, SMS and in a Git repository. After 2 days she answered it with a signed commit. The plan checked that the answer belonged to this challenge and closed the cycle. The next one came 14 days after the first, and within 1 day Klára answered it with the code from the SMS. The plan did not ask her friends, the nodes stayed idle and nobody received anything."
+paragraph = "The plan sent Klára a challenge by e-mail, SMS and in a Git repository. After 2 days she answered it with a signed commit. The plan checked that the answer belonged to this challenge and closed the cycle. The next one came 14 days after the first, and within 1 day Klára answered it with the code from the SMS. The plan did not ask her friends, the nodes stayed idle and nobody received anything."
 perex = "This is what almost every cycle looks like. Klára gets a challenge, answers it within a few days, and that is the end of it. Her friends know nothing about it and nothing is sent."
 sentence = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 +++

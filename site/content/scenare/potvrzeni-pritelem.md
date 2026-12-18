@@ -175,8 +175,35 @@ status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:contact"]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "contact"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
@@ -194,7 +221,7 @@ title = "Neznámý stav není mlčení"
 
 [extra.sheet]
 else_title = "Když to jde jinak"
-lead = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana s ní ale před chvílí mluvila. Stačí její jediný podpis a nic dalšího se nestane."
+lead = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana jí ale zavolá a zastihne ji. Stačí její jediný podpis a nic dalšího se nestane."
 name = "Ana"
 source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
 
@@ -251,7 +278,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Ana, vymyšlená postava, je Janina kamarádka. Jednoho dne jí přijde žádost, aby potvrdila, jestli Janu zastihla. Nechce hádat a nechce nic pokazit. Potřebuje vědět, co přesně podepisuje, za koho mluví a co se stane potom. Janě zase záleží na tom, aby obyčejné zpoždění nespustilo víc, než je nutné."]
+text = ["Ana, vymyšlená postava, je Janina kamarádka. Jednoho dne jí přijde žádost, aby potvrdila, jestli Janu zastihla. Nechce hádat a nechce nic pokazit. Potřebuje vědět, co přesně podepisuje, co tím říká o Janě a co se stane potom. Janě zase záleží na tom, aby obyčejné zpoždění nespustilo víc, než je nutné."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
@@ -261,7 +288,7 @@ title = "Jak je plán nastavený"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Okno na odpověď skončilo a plán oslovil všechny tři přátele. Ana Janě zavolala a druhý den podepsala, že ji zastihla. Plán její podpis ověřil: patřil registrované přítelkyni, tomuto plánu a této žádosti. Cyklus se proto zavřel jako potvrzený. Servery se už na nic neptaly, ochranná lhůta se nespustila a nikdo nic nedostal."]
+text = ["Okno na odpověď skončilo a plán oslovil všechny tři přátele. Ana Janě zavolala a druhý den podepsala, že ji zastihla. Plán její podpis ověřil: patřil registrované přítelkyni, tomuto plánu a této žádosti. Cyklus se proto zavřel jako potvrzený. Serverů se plán už neptal, ochranná lhůta se nespustila a nikdo nic nedostal."]
 title = "Co se stalo"
 
 [[extra.sheet.parts]]
@@ -471,6 +498,6 @@ waiting = "Čeká na další cyklus nebo důkaz"
 [extra.story]
 name = "Ana"
 paragraph = "Jana nestihla odpovědět do 7 dní a cesty k ní přitom fungovaly. Plán proto požádal o potvrzení Anu, Bena a Cyrila. Ana se s Janou spojila a druhý den podepsala, že ji zastihla. Důvod si nechala pro sebe, plán drží jen jeho otisk. Cyklus se hned zavřel. Ben a Cyril už odpovídat nemuseli, nikdo nic nedostal a další výzva přijde podle plánu."
-perex = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana s ní ale před chvílí mluvila. Stačí její jediný podpis a nic dalšího se nestane."
+perex = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana jí ale zavolá a zastihne ji. Stačí její jediný podpis a nic dalšího se nestane."
 sentence = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 +++

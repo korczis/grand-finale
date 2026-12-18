@@ -584,8 +584,35 @@ status = "proposed"
 title = "Separate conditions per effect"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
 nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -610,7 +637,7 @@ title = "Only an authorized plan revision runs"
 
 [extra.sheet]
 else_title = "If it goes another way"
-lead = "Petra was away for a few days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
+lead = "Petra was away for more than ten days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
 name = "Petra"
 source = "The times, the exceptions and this digest come from the simulated run:"
 
@@ -1057,6 +1084,6 @@ waiting = "Waiting for the next cycle or evidence"
 [extra.story]
 name = "Petra"
 paragraph = "Petra did not answer for 7 days and two friends signed that they could not reach her. The nodes agreed as well, and a hold of 24 hours began. After 11 hours Petra got to her key. She is well and wants to decide about the bundle herself. She signed a stand-down, the plan accepted it and closed the cycle. Neither the editor nor the lawyer received anything, and Petra did not have to explain herself to anyone."
-perex = "Petra was away for a few days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
+perex = "Petra was away for more than ten days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
 sentence = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 +++
