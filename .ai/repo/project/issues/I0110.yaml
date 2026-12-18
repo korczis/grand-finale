@@ -17,4 +17,18 @@ validation:
 evidence_required:
   - "the merged commit and a green rust job"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T06:34:36Z
+started_at: 2026-12-18T06:34:30Z
+started_event: sha256:f0e4a94415a0e731f6eb630b7cdb7a6e636e373fee5f679c2ebc8a2ba4b3c21e
+verified_at: 2026-12-18T06:34:33Z
+verified_event: sha256:da9b3575028f3284e2fcb3a76046a2053fa1e442e5489a81a61f74f83703fc8f
+completed_at: 2026-12-18T06:34:36Z
+completed_event: sha256:414fdfffa64e9bee8bd002bd2cf5fdca71ad841a82ebafa4fbb4c011750372f3
+evidence:
+  - covers: "the merged commit and a green rust job"
+    type: ci
+    command: "cargo test --workspace --locked (workflow ci, job rust)"
+    result: "PR #34 merged as 8a02b413c4f54191137cd76c19fa072e03ba6f24; ci run 50210949317 on it: rust=success, msrv=success; test root_tests::the_run_time_manifest_dir_wins_over_the_compiled_one passes; production serves 24fcad8, which contains it"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50210949317"
+    commit: 8a02b413c4f54191137cd76c19fa072e03ba6f24
+    recorded_at: 2026-12-18T06:34:26Z
