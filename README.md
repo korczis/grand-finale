@@ -200,6 +200,7 @@ node scripts/readme-index.mjs                # refresh every folder's README.md 
 node scripts/readme-index.mjs --check        # fail on a missing, stale or undescribed one
 npm ci && node scripts/site-build.mjs        # the site exactly as CI builds it (site/public)
 node scripts/site-build.mjs --serve          # zola serve with the same inputs
+node scripts/typography.mjs [--check]        # the type scale: typography.js over registry/typography.json
 ```
 
 The toolchain is pinned in `rust-toolchain.toml` (1.98.1 with the wasm32 target; MSRV 1.90),

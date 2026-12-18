@@ -24,5 +24,6 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [reader.spec.mjs](reader.spec.mjs) | What every reader gets: a phone (390 px: no sideways scroll, 16 px text, 44 px targets, a collapsed menu), a keyboard (skip link, simulation controls), no JavaScript (the static timeline and every fact), and the screenshots the report carries. |
 | [routes.spec.mjs](routes.spec.mjs) | Every page the sitemap lists answers, renders one H1, logs no error, names itself canonical and carries its Open Graph card; every hreflang pair is reciprocal; the 404 speaks both languages. |
 | [simulation.spec.mjs](simulation.spec.mjs) | The browser runs the same engine as the command line: every simulation page replays its fixture through the WASM build and must reach the trace digest the native engine computed when the site was built, and (with GF_CLI naming the grand-finale binary) the one the CLI computes now. |
+| [typography.spec.mjs](typography.spec.mjs) | The type scale is derived and held (rule project.typography-is-derived, M007): typography.js over registry/typography.json gives every size (scripts/typography.mjs), and every route of the sitemap is walked at phone and desktop width: a text size outside that scale is refused. |
 
 <!-- readme-index:end -->

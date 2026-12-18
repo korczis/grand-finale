@@ -1,0 +1,22 @@
+{
+  "$comment": "The site's one type scale and vertical rhythm. scripts/typography.mjs runs typography.js over it and writes site/styles/typography.gen.css: every Tailwind text-* size and the prose of .format take it. Fonts are AlgoGlyph's (site/styles/theme.gen.css, xtask/src/design.rs). Rule: project.typography-is-derived.",
+  "baseFontSize": "16px",
+  "baseLineHeight": 1.6,
+  "scaleRatio": 2.4,
+  "headerWeight": 700,
+  "bodyWeight": 400,
+  "steps": {
+    "xs": -0.35,
+    "sm": -0.18,
+    "base": 0,
+    "lg": 0.13,
+    "xl": 0.26,
+    "2xl": 0.45,
+    "3xl": 0.7,
+    "4xl": 0.95,
+    "5xl": 1.25,
+    "6xl": 1.55,
+    "7xl": 1.85
+  },
+  "prose": { "h1": "4xl", "h2": "2xl", "h3": "xl", "h4": "lg", "h5": "base", "h6": "base" }
+}

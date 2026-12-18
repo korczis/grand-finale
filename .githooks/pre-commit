@@ -7,3 +7,8 @@ command -v majordomus >/dev/null 2>&1 || { echo "pre-commit: majordomus is requi
 git diff --cached --check || exit $?
 MAJORDOMUS_DOCTOR_CONTEXT=commit majordomus doctor || exit $?
 node scripts/readme-index.mjs --check --index || exit $?
+# The type scale (rule project.typography-is-derived): refuse a stale generated file when its
+# config, generator or output is staged.
+if git diff --cached --name-only | grep -qE '^(registry/typography\.json|scripts/typography\.mjs|site/styles/typography\.gen\.css)$'; then
+  node scripts/typography.mjs --check || exit $?
+fi

@@ -59,6 +59,7 @@ for (const lang of fs.readdirSync(path.join(SITE, 'static/social'))) {
   }
 }
 run('node', ['scripts/readme-index.mjs', '--check']);
+run('node', ['scripts/typography.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
 const baseUrl = opt('--base-url');
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });

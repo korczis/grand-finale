@@ -23,6 +23,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [rules.toml](rules.toml) | Rules: what the runtime enforces. |
 | [site.toml](site.toml) | Site-wide text: the home page, section pages, FAQ and UI strings. |
 | [trace.toml](trace.toml) | Labels for the rule ids the engine writes into a decision trace. |
+| [typography.json](typography.json) | — |
 | [use_cases.toml](use_cases.toml) | Use cases: one page pair each (cs /scenare/<slug_cs>/, en /en/use-cases/<slug_en>/) and one simulation pair (/simulace/<slug_cs>/, /en/simulate/<slug_en>/). |
 
 <!-- readme-index:end -->

@@ -16,6 +16,9 @@ Working notes that README.md does not carry:
   in the staged tree. Rule: `.ai/repo/rules/project/every-folder-has-a-readme.v1.md`.
 - Visuals follow `.ai/repo/rules/project/visual-stack.v1.md`: Flowbite 4 tokens, Alpine,
   ECharts/D3/Cytoscape/p5/three.js self-hosted and loaded on use through one component layer.
+- Type follows `.ai/repo/rules/project/typography-is-derived.v1.md`: typography.js derives every
+  `text-*` size and the prose rhythm from `registry/typography.json` (`node scripts/typography.mjs`);
+  never type a font size.
 - The site is built only by `node scripts/site-build.mjs` (Node 24, Zola from `.zola-version`),
   exactly as `.github/workflows/pages.yml` builds it.
 

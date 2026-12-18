@@ -4,6 +4,8 @@
 @import 'flowbite/src/themes/default';
 /* AlgoGlyph's palette, fonts and surfaces (generated: xtask/src/design.rs). */
 @import './theme.gen.css';
+/* The type scale and rhythm (generated: scripts/typography.mjs, typography.js). */
+@import './typography.gen.css';
 
 @source '../templates';
 @source '../static/js/site.js';
