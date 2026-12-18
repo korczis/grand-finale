@@ -20,8 +20,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Neznámý stav neznamená, že se ti něco stalo. Znamená jen, že plán nemá dost důkazů, aby mohl pokračovat. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Výpadek operátora nebo vybitý telefon nesmí vypadat jako tvoje mlčení.", "Chceš, aby plán přiznal, co neví, místo aby si to domýšlel."]
-og_alt = "Neznámý stav: plán neví, a proto se zastaví – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když plán nemůže ověřit, že tvé kanály fungovaly po celé okno, tvoje mlčení se…"
-og_image = "social/cs/feedback-unknown-state.png"
+og_alt = "Neznámý stav: plán neví, a proto se zastaví – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když plán nemůže ověřit, že tvé kanály fungovaly po celé okno, tvoje mlčení se…"
+og_image = "social/cs/feedback-unknown-state.jpg"
 path = "zpetna-vazba/neznamy-stav/"
 position = [4, 10]
 readers = ["everyone"]
@@ -111,6 +111,10 @@ description = "Na konci cyklu plán řekne, jak skončil: potvrzený, zmeškaný
 id = "cycle-closed"
 path = "zpetna-vazba/cyklus-uzavren/"
 title = "Cyklus uzavřen: jak skončil a co bude dál"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.related]]
 key = "people"

@@ -18,8 +18,8 @@ id = "scheduled-heartbeat"
 kind = "connector"
 lang = "en"
 lead = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
-og_alt = "A scheduled heartbeat, and why automation cannot confirm you – A Grand Finale card illustrating the made-up people the page is for: Documented. A script that pings every hour proves only that the…"
-og_image = "social/en/connector-scheduled-heartbeat.png"
+og_alt = "A scheduled heartbeat, and why automation cannot confirm you – A Grand Finale card picturing the made-up people the page is for: Documented. A script that pings every hour proves only that the script…"
+og_image = "social/en/connector-scheduled-heartbeat.jpg"
 other_family = []
 path = "en/connectors/detection/scheduled-heartbeat/"
 readers = ["self-hosters", "researchers"]
@@ -84,6 +84,10 @@ path = "en/connectors/detection/sensitivity/low/"
 [extra.facet_links.status]
 label = "Status"
 path = "en/connectors/detection/status/documented/"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.related]]
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."

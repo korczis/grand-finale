@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "activity-not-proof"
 kind = "simulation"
 lang = "en"
-og_alt = "Activity is not confirmation – A Grand Finale card illustrating the made-up people the page is for: Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your…"
-og_image = "social/en/simulation-activity-not-proof.png"
+og_alt = "Activity is not confirmation – A Grand Finale card picturing the made-up people the page is for: Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your browser."
+og_image = "social/en/simulation-activity-not-proof.jpg"
 path = "en/simulate/activity-is-not-proof/"
 readers = ["journalists"]
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
@@ -445,6 +445,10 @@ path = "en/simulate/forged-replies/"
 state = "paused"
 state_label = "Paused"
 title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
 
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."

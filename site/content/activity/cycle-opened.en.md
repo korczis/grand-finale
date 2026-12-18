@@ -20,8 +20,8 @@ kind_singular = "Event"
 lang = "en"
 lead = "A cycle is one turn of the plan: a challenge, a wait for your answer, and then either calm or the next steps. The plan records its opening itself, on schedule."
 motives = ["A fixed rhythm means nobody has to guess when the plan will ask: the date is set in advance.", "A clear start gives every later event its place; an answer that arrived earlier does not count for this cycle.", "Checking the plan before the first cycle ensures that only the version you signed runs."]
-og_alt = "A new cycle opens: the plan checks in on schedule – A Grand Finale card illustrating the made-up people the page is for: Every cycle opens at the moment your plan sets. Its opening is that cycle's…"
-og_image = "social/en/activity-cycle-opened.png"
+og_alt = "A new cycle opens: the plan checks in on schedule – A Grand Finale card picturing the made-up people the page is for: Every cycle opens at the moment your plan sets. Its opening is that cycle's first…"
+og_image = "social/en/activity-cycle-opened.jpg"
 path = "en/activity/cycle-opened/"
 position = [1, 12]
 readers = ["everyone"]
@@ -111,6 +111,10 @@ description = "An answer for another cycle, someone else's signature, a damaged 
 id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.related]]
 key = "actions"

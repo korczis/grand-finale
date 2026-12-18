@@ -20,8 +20,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "A pause is the safest state a plan has. Nothing is released during it and nobody receives anything. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["When the plan does not know, it should stop, not guess.", "You need the reason, so you know what to fix in the new version."]
-og_alt = "Plan paused: a safe stop with a stated reason – A Grand Finale card illustrating the made-up people the page is for: When the plan cannot go on safely, it stops and says why: an unknown state…"
-og_image = "social/en/feedback-plan-paused.png"
+og_alt = "Plan paused: a safe stop with a stated reason – A Grand Finale card picturing the made-up people the page is for: When the plan cannot go on safely, it stops and says why: an unknown state…"
+og_image = "social/en/feedback-plan-paused.jpg"
 path = "en/feedback/plan-paused/"
 position = [10, 10]
 readers = ["everyone"]
@@ -160,6 +160,18 @@ description = "When the plan refuses an answer, attestation or acknowledgment, i
 id = "refusal-explained"
 path = "en/feedback/refusal-explained/"
 title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related]]
 key = "people"

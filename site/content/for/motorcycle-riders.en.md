@@ -9,6 +9,7 @@ weight = 2
 alt = "pro-koho/motorkari/"
 alt_lang = "cs"
 at_risk = true
+connector_groups = ["channels", "people", "messages", "observation"]
 connectors_detection = []
 connectors_release = []
 decision = "What decides is whether Jonas answers before the nodes have agreed: a single valid answer or a signed stand-down cancels the notice being prepared."
@@ -19,8 +20,8 @@ image_alt = "Illustration: a motorcycle on the road, the agreed time and two peo
 kind = "audience"
 lang = "en"
 limit = "Grand Finale calls no rescue service, cannot recognise an accident, and an open page in a browser does not watch over you. For the road you need your own arrangement for an emergency."
-og_alt = "Riding alone: people you chose learn you did not check in – A Grand Finale card illustrating the made-up people the page is for: Riding alone and not writing on the way? If you do not check in on…"
-og_image = "social/en/audience-motorcycle-riders.png"
+og_alt = "Riding alone: people you chose learn you did not check in – A Grand Finale card picturing the made-up people the page is for: Riding alone and not writing on the way? If you do not check in on time…"
+og_image = "social/en/audience-motorcycle-riders.jpg"
 path = "en/for/motorcycle-riders/"
 portrait = "img/persona-motorcycle-riders.webp"
 readers = ["motorcycle-riders"]
@@ -35,6 +36,157 @@ id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[extra.article]
+characters = 9409
+checklist = ["Give one person your route, the place where you turn back and the time you mean to be home.", "Agree what they do once that time has passed: whom they ring, and when they call 112.", "Look in the manual to see whether your motorcycle or phone can make an emergency call, and whether you have it switched on.", "Save an emergency contact so that it can be found on the locked screen, if your phone allows that.", "If you change the route, send word from the first stop, before you start the engine again.", "Answer the check-in only at home, with the motorcycle in the garage.", "Play the simulation with both people and have them say aloud what they would do."]
+minutes = 10
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.zachrankaapp.cz/"]
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/simulate/no-answer-after-a-ride/"
+title = "Simulation: No answer after a motorcycle ride"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.article.links]]
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
+[[extra.article.links]]
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
+[[extra.article.links]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.article.questions]]
+a = "Better not. The code would close the whole Saturday, the way home included. Ring home and give them the new time. A person can move it, the plan cannot. If a notice is raised all the same, they will know why, and will wait until the time you agreed."
+q = "Lunch is taking longer. Should I copy the code because of that?"
+
+[[extra.article.questions]]
+a = "Hardly any. A friend in your mirror notices sooner than any plan. Agree where you wait for each other, and who turns back if the other does not come. But have one person at home with the route and the time all the same, because something can happen to you both."
+q = "There are two of us. What good would it do me?"
+
+[[extra.article.questions]]
+a = "It would not. A [regular signal from a device](/grand-finale/en/connectors/detection/scheduled-heartbeat/) says that the device is alive, not that the rider is well. If the signal goes, the cause may be a tunnel or the battery. So the plan takes it neither as an answer nor as news of an accident. The answer should come from you, not from a device on your behalf."
+q = "Would it not be enough for the phone to report by itself?"
+
+[[extra.article.questions]]
+a = "The Saturday window will not suit you. Either make it longer and [sign the changed plan again](/grand-finale/en/actions/revise-a-plan/), or agree with somebody on a short call every evening from where you are sleeping. For a longer time out of contact, [the plan of Klára, who goes to the mountains](/grand-finale/en/for/away-for-a-while/), is a better match."
+q = "What about a longer trip abroad?"
+
+[[extra.article.sections]]
+body = """
+Sensible riders do not pick up the phone while riding. For the people at home that has an awkward result: when Jonas does not answer, it tells them nothing. He will not pick up in the bends he is enjoying, and he would not pick up at the roadside if he needed help. From the kitchen, both sound the same.
+
+The usual advice falls short. Writing from every stop works until the first one you forget. From then on they are waiting at home for a message, and you have no idea. "Back in the afternoon", on the other hand, is so vague that nobody notices when the afternoon has ended.
+
+So Jonas does not promise messages, he promises one time. Until then he can wander wherever he likes and nobody wonders. Only after that should somebody start asking. That he has to get in touch himself, and not his device, is the rule of [deliberate confirmation](/grand-finale/en/rules/deliberate-confirmation/). A phone on the handlebars can go on reporting long after the rider has left its side."""
+id = "article-why"
+title = "A missed call that means nothing"
+
+[[extra.article.sections]]
+body = """
+The time comes first. Jonas has 3 hours to answer, and they run from ten, when the [Saturday check-in](/grand-finale/en/features/regular-check-ins/) goes out, not from the moment he starts the engine. Anyone who leaves at eleven has that much less. Go by your longest loop, with lunch and fuel, not by the average one. A short [window](/grand-finale/en/glossary/#window) will alarm people over a good goulash. A long one means that they start looking for you later. So tell the people at home the real time of your return and leave the window somewhat longer. They can ring you before the [plan](/grand-finale/en/glossary/#plan) makes any move.
+
+Then the people. In the plan, a partner and a [friend](/grand-finale/en/glossary/#friend) are not the same thing twice. One should be near a phone and know what you agreed. The other should be able to get into a car and know the roads you ride. But if that other person is riding with you, it is good for the ride and bad for the plan: you are both on the same road. For such a Saturday, find somebody else.
+
+There is only one way to answer, the [code from a text message](/grand-finale/en/connectors/detection/sms-check-in/). An empty battery is enough for your silence to count, even if you are sitting happily in a beer garden.
+
+And the route? It would be tempting to tuck it in with the notice. This plan cannot do that: it sends one short sentence. Handing over a document as well would need [conditions of its own](/grand-finale/en/features/separate-effect-conditions/), and several [effects](/grand-finale/en/glossary/#action) in one [cycle](/grand-finale/en/glossary/#cycle) are still only a proposal. So tell people your route directly, before you set off."""
+id = "article-setup"
+title = "A time, two people and a route that does not fit in the plan"
+
+[[extra.article.sections]]
+body = """
+At ten the question goes out: is Jonas back? Most likely he is already riding with the phone in his pocket, and quite right too. Until one o'clock the plan does nothing. At 13:00 the window ends with no answer; SMS worked the whole time, so the silence may count. But [two of the three nodes have to agree](/grand-finale/en/rules/node-agreement/) first. One signs at 13:05, another at 13:12. Only then is there a notice for his partner and his friend.
+
+Now do the sum as a rider. Had Jonas been stuck at the roadside at half past ten, the plan would have told nobody until 13:12. For first aid that is hopelessly late. A plan like this can do one thing: see to it that somebody notices at all that afternoon. [Walk through Jonas's Saturday](/grand-finale/en/simulate/no-answer-after-a-ride/) and stop it at noon, to see how empty that stretch is.
+
+This page also has a ride minute by minute, with a route and a phone that reports by itself. It is a recording of an invented ride. Today's version follows no route. Still, there is something to take from it: in that ride his partner would also get the last position and his friend would not. Decide the same for yourself: whom you tell which way you are going, and whom only that you are going."""
+id = "article-course"
+title = "What would happen between ten and a quarter past one"
+
+[[extra.article.sections]]
+body = """
+The most treacherous mistake looks like diligence. You stop for petrol, see an unread text and copy the code at once, to have it done. With that the cycle is over. The plan cannot tell that you are only halfway, and nobody will ask about you on the way back. The answer should mean "I am home", not "I have seen the message".
+
+The second trouble is signal. The plan knows whether SMS was running as a service. About your valley it knows nothing. Spend the whole afternoon there, and to the plan it may be ordinary silence. The other way round, if nobody can show that SMS worked, then [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/). The plan stops and does not say a word to Jonas's partner. That is exactly what you see in [Tomáš's week with a broken gateway](/grand-finale/en/use-cases/contact-outage/). So nobody at home may read a quiet phone as "he made it".
+
+The third thing shows up only a week later. After a notice, and after a stop, this plan stands still until you sign it again. The next Saturday you would ride off feeling that somebody will ask after you, and nobody would. Allow for rain as well: the question also goes out on a Saturday when Jonas stayed at home. If he forgets about it, everything runs on as if he had been riding.
+
+And finally the one that matters most: a plan is no reason to ride further, or more alone, than you would without it. Never let it replace the sentence about where you are going and when you will be back."""
+id = "article-trouble"
+title = "A code typed at the petrol station and a valley with no signal"
+
+[[extra.article.sections]]
+body = """
+The notice says only that contact is missing. Everything else its recipients must know from you. Jonas could leave a slip of paper at home: which way he is going out and coming back, where he turns round, where he means to eat, what he rides and its number plate, and when he wants to be home. Every ride needs a new one, because a slip with last week's route sends help the wrong way. Below that goes what to do:
+
+1. His partner rings Jonas and sends him a message. After the agreed time, a missed call is a reason to act.
+2. The next call goes to the friend, so that neither waits for the other.
+3. Whoever is worried calls 112 at once. They need not prove anything, nor wait until something else is missed.
+4. Only then may somebody drive along the route. Setting out blindly never replaces a call to the emergency line.
+
+The operator will ask for exactly what is on that slip. Without it, his partner could only say "he went for a ride".
+
+Tell them the other half too: a notice is not news of an accident. There may be a long lunch or an empty battery behind it. Whoever rings for nothing deserves a "thank you", not a weary tone. Otherwise they will hesitate next time. How such a message should sound, and what does not belong in it, is covered by [the notice to an emergency contact](/grand-finale/en/connectors/release/emergency-escalation/)."""
+id = "article-people"
+title = "What should be on the fridge before you set off"
+
+[[extra.article.sections]]
+body = """
+Today Grand Finale only simulates. It sends no text, alerts nobody, cannot recognise an accident and does not call an ambulance. Do not count on it for a real ride.
+
+If something happens to you, or to somebody ahead of you, call [the emergency number 112](https://digital-strategy.ec.europa.eu/en/policies/112). It works all over the European Union. They will ask where you are. The road number helps, and so do your direction, the nearest village or a kilometre mark if you can find one by the road. If you do not know, call all the same.
+
+Carry the phone in your jacket, not in the bag on the tank: after a fall, the motorcycle may end up somewhere other than the rider. In Czechia it is worth having the [Záchranka app](https://www.zachrankaapp.cz/) on your phone, which sends your position along with the call for help. Install it and go through it at home, not in a ditch. Other countries have apps of their own.
+
+Then there is help that does not wait for you. Some motorcycles and some phones try to summon help by themselves after a crash. Do not take that for granted. Ask the maker whether yours can do it, whether it allows for motorcycles, whether the service is switched on and what it does without signal. That is a tool for the first minutes. The plan is not.
+
+And the most dependable thing is still a person who knows your route, keeps an eye on the clock and knows what they will do. So why play with a plan? In a [rehearsal](/grand-finale/en/topics/rehearsal/) you find out whether your two people really know what to do when it is 13:12 and Jonas has not been in touch. And the [lesson on silence](/grand-finale/en/academy/silence-and-uncertainty/) explains to them why they should not draw conclusions from it."""
+id = "article-elsewhere"
+title = "What helps at once, not after one o'clock"
 
 [[extra.consequences]]
 key = "confirm"
@@ -92,6 +244,10 @@ label = "Timeline"
 path = "en/use-cases/no-answer-after-a-ride/?view=timeline"
 title = "No answer after a motorcycle ride"
 view = "timeline"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related_audiences]]
 description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"

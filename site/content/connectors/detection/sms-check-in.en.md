@@ -18,8 +18,8 @@ id = "sms-check-in"
 kind = "connector"
 lang = "en"
 lead = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
-og_alt = "SMS check-in: reply with the code from the challenge – A Grand Finale card illustrating the made-up people the page is for: Simulated. The challenge comes as a text message and you reply with the…"
-og_image = "social/en/connector-sms-check-in.png"
+og_alt = "SMS check-in: reply with the code from the challenge – A Grand Finale card picturing the made-up people the page is for: Simulated. The challenge comes as a text message and you reply with the code…"
+og_image = "social/en/connector-sms-check-in.jpg"
 path = "en/connectors/detection/sms-check-in/"
 readers = ["family-friends", "digital-legacy", "conflict-zones", "living-alone", "solo-travellers", "walking-home"]
 role = "transport"
@@ -217,6 +217,22 @@ title = "Cryptographic key handover"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
 
 [[extra.related]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."

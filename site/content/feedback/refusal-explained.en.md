@@ -20,8 +20,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "A refusal has a named reason in the trace that you can check. What arrives outside the step in which the plan waits for it stays in the log, but the trace has no line for it. In this release no message is sent."
 motives = ["When something does not work, you need to know why, so you can fix it while there is time.", "Anyone trying to fool the plan with an old or foreign answer must fail, and you must be able to see it."]
-og_alt = "Refusal explained: why a piece of evidence does not count – A Grand Finale card illustrating the made-up people the page is for: When the plan refuses an answer, attestation or acknowledgment, it…"
-og_image = "social/en/feedback-refusal-explained.png"
+og_alt = "Refusal explained: why a piece of evidence does not count – A Grand Finale card picturing the made-up people the page is for: When the plan refuses an answer, attestation or acknowledgment, it says…"
+og_image = "social/en/feedback-refusal-explained.jpg"
 path = "en/feedback/refusal-explained/"
 position = [9, 10]
 readers = ["everyone"]
@@ -170,6 +170,10 @@ description = "When every condition holds, the plan records what it would releas
 id = "effect-simulated"
 path = "en/feedback/effect-simulated/"
 title = "Simulated effect: what would happen, but did not"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.related]]
 key = "people"

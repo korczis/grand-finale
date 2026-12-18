@@ -26,8 +26,8 @@ id = "simulator"
 kind = "feature"
 lang = "en"
 limits = "Test keys are public and valid for no service."
-og_alt = "Simulator with virtual time – A Grand Finale card illustrating the made-up people the page is for: A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI…"
-og_image = "social/en/feature-simulator.png"
+og_alt = "Simulator with virtual time – A Grand Finale card picturing the made-up people the page is for: A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and…"
+og_image = "social/en/feature-simulator.jpg"
 path = "en/features/simulator/"
 readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "implemented"
@@ -335,6 +335,10 @@ title = "Can I use it today to protect someone at risk?"
 [[extra.questions]]
 path = "en/faq/#same"
 title = "Does the browser give the same result as the command line?"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."

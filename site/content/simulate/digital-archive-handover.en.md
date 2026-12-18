@@ -14,8 +14,8 @@ editor = "en/simulate/"
 id = "archive-handover"
 kind = "simulation"
 lang = "en"
-og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card illustrating the made-up people the page is for: Passing a digital archive to a designated recipient: 16 steps, outcome…"
-og_image = "social/en/simulation-archive-handover.png"
+og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card picturing the made-up people the page is for: Passing a digital archive to a designated recipient: 16 steps, outcome…"
+og_image = "social/en/simulation-archive-handover.jpg"
 path = "en/simulate/digital-archive-handover/"
 readers = ["digital-legacy"]
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
@@ -444,6 +444,10 @@ path = "en/simulate/no-answer-after-a-ride/"
 state = "effected"
 state_label = "People told"
 title = "No answer after a motorcycle ride"
+
+[[extra.read_in]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

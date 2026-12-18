@@ -21,8 +21,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Každý cyklus má jasný konec se jménem. Zpráva o něm říká jen to, co plán opravdu ví. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Chceš vědět, že je cyklus za tebou a nic z něj už nevisí.", "Přátelé, kteří se tě snažili zastihnout, potřebují vědět, že můžou přestat."]
-og_alt = "Cyklus uzavřen: jak skončil a co bude dál – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Na konci cyklu plán řekne, jak skončil: potvrzený, zmeškaný, nebo odvolaný, a kdy…"
-og_image = "social/cs/feedback-cycle-closed.png"
+og_alt = "Cyklus uzavřen: jak skončil a co bude dál – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na konci cyklu plán řekne, jak skončil: potvrzený, zmeškaný, nebo odvolaný, a kdy…"
+og_image = "social/cs/feedback-cycle-closed.jpg"
 path = "zpetna-vazba/cyklus-uzavren/"
 position = [3, 10]
 readers = ["everyone"]
@@ -158,6 +158,10 @@ description = "Když plán ověří tvou odpověď a přiřadí ji k této výzv
 id = "confirmation-receipt"
 path = "zpetna-vazba/potvrzeni-prijeti/"
 title = "Potvrzení přijetí: tvoje odpověď platí"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
 [[extra.related]]
 key = "people"

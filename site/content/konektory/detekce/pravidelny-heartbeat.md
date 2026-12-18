@@ -18,8 +18,8 @@ id = "scheduled-heartbeat"
 kind = "connector"
 lang = "cs"
 lead = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
-og_alt = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží…"
-og_image = "social/cs/connector-scheduled-heartbeat.png"
+og_alt = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží…"
+og_image = "social/cs/connector-scheduled-heartbeat.jpg"
 other_family = []
 path = "konektory/detekce/pravidelny-heartbeat/"
 readers = ["self-hosters", "researchers"]
@@ -84,6 +84,10 @@ path = "konektory/detekce/citlivost/nizka-citlivost/"
 [extra.facet_links.status]
 label = "Stav"
 path = "konektory/detekce/stav/popsano/"
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.related]]
 description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."

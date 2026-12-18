@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "forged-replies"
 kind = "simulation"
 lang = "en"
-og_alt = "Forged and replayed replies – A Grand Finale card illustrating the made-up people the page is for: Forged and replayed replies: 21 steps, outcome “paused”. The command line's engine, in your browser."
-og_image = "social/en/simulation-forged-replies.png"
+og_alt = "Forged and replayed replies – A Grand Finale card picturing the made-up people the page is for: Forged and replayed replies: 21 steps, outcome “paused”. The command line's engine, in your browser."
+og_image = "social/en/simulation-forged-replies.jpg"
 path = "en/simulate/forged-replies/"
 readers = ["family-friends"]
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
@@ -634,6 +634,10 @@ path = "en/simulate/late-reply/"
 state = "awaiting"
 state_label = "Stopped in time"
 title = "A late reply stops the cycle"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."

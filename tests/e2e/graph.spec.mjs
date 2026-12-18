@@ -3,7 +3,8 @@
 // the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag,
 // buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
 // says; the engine's trace marks the path it took; a failure is said, never hidden.
-import { BASE, expect, siteText, test, wideInter } from './fixtures.mjs';
+import { gzipSync } from 'node:zlib';
+import { BASE, expect, siteText, sitemapUrls, test, wideInter } from './fixtures.mjs';
 
 const ready = async (page) => {
   await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
@@ -374,4 +375,23 @@ test.describe('one finger', () => {
     await page.touchscreen.tap(to.x, to.y);
     await expect.poll(chosen).toBe(to.id);
   });
+});
+
+// The libraries are the heaviest files of the site, so only a page with a drawing pays for them
+// (I0068). The budget is their size as sent, compressed; 607 KiB on 2026-12-18.
+const BUDGET_KIB = 640;
+test('the graph libraries load only for a drawing, and within their budget', async ({ page }) => {
+  const asked = new Set();
+  page.on('request', (r) => { if (/\/vendor\/(cytoscape|elk)/.test(r.url())) asked.add(r.url().split('?')[0].slice(BASE.length)); });
+  const plain = sitemapUrls().find((url) => !siteText(`${url.slice(BASE.length)}index.html`).includes('data-graph'));
+  expect(plain, 'a page without a drawing').toBeTruthy();
+  await page.goto(plain);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForLoadState('networkidle');
+  expect([...asked], plain).toEqual([]);
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await ready(page);
+  expect([...asked].sort()).toEqual(['vendor/cytoscape.min.js', 'vendor/elk-api.js', 'vendor/elk-worker.min.js']);
+  const sent = [...asked].reduce((sum, rel) => sum + gzipSync(siteText(rel)).length, 0) / 1024;
+  expect(sent).toBeLessThan(BUDGET_KIB);
 });

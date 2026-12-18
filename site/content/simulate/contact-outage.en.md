@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "contact-outage"
 kind = "simulation"
 lang = "en"
-og_alt = "Contact outage: unknown, not escalation – A Grand Finale card illustrating the made-up people the page is for: Contact outage: unknown, not escalation: 4 steps, outcome “paused”. The command line's…"
-og_image = "social/en/simulation-contact-outage.png"
+og_alt = "Contact outage: unknown, not escalation – A Grand Finale card picturing the made-up people the page is for: Contact outage: unknown, not escalation: 4 steps, outcome “paused”. The command line's…"
+og_image = "social/en/simulation-contact-outage.jpg"
 path = "en/simulate/contact-outage/"
 readers = ["away-for-a-while"]
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
@@ -189,6 +189,10 @@ path = "en/simulate/friend-confirmation/"
 state = "awaiting"
 state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

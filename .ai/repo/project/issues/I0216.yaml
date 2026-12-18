@@ -28,4 +28,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T22:20:05Z
+started_at: 2026-12-18T22:19:51Z
+started_event: sha256:f8f661e4247df86fd87db9e03f41f295e20cc903885836a2a849297229dcc187
+verified_at: 2026-12-18T22:19:56Z
+verified_event: sha256:c285d733c80620472a477a3ae3326ef14cc8575916975c3a2d1879788d4ac7c3
+completed_at: 2026-12-18T22:20:05Z
+completed_event: sha256:5aa8303589db564b035a3d63dcda82fca01a72e65c168b451f67d0ee72d6cbd7
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "GF_LIVE=1 npm run test:e2e, the verify job of .github/workflows/pages.yml"
+    result: "3 tests passed on https://github.com/korczis/grand-finale/actions/runs/50384638367: no run whose cycle closed is called waiting, on its page, in the player or on a card, in both languages. In the job engine / rust of the same run a_closed_cycle_names_the_ending_and_an_open_one_is_still_waiting reads a run before its first cycle as scheduled, and every_ending_of_a_run_has_its_words_in_both_languages passes"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50384638367"
+    commit: f0b58ab53e630d19b55d80acc7b40f01947634f3
+    recorded_at: 2026-12-18T22:20:02Z

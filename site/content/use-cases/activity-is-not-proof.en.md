@@ -16,8 +16,8 @@ id = "activity-not-proof"
 inputs = ["A Git commit", "A scheduled post", "A chain transaction", "A link fetch by a scanner"]
 kind = "use_case"
 lang = "en"
-og_alt = "Activity is not confirmation – A Grand Finale card illustrating the made-up people the page is for: Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms…"
-og_image = "social/en/use-case-activity-not-proof.png"
+og_alt = "Activity is not confirmation – A Grand Finale card picturing the made-up people the page is for: Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the…"
+og_image = "social/en/use-case-activity-not-proof.jpg"
 outcome = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a [friends' quorum](/grand-finale/en/glossary/#quorum) the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/activity-is-not-proof/"
 readers = ["journalists", "researchers"]
@@ -583,6 +583,10 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:window", "challenge:window", "window:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
 nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
+
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
 
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."

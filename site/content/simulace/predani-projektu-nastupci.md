@@ -14,8 +14,8 @@ editor = "simulace/"
 id = "maintainer-handover"
 kind = "simulation"
 lang = "cs"
-og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“…"
-og_image = "social/cs/simulation-maintainer-handover.png"
+og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“…"
+og_image = "social/cs/simulation-maintainer-handover.jpg"
 path = "simulace/predani-projektu-nastupci/"
 readers = ["maintainers-founders"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
@@ -442,6 +442,10 @@ path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
 state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.read_in]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

@@ -102,8 +102,8 @@ id = "visual-editor"
 kind = "feature"
 lang = "cs"
 limits = "Editor je formulář po uzlech: plán v něm nenakreslíš a nepřidáš do něj uzel ani hranu. Podepisování skutečným klíčem v prohlížeči není."
-og_alt = "Editor plánu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako…"
-og_image = "social/cs/feature-visual-editor.png"
+og_alt = "Editor plánu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako…"
+og_image = "social/cs/feature-visual-editor.jpg"
 path = "funkce/vizualni-editor/"
 readers = ["self-hosters"]
 status = "implemented"
@@ -387,6 +387,10 @@ surface = "docs"
 [[extra.questions]]
 path = "otazky/#same"
 title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."

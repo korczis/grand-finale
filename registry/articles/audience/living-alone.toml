@@ -1,0 +1,163 @@
+# Living alone: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber cestu, kterou už dnes používáš. Když jsou to esemesky, nepouštěj se kvůli plánu do ničeho nového.",
+  "Spoj odpověď s něčím, co děláš rád, třeba se zaléváním nebo s ranním čajem.",
+  "Najdi tři lidi, kterých se plán smí zeptat, a ať aspoň jeden bydlí tak blízko, že u tebe může zazvonit.",
+  "Dej někomu z nich klíče od bytu, nebo mu řekni, kdo je má.",
+  "Domluv se s rodinou, že za tebe nikdo neodpovídá, ani v dobrém.",
+  "Ujasni si, co použiješ při pádu nebo nevolnosti. Plán to není.",
+  "Pusť si běžný cyklus v simulaci a ukaž ho dětem, než jim cokoli vysvětlíš.",
+]
+en.checklist = [
+  "Pick a way you already use. If that is text messages, do not take up anything new for the sake of the plan.",
+  "Tie the answer to something you like doing, such as watering the plants or making your morning tea.",
+  "Find three people the plan may ask, at least one of them near enough to ring your doorbell.",
+  "Give one of them a key to your home, or tell them who has it.",
+  "Agree with the family that nobody answers for you, not even out of kindness.",
+  "Decide what you will use after a fall or if you feel ill. The plan is not it.",
+  "Play an ordinary cycle in the simulation and show it to your children before you explain anything.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Mezi dozorem a zapomenutím"
+en.title = "Between being watched and being forgotten"
+cs.body = """
+Karlovy děti to myslí dobře. Rády by volaly každé ráno a slyšely, že táta vstal. Karel ale tuší, jak by to dopadlo. Hovor by brzy zvedal jen proto, aby se na druhé straně nikdo nelekl. Z otázky „jak se máš“ by zbylo „jsi tam?“ a z povídání o kytkách by se stala docházka.
+
+Odmítnout děti úplně ale taky nechce. Kdo bydlí sám, může zmizet lidem z očí, aniž by si toho hned všimli. Ne proto, že by jim byl lhostejný. Syn si myslí, že s ním mluvila dcera, dcera počítá se sousedkou a sousedka ví, že přece volají děti. Každý má kousek pravdy a nikdo celek.
+
+Karel proto hledal dohodu, která ho nebude nic stát, když je všechno v pořádku. Jednou za čas dá najevo, že tu je, a tím to končí. Musí to ale udělat sám a schválně, říká pravidlo o [vědomém potvrzení](rule:deliberate-confirmation). Rozsvícené okno, nákup zaplacený kartou ani otevřený e-mail za odpověď neplatí. Plán se po nich ani nepídí. A to je ta důstojná část: nikdo nesleduje, kdy Karel vstává, kam chodí a jestli dnes mluvil s lidmi. Zeptá se ho a počká, co řekne.
+"""
+en.body = """
+Karel's children mean well. They would like to ring every morning and hear that Dad is up. But Karel can guess how that would go. Soon he would pick up only so that nobody at the other end took fright. "How are you" would shrink to "are you there?", and a chat about his plants would turn into a roll call.
+
+He does not want to shut his children out either. Someone who lives alone can slip out of sight without anyone noticing at once. Not because nobody cares. The son thinks the daughter has spoken to him, the daughter counts on the woman next door, and she knows that the children ring. Each holds a piece of the truth and nobody has the whole.
+
+So Karel looked for an arrangement that costs him nothing while all is well. Now and then he shows that he is there, and that is that. But he has to do it himself and on purpose, says the rule of [deliberate confirmation](rule:deliberate-confirmation). A lit window, a card payment at the shop or an opened e-mail is no answer. The plan does not go looking for them. And that is the dignified part: nobody watches when Karel gets up, where he goes or whether he has talked to anyone today. It asks him, and waits for what he says.
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Jak to zařídit, aby to neobtěžovalo"
+en.title = "How to set it up so that it stays out of your way"
+cs.body = """
+Karel má na odpověď 7 dní a [pravidelná výzva](feature:regular-challenges) se vydává po 14 dnech. Tak dlouhé okno není lenost. Dovolí ti odjet za sestrou, proležet rýmu nebo nechat mobil den v předsíni, aniž bys někoho vyplašil. Potíž bývá spíš v paměti. Pomáhá spojit odpověď s něčím, co děláš stejně. Karel by ji mohl mít u konve na zalévání.
+
+Cestu vybírej podle zvyku, ne podle toho, co je modernější. [Odpověď kódem z SMS](connector:sms-check-in) zvládne i starý telefon s tlačítky. [Potvrzení e-mailem](connector:email-check-in) sedne tomu, kdo si poštu čte u snídaně. Karel má ještě třetí cestu, podepsanou odpověď do Git repozitáře. To je úložiště na počítači, které mu připravila vnučka. Stačí mu vždycky jen jedna z nich.
+
+A teď to, co se snadno přehlédne. Kdo ti s nastavením pomáhá, neměl by si nechat klíč. Kdyby vnučka mohla podepisovat za dědu, jeho odpověď by už neříkala nic o něm. Stejně tak dopadne dcera, která mu při nedělní návštěvě ochotně opíše kód z mobilu. Myslí to hezky, a přitom právě vyřadila jedinou věc, kvůli které plán existuje. Pomoc s přístrojem ano, odpověď ne.
+"""
+en.body = """
+Karel has 7 days to answer, and the next [regular check-in](feature:regular-challenges) comes round after 14 days. A window that long is not slackness. It lets you visit your sister, sit out a cold or leave your mobile in the hall for a day without alarming anyone. The trouble is more often memory. It helps to tie the answer to something you do anyway. Karel could keep his next to the watering can.
+
+Choose the way by habit, not by what is newer. An old phone with buttons can manage to [answer with the code from a text message](connector:sms-check-in). [Confirming by e-mail](connector:email-check-in) suits someone who reads their post over breakfast. Karel has a third way too, a signed reply in a Git repository. That is a store on the computer, which his granddaughter set up for him. Any one of them is enough each time.
+
+Now for something that is easy to miss. Whoever helps you set it up should not keep the key. If his granddaughter could sign for Karel, his answer would no longer say anything about him. The same goes for a daughter who kindly types in the code from his mobile on a Sunday visit. She means well, and yet she has just switched off the one thing the plan is for. Help with the device, yes. The answer itself, no.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Dva cykly, ve kterých se nic nestane"
+en.title = "Two cycles in which nothing happens"
+cs.body = """
+Většina příběhů na tomhle webu má zápletku. Karlův ne, a proto stojí za přečtení. Výzva odejde třemi cestami a Karel ji nechá být. Zrovna přesazuje kytky. Po 2 dnech si sedne k počítači a odpoví podpisem. Plán ověří, že podpis patří jemu a míří k této výzvě, a cyklus zavře.
+
+Podruhé je to ještě kratší. Další výzva odejde 14 dní po té první, Karel do 1 dne opíše kód z SMS a vrátí se k čaji. Kód platí jen pro tuhle jednu výzvu. Na příště by už neplatil, takže si ho nemusí nikam psát ani pamatovat.
+
+Teď si představ, co z toho mají děti. Nic. Nepřišlo jim upozornění, tabulka ani zelená tečka. [Projdi si oba cykly v simulaci](simulation:regular-check-in) a všímej si hlavně toho, co v průběhu chybí: otázka přátelům, rozhodování serverů, jakákoli zpráva ven. Zůstane jen krátký zápis v plánu, [jak cyklus skončil](guide:cycle-closed) a kdy začne další. Takhle má vypadat skoro celý život takového plánu. Jestli tě to trochu nudí, je nastavený dobře.
+
+Pro srovnání se podívej i na chvíli, kdy odpověď nepřijde. U Jany se plán zeptal přátel, kamarádka jí prostě zavolala a [jeden podpis všechno ukončil](use_case:friend-confirmation).
+"""
+en.body = """
+Most stories on this site have a plot. Karel's does not, and that is why it is worth reading. The check-in goes out by three ways and Karel lets it be. He is busy repotting his plants. After 2 days he sits down at the computer and answers with a signature. The plan checks that the signature is his and belongs to this very check-in, and closes the cycle.
+
+The second time is shorter still. The next check-in goes out 14 days after the first. Within 1 day Karel copies the code from the text message and goes back to his tea. The code fits only this one. Next time it would not count, so he need not write it down or remember it.
+
+Now think what his children get out of this. Nothing. No notice, no chart, no green dot. [Walk through both cycles in the simulation](simulation:regular-check-in) and look above all for what is missing: no question to friends, no decision by the servers, no message to anyone. All that stays is a short note in the plan of [how the cycle ended](guide:cycle-closed) and when the next begins. Nearly the whole life of such a plan should look like this. If it bores you a little, it is set up well.
+
+For comparison, look at a time when no answer comes. In Jana's story the plan asked her friends, one of them simply rang her, and [a single signature ended it all](use_case:friend-confirmation).
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Co plán nepozná a kdy zbytečně zneklidní"
+en.title = "What the plan cannot tell, and when it worries people for nothing"
+cs.body = """
+Nejdřív to nejdůležitější: je pomalý. Řekněme, že Karel odpoví ráno a odpoledne už nebude moct k telefonu. Další výzva odejde až ve svém termínu, jednou za 14 dní. Pak běží 7 dní na odpověď. Teprve potom se plán zeptá přátel, a ti mají ještě 3 dny. Na pád v koupelně je to k ničemu. Zkrátit rozestup nepomůže: na rychlou pomoc by to pořád nestačilo a z klidu by byla zase docházka.
+
+Plán také nevidí do bytu. O mobilu vypnutém v kapse kabátu víš jen ty. SMS odešla, pošta běžela, a tak se ticho počítá. Přátelé dostanou otázku, někdo zazvoní a najde Karla na balkoně. Trapné to být nemusí, když si předem řeknete, že se to jednou stane. Něco jiného je porucha po cestě. Když se nedá doložit, že po celé okno fungovaly aspoň dvě ze tří cest, platí, že [neznámý stav není mlčení](rule:unknown-is-not-silence). Plán se zastaví, přátel se neptá a čeká na člověka.
+
+A pak jsou tu podvodníci. Zpráva, která vypadá jako výzva, může přijít od kohokoli. Pravá chce jediné: opsat zpátky kód, který stojí přímo v ní. Kód od banky nebo z jiné služby nikdy nikomu neposílej, ať o něj prosí kdokoli. Výzva po tobě nechce ani heslo, číslo karty nebo peníze. Když chce, smaž ji a zavolej někomu z rodiny. Co se za odpověď počítá a co ne, ukazuje krátká [lekce o vědomé odpovědi](lesson:confirmation-is-evidence).
+"""
+en.body = """
+The most important thing first: it is slow. Say Karel answers in the morning and by the afternoon he cannot get to the phone. The next check-in goes out only on its own date, once every 14 days. Then there are 7 days to answer. Only after that does the plan ask the friends, and they have another 3 days. For a fall in the bathroom that is no use at all. A shorter gap would not mend it: it would still be too slow for quick help, and the peace would turn into a roll call again.
+
+Nor can the plan see into your home. Only you know that your mobile is switched off in a coat pocket. The text went out, the mail was running, and so the silence counts. The friends are asked, someone rings the bell and finds Karel out on the balcony. It need not be awkward if you all agree beforehand that it will happen one day. A fault along the way is a different matter. Unless at least two of the three ways verifiably worked for the whole window, [unknown is not silence](rule:unknown-is-not-silence). The plan stops, does not ask the friends and waits for a person.
+
+And then there are fraudsters. Anyone can send a message that looks like a check-in. A real one wants a single thing: the code written in that same message, copied back. Never send anyone a code from your bank or another service, whoever asks for it. Nor does a check-in want your password, your card number or money. If it does, delete it and ring someone in the family. A short [lesson on answering on purpose](lesson:confirmation-is-evidence) shows what counts as an answer and what does not.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Jak to říct dětem, aby se neurazily"
+en.title = "How to tell your children without hurting them"
+cs.body = """
+Věta „nevolejte mi každé ráno“ zní jako zabouchnuté dveře. Zkus ji otočit: „Volejte, když si chcete povídat. Kontrolovat mě nemusíte, na to máme dohodu.“ Dětem tím nebereš místo ve svém životě, jen jednu povinnost. Karel navíc získá hovory, ve kterých se mluví o něčem jiném než o tom, jestli vstal včas.
+
+Pak proberte, koho se plán smí zeptat. Děti jsou první nápad, ale dcera z druhého konce republiky u dveří nezazvoní. Dobrá trojice může být dcera, soused a kamarád od karet. Každý z těchto [důvěryhodných kontaktů](feature:trusted-contacts) má vlastní klíč a jediný podpis „zastihl jsem ho“ cyklus zavře. Nic dalšího se po nich nechce. Nemají hlásit, jak to u tebe vypadá, jestli jíš a jestli máš uklizeno. Kdo tu roli přijme, ať si přečte, [co jeho podpis znamená](audience:family-friends), a hlavně ať ví, že smí i odmítnout.
+
+Jednu věc řekni rovnou. Když plán mlčí, není to zpráva, že je táta v pořádku. Znamená to jen, že nemá důvod se ptát. Kdo si to splete, přestane volat úplně, a to by byla špatná výměna. A vnučka, která všechno nastavila? Ať to ukáže ještě někomu. Až si Karel pořídí nové číslo, bude potřeba [plán upravit a znovu podepsat](guide:revise-plan), a ona může být zrovna na prázdninách.
+"""
+en.body = """
+"Don't ring me every morning" sounds like a door slammed shut. Try turning it round: "Ring when you feel like a chat. You need not check on me, we have an arrangement for that." You are not taking away your children's place in your life, only one duty. And Karel gains phone calls that are about something other than whether he got up on time.
+
+Then talk over whom the plan may ask. Children are the first idea, but a daughter at the other end of the country cannot ring the doorbell. A good three might be a daughter, a neighbour and a friend from the card table. Each of these [trusted contacts](feature:trusted-contacts) has their own key, and one signature saying "I reached him" closes the cycle. Nothing more is asked of them. They are not to report what your place looks like, whether you eat or whether you have tidied up. Whoever takes on the part should read [what their signature means](audience:family-friends), and above all should know that they may say no.
+
+Say one thing plainly. When the plan is quiet, that is not news that Dad is fine. It only means it has no reason to ask. Anyone who confuses the two will stop ringing at all, and that would be a poor exchange. And the granddaughter who set it all up? Let her show someone else as well. When Karel gets a new number he will have to [change the plan and sign it again](guide:revise-plan), and she may be away on holiday just then.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Na co je telefon, soused a tlačítko"
+en.title = "What the phone, the neighbour and the button are for"
+cs.body = """
+Dnešní verze je jen simulace. Žádnou SMS nepošle a nikoho se nezeptá, takže kvůli ní neruš nic, co ti teď funguje. Ani hotový plán by nebyl hlídač zdraví. Když je zle, volá se [evropská tísňová linka 112](out:emergency-112). Jestli se bojíš pádu, poohlédni se po tísňové péči, tedy po tlačítku, které máš u sebe. Nabízí ji třeba [organizace Život 90](out:zivot90), která má i bezplatnou linku pro seniory, když si chceš jen s někým promluvit.
+
+Nejvíc práce stejně udělají obyčejné věci. Náhradní klíče u někoho, kdo je najde i potmě. Papír na lednici s léky a čísly, protože do zamčeného mobilu se soused nedostane. Pár slov s paní z pošty. Plán tohle nenahradí, jen hlídá mezeru, kterou nikdo jiný nevidí.
+
+Ještě jedna poctivá poznámka. Karlův běh používá obecný vzorový plán a ten má na samém konci i předání vymyšleného dokumentu. Pokud nic předávat nechceš, bližší ti bude plán, po kterém se ti [jen ozve někdo, komu věříš](use_case:trusted-person-reaches). A jestli naopak přemýšlíš, komu jednou připadnou fotky a dopisy, přečti si, jak to řeší [Jana s rodinným archivem](audience:digital-legacy). Obojí v jednom plánu spíš zamotá hlavu tobě i dětem.
+"""
+en.body = """
+Today's version is only a simulation. It sends no text and asks nobody, so do not give up anything that works for you now. Even a finished plan would not watch over your health. In an emergency you ring [112, the European emergency number](out:emergency-112). If falling worries you, look for an alarm service, meaning a button you keep on you. In Czechia one is offered by [the organisation Život 90](out:zivot90), which also runs a free helpline for older people, for when you simply want to talk.
+
+Ordinary things will do most of the work anyway. A spare key with someone who could find it in the dark. A sheet on the fridge with your medicines and phone numbers, because a neighbour cannot get into a locked mobile. A few words with the woman at the post office. The plan does not replace any of this, it only minds a gap that nobody else sees.
+
+One more honest note. Karel's run uses the general sample plan, and at its very end that one also hands over a made-up document. If you have nothing to hand over, a plan after which [someone you trust simply gets in touch](use_case:trusted-person-reaches) will suit you better. And if you are wondering who should have your photographs and letters one day, read how [Jana deals with the family archive](audience:digital-legacy). Both in one plan would more likely muddle you and your children alike.
+"""
+
+[[question]]
+cs.q = "Uvidí děti, kdy jsem odpověděl?"
+en.q = "Will my children see when I answered?"
+cs.a = "Ne. Dokud odpovídáš, nedozví se nic, ani že se plán ptal. Ozve se jim teprve tehdy, když okno skončí bez odpovědi a cesty k tobě fungovaly. Kdo chce vědět víc, ať ti zavolá."
+en.a = "No. As long as you answer, they learn nothing, not even that the plan asked. It turns to them only when the window ends without an answer and the ways to you worked. Anyone who wants to know more can ring you."
+
+[[question]]
+cs.q = "Co když budu v nemocnici bez telefonu?"
+en.q = "What if I am in hospital without my phone?"
+cs.a = "Plán nepozná, kde jsi. Po skončení okna se zeptá lidí, které sis vybral. Stačí, když tě některý z nich navštíví a podepíše, že tě zastihl, a cyklus se zavře. Proto se hodí mít mezi nimi i [nouzový kontakt z rodiny](connector:emergency-contact), kterému by z nemocnice volali."
+en.a = "The plan cannot tell where you are. Once the window ends, it asks the people you chose. It is enough if one of them visits you and signs that they reached you, and the cycle closes. That is why it helps to have a [family emergency contact](connector:emergency-contact) among them, someone the hospital would ring."
+
+[[question]]
+cs.q = "Co když si vzpomenu pozdě?"
+en.q = "What if I remember too late?"
+cs.a = "Odpověz i tak. [Pozdní platná odpověď](rule:hold-and-stand-down) plán zastaví, dokud neskončí ochranná lhůta. Nejspíš ti mezitím jen zavolá někdo, koho sis sám vybral. Poděkuj mu, vzal svůj slib vážně."
+en.a = "Answer all the same. A [valid late answer](rule:hold-and-stand-down) stops the plan as long as the hold has not ended. Most likely all that happens in the meantime is a call from someone you chose yourself. Thank them for it, they took their promise seriously."
+
+[[question]]
+cs.q = "Musím umět s počítačem?"
+en.q = "Do I have to be good with computers?"
+cs.a = "Na samotnou odpověď ne, opsat kód z SMS stačí. S nastavením si nech pomoct od někoho trpělivého a chtěj, aby ti všechno ukázal dvakrát. Odpovídat a rozhodovat o lidech v plánu máš ale vždycky ty."
+en.a = "Not for the answer itself, copying a code from a text message is enough. For the setup, get help from someone patient and have them show you everything twice. But answering, and deciding who is in the plan, is always up to you."

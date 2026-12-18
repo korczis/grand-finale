@@ -1,0 +1,28 @@
+id: I0218
+milestone: M008
+title: "A shared link shows the page's photograph, not a drawing"
+slug: share-cards-show-the-photo
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The social card of the home page shows the photograph the page opens with, and every card whose person has a photograph shows it, as a JPEG light enough for messengers."
+why: "The owner, 2026-12-18, sharing the home page: 'jaktoze seo/og/fb/twitter nahled pri share neni' with the opening photograph. Measured the same day: the tags were complete and crawlers got the card (200, 1200x630, 284 kB PNG), but all cards drew their people."
+scope:
+  - "xtask/"
+  - "scripts/"
+  - "site/"
+  - "tests/e2e/"
+  - "registry/site.toml"
+  - ".ai/repo/rules/project/"
+depends_on: [I0161]
+acceptance_criteria:
+  - "The home page's card in both languages shows img/continuity-hero.webp"
+  - "Every audience with a photograph shares that photograph"
+  - "Every card is a 1200x630 JPEG of at most 300 kB, and its tags say so"
+validation:
+  - "node --test scripts/cards.test.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit, and the card read from production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

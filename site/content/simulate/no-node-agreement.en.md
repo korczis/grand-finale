@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "no-node-agreement"
 kind = "simulation"
 lang = "en"
-og_alt = "Missing node agreement leads to a pause – A Grand Finale card illustrating the made-up people the page is for: Missing node agreement leads to a pause: 18 steps, outcome “paused”. The command line's…"
-og_image = "social/en/simulation-no-node-agreement.png"
+og_alt = "Missing node agreement leads to a pause – A Grand Finale card picturing the made-up people the page is for: Missing node agreement leads to a pause: 18 steps, outcome “paused”. The command line's…"
+og_image = "social/en/simulation-no-node-agreement.jpg"
 path = "en/simulate/no-node-agreement/"
 readers = ["conflict-zones"]
 timeline_alt = "Timeline (derived from the simulation): Missing node agreement leads to a pause"
@@ -541,6 +541,10 @@ path = "en/simulate/recovery-after-lost-connection/"
 state = "effected"
 state_label = "Handed over"
 title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

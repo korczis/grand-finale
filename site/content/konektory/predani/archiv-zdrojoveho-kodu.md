@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
-og_alt = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které…"
-og_image = "social/cs/connector-source-archive.png"
+og_alt = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které…"
+og_image = "social/cs/connector-source-archive.jpg"
 path = "konektory/predani/archiv-zdrojoveho-kodu/"
 readers = ["self-hosters", "maintainers-founders", "researchers"]
 reversibility = "irreversible"
@@ -297,11 +297,6 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 
 [[extra.tags]]
 id = "handover"

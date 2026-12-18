@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
-og_alt = "An encrypted source code archive for named successors – A Grand Finale card illustrating the made-up people the page is for: Documented. A full copy of chosen repositories, encrypted for the people…"
-og_image = "social/en/connector-source-archive.png"
+og_alt = "An encrypted source code archive for named successors – A Grand Finale card picturing the made-up people the page is for: Documented. A full copy of chosen repositories, encrypted for the people you…"
+og_image = "social/en/connector-source-archive.jpg"
 path = "en/connectors/release/source-code-archive/"
 readers = ["self-hosters", "maintainers-founders", "researchers"]
 reversibility = "irreversible"
@@ -297,11 +297,6 @@ title = "People you trust"
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
 
 [[extra.tags]]
 id = "handover"

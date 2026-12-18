@@ -1,0 +1,58 @@
+# The skeletons of long texts: which parts an article of each page family has, how long it is, and
+# what it must link. A family is a folder here, and its pages are named by their kind. Adding a
+# family is adding a skeleton and one article per page; xtask/src/articles.rs, the page template
+# (site/templates/gf/skeleton.html) and the browser tests follow from it.
+#
+#   pages      the kinds of page (front matter `kind`) the family holds
+#   article    the fewest and the most characters of the article itself, in each language
+#   page       the fewest characters a reader gets on the page: `own` and the article together
+#   own        where the page's own running text is, as paths in its front matter
+#   links      different pages of this site an article links, and `kinds` of how many kinds
+#   cites      relations of the page that the article must link, each of them
+#   within     the connector groups it may link from (absent: any)
+#   runs       the use cases whose plans and runs its numbers must come from (absent: any)
+#   person     whose story it tells: named in at least three parts
+#   outside    whether it must name help or a tool outside this site
+
+[[skeleton]]
+id = "audience"
+pages = ["audience"]
+article = [7200, 16200]
+page = 7200
+own = ["story.perex", "story.paragraph", "helps", "decision", "limit", "steps", "consequences.text"]
+links = 12
+kinds = 6
+checklist = [5, 8]
+questions = [3, 6]
+cites = ["cta", "rules", "features"]
+within = ["connector_groups"]
+runs = ["use_case", "also"]
+person = "story.name"
+outside = true
+section = [
+  { id = "why", asks = "What is at stake for this reader, and why does the usual answer fall short?" },
+  { id = "setup", asks = "What do they decide before the plan runs, and what does each choice cost?" },
+  { id = "course", asks = "What happens in the run of this page, step by step, with the numbers of its plan?" },
+  { id = "trouble", asks = "What goes wrong, what does the plan not see, and what is the mistake people make?" },
+  { id = "people", asks = "Who has to know, and what exactly do you tell them?" },
+  { id = "elsewhere", asks = "What does the plan not solve today, and who or what really helps?" },
+]
+
+[[skeleton]]
+id = "hub"
+pages = ["list-audiences"]
+article = [7200, 16200]
+page = 7200
+links = 12
+kinds = 6
+checklist = [5, 8]
+questions = [3, 6]
+cites = ["items"]
+outside = true
+section = [
+  { id = "why", asks = "By what question does a reader find their page here?" },
+  { id = "choose", asks = "Which page answers which question, and how do the similar ones differ?" },
+  { id = "shared", asks = "What do all of them have in common?" },
+  { id = "elsewhere", asks = "When does none of them help, and what does?" },
+  { id = "start", asks = "What is the first step today?" },
+]

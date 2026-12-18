@@ -8,14 +8,14 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 111
+count = 107
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
 lang = "en"
 lead = "Silence means something only when the ways to reach you verifiably worked the whole time. When that cannot be shown, the state is unknown, the plan pauses and waits for a person."
-og_alt = "Silence and doubt – A Grand Finale card illustrating the made-up people the page is for: When silence counts, when the state is unknown, and why the plan would rather stop when in doubt."
-og_image = "social/en/topic-silence.png"
+og_alt = "Silence and doubt – A Grand Finale card picturing the made-up people the page is for: When silence counts, when the state is unknown, and why the plan would rather stop when in doubt."
+og_image = "social/en/topic-silence.jpg"
 path = "en/topics/silence-and-doubt/"
 readers = ["everyone"]
 title_tag = "Silence and doubt · Grand Finale"
@@ -240,11 +240,6 @@ path = "en/for/family-business/"
 title = "A family business: a late reply breaks nothing"
 
 [[extra.groups.items]]
-description = "A measuring station keeps uploading while the scientist has not answered. Why the plan records automatic activity but never counts it as a reply."
-path = "en/for/field-researchers/"
-title = "A field scientist: the station sends, but not your answer"
-
-[[extra.groups.items]]
 description = "A hiker sends a stand-down before her trip and thinks the matter is settled. Why the plan does not count it, and what really stops it."
 path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
@@ -253,11 +248,6 @@ title = "Travelling solo: a stand-down sent ahead is not enough"
 description = "After an evening walk home the check-in is missing. Two people chosen in advance get a private notice that contact is lost, and nothing else."
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
-
-[[extra.groups.items]]
-description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
-path = "en/for/"
-title = "Who it is for"
 
 [[extra.groups]]
 at = "en/use-cases/"
@@ -697,11 +687,6 @@ path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
 
 [[extra.groups.items]]
-description = "Documented. A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
-path = "en/connectors/release/source-code-archive/"
-title = "An encrypted source code archive for named successors"
-
-[[extra.groups.items]]
 description = "Simulated. A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 path = "en/connectors/release/infrastructure-runbook-handover/"
 title = "A server runbook for whoever takes your infrastructure over"
@@ -715,11 +700,6 @@ title = "Operational handover: who takes over your servers and services"
 description = "Documented. When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 path = "en/connectors/release/team-escalation/"
 title = "Alerting your team when a member stops checking in"
-
-[[extra.groups.items]]
-description = "Proposed. Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
-path = "en/connectors/release/object-storage-delivery/"
-title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
 description = "Documented. When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
@@ -851,6 +831,10 @@ title = "Your rules and their limits"
 description = "How to walk through the plan step by step before you trust it, including an outage or a forgery."
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.tags]]
 id = "silence"

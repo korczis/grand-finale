@@ -20,8 +20,8 @@ kind_singular = "Akce"
 lang = "cs"
 lead = "Život se mění a plán s ním. Jen ty ho smíš upravit, a každou novou verzi musíš podepsat."
 motives = ["Přestěhoval ses nebo máš nové přátele a chceš, aby plán odpovídal skutečnosti.", "Po zkušenosti z jednoho cyklu chceš delší okno nebo opatrnější pravidlo."]
-og_alt = "Upravit plán: každá změna potřebuje tvůj nový podpis – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis…"
-og_image = "social/cs/actions-revise-plan.png"
+og_alt = "Upravit plán: každá změna potřebuje tvůj nový podpis – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis…"
+og_image = "social/cs/actions-revise-plan.jpg"
 path = "akce/upravit-plan/"
 position = [8, 10]
 readers = ["everyone"]
@@ -106,6 +106,38 @@ description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se
 id = "set-up-plan"
 path = "akce/sestavit-plan/"
 title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.read_in]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.related]]
 key = "people"

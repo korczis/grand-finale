@@ -14,8 +14,8 @@ editor = "en/simulate/"
 id = "ride-without-a-return"
 kind = "simulation"
 lang = "en"
-og_alt = "No answer after a motorcycle ride – A Grand Finale card illustrating the made-up people the page is for: No answer after a motorcycle ride: 8 steps, outcome “people told”. The command line's engine…"
-og_image = "social/en/simulation-ride-without-a-return.png"
+og_alt = "No answer after a motorcycle ride – A Grand Finale card picturing the made-up people the page is for: No answer after a motorcycle ride: 8 steps, outcome “people told”. The command line's engine, in…"
+og_image = "social/en/simulation-ride-without-a-return.jpg"
 path = "en/simulate/no-answer-after-a-ride/"
 readers = ["motorcycle-riders"]
 timeline_alt = "Timeline (derived from the simulation): No answer after a motorcycle ride"
@@ -238,6 +238,10 @@ path = "en/simulate/a-trusted-person-gets-in-touch/"
 state = "awaiting"
 state_label = "Closed"
 title = "Someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

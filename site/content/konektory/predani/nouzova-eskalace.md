@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
-og_alt = "Upozornění nouzovému kontaktu, že se neozýváš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať…"
-og_image = "social/cs/connector-emergency-escalation.png"
+og_alt = "Upozornění nouzovému kontaktu, že se neozýváš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě…"
+og_image = "social/cs/connector-emergency-escalation.jpg"
 path = "konektory/predani/nouzova-eskalace/"
 readers = ["family-friends", "conflict-zones", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
 reversibility = "irreversible"
@@ -342,6 +342,10 @@ status = "proposed"
 status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.related]]
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."

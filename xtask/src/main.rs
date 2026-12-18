@@ -4,6 +4,8 @@
 //!   traces, schemas, docs references, wiki pages, diagrams, site data and content). `--check` writes nothing and fails on drift.
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
+//! - `articles [<family>[/<page>]...]`: what is wrong with the long texts of registry/articles/, writing
+//!   nothing; `gen` refuses the same.
 //! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
 //!   site/static/api/ (ignored).
 
@@ -62,10 +64,12 @@ fn main() {
             })
         }
         Some("cards") => site::cards(&root).map(|n| println!("cards: {n} social card(s) written")),
+        Some("articles") => site::articles(&root, &args[1..])
+            .map(|_| println!("articles: every text meets the bar")),
         Some("api") => site::api(&root, args.get(1).map(String::as_str))
             .map(|n| println!("api: {n} document(s) written")),
         _ => Err(
-            "usage: cargo xtask gen [--check] | cargo xtask cards | cargo xtask api [<base url>]"
+            "usage: cargo xtask gen [--check] | cargo xtask articles [<family>[/<page>]...] | cargo xtask cards | cargo xtask api [<base url>]"
                 .into(),
         ),
     };

@@ -9,6 +9,7 @@ weight = 5
 alt = "pro-koho/novinari/"
 alt_lang = "cs"
 at_risk = true
+connector_groups = ["channels", "observation", "people", "crypto", "documents", "messages", "publication"]
 decision = "What decides is how many channels were verified healthy for the whole seven-day window: the plan wants at least two of three, and here there is only one."
 helps = "Silence alone proves nothing. Silence counts only when the channels are verifiably healthy and complete for the whole window. Otherwise the state is unknown and no irreversible step starts."
 id = "journalists"
@@ -17,8 +18,8 @@ image_alt = "Illustration: a crossed-out signal, a question mark for the unknown
 kind = "audience"
 lang = "en"
 limit = "Grand Finale protects neither you nor your sources: it does not encrypt your communication, hide your location or warn anyone in real time. Nor can it tell that you have no signal: if you will be away longer, set a longer window."
-og_alt = "A journalist in the field: a gateway outage is not silence – A Grand Finale card illustrating the made-up people the page is for: What happens when check-in status is unknown: how the system tells…"
-og_image = "social/en/audience-journalists.png"
+og_alt = "A journalist in the field: a gateway outage is not silence – A Grand Finale card picturing the made-up people the page is for: What happens when check-in status is unknown: how the system tells…"
+og_image = "social/en/audience-journalists.jpg"
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
 readers = ["journalists"]
@@ -51,6 +52,152 @@ id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
+
+[extra.article]
+characters = 8238
+checklist = ["Write down how long a silence is still normal for you. Set the window by that, not by what the newsroom would like.", "Choose three people who can find you by something other than your phone, and ask them whether they will do it.", "Agree with the newsroom who decides when the plan stops and waits for a person.", "List what the editor should receive, and cross out everything that could put a source at risk.", "Play the gateway outage in the simulation, and then an ordinary cycle in which the answer arrives in time.", "Save the contact for journalists in trouble before you leave."]
+minutes = 8
+outside = ["https://cpj.org/emergency-response/how-to-get-help/", "https://ssd.eff.org/"]
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/simulate/contact-outage/"
+title = "Simulation: Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/activity/channel-health-recorded/"
+title = "Channel health recorded: could you be reached at all?"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.links]]
+path = "en/features/evidence-verification/"
+title = "Evidence verification"
+
+[[extra.article.links]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.article.links]]
+path = "en/people/trusted-friend/"
+title = "Trusted friend: signs whether they reached you"
+
+[[extra.article.links]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.article.links]]
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.article.links]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.article.questions]]
+a = "Not by itself. The plan first asks only the friends you named in it. In the sample plan the editor is a recipient, so their turn would come at the very end, after the friends have confirmed and the [hold](/grand-finale/en/glossary/#hold) has passed, and today only in a simulation anyway."
+q = "Will the newsroom learn that I did not answer?"
+
+[[extra.article.questions]]
+a = "It still counts. Until the hold ends, a late signed answer stops the plan just as surely as a [stand-down](/grand-finale/en/glossary/#stand-down) does. The story of Ester the bookbinder shows it well: she [answered a day after the deadline](/grand-finale/en/for/family-business/) and nothing happened."
+q = "What if I answer after the deadline?"
+
+[[extra.article.questions]]
+a = "No. A plan is for people who know about it and agreed to it. A source has no place in it, neither as a friend nor in the label of a document. If you are not sure what can be read from a plan, rehearse it first with made-up names."
+q = "Should I name my source in the plan?"
+
+[[extra.article.sections]]
+body = """
+When Tomáš has been quiet for two days, it can mean anything. He is on a bus without signal. He switched his phone off because he is on his way to a source. The battery is flat. Or he is in trouble. The newsroom sees the same thing every time: nothing. And the longer that nothing lasts, the more people fill it with what they fear.
+
+In practice this leads to two mistakes. The first is raising the alarm too early. Colleagues start calling [friends](/grand-finale/en/glossary/#friend) and offices, the name of a source is said where it should not be, and next time Tomáš would rather not say where he is going. Trust like that takes a long time to rebuild. The second mistake is the opposite one: everybody gets used to his being out of reach, and nobody notices that this time is different.
+
+Grand Finale does not try to guess here. It keeps to the rule that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/). Silence starts to mean something only once there is proof that the ways to Tomáš worked the whole time and he still did not answer. A spreadsheet of names and times cannot show that, because it lists only the answers, not whether they had any way to come. Everything else is just "we do not know", and should be treated that way. A short [lesson on silence and outages](/grand-finale/en/academy/silence-and-uncertainty/) explains the difference."""
+id = "article-why"
+title = "Why a journalist's silence says nothing"
+
+[[extra.article.sections]]
+body = """
+Tomáš's [plan](/grand-finale/en/glossary/#plan) has three ways to reach him: e-mail, SMS and a signed reply in a Git repository. The point is not to have many. The point is that they do not all fail at once. Two apps on the same phone are really one way. When you choose, think about what survives a lost phone, and look at what an [SMS check-in](/grand-finale/en/connectors/detection/sms-check-in/) can do and what a [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/) can do.
+
+Then comes the rhythm. In the sample plan a [regular check-in](/grand-finale/en/features/regular-check-ins/) goes out every 14 days and there are 7 days to answer. For an editor at a desk that is plenty. Anyone going on a longer trip without signal needs a [window](/grand-finale/en/glossary/#window) longer than their longest normal silence. Ask your colleagues when they last worried about you for nothing. The window has to bear a silence at least that long. A short window is not stricter; it only scares the people around you more often. And whoever was frightened for nothing takes the next request less seriously.
+
+Finally, decide who and what:
+
+- **Friends** the plan will ask. They should be people who really can find you, not those with the highest title.
+- **Recipients**, the people the material should go to. For Tomáš they are an editor and a lawyer. The page about the [recipient](/grand-finale/en/people/recipient/) describes their part.
+- **Material** you will hand over. Less is more: hand over what another person can work with at once."""
+id = "article-setup"
+title = "What to set up before you leave"
+
+[[extra.article.sections]]
+body = """
+The check-in goes out by all three ways. After 2 days the SMS gateway stops working, and nothing comes from the Git repository to say that the [channel](/grand-finale/en/glossary/#channel) is running. Tomáš is working and knows none of this. Anyone in the newsroom who looked at the spreadsheet would see only an empty box beside his name. The plan sees more. At the end of the window the plan holds one reliable fact: e-mail worked.
+
+But one verified way is not enough, the plan wants at least two. The question is not whether Tomáš answered, but whether he had any way to. So the state is [unknown](/grand-finale/en/glossary/#unknown) and the plan stops. It does not ask the friends, nothing goes to the editor, and nothing goes to the lawyer. The sentence "the journalist is not responding" is never written anywhere, because it would claim more than the plan knows.
+
+You can [walk through all of it step by step in the simulation](/grand-finale/en/simulate/contact-outage/). Move the time and watch the moment when the channel drops. At each step you see which rule decided, and you get the same result every time you run it again. The plan keeps reports on its channels as a [channel health record](/grand-finale/en/activity/channel-health-recorded/), so afterwards you can tell exactly when it stopped knowing."""
+id = "article-course"
+title = "What happens when the gateway goes down"
+
+[[extra.article.sections]]
+body = """
+The most important limit is this: the plan can tell that the gateway was down, but it cannot tell that Tomáš had no signal. If the gateway sent the SMS and e-mail was running, the ways count as verified, even with the phone in a valley without a single bar. That silence counts. The plan then asks the friends, and they are there precisely to say what a machine does not know.
+
+It is possible to go wrong the other way too. An article that the editor scheduled in advance is published, and a post appears on Tomáš's account. From outside he seems fine. The plan does not take it as an answer, because [activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/). A scheduled text can go out without its author.
+
+And then there is forgery. Whoever gets into Tomáš's mail can write "I am fine". That is why an answer is checked for a signature or a code, and for belonging to this very check-in. You can see how that [evidence verification](/grand-finale/en/features/evidence-verification/) works in the story of a lawyer for whom somebody [kept sending answers in her name](/grand-finale/en/for/human-rights-defenders/). Against someone who holds your unlocked phone, though, no signature helps."""
+id = "article-trouble"
+title = "Where the plan can be wrong"
+
+[[extra.article.sections]]
+body = """
+A plan is useless if people first hear of it when it wants something from them. Sit down with them and tell them three things: why you chose them, what the plan will ask of them, and what it will not let them do. A friend does not decide what happened. They sign only whether they reached you, and they have 3 days for it. You can read together what exactly a [trusted friend](/grand-finale/en/people/trusted-friend/) is.
+
+The newsroom will probably ask why a shared spreadsheet and a work phone are not enough. For most trips they are. The difference shows when more people are involved and each reads the silence in their own way. An agreement made in advance settles who does what, and nobody has to invent it under stress. It can also be rehearsed, which a phone call in the middle of the night cannot.
+
+Agree as well on what happens when the plan stops. A [pause](/grand-finale/en/glossary/#pause) is not a failure, it only means that it is now a person's turn. But the plan announces it to nobody, so someone has to look at the record regularly. That person reads it, finds out what the plan could not verify, and only then picks up the phone. For Tomáš that is the duty editor, who knows whom to call and whom not to. If you want to see a more careful version, there is a [scenario](/grand-finale/en/glossary/#scenario) in which [a stricter rule judges the same silence](/grand-finale/en/use-cases/cautious-policy/)."""
+id = "article-people"
+title = "How to talk about it with the newsroom and friends"
+
+[[extra.article.sections]]
+body = """
+This version sends nothing. Everything you see here is a simulation with made-up people and documents, so do not build any real trip on it today. And even a finished plan would not be protection in the field. It does not encrypt your calls, does not hide where you are and does not rouse anybody within minutes.
+
+Others do that. The [Committee to Protect Journalists](https://cpj.org/emergency-response/how-to-get-help/) helps reporters who have got into trouble, and has advice on preparing for a trip. Securing your phone and your contact with sources is explained well in the [Surveillance Self-Defense guide](https://ssd.eff.org/). Go through both at home, not at the border, and agree with the newsroom who answers for the safety of the trip.
+
+The plan solves something narrower: that a decision you made in peace does not change in the middle of chaos. If you are also thinking of handing over confidential material, read how [Petra set up her bundle of documents](/grand-finale/en/for/whistleblowers/). What to watch for in the handover itself is covered by the topic of [a safe handover](/grand-finale/en/topics/safe-handover/)."""
+id = "article-elsewhere"
+title = "What the plan will not do, and who really helps"
 
 [[extra.connectors_detection]]
 description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
@@ -530,6 +677,14 @@ label = "Flow"
 path = "en/use-cases/contact-outage/?view=flow"
 title = "Contact outage: unknown, not escalation"
 view = "flow"
+
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related_audiences]]
 description = "Shares: Activity is not confirmation · Contact outage: unknown, not escalation · Neither activity nor a link fetch is a confirmation · Evidence verification · Regular check-ins"

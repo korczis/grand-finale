@@ -631,7 +631,7 @@ consequences = [
   "Po konci lhůty vznikne simulovaný účinek a pozdější odvolání ho už nezmění.",
   "Každý účinek má svou vlastní lhůtu a své podmínky.",
 ]
-example = "Janin plán se dostane do ochranné lhůty 48 hodin. Jana se po 40 hodinách vrátí z expedice a podepíše odvolání. Stopa ho zapíše, cyklus se zastaví a žádný účinek nevznikne."
+example = "Janin plán se dostane do ochranné lhůty 24 hodin. Jana se po 20 hodinách vrátí z expedice a podepíše odvolání. Stopa ho zapíše, cyklus se zastaví a žádný účinek nevznikne."
 
 [[entry.cs.faq]]
 q = "Co když odvolání pošlu až po konci lhůty?"
@@ -657,7 +657,7 @@ consequences = [
   "After the hold ends, the simulated effect happens and a later stand-down no longer changes it.",
   "Each effect has its own hold and its own conditions.",
 ]
-example = "Jana's plan reaches a 48-hour hold. After 40 hours Jana returns from an expedition and signs a stand-down. The trace records it, the cycle stops, and no effect happens."
+example = "Jana's plan reaches a 24-hour hold. After 20 hours Jana returns from an expedition and signs a stand-down. The trace records it, the cycle stops, and no effect happens."
 
 [[entry.en.faq]]
 q = "What if I send the stand-down after the hold ends?"

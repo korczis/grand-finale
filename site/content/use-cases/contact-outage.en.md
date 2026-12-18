@@ -15,8 +15,8 @@ id = "contact-outage"
 inputs = ["E-mail healthy for the whole [window](/grand-finale/en/glossary/#window)", "SMS healthy for 2 days, then down", "Git: no reports"]
 kind = "use_case"
 lang = "en"
-og_alt = "Contact outage: unknown, not escalation – A Grand Finale card illustrating the made-up people the page is for: What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is…"
-og_image = "social/en/use-case-contact-outage.png"
+og_alt = "Contact outage: unknown, not escalation – A Grand Finale card picturing the made-up people the page is for: What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is…"
+og_image = "social/en/use-case-contact-outage.jpg"
 outcome = "The observation is [unknown](/grand-finale/en/glossary/#unknown) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause) for human review. [Friends](/grand-finale/en/glossary/#friend) are not asked; nothing is released."
 path = "en/use-cases/contact-outage/"
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "researchers"]
@@ -512,6 +512,10 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 edges = ["", "", "challenge:window", "window:review"]
 nodes = ["challenge", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

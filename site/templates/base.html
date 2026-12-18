@@ -42,7 +42,7 @@
 <meta property="og:locale" content="{% if lang == 'cs' %}cs_CZ{% else %}en_US{% endif %}">
 <meta property="og:locale:alternate" content="{% if lang == 'cs' %}en_US{% else %}cs_CZ{% endif %}">
 <meta property="og:image" content="{{ base }}{{ ex.og_image }}">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ ex.og_alt }}">
@@ -114,6 +114,9 @@
 {% include "gf/parts/tags.html" %}
 {%- endif %}
 {% include "gf/parts/guide.html" %}
+{%- if ex.read_in is defined %}
+{% set ltitle = trans(key="article_read_in", lang=lang) %}{% set litems = ex.read_in %}{% set lid = "read-in" %}{% include "gf/parts/links.html" %}
+{%- endif %}
 {%- if ex.academy_links is defined %}
 {% set ltitle = trans(key="academy_related", lang=lang) %}{% set litems = ex.academy_links %}{% set lid = "related-academy" %}{% include "gf/parts/links.html" %}
 {%- endif %}

@@ -1,0 +1,2792 @@
+{
+  "backlinks": [
+    {
+      "by": [
+        "pro-koho/vyzkumnici-v-terenu/",
+        "pro-koho/na-cestach-bez-doprovodu/",
+        "pro-koho/cesta-domu-v-noci/",
+        "pro-koho/"
+      ],
+      "path": "pro-koho/na-cas-mimo-kontakt/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "pro-koho/motorkari/"
+    },
+    {
+      "by": [
+        "pro-koho/rodina-a-pratele/",
+        "pro-koho/ziju-sam/",
+        "pro-koho/"
+      ],
+      "path": "pro-koho/digitalni-pozustalost/"
+    },
+    {
+      "by": [
+        "pro-koho/digitalni-pozustalost/",
+        "pro-koho/ziju-sam/",
+        "pro-koho/"
+      ],
+      "path": "pro-koho/rodina-a-pratele/"
+    },
+    {
+      "by": [
+        "pro-koho/konfliktni-oblasti/",
+        "pro-koho/"
+      ],
+      "path": "pro-koho/novinari/"
+    },
+    {
+      "by": [
+        "pro-koho/novinari/",
+        "pro-koho/"
+      ],
+      "path": "pro-koho/whistlebloweri/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "pro-koho/konfliktni-oblasti/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "pro-koho/integratori/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "pro-koho/spravci-a-zakladatele/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "pro-koho/ziju-sam/"
+    },
+    {
+      "by": [
+        "pro-koho/novinari/",
+        "pro-koho/"
+      ],
+      "path": "pro-koho/rodinna-firma/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "pro-koho/vyzkumnici-v-terenu/"
+    },
+    {
+      "by": [
+        "pro-koho/novinari/",
+        "pro-koho/"
+      ],
+      "path": "pro-koho/obhajci-lidskych-prav/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/"
+      ],
+      "path": "pro-koho/na-cestach-bez-doprovodu/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "pro-koho/cesta-domu-v-noci/"
+    },
+    {
+      "by": [
+        "pro-koho/rodina-a-pratele/",
+        "pro-koho/ziju-sam/"
+      ],
+      "path": "scenare/ozve-se-ti-blizky-clovek/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/"
+      ],
+      "path": "simulace/ozve-se-ti-blizky-clovek/"
+    },
+    {
+      "by": [
+        "pro-koho/motorkari/"
+      ],
+      "path": "simulace/po-jizde-se-neozval/"
+    },
+    {
+      "by": [
+        "pro-koho/digitalni-pozustalost/"
+      ],
+      "path": "simulace/predani-digitalniho-archivu/"
+    },
+    {
+      "by": [
+        "pro-koho/rodina-a-pratele/"
+      ],
+      "path": "simulace/potvrzeni-pritelem/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "scenare/vypadek-kontaktu/"
+    },
+    {
+      "by": [
+        "pro-koho/novinari/"
+      ],
+      "path": "simulace/vypadek-kontaktu/"
+    },
+    {
+      "by": [
+        "pro-koho/whistlebloweri/"
+      ],
+      "path": "simulace/predani-duverneho-balicku/"
+    },
+    {
+      "by": [
+        "pro-koho/integratori/"
+      ],
+      "path": "scenare/obnova-po-ztrate-spojeni/"
+    },
+    {
+      "by": [
+        "pro-koho/konfliktni-oblasti/"
+      ],
+      "path": "simulace/obnova-po-ztrate-spojeni/"
+    },
+    {
+      "by": [
+        "pro-koho/integratori/"
+      ],
+      "path": "simulace/nedosazena-shoda-uzlu/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/rodina-a-pratele/"
+      ],
+      "path": "scenare/pozdni-odpoved/"
+    },
+    {
+      "by": [
+        "pro-koho/rodinna-firma/"
+      ],
+      "path": "simulace/pozdni-odpoved/"
+    },
+    {
+      "by": [
+        "pro-koho/obhajci-lidskych-prav/"
+      ],
+      "path": "simulace/podvrzene-odpovedi/"
+    },
+    {
+      "by": [
+        "pro-koho/rodinna-firma/"
+      ],
+      "path": "scenare/aktivita-neni-potvrzeni/"
+    },
+    {
+      "by": [
+        "pro-koho/vyzkumnici-v-terenu/"
+      ],
+      "path": "simulace/aktivita-neni-potvrzeni/"
+    },
+    {
+      "by": [
+        "pro-koho/novinari/"
+      ],
+      "path": "scenare/opatrna-politika/"
+    },
+    {
+      "by": [
+        "pro-koho/ziju-sam/",
+        "pro-koho/"
+      ],
+      "path": "simulace/bezne-potvrzeni/"
+    },
+    {
+      "by": [
+        "pro-koho/spravci-a-zakladatele/"
+      ],
+      "path": "simulace/predani-projektu-nastupci/"
+    },
+    {
+      "by": [
+        "pro-koho/spravci-a-zakladatele/"
+      ],
+      "path": "scenare/planovana-nepritomnost/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cestach-bez-doprovodu/"
+      ],
+      "path": "simulace/planovana-nepritomnost/"
+    },
+    {
+      "by": [
+        "pro-koho/cesta-domu-v-noci/"
+      ],
+      "path": "simulace/vecerni-cesta-domu/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "funkce/duveryhodne-kontakty/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "funkce/simulator/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "funkce/vizualni-editor/"
+    },
+    {
+      "by": [
+        "pro-koho/ziju-sam/",
+        "pro-koho/"
+      ],
+      "path": "pravidla/ochranna-lhuta-a-odvolani/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "pravidla/autorizovana-revize/"
+    },
+    {
+      "by": [
+        "pro-koho/konfliktni-oblasti/",
+        "pro-koho/integratori/"
+      ],
+      "path": "architektura/distribuovana-koordinace/"
+    },
+    {
+      "by": [
+        "pro-koho/whistlebloweri/",
+        "pro-koho/integratori/",
+        "pro-koho/"
+      ],
+      "path": "architektura/model-hrozeb/"
+    },
+    {
+      "by": [
+        "pro-koho/integratori/"
+      ],
+      "path": "architektura/samohostovane-kontroly/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cestach-bez-doprovodu/",
+        "pro-koho/"
+      ],
+      "path": "akademie/plan-predem/"
+    },
+    {
+      "by": [
+        "pro-koho/spravci-a-zakladatele/",
+        "pro-koho/ziju-sam/",
+        "pro-koho/obhajci-lidskych-prav/"
+      ],
+      "path": "akademie/vedome-potvrzeni/"
+    },
+    {
+      "by": [
+        "pro-koho/motorkari/"
+      ],
+      "path": "akademie/ticho-a-nejistota/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/konfliktni-oblasti/",
+        "pro-koho/vyzkumnici-v-terenu/"
+      ],
+      "path": "akademie/duveryhodni-lide/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cestach-bez-doprovodu/"
+      ],
+      "path": "akademie/prijemce-a-kontrola/"
+    },
+    {
+      "by": [
+        "pro-koho/rodinna-firma/",
+        "pro-koho/cesta-domu-v-noci/"
+      ],
+      "path": "akademie/zkouska-a-revize/"
+    },
+    {
+      "by": [
+        "en/for/field-researchers/",
+        "en/for/solo-travellers/",
+        "en/for/walking-home-at-night/",
+        "en/for/"
+      ],
+      "path": "en/for/away-for-a-while/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/for/motorcycle-riders/"
+    },
+    {
+      "by": [
+        "en/for/family-and-friends/",
+        "en/for/living-alone/",
+        "en/for/"
+      ],
+      "path": "en/for/digital-legacy/"
+    },
+    {
+      "by": [
+        "en/for/digital-legacy/",
+        "en/for/living-alone/",
+        "en/for/"
+      ],
+      "path": "en/for/family-and-friends/"
+    },
+    {
+      "by": [
+        "en/for/conflict-zones/",
+        "en/for/"
+      ],
+      "path": "en/for/journalists/"
+    },
+    {
+      "by": [
+        "en/for/journalists/",
+        "en/for/"
+      ],
+      "path": "en/for/whistleblowers/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/for/conflict-zones/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/for/self-hosters/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/for/maintainers-and-founders/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/for/living-alone/"
+    },
+    {
+      "by": [
+        "en/for/journalists/",
+        "en/for/"
+      ],
+      "path": "en/for/family-business/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/for/field-researchers/"
+    },
+    {
+      "by": [
+        "en/for/journalists/",
+        "en/for/"
+      ],
+      "path": "en/for/human-rights-defenders/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/",
+        "en/for/"
+      ],
+      "path": "en/for/solo-travellers/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/for/walking-home-at-night/"
+    },
+    {
+      "by": [
+        "en/for/family-and-friends/",
+        "en/for/living-alone/"
+      ],
+      "path": "en/use-cases/a-trusted-person-gets-in-touch/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/"
+      ],
+      "path": "en/simulate/a-trusted-person-gets-in-touch/"
+    },
+    {
+      "by": [
+        "en/for/motorcycle-riders/"
+      ],
+      "path": "en/simulate/no-answer-after-a-ride/"
+    },
+    {
+      "by": [
+        "en/for/digital-legacy/"
+      ],
+      "path": "en/simulate/digital-archive-handover/"
+    },
+    {
+      "by": [
+        "en/for/family-and-friends/"
+      ],
+      "path": "en/simulate/friend-confirmation/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/use-cases/contact-outage/"
+    },
+    {
+      "by": [
+        "en/for/journalists/"
+      ],
+      "path": "en/simulate/contact-outage/"
+    },
+    {
+      "by": [
+        "en/for/whistleblowers/"
+      ],
+      "path": "en/simulate/confidential-bundle-release/"
+    },
+    {
+      "by": [
+        "en/for/self-hosters/"
+      ],
+      "path": "en/use-cases/recovery-after-lost-connection/"
+    },
+    {
+      "by": [
+        "en/for/conflict-zones/"
+      ],
+      "path": "en/simulate/recovery-after-lost-connection/"
+    },
+    {
+      "by": [
+        "en/for/self-hosters/"
+      ],
+      "path": "en/simulate/no-node-agreement/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/",
+        "en/for/family-and-friends/"
+      ],
+      "path": "en/use-cases/late-reply/"
+    },
+    {
+      "by": [
+        "en/for/family-business/"
+      ],
+      "path": "en/simulate/late-reply/"
+    },
+    {
+      "by": [
+        "en/for/human-rights-defenders/"
+      ],
+      "path": "en/simulate/forged-replies/"
+    },
+    {
+      "by": [
+        "en/for/family-business/"
+      ],
+      "path": "en/use-cases/activity-is-not-proof/"
+    },
+    {
+      "by": [
+        "en/for/field-researchers/"
+      ],
+      "path": "en/simulate/activity-is-not-proof/"
+    },
+    {
+      "by": [
+        "en/for/journalists/"
+      ],
+      "path": "en/use-cases/cautious-policy/"
+    },
+    {
+      "by": [
+        "en/for/living-alone/",
+        "en/for/"
+      ],
+      "path": "en/simulate/regular-check-in/"
+    },
+    {
+      "by": [
+        "en/for/maintainers-and-founders/"
+      ],
+      "path": "en/simulate/project-handover-to-successor/"
+    },
+    {
+      "by": [
+        "en/for/maintainers-and-founders/"
+      ],
+      "path": "en/use-cases/planned-absence/"
+    },
+    {
+      "by": [
+        "en/for/solo-travellers/"
+      ],
+      "path": "en/simulate/planned-absence/"
+    },
+    {
+      "by": [
+        "en/for/walking-home-at-night/"
+      ],
+      "path": "en/simulate/evening-walk-home/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/features/trusted-contacts/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/features/simulator/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/features/visual-editor/"
+    },
+    {
+      "by": [
+        "en/for/living-alone/",
+        "en/for/"
+      ],
+      "path": "en/rules/hold-and-stand-down/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/rules/authorized-revision/"
+    },
+    {
+      "by": [
+        "en/for/conflict-zones/",
+        "en/for/self-hosters/"
+      ],
+      "path": "en/architecture/distributed-coordination/"
+    },
+    {
+      "by": [
+        "en/for/whistleblowers/",
+        "en/for/self-hosters/",
+        "en/for/"
+      ],
+      "path": "en/architecture/threat-model/"
+    },
+    {
+      "by": [
+        "en/for/self-hosters/"
+      ],
+      "path": "en/architecture/self-hosted-check-ins/"
+    },
+    {
+      "by": [
+        "en/for/solo-travellers/",
+        "en/for/"
+      ],
+      "path": "en/academy/plan-ahead/"
+    },
+    {
+      "by": [
+        "en/for/maintainers-and-founders/",
+        "en/for/living-alone/",
+        "en/for/human-rights-defenders/"
+      ],
+      "path": "en/academy/deliberate-check-ins/"
+    },
+    {
+      "by": [
+        "en/for/motorcycle-riders/"
+      ],
+      "path": "en/academy/silence-and-uncertainty/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/",
+        "en/for/conflict-zones/",
+        "en/for/field-researchers/"
+      ],
+      "path": "en/academy/trusted-people/"
+    },
+    {
+      "by": [
+        "en/for/solo-travellers/"
+      ],
+      "path": "en/academy/recipient-and-control/"
+    },
+    {
+      "by": [
+        "en/for/family-business/",
+        "en/for/walking-home-at-night/"
+      ],
+      "path": "en/academy/rehearse-and-review/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "pro-koho/na-cestach-bez-doprovodu/"
+      ],
+      "path": "konektory/detekce/potvrzeni-e-mailem/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/motorkari/",
+        "pro-koho/novinari/",
+        "pro-koho/vyzkumnici-v-terenu/"
+      ],
+      "path": "konektory/detekce/potvrzeni-sms/"
+    },
+    {
+      "by": [
+        "pro-koho/whistlebloweri/"
+      ],
+      "path": "konektory/detekce/pristupovy-klic/"
+    },
+    {
+      "by": [
+        "pro-koho/motorkari/"
+      ],
+      "path": "konektory/detekce/pravidelny-heartbeat/"
+    },
+    {
+      "by": [
+        "pro-koho/vyzkumnici-v-terenu/"
+      ],
+      "path": "konektory/predani/provozni-prirucka-infrastruktury/"
+    },
+    {
+      "by": [
+        "pro-koho/motorkari/"
+      ],
+      "path": "konektory/predani/nouzova-eskalace/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/",
+        "en/for/human-rights-defenders/",
+        "en/for/solo-travellers/"
+      ],
+      "path": "en/connectors/detection/email-check-in/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/",
+        "en/for/motorcycle-riders/",
+        "en/for/journalists/",
+        "en/for/field-researchers/"
+      ],
+      "path": "en/connectors/detection/sms-check-in/"
+    },
+    {
+      "by": [
+        "en/for/whistleblowers/"
+      ],
+      "path": "en/connectors/detection/passkey-check-in/"
+    },
+    {
+      "by": [
+        "en/for/motorcycle-riders/"
+      ],
+      "path": "en/connectors/detection/scheduled-heartbeat/"
+    },
+    {
+      "by": [
+        "en/for/field-researchers/"
+      ],
+      "path": "en/connectors/release/infrastructure-runbook-handover/"
+    },
+    {
+      "by": [
+        "en/for/motorcycle-riders/"
+      ],
+      "path": "en/connectors/release/emergency-escalation/"
+    },
+    {
+      "by": [
+        "pro-koho/novinari/"
+      ],
+      "path": "lide/duveryhodny-pritel/"
+    },
+    {
+      "by": [
+        "pro-koho/integratori/"
+      ],
+      "path": "lide/koordinator/"
+    },
+    {
+      "by": [
+        "pro-koho/digitalni-pozustalost/",
+        "pro-koho/novinari/",
+        "pro-koho/whistlebloweri/",
+        "pro-koho/spravci-a-zakladatele/",
+        "pro-koho/cesta-domu-v-noci/"
+      ],
+      "path": "lide/prijemce/"
+    },
+    {
+      "by": [
+        "pro-koho/whistlebloweri/",
+        "pro-koho/spravci-a-zakladatele/"
+      ],
+      "path": "lide/nezavisly-svedek/"
+    },
+    {
+      "by": [
+        "pro-koho/integratori/"
+      ],
+      "path": "lide/provozovatel/"
+    },
+    {
+      "by": [
+        "pro-koho/rodina-a-pratele/"
+      ],
+      "path": "lide/protivnik/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/vyzkumnici-v-terenu/"
+      ],
+      "path": "akce/atestovat-kontakt/"
+    },
+    {
+      "by": [
+        "pro-koho/whistlebloweri/",
+        "pro-koho/na-cestach-bez-doprovodu/"
+      ],
+      "path": "akce/odvolat/"
+    },
+    {
+      "by": [
+        "pro-koho/rodina-a-pratele/"
+      ],
+      "path": "akce/zaregistrovat-klic/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/motorkari/",
+        "pro-koho/digitalni-pozustalost/",
+        "pro-koho/ziju-sam/",
+        "pro-koho/rodinna-firma/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "pro-koho/na-cestach-bez-doprovodu/",
+        "pro-koho/cesta-domu-v-noci/"
+      ],
+      "path": "akce/upravit-plan/"
+    },
+    {
+      "by": [
+        "pro-koho/ziju-sam/"
+      ],
+      "path": "zpetna-vazba/cyklus-uzavren/"
+    },
+    {
+      "by": [
+        "pro-koho/cesta-domu-v-noci/"
+      ],
+      "path": "zpetna-vazba/neznamy-stav/"
+    },
+    {
+      "by": [
+        "pro-koho/obhajci-lidskych-prav/"
+      ],
+      "path": "zpetna-vazba/vysvetlene-odmitnuti/"
+    },
+    {
+      "by": [
+        "pro-koho/integratori/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "pro-koho/"
+      ],
+      "path": "zpetna-vazba/plan-pozastaven/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cestach-bez-doprovodu/"
+      ],
+      "path": "udalosti/novy-cyklus/"
+    },
+    {
+      "by": [
+        "pro-koho/vyzkumnici-v-terenu/"
+      ],
+      "path": "udalosti/aktivita-nepotvrzuje/"
+    },
+    {
+      "by": [
+        "pro-koho/novinari/"
+      ],
+      "path": "udalosti/stav-kanalu/"
+    },
+    {
+      "by": [
+        "pro-koho/cesta-domu-v-noci/"
+      ],
+      "path": "udalosti/okno-skoncilo/"
+    },
+    {
+      "by": [
+        "pro-koho/konfliktni-oblasti/"
+      ],
+      "path": "udalosti/kolo-shody-uzlu/"
+    },
+    {
+      "by": [
+        "en/for/journalists/"
+      ],
+      "path": "en/people/trusted-friend/"
+    },
+    {
+      "by": [
+        "en/for/self-hosters/"
+      ],
+      "path": "en/people/coordinator/"
+    },
+    {
+      "by": [
+        "en/for/digital-legacy/",
+        "en/for/journalists/",
+        "en/for/whistleblowers/",
+        "en/for/maintainers-and-founders/",
+        "en/for/walking-home-at-night/"
+      ],
+      "path": "en/people/recipient/"
+    },
+    {
+      "by": [
+        "en/for/whistleblowers/",
+        "en/for/maintainers-and-founders/"
+      ],
+      "path": "en/people/independent-witness/"
+    },
+    {
+      "by": [
+        "en/for/self-hosters/"
+      ],
+      "path": "en/people/operator/"
+    },
+    {
+      "by": [
+        "en/for/family-and-friends/"
+      ],
+      "path": "en/people/adversary/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/",
+        "en/for/field-researchers/"
+      ],
+      "path": "en/actions/attest-contact/"
+    },
+    {
+      "by": [
+        "en/for/whistleblowers/",
+        "en/for/solo-travellers/"
+      ],
+      "path": "en/actions/stand-down/"
+    },
+    {
+      "by": [
+        "en/for/family-and-friends/"
+      ],
+      "path": "en/actions/register-a-key/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/",
+        "en/for/motorcycle-riders/",
+        "en/for/digital-legacy/",
+        "en/for/living-alone/",
+        "en/for/family-business/",
+        "en/for/human-rights-defenders/",
+        "en/for/solo-travellers/",
+        "en/for/walking-home-at-night/"
+      ],
+      "path": "en/actions/revise-a-plan/"
+    },
+    {
+      "by": [
+        "en/for/living-alone/"
+      ],
+      "path": "en/feedback/cycle-closed/"
+    },
+    {
+      "by": [
+        "en/for/walking-home-at-night/"
+      ],
+      "path": "en/feedback/unknown-state/"
+    },
+    {
+      "by": [
+        "en/for/human-rights-defenders/"
+      ],
+      "path": "en/feedback/refusal-explained/"
+    },
+    {
+      "by": [
+        "en/for/self-hosters/",
+        "en/for/human-rights-defenders/",
+        "en/for/"
+      ],
+      "path": "en/feedback/plan-paused/"
+    },
+    {
+      "by": [
+        "en/for/solo-travellers/"
+      ],
+      "path": "en/activity/cycle-opened/"
+    },
+    {
+      "by": [
+        "en/for/field-researchers/"
+      ],
+      "path": "en/activity/activity-ignored/"
+    },
+    {
+      "by": [
+        "en/for/journalists/"
+      ],
+      "path": "en/activity/channel-health-recorded/"
+    },
+    {
+      "by": [
+        "en/for/walking-home-at-night/"
+      ],
+      "path": "en/activity/window-closed/"
+    },
+    {
+      "by": [
+        "en/for/conflict-zones/"
+      ],
+      "path": "en/activity/coordination-round/"
+    },
+    {
+      "by": [
+        "pro-koho/digitalni-pozustalost/",
+        "pro-koho/"
+      ],
+      "path": "temata/potvrzeni/"
+    },
+    {
+      "by": [
+        "pro-koho/"
+      ],
+      "path": "temata/ticho-a-nejistota/"
+    },
+    {
+      "by": [
+        "pro-koho/rodina-a-pratele/"
+      ],
+      "path": "temata/lide-kterym-veris/"
+    },
+    {
+      "by": [
+        "pro-koho/obhajci-lidskych-prav/"
+      ],
+      "path": "temata/dukazy-a-podpisy/"
+    },
+    {
+      "by": [
+        "pro-koho/whistlebloweri/",
+        "pro-koho/rodinna-firma/",
+        "pro-koho/na-cestach-bez-doprovodu/"
+      ],
+      "path": "temata/kdy-jde-vse-zastavit/"
+    },
+    {
+      "by": [
+        "pro-koho/konfliktni-oblasti/",
+        "pro-koho/cesta-domu-v-noci/"
+      ],
+      "path": "temata/shoda-serveru/"
+    },
+    {
+      "by": [
+        "pro-koho/digitalni-pozustalost/",
+        "pro-koho/novinari/"
+      ],
+      "path": "temata/bezpecne-predani/"
+    },
+    {
+      "by": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/motorkari/",
+        "pro-koho/cesta-domu-v-noci/"
+      ],
+      "path": "temata/zkouska-nanecisto/"
+    },
+    {
+      "by": [
+        "en/for/digital-legacy/",
+        "en/for/"
+      ],
+      "path": "en/topics/confirmation/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/topics/silence-and-doubt/"
+    },
+    {
+      "by": [
+        "en/for/family-and-friends/"
+      ],
+      "path": "en/topics/people-you-trust/"
+    },
+    {
+      "by": [
+        "en/for/human-rights-defenders/"
+      ],
+      "path": "en/topics/evidence-and-signatures/"
+    },
+    {
+      "by": [
+        "en/for/whistleblowers/",
+        "en/for/family-business/",
+        "en/for/solo-travellers/"
+      ],
+      "path": "en/topics/when-you-can-stop-it/"
+    },
+    {
+      "by": [
+        "en/for/conflict-zones/",
+        "en/for/walking-home-at-night/"
+      ],
+      "path": "en/topics/server-agreement/"
+    },
+    {
+      "by": [
+        "en/for/digital-legacy/",
+        "en/for/journalists/"
+      ],
+      "path": "en/topics/safe-handover/"
+    },
+    {
+      "by": [
+        "en/for/away-for-a-while/",
+        "en/for/motorcycle-riders/",
+        "en/for/walking-home-at-night/"
+      ],
+      "path": "en/topics/rehearsal/"
+    }
+  ],
+  "bar": {
+    "audience": {
+      "characters": 7200,
+      "links": 12,
+      "outside": true,
+      "questions": 3,
+      "steps": 5
+    },
+    "hub": {
+      "characters": 7200,
+      "links": 12,
+      "outside": true,
+      "questions": 3,
+      "steps": 5
+    }
+  },
+  "generated": "cargo xtask gen, from registry/articles/",
+  "pages": [
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pro-koho/na-cestach-bez-doprovodu/",
+        "funkce/pravidelne-vyzvy/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "akce/upravit-plan/",
+        "konektory/detekce/potvrzeni-sms/",
+        "konektory/detekce/potvrzeni-e-mailem/",
+        "akce/atestovat-kontakt/",
+        "scenare/pozdni-odpoved/",
+        "simulace/ozve-se-ti-blizky-clovek/",
+        "pravidla/neznamy-stav/",
+        "scenare/vypadek-kontaktu/",
+        "funkce/duveryhodne-kontakty/",
+        "pravidla/atestace-pritele/",
+        "pro-koho/rodina-a-pratele/",
+        "akademie/duveryhodni-lide/",
+        "temata/zkouska-nanecisto/"
+      ],
+      "outside": [
+        "https://www.zachrankaapp.cz/",
+        "https://drozd.mzv.gov.cz/"
+      ],
+      "path": "pro-koho/na-cas-mimo-kontakt/",
+      "questions": [
+        "Stačí, když Lence pošlu jen palec nahoru?",
+        "Co když se vrátím dřív, než čekám?",
+        "Není zbytečné obtěžovat tři lidi najednou?",
+        "Spustí něco Ondra, když podepíše, že mě nezastihl?",
+        "Uvidí ti tři, kudy jdu?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Proč je měsíc bez signálu těžší pro ty doma",
+        "Jak sladit trasu s termíny výzev",
+        "Co se stalo, když Klára zůstala nahoře",
+        "Tři věci, které tě na cestě zaskočí",
+        "Koho poprosit a co mu přesně říct",
+        "Co si zařídit bez plánu, než zamkneš byt"
+      ],
+      "twin": "en/for/away-for-a-while/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vedome-potvrzeni/",
+        "funkce/pravidelne-vyzvy/",
+        "konektory/detekce/potvrzeni-sms/",
+        "funkce/samostatne-podminky-ucinku/",
+        "pravidla/shoda-uzlu/",
+        "simulace/po-jizde-se-neozval/",
+        "pravidla/neznamy-stav/",
+        "scenare/vypadek-kontaktu/",
+        "konektory/predani/nouzova-eskalace/",
+        "temata/zkouska-nanecisto/",
+        "akademie/ticho-a-nejistota/",
+        "konektory/detekce/pravidelny-heartbeat/",
+        "akce/upravit-plan/",
+        "pro-koho/na-cas-mimo-kontakt/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.zachrankaapp.cz/"
+      ],
+      "path": "pro-koho/motorkari/",
+      "questions": [
+        "Zdržím se u oběda. Mám kvůli tomu opsat kód?",
+        "Jezdíme ve dvou. K čemu by mi to bylo?",
+        "Nestačilo by, aby se hlásil sám telefon?",
+        "A co když jedu na delší cestu do ciziny?"
+      ],
+      "steps": 7,
+      "titles": [
+        "Nepřijatý hovor, který nic neznamená",
+        "Čas, dva lidé a trasa, která se do plánu nevejde",
+        "Co by se dělo mezi desátou a čtvrt na dvě",
+        "Opsaný kód u benzinky a údolí bez signálu",
+        "Co má viset na lednici, než vyjedeš",
+        "Co pomůže hned, ne až po jedné"
+      ],
+      "twin": "en/for/motorcycle-riders/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "akademie/plan-predem/",
+        "konektory/predani/predani-fotek-a-videi/",
+        "funkce/samostatne-podminky-ucinku/",
+        "funkce/sifrovany-balik/",
+        "konektory/predani/nouzovy-pristup-spravce-hesel/",
+        "pravidla/bezpecna-cesta-k-ucinku/",
+        "simulace/predani-digitalniho-archivu/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "akce/upravit-plan/",
+        "konektory/detekce/nezavisly-svedek/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "lide/prijemce/",
+        "pro-koho/rodina-a-pratele/",
+        "temata/bezpecne-predani/",
+        "temata/potvrzeni/"
+      ],
+      "outside": [
+        "https://www.nkcr.cz/",
+        "https://support.google.com/accounts/answer/3036546",
+        "https://support.apple.com/en-us/102631"
+      ],
+      "path": "pro-koho/digitalni-pozustalost/",
+      "questions": [
+        "Může archiv dostat víc lidí najednou?",
+        "Co když příjemce archiv nebude chtít?",
+        "Používám telefon každý den. Nestačí to jako znamení, že mám být v klidu?"
+      ],
+      "steps": 7,
+      "titles": [
+        "Krabice na půdě a složka za heslem",
+        "Nejdřív archiv zmenši, pak ho popiš",
+        "Pět dveří mezi tichem a bratrem",
+        "Plán stárne rychleji než fotky",
+        "Co říct bratrovi, dceři a přátelům",
+        "Co patří notáři a co velkým službám"
+      ],
+      "twin": "en/for/digital-legacy/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/atestace-pritele/",
+        "akce/zaregistrovat-klic/",
+        "funkce/duveryhodne-kontakty/",
+        "pravidla/shoda-pratel/",
+        "simulace/potvrzeni-pritelem/",
+        "scenare/ozve-se-ti-blizky-clovek/",
+        "scenare/pozdni-odpoved/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "lide/protivnik/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "akademie/duveryhodni-lide/",
+        "temata/lide-kterym-veris/",
+        "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
+        "pro-koho/digitalni-pozustalost/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "pro-koho/rodina-a-pratele/",
+      "questions": [
+        "Uvidím, co Jana v plánu má?",
+        "Co když žádost propásnu?",
+        "Může za mě podepsat manžel nebo dcera?",
+        "Můžu si to později rozmyslet a skončit?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Co ta žádost říká a co si jen domýšlíš",
+        "Na co se zeptat, než kývneš",
+        "Dva podpisy, které neváží stejně",
+        "Nejčastější chyba: podepsat moc brzy",
+        "Jak mluvit s Janou a s ostatními přáteli",
+        "Kdy plán odložit a zvednout telefon"
+      ],
+      "twin": "en/for/family-and-friends/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/neznamy-stav/",
+        "akademie/ticho-a-nejistota/",
+        "konektory/detekce/potvrzeni-sms/",
+        "konektory/detekce/podepsany-git-commit/",
+        "funkce/pravidelne-vyzvy/",
+        "lide/prijemce/",
+        "simulace/vypadek-kontaktu/",
+        "udalosti/stav-kanalu/",
+        "pravidla/aktivita-neni-potvrzeni/",
+        "funkce/overeni-dukazu/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "lide/duveryhodny-pritel/",
+        "scenare/opatrna-politika/",
+        "pro-koho/whistlebloweri/",
+        "temata/bezpecne-predani/",
+        "pro-koho/rodinna-firma/"
+      ],
+      "outside": [
+        "https://cpj.org/emergency-response/how-to-get-help/",
+        "https://ssd.eff.org/"
+      ],
+      "path": "pro-koho/novinari/",
+      "questions": [
+        "Dozví se redakce, že jsem neodpověděl?",
+        "Co když odpovím až po termínu?",
+        "Mám do plánu zapsat i svůj zdroj?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Proč ticho novináře nic neříká",
+        "Co si nastavit před cestou",
+        "Co se stane, když spadne brána",
+        "Kde se plán může zmýlit",
+        "Jak o tom mluvit s redakcí a přáteli",
+        "Co plán neudělá a kdo pomůže doopravdy"
+      ],
+      "twin": "en/for/journalists/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "akademie/prijemce-a-kontrola/",
+        "lide/prijemce/",
+        "funkce/samostatne-podminky-ucinku/",
+        "lide/nezavisly-svedek/",
+        "pravidla/autorizovana-revize/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "simulace/predani-duverneho-balicku/",
+        "scenare/predani-duverneho-balicku/",
+        "konektory/detekce/pristupovy-klic/",
+        "pravidla/vazba-dukazu/",
+        "scenare/podvrzene-odpovedi/",
+        "funkce/sifrovany-balik/",
+        "architektura/model-hrozeb/",
+        "akce/odvolat/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "temata/kdy-jde-vse-zastavit/",
+        "funkce/overeni-dukazu/"
+      ],
+      "outside": [
+        "https://oznamovatel.justice.cz/",
+        "https://www.transparency.cz/",
+        "https://securedrop.org/"
+      ],
+      "path": "pro-koho/whistlebloweri/",
+      "questions": [
+        "Co když si to rozmyslím úplně?",
+        "Mohou přátelé předání spustit beze mě?",
+        "Pozná plán, že odvolání opravdu píšu já?",
+        "Může plán dokumenty rovnou zveřejnit?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Nejtěžší otázka není komu, ale kdy",
+        "Co si rozmyslet, než balík zapíšeš do plánu",
+        "Petra se vrací, když už lhůta běží",
+        "Klíč, nátlak a lidé kolem serverů",
+        "Kolik komu říct",
+        "Nejdřív rada, potom plán"
+      ],
+      "twin": "en/for/whistleblowers/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/neznamy-stav/",
+        "pro-koho/novinari/",
+        "pravidla/shoda-uzlu/",
+        "funkce/samohostovani/",
+        "udalosti/kolo-shody-uzlu/",
+        "simulace/obnova-po-ztrate-spojeni/",
+        "funkce/simulator/",
+        "scenare/nedosazena-shoda-uzlu/",
+        "konektory/detekce/pozorovatel-zdravi-poskytovatele/",
+        "akademie/duveryhodni-lide/",
+        "scenare/pozdni-odpoved/",
+        "architektura/distribuovana-koordinace/",
+        "temata/shoda-serveru/"
+      ],
+      "outside": [
+        "https://gisf.ngo/",
+        "https://drozd.mzv.gov.cz/",
+        "https://www.icrc.org/en/what-we-do/reconnecting-families"
+      ],
+      "path": "pro-koho/konfliktni-oblasti/",
+      "questions": [
+        "Proč nestačí jeden dobře chráněný server?",
+        "Co když se ozvu až po předání?",
+        "Může plán upozornit základnu, že konvoj nedojel?",
+        "Co bude s plánem, když se zastaví a já budu bez spojení?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Dva různé výpadky, které vypadají stejně",
+        "Tři servery nejsou tři, když visí na jednom drátu",
+        "Jeden hlas nestačí, a tak se čeká",
+        "Kde plán v terénu selže",
+        "Základna, kolegové a rodina",
+        "Na koho se obrátit, když nejde o servery"
+      ],
+      "twin": "en/for/conflict-zones/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/shoda-uzlu/",
+        "lide/koordinator/",
+        "funkce/rhai-politiky/",
+        "pravidla/politika-navrhuje/",
+        "funkce/vizualni-editor/",
+        "simulace/nedosazena-shoda-uzlu/",
+        "scenare/obnova-po-ztrate-spojeni/",
+        "funkce/simulator/",
+        "architektura/model-hrozeb/",
+        "konektory/detekce/pravidelny-heartbeat/",
+        "pravidla/bezpecna-cesta-k-ucinku/",
+        "lide/provozovatel/",
+        "zpetna-vazba/plan-pozastaven/",
+        "architektura/samohostovane-kontroly/",
+        "funkce/samohostovani/",
+        "architektura/distribuovana-koordinace/",
+        "konektory/predani/provozni-prirucka-infrastruktury/",
+        "konektory/predani/predani-ssh-pristupu/",
+        "scenare/opatrna-politika/",
+        "akademie/zkouska-a-revize/"
+      ],
+      "outside": [
+        "https://bitwarden.com/help/emergency-access/",
+        "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"
+      ],
+      "path": "pro-koho/integratori/",
+      "questions": [
+        "Můžu plán dnes nasadit na vlastní servery?",
+        "Nestačily by servery jen dva?",
+        "Je přísnější pravidlo vždycky lepší?",
+        "Co mám zkoušet kromě výpadku serverů?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Nejdřív zjisti, kam plán spadne",
+        "Tři servery, které nespadnou spolu",
+        "Jak vypadá den, kdy zbyl jediný server",
+        "Proti čemu tři servery nepomohou",
+        "Koho požádat o třetí server",
+        "Co dnes opravdu běží a co si zařiď jinak"
+      ],
+      "twin": "en/for/self-hosters/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/shoda-pratel/",
+        "funkce/duveryhodne-kontakty/",
+        "lide/nezavisly-svedek/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "simulace/predani-projektu-nastupci/",
+        "scenare/podvrzene-odpovedi/",
+        "scenare/nedosazena-shoda-uzlu/",
+        "pravidla/autorizovana-revize/",
+        "lide/prijemce/",
+        "akademie/vedome-potvrzeni/",
+        "konektory/predani/pristup-spolupracovnika/",
+        "konektory/predani/predani-repozitare-nastupci/",
+        "funkce/samostatne-podminky-ucinku/",
+        "funkce/samohostovani/",
+        "pro-koho/integratori/",
+        "scenare/planovana-nepritomnost/"
+      ],
+      "outside": [
+        "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories",
+        "https://doc.rust-lang.org/cargo/reference/publishing.html",
+        "https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/",
+        "https://www.nkcr.cz/"
+      ],
+      "path": "pro-koho/spravci-a-zakladatele/",
+      "questions": [
+        "Dostane nástupce od plánu práva k projektu?",
+        "Co když odjíždím na delší cestu bez připojení?",
+        "Můžu takhle předat i celou firmu?",
+        "Kolik toho má předávací postup prozradit?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Nejtěžší není najít nástupce, ale poznat ho",
+        "Nástupce, strážci a použitelný postup",
+        "Proč předání trvá déle, než by muselo",
+        "Co se stane, když se někdo splete nebo lže",
+        "Co říct nástupci, strážcům a uživatelům",
+        "Práva předej tam, kde projekt žije"
+      ],
+      "twin": "en/for/maintainers-and-founders/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vedome-potvrzeni/",
+        "funkce/pravidelne-vyzvy/",
+        "konektory/detekce/potvrzeni-sms/",
+        "konektory/detekce/potvrzeni-e-mailem/",
+        "simulace/bezne-potvrzeni/",
+        "zpetna-vazba/cyklus-uzavren/",
+        "scenare/potvrzeni-pritelem/",
+        "pravidla/neznamy-stav/",
+        "akademie/vedome-potvrzeni/",
+        "funkce/duveryhodne-kontakty/",
+        "pro-koho/rodina-a-pratele/",
+        "akce/upravit-plan/",
+        "scenare/ozve-se-ti-blizky-clovek/",
+        "pro-koho/digitalni-pozustalost/",
+        "konektory/detekce/nouzovy-kontakt/",
+        "pravidla/ochranna-lhuta-a-odvolani/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.zivot90.cz/"
+      ],
+      "path": "pro-koho/ziju-sam/",
+      "questions": [
+        "Uvidí děti, kdy jsem odpověděl?",
+        "Co když budu v nemocnici bez telefonu?",
+        "Co když si vzpomenu pozdě?",
+        "Musím umět s počítačem?"
+      ],
+      "steps": 7,
+      "titles": [
+        "Mezi dozorem a zapomenutím",
+        "Jak to zařídit, aby to neobtěžovalo",
+        "Dva cykly, ve kterých se nic nestane",
+        "Co plán nepozná a kdy zbytečně zneklidní",
+        "Jak to říct dětem, aby se neurazily",
+        "Na co je telefon, soused a tlačítko"
+      ],
+      "twin": "en/for/living-alone/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "temata/kdy-jde-vse-zastavit/",
+        "konektory/detekce/potvrzeni-e-mailem/",
+        "konektory/predani/provozni-predani/",
+        "simulace/pozdni-odpoved/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "pravidla/vedome-potvrzeni/",
+        "scenare/aktivita-neni-potvrzeni/",
+        "akce/upravit-plan/",
+        "funkce/duveryhodne-kontakty/",
+        "pro-koho/spravci-a-zakladatele/",
+        "akademie/zkouska-a-revize/",
+        "pro-koho/na-cestach-bez-doprovodu/",
+        "funkce/eskalace-a-ochranna-lhuta/"
+      ],
+      "outside": [
+        "https://www.nkcr.cz/",
+        "https://bitwarden.com/help/emergency-access/"
+      ],
+      "path": "pro-koho/rodinna-firma/",
+      "questions": [
+        "Musím po pozdní odpovědi něco napravovat?",
+        "Můžu plán před trhy na chvíli vypnout?",
+        "Pomůže plán, když onemocním a nebudu moct pracovat?",
+        "Co když mě v dílně najde sousedka a já pořád neodpovím?"
+      ],
+      "steps": 7,
+      "titles": [
+        "V dílně je ticho znamení práce",
+        "Nastav plán podle nejhoršího měsíce",
+        "Jeden podpis uprostřed dotazování",
+        "Když za tebe odpoví hodný synovec",
+        "Komu o plánu říct a komu ne",
+        "Banka, plná moc a trezor na hesla"
+      ],
+      "twin": "en/for/family-business/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/aktivita-neni-potvrzeni/",
+        "udalosti/aktivita-nepotvrzuje/",
+        "pravidla/vedome-potvrzeni/",
+        "konektory/detekce/potvrzeni-sms/",
+        "konektory/detekce/potvrzeni-e-mailem/",
+        "funkce/pravidelne-vyzvy/",
+        "pravidla/shoda-pratel/",
+        "simulace/aktivita-neni-potvrzeni/",
+        "funkce/overeni-dukazu/",
+        "scenare/vypadek-kontaktu/",
+        "akce/atestovat-kontakt/",
+        "akademie/duveryhodni-lide/",
+        "konektory/predani/provozni-prirucka-infrastruktury/",
+        "konektory/predani/archiv-zdrojoveho-kodu/",
+        "pro-koho/na-cas-mimo-kontakt/",
+        "konektory/detekce/pravidelny-heartbeat/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://drozd.mzv.gov.cz/"
+      ],
+      "path": "pro-koho/vyzkumnici-v-terenu/",
+      "questions": [
+        "Může za mě odpovídat stanice, když jí dám klíč?",
+        "Co udělá plán, když zmlkne stanice?",
+        "Musím odpovědět podpisem, i když mám jen starý telefon?",
+        "Co když se ozvu, až když se plán ptá přátel?"
+      ],
+      "steps": 7,
+      "titles": [
+        "Čím lépe stanice běží, tím méně si tě všimnou",
+        "Odděl sebe od svých přístrojů",
+        "Týden plný provozu a žádná odpověď",
+        "Omyly, které data z terénu podporují",
+        "Co si domluvit na ústavu a doma",
+        "Bezpečí v terénu a péče o data patří jinam"
+      ],
+      "twin": "en/for/field-researchers/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vedome-potvrzeni/",
+        "akademie/vedome-potvrzeni/",
+        "konektory/detekce/potvrzeni-e-mailem/",
+        "konektory/detekce/vyzva-podepsana-pgp/",
+        "funkce/duveryhodne-kontakty/",
+        "pravidla/vazba-dukazu/",
+        "zpetna-vazba/vysvetlene-odmitnuti/",
+        "pravidla/shoda-pratel/",
+        "simulace/podvrzene-odpovedi/",
+        "funkce/overeni-dukazu/",
+        "akce/upravit-plan/",
+        "zpetna-vazba/plan-pozastaven/",
+        "scenare/predani-duverneho-balicku/",
+        "temata/dukazy-a-podpisy/",
+        "pro-koho/whistlebloweri/"
+      ],
+      "outside": [
+        "https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders",
+        "https://www.accessnow.org/help/"
+      ],
+      "path": "pro-koho/obhajci-lidskych-prav/",
+      "questions": [
+        "Může podvržená odpověď spustit předání?",
+        "Dozvím se, kdo se za mě vydával?",
+        "Co když na výzvu odpovím já i podvodník?",
+        "Mám v plánu uvést, na jakých případech pracuji?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Falešný klid je horší než ticho",
+        "Nejslabší cesta určuje sílu celé odpovědi",
+        "Šest pokusů a šest zápisů",
+        "Co když podvodník nepíše plánu, ale přátelům",
+        "Kancelář, klienti a ten, kdo čte záznam",
+        "Kdo pomáhá obhájcům, když jde o ně samé"
+      ],
+      "twin": "en/for/human-rights-defenders/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vazba-dukazu/",
+        "pro-koho/na-cas-mimo-kontakt/",
+        "funkce/pravidelne-vyzvy/",
+        "akce/upravit-plan/",
+        "udalosti/novy-cyklus/",
+        "konektory/detekce/potvrzeni-sms/",
+        "akademie/plan-predem/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "simulace/planovana-nepritomnost/",
+        "funkce/eskalace-a-ochranna-lhuta/",
+        "scenare/pozdni-odpoved/",
+        "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/",
+        "akademie/prijemce-a-kontrola/",
+        "funkce/samostatne-podminky-ucinku/",
+        "temata/kdy-jde-vse-zastavit/",
+        "akce/odvolat/",
+        "konektory/detekce/potvrzeni-e-mailem/"
+      ],
+      "outside": [
+        "https://www.horskasluzba.cz/",
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "pro-koho/na-cestach-bez-doprovodu/",
+      "questions": [
+        "Může být odvolání k něčemu, i když ho podepíšu předem?",
+        "Jde plán na dobu túry prostě vypnout?",
+        "Na chatě není signál, ale mají wi-fi. Pomůže to?",
+        "Pozná plán, že jsem v pořádku, podle fotky z vrcholu?",
+        "Hodí se takový plán na odpolední výlet?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Proč podpis z domova nic nezastavil",
+        "Co před túrou funguje místo odvolání",
+        "Dvě stejná odvolání, dva různé výsledky",
+        "Co kdyby Klára na chatu nedošla včas",
+        "Co říct Aně a Benovi, než vypneš telefon",
+        "Kdo ti v horách opravdu pomůže"
+      ],
+      "twin": "en/for/solo-travellers/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pro-koho/na-cas-mimo-kontakt/",
+        "funkce/pravidelne-vyzvy/",
+        "konektory/detekce/potvrzeni-sms/",
+        "lide/prijemce/",
+        "udalosti/okno-skoncilo/",
+        "pravidla/shoda-uzlu/",
+        "temata/shoda-serveru/",
+        "simulace/vecerni-cesta-domu/",
+        "scenare/bezne-potvrzeni/",
+        "pravidla/neznamy-stav/",
+        "zpetna-vazba/neznamy-stav/",
+        "pro-koho/ziju-sam/",
+        "funkce/simulator/",
+        "akademie/zkouska-a-revize/",
+        "temata/zkouska-nanecisto/",
+        "konektory/detekce/oznameni-v-telefonu/",
+        "akce/upravit-plan/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.bkb.cz/pomoc-obetem/"
+      ],
+      "path": "pro-koho/cesta-domu-v-noci/",
+      "questions": [
+        "Můžu blízké upozornit dřív, než okno skončí?",
+        "Co když odpovím až po půlnoci?",
+        "Dá se odpovědět i jinak než opsáním kódu?",
+        "Co když jeden pátek jdu domů jindy?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Co je špatně na „napiš, až budeš doma“",
+        "Kdy se zeptat a komu dát vědět",
+        "Jeden pátek od 22:30 do půlnoci",
+        "Vybitý mobil, odpověď z ulice a spadlá brána",
+        "Domluva, bez které je upozornění k ničemu",
+        "Na co je 112 a na co je tahle zkouška"
+      ],
+      "twin": "en/for/walking-home-at-night/"
+    },
+    {
+      "family": "hub",
+      "ids": [
+        "article-why",
+        "article-choose",
+        "article-shared",
+        "article-elsewhere",
+        "article-start"
+      ],
+      "lang": "cs",
+      "links": [
+        "temata/ticho-a-nejistota/",
+        "pro-koho/ziju-sam/",
+        "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/na-cestach-bez-doprovodu/",
+        "pro-koho/cesta-domu-v-noci/",
+        "pro-koho/motorkari/",
+        "pro-koho/novinari/",
+        "pro-koho/vyzkumnici-v-terenu/",
+        "pro-koho/konfliktni-oblasti/",
+        "pro-koho/obhajci-lidskych-prav/",
+        "pro-koho/whistlebloweri/",
+        "pro-koho/digitalni-pozustalost/",
+        "pro-koho/rodinna-firma/",
+        "pro-koho/spravci-a-zakladatele/",
+        "pro-koho/rodina-a-pratele/",
+        "pro-koho/integratori/",
+        "temata/potvrzeni/",
+        "zpetna-vazba/plan-pozastaven/",
+        "funkce/duveryhodne-kontakty/",
+        "pravidla/ochranna-lhuta-a-odvolani/",
+        "architektura/model-hrozeb/",
+        "akademie/plan-predem/",
+        "simulace/bezne-potvrzeni/",
+        "scenare/vypadek-kontaktu/",
+        "funkce/vizualni-editor/",
+        "otazky/",
+        "pravidla/autorizovana-revize/",
+        "funkce/simulator/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.nkcr.cz/",
+        "https://support.google.com/accounts/answer/3036546",
+        "https://bitwarden.com/help/emergency-access/"
+      ],
+      "path": "pro-koho/",
+      "questions": [
+        "Co když se nepoznám v žádné z těch stránek?",
+        "Můžu plán založit mámě nebo tátovi?",
+        "Stačí mi jeden plán na všechno?",
+        "Jsou ti lidé skuteční?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Nehledej svoje povolání, hledej svou otázku",
+        "Která z těch otázek je tvoje",
+        "Co mají všechny ty plány společné",
+        "Kdy ti nepomůže žádný z nich",
+        "Jak začít ještě dnes večer"
+      ],
+      "twin": "en/for/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/for/solo-travellers/",
+        "en/features/regular-check-ins/",
+        "en/features/escalation-and-grace/",
+        "en/actions/revise-a-plan/",
+        "en/connectors/detection/sms-check-in/",
+        "en/connectors/detection/email-check-in/",
+        "en/actions/attest-contact/",
+        "en/use-cases/late-reply/",
+        "en/simulate/a-trusted-person-gets-in-touch/",
+        "en/rules/unknown-is-not-silence/",
+        "en/use-cases/contact-outage/",
+        "en/features/trusted-contacts/",
+        "en/rules/friend-attestation/",
+        "en/for/family-and-friends/",
+        "en/academy/trusted-people/",
+        "en/topics/rehearsal/"
+      ],
+      "outside": [
+        "https://www.zachrankaapp.cz/",
+        "https://drozd.mzv.gov.cz/"
+      ],
+      "path": "en/for/away-for-a-while/",
+      "questions": [
+        "Is it enough if I just send Lenka a thumbs up?",
+        "What if I come back earlier than expected?",
+        "Is it not too much to bother three people at once?",
+        "Does Ondra set anything off by signing that he could not reach me?",
+        "Will the three of them see where I am walking?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Why a month without signal is harder on those at home",
+        "Fitting the route to the check-in dates",
+        "What happened when Klára stayed up high",
+        "Three things that may catch you out on the way",
+        "Whom to ask, and what exactly to tell them",
+        "What to arrange without the plan before you lock the door"
+      ],
+      "twin": "pro-koho/na-cas-mimo-kontakt/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/deliberate-confirmation/",
+        "en/features/regular-check-ins/",
+        "en/connectors/detection/sms-check-in/",
+        "en/features/separate-effect-conditions/",
+        "en/rules/node-agreement/",
+        "en/simulate/no-answer-after-a-ride/",
+        "en/rules/unknown-is-not-silence/",
+        "en/use-cases/contact-outage/",
+        "en/connectors/release/emergency-escalation/",
+        "en/topics/rehearsal/",
+        "en/academy/silence-and-uncertainty/",
+        "en/connectors/detection/scheduled-heartbeat/",
+        "en/actions/revise-a-plan/",
+        "en/for/away-for-a-while/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.zachrankaapp.cz/"
+      ],
+      "path": "en/for/motorcycle-riders/",
+      "questions": [
+        "Lunch is taking longer. Should I copy the code because of that?",
+        "There are two of us. What good would it do me?",
+        "Would it not be enough for the phone to report by itself?",
+        "What about a longer trip abroad?"
+      ],
+      "steps": 7,
+      "titles": [
+        "A missed call that means nothing",
+        "A time, two people and a route that does not fit in the plan",
+        "What would happen between ten and a quarter past one",
+        "A code typed at the petrol station and a valley with no signal",
+        "What should be on the fridge before you set off",
+        "What helps at once, not after one o'clock"
+      ],
+      "twin": "pro-koho/motorkari/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/academy/plan-ahead/",
+        "en/connectors/release/photo-and-video-delivery/",
+        "en/features/separate-effect-conditions/",
+        "en/features/encrypted-bundle/",
+        "en/connectors/release/password-manager-emergency-access/",
+        "en/rules/safe-path-to-an-effect/",
+        "en/simulate/digital-archive-handover/",
+        "en/features/escalation-and-grace/",
+        "en/actions/revise-a-plan/",
+        "en/connectors/detection/independent-witness/",
+        "en/rules/hold-and-stand-down/",
+        "en/people/recipient/",
+        "en/for/family-and-friends/",
+        "en/topics/safe-handover/",
+        "en/topics/confirmation/"
+      ],
+      "outside": [
+        "https://www.nkcr.cz/",
+        "https://support.google.com/accounts/answer/3036546",
+        "https://support.apple.com/en-us/102631"
+      ],
+      "path": "en/for/digital-legacy/",
+      "questions": [
+        "Can several people receive the archive?",
+        "What if the recipient does not want the archive?",
+        "I use my phone every day. Is that not enough of a sign?"
+      ],
+      "steps": 7,
+      "titles": [
+        "A box in the attic and a folder behind a password",
+        "First make the archive smaller, then label it",
+        "Five doors between silence and the brother",
+        "A plan ages faster than photographs",
+        "What to tell the brother, the daughter and the friends",
+        "What belongs to a notary and what to the big services"
+      ],
+      "twin": "pro-koho/digitalni-pozustalost/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/friend-attestation/",
+        "en/actions/register-a-key/",
+        "en/features/trusted-contacts/",
+        "en/rules/friends-quorum/",
+        "en/simulate/friend-confirmation/",
+        "en/use-cases/a-trusted-person-gets-in-touch/",
+        "en/use-cases/late-reply/",
+        "en/for/human-rights-defenders/",
+        "en/people/adversary/",
+        "en/features/escalation-and-grace/",
+        "en/academy/trusted-people/",
+        "en/topics/people-you-trust/",
+        "en/connectors/detection/trusted-friend-attestation/",
+        "en/for/digital-legacy/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "en/for/family-and-friends/",
+      "questions": [
+        "Will I see what Jana has in her plan?",
+        "What if I miss the request?",
+        "Can my husband or my daughter sign for me?",
+        "Can I change my mind later and stop?"
+      ],
+      "steps": 6,
+      "titles": [
+        "What the request says and what you only imagine",
+        "What to ask before you agree",
+        "Two signatures that do not weigh the same",
+        "The most common mistake: signing too soon",
+        "How to talk to Jana and to the other friends",
+        "When to put the plan aside and pick up the phone"
+      ],
+      "twin": "pro-koho/rodina-a-pratele/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/unknown-is-not-silence/",
+        "en/academy/silence-and-uncertainty/",
+        "en/connectors/detection/sms-check-in/",
+        "en/connectors/detection/signed-git-commit/",
+        "en/features/regular-check-ins/",
+        "en/people/recipient/",
+        "en/simulate/contact-outage/",
+        "en/activity/channel-health-recorded/",
+        "en/rules/activity-is-not-confirmation/",
+        "en/features/evidence-verification/",
+        "en/for/human-rights-defenders/",
+        "en/people/trusted-friend/",
+        "en/use-cases/cautious-policy/",
+        "en/for/whistleblowers/",
+        "en/topics/safe-handover/",
+        "en/for/family-business/"
+      ],
+      "outside": [
+        "https://cpj.org/emergency-response/how-to-get-help/",
+        "https://ssd.eff.org/"
+      ],
+      "path": "en/for/journalists/",
+      "questions": [
+        "Will the newsroom learn that I did not answer?",
+        "What if I answer after the deadline?",
+        "Should I name my source in the plan?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Why a journalist's silence says nothing",
+        "What to set up before you leave",
+        "What happens when the gateway goes down",
+        "Where the plan can be wrong",
+        "How to talk about it with the newsroom and friends",
+        "What the plan will not do, and who really helps"
+      ],
+      "twin": "pro-koho/novinari/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/academy/recipient-and-control/",
+        "en/people/recipient/",
+        "en/features/separate-effect-conditions/",
+        "en/people/independent-witness/",
+        "en/rules/authorized-revision/",
+        "en/rules/hold-and-stand-down/",
+        "en/simulate/confidential-bundle-release/",
+        "en/use-cases/confidential-bundle-release/",
+        "en/connectors/detection/passkey-check-in/",
+        "en/rules/evidence-binding/",
+        "en/use-cases/forged-replies/",
+        "en/features/encrypted-bundle/",
+        "en/architecture/threat-model/",
+        "en/actions/stand-down/",
+        "en/for/human-rights-defenders/",
+        "en/topics/when-you-can-stop-it/",
+        "en/features/evidence-verification/"
+      ],
+      "outside": [
+        "https://oznamovatel.justice.cz/",
+        "https://www.transparency.cz/",
+        "https://securedrop.org/"
+      ],
+      "path": "en/for/whistleblowers/",
+      "questions": [
+        "What if I change my mind altogether?",
+        "Can my friends set off the handover without me?",
+        "Can the plan tell that the stand-down is really mine?",
+        "Can the plan simply publish the documents?"
+      ],
+      "steps": 6,
+      "titles": [
+        "The hardest question is not who, but when",
+        "What to think through before a bundle goes into a plan",
+        "Petra comes back while the hold is running",
+        "The key, pressure and the people who run the servers",
+        "How much to tell whom",
+        "Advice first, a plan second"
+      ],
+      "twin": "pro-koho/whistlebloweri/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/unknown-is-not-silence/",
+        "en/for/journalists/",
+        "en/rules/node-agreement/",
+        "en/features/self-hosting/",
+        "en/activity/coordination-round/",
+        "en/simulate/recovery-after-lost-connection/",
+        "en/features/simulator/",
+        "en/use-cases/no-node-agreement/",
+        "en/connectors/detection/provider-health-observer/",
+        "en/academy/trusted-people/",
+        "en/use-cases/late-reply/",
+        "en/architecture/distributed-coordination/",
+        "en/topics/server-agreement/"
+      ],
+      "outside": [
+        "https://gisf.ngo/",
+        "https://drozd.mzv.gov.cz/",
+        "https://www.icrc.org/en/what-we-do/reconnecting-families"
+      ],
+      "path": "en/for/conflict-zones/",
+      "questions": [
+        "Why is one well-protected server not enough?",
+        "What if I get in touch only after the handover?",
+        "Can the plan alert the base that a convoy is missing?",
+        "What becomes of a stopped plan while I have no connection?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Two different outages that look the same",
+        "Three nodes are not three if they hang on one wire",
+        "One vote is not enough, so the plan waits",
+        "Where the plan fails in the field",
+        "The base, colleagues and family",
+        "Whom to turn to when it is not about servers"
+      ],
+      "twin": "pro-koho/konfliktni-oblasti/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/node-agreement/",
+        "en/people/coordinator/",
+        "en/features/rhai-policies/",
+        "en/rules/policy-proposes-host-enforces/",
+        "en/features/visual-editor/",
+        "en/simulate/no-node-agreement/",
+        "en/use-cases/recovery-after-lost-connection/",
+        "en/features/simulator/",
+        "en/architecture/threat-model/",
+        "en/connectors/detection/scheduled-heartbeat/",
+        "en/rules/safe-path-to-an-effect/",
+        "en/people/operator/",
+        "en/feedback/plan-paused/",
+        "en/architecture/self-hosted-check-ins/",
+        "en/features/self-hosting/",
+        "en/architecture/distributed-coordination/",
+        "en/connectors/release/infrastructure-runbook-handover/",
+        "en/connectors/release/ssh-key-handover/",
+        "en/use-cases/cautious-policy/",
+        "en/academy/rehearse-and-review/"
+      ],
+      "outside": [
+        "https://bitwarden.com/help/emergency-access/",
+        "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"
+      ],
+      "path": "en/for/self-hosters/",
+      "questions": [
+        "Can I deploy the plan on my own servers today?",
+        "Would two nodes not be enough?",
+        "Is a stricter rule always better?",
+        "What should I test besides nodes going down?"
+      ],
+      "steps": 6,
+      "titles": [
+        "First find out which way the plan falls",
+        "Three nodes that do not fail together",
+        "What a day with a single node left looks like",
+        "What three nodes do not help against",
+        "Whom to ask for the third node",
+        "What really runs today, and what to arrange elsewhere"
+      ],
+      "twin": "pro-koho/integratori/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/friends-quorum/",
+        "en/features/trusted-contacts/",
+        "en/people/independent-witness/",
+        "en/rules/hold-and-stand-down/",
+        "en/simulate/project-handover-to-successor/",
+        "en/use-cases/forged-replies/",
+        "en/use-cases/no-node-agreement/",
+        "en/rules/authorized-revision/",
+        "en/people/recipient/",
+        "en/academy/deliberate-check-ins/",
+        "en/connectors/release/collaborator-access-grant/",
+        "en/connectors/release/repository-transfer-to-successor/",
+        "en/features/separate-effect-conditions/",
+        "en/features/self-hosting/",
+        "en/for/self-hosters/",
+        "en/use-cases/planned-absence/"
+      ],
+      "outside": [
+        "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories",
+        "https://doc.rust-lang.org/cargo/reference/publishing.html",
+        "https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/",
+        "https://www.nkcr.cz/"
+      ],
+      "path": "en/for/maintainers-and-founders/",
+      "questions": [
+        "Will the successor get rights to the project from the plan?",
+        "What if I am leaving for a longer trip without a connection?",
+        "Can I pass on a whole company like this?",
+        "How much should the runbook give away?"
+      ],
+      "steps": 6,
+      "titles": [
+        "The hard part is not finding a successor but telling who it is",
+        "A successor, trusted contacts and a runbook that works",
+        "Why the handover takes longer than it would have to",
+        "What happens when someone is wrong or lies",
+        "What to tell the successor, the contacts and the users",
+        "Pass on the rights where the project lives"
+      ],
+      "twin": "pro-koho/spravci-a-zakladatele/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/deliberate-confirmation/",
+        "en/features/regular-check-ins/",
+        "en/connectors/detection/sms-check-in/",
+        "en/connectors/detection/email-check-in/",
+        "en/simulate/regular-check-in/",
+        "en/feedback/cycle-closed/",
+        "en/use-cases/friend-confirmation/",
+        "en/rules/unknown-is-not-silence/",
+        "en/academy/deliberate-check-ins/",
+        "en/features/trusted-contacts/",
+        "en/for/family-and-friends/",
+        "en/actions/revise-a-plan/",
+        "en/use-cases/a-trusted-person-gets-in-touch/",
+        "en/for/digital-legacy/",
+        "en/connectors/detection/emergency-contact/",
+        "en/rules/hold-and-stand-down/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.zivot90.cz/"
+      ],
+      "path": "en/for/living-alone/",
+      "questions": [
+        "Will my children see when I answered?",
+        "What if I am in hospital without my phone?",
+        "What if I remember too late?",
+        "Do I have to be good with computers?"
+      ],
+      "steps": 7,
+      "titles": [
+        "Between being watched and being forgotten",
+        "How to set it up so that it stays out of your way",
+        "Two cycles in which nothing happens",
+        "What the plan cannot tell, and when it worries people for nothing",
+        "How to tell your children without hurting them",
+        "What the phone, the neighbour and the button are for"
+      ],
+      "twin": "pro-koho/ziju-sam/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/topics/when-you-can-stop-it/",
+        "en/connectors/detection/email-check-in/",
+        "en/connectors/release/operational-handover/",
+        "en/simulate/late-reply/",
+        "en/rules/hold-and-stand-down/",
+        "en/rules/deliberate-confirmation/",
+        "en/use-cases/activity-is-not-proof/",
+        "en/actions/revise-a-plan/",
+        "en/features/trusted-contacts/",
+        "en/for/maintainers-and-founders/",
+        "en/academy/rehearse-and-review/",
+        "en/for/solo-travellers/",
+        "en/features/escalation-and-grace/"
+      ],
+      "outside": [
+        "https://www.nkcr.cz/",
+        "https://bitwarden.com/help/emergency-access/"
+      ],
+      "path": "en/for/family-business/",
+      "questions": [
+        "Do I have to repair anything after a late reply?",
+        "Can I switch the plan off for a while before the fair?",
+        "Does the plan help if I fall ill and cannot work?",
+        "What if the neighbour finds me in the workshop and I still do not answer?"
+      ],
+      "steps": 7,
+      "titles": [
+        "In a workshop, silence is a sign of work",
+        "Set the plan by your worst month",
+        "One signature in the middle of the asking",
+        "When a kind nephew answers for you",
+        "Whom to tell about the plan and whom not",
+        "The bank, a power of attorney and a vault for passwords"
+      ],
+      "twin": "pro-koho/rodinna-firma/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/activity-is-not-confirmation/",
+        "en/activity/activity-ignored/",
+        "en/rules/deliberate-confirmation/",
+        "en/connectors/detection/sms-check-in/",
+        "en/connectors/detection/email-check-in/",
+        "en/features/regular-check-ins/",
+        "en/rules/friends-quorum/",
+        "en/simulate/activity-is-not-proof/",
+        "en/features/evidence-verification/",
+        "en/use-cases/contact-outage/",
+        "en/actions/attest-contact/",
+        "en/academy/trusted-people/",
+        "en/connectors/release/infrastructure-runbook-handover/",
+        "en/connectors/release/source-code-archive/",
+        "en/for/away-for-a-while/",
+        "en/connectors/detection/scheduled-heartbeat/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://drozd.mzv.gov.cz/"
+      ],
+      "path": "en/for/field-researchers/",
+      "questions": [
+        "Can the station answer for me if I give it my key?",
+        "What does the plan do when the station goes silent?",
+        "Do I have to sign my answer even if I only have an old phone?",
+        "What if I get in touch while the plan is asking my friends?"
+      ],
+      "steps": 7,
+      "titles": [
+        "The better the station runs, the less they notice you",
+        "Separate yourself from your instruments",
+        "A week full of traffic and no answer",
+        "Mistakes that field data encourages",
+        "What to agree on at the institute and at home",
+        "Field safety and care for the data belong elsewhere"
+      ],
+      "twin": "pro-koho/vyzkumnici-v-terenu/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/deliberate-confirmation/",
+        "en/academy/deliberate-check-ins/",
+        "en/connectors/detection/email-check-in/",
+        "en/connectors/detection/pgp-signed-challenge/",
+        "en/features/trusted-contacts/",
+        "en/rules/evidence-binding/",
+        "en/feedback/refusal-explained/",
+        "en/rules/friends-quorum/",
+        "en/simulate/forged-replies/",
+        "en/features/evidence-verification/",
+        "en/actions/revise-a-plan/",
+        "en/feedback/plan-paused/",
+        "en/use-cases/confidential-bundle-release/",
+        "en/topics/evidence-and-signatures/",
+        "en/for/whistleblowers/"
+      ],
+      "outside": [
+        "https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders",
+        "https://www.accessnow.org/help/"
+      ],
+      "path": "en/for/human-rights-defenders/",
+      "questions": [
+        "Can a forged answer set off a handover?",
+        "Will I learn who pretended to be me?",
+        "What if both I and an impostor answer the challenge?",
+        "Should the plan say which cases I work on?"
+      ],
+      "steps": 6,
+      "titles": [
+        "False calm is worse than silence",
+        "The weakest way sets the strength of every answer",
+        "Six attempts and six entries",
+        "When the impostor writes to your friends, not to the plan",
+        "The office, the clients and whoever reads the record",
+        "Who helps defenders when they need help themselves"
+      ],
+      "twin": "pro-koho/obhajci-lidskych-prav/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/evidence-binding/",
+        "en/for/away-for-a-while/",
+        "en/features/regular-check-ins/",
+        "en/actions/revise-a-plan/",
+        "en/activity/cycle-opened/",
+        "en/connectors/detection/sms-check-in/",
+        "en/academy/plan-ahead/",
+        "en/rules/hold-and-stand-down/",
+        "en/simulate/planned-absence/",
+        "en/features/escalation-and-grace/",
+        "en/use-cases/late-reply/",
+        "en/connectors/detection/trusted-friend-attestation/",
+        "en/academy/recipient-and-control/",
+        "en/features/separate-effect-conditions/",
+        "en/topics/when-you-can-stop-it/",
+        "en/actions/stand-down/",
+        "en/connectors/detection/email-check-in/"
+      ],
+      "outside": [
+        "https://www.horskasluzba.cz/",
+        "https://digital-strategy.ec.europa.eu/en/policies/112"
+      ],
+      "path": "en/for/solo-travellers/",
+      "questions": [
+        "Is a stand-down signed in advance of any use?",
+        "Can I simply switch the plan off for the hike?",
+        "The hut has no signal but it does have wi-fi. Does that help?",
+        "Will the plan see that I am fine from my summit photo?",
+        "Is such a plan any good for an afternoon walk?"
+      ],
+      "steps": 6,
+      "titles": [
+        "Why a signature from home stopped nothing",
+        "What works before a hike instead of a stand-down",
+        "Two identical stand-downs, two different results",
+        "What if Klára had not made it to the hut in time",
+        "What to tell Ana and Ben before you switch off your phone",
+        "Who really helps you in the mountains"
+      ],
+      "twin": "pro-koho/na-cestach-bez-doprovodu/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/for/away-for-a-while/",
+        "en/features/regular-check-ins/",
+        "en/connectors/detection/sms-check-in/",
+        "en/people/recipient/",
+        "en/activity/window-closed/",
+        "en/rules/node-agreement/",
+        "en/topics/server-agreement/",
+        "en/simulate/evening-walk-home/",
+        "en/use-cases/regular-check-in/",
+        "en/rules/unknown-is-not-silence/",
+        "en/feedback/unknown-state/",
+        "en/for/living-alone/",
+        "en/features/simulator/",
+        "en/academy/rehearse-and-review/",
+        "en/topics/rehearsal/",
+        "en/connectors/detection/mobile-push-check-in/",
+        "en/actions/revise-a-plan/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.bkb.cz/pomoc-obetem/"
+      ],
+      "path": "en/for/walking-home-at-night/",
+      "questions": [
+        "Can I alert my people before the window ends?",
+        "What if I answer only after midnight?",
+        "Is there another way to answer than typing in a code?",
+        "What if I walk home at another time one Friday?"
+      ],
+      "steps": 6,
+      "titles": [
+        "What is wrong with \"text me when you're home\"",
+        "When to ask, and whom to tell",
+        "One Friday from 22:30 to midnight",
+        "A flat battery, an answer from the street and a broken gateway",
+        "The agreement a notice is useless without",
+        "What 112 is for, and what this rehearsal is for"
+      ],
+      "twin": "pro-koho/cesta-domu-v-noci/"
+    },
+    {
+      "family": "hub",
+      "ids": [
+        "article-why",
+        "article-choose",
+        "article-shared",
+        "article-elsewhere",
+        "article-start"
+      ],
+      "lang": "en",
+      "links": [
+        "en/topics/silence-and-doubt/",
+        "en/for/living-alone/",
+        "en/for/away-for-a-while/",
+        "en/for/solo-travellers/",
+        "en/for/walking-home-at-night/",
+        "en/for/motorcycle-riders/",
+        "en/for/journalists/",
+        "en/for/field-researchers/",
+        "en/for/conflict-zones/",
+        "en/for/human-rights-defenders/",
+        "en/for/whistleblowers/",
+        "en/for/digital-legacy/",
+        "en/for/family-business/",
+        "en/for/maintainers-and-founders/",
+        "en/for/family-and-friends/",
+        "en/for/self-hosters/",
+        "en/topics/confirmation/",
+        "en/feedback/plan-paused/",
+        "en/features/trusted-contacts/",
+        "en/rules/hold-and-stand-down/",
+        "en/architecture/threat-model/",
+        "en/academy/plan-ahead/",
+        "en/simulate/regular-check-in/",
+        "en/use-cases/contact-outage/",
+        "en/features/visual-editor/",
+        "en/faq/",
+        "en/rules/authorized-revision/",
+        "en/features/simulator/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.nkcr.cz/",
+        "https://support.google.com/accounts/answer/3036546",
+        "https://bitwarden.com/help/emergency-access/"
+      ],
+      "path": "en/for/",
+      "questions": [
+        "What if I do not recognise myself on any of these pages?",
+        "Can I set a plan up for my mum or dad?",
+        "Is one plan enough for everything?",
+        "Are these people real?"
+      ],
+      "steps": 5,
+      "titles": [
+        "Look for your question, not for your job",
+        "Which of these questions is yours",
+        "What all these plans have in common",
+        "When none of them will help you",
+        "How to make a start this evening"
+      ],
+      "twin": "pro-koho/"
+    }
+  ],
+  "schema": "grand-finale.article-contract/v1"
+}

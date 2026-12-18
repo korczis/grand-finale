@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "planned-absence"
 kind = "simulation"
 lang = "cs"
-og_alt = "Plánovaná nepřítomnost: odvolání předem nestačí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 23, výsledek…"
-og_image = "social/cs/simulation-planned-absence.png"
+og_alt = "Plánovaná nepřítomnost: odvolání předem nestačí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 23, výsledek…"
+og_image = "social/cs/simulation-planned-absence.jpg"
 path = "simulace/planovana-nepritomnost/"
 readers = ["solo-travellers"]
 timeline_alt = "Časová osa (odvozená ze simulace): Plánovaná nepřítomnost: odvolání předem nestačí"
@@ -634,6 +634,10 @@ path = "simulace/predani-projektu-nastupci/"
 state = "effected"
 state_label = "Předáno"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

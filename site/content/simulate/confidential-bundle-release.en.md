@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "confidential-bundle"
 kind = "simulation"
 lang = "en"
-og_alt = "A confidential bundle and a stand-down in the hold – A Grand Finale card illustrating the made-up people the page is for: A confidential bundle and a stand-down in the hold: 17 steps, outcome…"
-og_image = "social/en/simulation-confidential-bundle.png"
+og_alt = "A confidential bundle and a stand-down in the hold – A Grand Finale card picturing the made-up people the page is for: A confidential bundle and a stand-down in the hold: 17 steps, outcome “stopped…"
+og_image = "social/en/simulation-confidential-bundle.jpg"
 path = "en/simulate/confidential-bundle-release/"
 readers = ["whistleblowers"]
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
@@ -490,6 +490,10 @@ path = "en/simulate/contact-outage/"
 state = "paused"
 state_label = "Paused"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

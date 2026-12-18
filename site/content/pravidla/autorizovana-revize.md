@@ -17,8 +17,8 @@ graph_src = "gen/graph/rule-authorized-revision.cs.json"
 id = "authorized-revision"
 kind = "rule"
 lang = "cs"
-og_alt = "Běží jen autorizovaná revize plánu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru)…"
-og_image = "social/cs/rule-authorized-revision.png"
+og_alt = "Běží jen autorizovaná revize plánu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru)…"
+og_image = "social/cs/rule-authorized-revision.jpg"
 path = "pravidla/autorizovana-revize/"
 proposed = false
 readers = ["whistleblowers", "maintainers-founders"]
@@ -207,6 +207,10 @@ title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

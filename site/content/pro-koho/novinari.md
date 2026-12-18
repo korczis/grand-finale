@@ -9,6 +9,7 @@ weight = 5
 alt = "en/for/journalists/"
 alt_lang = "en"
 at_risk = true
+connector_groups = ["channels", "observation", "people", "crypto", "documents", "messages", "publication"]
 decision = "Rozhoduje, kolik kanálů bylo po celé sedmidenní okno ověřeně zdravých: plán chce aspoň dva ze tří, tady je jen jeden."
 helps = "Samotné ticho nic nedokazuje. Mlčení se počítá jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a nevratný krok se nespustí."
 id = "journalists"
@@ -17,8 +18,8 @@ image_alt = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a sym
 kind = "audience"
 lang = "cs"
 limit = "Grand Finale nechrání tebe ani tvé zdroje: nešifruje komunikaci, neskrývá polohu a nikoho nevaruje v reálném čase. Nepozná ani, že nemáš signál: když budeš déle mimo, nastav si delší okno."
-og_alt = "Novinář v terénu: výpadek brány není mlčení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek…"
-og_image = "social/cs/audience-journalists.png"
+og_alt = "Novinář v terénu: výpadek brány není mlčení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek…"
+og_image = "social/cs/audience-journalists.jpg"
 path = "pro-koho/novinari/"
 portrait = "img/persona-journalists.webp"
 readers = ["journalists"]
@@ -51,6 +52,152 @@ id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
+
+[extra.article]
+characters = 7334
+checklist = ["Napiš si, jak dlouhé ticho je u tebe ještě běžné. Podle toho nastav okno, ne podle přání redakce.", "Vyber tři lidi, kteří tě umějí sehnat i jinak než přes mobil, a zeptej se jich, jestli to vezmou.", "Domluv se s redakcí, kdo rozhoduje, když se plán zastaví a čeká na člověka.", "Sepiš, co má editor dostat, a vyškrtni všechno, co by mohlo ohrozit zdroj.", "Přehraj si v simulaci výpadek brány a pak běžný cyklus, ve kterém odpověď dorazí včas.", "Ulož si kontakt na pomoc pro novináře dřív, než odjedeš."]
+minutes = 7
+outside = ["https://cpj.org/emergency-response/how-to-get-help/", "https://ssd.eff.org/"]
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "simulace/vypadek-kontaktu/"
+title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "udalosti/stav-kanalu/"
+title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.article.links]]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.article.links]]
+path = "funkce/overeni-dukazu/"
+title = "Ověření důkazů"
+
+[[extra.article.links]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.article.links]]
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.links]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.article.questions]]
+a = "Ne sama od sebe. Plán se nejdřív zeptá jen přátel, které jsi do něj zapsal. Editor je ve vzorovém plánu příjemce, takže by se na něj dostalo až úplně na konci, po [potvrzení](/grand-finale/slovnik/#confirmation) přátel a po [ochranné lhůtě](/grand-finale/slovnik/#hold), a dnes stejně jen v simulaci."
+q = "Dozví se redakce, že jsem neodpověděl?"
+
+[[extra.article.questions]]
+a = "Pořád to platí. Dokud neskončí ochranná lhůta, pozdní podepsaná odpověď plán zastaví stejně spolehlivě jako [odvolání](/grand-finale/slovnik/#stand-down). Hezky je to vidět na příběhu knihařky Ester, která [odpověděla den po termínu](/grand-finale/pro-koho/rodinna-firma/) a nic se nestalo."
+q = "Co když odpovím až po termínu?"
+
+[[extra.article.questions]]
+a = "Ne. Do plánu patří lidé, kteří o něm vědí a souhlasili s tím. Zdroj v něm nemá co dělat ani jako přítel, ani v popisku dokumentu. Jestli si nejsi jistý, co se z plánu dá vyčíst, zkus si ho nejdřív nanečisto se smyšlenými jmény."
+q = "Mám do plánu zapsat i svůj zdroj?"
+
+[[extra.article.sections]]
+body = """
+Když se Tomáš dva dny neozve, může to znamenat cokoli. Sedí v autobuse bez signálu. Vypnul telefon, protože jede za zdrojem. Vybil se mu. Nebo má potíže. Redakce vidí ve všech případech totéž: nic. A čím déle to nic trvá, tím víc si do něj lidé dosazují to, čeho se bojí.
+
+Proto se v praxi dělají dvě chyby. První je poplach příliš brzy. Kolegové začnou obvolávat známé a úřady, jméno zdroje padne tam, kde padnout nemělo, a příště už Tomáš raději neřekne, kam jede. Důvěra se pak staví dlouho. Druhá chyba je opačná: všichni si zvyknou, že je občas nedostupný, a nikdo si nevšimne, že tentokrát je to jiné.
+
+Grand Finale se tu nesnaží hádat. Drží se pravidla, že [neznámý stav není mlčení](/grand-finale/pravidla/neznamy-stav/). Ticho začne něco znamenat teprve tehdy, když je doložené, že cesty k Tomášovi celou dobu fungovaly a on přesto neodpověděl. Tabulka se jmény a časy tohle nepozná, protože zapisuje jen odpovědi, ne to, jestli vůbec měly kudy přijít. Všechno ostatní je jen „nevíme“, a tak se s tím má i zacházet. Rozdíl mezi obojím vysvětluje krátká [lekce o tichu a výpadku](/grand-finale/akademie/ticho-a-nejistota/)."""
+id = "article-why"
+title = "Proč ticho novináře nic neříká"
+
+[[extra.article.sections]]
+body = """
+Tomášův [plán](/grand-finale/slovnik/#plan) má tři cesty: e-mail, SMS a podepsanou odpověď v Git repozitáři. Nejde o to, aby jich bylo hodně. Jde o to, aby nespadly všechny najednou. Dvě aplikace ve stejném telefonu jsou ve skutečnosti cesta jediná. Když vybíráš, mysli na to, co přežije ztracený mobil, a projdi si, co umí [výzva přes SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) a co [podepsaný commit](/grand-finale/konektory/detekce/podepsany-git-commit/).
+
+Pak přijde na řadu rytmus. Ve vzorovém plánu odchází [pravidelná výzva](/grand-finale/funkce/pravidelne-vyzvy/) jednou za 14 dní a na odpověď je 7 dní. Pro redaktora u stolu je to dost. Kdo jede na delší cestu bez signálu, potřebuje [okno](/grand-finale/slovnik/#window) delší, než je jeho nejdelší běžné ticho. Zeptej se kolegů, kdy se o tebe naposledy báli zbytečně. Aspoň tak dlouhé ticho musí okno unést. Krátké okno není přísnější, jen častěji plaší lidi kolem tebe. A kdo se jednou lekl zbytečně, bere příště [výzvu](/grand-finale/slovnik/#challenge) méně vážně.
+
+Nakonec rozhodni, kdo a co:
+
+- **Tvoji [přátelé](/grand-finale/slovnik/#friend)**, kterých se plán zeptá. Mají to být lidé, kteří tě opravdu umějí sehnat, ne ti, kdo mají nejvyšší funkci.
+- **Příjemci**, tedy komu má materiál připadnout. U Tomáše je to editor a advokát. Jejich role popisuje stránka o [příjemci](/grand-finale/lide/prijemce/).
+- **Materiál**, který předáš. Méně je víc: předej to, s čím umí druhý člověk hned pracovat."""
+id = "article-setup"
+title = "Co si nastavit před cestou"
+
+[[extra.article.sections]]
+body = """
+Výzva odejde všemi třemi cestami. Po 2 dnech přestane fungovat SMS brána a z Git repozitáře nepřicházejí žádné zprávy o tom, že by [kanál](/grand-finale/slovnik/#channel) běžel. Tomáš zatím pracuje a o ničem neví. Kdyby se někdo z redakce podíval do tabulky, uviděl by jen prázdné políčko u jeho jména. Plán vidí víc. Na konci okna má v ruce jediný spolehlivý údaj: e-mail fungoval.
+
+Jedna ověřená cesta ale nestačí, plán chce aspoň dvě. Nejde totiž o to, jestli Tomáš odpověděl, ale jestli vůbec měl kudy. Stav je proto [neznámý](/grand-finale/slovnik/#unknown) a plán se zastaví. Přátel se neptá, editorovi nic nejde a advokátovi také ne. Nikde nevznikne věta „novinář se neozývá“, protože by tvrdila víc, než plán ví.
+
+Celé si to můžeš [projít krok za krokem v simulaci](/grand-finale/simulace/vypadek-kontaktu/). Posouvej čas a sleduj okamžik, kdy kanál vypadne. U každého kroku uvidíš, které pravidlo rozhodlo, a tentýž výsledek dostaneš pokaždé, když běh pustíš znovu. Zprávy o stavu kanálů si plán zapisuje jako [záznam o zdraví kanálu](/grand-finale/udalosti/stav-kanalu/), takže zpětně poznáš, kdy přesně přestal vědět."""
+id = "article-course"
+title = "Co se stane, když spadne brána"
+
+[[extra.article.sections]]
+body = """
+Nejdůležitější mez zní takhle: plán pozná, že nefungovala brána, ale nepozná, že signál neměl Tomáš. Když brána SMS odeslala a e-mail běžel, jsou cesty ověřené, i kdyby telefon ležel v údolí bez jediné čárky. Takové ticho se počítá. Plán se pak zeptá přátel a ti jsou tu přesně proto, aby řekli, co stroj neví. Jedno „mluvila jsem s ním včera“ [cyklus](/grand-finale/slovnik/#cycle) uzavře a nikdo další se nic nedozví.
+
+Splést se dá i opačně. Tomášovi vyjde článek, který editor naplánoval předem, a na jeho účtu se objeví příspěvek. Zvenku to vypadá, že je v pořádku. Plán to za odpověď nepovažuje, protože [aktivita není potvrzení](/grand-finale/pravidla/aktivita-neni-potvrzeni/). Naplánovaný text umí vyjít i bez autora.
+
+A pak je tu podvrh. Kdo se dostane k Tomášově poště, může napsat „jsem v pohodě“. Proto se u odpovědi ověřuje podpis nebo kód a to, že patří právě k této výzvě. Jak to [ověření důkazů](/grand-finale/funkce/overeni-dukazu/) funguje, uvidíš na příběhu právničky, za kterou někdo [posílal odpovědi jejím jménem](/grand-finale/pro-koho/obhajci-lidskych-prav/). Proti někomu, kdo má tvůj odemčený telefon v ruce, ale žádný podpis nepomůže."""
+id = "article-trouble"
+title = "Kde se plán může zmýlit"
+
+[[extra.article.sections]]
+body = """
+Plán je k ničemu, když o něm lidé uslyší poprvé ve chvíli, kdy po nich něco chce. Sedni si s nimi a řekni jim tři věci: proč jsi vybral právě je, co po nich plán bude chtít a co jim naopak nedovolí. Přítel nerozhoduje o tom, co se stalo. Podepíše jen to, jestli tě zastihl, a má na to 3 dny. Co přesně je [důvěryhodný přítel](/grand-finale/lide/duveryhodny-pritel/), si můžete přečíst spolu.
+
+Redakce se nejspíš zeptá, proč nestačí sdílená tabulka a služební telefon. Pro většinu cest stačí. Rozdíl nastane, když je kolem víc lidí a každý si ticho vyloží po svém. Dohoda předem určí, kdo co udělá, a nikdo to nemusí vymýšlet ve stresu. Navíc se dá předem vyzkoušet, což se o telefonátu uprostřed noci říct nedá.
+
+Domluvte se také na tom, co bude, když se plán zastaví. [Pauza](/grand-finale/slovnik/#pause) není selhání, jen znamená, že teď je na řadě člověk. Plán ji ale nikomu neoznámí, takže se do záznamu musí někdo sám pravidelně dívat. Ten si přečte záznam, zjistí, co plán ověřit nedokázal, a teprve potom zvedne telefon. U Tomáše to je vedoucí vydání, který ví, komu zavolat a komu naopak ne. Chceš-li vidět opatrnější variantu, ukazuje ji [scénář](/grand-finale/slovnik/#scenario), v němž [stejné ticho posoudí přísnější pravidlo](/grand-finale/scenare/opatrna-politika/)."""
+id = "article-people"
+title = "Jak o tom mluvit s redakcí a přáteli"
+
+[[extra.article.sections]]
+body = """
+Tahle verze nic neposílá. Všechno, co tu vidíš, je simulace se smyšlenými lidmi a dokumenty, takže na ni dnes žádnou skutečnou cestu nestav. A ani hotový plán by nebyl ochrana v terénu. Nešifruje tvoje hovory, neschová tvoji polohu a nikoho nezburcuje během několika minut.
+
+Na to jsou jiní. [Výbor na ochranu novinářů](https://cpj.org/emergency-response/how-to-get-help/) pomáhá reportérům, kteří se dostali do potíží, a má i rady, jak se na cestu připravit. Zabezpečení telefonu a komunikace se zdroji dobře vykládá [příručka Surveillance Self-Defense](https://ssd.eff.org/). Obojí si projdi doma, ne až na hranicích, a domluv se s redakcí, kdo za bezpečnost cesty odpovídá.
+
+Plán řeší něco užšího: aby se rozhodnutí, které jsi udělal v klidu, nezměnilo v chaosu. Jestli zvažuješ i předání důvěrných podkladů, přečti si, jak to má nastavené [Petra se svým balíkem dokumentů](/grand-finale/pro-koho/whistlebloweri/). Na co si dát pozor u samotného předání, rozebírá téma [bezpečné předání](/grand-finale/temata/bezpecne-predani/)."""
+id = "article-elsewhere"
+title = "Co plán neudělá a kdo pomůže doopravdy"
 
 [[extra.connectors_detection]]
 description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
@@ -530,6 +677,14 @@ label = "Průběh"
 path = "scenare/vypadek-kontaktu/?view=flow"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 view = "flow"
+
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.related_audiences]]
 description = "Sdílí: Aktivita není potvrzení · Výpadek kontaktu: neznámý stav místo eskalace · Aktivita ani otevření odkazu nejsou potvrzení · Ověření důkazů · Pravidelné výzvy"

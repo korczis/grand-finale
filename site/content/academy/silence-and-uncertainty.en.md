@@ -13,8 +13,8 @@ id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "en"
 minutes = 5
-og_alt = "Silence is not proof: what if contact fails? – A Grand Finale card illustrating the made-up people the page is for: Distinguish a completed observation window with healthy channels from a loss of…"
-og_image = "social/en/lesson-unknown-is-a-state.png"
+og_alt = "Silence is not proof: what if contact fails? – A Grand Finale card picturing the made-up people the page is for: Distinguish a completed observation window with healthy channels from a loss of…"
+og_image = "social/en/lesson-unknown-is-a-state.jpg"
 path = "en/academy/silence-and-uncertainty/"
 prompt = "The SMS gateway was down and nobody replied. Is that grounds to start a delivery?"
 readers = ["journalists", "conflict-zones"]
@@ -372,6 +372,10 @@ offset = "+7d1h"
 path = "en/simulate/contact-outage/?step=3#s3"
 timeline = "gen/timeline-channel-outage.svg"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

@@ -1,0 +1,189 @@
+# Maintainers and founders: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vypiš všechna místa, kde máš práva jen ty: repozitář, registr, doména, nasazení, platby.",
+  "Zeptej se nástupce, jestli to chce dělat, a ověř si s ním jeho účet osobně.",
+  "Vyber strážce tak, aby tě aspoň jeden znal i mimo projekt a žádný z nich nebyl nástupce.",
+  "Napiš předávací postup bez hesel a nech podle něj někoho připravit zkušební vydání.",
+  "Nastav nástupce a druhého vlastníka přímo tam, kde projekt žije.",
+  "Přidej do projektu větu o tom, že předání má pravidla a žádost v diskusi na ně nestačí.",
+]
+en.checklist = [
+  "List every place where only you hold the rights: repository, registry, domain, deployment, payments.",
+  "Ask your successor whether they want to do it, and check their account with them in person.",
+  "Choose trusted contacts so that at least one knows you outside the project and none of them is the successor.",
+  "Write a handover runbook without passwords, and have somebody prepare a trial release by it.",
+  "Set a successor and a second owner in the very places where the project lives.",
+  "Add a sentence to the project saying that a handover has rules and that asking in a thread does not meet them.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Nejtěžší není najít nástupce, ale poznat ho"
+en.title = "The hard part is not finding a successor but telling who it is"
+cs.body = """
+Když se Marek odmlčí, knihovna hned nepřestane fungovat. Stará verze se dál stahuje. Potíž přijde s první vážnou chybou: oprava leží hotová v diskusi a nikdo ji nemůže vydat. Uživatelé si začnou dělat vlastní kopie a za chvíli není jasné, která je ta pravá.
+
+V té chvíli se objeví někdo ochotný. Má za sebou pár dobrých oprav, píše zdvořile a nabízí, že projekt převezme. Možná to myslí poctivě. Možná chce dostat svůj kód do desítek cizích projektů. Zvenku to vypadá stejně a spěch nahrává tomu horšímu z nich.
+
+Marek proto nechce, aby se o nástupci rozhodovalo pod tlakem a bez něj. Rozhodl sám a v klidu. Plán nehledá vhodného člověka, jen hlídá, kdy už platí, co Marek předem podepsal. K tomu nestačí ticho ani jeden hlas, je potřeba [shoda strážců](rule:quorum-of-friends). Kdo přijde s větou „je to opuštěné, dejte mi práva“, dostane jednoduchou odpověď: tohle už je vyřešené a tudy cesta nevede.
+"""
+en.body = """
+When Marek goes quiet, his library does not stop working at once. People go on downloading the old version. The trouble comes with the first serious bug: a fix lies finished in a thread and nobody can release it. Users start making their own copies, and soon it is unclear which one is the real one.
+
+That is when somebody helpful turns up. They have a few good fixes behind them, write politely and offer to take the project over. Maybe they mean it honestly. Maybe they want their code inside dozens of other projects. From outside it looks the same, and haste plays into the hands of the worse of the two.
+
+So Marek does not want his successor to be picked under pressure and without him. He decided himself, in peace. The plan does not look for a suitable person, it only watches for the moment when what Marek signed in advance applies. Neither silence nor one voice is enough for that. It takes the [agreement of his trusted contacts](rule:quorum-of-friends). Anyone who comes with "this is abandoned, give me the rights" gets a simple answer: that has been settled, and this is not the way.
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Nástupce, strážci a použitelný postup"
+en.title = "A successor, trusted contacts and a runbook that works"
+cs.body = """
+Začni nástupcem. Musí o tom vědět, musí souhlasit a ty bys měl vědět, co s projektem udělá. Pokračovat je jen jedna z možností. Slušně ho uzavřít a napsat lidem, kam přejít, je také dobrá služba. Účet, na který má předání mířit, si ověřte při osobním setkání. Podobné jméno si založí kdokoli.
+
+Strážce vybral Marek z různých světů. Eva s ním projekt spravuje, i když sama vydávat nemůže. Filip posílá opravy. Gita je kamarádka a o knihovnách neví nic. Právě proto je v plánu. Eva a Filip by poznali, že je ticho v repozitáři, ale Gita ví, že se Marek zrovna stěhuje. Kdyby ho všichni tři znali jen z diskusí, podepsali by totéž ze stejného důvodu a jejich hlasy by měly váhu jediného. Jak plán s takovými lidmi pracuje, popisuje funkce [důvěryhodné kontakty](feature:trusted-contacts). Nástupce mezi ně nepatří, protože by podepisoval ve vlastní prospěch. Proto se vyplatí [nezávislý svědek](guide:independent-witness).
+
+Nakonec sepiš postup, který půjde použít bez tebe:
+
+- jak vzniká vydání, krok za krokem, i s tím, co se občas pokazí;
+- kde co běží, kdo to platí a kdy končí doména;
+- které klíče existují a kdo vydá nové, nikdy ne klíče samotné;
+- co jsi lidem slíbil a které verze ještě opravuješ;
+- čeho se první týdny radši nedotýkat.
+"""
+en.body = """
+Start with the successor. They must know about it, they must agree, and you should know what they will do with the project. Carrying on is only one option. Closing it decently and telling people where to go next is a good service too. Check the account the handover should point to when you meet in person. Anyone can open one with a similar name.
+
+Marek picked his trusted contacts from different worlds. Eva looks after the project with him, although she cannot publish releases herself. Filip sends fixes. Gita is a friend and knows nothing about libraries. That is why she is there. Eva and Filip would notice a quiet repository, but Gita knows that Marek is just moving house. If all three knew him only from threads, they would sign the same for the same reason, and their voices would weigh as much as one. The feature [trusted contacts](feature:trusted-contacts) describes how the plan works with such people. The successor is not one of them, because they would be signing in their own favour. That is why an [independent witness](guide:independent-witness) pays off.
+
+Finally, write a runbook that can be used without you:
+
+- how a release is made, step by step, including what sometimes goes wrong;
+- what runs where, who pays for it and when the domain runs out;
+- which keys exist and who issues new ones, never the keys themselves;
+- what you have promised people and which versions you still fix;
+- what is better left alone for the first few weeks.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Proč předání trvá déle, než by muselo"
+en.title = "Why the handover takes longer than it would have to"
+cs.body = """
+Plán se Marka zeptal a on 7 dní neodpověděl. Všechny tři cesty k němu přitom celou dobu fungovaly, takže se ticho počítá. Na řadu přišli strážci. Eva podepsala, že ho nezastihla, a po dalších 6 hodinách podepsal totéž Filip. Dva ze tří strážců stačí, a přesto se plán nepohnul.
+
+Čekal totiž na konec jejich okna, celé 3 dny. Gita se ještě mohla ozvat a napsat, že s Markem ráno mluvila. Tím by celý cyklus skončil, i když už dva podpisy byly na stole. Plán tedy nespěchá za prvním splněným počtem. Nechává místo člověku, který ví víc než ostatní.
+
+Potom se do 1 hodiny shodly servery a začalo poslední čekání před předáním. [Ochranná lhůta](rule:hold-and-stand-down) trvá 72 hodin. Je to čas pro Marka: vrátí se k počítači, uvidí, co se chystá, a jediným podpisem to zruší. Když o notebook s klíčem přišel, stačí mu kód z výzvy poslaný e-mailem nebo přes SMS, protože i pozdní platná odpověď všechno zastaví.
+
+V [simulaci předání](simulation:maintainer-handover) se neozval. Nástupce dostal postup, jednou a jako jediný. Archiv zdrojového kódu, který v plánu leží také, nedostal nikdo.
+"""
+en.body = """
+The plan asked Marek, and for 7 days he did not answer. All three ways to him worked the whole time, so the silence counts. Then it was his contacts' turn. Eva signed that she had not reached him, and another 6 hours later Filip signed the same. Two of three contacts are enough, and still the plan did not move.
+
+It was waiting for their window to end, the full 3 days. Gita could still have written that she had spoken to Marek that morning. That would have closed the whole cycle, even with two signatures already on the table. So the plan does not rush off at the first count that is high enough. It leaves room for the person who knows more than the others.
+
+Then the nodes agreed within 1 hour and the last wait before the handover began. The [hold](rule:hold-and-stand-down) takes 72 hours. It is time for Marek: he gets back to a computer, sees what is coming and calls it off with one signature. If he has lost the laptop with his key, the code from the check-in is enough, sent by e-mail or SMS, because a late but valid answer stops everything too.
+
+In the [simulated handover](simulation:maintainer-handover) he did not write. The successor received the runbook, once and alone. The archive of the source code, which is also in the plan, went to nobody.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Co se stane, když se někdo splete nebo lže"
+en.title = "What happens when someone is wrong or lies"
+cs.body = """
+Dva strážci se mohou domluvit a podepsat nepravdu. Samo jim to nepomůže, dokud Marek odpovídá. Kdyby ale zrovna neodpovídal, dostali by plán až k ochranné lhůtě, a kdyby se neozval ani v ní, postup by odešel. Proto v postupu nesmí být nic, co by samo otevíralo dveře. Když ho dostane nesprávný člověk, má mu být k ničemu.
+
+Opačně to jde snáz. Kdokoli ze strážců může cyklus uzavřít podpisem, že s Markem mluvil, třeba i z dobré vůle. Plán raději nic nepředá, než aby předal omylem. Když se to ale bude opakovat, nástupce se nedočká ničeho a nikdo nebude vědět proč.
+
+Cizí člověk, který se vydává za Marka, narazí jinde. [Podvržené odpovědi](use_case:forged-replies) plán odmítne a do záznamu ke každé napíše důvod. A když servery nenajdou společnou řeč, třeba protože [dva z nich neodpovídají](use_case:no-node-agreement), nepředá se nic.
+
+Nejčastější chyba ale bude obyčejná: plán zestárne. Nástupce změní práci, Filip přestane přispívat, postup popisuje starý způsob vydání. Nového člověka nestačí dopsat, protože běží [jen verze, kterou jsi podepsal](rule:authorized-revision). Projdi ji po každém velkém vydání. Připomene ti to samo vydání.
+"""
+en.body = """
+Two contacts can agree to sign something untrue. That alone does not help them as long as Marek answers. But if he happened not to, they would bring the plan as far as the hold, and if he stayed silent through that too, the runbook would go out. So the runbook must hold nothing that opens a door by itself. If the wrong person gets it, it should be of no use to them.
+
+The other way round is easier. Any contact can close the cycle by signing that they have spoken to Marek, even out of kindness. The plan would sooner hand over nothing than hand over by mistake. But if this keeps happening, the successor will wait in vain and nobody will know why.
+
+A stranger posing as Marek gets stuck elsewhere. The plan rejects [forged answers](use_case:forged-replies) and notes the reason for each in its record. And when the servers find no common ground, say because [two of them do not respond](use_case:no-node-agreement), nothing is handed over.
+
+The most common fault will be an ordinary one, though: the plan grows old. The successor changes jobs, Filip stops contributing, the runbook describes the old way of releasing. Writing in a new name is not enough, because [only the version you signed](rule:authorized-revision) runs. Go through it after every big release. The release itself will remind you.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Co říct nástupci, strážcům a uživatelům"
+en.title = "What to tell the successor, the contacts and the users"
+cs.body = """
+Nástupce potřebuje slyšet hlavně to, co nemá. Dnes nemá žádná práva a z Markova ticha mu žádná nevznikají. Kdyby se ho někdo v diskusi ptal, ať odkáže na domluvený postup a nic neslibuje. Řekni mu také, že smí odmítnout, a to i později. A domluvte se, čím by začal: nejdřív oznámí změnu, pak projde, kdo má kam přístup, a teprve potom vydá první opravu. [Role příjemce](guide:recipient) je v plánu tichá: nehlasuje a nic nepodepisuje.
+
+Strážcům vysvětli jednu záludnost projektu. Markův účet umí vypadat živě i bez Marka. Robot sloučí aktualizaci, naplánovaná úloha vydá noční sestavení. Než tedy Eva podepíše „zastihla jsem ho“, měla by s ním doopravdy mluvit. Proč stopy na síti nestačí, ukazuje lekce o tom, že [odpověď je víc než aktivita](lesson:confirmation-is-evidence).
+
+Uživatelům stačí krátká zpráva v popisu projektu: předání má předem daná pravidla a o práva se nežádá v diskusi. Jméno nástupce tam psát nemusíš. Kdo by chtěl projekt získat, věděl by rázem, na koho tlačit.
+
+U firmy přidej společníky a účetní. Ti se nebudou ptát na kód, ale na faktury, smlouvy a přístup k bance. Dej jim vědět, že plán jim v tom nepomůže, a domluvte to zvlášť.
+"""
+en.body = """
+What the successor needs to hear most is what they do not have. They have no rights today, and Marek's silence gives them none. If somebody asks them in a thread, they should point to the agreed procedure and promise nothing. Tell them also that they may refuse, even later. And agree on how they would begin: announce the change, then go through who has access to what, and only after that release a first fix. The [recipient's role](guide:recipient) in the plan is a quiet one: they have no vote and sign nothing.
+
+Explain one trap of the project to your trusted contacts. Marek's account can look busy without Marek. A bot merges an update, a scheduled job publishes a nightly build. So before Eva signs "I reached him", she should really have spoken to him. The lesson on why [an answer is more than activity](lesson:confirmation-is-evidence) shows why traces online are not enough.
+
+For the users a short note in the project's description will do: a handover has rules set in advance, and rights are not given out in a thread. You need not name the successor there. Anyone who wanted the project would know at once whom to lean on.
+
+In a company, add your partners and the accountant. They will not ask about the code but about invoices, contracts and access to the bank. Let them know the plan does not help with that, and settle it separately.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Práva předej tam, kde projekt žije"
+en.title = "Pass on the rights where the project lives"
+cs.body = """
+Tato verze jen simuluje. Postup nikomu nepošle a žádná práva nepřevede. I hotový plán by navíc zůstal stát, kdykoli by se pozastavil a ty bys nemohl podepsat novou verzi. Nejdřív proto využij to, co služby umějí samy:
+
+- **Forge.** U osobního účtu [pozveš nástupce pro repozitáře na GitHubu](out:github-successor). Musí mít účet a pozvání přijmout. Zjisti si předem, kdy a po čem se mu přístup otevře.
+- **Registr crates.io.** [Dalšího vlastníka](out:cargo-owners) přidáš jako člověka, nebo jako tým. Člověk může odebrat i tebe, tým smí jen vydávat verze a stahovat je z oběhu. Pro začátek je tým mírnější.
+- **Registr npm.** [Přidáš dalšího správce balíčku](out:npm-transfer) a sám můžeš zůstat. Balíček se jménem ve tvaru `@jméno/balíček` na jiný účet převést nejde.
+
+Stojí-li za projektem víc lidí, přesuň ho z osobního účtu pod organizaci. Práva pak náležejí lidem v ní a nevisí na jediném přihlášení.
+
+Druhý vlastník s sebou nese riziko hned, ne až jednou. Plán by mohl mírnější a tvrdší kroky oddělit: nejdřív [pozvat spolupracovníka](connector:collaborator-access), až potom [převést repozitář](connector:repository-succession). [Samostatné podmínky pro každý krok](feature:separate-effect-conditions) jsou ale zatím návrh, dnes má cyklus jediný účinek. Návrhem zůstává i [provoz na vlastních serverech](feature:self-hosting). Kdo se na něj chystá, najde víc u [správce Víta](audience:self-hosters).
+"""
+en.body = """
+This version only simulates. It sends the runbook to nobody and transfers no rights. Even a finished plan would stay put whenever it paused and you could not sign a new version. So first use what the services can do themselves:
+
+- **The forge.** With a personal account you can [invite a successor for your repositories on GitHub](out:github-successor). They need an account and have to accept. Find out beforehand when access opens to them, and on what grounds.
+- **The crates.io registry.** You can add [another owner](out:cargo-owners) as a person or as a team. A person can remove even you, while a team only publishes and yanks versions. To start with, a team is the gentler choice.
+- **The npm registry.** You can [add another maintainer to a package](out:npm-transfer) and stay on yourself. A package named like `@name/package` cannot be moved to another account.
+
+If several people stand behind the project, move it from a personal account to an organisation. The rights then belong to its members and do not hang on a single login.
+
+A second owner is a risk from today, not one day. A plan could keep gentler and harder steps apart: first [invite a collaborator](connector:collaborator-access), and only later [transfer the repository](connector:repository-succession). But [separate conditions for each step](feature:separate-effect-conditions) are still a proposal, and a cycle has a single effect today. [Running it on your own servers](feature:self-hosting) is a proposal too. If you have that in mind, there is more on the page of [Vít the administrator](audience:self-hosters).
+"""
+
+[[question]]
+cs.q = "Dostane nástupce od plánu práva k projektu?"
+en.q = "Will the successor get rights to the project from the plan?"
+cs.a = "Ne. Ve vzoru dostane jen postup, a to pouze v simulaci. Práva dává služba, kde projekt žije, podle vlastních pravidel. Postup má nástupci říct, o co kde požádat, komu napsat a v jakém pořadí."
+en.a = "No. In the sample they get only the runbook, and only in a simulation. Rights come from the service where the project lives, under its own rules. The runbook should tell the successor what to ask for and where, whom to write to and in which order."
+
+[[question]]
+cs.q = "Co když odjíždím na delší cestu bez připojení?"
+en.q = "What if I am leaving for a longer trip without a connection?"
+cs.a = "Odvolat plán dopředu nestačí, jak zjistila Klára ve scénáři o [plánované nepřítomnosti](use_case:planned-absence). Před cestou podepiš verzi s delším oknem a řekni strážcům, kdy se vrátíš. Když o cestě vědí, nebudou tě marně shánět."
+en.a = "Standing the plan down ahead of time is not enough, as Klára found out in the scenario of a [planned absence](use_case:planned-absence). Before you go, sign a version with a longer window and tell your contacts when you will be back. If they know about the trip, they will not chase you in vain."
+
+[[question]]
+cs.q = "Můžu takhle předat i celou firmu?"
+en.q = "Can I pass on a whole company like this?"
+cs.a = "Ne, plán nemá žádný právní účinek. Kdo smí za firmu jednat, podepisovat a platit, určují smlouvy a úřady. Poraď se s právníkem nebo si najdi [notáře](out:czech-notaries). Do plánu si nech jen praktické věci, třeba kde co běží."
+en.a = "No, the plan has no legal effect. Contracts and authorities decide who may act, sign and pay for a company. Talk to a lawyer, or find a [notary](out:czech-notaries) if your company is Czech. Leave only practical things to the plan, such as what runs where."
+
+[[question]]
+cs.q = "Kolik toho má předávací postup prozradit?"
+en.q = "How much should the runbook give away?"
+cs.a = "Tolik, aby podle něj šlo vydat opravu, a nic, co by stačilo k vydání bez tebe. Piš názvy účtů a klíčů, ne jejich obsah. Dobrá zkouška: kdyby se zítra objevil na veřejnosti, bylo by to trapné, nebo nebezpečné?"
+en.a = "Enough to make a release by it, and nothing that would allow a release on its own. Write down the names of accounts and keys, not what is in them. A good test: if it became public tomorrow, would that be embarrassing or dangerous?"

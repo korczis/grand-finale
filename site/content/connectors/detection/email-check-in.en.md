@@ -18,8 +18,8 @@ id = "email-check-in"
 kind = "connector"
 lang = "en"
 lead = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
-og_alt = "Email check-in: answer the challenge, not just open it – A Grand Finale card illustrating the made-up people the page is for: Simulated. The plan emails you a challenge and you answer it. Opening the…"
-og_image = "social/en/connector-email-check-in.png"
+og_alt = "Email check-in: answer the challenge, not just open it – A Grand Finale card picturing the made-up people the page is for: Simulated. The plan emails you a challenge and you answer it. Opening the…"
+og_image = "social/en/connector-email-check-in.jpg"
 path = "en/connectors/detection/email-check-in/"
 readers = ["family-friends", "digital-legacy", "living-alone", "family-business", "researchers"]
 role = "transport"
@@ -210,6 +210,18 @@ title = "Cryptographic key handover"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.related]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."

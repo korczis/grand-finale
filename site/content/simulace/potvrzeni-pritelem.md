@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "friend-confirmation"
 kind = "simulation"
 lang = "cs"
-og_alt = "Potvrzení přítelem uzavře cyklus – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „uzavřeno“. Stejný engine jako…"
-og_image = "social/cs/simulation-friend-confirmation.png"
+og_alt = "Potvrzení přítelem uzavře cyklus – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „uzavřeno“. Stejný engine jako…"
+og_image = "social/cs/simulation-friend-confirmation.jpg"
 path = "simulace/potvrzeni-pritelem/"
 readers = ["family-friends"]
 timeline_alt = "Časová osa (odvozená ze simulace): Potvrzení přítelem uzavře cyklus"
@@ -286,6 +286,10 @@ path = "simulace/predani-digitalniho-archivu/"
 state = "effected"
 state_label = "Předáno"
 title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

@@ -14,8 +14,8 @@ id = "server-agreement"
 kind = "topic"
 lang = "en"
 lead = "The plan runs on several servers and an effect needs a majority's signatures. A server cut off from the rest never decides alone: without agreement the plan pauses."
-og_alt = "Servers must agree – A Grand Finale card illustrating the made-up people the page is for: Why one server alone decides nothing, what happens in an outage, and how the plan recovers once connected."
-og_image = "social/en/topic-server-agreement.png"
+og_alt = "Servers must agree – A Grand Finale card picturing the made-up people the page is for: Why one server alone decides nothing, what happens in an outage, and how the plan recovers once connected."
+og_image = "social/en/topic-server-agreement.jpg"
 path = "en/topics/server-agreement/"
 readers = ["everyone"]
 title_tag = "Servers must agree · Grand Finale"
@@ -447,6 +447,14 @@ title = "Your rules and their limits"
 description = "How to walk through the plan step by step before you trust it, including an outage or a forgery."
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.tags]]
 id = "server-agreement"

@@ -21,8 +21,8 @@ kind_singular = "Událost"
 lang = "cs"
 lead = "Plán rozlišuje mezi tím, že se na tvých účtech něco děje, a tím, že jsi vědomě odpověděl. Počítá jen to druhé."
 motives = ["Nechceš, aby automatická synchronizace nebo cizí přístup k tvému účtu vypadaly jako tvoje odpověď.", "Nechceš ani opak: aby plán přehlížel, že se na účtu něco děje, a opatrné pravidlo o tom nevědělo."]
-og_alt = "Aktivita zaznamenána, ale nic nepotvrzuje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to…"
-og_image = "social/cs/activity-activity-ignored.png"
+og_alt = "Aktivita zaznamenána, ale nic nepotvrzuje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to…"
+og_image = "social/cs/activity-activity-ignored.jpg"
 path = "udalosti/aktivita-nepotvrzuje/"
 position = [4, 12]
 readers = ["everyone"]
@@ -108,6 +108,10 @@ description = "Podepsaná odpověď na čerstvou výzvu, která dorazí v okně,
 id = "response-received"
 path = "udalosti/odpoved-prijata/"
 title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [[extra.related]]
 key = "people"

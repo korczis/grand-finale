@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "activity-not-proof"
 kind = "simulation"
 lang = "cs"
-og_alt = "Aktivita není potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v…"
-og_image = "social/cs/simulation-activity-not-proof.png"
+og_alt = "Aktivita není potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v…"
+og_image = "social/cs/simulation-activity-not-proof.jpg"
 path = "simulace/aktivita-neni-potvrzeni/"
 readers = ["journalists"]
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
@@ -445,6 +445,10 @@ path = "simulace/podvrzene-odpovedi/"
 state = "paused"
 state_label = "Pozastaveno"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."

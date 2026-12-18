@@ -9,6 +9,7 @@ weight = 3
 alt = "en/for/digital-legacy/"
 alt_lang = "en"
 at_risk = false
+connector_groups = ["channels", "people", "documents", "messages", "secrets"]
 decision = "Rozhoduje konec 24hodinové ochranné lhůty: do té chvíle Jana vše zastaví podepsaným odvoláním nebo platnou, byť pozdní odpovědí."
 helps = "Rozhodneš dopředu, kdo co dostane a co musí platit, než se cokoli pohne. Jakékoli tvé platné potvrzení cyklus uzavře, i pozdní, dokud neskončí ochranná lhůta."
 id = "digital-legacy"
@@ -17,8 +18,8 @@ image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochra
 kind = "audience"
 lang = "cs"
 limit = "Grand Finale není závěť: nepřevádí vlastnictví ani dědická práva a nenahradí notáře ani dědické řízení."
-og_alt = "Digitální pozůstalost, kterou máš pod kontrolou – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo…"
-og_image = "social/cs/audience-digital-legacy.png"
+og_alt = "Digitální pozůstalost, kterou máš pod kontrolou – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo…"
+og_image = "social/cs/audience-digital-legacy.jpg"
 path = "pro-koho/digitalni-pozustalost/"
 portrait = "img/persona-digital-legacy.webp"
 readers = ["digital-legacy"]
@@ -45,6 +46,150 @@ id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[extra.article]
+characters = 7522
+checklist = ["Rozděl archiv na tři hromádky: co rozdáš hned, co má počkat a co nemá dostat nikdo.", "Popiš fotky, u kterých už jen ty víš, kdo na nich je.", "Pošli příjemci malou ukázku a ověř, že ji na svém počítači otevře.", "Nastav si nástroje pro odkaz účtu přímo u Googlu a Applu.", "Zeptej se tří přátel, kteří z archivu nic nemají, jestli by se podepsali.", "Přehraj si v simulaci celé předání a hledej místo, kde bys ho chtěl zastavit.", "Na všechno, co má cenu v penězích, si domluv schůzku s notářem."]
+minutes = 7
+outside = ["https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+
+[[extra.article.links]]
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-fotek-a-videi/"
+title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "funkce/sifrovany-balik/"
+title = "Předání šifrovaného balíku"
+
+[[extra.article.links]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
+[[extra.article.links]]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.links]]
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.article.questions]]
+a = "Ano, předání smí mít víc příjemců. Všichni ale dostanou totéž a za stejných podmínek. Když má mít každý něco jiného, potřebuješ dnes pro každou věc zvláštní plán. Často je jednodušší vybrat jednoho správce a domluvit se s ním, komu udělá kopii."
+q = "Může archiv dostat víc lidí najednou?"
+
+[[extra.article.questions]]
+a = "Plán za něj náhradníka nevybere. Proto se ptej předem a ptej se znovu, když se jeho život změní: malý byt, nová rodina, stěhování do ciziny. Jestli odmítne, zapiš někoho jiného a plán znovu podepiš. Je to nepříjemný rozhovor, ale teď ho ještě můžeš vést ty."
+q = "Co když příjemce archiv nebude chtít?"
+
+[[extra.article.questions]]
+a = "Nestačí. Telefon může mít v ruce kdokoli a zálohy fotek běží samy. Plán proto čeká na odpověď, kterou dáš schválně, a o tom je celé téma [vědomého potvrzení](/grand-finale/temata/potvrzeni/). Když termín zmeškáš, pořád můžeš odpovědět později, dokud čekání před předáním neskončilo."
+q = "Používám telefon každý den. Nestačí to jako znamení, že mám být v klidu?"
+
+[[extra.article.sections]]
+body = """
+Staré fotky ležely v krabici na půdě. Kdo krabici našel, ten se podíval. Dnes leží v telefonu, na disku a ve dvou cloudech a každé z těch míst chce jiné heslo. Jana má navíc naskenované dopisy a nahrávky. Kdyby je jednou nikdo neuměl otevřít, bylo by to stejné, jako by nikdy nebyly.
+
+Opačná obava je méně nápadná. V dopisech jsou i staré hádky. Na fotkách jsou lidé, kteří s ničím nesouhlasili. Takový archiv nemá odejít dřív, než je čas, a už vůbec ne proto, že Jana na chalupě nechala telefon v kabátu. Co jednou někdo uvidí, to už nejde vzít zpátky.
+
+Většina návodů řeší jen první půlku: jak věci předat. Těžší je ta druhá: jak je do té doby nepředat. Na ní stojí celý [plán](/grand-finale/slovnik/#plan). Ticho je v něm jen důvod zeptat se dál, nikdy důvod něco poslat. Než začneš cokoli nastavovat, pomůže krátká lekce [nejdřív rozhodni, potom nastav](/grand-finale/akademie/plan-predem/)."""
+id = "article-why"
+title = "Krabice na půdě a složka za heslem"
+
+[[extra.article.sections]]
+body = """
+Nejlepší předání je to, které udělá člověk sám. Projdi archiv a zeptej se u každé části, proč by měla čekat. Svatební album rodičů může mít bratr už v neděli. Společné video z dovolené taky. Plán nech jen na to, co čekat opravdu musí. Bude menší a bude v něm míň věcí, které se můžou pokazit.
+
+Potom přijdou na řadu popisky. Za pár let bude důležitější věta „teta Božena, vlevo, u babičky na dvoře“ než ostrost snímku. Čtyřicet skoro stejných záběrů nikdo procházet nebude. Vyber jeden, napiš k němu jméno a místo a ostatní odlož stranou. Co všechno čeká na toho, kdo [předává rodinné fotky a videa](/grand-finale/konektory/predani/predani-fotek-a-videi/), je dobré si přečíst předem, hlavně kvůli skrytým údajům o poloze.
+
+Mysli i na to, čím se to celé otevře. Nahrávka dědečkova hlasu ve formátu, který zná jen starý diktafon, je pro bratra prázdný soubor. Převeď ji na běžný zvuk a vedle fotek nech obyčejný textový seznam, co kde leží. Kdo archiv dostane, začne právě u něj.
+
+Zvlášť si rozmysli tyhle tři věci:
+
+- **Jeden příjemce, jeden účel.** Ve vzorovém plánu jde archiv jen k bratrovi. Dopis pro dceru v něm sice je, ale nikam nejde. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím návrh.
+- **Zámek.** Archiv zamčený pro jediného člověka, tedy [šifrovaný balík](/grand-finale/funkce/sifrovany-balik/), ještě neexistuje. Skutečné dopisy proto do plánu nedávej.
+- **Hesla.** Do archivu nepatří. Mají vlastní cestu, třeba [nouzový přístup ke správci hesel](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/)."""
+id = "article-setup"
+title = "Nejdřív archiv zmenši, pak ho popiš"
+
+[[extra.article.sections]]
+body = """
+Představ si cestu archivu jako chodbu s pěti dveřmi. První se otevřou, až když Jana 7 dní neodpoví. Druhé jen tehdy, když cesty k ní prokazatelně fungovaly. Za třetími čekají [přátelé](/grand-finale/slovnik/#friend): ve vzorovém běhu se podepíše Ana a po 6 hodinách Ben. Čtvrté dveře otevřou dva ze tří serverů, když vidí totéž. Páté jsou nejdůležitější, protože za nimi se 24 hodin jen čeká na Janu.
+
+U všech pěti dveří platí, že Janin podpis chodbu zavře. Nemusí nic vysvětlovat ani nikoho přemlouvat. Plán také nezná postranní vchod: [bezpečná cesta k předání](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) se kontroluje ještě před spuštěním a plán, který by přátele přeskočil, se vůbec nepřijme.
+
+Nejvíc ti to řekne, když si [předání archivu pustíš v simulaci](/grand-finale/simulace/predani-digitalniho-archivu/). Nedívej se jen na konec. U každých dveří se zastav a zeptej se, co bys v tu chvíli dělal ty. Byl bys na cestách? Věděl bys, že se přátelé už podepsali? Když ti některé čekání přijde krátké, našel jsi, co změnit. Délku čekání na přátele i to poslední zdržení si určuješ sám, jak popisuje stránka [eskalace a ochranná lhůta](/grand-finale/funkce/eskalace-a-ochranna-lhuta/)."""
+id = "article-course"
+title = "Pět dveří mezi tichem a bratrem"
+
+[[extra.article.sections]]
+body = """
+Rodina se mění. Bratr se odstěhuje, změní adresu nebo se s Janou na čas nebaví. Fotky zůstávají stejné, ale plán už ukazuje na někoho, komu by je dnes nedala. Nikdo ji na to neupozorní. Vyplatí se proto jeden pevný den v roce, třeba po Vánocích, kdy si přečteš, kdo co dostane. Jen nezapomeň, že [upravený plán potřebuje nový podpis](/grand-finale/akce/upravit-plan/). Dokud ho nemá, stojí.
+
+Druhá slabina je střet zájmů. Kdyby bratr archiv dostal a zároveň potvrzoval, že Janu nezastihl, vypadalo by to divně i u poctivého člověka. Plán takovou shodu jmen sám nepozná. Mezi přátele proto vyber aspoň jednoho, kdo z toho nic nemá: takového [nezávislého svědka](/grand-finale/konektory/detekce/nezavisly-svedek/).
+
+A pak je tu chvíle, kdy už je pozdě. Podle pravidla o [ochranné lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) má Janin podpis přednost až do posledního okamžiku čekání. Když přijde potom, plán si ho zapíše, ale archiv zpátky nevezme. Stejně slabý by byl každý plán, ke kterému má někdo druhý klíč. Kdo už dnes drží čitelnou kopii na disku v šuplíku, ten se žádných podmínek ptát nemusí. Projdi si tedy i staré disky a sdílené složky. A označ, která kopie je ta poslední. Dvě skoro stejné složky s názvem „rodina“ by bratrovi daly víc otázek než odpovědí."""
+id = "article-trouble"
+title = "Plán stárne rychleji než fotky"
+
+[[extra.article.sections]]
+body = """
+Dostat rodinný archiv není jen dárek, je to i práce. Řekni to nahlas a dej druhému možnost odmítnout. Jana by mohla bratrovi říct: „Chci, abys ty fotky jednou opatroval. Nejsou jen tvoje. Když si o ně řekne sestřenice, udělej jí kopii.“ Jedna taková věta předejde sporu, který by žádný program nevyřešil. Co přesně znamená být [příjemcem](/grand-finale/lide/prijemce/), si můžete projít spolu.
+
+S dcerou je to jiné. Tady nejde o práci, ale o dopis. Někdo chce, aby o něm adresát věděl. Jiný si ho radši nechá pro sebe. Obojí je v pořádku, jen si to rozhodni sám a nenech to prozradit náhodě. A pokud jí chceš říct něco důležitého, řekni jí to letos. Dopis může počkat, rozhovor nemusí.
+
+Přátelům naopak obsah neříkej. Potřebují vědět tři věci: že se jich plán jednou může zeptat, že podepisují jen vlastní zkušenost a že tím nic nikomu nedávají. Janina kamarádka Ana má o své roli celou stránku: [co po tobě chce přítelův plán](/grand-finale/pro-koho/rodina-a-pratele/). Pošli ji těm třem, které vybereš, a zeptej se jich, co jim na ní nebylo jasné."""
+id = "article-people"
+title = "Co říct bratrovi, dceři a přátelům"
+
+[[extra.article.sections]]
+body = """
+Tohle není závěť a nic, co se jí podobá. Plán neurčí, komu patří dům, peníze ani autorská práva k fotkám. O dědictví rozhoduje zákon a závěť. S tou ti pomůže [notář, kterého najdeš v seznamu Notářské komory](https://www.nkcr.cz/). Když má archiv i cenu v penězích, třeba sbírka starých negativů, zmiň se tam o něm také.
+
+Pro účty použij nejdřív to, co nabízejí samy služby. [Správce neaktivních účtů Google](https://support.google.com/accounts/answer/3036546) umí po zvolené době nečinnosti předat vybraná data lidem, které určíš. Apple má pro totéž [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631), který potřebuje přístupový klíč a úřední doklad. Obojí nastavíš za jedno odpoledne a funguje to už dnes.
+
+Od těchto nástrojů se plán liší otázkou, kterou klade. Google sleduje, jestli se účet používá. Plán se ptá tebe a po tobě tvých přátel. Jenže zatím jen nanečisto: všechno je simulace, nikomu nic neodešle a vymyšlený archiv v ní nahrazuje ten tvůj. Vezmi ji jako cvičení, ve kterém si ujasníš pravidla [bezpečného předání](/grand-finale/temata/bezpecne-predani/). Samotné fotky zatím chrání obyčejná záloha na dvou místech."""
+id = "article-elsewhere"
+title = "Co patří notáři a co velkým službám"
 
 [[extra.connectors_detection]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -540,6 +685,18 @@ label = "Příběh"
 path = "scenare/predani-digitalniho-archivu/?view=story"
 title = "Předání digitálního archivu určenému příjemci"
 view = "story"
+
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Eskalace a ochranná lhůta"

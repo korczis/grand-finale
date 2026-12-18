@@ -20,8 +20,8 @@ kind_singular = "Action"
 lang = "en"
 lead = "Your insurance against a mistake: one signature stops everything this cycle was preparing."
 motives = ["You came back from the mountains and found the plan has already asked your friends; you want to stop it all.", "You know someone may have signed by mistake, and you want the last word to be yours."]
-og_alt = "Stand down: your signature stops the cycle until the hold ends – A Grand Finale card illustrating the made-up people the page is for: A signed stand-down or a valid late reply stops the cycle at any…"
-og_image = "social/en/actions-stand-down.png"
+og_alt = "Stand down: your signature stops the cycle until the hold ends – A Grand Finale card picturing the made-up people the page is for: A signed stand-down or a valid late reply stops the cycle at any…"
+og_image = "social/en/actions-stand-down.jpg"
 path = "en/actions/stand-down/"
 position = [5, 10]
 readers = ["everyone"]
@@ -106,6 +106,14 @@ description = "An independent coordinator signs that it sees the same plan, cycl
 id = "acknowledge-round"
 path = "en/actions/acknowledge-a-round/"
 title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.related]]
 key = "people"

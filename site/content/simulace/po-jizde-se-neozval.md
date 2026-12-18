@@ -14,8 +14,8 @@ editor = "simulace/"
 id = "ride-without-a-return"
 kind = "simulation"
 lang = "cs"
-og_alt = "Po jízdě na motorce se neozval – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Po jízdě na motorce se neozval: počet kroků 8, výsledek „upozorněno“. Stejný engine jako…"
-og_image = "social/cs/simulation-ride-without-a-return.png"
+og_alt = "Po jízdě na motorce se neozval – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Po jízdě na motorce se neozval: počet kroků 8, výsledek „upozorněno“. Stejný engine jako…"
+og_image = "social/cs/simulation-ride-without-a-return.jpg"
 path = "simulace/po-jizde-se-neozval/"
 readers = ["motorcycle-riders"]
 timeline_alt = "Časová osa (odvozená ze simulace): Po jízdě na motorce se neozval"
@@ -238,6 +238,10 @@ path = "simulace/ozve-se-ti-blizky-clovek/"
 state = "awaiting"
 state_label = "Uzavřeno"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

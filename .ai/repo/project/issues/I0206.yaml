@@ -27,4 +27,18 @@ validation:
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T22:19:16Z
+started_at: 2026-12-18T22:18:53Z
+started_event: sha256:566ca06fa70cbb7efb2f52d7d579cc580764d3d51a94e91b945bf7d1dc961a50
+verified_at: 2026-12-18T22:19:02Z
+verified_event: sha256:d6d099d41ec1f602e4055b378879999c90d93d199ccd1d8a276111c4d94d3d61
+completed_at: 2026-12-18T22:19:16Z
+completed_event: sha256:a5b449ee9b23e78a334f935e0cbd27037a4ab74e6faa07d478f0e627ce447d71
+evidence:
+  - covers: "the merged commit, the served commit and a real-browser check on production"
+    type: ci
+    command: "GF_LIVE=1 npm run test:e2e, the verify job of .github/workflows/pages.yml"
+    result: "10 tests passed on https://github.com/korczis/grand-finale/actions/runs/50384638367: the rider has his story in four lengths in both languages, his run says who was told, and the browser reaches the native digest of his simulation. The run files of 81ed578e and f0b58ab5 were compared: no commit of this issue changed a plan digest or a trace digest of an existing run; the one trace that changed, no-agreement, was changed by I0210"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50384638367"
+    commit: f0b58ab53e630d19b55d80acc7b40f01947634f3
+    recorded_at: 2026-12-18T22:19:11Z

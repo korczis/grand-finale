@@ -16,8 +16,8 @@ id = "activity-not-proof"
 inputs = ["Git commit", "Naplánovaný příspěvek", "Transakce na blockchainu", "Otevření odkazu skenerem"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Aktivita není potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus…"
-og_image = "social/cs/use-case-activity-not-proof.png"
+og_alt = "Aktivita není potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus…"
+og_image = "social/cs/use-case-activity-not-proof.jpg"
 outcome = "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez [shody přátel](/grand-finale/slovnik/#quorum) se [plán](/grand-finale/slovnik/#plan) pozastaví."
 path = "scenare/aktivita-neni-potvrzeni/"
 readers = ["journalists", "researchers"]
@@ -583,6 +583,10 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:window", "challenge:window", "window:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
 nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
+
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
