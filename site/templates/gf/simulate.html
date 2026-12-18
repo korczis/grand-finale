@@ -42,7 +42,7 @@
       <ul class="mt-2 space-y-2">
         <template x-for="(e, k) in {{ found }}" :key="k"><li class="text-base text-heading" :data-issue="e.code">
           <p :id="`editor-{{ found }}-${k}`"><span class="font-medium" x-show="e.where" x-text="`${e.where}: `"></span><span x-text="e.text"></span></p>
-          <p class="flex flex-wrap items-center gap-x-3 text-sm text-body"><button type="button" x-show="e.node" @click="goTo(e.node, e.field)" class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline" data-issue-go><span x-text="e.field ? '{{ trans(key='editor_fix', lang=lang) }}' : '{{ trans(key='editor_fix_step', lang=lang) }}'"></span>&nbsp;→</button><span>{{ trans(key="editor_code", lang=lang) }}: <code x-text="e.code"></code></span></p>
+          <p class="flex flex-wrap items-center gap-x-3 text-sm text-body"><button type="button" x-show="e.node" @click="goTo(e.node, e.field)" class="inline-flex min-h-11 items-center font-medium text-heading underline hover:no-underline" data-issue-go><span x-text="e.field ? '{{ trans(key='editor_fix', lang=lang) }}' : '{{ trans(key='editor_fix_step', lang=lang) }}'"></span>&nbsp;→</button><span>{{ trans(key="editor_code", lang=lang) }}: <code x-text="e.code"></code></span></p>
         </li></template>
       </ul>
     </div>
@@ -79,6 +79,10 @@
               </label>
             </template>
           </details></template>
+          <template x-if="n.spec.type !== 'schedule'"><div class="mt-3 flex flex-wrap gap-x-4">
+            <button type="button" @click="copyStep(i)" :aria-label="`{{ trans(key='editor_step_copy', lang=lang) }}: ${n.id}`" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand hover:underline sm:text-sm" data-step-copy>{{ trans(key="editor_step_copy", lang=lang) }}</button>
+            <button type="button" @click="removeStep(i)" :aria-label="`{{ trans(key='editor_step_remove', lang=lang) }}: ${n.id}`" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand hover:underline sm:text-sm" data-step-remove>{{ trans(key="editor_step_remove", lang=lang) }}</button>
+          </div></template>
         </fieldset>
       </template>
     </div>

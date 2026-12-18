@@ -525,6 +525,32 @@
         if (to) this.plan.edges.splice(at >= 0 ? at : this.plan.edges.length, 0, { from, to, on });
         await this.check();
       },
+      /** A new step is a copy of one the plan has, with the same settings and the same steps after
+       * it. Nothing leads to it yet; the validator says so and the reader connects it. */
+      async copyStep(i) {
+        this.remember();
+        const { nodes, edges } = this.plan;
+        const from = nodes[i].id;
+        const stem = from.replace(/-\d+$/, '').slice(0, 60);
+        let k = 2;
+        while (nodes.some((n) => n.id === `${stem}-${k}`)) k += 1;
+        const id = `${stem}-${k}`;
+        nodes.splice(i + 1, 0, { ...JSON.parse(JSON.stringify(nodes[i])), id });
+        edges.push(...edges.filter((e) => e.from === from).map((e) => ({ ...e, from: id })));
+        await this.check();
+        this.$nextTick(() => this.goTo(id));
+      },
+      /** Take a step away with every connection from it and to it; what the plan then lacks, the
+       * validator says. The way back is at hand: the focus goes to undo. */
+      async removeStep(i) {
+        // The button asked goes with the step, and nothing can be looked up from it afterwards.
+        const undo = this.$root.querySelector('[data-editor=undo]');
+        this.remember();
+        const [{ id }] = this.plan.nodes.splice(i, 1);
+        this.plan.edges = this.plan.edges.filter((e) => e.from !== id && e.to !== id);
+        await this.check();
+        this.$nextTick(() => undo.focus());
+      },
       async edit(i, f, value) {
         this.remember();
         const n = this.plan.nodes[i];

@@ -472,3 +472,94 @@ test('connections change, a bypassed safeguard is refused, and undo brings the s
   await expect(page.locator('[data-editor=verdict]')).not.toBeEmpty();
   expect(page.consoleErrors).toEqual([]);
 });
+
+// A step added is a copy that nothing leads to until the reader connects it; a step removed takes
+// its connections along, and the validator says which safeguard the plan has lost.
+test('steps are added and removed, the validator judges each and undo brings the signed plan back', async ({ page }) => {
+  await openGraph(page);
+  const data = (f) => page.evaluate((src) => new Function('d', `return ${src}`)(window.Alpine.$data(document.getElementById('editor'))), f);
+  const box = (id) => page.locator(`[data-node-fields="${id}"]`);
+  const signed = await data('d.report.digest');
+  const status = page.locator('[data-editor=status]');
+  const undo = page.locator('[data-editor=undo]');
+  await expect(box('schedule').locator('[data-step-remove], [data-step-copy]'), 'a plan has one schedule').toHaveCount(0);
+
+  // A copy keeps the settings and what follows, and says that nothing leads to it.
+  await box('window').locator('[data-step-copy]').click();
+  await expect(page.locator('[data-field="window-2.duration"]')).toBeFocused();
+  await expect(page.locator('[data-field="window-2.duration"]')).toHaveValue(await page.locator('[data-field="window.duration"]').inputValue());
+  expect(await data("d.plan.edges.filter((e) => e.from === 'window-2').map((e) => `${e.on}>${e.to}`)"))
+    .toEqual(await data("d.plan.edges.filter((e) => e.from === 'window').map((e) => `${e.on}>${e.to}`)"));
+  const loose = page.locator('[data-issue=unreachable]');
+  await expect(loose).toContainText('Time to reply (window-2): No route leads to this step.');
+  await expect(page.locator('[data-editor=warnings]').locator(loose), 'a warning: the rest of the plan still runs').toHaveCount(1);
+  await expect(status).toContainText('The plan is valid');
+  await expect.poll(() => canvas(page, "cy.$id('window-2').length")).toBe(1);
+
+  // A second copy has a name of its own; taking it away leaves the first.
+  await box('window-2').locator('[data-step-copy]').click();
+  await expect(box('window-3')).toHaveCount(1);
+  await box('window-3').locator('[data-step-remove]').click();
+  await expect(box('window-3')).toHaveCount(0);
+  await expect(undo).toBeFocused();
+
+  // Connected, it belongs to the plan: the check-in request now leads to it and the old one goes.
+  await page.locator('[data-wires=challenge] summary').click();
+  await page.locator('[data-field="challenge.on:issued"]').selectOption('window-2');
+  await expect(loose).toContainText('Time to reply (window): No route leads to this step.');
+  await box('window').getByRole('button', { name: 'Remove step: window' }).click();
+  await expect(page.locator('[data-editor=issues]')).toBeHidden();
+  await expect(loose).toHaveCount(0);
+  await expect(status).toContainText('The plan is valid');
+  await page.locator('[data-editor=sign]').click();
+  await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+  await page.locator('[data-editor=simulate]').click();
+  await expect(page.locator('[data-editor=state]')).toHaveText(/\w+/);
+  expect(await data("d.result.trace.cycles[0].path.some((s) => s.node === 'window-2')"), 'the run goes through the new step').toBe(true);
+
+  // Without the friends' agreement the plan is refused and cannot run.
+  await box('quorum').locator('[data-step-remove]').click();
+  expect(await data("d.plan.edges.some((e) => e.from === 'quorum' || e.to === 'quorum')")).toBe(false);
+  await expect(page.locator('[data-editor=issues]')).toBeVisible();
+  await expect(page.locator('[data-editor=simulate]')).toBeDisabled();
+  await expect.poll(() => canvas(page, "cy.$id('quorum').length")).toBe(0);
+
+  // Every change comes back one by one, down to the revision that was signed first.
+  while (await undo.isEnabled()) await undo.click();
+  await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+  expect(await data('d.report.digest')).toBe(signed);
+  expect(page.consoleErrors).toEqual([]);
+});
+
+// What is wrong must be readable where it is said: every word and link of the findings reaches
+// 4.5:1 on its coloured box, in both themes.
+for (const theme of ['light', 'dark']) {
+  test(`the findings are readable on their background (${theme})`, async ({ page }) => {
+    await page.addInitScript((t) => localStorage.setItem('color-theme', t), theme);
+    await openGraph(page);
+    await expect(page.locator('html')).toHaveClass(theme === 'dark' ? /dark/ : /^((?!dark).)*$/);
+    await page.locator('[data-node-fields=window] [data-step-copy]').click();
+    await page.locator('[data-node-fields=quorum] [data-step-remove]').click();
+    for (const found of ['issues', 'warnings']) {
+      const box = page.locator(`[data-editor=${found}]`);
+      await expect(box.locator('[data-issue-go]').first()).toBeVisible();
+      const weak = await box.evaluate((el) => {
+        const cx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const light = (colour) => {
+          cx.clearRect(0, 0, 1, 1);
+          cx.fillStyle = colour;
+          cx.fillRect(0, 0, 1, 1);
+          const [r, g, b] = [...cx.getImageData(0, 0, 1, 1).data].map((v) => v / 255)
+            .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const back = light(getComputedStyle(el).backgroundColor);
+        return [...el.querySelectorAll('h3, p, span, button, code')].filter((x) => x.offsetParent).map((x) => {
+          const front = light(getComputedStyle(x).color);
+          return [x.textContent.trim().slice(0, 40), (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05)];
+        }).filter(([, ratio]) => ratio < 4.5);
+      });
+      expect(weak, found).toEqual([]);
+    }
+  });
+}
