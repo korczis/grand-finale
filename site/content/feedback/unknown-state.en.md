@@ -55,6 +55,7 @@ node = "window"
 node_kind = "window"
 node_name = "Time to reply"
 offset = "+7d1h"
+said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

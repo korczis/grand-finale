@@ -56,6 +56,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Potvrdil dost přátel?"
 offset = "+26d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -64,9 +65,19 @@ path = "pravidla/shoda-pratel/"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.cases.hits]]
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 10
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
+n = 15
+offset = "+26d"
 
 [[extra.cases.hits]]
 label = "Shoda přátel nesplněna"
@@ -226,6 +237,10 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.trace]]
+id = ".threshold"
+label = "Pravidlo určilo, kolik přátel se musí shodnout"
 
 [[extra.trace]]
 id = "quorum.conflict"

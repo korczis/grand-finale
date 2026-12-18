@@ -56,6 +56,7 @@ node = "release.4"
 node_kind = "action"
 node_name = "Check"
 offset = "+12d"
+said = "The round fails"
 then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

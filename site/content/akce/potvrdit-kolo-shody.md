@@ -56,6 +56,7 @@ node = "release.4"
 node_kind = "action"
 node_name = "Kontrola"
 offset = "+12d"
+said = "Kolo bez shody"
 then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -64,7 +65,7 @@ path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
 
 [[extra.cases.hits]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 n = 13
 offset = "+10d1h"
 

@@ -275,16 +275,6 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
 [extra.task]
 path = "konektory/predani/#predat-pristup-nebo-obnovu"
 title = "Předat přístup nebo obnovu"
@@ -347,7 +337,7 @@ coverage = "intended"
 coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
 id = "cautious-policy"
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 path = "scenare/opatrna-politika/"

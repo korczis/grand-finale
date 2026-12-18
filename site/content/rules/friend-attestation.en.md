@@ -54,12 +54,12 @@ sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -83,12 +83,12 @@ sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -100,12 +100,12 @@ sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -117,12 +117,12 @@ sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 offset = "+8d6h"
 
@@ -134,7 +134,7 @@ sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+7d2h"
 
@@ -146,12 +146,12 @@ sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 12
 offset = "+22d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 13
 offset = "+22d6h"
 
@@ -163,12 +163,12 @@ sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Eva)"
 n = 7
 offset = "+8d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Filip)"
 n = 8
 offset = "+8d6h"
 
@@ -180,12 +180,12 @@ sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 12
 offset = "+22d"
 
 [[extra.applied.steps]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 13
 offset = "+22d6h"
 
@@ -225,12 +225,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
 node = "step-5"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -279,6 +280,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -287,9 +289,14 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -336,12 +343,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "step-7"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 

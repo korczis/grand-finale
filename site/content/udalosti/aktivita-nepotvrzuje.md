@@ -56,6 +56,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Potvrdil dost přátel?"
 offset = "+10d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 

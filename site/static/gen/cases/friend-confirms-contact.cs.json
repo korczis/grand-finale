@@ -11,12 +11,13 @@
     "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
     "kind": "accepted",
     "kind_label": "přijato",
-    "label": "Přítel potvrzuje: zastihl/a",
+    "label": "Přítel potvrzuje: zastihl/a (Ana)",
     "n": 7,
     "node": "step-7",
     "node_kind": "attestation",
     "node_name": "Přijato",
     "offset": "+8d",
+    "said": "Přítel potvrzuje: zastihl/a",
     "then": "Přítel potvrdil kontakt, cyklus uzavřen",
     "waiting": "Čeká na další cyklus nebo důkaz"
   },
@@ -142,6 +143,7 @@
       "node_kind": "schedule",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -162,6 +164,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -186,7 +189,8 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
+      "then": "Pravidlo vybralo další krok",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
     },
     {
@@ -200,7 +204,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo vybralo další krok",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -210,7 +214,8 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Pravidlo vybralo další krok",
+      "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
     },
     {
@@ -224,7 +229,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, jak dlouho čekat na přátele",
       "n": 5,
       "node": "friends",
       "node_kind": "attestation",
@@ -234,6 +239,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
       "then": "Požádáni registrovaní přátelé",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
     },
@@ -254,7 +260,8 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+7d",
-      "then": "Přítel potvrzuje: zastihl/a",
+      "said": "Požádáni registrovaní přátelé",
+      "then": "Přítel potvrzuje: zastihl/a (Ana)",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
     },
     {
@@ -268,12 +275,13 @@
       "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: zastihl/a",
+      "label": "Přítel potvrzuje: zastihl/a (Ana)",
       "n": 7,
       "node": "step-7",
       "node_kind": "attestation",
       "node_name": "Přijato",
       "offset": "+8d",
+      "said": "Přítel potvrzuje: zastihl/a",
       "then": "Přítel potvrdil kontakt, cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -298,6 +306,7 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Přítel potvrdil kontakt, cyklus uzavřen",
       "then": "Cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -318,6 +327,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+8d",
+      "said": "Cyklus uzavřen",
       "then": "Čeká na další cyklus nebo důkaz",
       "waiting": "Čeká na další cyklus nebo důkaz"
     }

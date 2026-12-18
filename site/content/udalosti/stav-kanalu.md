@@ -55,6 +55,7 @@ node = "window"
 node_kind = "window"
 node_name = "Čas na odpověď"
 offset = "+7d1h"
+said = "Neznámý stav: pozorování neúplné"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -194,6 +195,18 @@ id = "challenge.no_channel"
 label = "Výzvu nelze odeslat: žádný kanál"
 
 [[extra.trace]]
+id = "evidence.accepted.late_outage"
+label = "Pozdní zpráva: kanál v okně nefungoval"
+
+[[extra.trace]]
+id = "evidence.late_outage.after_effect"
+label = "Zpráva o výpadku po účinku: jen záznam"
+
+[[extra.trace]]
+id = "pause.silence_withdrawn"
+label = "Mlčení už není ověřené: plán se pozastavil"
+
+[[extra.trace]]
 id = "window.elapsed_healthy"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 
@@ -201,8 +214,10 @@ label = "Ověřené mlčení: kanály zdravé po celé okno"
 id = "window.unknown_observation"
 label = "Neznámý stav: pozorování neúplné"
 +++
-Hlášení říká o jednom kanálu a jednom časovém úseku, jestli fungoval a jestli doručoval všechno. V této verzi ho do deníku vkládá simulace. Plán bere v úvahu jen hlášení, která přijal před koncem okna.
+Hlášení říká o jednom kanálu a jednom časovém úseku, jestli fungoval a jestli doručoval všechno. V této verzi ho do deníku vkládá simulace. Plán je čte, dokud okno nerozhodne. Hlášení o výpadku v okně čte i potom, až do účinku.
 
-Samo hlášení nemá v rozhodovací stopě vlastní řádek. Uvidíš ho v závěru okna, kde stopa uvádí, kolik kanálů bylo po celé okno ověřeně zdravých a kolik jich plán potřeboval. Kanál se počítá jako zdravý, jen když hlášení pokrývají celé okno bez mezery a žádné z nich nehlásí výpadek ani neúplné doručení.
+Hlášení, že kanál fungoval, nemá v rozhodovací stopě vlastní řádek. Uvidíš ho v závěru okna, kde stopa uvádí, kolik kanálů bylo po celé okno ověřeně zdravých a kolik jich plán potřeboval. Kanál se počítá jako zdravý, jen když hlášení pokrývají celé okno bez mezery a žádné z nich nehlásí výpadek ani neúplné doručení.
 
 Hlášený výpadek má ještě jeden důsledek: když v okamžiku výzvy nefunguje žádný z jejích kanálů, výzva se vůbec nevydá a výsledek je neznámý stav.
+
+Když se o výpadku v okně dozví plán až později, zapíše to a kanál přestane počítat. Zbude-li jich méně, než plán potřebuje, mlčení už není ověřené a plán se pozastaví dřív, než se něco stane. Platí to i o cyklu, který už skončil jako zmeškaný a plán ho počítá. Tam se tě ale plán nejdřív zeptá znovu a zastaví se, až když neodpovíš. Po účinku se taková zpráva jen zaznamená.

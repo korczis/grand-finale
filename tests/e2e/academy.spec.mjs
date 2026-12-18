@@ -177,9 +177,9 @@ for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
       await right.locator('[data-academy-proof-link]').click();
       const n = new URL(page.url()).searchParams.get('step');
       const step = page.locator(`[data-step="${n}"]`);
-      await expect(step).toHaveClass(/ring-4/);
-      await expect(step.locator('strong').first()).toHaveText(label);
-      await expect(step).toContainText(offset);
+      await expect(step).toHaveAttribute('aria-current', 'step');
+      await expect(step.locator('[data-step-label]')).toHaveText(label);
+      await expect(page.locator('[data-when]').filter({ has: step })).toContainText(offset);
     }
     expect(page.consoleErrors).toEqual([]);
   });

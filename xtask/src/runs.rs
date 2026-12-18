@@ -288,7 +288,9 @@ fn project(
     gh: impl Fn(&str) -> String,
 ) -> Run {
     let events = &sim.trace.events;
-    let label = |i: usize| steps[i]["label"].as_str().unwrap_or_default();
+    // A card names who spoke before the words (`source`), so it takes the words alone.
+    let said = |i: usize| steps[i].get("said").unwrap_or(&steps[i]["label"]);
+    let label = |i: usize| said(i).as_str().unwrap_or_default();
     let (beats, entered) = beats(sim);
     let node = |id: &str, kind: &str, text: String, status: &str| ArchNode {
         id: id.into(),

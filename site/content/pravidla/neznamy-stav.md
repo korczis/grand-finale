@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/rules/unknown-is-not-silence/"
 alt_lang = "en"
-engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
+engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
 graph_alt = "Jak se rozhoduje: Neznámý stav není mlčení"
 graph_focus = ""
 graph_src = "gen/graph/rule-unknown-is-not-silence.cs.json"
@@ -264,12 +264,13 @@ gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Lenka)"
 n = 5
 node = "step-5"
 node_kind = "attestation"
 node_name = "Přijato"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -318,6 +319,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -375,12 +377,13 @@ gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
 node = "step-7"
 node_kind = "attestation"
 node_name = "Přijato"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -495,7 +498,7 @@ text = "Aspoň `min_healthy_channels` [kanálů](/grand-finale/slovnik/#channel)
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Monitory kanálů (v této verzi simulátor); hlášení doručené po konci okna se nepočítá."
+text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/grand-finale/slovnik/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -510,7 +513,7 @@ text = "`elapsed` ([ověřené mlčení](/grand-finale/slovnik/#verified-silence
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje [účinek](/grand-finale/slovnik/#action)."
+text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje účinek. Hlášení o výpadku, které přijde až po účinku, se jen zaznamená."
 
 [[extra.tags]]
 id = "silence"

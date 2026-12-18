@@ -155,11 +155,13 @@ fn moments(steps: &[Value]) -> Vec<Value> {
     let shown = steps.iter().filter(|s| s["kind"] != "policy" && !pause(s));
     for s in shown.chain(steps.iter().filter(pause)) {
         let at = if pause(&s) { &last } else { &s["offset"] };
+        // One sheet counts those who said the same (`said`); the record names each of them.
+        let label = s.get("said").unwrap_or(&s["label"]);
         match out.last_mut() {
-            Some(x) if x["offset"] == *at && x["label"] == s["label"] => {
+            Some(x) if x["offset"] == *at && x["label"] == *label => {
                 x["times"] = json!(x["times"].as_u64().unwrap_or(1) + 1);
             }
-            _ => out.push(json!({"offset": at, "label": s["label"], "times": 1})),
+            _ => out.push(json!({"offset": at, "label": label, "times": 1})),
         }
     }
     out
@@ -584,11 +586,17 @@ mod tests {
     #[test]
     fn the_sheet_counts_equal_moments_and_puts_the_pause_after_the_rounds() {
         let step = |at: &str, kind: &str, rule: &str, label: &str| json!({"offset": at, "kind": kind, "engine_rule": rule, "label": label});
+        // The record names who spoke; the sheet counts what was said.
+        let by = |who: &str| {
+            let mut s = step("+10d1h", "accepted", "ack", &format!("agrees ({who})"));
+            s["said"] = json!("agrees");
+            s
+        };
         let m = moments(&[
             step("+7d", "policy", "policy.accepted", "rule"),
             step("+10d", "status", "coordination.pause", "pause"),
-            step("+10d1h", "accepted", "ack", "agrees"),
-            step("+10d1h", "accepted", "ack", "agrees"),
+            by("A"),
+            by("B"),
             step("+11d", "outcome", "coordination.round_failed", "failed"),
         ]);
         let seen: Vec<String> = m

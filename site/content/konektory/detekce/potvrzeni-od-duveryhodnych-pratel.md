@@ -957,9 +957,9 @@ path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [extra.task]
 path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"
@@ -1048,28 +1048,28 @@ coverage = "direct"
 coverage_label = "Běh to skutečně používá"
 coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
 id = "archive-handover"
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 step = "simulace/predani-digitalniho-archivu/?step=7#s7"
 title = "Předání digitálního archivu určenému příjemci"
-watch = "Přítel potvrzuje: nezastihl/a"
+watch = "Přítel potvrzuje: nezastihl/a (Ana)"
 
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
 coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
 id = "planned-absence"
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 12
 offset = "+22d"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 step = "simulace/planovana-nepritomnost/?step=12#s12"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
-watch = "Přítel potvrzuje: nezastihl/a"
+watch = "Přítel potvrzuje: nezastihl/a (Ana)"
 
 [[extra.walks]]
 coverage = "explains"

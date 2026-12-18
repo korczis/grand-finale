@@ -3,7 +3,7 @@
 // the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag,
 // buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
 // says; the engine's trace marks the path it took; a failure is said, never hidden.
-import { BASE, expect, siteText, test } from './fixtures.mjs';
+import { BASE, expect, siteText, test, wideInter } from './fixtures.mjs';
 
 const ready = async (page) => {
   await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
@@ -40,6 +40,12 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
         expect(b.x1, 'inside the canvas').toBeGreaterThanOrEqual(-1);
         expect(b.x2).toBeLessThanOrEqual(m.canvas.w + 1);
       }
+      // The words under a node stand beside each other, never on each other.
+      const clash = await page.evaluate(() => {
+        const words = document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.port').map((n) => [n.data('text'), n.renderedBoundingBox({ includeNodes: false })]);
+        return words.flatMap(([a, p], i) => words.slice(i + 1).filter(([, q]) => p.x1 < q.x2 - 2 && q.x1 < p.x2 - 2 && p.y1 < q.y2 - 2 && q.y1 < p.y2 - 2).map(([b]) => `${a} / ${b}`));
+      });
+      expect(clash, 'outcome words overlap').toEqual([]);
       for (let i = 0; i < m.boxes.length; i++) {
         for (let j = i + 1; j < m.boxes.length; j++) {
           const [a, b] = [m.boxes[i], m.boxes[j]];
@@ -50,6 +56,36 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
     });
   }
 }
+
+// The trunk's train was refused on Linux for words no Mac showed over each other (#117).
+test('an outcome gets the room its words take in a wide font', async ({ page }) => {
+  await wideInter(page);
+  for (const [url, width] of [['jak-to-funguje/', 390], ['en/how-it-works/', 390], ['en/how-it-works/', 1440], ['architektura/model-planu/', 390], ['funkce/overeni-dukazu/', 1440]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(BASE + url);
+    await ready(page);
+    const seen = await page.evaluate(() => {
+      const { cy, dir } = document.querySelector('[data-graph-canvas]').__gf;
+      const pen = document.createElement('canvas').getContext('2d');
+      pen.font = '20px Inter';
+      const inter = pen.measureText('handover in plain words').width;
+      pen.font = "20px Arial, 'Liberation Sans'";
+      const meets = (p, q) => p.x1 < q.x2 - 2 && q.x1 < p.x2 - 2 && p.y1 < q.y2 - 2 && q.y1 < p.y2 - 2;
+      const words = cy.nodes('.port').map((n) => ({ text: n.data('text'), x: n.position('x'), box: n.boundingBox({ includeNodes: false }) }));
+      const nodes = cy.nodes('.node').map((n) => n.boundingBox({ includeLabels: false }));
+      return {
+        zoom: cy.zoom(),
+        wider: inter / pen.measureText('handover in plain words').width,
+        clash: words.flatMap((a, i) => words.slice(i + 1).filter((b) => meets(a.box, b.box)).map((b) => `${a.text} / ${b.text}`)),
+        hidden: dir === 'RIGHT' ? words.filter((w) => nodes.some((n) => n.x1 > w.x && meets(w.box, n))).map((w) => w.text) : [],
+      };
+    });
+    expect(seen.wider, 'this machine has no wide font to test with').toBeGreaterThan(1.1);
+    expect(seen.zoom, `${url}: readable at ${width} px`).toBeGreaterThanOrEqual(width < 500 ? 0.65 : 0.85);
+    expect(seen.clash, `${url}: outcome words overlap`).toEqual([]);
+    expect(seen.hidden, `${url}: words under a node`).toEqual([]);
+  }
+});
 
 test('left to right, no outcome\'s words run under a node: every feature and rule diagram', async ({ page }) => {
   test.setTimeout(120000);
@@ -116,9 +152,11 @@ test('the page keeps its wheel; Ctrl + wheel, buttons, keys and a drag zoom and 
   expect((await view(page)).zoom).toBeLessThan(fitted.zoom);
   const p0 = (await view(page)).pan;
   const now = await canvas.boundingBox();
-  await page.mouse.move(now.x + 40, now.y + 40);
+  // From the empty right edge: the tools stand in the left corner.
+  const from = now.x + now.width - 140;
+  await page.mouse.move(from, now.y + 40);
   await page.mouse.down();
-  await page.mouse.move(now.x + 140, now.y + 90, { steps: 4 });
+  await page.mouse.move(from + 100, now.y + 90, { steps: 4 });
   await page.mouse.up();
   const p1 = (await view(page)).pan;
   expect(Math.round(p1.x - p0.x), 'a mouse drag pans').toBe(100);
@@ -177,7 +215,7 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
   await expect(inspector.locator('h3')).toHaveText('7 days to answer');
   await expect(inspector.locator('[data-plan-label]')).toHaveText('7-day answer window');
   await expect(inspector).toContainText('evaluated by the engine');
-  await inspector.locator('button', { hasText: 'elapsed' }).click();
+  await inspector.locator('button', { hasText: 'silence' }).click();
   await expect(inspector.locator('h3')).toHaveText('a policy picks the route');
   await expect(inspector.locator('a[href$="how-it-works/#kind-branch"]')).toHaveCount(1);
   // A block body: an evaluate that returns the collection `emit` gives back serialises the

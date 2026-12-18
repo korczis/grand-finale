@@ -50,9 +50,14 @@ rust_tests = [
   "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
   "every_fixture_scenario_meets_its_expectation",
   "a_report_vouches_for_no_moment_after_it_was_received",
+  "an_outage_reported_at_any_hour_before_the_effect_pauses_the_cycle",
+  "an_outage_reported_after_the_effect_is_recorded_and_changes_nothing",
+  "a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens",
+  "a_miss_that_was_an_outage_never_counts_towards_a_release",
 ]
 scenarios = ["channel-outage"]
-# simulated: channel-outage drives Observed to unknown and a pause on a simulated channel;
+# simulated: channel-outage drives Observed to unknown and a pause on a simulated channel, and the
+# late-outage tests report the outage at every hour up to the effect (ADR 0017);
 # no real channel health is measured in this release.
 status = "simulated"
 
@@ -156,13 +161,14 @@ cs.title = "Odvolání před koncem ochranné lhůty vyhrává (shodný čas vč
 theorem = "GrandFinale.inv011_cancel_before_hold_end_wins"
 rust_tests = [
   "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release",
+  "an_effect_once_given_is_not_taken_back_by_a_later_entry",
   "cancellation_versus_decision_ordering",
   "every_fixture_scenario_meets_its_expectation",
 ]
 scenarios = ["cancel-during-hold",
   "cancel-after-effect",
   "late-confirmation"]
-# simulated: the ordering test and three scenarios exercise find_cancel's inclusive end on a
+# simulated: the ordering test and three scenarios exercise stop_among's inclusive end on a
 # simulated release; the Lean witness checks the tie at exactly the end of the hold.
 status = "simulated"
 

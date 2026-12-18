@@ -55,6 +55,7 @@ node = "release.4"
 node_kind = "action"
 node_name = "Kontrola"
 offset = "+12d"
+said = "Kolo bez shody"
 then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -68,7 +69,7 @@ n = 12
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 n = 13
 offset = "+10d1h"
 
@@ -122,6 +123,7 @@ node = "release.5"
 node_kind = "action"
 node_name = "Účinek"
 offset = "+12d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -135,19 +137,24 @@ n = 12
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 n = 13
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "Server plánu vidí jiný stav"
+label = "Server plánu vidí jiný stav (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "Kolo bez shody"
+label = "Kolo bez shody (server B)"
 n = 15
 offset = "+11d"
+
+[[extra.cases.hits]]
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 18
+offset = "+11d1h"
 
 [[extra.cases.hits]]
 label = "Servery plánu se shodly, běží ochranná lhůta"

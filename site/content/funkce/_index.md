@@ -115,7 +115,7 @@ status_label = "implementováno v simulovaném jádře"
 title = "Důvěryhodné kontakty"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 5
 href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
@@ -204,7 +204,7 @@ status_label = "implementováno v simulovaném jádře"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 9
 href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
@@ -246,7 +246,7 @@ status_label = "implementováno v simulovaném jádře"
 title = "Vlastní pravidla plánu"
 
 [[extra.groups.items.presence]]
-count = 3
+count = 8
 href = "funkce/rhai-politiky/#moments"
 surface = "moments"
 
@@ -508,7 +508,7 @@ status_label = "implementováno v simulovaném jádře"
 title = "Důvěryhodné kontakty"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
@@ -550,7 +550,7 @@ status_label = "implementováno v simulovaném jádře"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.items.presence]]
-count = 4
+count = 9
 href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
@@ -760,7 +760,7 @@ status_label = "implementováno v simulovaném jádře"
 title = "Vlastní pravidla plánu"
 
 [[extra.items.presence]]
-count = 3
+count = 8
 href = "funkce/rhai-politiky/#moments"
 surface = "moments"
 

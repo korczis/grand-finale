@@ -55,6 +55,7 @@ node = "step-8"
 node_kind = "window"
 node_name = "Přijato"
 offset = "+15d"
+said = "Vědomé potvrzení přijato"
 then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 

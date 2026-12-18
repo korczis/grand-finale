@@ -55,6 +55,7 @@ node = "window"
 node_kind = "window"
 node_name = "Time to reply"
 offset = "+7d1h"
+said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -194,6 +195,18 @@ id = "challenge.no_channel"
 label = "No channel to issue the challenge on"
 
 [[extra.trace]]
+id = "evidence.accepted.late_outage"
+label = "Late report: a channel was down in the window"
+
+[[extra.trace]]
+id = "evidence.late_outage.after_effect"
+label = "Outage reported after the effect: recorded only"
+
+[[extra.trace]]
+id = "pause.silence_withdrawn"
+label = "The silence is no longer verified: the plan pauses"
+
+[[extra.trace]]
 id = "window.elapsed_healthy"
 label = "Verified silence: channels healthy all window"
 
@@ -201,8 +214,10 @@ label = "Verified silence: channels healthy all window"
 id = "window.unknown_observation"
 label = "Unknown: the observation is incomplete"
 +++
-A report states, for one channel and one stretch of time, whether it worked and delivered everything. In this release the simulation places it in the log. The plan considers only reports it received before the window ends.
+A report states, for one channel and one stretch of time, whether it worked and delivered everything. In this release the simulation places it in the log. The plan reads them until it decides the window. A report of an outage in that window it reads even later, up to the effect.
 
-The report has no line of its own in the decision trace. You see it in the window's closing line, which says how many channels were verified healthy for the whole window and how many the plan needed. A channel counts as healthy only when reports cover the whole window without a gap and none of them reports an outage or incomplete delivery.
+A report that the channel worked has no line of its own in the decision trace. You see it in the window's closing line, which says how many channels were verified healthy for the whole window and how many the plan needed. A channel counts as healthy only when reports cover the whole window without a gap and none of them reports an outage or incomplete delivery.
 
 A reported outage has one more effect: if none of a challenge's channels works at the moment of the challenge, the challenge is not issued at all and the outcome is unknown.
+
+When the plan learns of an outage in the window only later, it writes that down and the channel stops counting. If fewer are left than the plan needs, the silence is no longer verified and the plan pauses before anything happens. The same holds for a cycle that already closed as missed and that the plan counts. There the plan asks you once more first, and stops only if you do not answer. After the effect such a report is only recorded.

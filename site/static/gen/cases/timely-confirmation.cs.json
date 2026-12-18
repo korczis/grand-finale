@@ -21,6 +21,7 @@
       "path": "pravidla/vedome-potvrzeni/",
       "title": "Vědomé potvrzení uzavře cyklus"
     },
+    "said": "Vědomé potvrzení přijato",
     "then": "Okno skončilo potvrzením",
     "waiting": "Čeká na další cyklus nebo důkaz"
   },
@@ -170,6 +171,7 @@
       "node_kind": "schedule",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Vědomé potvrzení přijato (+2d)"
     },
@@ -190,6 +192,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Vědomé potvrzení přijato",
       "waiting": "Vědomé potvrzení přijato (+2d)"
     },
@@ -214,6 +217,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Vědomé potvrzení přijato",
       "then": "Okno skončilo potvrzením",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -238,6 +242,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Okno skončilo potvrzením",
       "then": "Cyklus uzavřen",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -258,6 +263,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+2d",
+      "said": "Cyklus uzavřen",
       "then": "Začíná nový cyklus",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -278,6 +284,7 @@
       "node_kind": "schedule",
       "node_name": "Výzva k ozvání",
       "offset": "+14d",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Vědomé potvrzení přijato (+15d)"
     },
@@ -298,6 +305,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+14d",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Vědomé potvrzení přijato",
       "waiting": "Vědomé potvrzení přijato (+15d)"
     },
@@ -322,6 +330,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Vědomé potvrzení přijato",
       "then": "Okno skončilo potvrzením",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -346,6 +355,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Okno skončilo potvrzením",
       "then": "Cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -366,6 +376,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+15d",
+      "said": "Cyklus uzavřen",
       "then": "Čeká na další cyklus nebo důkaz",
       "waiting": "Čeká na další cyklus nebo důkaz"
     }

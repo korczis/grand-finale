@@ -85,7 +85,7 @@ id = "unknown-is-not-silence"
 slug_cs = "neznamy-stav"
 slug_en = "unknown-is-not-silence"
 status = "implemented"
-engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
+engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
 source = "crates/gf-engine/src/eval.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/channel-outage.scenario.json"]
 adr = "0008"
@@ -97,14 +97,14 @@ cs.trigger = "Konec okna bez potvrzení."
 en.trigger = "The end of a window without confirmation."
 cs.conditions = "Aspoň `min_healthy_channels` kanálů má souvislá hlášení „zdravý a úplný“ přes celé okno a žádné hlášení výpadku."
 en.conditions = "At least `min_healthy_channels` channels have continuous healthy-and-complete reports over the whole window and no outage report."
-cs.authority = "Monitory kanálů (v této verzi simulátor); hlášení doručené po konci okna se nepočítá."
-en.authority = "Channel monitors (the simulator in this release); a report received after the window does not count."
+cs.authority = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví účinek."
+en.authority = "Channel monitors (the simulator in this release). The window waits for their reports at most an hour after its end; an outage reported later still stops the effect."
 cs.deadline = "Konec okna."
 en.deadline = "The end of the window."
 cs.result = "`elapsed` (ověřené mlčení) nebo `unknown` (pauza)."
 en.result = "`elapsed` (verified silence) or `unknown` (pause)."
-cs.exceptions = "Výpadek poskytovatele sám o sobě nikdy neautorizuje účinek."
-en.exceptions = "A provider outage alone never authorizes an effect."
+cs.exceptions = "Výpadek poskytovatele sám o sobě nikdy neautorizuje účinek. Hlášení o výpadku, které přijde až po účinku, se jen zaznamená."
+en.exceptions = "A provider outage alone never authorizes an effect. An outage reported after the effect is only recorded."
 
 [[rule]]
 id = "friend-attestation"

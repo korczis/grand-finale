@@ -80,6 +80,11 @@ label = "shoda serverů"
 path = "konektory/detekce/co-dela/shoda-serveru/"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
@@ -88,11 +93,6 @@ title = "Lidé, kterým věříš"
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
 
 [[extra.tags]]
 id = "silence"

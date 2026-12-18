@@ -55,6 +55,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Did enough friends confirm?"
 offset = "+26d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -68,9 +69,19 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 10
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 15
+offset = "+26d"
 
 [[extra.cases.hits]]
 label = "The plan pauses"
@@ -118,6 +129,7 @@ node = "window"
 node_kind = "window"
 node_name = "Time to reply"
 offset = "+7d1h"
+said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -293,6 +305,10 @@ title = "People you trust"
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.trace]]
+id = ".route"
+label = "The policy chose the next step"
 
 [[extra.trace]]
 id = "pause."

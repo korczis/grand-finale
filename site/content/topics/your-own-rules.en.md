@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "temata/vlastni-pravidla/"
 alt_lang = "cs"
-count = 124
+count = 148
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "own-rules"
 kind = "topic"
@@ -46,6 +46,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -54,9 +55,19 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -103,18 +114,24 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "step-7"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
 offset = "+7d"
 
 [extra.cases.story]
@@ -158,6 +175,7 @@ node = "step-16"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -166,9 +184,19 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
@@ -192,6 +220,15 @@ label = "Topics"
 path = "en/topics/"
 
 [[extra.groups]]
+at = "en/how-it-works/"
+title = "How it works"
+
+[[extra.groups.items]]
+description = "One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and what the runtime guards."
+path = "en/how-it-works/"
+title = "How it works"
+
+[[extra.groups]]
 at = "en/for/"
 title = "Who it is for"
 
@@ -199,6 +236,65 @@ title = "Who it is for"
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups]]
+at = "en/use-cases/"
+title = "Use cases"
+
+[[extra.groups.items]]
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.groups.items]]
+description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.groups.items]]
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.groups.items]]
+description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.groups.items]]
+description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.groups.items]]
+description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.groups.items]]
+description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.groups.items]]
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.groups.items]]
+description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.groups.items]]
+description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.groups.items]]
+description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
+path = "en/use-cases/"
+title = "Use cases"
 
 [[extra.groups]]
 at = "en/simulate/"
@@ -263,55 +359,6 @@ title = "Simulation"
 description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
 path = "en/simulate/own-keys/"
 title = "Walk a handover with your own keys"
-
-[[extra.groups]]
-at = "en/use-cases/"
-title = "Use cases"
-
-[[extra.groups.items]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
-path = "en/use-cases/friend-confirmation/"
-title = "A friend's confirmation closes the cycle"
-
-[[extra.groups.items]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
-path = "en/use-cases/confidential-bundle-release/"
-title = "A confidential bundle and a stand-down in the hold"
-
-[[extra.groups.items]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
-path = "en/use-cases/recovery-after-lost-connection/"
-title = "Recovery after a lost connection"
-
-[[extra.groups.items]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
-path = "en/use-cases/no-node-agreement/"
-title = "Missing node agreement leads to a pause"
-
-[[extra.groups.items]]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
-path = "en/use-cases/activity-is-not-proof/"
-title = "Activity is not confirmation"
-
-[[extra.groups.items]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
-path = "en/use-cases/cautious-policy/"
-title = "The same silence, a more cautious rule"
-
-[[extra.groups.items]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
-path = "en/use-cases/project-handover-to-successor/"
-title = "Handing a project to a named successor"
-
-[[extra.groups.items]]
-description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
-path = "en/use-cases/planned-absence/"
-title = "A planned absence: a stand-down ahead is not enough"
-
-[[extra.groups.items]]
-description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
-path = "en/use-cases/"
-title = "Use cases"
 
 [[extra.groups]]
 at = "en/features/"
@@ -384,6 +431,21 @@ path = "en/connectors/release/"
 title = "Release connectors"
 
 [[extra.groups.items]]
+description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: detection connectors."
+path = "en/connectors/detection/group/"
+title = "Group · Detection connectors"
+
+[[extra.groups.items]]
+description = "The ways a challenge reaches you and your answer comes back: email, SMS, phone, chat. They prove nothing; they only carry. Detection connectors with this value: 6."
+path = "en/connectors/detection/group/channels/"
+title = "Group: Communication channels · Detection connectors"
+
+[[extra.groups.items]]
+description = "A reply signed with a key only you hold. It shows that it really is you, answering this very challenge. Detection connectors with this value: 5."
+path = "en/connectors/detection/group/crypto/"
+title = "Group: Cryptographic proof · Detection connectors"
+
+[[extra.groups.items]]
 description = "What the people you chose, and documents from outside, can say about you. They tighten the conditions but start nothing alone. Detection connectors with this value: 5."
 path = "en/connectors/detection/group/people/"
 title = "Group: People and evidence · Detection connectors"
@@ -392,6 +454,21 @@ title = "Group: People and evidence · Detection connectors"
 description = "What watches the windows, the channels and the servers, and what it may not conclude. Without it, silence is only unknown. Detection connectors with this value: 5."
 path = "en/connectors/detection/group/observation/"
 title = "Group: Technical observation · Detection connectors"
+
+[[extra.groups.items]]
+description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: detection connectors."
+path = "en/connectors/detection/role/"
+title = "What it does · Detection connectors"
+
+[[extra.groups.items]]
+description = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries. Detection connectors with this value: 7."
+path = "en/connectors/detection/role/transport/"
+title = "What it does: transport · Detection connectors"
+
+[[extra.groups.items]]
+description = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge. Detection connectors with this value: 5."
+path = "en/connectors/detection/role/authenticator/"
+title = "What it does: authentication · Detection connectors"
 
 [[extra.groups.items]]
 description = "Someone you trust signs what they know: that they reached you, or that they did not. It is testimony, not a decision. Detection connectors with this value: 3."
@@ -404,9 +481,24 @@ path = "en/connectors/detection/role/evidence/"
 title = "What it does: external evidence · Detection connectors"
 
 [[extra.groups.items]]
+description = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown. Detection connectors with this value: 2."
+path = "en/connectors/detection/role/observer/"
+title = "What it does: observation · Detection connectors"
+
+[[extra.groups.items]]
 description = "Several independent nodes must reach the same conclusion. Machines agreeing is not people attesting. Detection connectors with this value: 1."
 path = "en/connectors/detection/role/agreement/"
 title = "What it does: node agreement · Detection connectors"
+
+[[extra.groups.items]]
+description = "How far the connector really is. Never estimated: derived from what the engine really has, and never stated higher. Overview: detection connectors."
+path = "en/connectors/detection/status/"
+title = "Status · Detection connectors"
+
+[[extra.groups.items]]
+description = "Designed in words, nothing built yet. It describes what the connector would do, not what it can already do. Detection connectors with this value: 10."
+path = "en/connectors/detection/status/proposed/"
+title = "Status: proposed · Detection connectors"
 
 [[extra.groups.items]]
 description = "Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection connectors with this value: 10."
@@ -414,9 +506,29 @@ path = "en/connectors/detection/status/simulated/"
 title = "Status: simulated · Detection connectors"
 
 [[extra.groups.items]]
+description = "How much harm it would do if the signal or content reached the wrong hands. The higher it is, the stricter the conditions. Overview: detection connectors."
+path = "en/connectors/detection/sensitivity/"
+title = "Sensitivity · Detection connectors"
+
+[[extra.groups.items]]
+description = "If the signal reached the wrong hands, little harm would follow: it reveals no content and no secret of yours. Detection connectors with this value: 9."
+path = "en/connectors/detection/sensitivity/low/"
+title = "Sensitivity: low sensitivity · Detection connectors"
+
+[[extra.groups.items]]
+description = "A leak would reveal something about your habits or contacts, but not the content you protect. Detection connectors with this value: 6."
+path = "en/connectors/detection/sensitivity/medium/"
+title = "Sensitivity: medium sensitivity · Detection connectors"
+
+[[extra.groups.items]]
 description = "A leak would hurt you or the people around you. So: encryption, the smallest possible circle and strict conditions. Detection connectors with this value: 4."
 path = "en/connectors/detection/sensitivity/high/"
 title = "Sensitivity: high sensitivity · Detection connectors"
+
+[[extra.groups.items]]
+description = "A leak would be irreversible and could endanger people or whole systems. So: the strictest conditions, the narrowest circle. Detection connectors with this value: 2."
+path = "en/connectors/detection/sensitivity/critical/"
+title = "Sensitivity: critical sensitivity · Detection connectors"
 
 [[extra.groups.items]]
 description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: release connectors."
@@ -584,6 +696,11 @@ path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
 
 [[extra.groups.items]]
+description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
+[[extra.groups.items]]
 description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
 path = "en/connectors/detection/provider-health-observer/"
 title = "When mail or the SMS gateway is down, silence does not count"
@@ -594,9 +711,19 @@ path = "en/connectors/detection/distributed-node-agreement/"
 title = "Independent node agreement: one failed server decides nothing"
 
 [[extra.groups.items]]
+description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.groups.items]]
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 path = "en/connectors/detection/emergency-contact/"
 title = "An emergency contact in your family reports what they know"
+
+[[extra.groups.items]]
+description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
 
 [[extra.groups.items]]
 description = "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
@@ -672,6 +799,16 @@ title = "Starting a recovery procedure when the administrator is gone"
 description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
 path = "en/connectors/release/multi-recipient-package/"
 title = "An encrypted package with a separate part for each recipient"
+
+[[extra.groups.items]]
+description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.groups.items]]
+description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
 
 [[extra.groups.items]]
 description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
@@ -774,6 +911,11 @@ path = "en/connectors/release/ssh-key-handover/"
 title = "SSH access to your servers without sharing your key"
 
 [[extra.groups.items]]
+description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+path = "en/connectors/release/cryptographic-key-handover/"
+title = "Handing over PGP and cryptographic keys to a successor"
+
+[[extra.groups.items]]
 description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
 path = "en/connectors/release/recovery-codes/"
 title = "Recovery codes and backup keys for the people close to you"
@@ -787,6 +929,20 @@ title = "Password manager emergency access, with no password handed over"
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
 path = "en/connectors/release/recovery-package/"
 title = "An encrypted recovery package for your accounts"
+
+[[extra.groups]]
+at = "en/about/"
+title = "About"
+
+[[extra.groups.items]]
+description = "What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a detailed paper."
+path = "en/about/"
+title = "About"
+
+[[extra.groups.items]]
+description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
+path = "en/about/paper/"
+title = "Silence Is Not Evidence: The Design of Grand Finale"
 
 [[extra.groups]]
 at = "en/people/"

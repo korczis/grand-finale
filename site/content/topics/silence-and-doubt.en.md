@@ -8,7 +8,7 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 112
+count = 107
 graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "silence"
 kind = "topic"
@@ -41,12 +41,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
 node = "step-5"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -95,6 +96,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -152,12 +154,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "step-7"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -294,11 +297,6 @@ path = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Simulation: Someone you trust gets in touch"
 
 [[extra.groups.items]]
-description = "Passing a digital archive to a designated recipient: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/digital-archive-handover/"
-title = "Simulation: Passing a digital archive to a designated recipient"
-
-[[extra.groups.items]]
 description = "A friend's confirmation closes the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/friend-confirmation/"
 title = "Simulation: A friend's confirmation closes the cycle"
@@ -312,11 +310,6 @@ title = "Simulation: Contact outage: unknown, not escalation"
 description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
-
-[[extra.groups.items]]
-description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
-path = "en/simulate/project-handover-to-successor/"
-title = "Simulation: Handing a project to a named successor"
 
 [[extra.groups.items]]
 description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
@@ -673,11 +666,6 @@ path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
 
 [[extra.groups.items]]
-description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
-path = "en/connectors/release/repository-transfer-to-successor/"
-title = "Transferring a repository to a successor under forge rules"
-
-[[extra.groups.items]]
 description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
 path = "en/connectors/release/source-code-archive/"
 title = "An encrypted source code archive for named successors"
@@ -698,19 +686,9 @@ path = "en/connectors/release/team-escalation/"
 title = "Alerting your team when a member stops checking in"
 
 [[extra.groups.items]]
-description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
-path = "en/connectors/release/private-document-handover/"
-title = "Handing your will, contracts and instructions to named people"
-
-[[extra.groups.items]]
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
-
-[[extra.groups.items]]
-description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
-path = "en/connectors/release/team-notification/"
-title = "A Slack or Discord notice to your team when you drop out"
 
 [[extra.groups.items]]
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."

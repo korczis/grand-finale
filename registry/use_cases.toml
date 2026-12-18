@@ -93,8 +93,8 @@ cs.actors = ["Autor plánu (vymyšlený)", "Hlídání kanálů (simulované)"]
 en.actors = ["Principal (synthetic)", "Channel monitors (simulated)"]
 cs.inputs = ["E-mail zdravý celé okno", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
 en.inputs = ["E-mail healthy for the whole window", "SMS healthy for 2 days, then down", "Git: no reports"]
-cs.exceptions = [["answers-by-email", "Autor plánu odpoví e-mailem", "Potvrzeno"], ["all-channels-healthy", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace"], ["monitor-stops", "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy", "Stav neznámý, plán se pozastaví"]]
-en.exceptions = [["answers-by-email", "The principal answers by e-mail", "Confirmed"], ["all-channels-healthy", "All channels healthy, no answer", "Verified silence, escalation"], ["monitor-stops", "The channels were healthy, but reports about them stop after three days", "Unknown, the plan pauses"]]
+cs.exceptions = [["answers-by-email", "Autor plánu odpoví e-mailem", "Potvrzeno"], ["all-channels-healthy", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace"], ["monitor-stops", "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy", "Stav neznámý, plán se pozastaví"], ["outage-said-late", "Že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním", "Mlčení přestane platit, plán se pozastaví a nic se nepředá"], ["outage-said-after", "Že dva kanály v okně nefungovaly, se zjistí až po předání", "Zaznamená se jako pozdní, historie se nepřepisuje"]]
+en.exceptions = [["answers-by-email", "The principal answers by e-mail", "Confirmed"], ["all-channels-healthy", "All channels healthy, no answer", "Verified silence, escalation"], ["monitor-stops", "The channels were healthy, but reports about them stop after three days", "Unknown, the plan pauses"], ["outage-said-late", "That two channels were down in the window is learned later, but before the handover", "The silence no longer counts, the plan pauses and nothing is handed over"], ["outage-said-after", "That two channels were down in the window is learned after the handover", "Recorded as late; history is not rewritten"]]
 cs.recipients = "Příjemci nic nedostanou."
 en.recipients = "Recipients receive nothing."
 
@@ -261,8 +261,8 @@ cs.actors = ["Autor plánu", "Přátelé", "Pravidlo plánu"]
 en.actors = ["Principal", "Friends", "The plan's rule"]
 cs.inputs = ["Ověřené mlčení ve dvou cyklech", "Dvě potvrzení přátel „nezastihl/a jsem“"]
 en.inputs = ["Verified silence in two cycles", "Two no-contact attestations"]
-cs.exceptions = [["lower-threshold", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza"]]
-en.exceptions = [["lower-threshold", "The policy proposes a lower threshold", "The host refuses, pause"]]
+cs.exceptions = [["lower-threshold", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza"], ["miss-was-an-outage", "Po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály", "První cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá"]]
+en.exceptions = [["lower-threshold", "The policy proposes a lower threshold", "The host refuses, pause"], ["miss-was-an-outage", "After the first missed cycle it turns out that two channels were down in its window", "The first cycle no longer counts as silence: the plan asks once more, then pauses and does not ask the friends"]]
 cs.recipients = "Příjemci nic nedostanou."
 en.recipients = "Recipients receive nothing."
 

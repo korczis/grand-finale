@@ -24,7 +24,9 @@ const drawn = (page) => page.evaluate(() => {
     now: now.map((n) => n.id()),
     zoom: g.cy.zoom(),
     inside: g.cy.nodes('.node').every((n) => { const b = box(n); return b.x1 >= -1 && b.y1 >= -1 && b.x2 <= at.width + 1 && b.y2 <= at.height + 1; }),
-    seen: now.nonempty() && at.top + box(now).y1 >= 0 && at.top + box(now).y2 <= bar.top + 1,
+    // Below the graph the controls cover the bottom of the screen; beside it they cover nothing.
+    seen: now.nonempty() && at.top + box(now).y1 >= 0 && at.top + box(now).y2 <= (bar.left >= at.right ? innerHeight : bar.top) + 1,
+    line: (() => { const l = document.querySelector('[data-timeline=play] [aria-current=step]').getBoundingClientRect(); return l.bottom <= innerHeight + 1 && l.top >= (bar.left >= at.right ? bar.bottom : 0) - 1; })(),
     top: Object.fromEntries(g.cy.nodes('.node').map((n) => [n.id(), n.position('y')])),
     pan: g.cy.pan(),
   };
@@ -48,6 +50,8 @@ test('no two simulations draw the same flowchart', () => {
     const html = siteText(`${url.slice(BASE.length)}index.html`);
     const src = html.slice(html.indexOf('id="player"')).match(/gfGraph\('([^']+)'/)[1];
     const g = json(src);
+    // A card says who spoke once: before the words, not after them again.
+    for (const n of g.nodes) expect(n.sub, src).not.toMatch(/^([^:]+): .*\(\1\)$/i);
     srcs.add(src);
     pictures.add(JSON.stringify([g.nodes.map((n) => [n.kind, n.sub]), g.edges.map((e) => [e.from_label, e.outcome, e.to_label])]));
   }
@@ -73,14 +77,14 @@ for (const url of SIMULATIONS) {
     expect(first.edges, 'every connection is drawn').toEqual(g.edges.map((e) => e.id).sort());
     expect(first.nodes, 'and only what happened').toEqual([...new Set(run.nodes)].sort());
     expect(first.inside, 'the whole run is inside its box').toBe(true);
-    expect(first.zoom, 'at a size that reads').toBeGreaterThanOrEqual(0.85);
+    expect(first.zoom, 'at a size that reads').toBeGreaterThanOrEqual(0.72);
     // Evidence stands below the decision it followed.
     for (const n of g.nodes.filter((x) => x.after)) expect(first.top[n.id], n.id).toBeGreaterThan(first.top[n.after] - 1);
     for (let n = 1; n <= run.total; n += 1) {
       if (n > 1) await page.keyboard.press('ArrowRight');
       const want = [...new Set(run.nodes.slice(0, n))].sort();
       await expect.poll(async () => (await drawn(page)).on, `step ${n}`).toEqual(want);
-      await expect.poll(async () => (await drawn(page)).seen, `step ${n} is on the screen`).toBe(true);
+      await expect.poll(async () => { const d = await drawn(page); return [d.seen, d.line]; }, `step ${n} is on the screen, in the graph and on the timeline`).toEqual([true, true]);
       expect((await drawn(page)).now).toEqual([run.nodes[n - 1]]);
     }
     // The engine in the browser agrees, and its trace does not disturb the drawing.

@@ -80,6 +80,11 @@ label = "node agreement"
 path = "en/connectors/detection/role/agreement/"
 
 [[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
@@ -88,11 +93,6 @@ title = "People you trust"
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
 
 [[extra.tags]]
 id = "silence"

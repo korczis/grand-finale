@@ -55,6 +55,7 @@ node = "step-8"
 node_kind = "attestation"
 node_name = "Přijato"
 offset = "+8d"
+said = "Pozdní platná odpověď: odvolání"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 

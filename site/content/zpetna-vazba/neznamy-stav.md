@@ -55,6 +55,7 @@ node = "window"
 node_kind = "window"
 node_name = "Čas na odpověď"
 offset = "+7d1h"
+said = "Neznámý stav: pozorování neúplné"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 

@@ -72,8 +72,14 @@ node = [
   { id = "silence", kind = "branch", cs = "Ověřené mlčení, rozhodne pravidlo", en = "Verified silence, a rule decides", rule = "window.elapsed_healthy" },
   { id = "unknown", kind = "control", cs = "Neznámý stav", en = "Unknown", rule = "window.unknown_observation" },
   { id = "pause", kind = "pause", cs = "Plán čeká, nic se nespustí", en = "The plan waits, nothing runs", rule = "pause.declared" },
+  { id = "later", kind = "check", cs = "Kanál v okně přece jen nefungoval", en = "A channel was down in the window after all", rule = "evidence.accepted.late_outage" },
+  { id = "withdrawn", kind = "pause", cs = "Mlčení už neplatí, pauza", en = "The silence no longer holds, pause", rule = "pause.silence_withdrawn" },
+  { id = "recorded", kind = "control", cs = "Po účinku už jen záznam", en = "After the effect, only recorded", rule = "evidence.late_outage.after_effect" },
 ]
 edge = [
+  { from = "silence", to = "later", cs = "pozdější zpráva", en = "a later report" },
+  { from = "later", to = "withdrawn", cs = "zbylo jich málo", en = "too few left" },
+  { from = "later", to = "recorded", cs = "pozdě", en = "too late" },
   { from = "quiet", to = "health", cs = "ověřit", en = "check" },
   { from = "health", to = "silence", cs = "ano, dost z nich", en = "yes, enough" },
   { from = "health", to = "unknown", cs = "ne, nebo nevíme", en = "no, or not known" },

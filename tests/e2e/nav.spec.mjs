@@ -514,10 +514,10 @@ test('question to proof and back: outage → unknown state → the rule → back
   const r = relations.find((x) => x.from === 'connector:provider-health-observer' && x.to === 'use_case:contact-outage');
   await expect(page).toHaveURL(new RegExp(`/simulace/vypadek-kontaktu/\\?step=${r.step}#s${r.step}$`));
   // The player and its controls are on the screen, not scrolled past.
-  await expect(page.locator(`[data-narrate="${r.step}"]`)).toBeInViewport();
+  await expect(page.locator(`[data-step="${r.step}"]`)).toBeInViewport();
   await page.waitForLoadState('load');
-  await expect(page.locator(`[data-narrate="${r.step}"]`)).toBeInViewport();
-  await page.locator(`[data-narrate="${r.step}"] a`).click();
+  await expect(page.locator(`[data-step="${r.step}"]`)).toBeInViewport();
+  await page.locator(`[data-step="${r.step}"] a[href*="/pravidla/"]`).click();
   await expect(page).toHaveURL(/\/pravidla\//);
   const back = page.locator('[data-back] a');
   await expect(back).toContainText(String(r.step));
@@ -525,7 +525,7 @@ test('question to proof and back: outage → unknown state → the rule → back
   await expect(page).toHaveURL(/\/funkce\//);
   await back.click();
   await expect(page).toHaveURL(new RegExp(`/simulace/vypadek-kontaktu/\\?step=${r.step}$`));
-  await expect(page.locator(`[data-narrate="${r.step}"]`)).toBeVisible();
+  await expect(page.locator(`[data-step="${r.step}"]`)).toBeVisible();
   // A page that explains no part of the scenario ends the journey.
   await page.goto(`${BASE}o-projektu/`);
   await page.goto(`${BASE}pravidla/neznamy-stav/`);
@@ -552,7 +552,7 @@ for (const step of ['99', '0', 'abc']) {
   test(`a link to the missing step ${step} opens the start and says so`, async ({ page }) => {
     await page.goto(`${BASE}en/simulate/regular-check-in/?step=${step}`);
     await expect(page.locator('[data-step-missing]')).toBeVisible();
-    await expect(page.locator('[data-narrate="1"]')).toBeVisible();
+    await expect(page.locator('[data-step="1"]')).toBeVisible();
     await expect(page).toHaveURL(/\/regular-check-in\/(\?step=1)?$/);
     expect(page.consoleErrors).toEqual([]);
   });

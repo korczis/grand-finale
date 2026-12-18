@@ -21,6 +21,7 @@
       "path": "pravidla/shoda-pratel/",
       "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
     },
+    "said": "Shoda přátel nesplněna",
     "then": "Plán pozastaven",
     "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
   },
@@ -51,7 +52,7 @@
       "at": "2027-01-12T09:00:00Z",
       "first": 7,
       "last": 7,
-      "name": "Přítel potvrzuje: nezastihl/a",
+      "name": "Přítel potvrzuje: nezastihl/a (Ana)",
       "offset": "+8d",
       "refused": false,
       "waited": "1d"
@@ -60,7 +61,7 @@
       "at": "2027-01-12T10:00:00Z",
       "first": 8,
       "last": 8,
-      "name": "Důkaz odmítnut",
+      "name": "Důkaz odmítnut (Ben)",
       "offset": "+8d1h",
       "refused": true,
       "waited": "1h"
@@ -69,7 +70,7 @@
       "at": "2027-01-12T11:00:00Z",
       "first": 9,
       "last": 9,
-      "name": "Důkaz odmítnut",
+      "name": "Důkaz odmítnut (Cyril)",
       "offset": "+8d2h",
       "refused": true,
       "waited": "1h"
@@ -78,7 +79,7 @@
       "at": "2027-01-12T12:00:00Z",
       "first": 10,
       "last": 10,
-      "name": "Důkaz odmítnut",
+      "name": "Důkaz odmítnut (Mallory)",
       "offset": "+8d3h",
       "refused": true,
       "waited": "1h"
@@ -201,6 +202,7 @@
       "node_kind": "schedule",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -221,6 +223,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -245,7 +248,8 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
+      "then": "Pravidlo vybralo další krok",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
@@ -259,7 +263,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo vybralo další krok",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -269,7 +273,8 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Pravidlo vybralo další krok",
+      "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
@@ -283,7 +288,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, jak dlouho čekat na přátele",
       "n": 5,
       "node": "friends",
       "node_kind": "attestation",
@@ -293,6 +298,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
       "then": "Požádáni registrovaní přátelé",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
@@ -313,7 +319,8 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+7d",
-      "then": "Přítel potvrzuje: nezastihl/a",
+      "said": "Požádáni registrovaní přátelé",
+      "then": "Přítel potvrzuje: nezastihl/a (Ana)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
     {
@@ -327,7 +334,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: nezastihl/a",
+      "label": "Přítel potvrzuje: nezastihl/a (Ana)",
       "n": 7,
       "node": "step-7",
       "node_kind": "attestation",
@@ -337,7 +344,8 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
-      "then": "Důkaz odmítnut",
+      "said": "Přítel potvrzuje: nezastihl/a",
+      "then": "Důkaz odmítnut (Ben)",
       "waiting": "Důkaz odmítnut (+8d1h)"
     },
     {
@@ -351,7 +359,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "rejected",
       "kind_label": "odmítnuto",
-      "label": "Důkaz odmítnut",
+      "label": "Důkaz odmítnut (Ben)",
       "n": 8,
       "node": "step-8",
       "node_kind": "attestation",
@@ -361,7 +369,8 @@
         "path": "pravidla/vazba-dukazu/",
         "title": "Důkaz je vázaný na plán, cyklus, účel a výzvu"
       },
-      "then": "Důkaz odmítnut",
+      "said": "Důkaz odmítnut",
+      "then": "Důkaz odmítnut (Cyril)",
       "waiting": "Důkaz odmítnut (+8d2h)"
     },
     {
@@ -375,7 +384,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "rejected",
       "kind_label": "odmítnuto",
-      "label": "Důkaz odmítnut",
+      "label": "Důkaz odmítnut (Cyril)",
       "n": 9,
       "node": "step-9",
       "node_kind": "attestation",
@@ -385,7 +394,8 @@
         "path": "pravidla/vazba-dukazu/",
         "title": "Důkaz je vázaný na plán, cyklus, účel a výzvu"
       },
-      "then": "Důkaz odmítnut",
+      "said": "Důkaz odmítnut",
+      "then": "Důkaz odmítnut (Mallory)",
       "waiting": "Důkaz odmítnut (+8d3h)"
     },
     {
@@ -399,7 +409,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "rejected",
       "kind_label": "odmítnuto",
-      "label": "Důkaz odmítnut",
+      "label": "Důkaz odmítnut (Mallory)",
       "n": 10,
       "node": "step-10",
       "node_kind": "attestation",
@@ -409,6 +419,7 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Důkaz odmítnut",
       "then": "Okno přátel skončilo",
       "waiting": "Okno přátel skončilo (+10d)"
     },
@@ -429,7 +440,8 @@
       "node_kind": "attestation",
       "node_name": "Odpovědi přátel",
       "offset": "+10d",
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Okno přátel skončilo",
+      "then": "Pravidlo určilo, kolik přátel se musí shodnout",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
     {
@@ -443,7 +455,7 @@
       "intervene": "Jen ty, novou autorizovanou revizí plánu",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, kolik přátel se musí shodnout",
       "n": 12,
       "node": "quorum",
       "node_kind": "quorum",
@@ -453,6 +465,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, kolik přátel se musí shodnout",
       "then": "Shoda přátel nesplněna",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -477,6 +490,7 @@
         "path": "pravidla/shoda-pratel/",
         "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
       },
+      "said": "Shoda přátel nesplněna",
       "then": "Plán pozastaven",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -497,6 +511,7 @@
       "node_kind": "pause",
       "node_name": "Pauza",
       "offset": "+10d",
+      "said": "Plán pozastaven",
       "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     }

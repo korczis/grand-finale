@@ -55,6 +55,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Did enough friends confirm?"
 offset = "+26d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
