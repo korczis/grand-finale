@@ -1,6 +1,19 @@
 // The Academy uses the same localized routes and synthetic scenarios as the rest of the atlas.
-// Exercise the index, lesson self-check, reversible language pairing and the lesson's practice.
-import { BASE, expect, test } from './fixtures.mjs';
+// Exercise the index, lesson self-check, reversible language pairing and the lesson's practice:
+// every situation a lesson offers plays in place on its own graph path, taken from its own run.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { BASE, expect, ROOT, sitemapUrls, test } from './fixtures.mjs';
+
+const kase = (id, lang) => JSON.parse(readFileSync(path.join(ROOT, `site/static/gen/cases/${id}.${lang}.json`), 'utf8'));
+/** What the visible graph shows: its projection, the nodes marked as taken and the current one. */
+const drawn = (page) => page.evaluate(() => {
+  const fig = [...document.querySelectorAll('[data-graph]')].find((f) => f.offsetParent);
+  const g = fig.querySelector('[data-graph-canvas]').__gf;
+  if (!g || !fig.dataset.dir) return null;
+  return { src: fig.parentElement.dataset.caseGraph, on: g.cy.nodes('.node.on').map((n) => n.id()).sort(), now: g.cy.nodes('.now').map((n) => n.id()) };
+});
+const taken = (c) => [...new Set(c.path.cycles.flatMap((x) => x.path.map((p) => p.node)))].sort();
 
 for (const [lang, index, first, simulation, counterpart] of [
   ['cs', 'akademie/', 'akademie/plan-predem/', 'simulace/predani-digitalniho-archivu/', 'en/academy/plan-ahead/'],
@@ -42,6 +55,96 @@ for (const [lang, index, first, simulation, counterpart] of [
     expect(page.consoleErrors).toEqual([]);
   });
 }
+
+// One test per lesson, read from the sitemap: the runner's time limit then bounds a lesson.
+const lessonPages = (index) => sitemapUrls().filter((u) => u.startsWith(BASE + index) && u !== BASE + index);
+for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
+  test(`academy ${lang}: the index links every lesson`, async ({ page }) => {
+    await page.goto(BASE + index);
+    const linked = await page.locator('[data-academy-lesson]').evaluateAll((all) => [...new Set(all.map((a) => a.href))]);
+    expect(linked.length).toBeGreaterThan(1);
+    expect(linked.sort()).toEqual(lessonPages(index).sort());
+  });
+  for (const url of lessonPages(index)) {
+    test(`academy ${lang}: every situation plays its own run in place: ${url.split('/').at(-2)}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page.goto(url);
+      const ids = await page.locator('[data-practice]').evaluateAll((all) => all.map((l) => l.dataset.practice));
+      expect(ids.length, url).toBeGreaterThan(0);
+      const seen = new Set();
+      const simulations = new Set();
+      for (const id of ids) {
+        const c = kase(id, lang);
+        const card = page.locator(`[data-practice="${id}"]`);
+        await expect(card).toContainText(c.title);
+        await expect(card).toContainText(c.end_label);
+        await expect(card).toContainText(c.decided.label);
+        await card.locator('[data-academy-play]').click();
+        await expect(page.locator('[data-case-title]')).toHaveText(c.title);
+        await expect(page.locator('[data-now]')).toHaveText(c.steps[0].label);
+        expect(new URL(page.url()).searchParams.get('case')).toBe(id);
+        await expect.poll(() => drawn(page), `${url} ${id}`).toEqual({ src: c.graph, on: taken(c), now: [c.steps[0].node] });
+        await page.keyboard.press('ArrowRight');
+        await expect(page.locator('[data-now]')).toHaveText(c.steps[1].label);
+        seen.add(JSON.stringify([c.graph, c.path, c.steps.map((s) => s.label)]));
+        simulations.add(await card.locator('[data-academy-simulation]').getAttribute('href'));
+      }
+      expect(seen.size, `${url}: every situation is its own`).toBe(ids.length);
+      expect(simulations.size, `${url}: every full simulation is its own`).toBe(ids.length);
+      expect(page.consoleErrors).toEqual([]);
+    });
+  }
+}
+
+test('a lesson whose situations run on two plans shows the graph of the chosen one, and the browser confirms it', async ({ page }) => {
+  await page.goto(`${BASE}en/academy/`);
+  const lessons = await page.locator('[data-academy-lesson]').evaluateAll((all) => [...new Set(all.map((a) => a.href))]);
+  let found = false;
+  for (const url of lessons) {
+    await page.goto(url);
+    if (await page.locator('[data-case-graph]').count() < 2) continue;
+    found = true;
+    for (const id of await page.locator('[data-practice]').evaluateAll((all) => all.map((l) => l.dataset.practice).reverse())) {
+      await page.locator(`[data-practice="${id}"] [data-academy-play]`).click();
+      await expect(page.locator('[data-case-title]')).toHaveText(kase(id, 'en').title);
+      await expect(page.locator('[data-case-graph]:visible')).toHaveCount(1);
+      await expect(page.locator('[data-case-graph]:visible')).toHaveAttribute('data-case-graph', kase(id, 'en').graph);
+      await page.locator('[data-run]').click();
+      await expect(page.locator('[data-match=true]')).toBeVisible();
+      await expect(page.locator('body')).toHaveAttribute('data-sim-digest', kase(id, 'en').trace_digest);
+    }
+  }
+  expect(found).toBe(true);
+});
+
+test('a full simulation shows the path of its own run before anything is pressed', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const seen = new Set();
+  for (const [url, id] of [['simulace/bezne-potvrzeni/', 'timely-confirmation'], ['simulace/aktivita-neni-potvrzeni/', 'automated-activity'], ['simulace/vypadek-kontaktu/', 'channel-outage']]) {
+    await page.goto(BASE + url);
+    await page.locator('[data-graph]').scrollIntoViewIfNeeded();
+    await expect.poll(async () => (await drawn(page))?.on, url).toEqual(taken(kase(id, 'cs')));
+    await expect(page.locator('[data-path-note]')).toBeVisible();
+    seen.add(JSON.stringify((await drawn(page)).on));
+  }
+  expect(seen.size).toBeGreaterThan(1);
+});
+
+test.describe('a lesson on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  test('plays in place with 44 px controls and no sideways scroll', async ({ page }) => {
+    await page.goto(`${BASE}akademie/`);
+    await page.goto(await page.locator('[data-academy-lesson]').nth(1).evaluate((a) => a.href));
+    await page.locator('[data-academy-play]').last().tap();
+    await expect(page.locator('[data-scrubber]')).toBeVisible();
+    await expect.poll(async () => (await drawn(page))?.on.length || 0).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    const small = await page.locator('#practice').evaluate((el) => [...el.querySelectorAll('button, a, input')]
+      .filter((e) => e.offsetParent !== null).map((e) => [e.textContent.trim().slice(0, 30), e.getBoundingClientRect()])
+      .filter(([, r]) => r.height < 44 || r.width < 44).map(([t]) => t));
+    expect(small).toEqual([]);
+  });
+});
 
 test.describe('academy on a phone without JavaScript', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, javaScriptEnabled: false });

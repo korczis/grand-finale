@@ -9,6 +9,7 @@ weight = 3
 alt = "akademie/ticho-a-nejistota/"
 alt_lang = "cs"
 answer = "No. Observation may be incomplete. The safe default is to mark the state unknown and wait."
+graphs = ["gen/graph/journalist.en.json"]
 id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +33,109 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "channel-outage"
+nodes = ["schedule", "challenge", "window", "review"]
+released = []
+src = "gen/cases/channel-outage.en.json"
+title = "A provider goes down"
+
+[extra.cases.decided]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+edge = "challenge:issued"
+engine_rule = "window.unknown_observation"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "Unknown: the observation is incomplete"
+n = 3
+node = "window"
+node_kind = "window"
+node_name = "Time to reply"
+offset = "+7d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[extra.cases.story]
+path = "en/simulate/contact-outage/"
+state = "paused"
+state_label = "Paused"
+title = "Contact outage: unknown, not escalation"
+
+[extra.cases.use_case]
+description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+id = "contact-outage"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/journalist.en.json"
+id = "partition-recovery"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/partition-recovery.en.json"
+title = "The network splits and heals"
+
+[extra.cases.decided]
+at = "2027-01-16T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "The simulated effect ran"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 20
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+12d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.released]]
+at = "2027-01-16T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+12d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[extra.cases.story]
+path = "en/simulate/recovery-after-lost-connection/"
+state = "effected"
+state_label = "Handed over"
+title = "Recovery after a lost connection"
+
+[extra.cases.use_case]
+description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+id = "recovery-after-outage"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
 
 [[extra.connectors]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
@@ -135,20 +239,6 @@ id = "node-agreement"
 path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
-
-[[extra.use_cases]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
-id = "contact-outage"
-path = "en/use-cases/contact-outage/"
-sim = "en/simulate/contact-outage/"
-title = "Contact outage: unknown, not escalation"
-
-[[extra.use_cases]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
-id = "recovery-after-outage"
-path = "en/use-cases/recovery-after-lost-connection/"
-sim = "en/simulate/recovery-after-lost-connection/"
-title = "Recovery after a lost connection"
 +++
 ## An unknown state
 

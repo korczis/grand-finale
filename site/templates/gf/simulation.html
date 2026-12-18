@@ -9,7 +9,7 @@
 {% include "gf/parts/crumbs.html" %}
 {%- set sv = ex.sim.state %}
 {%- set total = ex.steps | length %}
-<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }})" @keydown.window="key($event)" data-story>
+<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }}, {{ ex.player.path | json_encode() }})" @keydown.window="key($event)" data-story>
 
 <p class="mb-4"><span class="inline-flex items-center gap-2 rounded-base bg-neutral-secondary-medium px-3 py-1 text-sm font-medium text-heading" data-ribbon><span aria-hidden="true">◇</span>{{ trans(key="story_ribbon", lang=lang) }}</span></p>
 
@@ -30,7 +30,8 @@
     </div>
   </div>
   {%- if ex.story.audience %}
-  <img src="{{ base }}{{ ex.story.audience.image }}" alt="" width="224" height="224" class="hidden aspect-square w-full self-center rounded-base md:block" loading="lazy">
+  <img src="{{ base }}{{ ex.story.audience.image }}" alt="" width="224" height="224" class="hidden aspect-square w-full self-center rounded-base md:block dark:md:hidden" loading="lazy">
+  <img src="{{ base }}{{ ex.story.audience.image | replace(from=".svg", to="-dark.svg") }}" alt="" width="224" height="224" class="hidden aspect-square w-full self-center rounded-base dark:md:block" data-dark-twin loading="lazy">
   {%- endif %}
 </header>
 
@@ -39,7 +40,9 @@
 <section id="player" class="mt-10" aria-labelledby="player-h" x-ref="player">
   <h2 id="player-h" class="text-2xl font-bold text-heading">{{ trans(key="story_steps_h", lang=lang) }}</h2>
   <div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
-    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 560 %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}</div>
+    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 560 %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}
+      <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="graph_path", lang=lang) }}</p>
+    </div>
     <aside class="self-start rounded-base border border-default bg-neutral-primary p-4 lg:sticky lg:top-20" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" data-narration>
       {%- for s in ex.steps %}
       <div {% if not loop.first %}x-cloak {% endif %}x-show="step === {{ s.n }}" data-narrate="{{ s.n }}">

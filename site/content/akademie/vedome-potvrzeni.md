@@ -9,6 +9,7 @@ weight = 2
 alt = "en/academy/deliberate-check-ins/"
 alt_lang = "en"
 answer = "Ne. Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu."
+graphs = ["gen/graph/journalist.cs.json"]
 id = "confirmation-is-evidence"
 kind = "academy-lesson"
 lang = "cs"
@@ -32,6 +33,147 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/journalist.cs.json"
+id = "timely-confirmation"
+nodes = ["schedule", "challenge", "window", "confirmed"]
+released = []
+src = "gen/cases/timely-confirmation.cs.json"
+title = "Ozveš se včas"
+
+[extra.cases.decided]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+edge = "challenge:issued"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+gate = "shut"
+gate_label = "Nic nesmí odejít"
+intervene = "Ty (do konce okna kódem nebo podpisem)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Vědomé potvrzení přijato"
+n = 8
+node = "window"
+node_kind = "window"
+node_name = "Čas na odpověď"
+offset = "+15d"
+then = "Okno skončilo potvrzením"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[extra.cases.story]
+path = "simulace/bezne-potvrzeni/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[extra.cases.use_case]
+description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+id = "regular-check-in"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
+id = "automated-activity"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/automated-activity.cs.json"
+title = "Běží jen automat"
+
+[extra.cases.decided]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "shut"
+gate_label = "Nic nesmí odejít"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 13
+node = "quorum"
+node_kind = "quorum"
+node_name = "Shoda přátel"
+offset = "+10d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[extra.cases.story]
+path = "simulace/aktivita-neni-potvrzeni/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Aktivita není potvrzení"
+
+[extra.cases.use_case]
+description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+id = "activity-not-proof"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/journalist.cs.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.cs.json"
+title = "Někdo podvrhne tvou odpověď"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "shut"
+gate_label = "Nic nesmí odejít"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Shoda přátel"
+offset = "+24d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[extra.cases.story]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[extra.cases.use_case]
+description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+id = "forged-replies"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
 
 [[extra.connectors]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -142,27 +284,6 @@ id = "evidence-binding"
 path = "pravidla/vazba-dukazu/"
 status = "implemented"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
-
-[[extra.use_cases]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
-id = "regular-check-in"
-path = "scenare/bezne-potvrzeni/"
-sim = "simulace/bezne-potvrzeni/"
-title = "Běžné potvrzení: odpovíš a nic se neděje"
-
-[[extra.use_cases]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
-id = "activity-not-proof"
-path = "scenare/aktivita-neni-potvrzeni/"
-sim = "simulace/aktivita-neni-potvrzeni/"
-title = "Aktivita není potvrzení"
-
-[[extra.use_cases]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
-id = "forged-replies"
-path = "scenare/podvrzene-odpovedi/"
-sim = "simulace/podvrzene-odpovedi/"
-title = "Podvržená a znovu použitá odpověď"
 +++
 ## Vědomá odpověď
 

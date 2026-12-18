@@ -1,0 +1,267 @@
+{
+  "data": "sim/malformed-and-duplicates.json",
+  "decided": {
+    "at": "2027-01-05T09:00:00Z",
+    "cycle": 0,
+    "detail": "deliberate response on ch.email answers this cycle's challenge",
+    "edge": "challenge:issued",
+    "engine_rule": "evidence.accepted.deliberate_confirmation",
+    "gate": "shut",
+    "gate_label": "Nothing may leave",
+    "intervene": "The principal (with a code or signature until the window ends)",
+    "kind": "accepted",
+    "kind_label": "accepted",
+    "label": "Deliberate confirmation accepted",
+    "n": 6,
+    "node": "window",
+    "node_kind": "window",
+    "node_name": "Time to reply",
+    "offset": "+1d",
+    "rule": {
+      "path": "en/rules/deliberate-confirmation/",
+      "title": "A deliberate confirmation closes the cycle"
+    },
+    "then": "The window ends confirmed",
+    "waiting": "Waiting for the next cycle or evidence"
+  },
+  "end": "confirmed",
+  "end_label": "The cycle closes, all is well",
+  "graph": "gen/graph/journalist.en.json",
+  "id": "malformed-and-duplicates",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 3,
+      "name": "A check-in request",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-04T10:00:00Z",
+      "first": 4,
+      "last": 4,
+      "name": "Time to reply",
+      "offset": "+1h",
+      "refused": true,
+      "waited": "1h"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "first": 5,
+      "last": 8,
+      "name": "End of the cycle",
+      "offset": "+1d",
+      "refused": false,
+      "waited": "23h"
+    }
+  ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "confirmed"
+          },
+          {
+            "node": "confirmed",
+            "outcome": "closed"
+          }
+        ]
+      }
+    ]
+  },
+  "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "identical to an earlier entry (channel_health): counted once",
+      "edge": "",
+      "engine_rule": "evidence.duplicate",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (by answering the challenge)",
+      "kind": "ignored",
+      "kind_label": "ignored",
+      "label": "Duplicate entry counted once",
+      "n": 1,
+      "node": "",
+      "node_kind": "schedule",
+      "node_name": "The schedule",
+      "offset": "+0m",
+      "rule": {
+        "path": "en/rules/evidence-binding/",
+        "title": "Evidence is bound to plan, cycle, purpose and challenge"
+      },
+      "then": "A new cycle opens",
+      "waiting": "A new cycle opens (+0m)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (by answering the challenge)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 2,
+      "node": "schedule",
+      "node_kind": "schedule",
+      "node_name": "The schedule",
+      "offset": "+0m",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Evidence rejected (+1h)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "schedule:due",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 3,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "then": "Evidence rejected",
+      "waiting": "Evidence rejected (+1h)"
+    },
+    {
+      "at": "2027-01-04T10:00:00Z",
+      "cycle": 0,
+      "detail": "malformed input: truncated MIME body",
+      "edge": "challenge:issued",
+      "engine_rule": "evidence.rejected.malformed",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (with a code or signature until the window ends)",
+      "kind": "rejected",
+      "kind_label": "rejected",
+      "label": "Evidence rejected",
+      "n": 4,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+1h",
+      "then": "Duplicate entry counted once",
+      "waiting": "Duplicate entry counted once (+1d)"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "cycle": 0,
+      "detail": "identical to an earlier entry (response): counted once",
+      "edge": "challenge:issued",
+      "engine_rule": "evidence.duplicate",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (by answering the challenge)",
+      "kind": "ignored",
+      "kind_label": "ignored",
+      "label": "Duplicate entry counted once",
+      "n": 5,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+1d",
+      "rule": {
+        "path": "en/rules/evidence-binding/",
+        "title": "Evidence is bound to plan, cycle, purpose and challenge"
+      },
+      "then": "Deliberate confirmation accepted",
+      "waiting": "Deliberate confirmation accepted (+1d)"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "cycle": 0,
+      "detail": "deliberate response on ch.email answers this cycle's challenge",
+      "edge": "challenge:issued",
+      "engine_rule": "evidence.accepted.deliberate_confirmation",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (with a code or signature until the window ends)",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "Deliberate confirmation accepted",
+      "n": 6,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+1d",
+      "rule": {
+        "path": "en/rules/deliberate-confirmation/",
+        "title": "A deliberate confirmation closes the cycle"
+      },
+      "then": "The window ends confirmed",
+      "waiting": "Waiting for the next cycle or evidence"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "cycle": 0,
+      "detail": "1 valid confirmation(s), 1 required",
+      "edge": "challenge:issued",
+      "engine_rule": "window.confirmed",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (with a code or signature until the window ends)",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The window ends confirmed",
+      "n": 7,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+1d",
+      "rule": {
+        "path": "en/rules/deliberate-confirmation/",
+        "title": "A deliberate confirmation closes the cycle"
+      },
+      "then": "The cycle closes",
+      "waiting": "Waiting for the next cycle or evidence"
+    },
+    {
+      "at": "2027-01-05T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 closed as confirmed",
+      "edge": "window:confirmed",
+      "engine_rule": "cycle.confirmed",
+      "gate": "stopped",
+      "gate_label": "The cycle ended without a handover",
+      "intervene": "Nobody: the cycle is closed; the next comes on schedule",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The cycle closes",
+      "n": 8,
+      "node": "confirmed",
+      "node_kind": "complete",
+      "node_name": "End of the cycle",
+      "offset": "+1d",
+      "then": "Waiting for the next cycle or evidence",
+      "waiting": "Waiting for the next cycle or evidence"
+    }
+  ],
+  "title": "A damaged message and a duplicate arrive",
+  "trace_digest": "sha256:872a91efa657803dff3519f73d24e69c73995ae31ec44757391462f70ee3d09b"
+}

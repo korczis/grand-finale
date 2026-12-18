@@ -10,6 +10,7 @@ alt = "jak-to-funguje/"
 alt_lang = "cs"
 graph = "gen/plan.svg"
 graph_src = "gen/graph/journalist.en.json"
+graphs = ["gen/graph/journalist.en.json"]
 intro = "A plan is the graph of one cycle. The scheduler repeats it; the runtime evaluates it over a log of signed evidence and produces intents only, it never sends anything by itself."
 kind = "how"
 lang = "en"
@@ -17,8 +18,562 @@ model_path = "en/architecture/plan-model/"
 og_alt = "How it works – A Grand Finale card illustrating the made-up people the page is for: One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and…"
 og_image = "social/en/page-how.png"
 path = "en/how-it-works/"
+reference = "silent-release"
 rules_path = "en/rules/"
 title_tag = "How it works · Grand Finale"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes, all is well"
+graph = "gen/graph/journalist.en.json"
+id = "malformed-and-duplicates"
+nodes = ["schedule", "challenge", "window", "confirmed"]
+released = []
+src = "gen/cases/malformed-and-duplicates.en.json"
+title = "A damaged message and a duplicate arrive"
+
+[extra.cases.decided]
+at = "2027-01-05T09:00:00Z"
+cycle = 0
+detail = "deliberate response on ch.email answers this cycle's challenge"
+edge = "challenge:issued"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "The principal (with a code or signature until the window ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 6
+node = "window"
+node_kind = "window"
+node_name = "Time to reply"
+offset = "+1d"
+then = "The window ends confirmed"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes, all is well"
+graph = "gen/graph/journalist.en.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.en.json"
+title = "A friend reaches you"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "policy:escalate"
+engine_rule = "attestation.contact"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "The principal (late reply) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: contact"
+n = 7
+node = "friends"
+node_kind = "attestation"
+node_name = "Friends are asked"
+offset = "+8d"
+then = "A friend confirmed contact; the cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.story]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes, all is well"
+graph = "gen/graph/journalist.en.json"
+id = "timely-confirmation"
+nodes = ["schedule", "challenge", "window", "confirmed"]
+released = []
+src = "gen/cases/timely-confirmation.en.json"
+title = "You reply in time"
+
+[extra.cases.decided]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+edge = "challenge:issued"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "The principal (with a code or signature until the window ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 8
+node = "window"
+node_kind = "window"
+node_name = "Time to reply"
+offset = "+15d"
+then = "The window ends confirmed"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[extra.cases.story]
+path = "en/simulate/regular-check-in/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "late-confirmation"
+nodes = ["schedule", "challenge", "window", "policy", "friends"]
+released = []
+src = "gen/cases/late-confirmation.en.json"
+title = "You reply late"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
+edge = "policy:escalate"
+engine_rule = "evidence.accepted.late_confirmation"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "The principal (late reply) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "Valid late reply: stand-down"
+n = 8
+node = "friends"
+node_kind = "attestation"
+node_name = "Friends are asked"
+offset = "+8d"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[extra.cases.story]
+path = "en/simulate/late-reply/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A late reply stops the cycle"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.en.json"
+title = "You stop it during the hold"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "waiting"
+gate_label = "Waits for the servers to agree and for the hold; nothing has left"
+intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+10d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[extra.cases.story]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "channel-outage"
+nodes = ["schedule", "challenge", "window", "review"]
+released = []
+src = "gen/cases/channel-outage.en.json"
+title = "A provider goes down"
+
+[extra.cases.decided]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+edge = "challenge:issued"
+engine_rule = "window.unknown_observation"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "Unknown: the observation is incomplete"
+n = 3
+node = "window"
+node_kind = "window"
+node_name = "Time to reply"
+offset = "+7d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[extra.cases.story]
+path = "en/simulate/contact-outage/"
+state = "paused"
+state_label = "Paused"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "conflicting-attestations"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/conflicting-attestations.en.json"
+title = "Friends contradict each other"
+
+[extra.cases.decided]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "conflicting attestations make the quorum indeterminate"
+edge = "friends:collected"
+engine_rule = "quorum.conflict"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "Conflict among friends"
+n = 12
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+10d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "automated-activity"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/automated-activity.en.json"
+title = "Only automation is active"
+
+[extra.cases.decided]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 13
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+10d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[extra.cases.story]
+path = "en/simulate/activity-is-not-proof/"
+state = "paused"
+state_label = "Paused"
+title = "Activity is not confirmation"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "forged-attestations"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-attestations.en.json"
+title = "Someone poses as your friends"
+
+[extra.cases.decided]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "1 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 13
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+10d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "no-agreement"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/no-agreement.en.json"
+title = "The servers do not agree"
+
+[extra.cases.decided]
+at = "2027-01-16T09:00:00Z"
+cycle = 0
+detail = "round 1 failed: 1/2 acknowledgments by the deadline"
+edge = "quorum:met"
+engine_rule = "coordination.round_failed"
+gate = "waiting"
+gate_label = "Waits for the servers to agree and for the hold; nothing has left"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The round fails"
+n = 18
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+12d"
+then = "Paused: waiting for a person and a new authorized revision"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[extra.cases.story]
+path = "en/simulate/no-node-agreement/"
+state = "paused"
+state_label = "Paused"
+title = "Missing node agreement leads to a pause"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.en.json"
+title = "Someone forges your reply"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends:collected"
+engine_rule = "quorum.unmet"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Friends agree"
+offset = "+24d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[extra.cases.story]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/journalist.en.json"
+id = "silent-release"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/silent-release.en.json"
+title = "Nobody can reach you"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "The simulated effect ran"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/journalist.en.json"
+id = "cancel-after-effect"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/cancel-after-effect.en.json"
+title = "You stop it after the handover"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "The simulated effect ran"
+intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 17
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+11d1h"
+then = "Stand-down after the effect: recorded only"
+waiting = "Stand-down after the effect: recorded only (+11d2h)"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/journalist.en.json"
+id = "partition-recovery"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/partition-recovery.en.json"
+title = "The network splits and heals"
+
+[extra.cases.decided]
+at = "2027-01-16T10:00:00Z"
+cycle = 0
+detail = "fx-49137fa79de930ac: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "The simulated effect ran"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 20
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+12d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.released]]
+at = "2027-01-16T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+12d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[extra.cases.story]
+path = "en/simulate/recovery-after-lost-connection/"
+state = "effected"
+state_label = "Handed over"
+title = "Recovery after a lost connection"
 
 [[extra.crumbs]]
 label = "Home"

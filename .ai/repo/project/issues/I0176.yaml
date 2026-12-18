@@ -1,0 +1,27 @@
+id: I0176
+milestone: M016
+title: "Every architecture page draws its own system and drills down to the proof"
+slug: architecture-drill-down
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each architecture page has a graph derived from its own source through the shared graph component, and each part leads to its contract, test, source and scenario."
+why: "Mission section 4I. I0073 owns the Ghost Mesh scenes; this issue owns the pages of the system that exists."
+scope:
+  - "registry/"
+  - "xtask/src/"
+  - "site/templates/gf/architecture.html"
+  - "tests/e2e/"
+depends_on: [I0073]
+acceptance_criteria:
+  - "No architecture page shows the plan graph unless the plan is its subject"
+  - "Every node of an architecture graph links a contract, test, source or scenario that exists"
+  - "A proposed part is marked as proposed in the graph and in its text version"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

@@ -1,0 +1,455 @@
+{
+  "data": "sim/forged-attestations.json",
+  "decided": {
+    "at": "2027-01-14T09:00:00Z",
+    "cycle": 0,
+    "detail": "1 of 2 required; a missing quorum never authorizes",
+    "edge": "friends:collected",
+    "engine_rule": "quorum.unmet",
+    "gate": "shut",
+    "gate_label": "Nothing may leave",
+    "intervene": "Only the principal, with a new authorized plan revision",
+    "kind": "outcome",
+    "kind_label": "outcome",
+    "label": "The friends' quorum is not met",
+    "n": 13,
+    "node": "quorum",
+    "node_kind": "quorum",
+    "node_name": "Friends agree",
+    "offset": "+10d",
+    "rule": {
+      "path": "en/rules/friends-quorum/",
+      "title": "Friends' quorum: at least as many friends as the plan asks"
+    },
+    "then": "The plan pauses",
+    "waiting": "Paused: waiting for a person and a new authorized revision"
+  },
+  "end": "paused",
+  "end_label": "The system stops and waits for a person",
+  "graph": "gen/graph/journalist.en.json",
+  "id": "forged-attestations",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "A check-in request",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "first": 3,
+      "last": 6,
+      "name": "Friends are asked",
+      "offset": "+7d",
+      "refused": false,
+      "waited": "7d"
+    },
+    {
+      "at": "2027-01-12T09:00:00Z",
+      "first": 7,
+      "last": 7,
+      "name": "Friends are asked",
+      "offset": "+8d",
+      "refused": false,
+      "waited": "1d"
+    },
+    {
+      "at": "2027-01-12T10:00:00Z",
+      "first": 8,
+      "last": 8,
+      "name": "Friends are asked",
+      "offset": "+8d1h",
+      "refused": true,
+      "waited": "1h"
+    },
+    {
+      "at": "2027-01-12T11:00:00Z",
+      "first": 9,
+      "last": 9,
+      "name": "Friends are asked",
+      "offset": "+8d2h",
+      "refused": true,
+      "waited": "1h"
+    },
+    {
+      "at": "2027-01-12T12:00:00Z",
+      "first": 10,
+      "last": 10,
+      "name": "Friends are asked",
+      "offset": "+8d3h",
+      "refused": true,
+      "waited": "1h"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "first": 11,
+      "last": 14,
+      "name": "Pause",
+      "offset": "+10d",
+      "refused": false,
+      "waited": "1d21h"
+    }
+  ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "elapsed"
+          },
+          {
+            "node": "policy",
+            "outcome": "escalate"
+          },
+          {
+            "node": "friends",
+            "outcome": "collected"
+          },
+          {
+            "node": "quorum",
+            "outcome": "unmet"
+          },
+          {
+            "node": "review",
+            "outcome": "paused"
+          }
+        ]
+      }
+    ]
+  },
+  "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (by answering the challenge)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 1,
+      "node": "schedule",
+      "node_kind": "schedule",
+      "node_name": "The schedule",
+      "offset": "+0m",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Verified silence: channels healthy all window (+7d)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "schedule:due",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "then": "Verified silence: channels healthy all window",
+      "waiting": "Verified silence: channels healthy all window (+7d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
+      "edge": "challenge:issued",
+      "engine_rule": "window.elapsed_healthy",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (with a code or signature until the window ends)",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Verified silence: channels healthy all window",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+7d",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "then": "The policy proposes, the host checked bounds",
+      "waiting": "A friend attests: no contact (+8d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
+      "edge": "window:elapsed",
+      "engine_rule": "rhai.policy.escalate.route",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (with a valid reply to the cycle's challenge)",
+      "kind": "policy",
+      "kind_label": "policy",
+      "label": "The policy proposes, the host checked bounds",
+      "n": 4,
+      "node": "policy",
+      "node_kind": "branch",
+      "node_name": "A rule decides",
+      "offset": "+7d",
+      "rule": {
+        "path": "en/rules/policy-proposes-host-enforces/",
+        "title": "The policy proposes, the host enforces"
+      },
+      "then": "The policy proposes, the host checked bounds",
+      "waiting": "A friend attests: no contact (+8d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "grace period 3d (bounds 1d..7d)",
+      "edge": "policy:escalate",
+      "engine_rule": "rhai.policy.escalate.grace_hours",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (late reply) and the registered friends (attestation)",
+      "kind": "policy",
+      "kind_label": "policy",
+      "label": "The policy proposes, the host checked bounds",
+      "n": 5,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+7d",
+      "rule": {
+        "path": "en/rules/policy-proposes-host-enforces/",
+        "title": "The policy proposes, the host enforces"
+      },
+      "then": "Registered friends asked",
+      "waiting": "A friend attests: no contact (+8d)"
+    },
+    {
+      "at": "2027-01-11T09:00:00Z",
+      "cycle": 0,
+      "detail": "registered friends asked to attest until 2027-01-14T09:00:00Z",
+      "edge": "policy:escalate",
+      "engine_rule": "attestation.escalated",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (late reply) and the registered friends (attestation)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Registered friends asked",
+      "n": 6,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+7d",
+      "then": "A friend attests: no contact",
+      "waiting": "A friend attests: no contact (+8d)"
+    },
+    {
+      "at": "2027-01-12T09:00:00Z",
+      "cycle": 0,
+      "detail": "friend.ana attests no contact (basis recorded as digest only)",
+      "edge": "policy:escalate",
+      "engine_rule": "attestation.no_contact",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (late reply) and the registered friends (attestation)",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "A friend attests: no contact",
+      "n": 7,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+8d",
+      "rule": {
+        "path": "en/rules/friend-attestation/",
+        "title": "A friend attests under their own identity"
+      },
+      "then": "Evidence rejected",
+      "waiting": "Evidence rejected (+8d1h)"
+    },
+    {
+      "at": "2027-01-12T10:00:00Z",
+      "cycle": 0,
+      "detail": "attestation by friend.ben rejected: signature_mismatch",
+      "edge": "policy:escalate",
+      "engine_rule": "evidence.rejected.signature_mismatch",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (late reply) and the registered friends (attestation)",
+      "kind": "rejected",
+      "kind_label": "rejected",
+      "label": "Evidence rejected",
+      "n": 8,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+8d1h",
+      "rule": {
+        "path": "en/rules/evidence-binding/",
+        "title": "Evidence is bound to plan, cycle, purpose and challenge"
+      },
+      "then": "Evidence rejected",
+      "waiting": "Evidence rejected (+8d2h)"
+    },
+    {
+      "at": "2027-01-12T11:00:00Z",
+      "cycle": 0,
+      "detail": "attestation by friend.cyril rejected: signature_mismatch",
+      "edge": "policy:escalate",
+      "engine_rule": "evidence.rejected.signature_mismatch",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (late reply) and the registered friends (attestation)",
+      "kind": "rejected",
+      "kind_label": "rejected",
+      "label": "Evidence rejected",
+      "n": 9,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+8d2h",
+      "rule": {
+        "path": "en/rules/evidence-binding/",
+        "title": "Evidence is bound to plan, cycle, purpose and challenge"
+      },
+      "then": "Evidence rejected",
+      "waiting": "Evidence rejected (+8d3h)"
+    },
+    {
+      "at": "2027-01-12T12:00:00Z",
+      "cycle": 0,
+      "detail": "attestation by friend.mallory rejected: not_registered_friend",
+      "edge": "policy:escalate",
+      "engine_rule": "evidence.rejected.not_registered_friend",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "The principal (late reply) and the registered friends (attestation)",
+      "kind": "rejected",
+      "kind_label": "rejected",
+      "label": "Evidence rejected",
+      "n": 10,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+8d3h",
+      "rule": {
+        "path": "en/rules/friend-attestation/",
+        "title": "A friend attests under their own identity"
+      },
+      "then": "The friends' window ends",
+      "waiting": "The friends' window ends (+10d)"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "1 no-contact attestation(s), 0 conflicted",
+      "edge": "policy:escalate",
+      "engine_rule": "attestation.collected",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "Only the principal, with a new authorized plan revision",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The friends' window ends",
+      "n": 11,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+10d",
+      "then": "The policy proposes, the host checked bounds",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "threshold 2 of 3",
+      "edge": "friends:collected",
+      "engine_rule": "rhai.policy.escalate.threshold",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "Only the principal, with a new authorized plan revision",
+      "kind": "policy",
+      "kind_label": "policy",
+      "label": "The policy proposes, the host checked bounds",
+      "n": 12,
+      "node": "quorum",
+      "node_kind": "quorum",
+      "node_name": "Friends agree",
+      "offset": "+10d",
+      "rule": {
+        "path": "en/rules/policy-proposes-host-enforces/",
+        "title": "The policy proposes, the host enforces"
+      },
+      "then": "The friends' quorum is not met",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "1 of 2 required; a missing quorum never authorizes",
+      "edge": "friends:collected",
+      "engine_rule": "quorum.unmet",
+      "gate": "shut",
+      "gate_label": "Nothing may leave",
+      "intervene": "Only the principal, with a new authorized plan revision",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The friends' quorum is not met",
+      "n": 13,
+      "node": "quorum",
+      "node_kind": "quorum",
+      "node_name": "Friends agree",
+      "offset": "+10d",
+      "rule": {
+        "path": "en/rules/friends-quorum/",
+        "title": "Friends' quorum: at least as many friends as the plan asks"
+      },
+      "then": "The plan pauses",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    },
+    {
+      "at": "2027-01-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "Uncertain observation: wait for the principal or a new authorized revision",
+      "edge": "quorum:unmet",
+      "engine_rule": "pause.declared",
+      "gate": "stopped",
+      "gate_label": "The cycle ended without a handover",
+      "intervene": "Only the principal, with a new authorized plan revision",
+      "kind": "status",
+      "kind_label": "status",
+      "label": "The plan pauses",
+      "n": 14,
+      "node": "review",
+      "node_kind": "pause",
+      "node_name": "Pause",
+      "offset": "+10d",
+      "then": "Paused: waiting for a person and a new authorized revision",
+      "waiting": "Paused: waiting for a person and a new authorized revision"
+    }
+  ],
+  "title": "Someone poses as your friends",
+  "trace_digest": "sha256:4ba3349cddd9d11b7a10cc93e81ab704e06cfeea1480de1166169f70a48e4850"
+}

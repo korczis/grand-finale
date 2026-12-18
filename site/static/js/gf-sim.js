@@ -44,13 +44,16 @@
   document.addEventListener('alpine:init', () => {
     const Alpine = window.Alpine;
 
-    // A simulation page: step through the static trace, and replay the fixture in the browser.
-    // One simulation page: the step (kept in the URL), the player (play, pause, keys) and the
-    // engine run. Every step change says which plan node it is on (`gf:step`), so the graph
-    // marks it; `nodes` and `offsets` come from the trace computed when the site was built.
-    Alpine.data('gfSim', (data, total, nodes = [], offsets = []) => ({
+    // The player both pages share: the step (kept in the URL), play, pause, keys and the engine
+    // run. Every step change says which plan node it is on and which edge led there (`gf:step`),
+    // so the graph marks them; `nodes`, `edges` and `offsets` come from the trace computed when
+    // the site was built.
+    const player = (data, total, nodes = [], offsets = []) => ({
       ready: true,
+      data,
       total,
+      nodes,
+      edges: [],
       offsets,
       step: 1,
       playing: false,
@@ -61,28 +64,22 @@
       digest: '',
       match: false,
       events: 0,
-      init() {
-        const q = new URLSearchParams(location.search).get('step');
-        const h = /^#s(\d+)$/.exec(location.hash);
-        const n = Number(q || (h && h[1]) || 1);
-        this.step = Math.min(Math.max(1, n || 1), total);
-        // Both ways: a node chosen in the graph moves to the next step on it.
-        window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
-        this.$nextTick(() => {
-          this.mark();
-          if (q || h) this.focus(false);
-        });
-      },
-      /** Tell the graph which node the current step is on. */
+      runs: 0,
+      /** Tell the graph which node the current step is on and which edge led to it. */
       mark() {
-        window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: this.step, node: nodes[this.step - 1] || '' } }));
+        const i = this.step - 1;
+        window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: this.step, node: this.nodes[i] || '', edge: this.edges[i] || '' } }));
       },
-      go(n) {
-        if (n < 1 || n > total) return;
-        this.step = n;
-        const url = new URL(location.href);
+      /** The step's place in the URL. */
+      address(url, n) {
         url.searchParams.set('step', String(n));
         url.hash = `s${n}`;
+      },
+      go(n) {
+        if (n < 1 || n > this.total) return;
+        this.step = n;
+        const url = new URL(location.href);
+        this.address(url, n);
         history.replaceState(null, '', url);
         this.mark();
         this.focus(true);
@@ -90,11 +87,12 @@
       /** The next step on `node` after the current one (wrapping to the start); a node the
        * trace never reached moves nothing. */
       seek(node) {
-        const after = nodes.findIndex((x, i) => i >= this.step && x === node);
-        const i = after >= 0 ? after : nodes.indexOf(node);
-        if (i < 0) return;
+        const after = this.nodes.findIndex((x, i) => i >= this.step && x === node);
+        const i = after >= 0 ? after : this.nodes.indexOf(node);
+        if (i < 0) return false;
         this.pause();
         this.go(i + 1);
+        return true;
       },
       /** Keep the player in view: stepping moves the page only when the player is off screen;
        * playing (`start`) brings it to the top. */
@@ -112,13 +110,13 @@
         if (this.playing) return this.pause();
         this.playing = true;
         if (!this.digest && !this.busy) this.run();
-        if (this.step >= total) this.go(1);
+        if (this.step >= this.total) this.go(1);
         this.focus(true, true);
         this.tick();
       },
       tick() {
         clearInterval(this.timer);
-        this.timer = setInterval(() => (this.step >= total ? this.pause() : this.go(this.step + 1)), 1600 / this.speed);
+        this.timer = setInterval(() => (this.step >= this.total ? this.pause() : this.go(this.step + 1)), 1600 / this.speed);
       },
       /** 1×, 2× and 4×, in a loop; a running player keeps playing at the new pace. */
       faster() {
@@ -145,11 +143,14 @@
         }
       },
       async run() {
+        const run = ++this.runs;
         this.busy = true;
         this.error = '';
         this.digest = '';
         try {
-          const [call, fixture] = await Promise.all([load(), fetchJson(data)]);
+          const [call, fixture] = await Promise.all([load(), fetchJson(this.data)]);
+          // Another situation was chosen meanwhile: its own run answers for it.
+          if (run !== this.runs) return;
           const r = call({ op: 'simulate', plan: fixture.plan, scenario: fixture.scenario });
           this.digest = r.trace.trace_digest;
           this.events = r.trace.events.length;
@@ -158,10 +159,121 @@
           document.body.dataset.simMatch = String(this.match);
           window.dispatchEvent(new CustomEvent('gf:trace', { detail: r.trace }));
         } catch (e) {
-          this.error = String(e.message || e);
+          if (run === this.runs) this.error = String(e.message || e);
         } finally {
-          this.busy = false;
+          if (run === this.runs) this.busy = false;
         }
+      },
+    });
+
+    // One simulation page: its own trace, its steps static in the markup. The graph shows the path
+    // this run took from the start (`path`), so two simulations of one plan never look the same.
+    Alpine.data('gfSim', (data, total, nodes, offsets, edges, path) => ({
+      ...player(data, total, nodes, offsets),
+      edges,
+      init() {
+        const q = new URLSearchParams(location.search).get('step');
+        const h = /^#s(\d+)$/.exec(location.hash);
+        const n = Number(q || (h && h[1]) || 1);
+        this.step = Math.min(Math.max(1, n || 1), total);
+        // Both ways: a node chosen in the graph moves to the next step on it.
+        window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
+        this.$nextTick(() => {
+          window.dispatchEvent(new CustomEvent('gf:trace', { detail: path }));
+          this.mark();
+          if (q || h) this.focus(false);
+        });
+      },
+    }));
+
+    // How it works (one plan, many situations) and a lesson's practice. A situation brings its own steps (a
+    // grand-finale.case/v1 file derived from the engine's trace); the chosen one and the step are
+    // kept in the URL (?case=<scenario>&step=N), and back and forward move between situations.
+    Alpine.data('gfCases', (cases, first) => ({
+      ...player('', 0),
+      ready: false,
+      cases,
+      id: first,
+      chosen: null,
+      failed: '',
+      missed: null,
+      init() {
+        window.addEventListener('gf:node', (ev) => this.node(ev.detail.node));
+        // Back and forward; a plain in-page anchor fires it too and leaves the situation alone.
+        window.addEventListener('popstate', () => {
+          if ((new URLSearchParams(location.search).get('case') || first) !== this.id) this.restore(true);
+        });
+        const q = new URLSearchParams(location.search);
+        this.restore(q.has('case') || q.has('step'));
+      },
+      /** The situation and step the address names; an unknown one is the first. */
+      restore(show) {
+        const q = new URLSearchParams(location.search);
+        const id = q.get('case');
+        return this.open(cases.some((c) => c.id === id) ? id : first, Number(q.get('step')) || 1, show);
+      },
+      address(url, n) {
+        url.searchParams.set('case', this.id);
+        url.searchParams.set('step', String(n));
+      },
+      /** A reader chose a situation: it starts from its first step and gets its own entry in
+       * the browser's history. */
+      async choose(id) {
+        const playing = this.playing;
+        this.pause();
+        const url = new URL(location.href);
+        url.searchParams.set('case', id);
+        url.searchParams.set('step', '1');
+        url.hash = '';
+        history.pushState(null, '', url);
+        await this.open(id, 1, true);
+        if (playing && this.ready) this.play();
+      },
+      async open(id, n, show) {
+        this.id = id;
+        this.failed = '';
+        this.missed = null;
+        // The path drawn for the situation before no longer holds, nor does its proof.
+        this.runs += 1;
+        this.busy = false;
+        this.digest = '';
+        this.error = '';
+        window.dispatchEvent(new CustomEvent('gf:trace', { detail: null }));
+        try {
+          const c = await fetchJson(base() + this.cases.find((x) => x.id === id).src);
+          if (this.id !== id) return;
+          this.chosen = c;
+          this.data = base() + c.data;
+          this.total = c.steps.length;
+          this.nodes = c.steps.map((s) => s.node);
+          this.edges = c.steps.map((s) => s.edge);
+          this.offsets = c.steps.map((s) => s.offset);
+          this.step = Math.min(Math.max(1, n), this.total);
+          this.ready = true;
+          // The path this situation took, from the same trace the steps come from.
+          window.dispatchEvent(new CustomEvent('gf:trace', { detail: c.path }));
+          this.mark();
+          if (show) this.$nextTick(() => this.focus(false, true));
+        } catch (e) {
+          if (this.id !== id) return;
+          this.ready = false;
+          this.failed = String(e.message || e);
+        }
+      },
+      /** The step shown now; an empty one until the situation is loaded. */
+      get now() {
+        return this.chosen ? this.chosen.steps[this.step - 1] : {};
+      },
+      /** The graph projection of the chosen situation's plan: a page whose situations run on
+       * several plans shows this one. */
+      get graph() {
+        return this.cases.find((c) => c.id === this.id).graph;
+      },
+      /** A node was chosen in the graph: go to its step, or say which situations reach it. */
+      node(id) {
+        this.missed = null;
+        if (!this.ready || this.seek(id)) return;
+        this.missed = this.cases.filter((c) => c.nodes.includes(id));
       },
     }));
 
