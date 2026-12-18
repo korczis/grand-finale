@@ -70,7 +70,16 @@ test('every connector page answers the same questions and shows a run only where
     asks[c.family].add(text('valid'));
     const walks = [...main.matchAll(/data-walk="[^"]+" data-coverage="(\w+)"/g)].map((m) => m[1]);
     if (c.status === 'simulated') expect(walks, url).toContain('direct');
-    else expect([...new Set(walks)], url).toEqual(['intended']);
+    else {
+      expect([...new Set(walks)], url).toEqual(['intended']);
+      // A reader sees it in words, above the title of the run and again below it.
+      const cards = main.split('data-coverage="intended"').slice(1);
+      const [label, hint] = url.startsWith(`${BASE}en/`) ? ['Not built yet; the run shows the decision', 'Do not look for it in the simulation.'] : ['Ještě není postavené, běh ukazuje rozhodnutí', 'V simulaci ho nehledej.'];
+      for (const card of cards) {
+        expect(card.split('<h3')[0], `${url}: label`).toContain(label);
+        expect(card.split('</li>')[0], `${url}: hint`).toContain(hint);
+      }
+    }
     expect(main, `${url}: a form`).not.toMatch(/<(form|input|textarea|select)\b/);
   }
   // One question per family and language, and never the same one.

@@ -442,7 +442,7 @@ configure = [
   "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.",
   "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane.",
 ]
-failure = "Když archiv soubory nepřijme nebo neodpovídá, důkazy zůstanou nezveřejněné a plán zapíše proč. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
+failure = "Když archiv soubory odmítne nebo je nedostupný, důkazy zůstanou nezveřejněné a plán zapíše proč. Když přestane odpovídat během nahrávání, část důkazů už může být veřejná a plán zapíše, že výsledek nezná. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
 timing = "Archiv je veřejný hned po nahrání a jeho kopie se začnou šířit. Plán už nic dalšího nedělá."
 retention = "Do neměnného deníku efektů se zapíší otisky souborů, kde archiv vyšel, čas, důkazy, nezávislé potvrzení a odpověď místa zveřejnění. Každý efekt se zapíše jen jednou."
 interacts = "Vždy až po soukromém předání téhož materiálu právníkovi nebo redakci. Krátké prohlášení k archivu nese zveřejnění dokumentu; trvalou dostupnost může doplnit obsahově adresované úložiště, které už nejde smazat."
@@ -484,7 +484,7 @@ configure = [
   "Require an independent confirmation from the recipient of the private copy before publication.",
   "Check in the simulation that nothing happens without coordinator agreement.",
 ]
-failure = "When the archive does not take the files or does not answer, the evidence stays unpublished and the plan records why. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
+failure = "When the archive refuses the files or is down, the evidence stays unpublished and the plan records why. When it stops answering during the upload, part of the evidence may already be public, and the plan records that it does not know the result. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
 timing = "The archive is public as soon as it is uploaded, and its copies start to spread. The plan does nothing more."
 retention = "The append-only effect log records the files' fingerprints, where the archive appeared, the time, the evidence, the independent confirmation and the publishing place's answer. Each effect is recorded once."
 interacts = "Always after the private handover of the same material to a lawyer or a newsroom. A short statement about it goes out as a public document; content-addressed storage can add lasting availability, which can then no longer be deleted."

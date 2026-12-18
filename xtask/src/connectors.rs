@@ -988,7 +988,8 @@ fn repeated_limits(connectors: &[Connector]) -> Vec<String> {
                 ("not_built", &t.not_built),
             ] {
                 for s in text.split_inclusive(['.', '!', '?']).map(str::trim) {
-                    if let Some(first) = said.insert(s, &c.id).filter(|f| *f != c.id) {
+                    let first = *said.entry(s).or_insert(&c.id);
+                    if first != c.id {
                         probs.push(format!(
                             "connector {} ({lang}): {field} repeats a sentence of '{first}': \"{s}\"",
                             c.id
@@ -2154,6 +2155,30 @@ mod tests {
         assert!(all.contains("never released publicly"), "{all}");
         assert!(all.contains("is 'critical'"), "{all}");
         assert!(all.contains("nothing the engine has"), "{all}");
+    }
+
+    /// A page that leaves a question open is refused, whichever text or list is missing (I0174).
+    #[test]
+    fn a_connector_that_leaves_a_question_open_is_refused() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let of = |family: &str| reg.connectors.iter().position(|c| c.family == family);
+        let (detection, release) = (of("detection").unwrap(), of("release").unwrap());
+        reg.connectors[detection].cs.threats = " ".into();
+        reg.connectors[detection].en.not_built = String::new();
+        reg.connectors[release].en.permissions.clear();
+        reg.connectors[release].cs.payload.clear();
+        let ids = [detection, release].map(|i| reg.connectors[i].id.clone());
+        let mut c = ctx(&reg);
+        check(&mut c);
+        let all = c.problems.join("\n");
+        for want in [
+            format!("{} (cs): threats is empty", ids[0]),
+            format!("{} (en): not_built is empty", ids[0]),
+            format!("{} (en): permissions, configure", ids[1]),
+            format!("{} (cs): a release connector says what it delivers", ids[1]),
+        ] {
+            assert!(all.contains(&want), "{want}\n{all}");
+        }
     }
 
     // -----------------------------------------------------------------------------------------
