@@ -1,0 +1,29 @@
+id: I0202
+milestone: M001
+title: "Every mistake in the editor says where it is, what follows from it and how to repair it"
+slug: findings-say-the-repair
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "A finding of the validator names its step and field, says in plain words what the plan would do wrong, and says how to repair it. Every code has its repair in Czech and English, and every warning has its own consequence."
+why: "The owner's brief of 2026-12-18: errors show the place, the consequence and the repair. The place was shown; the consequence and the repair were mixed into some of the texts and missing from others."
+scope:
+  - "registry/site.toml"
+  - "xtask/src/site.rs"
+  - "site/static/js/gf-sim.js"
+  - "site/templates/gf/simulate.html"
+  - "tests/e2e/"
+depends_on: [I0200]
+acceptance_criteria:
+  - "Every code the validator can report has a repair in both languages; a new code without one fails cargo test -p xtask"
+  - "Every warning has a consequence of its own, because a plan with a warning still runs"
+  - "An error shows its place, consequence and repair, and repairing it as told clears it"
+  - "The same three parts are shown for an edited field, an imported plan and a file the engine cannot read"
+validation:
+  - "cargo test -p xtask"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
