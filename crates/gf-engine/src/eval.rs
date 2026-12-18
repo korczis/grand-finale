@@ -175,6 +175,42 @@ struct Entry<'a> {
     seq: u64,
     at: Instant,
     ev: &'a Evidence,
+    /// The entry as a channel report, read once: every window and every missed one asks for it.
+    report: Option<ChannelReport<'a>>,
+}
+
+/// A channel report as the engine reads it: the span it speaks of, and whether the channel was healthy
+/// and seen completely. A report whose times do not parse says nothing.
+struct ChannelReport<'a> {
+    channel: &'a str,
+    from: Instant,
+    to: Instant,
+    well: bool,
+}
+
+impl<'a> ChannelReport<'a> {
+    fn read(ev: &'a Evidence) -> Option<Self> {
+        let Evidence::ChannelHealth {
+            channel,
+            from,
+            to,
+            status,
+            complete,
+        } = ev
+        else {
+            return None;
+        };
+        Some(ChannelReport {
+            channel,
+            from: parse_instant(from).ok()?,
+            to: parse_instant(to).ok()?,
+            well: *status == HealthStatus::Healthy && *complete,
+        })
+    }
+
+    fn overlaps(&self, from: Instant, to: Instant) -> bool {
+        self.to > from && self.from < to
+    }
 }
 
 /// What the reports read so far say about one channel over the window [from, to).
@@ -204,29 +240,17 @@ impl Observed {
     /// (I0204): a monitor that promises a week and then falls silent has covered nothing of the
     /// rest.
     fn add(&mut self, c: &str, e: &Entry) {
-        let Evidence::ChannelHealth {
-            channel,
-            from,
-            to,
-            status,
-            complete,
-        } = e.ev
-        else {
+        let Some(r) = &e.report else {
             return;
         };
-        if channel != c {
+        if r.channel != c || !r.overlaps(self.from, self.to) {
             return;
         }
-        let (Ok(f), Ok(t)) = (parse_instant(from), parse_instant(to)) else {
-            return;
-        };
-        if t <= self.from || f >= self.to {
-            return;
-        }
-        if *status != HealthStatus::Healthy || !complete {
+        if !r.well {
             self.failed = true;
             return;
         }
+        let (f, t) = (r.from, r.to);
         let end = self.later.entry(f).or_insert(f);
         *end = t.min(e.at).max(*end);
         while let Some(next) = self.later.first_entry() {
@@ -514,16 +538,16 @@ impl<'p> Ev<'p> {
     /// Take away the channels this log entry says were not healthy in a window already passed:
     /// the window, the channel, how many remain and how many the plan needs.
     fn withdraw(&mut self, cycle: u32, position: usize) -> Vec<(String, String, usize, usize)> {
-        let e = &self.log[position];
-        let Evidence::ChannelHealth { channel, .. } = e.ev else {
+        // A report that all was well takes nothing away, and most reports are such.
+        let Some(r) = self.log[position].report.as_ref().filter(|r| !r.well) else {
             return Vec::new();
         };
         let mut taken = Vec::new();
-        for v in self.vouched.iter_mut().filter(|v| position >= v.read) {
-            let mut said = Observed::new(v.from, v.to);
-            said.add(channel, e);
-            if said.failed && v.channels.remove(channel) {
-                taken.push((v.name(cycle), channel.clone(), v.channels.len(), v.need));
+        let stood = self.vouched.iter_mut();
+        for v in stood.filter(|v| position >= v.read && r.overlaps(v.from, v.to)) {
+            if v.channels.remove(r.channel) {
+                let (left, need) = (v.channels.len(), v.need);
+                taken.push((v.name(cycle), r.channel.to_string(), left, need));
             }
         }
         taken
@@ -2128,6 +2152,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
                 seq: e.seq,
                 at,
                 ev: &e.evidence,
+                report: ChannelReport::read(&e.evidence),
             });
         }
         let mut k = 0u32;
