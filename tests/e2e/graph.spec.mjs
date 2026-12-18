@@ -3,7 +3,7 @@
 // the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag,
 // buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
 // says; the engine's trace marks the path it took; a failure is said, never hidden.
-import { BASE, expect, siteText, test } from './fixtures.mjs';
+import { BASE, expect, siteText, test, wideInter } from './fixtures.mjs';
 
 const ready = async (page) => {
   await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
@@ -56,6 +56,34 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
     });
   }
 }
+
+// The trunk's train was refused on Linux for words no Mac showed over each other (#117).
+test('an outcome gets the room its words take in a wide font', async ({ page }) => {
+  await wideInter(page);
+  for (const [url, width] of [['jak-to-funguje/', 390], ['en/how-it-works/', 1440], ['architektura/model-planu/', 390], ['funkce/overeni-dukazu/', 1440]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(BASE + url);
+    await ready(page);
+    const seen = await page.evaluate(() => {
+      const { cy, dir } = document.querySelector('[data-graph-canvas]').__gf;
+      const pen = document.createElement('canvas').getContext('2d');
+      pen.font = '20px Inter';
+      const inter = pen.measureText('handover in plain words').width;
+      pen.font = "20px Arial, 'Liberation Sans'";
+      const meets = (p, q) => p.x1 < q.x2 - 2 && q.x1 < p.x2 - 2 && p.y1 < q.y2 - 2 && q.y1 < p.y2 - 2;
+      const words = cy.nodes('.port').map((n) => ({ text: n.data('text'), x: n.position('x'), box: n.boundingBox({ includeNodes: false }) }));
+      const nodes = cy.nodes('.node').map((n) => n.boundingBox({ includeLabels: false }));
+      return {
+        wider: inter / pen.measureText('handover in plain words').width,
+        clash: words.flatMap((a, i) => words.slice(i + 1).filter((b) => meets(a.box, b.box)).map((b) => `${a.text} / ${b.text}`)),
+        hidden: dir === 'RIGHT' ? words.filter((w) => nodes.some((n) => n.x1 > w.x && meets(w.box, n))).map((w) => w.text) : [],
+      };
+    });
+    expect(seen.wider, 'this machine has no wide font to test with').toBeGreaterThan(1.1);
+    expect(seen.clash, `${url}: outcome words overlap`).toEqual([]);
+    expect(seen.hidden, `${url}: words under a node`).toEqual([]);
+  }
+});
 
 test('left to right, no outcome\'s words run under a node: every feature and rule diagram', async ({ page }) => {
   test.setTimeout(120000);

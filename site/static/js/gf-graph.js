@@ -44,8 +44,12 @@
   // The smallest scale a player may shrink a drawing to so that it fits the screen.
   const LEAST = 0.72;
   const PORT = 26;
-  // The width of one character of a port label (12 px).
-  const CHAR = 6;
+  const FONT = 'Inter, ui-sans-serif, system-ui, sans-serif';
+  const WORDS = 12;
+  // How wide an outcome's words are in the font this reader really has. A guess per character
+  // held on a Mac and let the words overlap on Linux, whose fonts are wider.
+  const pen = document.createElement('canvas').getContext('2d');
+  const wide = (text) => { pen.font = `${WORDS}px ${FONT}`; return Math.ceil(pen.measureText(text).width); };
   const KIND_ACCENT = {
     schedule: '--color-fg-brand', challenge: '--color-fg-brand', window: '--color-fg-brand',
     branch: '--color-fg-purple', attestation: '--color-fg-warning', quorum: '--color-fg-warning',
@@ -64,8 +68,8 @@
     const [inSide, outSide] = dir === 'RIGHT' ? ['WEST', 'EAST'] : ['NORTH', 'SOUTH'];
     // Left to right an outcome's words stand between two layers, so the longest sets the gap; top
     // to bottom they take one line, so the layers stand closer.
-    const longest = Math.max(0, ...g.nodes.flatMap((n) => n.outcomes.map((o) => said(n, o).length)));
-    const gap = dir === 'RIGHT' ? Math.max(size.gap, longest * CHAR + 18) : size.gap - 18;
+    const longest = Math.max(0, ...g.nodes.flatMap((n) => n.outcomes.map((o) => wide(said(n, o)))));
+    const gap = dir === 'RIGHT' ? Math.max(size.gap, longest + 18) : size.gap - 18;
     return {
       id: 'root',
       layoutOptions: {
@@ -86,7 +90,7 @@
         const outs = n.outcomes.length;
         // Side by side (top to bottom) each port is as wide as its label, so ELK spaces them
         // apart; stacked (left to right) each takes one line.
-        const label = (o) => said(n, o).length * CHAR + 8;
+        const label = (o) => wide(said(n, o)) + 8;
         const need = dir === 'RIGHT' ? (outs + 1) * PORT : n.outcomes.reduce((sum, o) => sum + label(o) + 6, 16);
         const w = dir === 'RIGHT' ? size.w : Math.max(size.w, need);
         const h = Math.max(dir === 'RIGHT' ? need : 0, textHeight(n, w, size));
@@ -232,7 +236,7 @@
       { selector: 'node.node', style: {
         shape: 'round-rectangle', width: 'data(w)', height: 'data(h)', 'background-color': card,
         'border-width': 1.5, 'border-color': line, label: 'data(text)', color: ink,
-        'font-family': 'Inter, ui-sans-serif, system-ui, sans-serif', 'font-size': 'data(font)',
+        'font-family': FONT, 'font-size': 'data(font)',
         'font-weight': 600, 'text-wrap': 'wrap', 'text-max-width': (n) => `${n.data('w') - 24}px`,
         'text-valign': 'center', 'text-halign': 'center', 'line-height': 1.3,
         'background-fill': 'linear-gradient', 'background-gradient-direction': 'to-right',
@@ -243,8 +247,8 @@
       { selector: 'node.simulated', style: { 'border-style': 'dashed' } },
       { selector: 'node.port', style: {
         shape: 'ellipse', width: 7, height: 7, 'background-color': edge, 'border-width': 0,
-        label: 'data(text)', color: body, 'font-size': 12,
-        'font-family': 'Inter, ui-sans-serif, system-ui, sans-serif', events: 'no',
+        label: 'data(text)', color: body, 'font-size': WORDS,
+        'font-family': FONT, events: 'no',
         // Above the edges, on the canvas's own colour, so no line runs through a word.
         'text-background-color': ground, 'text-background-opacity': 1, 'text-background-padding': 2, 'z-index': 12,
       } },
