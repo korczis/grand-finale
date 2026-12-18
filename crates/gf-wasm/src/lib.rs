@@ -315,7 +315,11 @@ mod tests {
         let path = root.join("fixtures/plans/maintainer-founder.plan.json");
         let mut plan: Value =
             serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
-        let key = |id: &str| SigningKey::from_bytes(&[id.len() as u8 + id.as_bytes()[7]; 32]);
+        let seed = |id: &str| {
+            id.bytes()
+                .fold(0u8, |a, b| a.wrapping_mul(31).wrapping_add(b))
+        };
+        let key = |id: &str| SigningKey::from_bytes(&[seed(id); 32]);
         for v in plan["verifiers"].as_array_mut().unwrap() {
             let id = v["id"].as_str().unwrap().to_string();
             v["public_key"] = json!(hex(key(&id).verifying_key().as_bytes()));

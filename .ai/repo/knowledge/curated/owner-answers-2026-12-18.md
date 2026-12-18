@@ -172,3 +172,20 @@ about 07:35Z, in Czech; quoted as asked.
 - Answer: "Smazat ty tři složky (Recommended)"
 - Consequence: the folder of feat/bilingual-site was deleted; the other two were already gone by
   then. The answer covers these three folders only.
+
+## A health report that promises the future (I0204)
+
+Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18 at
+about 09:30Z, in Czech; quoted as asked.
+
+- Question: "V enginu Grand Finale jsme našli bezpečnostní mezeru (I0204). Hlášení „kanál je zdravý“
+  smí pokrýt i čas, který ještě nenastal. Když monitor v den 0 ohlásí zdraví na celý týden a v den 3
+  spadne, engine bere ticho jako ověřené a začne se ptát přátel; správně by se měl zastavit. Ověřeno
+  v příkazové řádce. Předání je dnes jen simulované, nikomu tedy nic nehrozí. Oprava ale změní
+  zaznamenané otisky simulací. Jak s ní naložit?"
+- Answer: "Opravit hned (Recommended)"
+- What the option said: "Hlášení bude platit jen do chvíle, kdy přišlo. Cena: změní se otisky
+  uložených scénářů a simulátor musí posílat hlášení průběžně. Uděláme to jako samostatný PR se
+  záznamem rozhodnutí a nezávislou kontrolou."
+- Consequence: the repair lands as its own pull request with a decision record and an independent
+  review; the recorded digests of the scenarios may change in it.
