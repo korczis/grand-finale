@@ -496,6 +496,11 @@ path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"

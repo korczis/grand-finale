@@ -172,6 +172,22 @@ title = "Operator: hosts the plan but does not decide"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/detection/telegram-bot-check-in/"
+title = "Check in through a Telegram bot"
+
+[[extra.read_in]]
+path = "en/connectors/release/secure-messenger-notice/"
+title = "A Matrix or Telegram message if you go silent"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"
@@ -293,7 +309,7 @@ status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

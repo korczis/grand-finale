@@ -33,6 +33,97 @@ status_label = "proposed"
 title_tag = "Check in through a Telegram bot · Grand Finale"
 view = "reference"
 
+[extra.article]
+characters = 5104
+checklist = ["Go through the list of signed-in devices in Telegram and sign out every one you do not recognise.", "Turn on the password for two-step verification and keep it somewhere other than your Telegram messages.", "See after how long an absence your account deletes itself, and compare that with your trips.", "Choose a second way that does not rest on the same phone number.", "Agree with your family where you will find each other if Telegram stops working for one of you."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.article.links]]
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
+[[extra.article.links]]
+path = "en/simulate/forged-replies/"
+title = "Simulation: Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.article.questions]]
+a = "Not from their own account, even if they knew the code. The design accepts only your registered account. From your unlocked phone it would work, though, and the plan would notice nothing. So lock your phone, and do not forward a check-in to the group, not even as a joke."
+q = "Can someone from the family group answer for me?"
+
+[[extra.article.questions]]
+a = "Telegram can move an account to a new number, so do it before you cancel the old one. In time the number may be given to somebody else. If SMS is in your plan as well, both ways change at once, so check them together."
+q = "What if I change my phone number?"
+
+[[extra.article.sections]]
+body = """
+Tomáš writes to his family all week. They might settle who will pick up Grandma, or he sends a picture of the dog. If a relative asked whether Tomáš is all right, the answer would be plain: he wrote just now. The [plan](/grand-finale/en/glossary/#plan) knows none of it. The bot sees only what Tomáš writes to it, and [ordinary traffic on an account](/grand-finale/en/rules/activity-is-not-confirmation/) would not count anyway.
+
+For Tomáš this means one more message. He copies the code and carries on, from his phone or from his computer, because he has Telegram on both. The sample plan gives him 7 days to answer, so there is no hurry.
+
+The trouble comes quietly. The chat with the bot speaks up only now and then, so it sinks below the family, the football and the group for the block of flats. Soon it is off the screen. It is enough to pin it to the top and not to mute it along with the others. It is a small thing, but without it the most comfortable way turns into the one that is easiest to forget."""
+id = "article-day"
+title = "A bot between the family and the football group"
+
+[[extra.article.sections]]
+body = """
+Telegram and [SMS](/grand-finale/en/connectors/detection/sms-check-in/) look like a natural pair. They seem to be two different ways, but a Telegram account belongs to a phone number. Whoever gets [hold](/grand-finale/en/glossary/#hold) of the number reads your texts and can try to sign in to Telegram as well. Only the password for two-step verification stops them. Without it you have one way in two coats. A better partner is [e-mail](/grand-finale/en/connectors/detection/email-check-in/), as long as you can get into it without a code from a text message.
+
+[Matrix](/grand-finale/en/connectors/detection/matrix-check-in/) gives you an encrypted room, and a server of your own if you care for one. You pay with the setting up, and with the bot probably being the only one you talk to there. Telegram asks for nothing, because you open it already. Its price lies elsewhere: the operator knows that you report to some plan regularly, and when.
+
+So decide by what would hurt. If you only want your family not to worry, stay with Telegram, it does no harm. If the mere fact of having such a plan could damage you, do not put it there. And as the only way it suits nobody, because where Telegram runs is not up to you."""
+id = "article-choose"
+title = "Telegram and SMS rest on one number"
+
+[[extra.article.sections]]
+body = """
+Imagine you arrive in a country where Telegram was blocked overnight. At home it still runs, and a plan that checks on it from there sees everything in order. It knows nothing of your network. The silence starts to count, though you had no way to get to the check-in. Only a test made from where you really are protects you, or a second way. When too few ways can be verified, the plan [stops and waits for a person](/grand-finale/en/use-cases/contact-outage/). So once you arrive, send your family one message over Telegram and one by the other way. If only one gets through, you know from the start which to rely on, and not only after the [window](/grand-finale/en/glossary/#window) has ended.
+
+Another trap is an account somebody has taken over. An old forwarded message fails, and so does a code from somewhere else. But whoever is signed in as you reads the current code and answers with it correctly. The plan cannot tell the difference, because it [checks the code, not the person](/grand-finale/en/rules/evidence-binding/). You notice it in the list of signed-in devices, and by a check-in marked as read that you never opened.
+
+Watch out for doubles too. A bot with a similar name and the same picture is easy to make. So open the chat from where you pinned it, never from a link somebody sent you. What else may be tried by [someone who wants to block a plan](/grand-finale/en/people/adversary/) has a page of its own."""
+id = "article-trouble"
+title = "It works elsewhere, but not where you are"
+
+[[extra.article.sections]]
+body = """
+There is no bot for the plan yet, and it would not send you a check-in even as a rehearsal. Today's version simulates only e-mail, SMS and Git. So if somebody writes to you on Telegram in the name of this project, do not trust them. Do not react, send them no code, and close the chat.
+
+Your account, on the other hand, can be tidied now. Find out in the settings after how long without use it deletes itself. Anyone leaving for a long time may lose it just when they want to use it. And imagine that Telegram does not work in the morning: do you know at least one relative's number by heart? Write it on a piece of paper in your wallet.
+
+Then play the [six attempts to answer for Petra](/grand-finale/en/simulate/forged-replies/). One of them is exactly Tomáš's slip, an old answer sent again. You will see that the plan writes down a reason for each and counts none. If your concern is places where services fail more often, the page for people [where connections break down](/grand-finale/en/for/conflict-zones/) will tell you more."""
+id = "article-today"
+title = "Tidying your account pays off even without a plan"
+
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
@@ -248,11 +339,6 @@ id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
 
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
 [extra.task]
 path = "en/connectors/detection/#answer-the-challenge"
 title = "Answer the challenge"
@@ -260,7 +346,7 @@ title = "Answer the challenge"
 [extra.text]
 configure = ["Open a chat with the plan's bot and pair it with the code from setup.", "Turn on a two-step verification password in Telegram.", "Choose how often a challenge comes and how long you have to answer.", "Add a second channel in case Telegram becomes unreachable."]
 demo = "No simulation covers this channel yet. That a copied old message fails is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
-failure = "When Telegram is down or blocked on your network and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A message from another account or without the code is refused."
+failure = "When Telegram is down and the observer records it, the window ends as unknown and the plan waits. When it is blocked only on your network, the observer may not see it and the silence counts. A code sent to the bot after the window has ended no longer confirms the cycle. While the hold is running, it can still stop it. A message from another account or without the code is refused."
 inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your message to the bot carrying that code"]
 interacts = "Works beside email or SMS in the same window. For more sensitive situations Matrix or a signed reply is better, because Telegram sees what you write to the bot."
 name = "Telegram bot"

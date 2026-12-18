@@ -228,7 +228,7 @@ status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -367,6 +367,10 @@ title = "Žiješ sám: občas odpovíš a máš svůj klid"
 [[extra.read_in]]
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

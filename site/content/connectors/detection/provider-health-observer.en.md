@@ -44,6 +44,101 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[extra.article]
+characters = 5510
+checklist = ["See how much space is left in the mailbox your check-ins are to go to.", "Find out when your credit or tariff runs out and what exactly stops working then.", "Ask two people on different networks to write to you at the same moment, and compare the times.", "For each way, write down who would notice that reports about it had stopped.", "Play the outage and find the way nobody knew anything about."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/activity/channel-health-recorded/"
+title = "Channel health recorded: could you be reached at all?"
+
+[[extra.article.links]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.article.links]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
+[[extra.article.links]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
+[[extra.article.links]]
+path = "en/people/trusted-friend/"
+title = "Trusted friend: signs whether they reached you"
+
+[[extra.article.links]]
+path = "en/simulate/contact-outage/"
+title = "Simulation: Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
+[[extra.article.links]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.article.questions]]
+a = "That way drops out of the count for the whole window, and a later correction does not bring it back. If too few verified ways are left, the plan stops. That is a nuisance, but nobody receives anything. The opposite mistake, a report of health that is not true, can cost more."
+q = "What if the observer reports an outage by mistake?"
+
+[[extra.article.questions]]
+a = "For an occasional test a friend is ideal, for a whole window not. The plan needs evidence without gaps, at night and at weekends too, and you cannot ask such a service of anybody. Keep your friend for what a program cannot do: ring you and ask how you are getting on."
+q = "Can a friend watch the ways instead of a program?"
+
+[[extra.article.questions]]
+a = "Not for the result, where only the time of the window counts. But it pays off for you. A broken gateway you know about before the next check-in can be repaired in peace, or replaced by another way. A fault that only an open window brings to light puts that way out of the count until the window ends."
+q = "Do the tests have to run while no window is open?"
+
+[[extra.article.sections]]
+body = """
+Send a test message, wait, write down that it went through. Then again. That is what Monday, Tuesday and Sunday look like for the observer, and in most weeks nobody thanks it. For Lea answers, the [cycle closes](/grand-finale/en/glossary/#complete), and nobody cares whether the gateway was up all that time.
+
+The dullness gets its value only in hindsight. When Lea does not answer for once, the [plan](/grand-finale/en/glossary/#plan) needs to know how things were at noon on Monday and late on Saturday night. You cannot ask that afterwards. Either somebody wrote it down at the time, or there is a gap, and a gap [does not count as good news](/grand-finale/en/rules/unknown-is-not-silence/). So the observer has to work most carefully on exactly the days when it seems useless.
+
+There is some humility in it too. The watcher does not know whether Lea read the check-in, whether she feels like answering or whether she is all right. A [note on the state of a way](/grand-finale/en/activity/channel-health-recorded/) says only that messages were getting through there. Whoever reads more into it is making things up. The same holds the other way round: a recorded outage does not mean that Lea wanted to answer. It means only that nothing can be told from her silence."""
+id = "article-day"
+title = "The dullest job in the whole plan"
+
+[[extra.article.sections]]
+body = """
+Put it beside the server that sends the check-ins, and it sees whether they leave. Put it in your home, and it sees whether they get to you. Those are two different truths, and they part company just when it matters. In places where somebody [switches off or filters the network](/grand-finale/en/for/conflict-zones/), only the second one is worth anything.
+
+But a watcher at your place has a price. It has to know where you are, and its notes reveal that to everyone who reads the log. When you travel, it also stays at home and reports that all is well in your living room. For most people a test from the same country and the same operator, without an exact address, is a sensible compromise.
+
+Sometimes you do not need it at all. If you mainly want to know when silence should count, start with the [window observer](/grand-finale/en/connectors/detection/check-in-window-observer/), because it sets the rules for which the watcher merely supplies the figures. And an [event webhook](/grand-finale/en/connectors/detection/generic-event-webhook/) is no replacement. That a backup ran at home says nothing whatever about the way to your phone."""
+id = "article-choose"
+title = "Where should the watcher stand?"
+
+[[extra.article.sections]]
+body = """
+The test goes to a test mailbox. That one is empty and new, and nobody sends wedding photos to it. Lea's own mailbox has been full since last week and turns every further message away. The watcher meanwhile reports healthy mail, and it is right: the provider works, just not for Lea.
+
+An unpaid tariff ends in a similar way, or a number blocked after a change of SIM, or a filter that puts check-ins aside. In all these cases the service is fine and the person is cut off. The plan sees a verified way, the silence starts to count, and after the [window](/grand-finale/en/glossary/#window) ends it asks the [friends](/grand-finale/en/glossary/#friend). If Lea does not answer even then, all that stands between a mistake and a handover is [people who really try to get hold of her](/grand-finale/en/people/trusted-friend/).
+
+You can notice it only from your own side. You know when a check-in is due, so if you do not see it that day, do not wait for the next. Look at the space in your mailbox, send yourself a message from elsewhere, and meanwhile answer by another way. No watcher does this for you unless it tests your very own address. And that, in turn, you may not want to give it."""
+id = "article-trouble"
+title = "The test mailbox is fine, yours is full"
+
+[[extra.article.sections]]
+body = """
+Nobody tests real services yet, today's version only simulates reports on their state. But you can make a small counterpart with people. Arrange with somebody abroad and somebody on another operator to send you a text and an e-mail at noon. Write down what came when. You may find that one of the ways is regularly late, or that messages from abroad end up in spam. Repeat it over the holidays, when everybody writes at once, and again from the place where you spend the summer. One test from your desk on a Tuesday says only that on Tuesday, at your desk, all was well.
+
+Then play the [outage in which the SMS gateway goes down after 2 days](/grand-finale/en/simulate/contact-outage/). Do not look only for the gateway. Look at the way about which nobody wrote anything: it has an equal share in the result. The lesson saying that [unknown is a state of its own](/grand-finale/en/academy/silence-and-uncertainty/) sums it up in a few lines.
+
+One more word needs care. The network outage in the story of [recovery after a lost connection](/grand-finale/en/use-cases/recovery-after-lost-connection/) concerns the servers that run the plan, not the ways to you. It is cured differently: there another round helps, whereas here the plan stops and waits for your signature under a new version."""
+id = "article-today"
+title = "Two friends instead of a measuring station"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -178,7 +273,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -258,7 +353,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -296,6 +391,14 @@ title = "SSH access handover"
 use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
+
+[[extra.read_in]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
 
 [[extra.related]]
 description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
@@ -402,21 +505,6 @@ id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
 [extra.task]
 path = "en/connectors/detection/#watch-systems-and-availability"
 title = "Watch systems and availability"
@@ -434,7 +522,7 @@ payload = []
 permissions = ["A test mailbox or number the observer sends tests to (synthetic, not yours).", "The observer's signing key, registered in the plan."]
 pipeline = ["Service provider", "Test message", "Observer signature check", "Window coverage check", "The plan's rule"]
 retention = "The host writes test results, their times and the observer's signature to an append-only log. Test content is synthetic and reveals nothing."
-story = "The mobile network in Lea's city is switched off for two days. Lea never gets the challenge and does not answer. The health observer records that the SMS gateway could not deliver to her, and the window ends as unknown. The plan stops and asks no friends. When the network comes back, Lea answers a new challenge and everything carries on."
+story = "The mobile network in Lea's city is switched off for two days. Lea never gets the challenge and does not answer. The health observer records that the SMS gateway could not deliver to her, and the window ends as unknown. The plan stops and asks no friends. When the network comes back, it does not start again by itself: Lea checks the ways and signs a new version of the plan."
 story_title = "A citywide outage"
 threats = "An attacker who wants to hurry your silence along can block the channel to you alone; tests that take a different path from the challenge would miss that, so a test should follow the challenge's path as closely as possible. A forged health report could turn silence into a miss; that is why the observer signs its reports and the plan accepts registered observers only."
 timing = "Tests run for the whole window at the plan's rhythm. After an outage, delayed reports are processed in the order the host received them."
@@ -448,7 +536,7 @@ id = "q1"
 q = "Isn't the provider's status page enough?"
 
 [[extra.text.faq]]
-a = "The plan stands still until the channel's health is proven or you change the plan. Unknown never turns into a miss by itself."
+a = "The plan stands still until you sign a new version of it, perhaps with other ways. Unknown never turns into a miss by itself."
 id = "q2"
 q = "What if the outage lasts for weeks?"
 

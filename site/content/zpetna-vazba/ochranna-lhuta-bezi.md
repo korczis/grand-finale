@@ -104,6 +104,10 @@ id = "quorum-reached"
 path = "zpetna-vazba/shoda-pratel/"
 title = "Shoda přátel: dost lidí tě nezastihlo, nic víc"
 
+[[extra.read_in]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

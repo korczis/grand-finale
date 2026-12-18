@@ -320,16 +320,16 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 615
+line = 616
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L616"
 
 [extra.enforced.test]
-line = 1756
+line = 1838
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1756"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1838"
 
 [[extra.examples]]
 changes = []
@@ -510,6 +510,30 @@ title = "Why doesn't my commit today count?"
 [[extra.questions]]
 path = "en/faq/#late"
 title = "What if I answer late?"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.read_in]]
+path = "en/connectors/detection/blockchain-signed-message/"
+title = "Checking in with a message signed by your wallet key"
+
+[[extra.read_in]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

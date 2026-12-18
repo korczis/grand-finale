@@ -299,10 +299,10 @@ path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L973"
 
 [extra.enforced.test]
-line = 1113
+line = 1195
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1113"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
 
 [[extra.examples]]
 changes = []
@@ -489,6 +489,22 @@ description = "After the coordinators agree, a hold set in advance runs. Up to a
 id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.read_in]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

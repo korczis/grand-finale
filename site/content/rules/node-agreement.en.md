@@ -373,10 +373,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 1638
+line = 1641
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1638"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1641"
 
 [extra.enforced.test]
 line = 60
@@ -547,6 +547,18 @@ title = "A coordinators' round: each confirms the same state"
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
+
+[[extra.read_in]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.read_in]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+
+[[extra.read_in]]
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

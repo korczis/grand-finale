@@ -157,7 +157,7 @@ id = "rozhodnout-kdy-zasahnout"
 title = "Rozhodnout, kdy zasáhnout"
 
 [[extra.groups.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -587,7 +587,7 @@ href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
 surface = "docs"
 
 [[extra.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"

@@ -254,6 +254,11 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"

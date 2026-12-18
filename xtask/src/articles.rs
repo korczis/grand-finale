@@ -19,6 +19,8 @@ const DIR: &str = "registry/articles";
 const SCHEMA: &str = "grand-finale.article/v1";
 /// Where the browser test reads what every page must show (tests/e2e/articles.spec.mjs).
 pub const CONTRACT: &str = "tests/e2e/articles.contract.json";
+/// Where the shape of every page is stated (scripts/front-matter.mjs holds each page to it).
+const PAGE_SCHEMA: &str = "site/front-matter.schema.json";
 /// The layout every page with an article extends, and the blocks it fills in.
 const LAYOUT: &str = "gf/skeleton.html";
 const BLOCKS: [&str; 3] = ["hero", "body", "links"];
@@ -116,6 +118,8 @@ struct SkeletonFile {
 struct Skeleton {
     id: String,
     pages: Vec<String>,
+    cs: Heading,
+    en: Heading,
     article: (usize, usize),
     page: usize,
     #[serde(default)]
@@ -133,6 +137,13 @@ struct Skeleton {
     person: Option<String>,
     outside: bool,
     section: Vec<Part>,
+}
+
+/// What the text is called on its page.
+#[derive(Deserialize, Clone)]
+#[serde(deny_unknown_fields)]
+struct Heading {
+    title: String,
 }
 
 #[derive(Deserialize, Clone)]
@@ -542,8 +553,9 @@ pub fn place(ctx: &Ctx, pages: &mut [Page]) {
         .iter_mut()
         .filter(|p| !p.extra.contains_key("article"))
     {
-        if let Some(a) = all.of(p) {
-            let value = a.page(&p.lang, &ctx.reg.site.base_url, &all.outside, &at);
+        if let (Some(a), Some((k, _))) = (all.of(p), skeleton(all, p)) {
+            let mut value = a.page(&p.lang, &ctx.reg.site.base_url, &all.outside, &at);
+            value["title"] = json!(pick(&p.lang, &k.cs, &k.en).title);
             p.extra.insert("article".into(), value);
         }
     }
@@ -583,6 +595,8 @@ pub fn judge(ctx: &mut Ctx, pages: &[Page]) {
         }
     }
     problems.extend(laid_out(ctx.root, all, pages));
+    let schema = std::fs::read_to_string(ctx.root.join(PAGE_SCHEMA)).unwrap_or_default();
+    problems.extend(required_by(&schema, all));
     let mut read: BTreeSet<String> = BTreeSet::new();
     for p in pages {
         let Some((k, id)) = skeleton(all, p) else {
@@ -685,6 +699,24 @@ fn own(k: &Skeleton, p: &Page) -> Vec<String> {
         .filter_map(Value::as_str)
         .map(plain)
         .collect()
+}
+
+/// The schema of every page demands an article of exactly the kinds the skeletons name, so a page
+/// written around the generator is refused too.
+fn required_by(schema: &str, all: &Articles) -> Option<String> {
+    let schema: Value = serde_json::from_str(schema).unwrap_or_default();
+    let demanded = schema.pointer("/$defs/extra/if/properties/kind/enum");
+    let demanded: BTreeSet<&str> = demanded
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .collect();
+    let declared = all.skeletons.iter().flat_map(|k| &k.pages);
+    let declared: BTreeSet<&str> = declared.map(String::as_str).collect();
+    (demanded != declared).then(|| {
+        format!("{PAGE_SCHEMA}: demands an article of {demanded:?}, the skeletons of {declared:?}")
+    })
 }
 
 /// Every page with an article is laid out by one template: it extends `LAYOUT`, fills in its
@@ -1148,6 +1180,7 @@ mod tests {
             "no article cites 'unused'",
             "characters, under 90000",
             "no page is a 'poem'",
+            "front-matter.schema.json: demands an article of",
             "'why' of 'hub' asks nothing",
         ] {
             assert!(said.contains(what), "{what}:\n{said}");

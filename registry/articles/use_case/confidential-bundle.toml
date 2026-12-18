@@ -1,0 +1,148 @@
+# A confidential bundle and a stand-down: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zjisti, za jak dlouho by ses bez telefonu dostal ke svému klíči. Ochranná lhůta musí být delší.",
+  "Ulož klíč tak, aby nezmizel spolu s mobilem, a zkus, jestli ho opravdu umíš použít.",
+  "Zapiš si, kdo všechno může číst tvůj e-mail a SMS. Všichni ti lidé mohou cyklus zastavit.",
+  "Nauč se jednu větu pro přátele: jsem zpátky, plán jsem zastavil, nikoho už nehledejte.",
+  "Po každém odvolání se vrať k plánu a zeptej se, jestli příště nemá skončit jinak.",
+]
+en.checklist = [
+  "Find out how long it would take you to get to your key without your phone. The hold must be longer.",
+  "Keep the key where it will not vanish together with your mobile, and test that you can really use it.",
+  "Write down everyone who can read your e-mail and SMS. All of them can stop the cycle.",
+  "Learn one sentence for your friends: I am back, I have stopped the plan, stop looking.",
+  "After every stand-down go back to the plan and ask whether it should end differently next time.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Splněné podmínky nejsou rozkaz"
+en.title = "Conditions met are not an order"
+cs.body = """
+Ticho bylo ověřené. Přátelé podepsali. Servery se shodly. Proč má jeden Petřin podpis smést ze stolu práci tolika lidí, kteří neudělali nic špatně?
+
+Protože žádná z těch podmínek neříkala „předej to“. Všechny dohromady říkaly jen: zdá se, že se jí teď nikdo nedovolá. Bylo to rozhodnutí v zastoupení. Jakmile je Petra zpátky a může rozhodnout sama, není koho zastupovat. Odvolání tedy nikoho nepřehlasovalo. Vzalo otázku zpátky k tomu, komu patří.
+
+Proto je nejdůležitějším místem běhu těch 11 hodin, než odvolání přišlo. Zvenku se v nich nedělo nic. Uvnitř to byla jediná doba, kdy bylo všechno připravené, a přesto šlo všechno zastavit. Pravidlo o [lhůtě a odvolání](rule:hold-and-stand-down) jde ještě dál: kdyby Petřin podpis přišel přesně v okamžik, kdy lhůta končí, vyhrál by také.
+"""
+en.body = """
+The silence was verified. The friends had signed. The nodes agreed. Why should one signature of Petra's sweep away the work of so many who did nothing wrong?
+
+Because none of those conditions said "hand it over". All of them together said only this: it seems that nobody can get through to her right now. It was a decision made on her behalf. Once Petra is back and can decide for herself, there is nobody to stand in for. So the stand-down did not outvote anyone. It took the question back to the person it belongs to.
+
+That is why the part of the run that matters most is the 11 hours before the stand-down came. From outside, nothing happened in them. Inside, it was the only time when everything was ready and everything could still be stopped. The rule about [the hold and the stand-down](rule:hold-and-stand-down) goes further still: had Petra's signature come at the exact moment the hold ended, it would have won as well.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Zastavit má být levné, spustit drahé"
+en.title = "Stopping should be cheap, starting costly"
+cs.body = """
+Sečti, co bylo potřeba na každou stranu. K předání vedlo 7 dní doloženého ticha, podpisy dvou ze tří přátel, souhlas dvou ze tří serverů a pak ještě čekání. K zastavení jeden podpis. Plán se neptal proč, nevyžádal si svědky a nečekal, jestli si to Petra nerozmyslí. Zbytečné zastavení totiž stojí jeden cyklus, kdežto zbytečné předání už nikdo nevrátí.
+
+Ani o nemocnici plán nic nevěděl. Zapsal si ticho, doklad o cestách a dva podpisy, žádné vysvětlení. Proto po Petře nechtěl ani omluvenku. Kdyby se na důvod ptal, musel by umět posoudit, který je dost dobrý, a to by byla moc, kterou mu nikdo dát nechce.
+
+Že lhůta začala až po [shodě serverů](rule:node-agreement), má také důvod. Díky tomu má jediný, jasný začátek. Kdyby ji každý server počítal podle sebe, hádali by se na konci o to, jestli Petra ještě stihla svých 24 hodin ochranné lhůty.
+
+Levné zastavení ale neznamená, že zastaví kdokoli. Cizím klíčem podepsané odvolání plán odmítne a předání běží dál, jako by nepřišlo. Přísnost je tu na místě: jinak by stačilo plán zahltit podvrhy a nikdy by nedošel ke konci. O takových pokusech je scénář [podvržených odpovědí](use_case:forged-replies).
+"""
+en.body = """
+Add up what each side needed. A handover took 7 days of proven silence, the signatures of two of the three friends, the consent of two of the three nodes, and then more waiting. Stopping took one signature. The plan did not ask why, called for no witnesses and did not wait to see whether Petra would change her mind. A needless stop costs one cycle, whereas a needless handover can never be taken back.
+
+Nor did the plan know anything about the hospital. It had written down silence, proof about the ways and two signatures, but no explanation. That is why it asked Petra for no excuse either. If it wanted a reason, it would have to judge which one is good enough, and that is a power nobody wants to give it.
+
+There is a reason, too, why the hold began only after [the nodes agreed](rule:node-agreement). It gives the hold one clear beginning. If every node counted it in its own way, they would end up arguing whether Petra was still inside her 24-hour hold.
+
+Cheap stopping does not mean that anybody can do it. A stand-down signed with someone else's key is refused, and the handover runs on as if nothing had come. Being strict makes sense here: otherwise it would be enough to flood the plan with forgeries and it would never finish. The scenario of [forged replies](use_case:forged-replies) is about such attempts.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Kdo si všiml, že je Petra zpátky"
+en.title = "Who noticed that Petra was back"
+cs.body = """
+Ana a Ben ne. Podepsali, že ji nezastihli, a v tomhle běhu jim pak už nikdo nic nenapsal. Petra je klidně zpátky doma a oni si dál dělají starosti. Plán za ni tenhle telefonát neudělá, a přitom je to první, co by po odvolání měla vyřídit.
+
+Všiml si naopak ten, na koho se snadno zapomene: člověk, na jehož počítači plán běží. [Provozovatel](guide:operator) vidí v záznamu čas každého podpisu. Odvolání mu neřekne, kde Petra byla, ale řekne, že od určité hodiny zase jedná. Kdo připravuje důvěrný materiál, měl by vědět, že i slovo „stop“ zanechá stopu, a vybrat si provozovatele podle toho.
+
+Petra sama v záznamu uvidí, kdo podepsal, že ji nezastihl, a kdy se servery shodly. To se hodí k jiné úvaze, než je výčitka: kolik času jí na konci opravdu zbývalo a jestli by ho příště nechtěla víc.
+
+Jedna věc jí ale chyběla. Že ochranná lhůta začala, jí v tomhle běhu nikdo neoznámil. Na odvolání přišla jen proto, že se sama podívala. Kdo se vrací po delší době mimo, ať tedy nezačíná nepřečtenou poštou. První pohled patří plánu, protože jen ten se v tu chvíli nedá odložit na zítra.
+"""
+en.body = """
+Not Ana and Ben. They had signed that they could not reach her, and in this run nobody wrote to them again. Petra may well be back at home while they go on worrying. The plan will not make that phone call for her, and yet it is the first thing to do after a stand-down.
+
+The one who did notice is somebody easily forgotten: the person on whose computer the plan runs. The [operator](guide:operator) sees the time of every signature in the record. The stand-down does not say where Petra was, but it does say that from a certain hour she is acting again. Anyone preparing confidential material should know that even the word "stop" leaves a trace, and choose the operator with that in mind.
+
+Petra herself will see in the record who signed that they could not reach her, and when the nodes agreed. That is useful for something other than blame: how much time she really had left at the end, and whether she would like more of it next time.
+
+One thing was missing, though. In this run nobody told her that the hold had begun. She could stand the cycle down only because she looked for herself. So anybody who returns after a long time away should not start with unread mail. The first look belongs to the plan, because at that moment it is the only thing that cannot wait until tomorrow.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "O hodinu později už by to byl jen zápis"
+en.title = "An hour later it would only have been a note"
+cs.body = """
+Změň jediné číslo: čas. Petra se ke klíči nedostane v půlce lhůty, ale krátce po jejím konci. Podpis je stejný, důvod stejný, klíč také. Plán ho přijme, zapíše ho jako pozdní a předání nechá být. Kdo chce vidět běh, ve kterém nikdo nezasáhl až do konce, najde ho u [Jany a rodinného archivu](use_case:archive-handover).
+
+Splést se dá i na druhou stranu. Odvolání podepsané ještě před začátkem cyklu nic nezastaví, protože cyklus, o kterém mluví, neexistuje. Na to narazila [Klára před cestou do hor](use_case:planned-absence), která pak musela totéž udělat znovu.
+
+Klíč přitom není jediná možnost. Na výzvu tohoto cyklu šlo i v ochranné lhůtě odpovědět, třeba kódem z e-mailu, a [opožděná odpověď](use_case:late-reply) by všechno zastavila úplně stejně. Pro člověka bez vlastního telefonu je to často schůdnější cesta. Jen počítej s tím, že kdo čte Petřinu poštu, může tím kódem předání zastavit za ni.
+
+A co když Petru v nemocnici najde Ana? Dokud běžely 3 dny pro přátele, stačil by její podpis „zastihla jsem ji“. Jakmile skončily, Ana už zastavit nic nemůže, i kdyby u postele seděla celé odpoledne. Jediné, čím pomůže, je přinést Petře klíč nebo jí půjčit počítač, aby se dostala ke své poště.
+"""
+en.body = """
+Change a single number: the time. Petra gets to her key not halfway through the hold but shortly after it has ended. The signature is the same, so is the reason, so is the key. The plan accepts it, writes it down as late and leaves the handover as it is. If you want to see a run in which nobody stepped in until the end, look at [Jana and the family archive](use_case:archive-handover).
+
+You can also miss on the other side. A stand-down signed before its cycle begins stops nothing, because the cycle it speaks of does not exist yet. [Klára, before she left for the mountains](use_case:planned-absence), was caught out by that and had to do the same thing again.
+
+The key is not the only option, though. Even during the hold it was possible to answer this cycle's check-in, for instance with the code from an e-mail, and a [late reply](use_case:late-reply) would have stopped everything in just the same way. For someone without their own phone that is often the easier road. Just bear in mind that whoever reads Petra's mail can use the code to stop the handover in her place.
+
+And what if Ana finds Petra in the hospital? While the 3 days for friends were running, her signature saying "I reached her" would have been enough. Once they were over, Ana can stop nothing, even if she sits at the bedside all afternoon. The only way she can help is to bring Petra her key, or to lend her a computer so that she can get to her mail.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Odvolání nic neopravilo"
+en.title = "The stand-down did not fix anything"
+cs.body = """
+Petra zastavila jeden cyklus, ne svůj plán. Ten dál jmenuje stejného editora a právníka a příští výzva odejde v běžném termínu. Podpisy od Any a Bena do něj nepřejdou, počítá se zase od nuly. Pokud si v nemocnici uvědomila, že balík dostat nemají, musí udělat druhý krok: změnit příjemce a [podepsat novou verzi plánu](rule:authorized-revision). V tomhle pořadí. Nejdřív zastavit, co běží, potom v klidu přepisovat.
+
+Pak přijde na řadu délka lhůty. Neměř ji důvěrou v přátele, ale cestou ke klíči. Nemocnice, cizí město, ztracená taška: za jak dlouho bys podepsal? Den je málo pro toho, kdo má klíč jen doma v šuplíku a často cestuje. Delší lhůta přitom nic nekazí, dokud obsah balíku nespěchá. Jen o ni později dostane editor to, co stejně nečekal.
+
+A pozor na slovo „důvěrný“. [Šifrovaný balík](feature:encrypted-bundle) zatím není hotový a [zvláštní podmínky pro editora a pro právníka](feature:separate-effect-conditions) také ne. Běh, který sis tu [můžeš projít krok za krokem](simulation:confidential-bundle), pracuje s vymyšleným dokumentem a jen simuluje. Nacvičíš si v něm pohyb, který se hodí umět zpaměti: najít klíč a zastavit to. Jak a kdy to jde, shrnuje návod [jak cyklus odvolat](guide:stand-down).
+"""
+en.body = """
+Petra stopped one cycle, not her plan. It still names the same editor and the same lawyer, and the next check-in goes out at its usual time. Ana's and Ben's signatures do not carry over; counting starts from nothing again. If she realised in hospital that they should not have the bundle, she needs a second step: change the recipients and [sign a new version of the plan](rule:authorized-revision). In that order. First stop what is running, then rewrite in peace.
+
+Next comes the length of the hold. Do not measure it by your trust in friends, but by the road to your key. A hospital, a strange town, a lost bag: how soon could you sign? A day is too little for somebody who keeps the key only in a drawer at home and travels a lot. A longer hold does no harm as long as the contents of the bundle are not urgent. The editor simply gets that much later something they were not expecting anyway.
+
+And be careful with the word "confidential". The [encrypted bundle](feature:encrypted-bundle) is not finished, nor are [separate conditions for the editor and the lawyer](feature:separate-effect-conditions). The run that you [can go through step by step](simulation:confidential-bundle) works with a made-up document and only simulates. In it you can practise a move that is worth knowing by heart: find the key and stop it. How and when that is possible is summed up in the guide to [standing a cycle down](guide:stand-down).
+"""
+
+[[question]]
+cs.q = "Dá se odvolání vzít zpátky?"
+en.q = "Can a stand-down be taken back?"
+cs.a = "Ne, cyklus je zavřený a znovu se neotevře. Ve skutečnosti to ale nevadí. Když se Petra rozhodne, že editor materiál přece jen dostat má, nepotřebuje k tomu plán. Je zpátky a může mu ho předat sama, třeba i s vysvětlením."
+en.a = "No, the cycle is closed and does not open again. In practice that does no harm. If Petra decides that the editor should have the material after all, she does not need a plan for it. She is back and can hand it over herself, and explain it too."
+
+[[question]]
+cs.q = "Rozhoduje čas, kdy Petra podepsala, nebo kdy podpis přišel?"
+en.q = "What counts, the time Petra signed or the time the signature came in?"
+cs.a = "Kdy přišel. Datum, které si odesílatel napíše sám, plán nebere v úvahu, jinak by si každý mohl podepsat včerejšek. Podepsat těsně před koncem na slabém signálu je proto hazard. Kdy všude se dá ještě zasáhnout, shrnuje téma [kdy jde vše zastavit](topic:stopping)."
+en.a = "The time it came in. The plan pays no attention to a date that senders write themselves, or else anyone could sign for yesterday. Signing just before the end on a weak signal is therefore a gamble. All the moments when you still have a say are covered by the topic of [when you can stop it](topic:stopping)."
+
+[[question]]
+cs.q = "Musela Petra čekat až na ochrannou lhůtu?"
+en.q = "Did Petra have to wait for the hold?"
+cs.a = "Vůbec ne. Odvolat mohla kdykoli od začátku cyklu. Kdyby to stihla ještě ve svém okně, plán by se přátel ani nezeptal a nikdo by si nedělal starosti. Lhůta na konci je poslední příležitost, ne ta nejlepší."
+en.a = "Not at all. She could have stood it down at any time since the cycle began. Had she managed it within her own window, the plan would not even have asked the friends, and nobody would have worried. The hold at the end is the last chance, not the best one."
+
+[[question]]
+cs.q = "K čemu je lhůta, když editorovi i právníkovi věřím?"
+en.q = "What is the hold for, if I trust both the editor and the lawyer?"
+cs.a = "Lhůta není namířená proti nim. Chrání tě před vlastním plánem, který vznikl v jiné situaci a neví, co se od té doby změnilo. I nejpoctivější editor začne pracovat s tím, co dostal, a ty bys ho pak musel prosit, ať to nechá být."
+en.a = "The hold is not aimed at them. It protects you from your own plan, which was made in other circumstances and does not know what has changed since. Even the most honest editor starts working with what they were given, and you would then have to beg them to leave it alone."

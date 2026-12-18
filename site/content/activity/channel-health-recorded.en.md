@@ -111,6 +111,22 @@ title = "Activity is recorded but confirms nothing"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
+[[extra.read_in]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
+
+[[extra.read_in]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

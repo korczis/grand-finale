@@ -43,6 +43,93 @@ label = "plánovaný"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
+[extra.article]
+characters = 4506
+checklist = ["Připrav si skutečné obálky, na každou napiš jméno a jednu větu, co je uvnitř.", "Přečti každou část sám a zeptej se, jestli dává smysl bez těch ostatních.", "Hledej odkazy mezi částmi: kdo má heslo k disku, který leží u někoho jiného?", "Představ si všechny příjemce u jednoho stolu. Co by je zaskočilo?", "Co nemusí čekat, předej hned a z balíčku to vyřaď."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.article.links]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.article.links]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.questions]]
+a = "Plán ho nepřemluví a nenajde za něj náhradu. Proto se ptej předem a ke každé části si napiš, kdo je druhý v pořadí. U citlivých věcí je lepší odpověď „nikdo, ať to zůstane zavřené“ než náhradník z rozpaků."
+q = "Co když jeden příjemce svou část odmítne?"
+
+[[extra.article.questions]]
+a = "Na co nejmíň. Každá další část je další člověk, jehož klíč musíš ověřit, další text, který zestárne, a další místo, kde se může něco ztratit. Když dvě obálky vypadají skoro stejně, spoj je a vyber jednoho příjemce."
+q = "Na kolik částí se vyplatí balíček dělit?"
+
+[[extra.article.sections]]
+body = """
+Rozdělit věci mezi lidi zní jako práce na chvilku. Zkus to v neděli s opravdovými obálkami. Dcera, společník, právnička. Fotky dceři, jasně. Smlouva o pronájmu dílny společníkovi. Jenže dílna je napsaná na tebe a na sestru, a ta žádnou obálku nemá. Půjčka od strýce? Tu by měla znát právnička, ale dcera si s ním píše a právnička ne.
+
+Nejde o pořádek, jde o vztahy. Balíček pro více lidí je vlastně několik rozhovorů, které jednou proběhnou bez tebe. Každá obálka musí obstát sama, protože její čtenář nemusí mít koho se zeptat.
+
+Pak přijdou další týdny a obálky stárnou různě rychle. Vzpomínky v dopise dceři platí i za mnoho let, rady v něm ne. Pokyny k firmě jsou po změně účetního na nic. Nekontroluj je proto všechny stejně často. Tu, která mluví o penězích nebo o provozu, otevři po každé větší změně. A kdykoli se změní příjemce, potřebuje [plán nový podpis](/grand-finale/akce/upravit-plan/), i když ses ostatních částí ani nedotkl."""
+id = "article-day"
+title = "Tři obálky na kuchyňském stole"
+
+[[extra.article.sections]]
+body = """
+Počítej s tím, že si to řeknou. Šifrování zabrání tomu, aby si Lea otevřela cizí část. Nezabrání větě „a co jsi dostal ty?“ u nedělního oběda. Když si představíš všechny příjemce u jednoho stolu a nic tě nezamrazí, je balíček správná volba. Když ano, nepomůže lepší zámek, ale věta navíc v každé obálce, nebo rozhovor ještě dnes.
+
+Pro jednoho člověka balíček nepotřebuješ. Když má vše převzít nástupce, sedne líp [balíček pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/), kde hesla i návod zůstanou pohromadě. Dopisy, které nemají s ničím jiným spojitost, nech jako [samostatné osobní dopisy](/grand-finale/konektory/predani/osobni-dopisy/).
+
+A teď to, co dnešní verze neumí. Jeden [účinek](/grand-finale/slovnik/#action) předává jeden dokument. Když v [plánu](/grand-finale/slovnik/#plan) uvedeš dva příjemce, jako je redaktor a právník u [Petřina důvěrného balíku](/grand-finale/scenare/predani-duverneho-balicku/), dostanou v simulaci oba totéž. Návrh počítá s tím, že celý balíček dostanou všichni a každý otevře jen svou část, jenže šifrování ještě hotové není. Různé části by proto dnes znamenaly několik plánů, každý se svými výzvami a přáteli. To je cena, kterou si rozmysli dřív, než začneš krájet."""
+id = "article-choose"
+title = "Co se stane, až si to řeknou?"
+
+[[extra.article.sections]]
+body = """
+Tomáš uložil fotky na disk a zamkl ho heslem. Disk patří k Leině části. Heslo si poznamenal mezi ostatní hesla, a ta jsou v Ondrově části, protože se týkají firmy. Každá obálka je v pořádku a zašifrovaná pro správného člověka. Lea má přesto v ruce krabičku, která nejde otevřít, a Ondra řádek, u kterého neví, k čemu je.
+
+Jestli spolu ti dva vycházejí, vyřeší to telefonát. Jestli ne, stala se z fotek záminka ke sporu. A jakmile je balíček předaný, autor už nic nedoplní. Plán v tu chvíli končí a pozdní [odvolání](/grand-finale/slovnik/#stand-down) [nic nevezme zpět](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+
+Takovou vazbu uvidíš jen tak, že každou část dáš přečíst někomu, kdo ty ostatní nezná. Popros ho, ať ti řekne, co by s ní udělal. Kde se zeptá „a kde je heslo?“, máš nález. Stejným způsobem objevíš i člověka, na kterého jsi zapomněl. Syn, který nedostane nic, si z toho něco vyvodí, i když to byla jen nepozornost. Dát mu obálku s jedinou větou je lepší než ho nechat hádat."""
+id = "article-trouble"
+title = "Zámek dostala dcera, klíč společník"
+
+[[extra.article.sections]]
+body = """
+Skutečné šifrované části dnes neodejdou nikam, všechno se jen simuluje. Nic opravdového tedy do plánu nedávej. Papírové obálky ale poslouží i tak. Projdi je ještě jednou a z každé vyndej to, co můžeš předat tento měsíc. Album dceři, kopii nájemní smlouvy sestře, číslo na účetní společníkovi. Zbude málo, a s tím málem se pracuje mnohem líp.
+
+K tomu, co zůstane, připiš první větu, kterou si dotyčný přečte. Nemá začínat heslem ani číslem účtu. Stačí: „Tohle je pro tebe, nespěchá to, a kdybys něčemu nerozuměl, zavolej Evě.“
+
+Pak si přehraj [cestu Janina archivu k bratrovi](/grand-finale/simulace/predani-digitalniho-archivu/). Všimni si dcery, která v plánu má dopis, a přesto nedostane nic. Přesně tak dopadne část, kterou jen napíšeš na seznam a nespojíš s žádným krokem. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou teprve návrh. Než začneš vybírat lidi, přečti si s nimi, co obnáší být [příjemcem](/grand-finale/lide/prijemce/). Někdo z nich možná řekne, že svou část nechce, a to je lepší vědět dnes."""
+id = "article-today"
+title = "Zmenši balíček, než ho zabalíš"
+
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
@@ -170,6 +257,14 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
 [[extra.related]]
 description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
 family = "release"
@@ -211,7 +306,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -235,23 +330,23 @@ kind = "typ účinku"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#soukrome-dorucit-obsah"
 title = "Soukromě doručit obsah"
 
 [extra.text]
-configure = ["Rozmysli, kdo má dostat co, a ke každé části urči příjemce.", "Ověř s každým příjemcem jeho veřejný klíč.", "Zašifruj každou část zvlášť na svém zařízení a do plánu ulož jen výsledky.", "Citlivější části dej pod přísnější pravidlo a vyzkoušej si v simulaci celou cestu."]
+configure = ["Rozmysli, kdo má dostat co, a ke každé části urči příjemce.", "Ověř s každým příjemcem jeho veřejný klíč.", "Zašifruj každou část zvlášť na svém zařízení a do plánu ulož jen výsledky.", "Citlivější části dej do vlastního plánu s přísnějším pravidlem a vyzkoušej si v simulaci celou cestu."]
 demo = "Simulace předání archivu ukáže celou cestu: ticho, potvrzení přátel, shodu koordinátorů, ochrannou lhůtu a (simulované) doručení syntetických dokumentů jmenovaným příjemcům."
-failure = "Bez dostatečných důkazů nebo shody koordinátorů se nic nedoručí. Když jedna část nedorazí, zkusí se znovu jen ona; deník zapíše každé doručení jednou, takže nikdo nedostane svou část dvakrát."
+failure = "Bez dostatečných důkazů nebo shody koordinátorů se nic nedoručí. Selhané doručení dnešní verze neopakuje, proto kontakty příjemců občas ověř."
 inputs = ["šifrované části, každá pro svého příjemce", "rozhodnutí plánu"]
 interacts = "Sdružuje osobní dopisy, šifrované archivy a balíček pro obnovu pod jedno rozhodnutí s odděleným doručením. Zveřejnění k němu nepatří; to má vlastní, nezávislé podmínky."
 name = "Balíček pro více příjemců"
@@ -261,13 +356,13 @@ payload = ["Oddělené šifrované části: dopisy, dokumenty, pokyny k provozu 
 permissions = ["Veřejný klíč každého příjemce, ověřený osobně.", "Tvé zařízení, na kterém části sestavíš a zašifruješ.", "Hostitel plánu drží jen šifrované části a jejich otisky."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Doručení po částech", "Záznam výsledku"]
 retention = "Deník zapíše otisk každé části, jejího příjemce a čas doručení. Obsah částí hostitel nikdy nevidí."
-story = "Tomáš chce, aby po něm dcera Lea dostala dopisy a fotky, společník Ondra pokyny k firmě a právnička Eva dokumenty. Do plánu proto připraví tři části, každou zašifrovanou jen pro jednoho z nich. Když se po pádu v horách měsíc neozve a přátelé i koordinátoři se shodnou, každý po ochranné lhůtě dostane svou část. Ondra nečte dopisy pro Leu a Lea nevidí firemní pokyny."
+story = "Tomáš chce, aby po něm dcera Lea dostala dopisy a fotky, společník Ondra pokyny k firmě a právnička Eva dokumenty. Do plánu proto připraví tři části, každou zašifrovanou jen pro jednoho z nich. Když se po pádu v horách měsíc neozve a přátelé i koordinátoři se shodnou, každý po ochranné lhůtě dostane balíček a otevře v něm svou část. Ondra nečte dopisy pro Leu a Lea nevidí firemní pokyny."
 story_title = "Každému jeho obálku"
 threats = "Doručená část se nedá vzít zpět: co příjemce přečetl, ví. Proto se každá část šifruje jen pro svého příjemce a nikdo, ani provozovatel plánu, nevidí cizí část. Únik jednoho příjemcova klíče otevře jen jeho část. Pokud balíček obsahuje přístupové údaje, po předání se mění. Na webovou stránku nic z balíčku nepatří."
 timing = "Každý příjemce dostane svou šifrovanou část a otevře ji svým klíčem. O ostatních částech ví jen to, co jsi mu sám napsal; pokud jeho část obsahovala přístupy, změní je."
-valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Části s citlivějším obsahem můžeš dát pod přísnější vlastní pravidlo."
+valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Pravidlo platí pro všechny části stejně; citlivější obsah patří do vlastního plánu."
 visibility_note = "Každý příjemce vidí jen svou část. Nic se nezveřejňuje a veřejný web ani ukázka žádnou část nedrží."
-what = "Pokyny pro různé lidi se často liší a nemají se míchat. Balíček pro více příjemců rozdělí, co kdo dostane, a každou část zašifruje na tvém zařízení zvlášť pro jejího příjemce. Plán rozhodne jednou, ale každý uvidí jen svou část; nikdo nečte cizí."
+what = "Pokyny pro různé lidi se často liší a nemají se míchat. Balíček pro více příjemců rozdělí, co kdo dostane, a každou část zašifruje na tvém zařízení zvlášť pro jejího příjemce. Plán rozhodne jednou a celý balíček dostanou všichni příjemci, každý v něm ale otevře jen svou část."
 who = "Několik jmenovaných lidí, každý s vlastním klíčem: rodina, společník, právník, editor. Každý dostane jen to, co je určené jemu."
 
 [[extra.text.faq]]

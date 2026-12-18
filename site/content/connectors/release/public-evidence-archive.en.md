@@ -38,6 +38,93 @@ view = "reference"
 visibility = "public"
 visibility_label = "public"
 
+[extra.article]
+characters = 4898
+checklist = ["Next to each file write how many people had access to it. Where there are only a few, stop.", "Try to copy the text out of a blacked-out document. If you can, the names are still in it.", "Remove everything that only adds colour and proves nothing.", "Leave the originals with your lawyer and put only copies in the selection.", "Ask your lawyer what happens to you and to others if nothing is made public."]
+minutes = 5
+outside = ["https://oznamovatel.justice.cz/", "https://www.transparency.cz/"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/features/encrypted-bundle/"
+title = "Encrypted bundle handover"
+
+[[extra.article.links]]
+path = "en/simulate/no-node-agreement/"
+title = "Simulation: Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.article.links]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.article.links]]
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
+[[extra.article.questions]]
+a = "Yes, but not on the desktop of your computer at home. The fingerprint of the blacked-out copy does not match the original, so a court or an authority will need both. Leave the original with your lawyer and write down together what is covered and why."
+q = "Should I keep the originals once the names are blacked out?"
+
+[[extra.article.questions]]
+a = "Do not settle it with a plan. Tell your lawyer at once, consider the police too, and confirm to nobody how many copies you have or where. A plan can be blocked, and it does not shield you from threats. The page on [the adversary's part](/grand-finale/en/people/adversary/) admits it openly."
+q = "What if someone threatens me so that the archive never comes out?"
+
+[[extra.article.sections]]
+body = """
+Ondra has a folder with copies of invoices, and it is tempting to put up the whole of it and let everyone form their own opinion. It looks honest. But a stranger will not find the story in a heap of files. What they will easily find there is the clerk who only copied out the figures.
+
+Try it the other way round. Put a single sheet on the table and say aloud what it proves. Add another only if the sentence does not stand without it. You usually end up with a thin bundle in which you can answer for every name. The rest need not disappear. It just has no business on the internet.
+
+A thin bundle changes the talk with Lea, the lawyer, too. She can say: the authority wants this sheet, a court that one, and this one tells the public nothing. Perhaps it will turn out that putting things right takes no publication at all. For the people whose names are in the invoices that is the gentlest way, so it should come first. How such a [private handover of documents](/grand-finale/en/connectors/release/private-document-handover/) is meant to work is described separately."""
+id = "article-day"
+title = "One sheet first, then perhaps a second"
+
+[[extra.article.sections]]
+body = """
+That is a question for Lea, and nearly everything depends on it. If it does, [a short statement](/grand-finale/en/connectors/release/public-document-release/) is enough, with a sentence saying that the papers are with a lawyer. The public knows enough, an investigator knows where to ask, and no colleague has to look for their own name in a search engine.
+
+Besides, with subsidy money it is somebody's official duty to decide, and the papers belong to them first. In Czechia reports are taken by [the Ministry of Justice on its site for whistleblowers](https://oznamovatel.justice.cz/). If you are weighing where to turn, you can also start with [Transparency International](https://www.transparency.cz/). It will take time and nobody can promise you a result, but you expose no one to a crowd.
+
+A public archive has its turn only when the authority and the newsrooms stay silent or are part of the trouble themselves. And even then, only if each file can stand alone. Both sides will read it. Whoever wants to bring your case down will begin with the weakest sheet, not with the strongest."""
+id = "article-choose"
+title = "Does the case stand without public files?"
+
+[[extra.article.sections]]
+body = """
+Two names are blacked out and the archive looks clean. What remains is something that stands on no page. The accounts office handled the invoice, the management the contract, and only a few people the bank statement. Who saw all three? The company need not read a line. It compares the access lists and is left with a name or two. Ondra may have reckoned with that. The colleague at the next desk, who had the same rights and knows nothing, has not.
+
+So judge the whole, not just the single sheets: who could have had this very collection? Sometimes leaving out one file is enough. If even that does not help, the archive should not come out.
+
+The blacking out is treacherous as well. In many files a rectangle drawn over a name merely covers it, and the text underneath can still be copied. The fingerprints confirm such a mistake faithfully: everyone is certain to have the version in which the name remained. And [a stand-down that comes after the effect](/grand-finale/en/rules/hold-and-stand-down/) no longer helps anybody."""
+id = "article-trouble"
+title = "A list of files is a list of suspects"
+
+[[extra.article.sections]]
+body = """
+The public archive is only a proposal. The simulation does not know it, a lawyer's signature as the last condition does not exist, and [handing over an encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is still waiting to be built. So put no real evidence here. What you can play is what follows when [the nodes do not agree](/grand-finale/en/simulate/no-node-agreement/): the silence holds, the [friends](/grand-finale/en/glossary/#friend) have signed, and still nothing leaves. Notice the other side of it too. If somebody's fate hung on those papers, a stopped [plan](/grand-finale/en/glossary/#plan) would not save them. So you also need a way to them that leads through a person.
+
+Cleaning files can be practised without risk. Take an old electricity bill, black out the address and send it to a friend with the task of finding it. Let them try copying, the file's properties and older versions. You will both know more than any manual would tell you.
+
+Then take the real folder to a lawyer in person. Be clear as well about [who could read the content along the way](/grand-finale/en/people/operator/), and compare your situation with [Petra's confidential bundle](/grand-finale/en/for/whistleblowers/). Hers had named recipients, and the public was not among them."""
+id = "article-today"
+title = "Practise on an old electricity bill"
+
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
@@ -233,21 +320,21 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#publish-prepared-content"
 title = "Publish prepared content"
 
 [extra.text]
-configure = ["Keep only what the matter needs, and compute a fingerprint for every file.", "Strip metadata, blur faces and remove names and details that would identify sources.", "Set up a private handover to a lawyer or a newsroom first.", "Require an independent confirmation from the recipient of the private copy before publication.", "Check in the simulation that nothing happens without coordinator agreement."]
+configure = ["Keep only what the matter needs, and compute a fingerprint for every file.", "Strip metadata, blur faces and remove names and details that would identify sources.", "Put the handover to a lawyer or a newsroom in a plan of its own with a shorter window; one cycle carries out a single effect today.", "Require an independent confirmation from the recipient of the private copy before publication.", "Check in the simulation that nothing happens without coordinator agreement."]
 demo = "The simulation in which the coordinators do not agree shows the rule that matters most here: without agreement nothing is published. The simulator does not model the archive publication itself yet."
 failure = "When the archive refuses the files or is down, the evidence stays unpublished and the plan records why. When it stops answering during the upload, part of the evidence may already be public, and the plan records that it does not know the result. When the content does not match the fingerprints in the plan, or the independent confirmation is missing, the effect does not start."
 inputs = ["an authorized plan with a rule for this effect", "the cleaned archive with the files' fingerprints", "an independent confirmation from the private copy's recipient"]
@@ -259,9 +346,9 @@ payload = ["cleaned documents, photos and recordings", "a list of fingerprints f
 permissions = ["Access to the publishing place allowed to upload this archive only.", "The credential is encrypted for the plan's host and never sits on a public page.", "The archive waits encrypted, and its key can be split among several independent people."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Independent confirmation", "Archive publication", "Outcome record"]
 retention = "The append-only effect log records the files' fingerprints, where the archive appeared, the time, the evidence, the independent confirmation and the publishing place's answer. Each effect is recorded once."
-story = "Ondra worked in a company's accounts office and kept copies of invoices showing where subsidy money went. He sets the plan so that his lawyer Lea receives the archive privately first, and it goes public only with her signed agreement. Reading it, Lea finds the names of two colleagues in one spreadsheet who had nothing to do with any of it. Ondra blacks them out, recomputes the fingerprints and records only that version in the plan."
+story = "Ondra worked in a company's accounts office and kept copies of invoices showing where subsidy money went. He wants his lawyer Lea to go through it first and nothing to come out without her signed agreement; such an agreement exists only as a design so far, so he hands her the archive himself. Reading it, Lea finds the names of two colleagues in one spreadsheet who had nothing to do with any of it. Ondra blacks them out, recomputes the fingerprints and records only that version in the plan."
 story_title = "Evidence the lawyer sees first"
-threats = "Publishing is irreversible: the archive gets downloaded and mirrored, and deleting it later does not recall the copies. The gravest risk is endangering sources and third parties: names, faces, voices, number plates, file metadata, locations in photos, and unique details only a few people know. Someone may force you to publish early, or threaten you or your sources so it never comes out; independent conditions and a signed stand-down during the hold guard against the first, keys split among several independent people against the second. Fingerprints protect against forgery, not against what the files contain."
+threats = "Publishing is irreversible: the archive gets downloaded and mirrored, and deleting it later does not recall the copies. The gravest risk is endangering sources and third parties: names, faces, voices, number plates, file metadata, locations in photos, and unique details only a few people know. Someone may force you to publish early, or threaten you or your sources so it never comes out; independent conditions and a signed stand-down during the hold guard against the first; against the second, keys split among several independent people would help, and that is only a design so far. Fingerprints protect against forgery, not against what the files contain."
 timing = "The archive is public as soon as it is uploaded, and its copies start to spread. The plan does nothing more."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators, an elapsed hold, and on top an independent confirmation from someone who received the archive privately. When the coordinators do not agree, nothing happens."
 visibility_note = "Public to anyone. Downloaded and mirrored copies remain for good, and a deletion does not recall them."

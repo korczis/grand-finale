@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "en/topics/rehearsal/"
 alt_lang = "en"
-count = 9
+count = 10
 graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "rehearsal"
 kind = "topic"
@@ -233,6 +233,15 @@ title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 description = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.groups]]
+at = "scenare/"
+title = "Scénáře"
+
+[[extra.groups.items]]
+description = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups]]
 at = "funkce/"

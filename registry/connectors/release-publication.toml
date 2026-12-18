@@ -50,7 +50,7 @@ pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola
 payload = ["připravená stránka nebo malý web", "texty, fotky a odkazy, které jsi schválil"]
 visibility_note = "Veřejné pro kohokoli. Pozdější smazání nevrátí kopie ve vyhledávačích, archivech a u čtenářů."
 story_title = "Stránka pro ty, kdo ji znali z internetu"
-story = "Eva roky píše o horských túrách a sleduje ji pár tisíc lidí, kteří o ní jinak nic nevědí. Připraví si krátkou stránku na rozloučenou s pár oblíbenými fotkami. Při kontrole si všimne, že na jedné fotce je vidět poznávací značka auta jejího kamaráda, a fotku vymění. Plánu nastaví, aby stránka vyšla až týden poté, co rodina dostane její dopisy."
+story = "Eva roky píše o horských túrách a sleduje ji pár tisíc lidí, kteří o ní jinak nic nevědí. Připraví si krátkou stránku na rozloučenou s pár oblíbenými fotkami. Při kontrole si všimne, že na jedné fotce je vidět poznávací značka auta jejího kamaráda, a fotku vymění. Dopisy rodině má v jiném plánu s kratším oknem, aby se to blízcí dozvěděli dřív než z internetu."
 
 [[connector.cs.faq]]
 q = "Můžu stránku po zveřejnění smazat?"
@@ -58,7 +58,7 @@ a = "Můžeš ji vypnout, ale kopie ve vyhledávačích, archivech a u lidí, kt
 
 [[connector.cs.faq]]
 q = "Vyjde stránka, i když jsem jen bez signálu?"
-a = "Neměla by. Ticho na kanálu, jehož zdraví není prokázané, je neznámo a plán počká. Navíc musí přátelé potvrdit, že tě nezastihli, a během zadržení tvoje podepsané odvolání vyhraje."
+a = "Může. Že nemáš signál jen ty, plán nepozná: když kanály fungovaly, tvoje ticho se počítá. Před delší cestou proto podepiš verzi s delším oknem. Navíc musí přátelé potvrdit, že tě nezastihli, a během zadržení tvoje podepsané odvolání vyhraje."
 
 [connector.en]
 name = "Static website publication"
@@ -92,7 +92,7 @@ pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerp
 payload = ["a prepared page or small site", "texts, photos and links you approved"]
 visibility_note = "Public to anyone. A later deletion does not recall the copies in search engines, archives and with readers."
 story_title = "A page for those who knew her online"
-story = "Eva has written about mountain hikes for years, and a few thousand people follow her without knowing anything else about her. She prepares a short farewell page with a few favourite photos. While reviewing it, she notices a friend's car number plate in one picture and swaps the photo. She sets the plan so that the page goes live only a week after her family receives her letters."
+story = "Eva has written about mountain hikes for years, and a few thousand people follow her without knowing anything else about her. She prepares a short farewell page with a few favourite photos. While reviewing it, she notices a friend's car number plate in one picture and swaps the photo. Her letters to the family sit in another plan with a shorter window, so that those closest to her hear it before the internet does."
 
 [[connector.en.faq]]
 q = "Can I delete the page once it is published?"
@@ -100,7 +100,7 @@ a = "You can take it down, but the copies in search engines, archives and with p
 
 [[connector.en.faq]]
 q = "Will the page go live if I am just out of signal?"
-a = "It should not. Silence on a channel whose health is not proven is unknown, and the plan waits. Friends must also attest that they could not reach you, and your signed stand-down during the hold wins."
+a = "It can. The plan cannot tell that only you have no signal: if the channels worked, your silence counts. So before a longer trip, sign a version with a longer window. Friends must also attest that they could not reach you, and your signed stand-down during the hold wins."
 
 [[connector]]
 id = "blog-post"
@@ -151,7 +151,7 @@ pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola
 payload = ["připravený článek s titulkem, textem a obrázky", "volitelně štítky a odkazy, které jsi schválil"]
 visibility_note = "Veřejné pro kohokoli. Čtečky a agregátory si článek stáhnou hned a smazání jejich kopie nevrátí."
 story_title = "Reportáž, která nesmí vyjít moc brzy"
-story = "Lea dokončuje reportáž o zakázkách v jednom městě a bojí se, co by se stalo, kdyby ji někdo umlčel. Text si připraví a nechá ho přečíst editorovi Markovi, který v něm najde detail, podle kterého by šlo poznat jeden zdroj. Lea ho přepíše a koncept nechá zašifrovaný u plánu, ne v redakčním systému. Plán nastaví tak, aby článek vyšel nejdřív týden poté, co materiál dostane Marek."
+story = "Lea dokončuje reportáž o zakázkách v jednom městě a bojí se, co by se stalo, kdyby ji někdo umlčel. Text si připraví a nechá ho přečíst editorovi Markovi, který v něm najde detail, podle kterého by šlo poznat jeden zdroj. Lea ho přepíše a koncept nechá zašifrovaný u plánu, ne v redakčním systému. Materiál pro Marka má v jiném plánu s kratším oknem, aby ho dostal dřív, než by článek mohl vyjít."
 
 [[connector.cs.faq]]
 q = "Je bezpečné nechat koncept v redakčním systému?"
@@ -193,7 +193,7 @@ pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerp
 payload = ["the prepared post with its headline, text and images", "optionally tags and links you approved"]
 visibility_note = "Public to anyone. Feed readers and aggregators fetch the post at once, and deleting it does not recall their copies."
 story_title = "An investigation that must not run too early"
-story = "Lea is finishing an investigation into public contracts in one town and worries about what happens if someone silences her. She prepares the text and has her editor Marek read it; he spots a detail that would identify one source. Lea rewrites it and keeps the draft encrypted with the plan, not in the content management system. She sets the plan so that the post runs no earlier than a week after Marek receives the material."
+story = "Lea is finishing an investigation into public contracts in one town and worries about what happens if someone silences her. She prepares the text and has her editor Marek read it; he spots a detail that would identify one source. Lea rewrites it and keeps the draft encrypted with the plan, not in the content management system. The material for Marek sits in another plan with a shorter window, so that he would have it before the post could run."
 
 [[connector.en.faq]]
 q = "Is it safe to keep the draft in the content management system?"
@@ -252,7 +252,7 @@ pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola
 payload = ["krátký text příspěvku", "volitelně obrázek a odkaz, které jsi schválil"]
 visibility_note = "Veřejné pro kohokoli. Sdílení a snímky obrazovky přetrvají i smazaný příspěvek."
 story_title = "Pár řádků pro sledující"
-story = "Marek má na sociální síti pár tisíc sledujících, kteří s ním léta řešili staré počítače. Napíše pro ně pár řádků a odkaz na stránku, kam věnuje svou sbírku. Při nastavování zjistí, že síť má vlastní kontakt pro pozůstalost, a určí tam sestru Evu. Plánu nastaví, aby příspěvek vyšel až po soukromé zprávě rodině a po týdnu zadržení."
+story = "Marek má na sociální síti pár tisíc sledujících, kteří s ním léta řešili staré počítače. Napíše pro ně pár řádků a odkaz na stránku, kam věnuje svou sbírku. Při nastavování zjistí, že síť má vlastní kontakt pro pozůstalost, a určí tam sestru Evu. Zprávu rodině má v jiném plánu s kratším oknem a příspěvku nastaví týden zadržení."
 
 [[connector.cs.faq]]
 q = "Proč nepoužít jen vlastní nastavení sítě pro pozůstalost?"
@@ -294,7 +294,7 @@ pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerp
 payload = ["the short text of the post", "optionally an image and a link you approved"]
 visibility_note = "Public to anyone. Shares and screenshots outlive a deleted post."
 story_title = "A few lines for the followers"
-story = "Marek has a few thousand followers on a social network who have talked old computers with him for years. He writes a few lines for them and a link to the page where he donates his collection. While setting it up, he finds that the network has its own legacy contact and names his sister Eva there. He sets the plan so that the post goes out only after a private message to his family and a week-long hold."
+story = "Marek has a few thousand followers on a social network who have talked old computers with him for years. He writes a few lines for them and a link to the page where he donates his collection. While setting it up, he finds that the network has its own legacy contact and names his sister Eva there. The message to his family sits in another plan with a shorter window, and he gives the post a week-long hold."
 
 [[connector.en.faq]]
 q = "Why not just use the network's own legacy setting?"
@@ -328,7 +328,7 @@ description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kt
 what = "Předem připravíš dokument: prohlášení, otevřený dopis, zprávu, vysvětlení. Plán ho zveřejní na místě, které jsi vybral, přesně ve schválené verzi a s otiskem, podle kterého si kdokoli ověří, že je pravý. Neměl by to být první krok: nejdřív obvykle dostane materiál soukromě editor nebo právník."
 who = "Kdokoli. Dokument si může stáhnout, citovat a dál šířit každý, kdo na něj narazí."
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Pro zveřejnění si nastav přísnější a nezávislé podmínky, třeba potvrzení od editora, který materiál už soukromě dostal."
-threats = "Zveřejnění je nevratné: dokument se stáhne, ocituje a zrcadlí a pozdější smazání kopie nevrátí. Dokument může prozradit zdroje nebo další lidi: jména, podrobnosti, styl psaní, ale i metadata souboru, jako je autor, historie úprav nebo poloha ve fotkách; před schválením je očisti. Někdo tě může nutit, aby dokument vyšel dřív, nebo naopak, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním, rozdělení klíčů mezi víc lidí před druhým. Podvržená verze nepůjde vydávat za tvou, protože otisk schváleného dokumentu je v plánu."
+threats = "Zveřejnění je nevratné: dokument se stáhne, ocituje a zrcadlí a pozdější smazání kopie nevrátí. Dokument může prozradit zdroje nebo další lidi: jména, podrobnosti, styl psaní, ale i metadata souboru, jako je autor, historie úprav nebo poloha ve fotkách; před schválením je očisti. Někdo tě může nutit, aby dokument vyšel dřív, nebo naopak, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním; před druhým by chránilo rozdělení klíčů mezi víc lidí, které je zatím jen návrh. Podvržená verze nepůjde vydávat za tvou, protože otisk schváleného dokumentu je v plánu."
 permissions = [
   "Přístup k místu zveřejnění s právem nahrát jen tento dokument.",
   "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
@@ -337,7 +337,7 @@ permissions = [
 configure = [
   "Napiš dokument a nech ho přečíst editora nebo právníka.",
   "Odstraň metadata souborů a podrobnosti, podle kterých by šlo poznat zdroje nebo jiné lidi.",
-  "Nastav nejdřív soukromé předání a zveřejnění až po něm.",
+  "Soukromé předání dej do vlastního plánu s kratším oknem; jeden cyklus dnes provede jediný účinek.",
   "Nastav pro zveřejnění přísnější a nezávislé podmínky, třeba potvrzení editora.",
   "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu.",
 ]
@@ -346,14 +346,14 @@ timing = "Dokument je veřejný hned po nahrání. Plán už nic dalšího nedě
 retention = "Do neměnného deníku efektů se zapíše otisk dokumentu, kde vyšel, čas, důkazy a odpověď místa zveřejnění. Každý efekt se zapíše jen jednou."
 interacts = "Přichází po soukromém předání dokumentů editorovi nebo právníkovi. Rozsáhlejší materiál s přílohami patří do veřejného archivu důkazů, krátký odkaz může nést článek nebo příspěvek."
 demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu v nejasné situaci zvolí bezpečnější cestu a nic nezveřejní. Samotné zveřejnění simulace zatím nemodeluje."
-not_built = "Konektor je zatím jen navržený: simulace zveřejnění dokumentu nemodeluje a skutečný nosič neexistuje, takže nic nevyjde. Automatické odstranění metadat také ještě není postavené."
+not_built = "Konektor je zatím jen navržený: simulace zveřejnění dokumentu nemodeluje a skutečný nosič neexistuje, takže nic nevyjde. Podepsaný souhlas editora, rozdělení klíčů mezi víc lidí ani automatické odstranění metadat také ještě nejsou postavené."
 inputs = ["schválený plán s pravidlem pro tento efekt", "očištěný dokument s otiskem obsahu"]
 outputs = ["veřejný dokument s otiskem k ověření", "záznam v deníku efektů s odpovědí místa zveřejnění"]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Nezávislá autorizace", "Zveřejnění dokumentu", "Záznam výsledku"]
 payload = ["prohlášení, otevřený dopis nebo zpráva", "otisk obsahu, podle kterého si čtenáři ověří pravost"]
 visibility_note = "Veřejné pro kohokoli. Stažené a zrcadlené kopie zůstanou i po smazání."
 story_title = "Prohlášení, které čeká na editora"
-story = "Jana pracuje pro humanitární organizaci a má sepsané prohlášení o tom, co viděla v táboře na hranici. Plán nastaví tak, aby prohlášení nejdřív dostal soukromě editor Ondra, a zveřejnilo se až s jeho podepsaným souhlasem. Ondra při čtení upozorní, že soubor v metadatech nese jméno jejího kolegy z tábora. Jana soubor očistí a teprve tu verzi zapíše do plánu."
+story = "Jana pracuje pro humanitární organizaci a má sepsané prohlášení o tom, co viděla v táboře na hranici. Chce, aby ho nejdřív četl editor Ondra a aby se bez jeho podepsaného souhlasu nezveřejnilo; takový souhlas zatím existuje jen jako návrh, a tak mu text pošle sama. Ondra při čtení upozorní, že soubor v metadatech nese jméno jejího kolegy z tábora. Jana soubor očistí a teprve tu verzi zapíše do plánu."
 
 [[connector.cs.faq]]
 q = "Proč nejdřív soukromé předání?"
@@ -370,7 +370,7 @@ description = "The plan publishes a statement, open letter or report you prepare
 what = "You prepare a document in advance: a statement, an open letter, a report, an explanation. The plan publishes it where you chose, exactly in the approved version and with a fingerprint anyone can use to check it is genuine. It should not be the first step: usually an editor or a lawyer receives the material privately first."
 who = "Anyone. Anyone who comes across the document can download, quote and spread it."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publication stricter, independent conditions, such as a confirmation from an editor who already received the material privately."
-threats = "Publishing is irreversible: the document gets downloaded, quoted and mirrored, and deleting it later does not recall the copies. It can expose sources or other people: names, details, writing style, and also file metadata such as the author, the edit history or the location in photos; strip it before approving. Someone may force you to publish early, or to never publish; independent conditions and a signed stand-down during the hold protect against the first, keys split among several people against the second. A forged version cannot pass as yours, because the approved document's fingerprint is in the plan."
+threats = "Publishing is irreversible: the document gets downloaded, quoted and mirrored, and deleting it later does not recall the copies. It can expose sources or other people: names, details, writing style, and also file metadata such as the author, the edit history or the location in photos; strip it before approving. Someone may force you to publish early, or to never publish; independent conditions and a signed stand-down during the hold protect against the first; against the second, keys split among several people would help, and that is only a design so far. A forged version cannot pass as yours, because the approved document's fingerprint is in the plan."
 permissions = [
   "Access to the publishing place allowed to upload this document only.",
   "The credential is encrypted for the plan's host and never sits on a public page.",
@@ -379,7 +379,7 @@ permissions = [
 configure = [
   "Write the document and have an editor or a lawyer read it.",
   "Strip file metadata and details that would identify sources or other people.",
-  "Set up the private handover first and the publication after it.",
+  "Put the private handover in a plan of its own with a shorter window; one cycle carries out a single effect today.",
   "Give the publication stricter, independent conditions, such as an editor's confirmation.",
   "Try the cautious policy in the simulation, which picks the safer route when things are unclear.",
 ]
@@ -388,14 +388,14 @@ timing = "The document is public as soon as it is uploaded. The plan does nothin
 retention = "The append-only effect log records the document's fingerprint, where it appeared, the time, the evidence and the publishing place's answer. Each effect is recorded once."
 interacts = "Comes after the private handover of documents to an editor or a lawyer. Larger material with attachments belongs in a public evidence archive; an article or a post can carry a short link."
 demo = "The cautious policy simulation shows the plan's rule choosing the safer route when things are unclear, and publishing nothing. The simulator does not model the publication itself yet."
-not_built = "This connector is only proposed: the simulator does not model a document publication and no real carrier exists, so nothing goes out. Automatic metadata stripping is not built either."
+not_built = "This connector is only proposed: the simulator does not model a document publication and no real carrier exists, so nothing goes out. An editor's signed agreement, keys split among several people and automatic metadata stripping are not built either."
 inputs = ["an authorized plan with a rule for this effect", "the cleaned document with its content fingerprint"]
 outputs = ["a public document with a fingerprint to check it", "an entry in the effect log with the publishing place's answer"]
 pipeline = ["Authorized plan", "Evidence evaluation", "Independent authorization", "Document publication", "Outcome record"]
 payload = ["a statement, open letter or report", "the content fingerprint readers use to check it is genuine"]
 visibility_note = "Public to anyone. Downloaded and mirrored copies remain after a deletion."
 story_title = "A statement that waits for the editor"
-story = "Jana works for a humanitarian organisation and has written a statement about what she saw in a border camp. She sets the plan so that her editor Ondra receives it privately first, and it goes public only with his signed agreement. Reading it, Ondra points out that the file's metadata carries the name of her colleague from the camp. Jana cleans the file and records only that version in the plan."
+story = "Jana works for a humanitarian organisation and has written a statement about what she saw in a border camp. She wants her editor Ondra to read it first and nothing to go public without his signed agreement; such an agreement exists only as a design so far, so she sends him the text herself. Reading it, Ondra points out that the file's metadata carries the name of her colleague from the camp. Jana cleans the file and records only that version in the plan."
 
 [[connector.en.faq]]
 q = "Why a private handover first?"
@@ -429,7 +429,7 @@ description = "Očištěný soubor důkazů s otisky ke každému souboru, zveř
 what = "Předem připravíš soubor důkazů: dokumenty, fotky, záznamy, každý s otiskem, aby si kdokoli mohl ověřit, že se nic nezměnilo. Plán ho zveřejní jen za nejpřísnějších podmínek, obvykle až když ho soukromě dostal právník nebo redakce a nezávisle potvrdí, že zveřejnění je na místě. Sám nic nevybírá ani neupravuje."
 who = "Kdokoli: novináři, vyšetřovatelé, soudy, veřejnost. Jakmile je archiv venku, nikdo neurčuje, kdo si ho stáhne."
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů, uplynulé zadržení a navíc nezávislé potvrzení od někoho, kdo archiv dostal soukromě. Když se koordinátoři neshodnou, nic se nestane."
-threats = "Zveřejnění je nevratné: archiv se stáhne a zrcadlí a pozdější smazání kopie nevrátí. Nejvážnější riziko je ohrožení zdrojů a třetích lidí: jména, tváře, hlasy, poznávací značky, metadata souborů, poloha ve fotkách i jedinečné podrobnosti, které zná jen pár lidí. Někdo tě může nutit, aby archiv vyšel dřív, nebo naopak hrozit tobě či zdrojům, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním, rozdělení klíčů mezi víc nezávislých lidí před druhým. Otisky chrání před podvržením, ale ne před tím, co v souborech je."
+threats = "Zveřejnění je nevratné: archiv se stáhne a zrcadlí a pozdější smazání kopie nevrátí. Nejvážnější riziko je ohrožení zdrojů a třetích lidí: jména, tváře, hlasy, poznávací značky, metadata souborů, poloha ve fotkách i jedinečné podrobnosti, které zná jen pár lidí. Někdo tě může nutit, aby archiv vyšel dřív, nebo naopak hrozit tobě či zdrojům, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním; před druhým by chránilo rozdělení klíčů mezi víc nezávislých lidí, které je zatím jen návrh. Otisky chrání před podvržením, ale ne před tím, co v souborech je."
 permissions = [
   "Přístup k místu zveřejnění s právem nahrát jen tento archiv.",
   "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.",
@@ -438,7 +438,7 @@ permissions = [
 configure = [
   "Vyber jen to, co je pro věc nutné, a ke každému souboru spočítej otisk.",
   "Odstraň metadata, začerni tváře, jména a podrobnosti, podle kterých by šlo poznat zdroje.",
-  "Nastav nejdřív soukromé předání právníkovi nebo redakci.",
+  "Předání právníkovi nebo redakci dej do vlastního plánu s kratším oknem; jeden cyklus dnes provede jediný účinek.",
   "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.",
   "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane.",
 ]
@@ -454,7 +454,7 @@ pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Nezávislé potvrzen�
 payload = ["očištěné dokumenty, fotky a záznamy", "seznam otisků ke každému souboru a krátký popis archivu"]
 visibility_note = "Veřejné pro kohokoli. Stažené a zrcadlené kopie zůstanou navždy a smazání je nevrátí."
 story_title = "Důkazy, které nejdřív uvidí právnička"
-story = "Ondra pracoval v účtárně firmy a má kopie faktur, které ukazují, kam mizely peníze z dotací. Plán nastaví tak, aby archiv nejdřív soukromě dostala jeho právnička Lea, a veřejně vyšel až s jejím podepsaným souhlasem. Lea při čtení najde v jedné tabulce jména dvou kolegyň, které s ničím neměly nic společného. Ondra je začerní, přepočítá otisky a teprve tu verzi zapíše do plánu."
+story = "Ondra pracoval v účtárně firmy a má kopie faktur, které ukazují, kam mizely peníze z dotací. Chce, aby ho nejdřív prošla jeho právnička Lea a aby bez jejího podepsaného souhlasu nic nevyšlo; takový souhlas zatím existuje jen jako návrh, a tak jí archiv předá sám. Lea při čtení najde v jedné tabulce jména dvou kolegyň, které s ničím neměly nic společného. Ondra je začerní, přepočítá otisky a teprve tu verzi zapíše do plánu."
 
 [[connector.cs.faq]]
 q = "Proč nestačí, že se neozývám a přátelé to potvrdí?"
@@ -471,7 +471,7 @@ description = "A cleaned set of evidence with a fingerprint for every file, publ
 what = "You prepare a set of evidence in advance: documents, photos, recordings, each with a fingerprint so anyone can check nothing changed. The plan publishes it only under the strictest conditions, usually once a lawyer or a newsroom has received it privately and independently confirms that publication is warranted. It selects and edits nothing on its own."
 who = "Anyone: journalists, investigators, courts, the public. Once the archive is out, nobody decides who downloads it."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators, an elapsed hold, and on top an independent confirmation from someone who received the archive privately. When the coordinators do not agree, nothing happens."
-threats = "Publishing is irreversible: the archive gets downloaded and mirrored, and deleting it later does not recall the copies. The gravest risk is endangering sources and third parties: names, faces, voices, number plates, file metadata, locations in photos, and unique details only a few people know. Someone may force you to publish early, or threaten you or your sources so it never comes out; independent conditions and a signed stand-down during the hold guard against the first, keys split among several independent people against the second. Fingerprints protect against forgery, not against what the files contain."
+threats = "Publishing is irreversible: the archive gets downloaded and mirrored, and deleting it later does not recall the copies. The gravest risk is endangering sources and third parties: names, faces, voices, number plates, file metadata, locations in photos, and unique details only a few people know. Someone may force you to publish early, or threaten you or your sources so it never comes out; independent conditions and a signed stand-down during the hold guard against the first; against the second, keys split among several independent people would help, and that is only a design so far. Fingerprints protect against forgery, not against what the files contain."
 permissions = [
   "Access to the publishing place allowed to upload this archive only.",
   "The credential is encrypted for the plan's host and never sits on a public page.",
@@ -480,7 +480,7 @@ permissions = [
 configure = [
   "Keep only what the matter needs, and compute a fingerprint for every file.",
   "Strip metadata, blur faces and remove names and details that would identify sources.",
-  "Set up a private handover to a lawyer or a newsroom first.",
+  "Put the handover to a lawyer or a newsroom in a plan of its own with a shorter window; one cycle carries out a single effect today.",
   "Require an independent confirmation from the recipient of the private copy before publication.",
   "Check in the simulation that nothing happens without coordinator agreement.",
 ]
@@ -496,7 +496,7 @@ pipeline = ["Authorized plan", "Evidence evaluation", "Independent confirmation"
 payload = ["cleaned documents, photos and recordings", "a list of fingerprints for every file and a short description of the archive"]
 visibility_note = "Public to anyone. Downloaded and mirrored copies remain for good, and a deletion does not recall them."
 story_title = "Evidence the lawyer sees first"
-story = "Ondra worked in a company's accounts office and kept copies of invoices showing where subsidy money went. He sets the plan so that his lawyer Lea receives the archive privately first, and it goes public only with her signed agreement. Reading it, Lea finds the names of two colleagues in one spreadsheet who had nothing to do with any of it. Ondra blacks them out, recomputes the fingerprints and records only that version in the plan."
+story = "Ondra worked in a company's accounts office and kept copies of invoices showing where subsidy money went. He wants his lawyer Lea to go through it first and nothing to come out without her signed agreement; such an agreement exists only as a design so far, so he hands her the archive himself. Reading it, Lea finds the names of two colleagues in one spreadsheet who had nothing to do with any of it. Ondra blacks them out, recomputes the fingerprints and records only that version in the plan."
 
 [[connector.en.faq]]
 q = "Why is it not enough that I go silent and my friends attest?"
@@ -644,7 +644,7 @@ configure = [
   "Rozhodni, co se má stát, když příjemce neodpoví nebo událost odmítne.",
   "Vyzkoušej v simulaci, že bez shody koordinátorů se nic neodešle.",
 ]
-failure = "Když příjemce neodpoví nebo událost odmítne, plán zapíše výsledek s důvodem a zkusí to znovu podle pravidel efektu se stejným jednorázovým číslem, takže příjemce pozná opakování a nejedná dvakrát. Plán nikdy nepošle událost jinam, než jsi určil."
+failure = "Když příjemce neodpoví nebo událost odmítne, plán zapíše výsledek s důvodem. Opakovat událost dnešní verze neumí; skutečný nosič by ji poslal se stejným jednorázovým číslem, aby příjemce opakování poznal a nejednal dvakrát. Plán nikdy nepošle událost jinam, než jsi určil."
 timing = "Po doručení rozhoduje příjemce. Plán zapíše, že událost dorazila a co příjemce odpověděl; co se stane v jeho systému, už není jeho efekt a do jeho deníku nepatří."
 retention = "Do neměnného deníku efektů se zapíše otisk odeslané události, příjemce, čas, důkazy a odpověď příjemce. Každý efekt se zapíše jen jednou."
 interacts = "Hodí se tam, kde už existuje vlastní proces: krizový protokol organizace, rotace služby, automatizace týmu. Zveřejnění stránky nebo dokumentu jsou samostatné efekty; webhook je nenahrazuje."
@@ -686,7 +686,7 @@ configure = [
   "Decide what should happen when the receiver does not answer or refuses the event.",
   "Check in the simulation that nothing is sent without coordinator agreement.",
 ]
-failure = "When the receiver does not answer or refuses the event, the plan records the outcome with its reason and retries under the effect's rules with the same one-time number, so the receiver recognises the repeat and does not act twice. The plan never sends the event anywhere other than where you named."
+failure = "When the receiver does not answer or refuses the event, the plan records the outcome with its reason. Today's version cannot retry; a real carrier would send the event with the same one-time number, so that the receiver recognises the repeat and does not act twice. The plan never sends the event anywhere other than where you named."
 timing = "Once delivered, the receiver decides. The plan records that the event arrived and what the receiver answered; whatever happens inside the receiver's system is not the plan's effect and does not belong in its log."
 retention = "The append-only effect log records the sent event's fingerprint, the receiver, the time, the evidence and the receiver's answer. Each effect is recorded once."
 interacts = "Fits where a process already exists: an organisation's crisis protocol, a service rotation, a team's automation. Publishing a page or a document are separate effects; a webhook does not replace them."

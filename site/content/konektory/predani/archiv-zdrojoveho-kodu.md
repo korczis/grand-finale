@@ -43,6 +43,93 @@ label = "plánovaný"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
+[extra.article]
+characters = 4085
+checklist = ["Napiš průvodní list: které repozitáře se používají a které jsou jen na památku.", "Určete, kdo z nástupců bude pokračovat a kdo archiv jen uchová.", "Obnov jeden repozitář z kopie na počítači, kde nejsi nikam přihlášený.", "Zkontroluj, jestli v kopii nechybí velké soubory a vložené repozitáře.", "Najdi v plánu krok, který archiv opravdu předává, a přečti si komu."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.links]]
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.article.links]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "funkce/sifrovany-balik/"
+title = "Předání šifrovaného balíku"
+
+[[extra.article.links]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.article.links]]
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.article.questions]]
+a = "Pak archiv neotevře a nepomůže mu ani ten, u koho plán běží. Musíš ho zašifrovat znovu pro nový klíč a [nový klíč zaregistrovat](/grand-finale/akce/zaregistrovat-klic/). Zeptej se na klíč pokaždé, když archiv obnovuješ. Až to bude potřeba, nebude se koho ptát."
+q = "Co když nástupce svůj klíč ztratí?"
+
+[[extra.article.questions]]
+a = "Přesný seznam verzí vždycky. Samotné knihovny tehdy, když to jejich licence dovolí a když by je nástupce jinde těžko hledal. U těch soukromých to platí dvojnásob: bez nich zůstane archiv jen ke čtení."
+q = "Mám přibalit i cizí knihovny, na kterých kód stojí?"
+
+[[extra.article.sections]]
+body = """
+Jana archiv otevře a uvidí desítky repozitářů seřazených podle abecedy. Ondra by jí na první pohled ukázal tři, které redakce používá každý den. O zbytku by řekl, že to jsou pokusy, stará verze webu a něco, co psal o víkendu. Jenže Ondra u toho nebude. Archiv je úplný, a právě proto se v něm nedá vyznat.
+
+Nejcennější stránka v celém balíku je proto ta, která kód neobsahuje. Stačí na ni napsat, co běží, kdo to používá, z čeho se to sestaví a co se smí zahodit. Datum nahoře řekne, jak je kopie stará.
+
+Pamatuj i na lidi, kteří v archivu nejsou vidět. Ondra psal nástroje pro redakci. V nastavení nebo v testech mohl zůstat název složky podle zdroje. Archiv otevřou jen dva lidé, ale jeden z nich ho může dát dál a zpátky už ho nikdo nedostane. Jak oddělit potřebné od citlivého, probírá téma [bezpečného předání](/grand-finale/temata/bezpecne-predani/)."""
+id = "article-day"
+title = "Desítky složek a žádný průvodní list"
+
+[[extra.article.sections]]
+body = """
+Ondra chce archiv dát Janě i Markovi, protože dvě kopie jsou jistější než jedna. Pro uchování to platí. Pro pokračování ne. Oba dostanou totéž, oba v dobré víře něco opraví a za čas existují dva projekty stejného jména. Napiš proto přímo do archivu, kdo pokračuje. Druhý kopii jen drží pro případ, že by první nemohl.
+
+Má-li každý převzít jinou část, jedna společná kopie je špatně. Lepší je [balíček rozdělený podle příjemců](/grand-finale/konektory/predani/balicek-pro-vice-prijemcu/), kde Jana nevidí, co patří Markovi.
+
+A když jde hlavně o adresu, na kterou jsou lidé zvyklí, archiv nepomůže vůbec. Nový správce z něj projekt postaví znovu, ale jinde. Starou adresu udrží jen [převod repozitáře](/grand-finale/konektory/predani/predani-repozitare-nastupci/), a ten zase závisí na službě a na tom, že ho nástupce přijme. Archiv je záchranná kopie, převod je pokračování. Kdo může, připraví obojí, a archiv jako první, protože k němu nepotřebuje ničí svolení."""
+id = "article-choose"
+title = "Dva nástupci, dvě pravdy"
+
+[[extra.article.sections]]
+body = """
+Nejhorší vada archivu není, že nejde otevřít. Na tu se přijde hned. Horší je, když otevřít jde a chybí v něm to podstatné. Git ukládá velké soubory někdy stranou a v historii nechá jen odkaz. Vložené repozitáře jsou také jen odkazy. A soukromá knihovna, bez které se nástroj nesestaví, leží pod stejným účtem, který mezitím zmizel.
+
+Ondra si toho u svého počítače nevšimne. Všechno chybějící má na disku nebo se mu to potichu stáhne, protože je přihlášený. Proto se obnova zkouší jinde: na cizím počítači, bez jeho účtu a s vypnutou sítí. Co se tam nesestaví, nesestaví ani Jana.
+
+Druhé nemilé zjištění čeká v [plánu](/grand-finale/slovnik/#plan). Marek má ve svém [vzorovém předání projektu](/grand-finale/scenare/predani-projektu-nastupci/) archiv zdrojového kódu zapsaný, ale žádný krok ho nikomu nedává. Nástupce tam dostane jen postup. Dokument v seznamu ještě neznamená, že ho někdo dostane."""
+id = "article-trouble"
+title = "Kopie se otevře, ale nic z ní nepostavíš"
+
+[[extra.article.sections]]
+body = """
+Předání archivu dnes existuje jen jako simulace s vymyšleným dokumentem. Pusť si ji na příkladu [Jany a jejího bratra](/grand-finale/simulace/predani-digitalniho-archivu/) a všimni si, co všechno se muselo sejít, než dokument dostal. [Šifrovaný balík](/grand-finale/funkce/sifrovany-balik/) je zatím návrh, takže skutečný kód plánu nesvěřuj.
+
+Kopii ale připravíš hned. Příkaz `git clone --mirror` stáhne repozitář se všemi větvemi a značkami. V něm pak `git bundle create projekt.bundle --all` udělá z celé historie jediný soubor a `git bundle verify projekt.bundle` ho zkontroluje. Na druhém počítači stačí `git clone projekt.bundle`. Hlášení chyb v něm nejsou, ta si vyexportuj ve své službě zvlášť.
+
+Soubor ulož na zašifrovaný disk a ten dej někomu, komu věříš. Obejde se to bez plánu i bez serverů. Jen na něj napiš datum a domluv si, kdy ho vyměníš. Komu jde spíš o data a postupy z výzkumu, najde podobnou úvahu u [výzkumníků](/grand-finale/pro-koho/vyzkumnici-v-terenu/)."""
+id = "article-today"
+title = "Zálohuj a hned obnov"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -184,6 +271,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
 [[extra.related]]
 description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
 family = "release"
@@ -289,16 +380,6 @@ kind = "typ účinku"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
@@ -310,7 +391,7 @@ title = "Soukromě doručit obsah"
 [extra.text]
 configure = ["Vyber repozitáře a připrav jejich úplnou kopii včetně historie a issues.", "Projdi historii a odstraň hesla, klíče a cizí osobní údaje.", "Zaregistruj veřejné klíče nástupců a ověř je s nimi přímo.", "Domluv si, jak často archiv obnovíš, aby nezastaral.", "Vyzkoušej v simulaci celé předání: ticho, přátelé, kvorum, zadržení, doručení."]
 demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."
-failure = "Když doručení selže (nástupce je nedostupný, úložiště nefunguje), plán to zapíše a zkusí to znovu podle pravidel efektu; deník efektů zajistí, že se archiv nedoručí dvakrát. Když se koordinátoři neshodnou, nic se nedoručí a plán počká."
+failure = "Když doručení selže (nástupce je nedostupný, úložiště nefunguje), zapíše se to. Opakovat doručení dnešní verze neumí; skutečný nosič by podle deníku efektů poznal, že archiv nesmí doručit dvakrát. Když se koordinátoři neshodnou, nic se nedoručí a plán počká."
 inputs = ["schválený plán s pravidlem pro tento efekt", "zašifrovaný archiv a seznam nástupců s klíči"]
 interacts = "Je to pojistka k převodu repozitáře nástupci a dobrý protějšek provozní příručky infrastruktury. Na rozdíl od zveřejnění repozitáře je soukromý, takže může přijít dřív a s mírnějšími podmínkami."
 name = "Archiv zdrojového kódu"

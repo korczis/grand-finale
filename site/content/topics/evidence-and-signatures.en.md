@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 70
+count = 71
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
@@ -255,7 +255,7 @@ path = "en/use-cases/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.groups.items]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "The most common path: the plan sends a challenge, you answer with a code or a signature, the cycle closes and the next one goes out on schedule."
 path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
@@ -293,7 +293,7 @@ at = "en/features/"
 title = "Features"
 
 [[extra.groups.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 path = "en/features/evidence-verification/"
 title = "Evidence verification"
 
@@ -403,6 +403,16 @@ path = "en/connectors/detection/group/crypto/"
 title = "Group: Cryptographic proof · Detection connectors"
 
 [[extra.groups.items]]
+description = "What watches the windows, the channels and the servers, and what it may not conclude. Without it, silence is only unknown. Detection connectors with this value: 5."
+path = "en/connectors/detection/group/observation/"
+title = "Group: Technical observation · Detection connectors"
+
+[[extra.groups.items]]
+description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: detection connectors."
+path = "en/connectors/detection/role/"
+title = "What it does · Detection connectors"
+
+[[extra.groups.items]]
 description = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries. Detection connectors with this value: 7."
 path = "en/connectors/detection/role/transport/"
 title = "What it does: transport · Detection connectors"
@@ -453,16 +463,6 @@ path = "en/connectors/detection/sensitivity/medium/"
 title = "Sensitivity: medium sensitivity · Detection connectors"
 
 [[extra.groups.items]]
-description = "Simulated. The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
-path = "en/connectors/detection/email-check-in/"
-title = "Email check-in: answer the challenge, not just open it"
-
-[[extra.groups.items]]
-description = "Simulated. The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
-path = "en/connectors/detection/sms-check-in/"
-title = "SMS check-in: reply with the code from the challenge"
-
-[[extra.groups.items]]
 description = "Proposed. The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
 path = "en/connectors/detection/mobile-push-check-in/"
 title = "Check in from a phone notification with one tap"
@@ -471,16 +471,6 @@ title = "Check in from a phone notification with one tap"
 description = "Proposed. A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
 path = "en/connectors/detection/telegram-bot-check-in/"
 title = "Check in through a Telegram bot"
-
-[[extra.groups.items]]
-description = "Proposed. The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
-path = "en/connectors/detection/matrix-check-in/"
-title = "Check in over Matrix in an encrypted room"
-
-[[extra.groups.items]]
-description = "Proposed. A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
-path = "en/connectors/detection/slack-discord-check-in/"
-title = "Check in from Slack or Discord"
 
 [[extra.groups.items]]
 description = "Simulated. Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
@@ -516,6 +506,21 @@ title = "An event webhook: what happens around you, not proof it is you"
 description = "Documented. A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.groups.items]]
+description = "Documented. A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.groups.items]]
+description = "Proposed. The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.groups.items]]
+description = "Proposed. The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
+path = "en/connectors/release/social-media-post/"
+title = "A prepared social media post, published by your plan"
 
 [[extra.groups]]
 at = "en/about/"
@@ -669,6 +674,18 @@ title = "Rehearsing the plan"
 [[extra.read_in]]
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
 
 [[extra.tags]]
 id = "evidence"

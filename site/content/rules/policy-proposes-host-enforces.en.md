@@ -489,10 +489,10 @@ path = "crates/gf-engine/src/policy.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
 
 [extra.enforced.test]
-line = 1146
+line = 1228
 name = "policies_only_propose_and_the_host_enforces_bounds"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1146"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1228"
 
 [[extra.examples]]
 changes = []

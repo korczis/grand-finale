@@ -96,6 +96,10 @@ path = ""
 label = "Mechanismy a principy"
 path = "architektura/"
 
+[[extra.read_in]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
 [[extra.sources]]
 path = "crates/gf-model/src/plan.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/plan.rs"

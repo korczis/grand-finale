@@ -41,6 +41,7 @@ characters = 7626
 checklist = ["Sepiš všechno, co pod tvým jménem běží samo: nahrávání dat, příspěvky, platby, automatické odpovědi.", "Dej stanici vlastní účet a vlastní klíč, ať nic nepodepisuje tvým.", "Najdi v terénním deníku své nejdelší běžné ticho a podle něj nastav okno.", "Domluv se s kolegy, že nová data nejsou důvod podepsat, že tě zastihli.", "Určete na pracovišti jednoho člověka, který se zastaveného plánu ujme.", "Zkontroluj, že se k datům a ke stanici dostane ještě někdo, než vyrazíš.", "Ulož si místní čísla pomoci a nech doma popis trasy."]
 minutes = 7
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://drozd.mzv.gov.cz/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/aktivita-neni-potvrzeni/"
@@ -104,7 +105,7 @@ title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.article.links]]
 path = "konektory/detekce/pravidelny-heartbeat/"
-title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 
 [[extra.article.questions]]
 a = "Technicky by takový podpis prošel, a právě proto to nedělej. Plán by pak hlídal, jestli má stanice proud, a ne jestli odpovídáš ty. Přístroji nech jeho vlastní klíč a ten svůj měj u sebe."
@@ -300,7 +301,7 @@ label = "Projít, co se nepočítá"
 path = "simulace/aktivita-neni-potvrzeni/"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -332,6 +333,10 @@ view = "decisions"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
 
 [[extra.related_audiences]]
 description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Aktivita není potvrzení · Aktivita ani otevření odkazu nejsou potvrzení · Pravidelné výzvy · Ověření důkazů"

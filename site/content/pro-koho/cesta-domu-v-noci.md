@@ -40,6 +40,7 @@ characters = 7548
 checklist = ["Několik pátků si zapisuj, kdy opravdu odcházíš a kdy zamykáš doma. Podle toho nastav čas otázky i okno.", "Vyber dva lidi, kteří v tu hodinu zvednou telefon a nebývají spolu na stejném místě.", "Sepište si společně, kdo co udělá po upozornění a kdy se volá 112.", "Domluv si větu, která znamená „nemůžu mluvit“.", "Zvykni si odpovídat až za zamčenými dveřmi, nikdy ne cestou.", "Projdi si v simulaci večer s odpovědí i bez ní, nejlépe s oběma blízkými."]
 minutes = 7
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.bkb.cz/pomoc-obetem/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pro-koho/na-cas-mimo-kontakt/"

@@ -132,7 +132,7 @@ state_label = "Paused: waiting for a person and a new authorized revision"
 title = "The same silence, a more cautious rule"
 
 [[extra.items]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "The most common path: the plan sends a challenge, you answer with a code or a signature, the cycle closes and the next one goes out on schedule."
 path = "en/simulate/regular-check-in/"
 plan = "journalist"
 scenario = "timely-confirmation"

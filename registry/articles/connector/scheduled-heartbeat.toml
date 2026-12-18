@@ -1,0 +1,115 @@
+# Scheduled heartbeat: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber jednu věc, jejíž tiché selhání by tě mrzelo, třeba zálohu fotek.",
+  "Pošli signál až na konci práce a jen tehdy, když opravdu dopadla dobře.",
+  "Nech se upozornit, když signál nepřijde, a ne pokaždé, když přijde.",
+  "Schválně úlohu vypni a ověř, že se o tom někdo dozví.",
+  "Zkontroluj, že žádný skript nemá přístup ke klíči, kterým odpovídáš ty.",
+]
+en.checklist = [
+  "Pick one thing whose quiet failure would upset you, such as the backup of your photos.",
+  "Send the signal only at the end of the job, and only if it really went well.",
+  "Have yourself alerted when the signal does not come, not every time it does.",
+  "Switch the job off on purpose and make sure that somebody hears about it.",
+  "Check that no script can get at the key you answer with yourself.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Tři sta řádků o telefonu, jeden o Lee"
+en.title = "Three hundred lines about a phone, one about Lea"
+cs.body = """
+Telefon, který se ozve každou hodinu, udělá mezi dvěma výzvami vzorového plánu přes tři sta zápisů. Přesně 336, když nevynechá. Lea za stejnou dobu udělá jeden: odpoví. Kdo by deník jen prolétl očima, řekl by, že hlavní postavou je telefon.
+
+Ten jeden řádek ale stojí na něčem jiném než všechny ostatní. Lea se musela zastavit a rozhodnout se. Telefon se nerozhodl nikdy, jen mu to kdysi někdo nastavil. Proto plán z těch 336 řádků odpověď neudělá, i když si je spočítá. Tak to říká pravidlo, že [aktivita není potvrzení](rule:activity-is-not-confirmation).
+
+V obyčejném týdnu si signálu nevšimneš vůbec, a tak to má být. Dobrý heartbeat je nudný jako tikot hodin v kuchyni. Zpozorníš teprve ve chvíli, kdy přestane. Jenže si všimni, co přesně v tu chvíli víš: něco je s hodinami. O tom, kdo v kuchyni seděl, ti ticho neřeklo nic.
+"""
+en.body = """
+A phone that pings every hour makes more than three hundred entries between two check-ins of the sample plan. Exactly 336, if it never misses. In the same time Lea makes one: she answers. Anyone skimming the log would say that the main character is the phone.
+
+But that one line rests on something other than all the rest. Lea had to stop and decide. The phone never decided anything, somebody once set it up that way. So the plan makes no answer out of the 336 lines, even though it counts them. That is what the rule says: [activity is not a confirmation](rule:activity-is-not-confirmation).
+
+In an ordinary week you do not notice the signal at all, and that is as it should be. A good heartbeat is as dull as a clock ticking in the kitchen. You prick up your ears only when it stops. But notice what exactly you know at that moment: something is wrong with the clock. About who was sitting in the kitchen, the quiet told you nothing.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Hlídáš věc, nebo člověka?"
+en.title = "Are you watching a thing or a person?"
+cs.body = """
+Když věc, je heartbeat nejlepší nástroj, jaký existuje. Záloha, teploměr ve skleníku, čerpadlo ve sklepě: u všech chceš vědět, že přestaly, a nikdo je nemusí prosit o názor. Stojí to pár řádků a jednoho člověka, kterému přijde zpráva, když signál chybí.
+
+Když člověka, přestaň nastavovat a začni se domlouvat. Kdo má starost o maminku, která [žije sama](audience:living-alone), tomu hodinky s pravidelným signálem řeknou, že se nabíjejí na poličce. Krátký hovor v neděli řekne víc a nikoho nesleduje. Na pád nebo náhlou nevolnost ale nestačí ani jedno, tam patří tísňové tlačítko. Pro vědomou odpověď je tu obyčejná výzva, třeba [esemeskou](connector:sms-check-in).
+
+Heartbeat se často plete se sousedy ze stejné skupiny. [Webhook událostí](connector:event-webhook) přijde, když se něco stalo, kdežto heartbeat právě proto, že se nic nestalo. [Pozorovatel okna](connector:monitoring-window-observer) zase nezkoumá, jestli běží tvoje zařízení, ale jestli ses mohl ozvat. Tvůj telefon může být nabitý a v síti, a přitom k tobě výzva neměla kudy.
+"""
+en.body = """
+If it is a thing, a heartbeat is the best tool there is. A backup, a thermometer in the greenhouse, a pump in the cellar: with all of them you want to know that they have stopped, and nobody needs to ask their opinion. It costs a few lines and one person who gets a message when the signal is missing.
+
+If it is a person, stop configuring and start talking. If you worry about a mother who [lives alone](audience:living-alone), a watch with a regular signal tells you that it is charging on the shelf. A short call on Sunday says more and tracks nobody. For a fall or a sudden illness neither is enough: that calls for an emergency button. For a deliberate answer there is an ordinary check-in, by [text message](connector:sms-check-in) for instance.
+
+A heartbeat is often confused with its neighbours in the same group. An [event webhook](connector:event-webhook) comes because something happened, a heartbeat precisely because nothing did. And the [window observer](connector:monitoring-window-observer) does not examine whether your device is running, but whether you could have answered. Your phone may be charged and online while the check-in had no way to get to you.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Zelená kontrolka nad prázdnou zálohou"
+en.title = "A green light over an empty backup"
+cs.body = """
+Lea zálohuje fotky a chce vědět, že to funguje. Na začátek skriptu tedy napíše: ozvi se. Skript se každou noc spustí, ozve se a pak spadne, protože disk je plný. Signál chodí bez jediné mezery. Na přehledu je všechno zelené a fotky od jara nikde.
+
+Chyba je na jediném řádku. Signál na začátku hlásí, že se někdo pokusil. Teprve signál na konci, za kontrolou, že soubor jde otevřít, hlásí, že se to povedlo. Když signál dáš na špatné místo, nezhorší jen přehled. Vezme ti i tu nejistotu, kvůli které by ses šel podívat sám.
+
+Odhalíš to pokusem, ne čtením. Zaplň disk, odpoj síť, přejmenuj složku a sleduj, jestli kontrolka zčervená. A jednou za čas z té zálohy opravdu obnov jednu fotku, protože ani poctivý signál neví, jestli je na ní to, co tam má být.
+
+Totéž platí pro hlášení o cestách, kterými k tobě výzva jde. I tam nestačí, že hlídač běží. Musí mít [doklad o tom, že cesta fungovala](guide:report-channel-health), jinak by plánu tvrdil víc, než ví. A z takového tvrzení by plán usoudil, že tvoje [ticho se počítá](topic:silence).
+"""
+en.body = """
+Lea backs up her photos and wants to know that it works. So at the top of the script she writes: ping. Every night the script starts, pings, and then crashes because the disk is full. The signal comes without a single gap. The overview is all green, and there is no trace of any photo since spring.
+
+The mistake is in one line. A signal at the start reports that somebody tried. Only a signal at the end, after a check that the file can be opened, reports that it worked. A signal in the wrong place does more than spoil the overview. It also takes away the doubt that would have made you go and look for yourself.
+
+You find it by experiment, not by reading. Fill the disk, unplug the network, rename the folder, and see whether the light turns red. And now and then really restore one photo from that backup, because even an honest signal does not know whether the picture shows what it should.
+
+The same goes for reports on the ways a check-in takes to you. There too it is not enough that the watcher is running. It must have [evidence that the way worked](guide:report-channel-health), or it would tell the plan more than it knows. And from such a claim the plan would conclude that your [silence counts](topic:silence).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Půjč heartbeat záloze, ne sobě"
+en.title = "Lend the heartbeat to a backup, not to yourself"
+cs.body = """
+Žádný telefon se dnes plánu ozvat nemůže, tahle verze takové stopy jen simuluje. Pusť si [běh, ve kterém pracují samé automaty](simulation:activity-not-proof), a místo naplánovaného příspěvku si představ Lein telefon. Dopadne to stejně: zápis, nula potvrzení, konec okna. S opatrným pravidlem by to dopadlo hůř. To se při jakékoli aktivitě ve zmeškaném okně zastaví, takže telefon v šuplíku by zařídil, že se přátel nikdo nezeptá.
+
+Užitek z heartbeatu ale můžeš mít ještě dnes večer. Vezmi úlohu, která ti běží sama, a přidej jí na konec zprávu o úspěchu. Pak nastav to důležitější: ať ti něco napíše, když zpráva nepřijde. Tahle druhá půlka se snadno vynechá a za měsíc už zprávy o úspěchu mažeš bez čtení. Hlídat to ale musí něco jiného než stroj, na kterém úloha běží. Když zhasne celý počítač, nenapíše ti ani úloha, ani její hlídač, a ticho bude vypadat jako klid.
+
+Nakonec zkontroluj, kdo má který klíč. Zařízení smí mít vlastní, kterým podepisuje svoje měření, ale do plánu ten klíč nepatří. Klíč, kterým odpovídáš plánu, na něm ležet nemá, jinak by jednou mohlo odpovědět za tebe. Jak se klíče dělí podle rolí, najdeš u [registrace klíče](guide:register-key). Praktický příklad s měřicí stanicí mají na své stránce [výzkumníci](audience:researchers).
+"""
+en.body = """
+No phone can ping the plan today, this version only simulates such traces. Play the [run in which nothing but machines is at work](simulation:activity-not-proof), and in place of the scheduled post imagine Lea's phone. It ends the same way: an entry, zero confirmations, the end of the window. Under a cautious rule it would end worse. That rule stops at any activity in a missed window, so a phone in a drawer would see to it that nobody asks the friends.
+
+But you can get some good out of a heartbeat this very evening. Take a job that runs by itself and add a message about success at its end. Then set up the more important part: let something write to you when the message does not come. This second half is easily left out, and within a month you are deleting the messages about success unread. But the watching has to be done by something other than the machine the job runs on. When the whole computer goes dark, neither the job nor its watcher writes to you, and the quiet will look like peace.
+
+Finally check who holds which key. A device may have its own, with which it signs its measurements, but that key has no place in the plan. The key you answer the plan with should not lie on it, or it might one day answer for you. How keys are divided by role is described under [registering a key](guide:register-key). [Researchers](audience:researchers) have a practical example with a measuring station on their page.
+"""
+
+[[question]]
+cs.q = "Jak často se má zařízení ozývat?"
+en.q = "How often should a device ping?"
+cs.a = "Podle toho, jak rychle bys na jeho ticho opravdu reagoval. U zálohy, kterou budeš řešit až ráno, nemá smysl signál každou minutu. Častější signál přinese víc planých poplachů při výpadku sítě, a těm se člověk brzy naučí nevěřit."
+en.a = "As often as you would really react to its silence. For a backup you will deal with in the morning, a signal every minute makes no sense. A more frequent signal brings more false alarms when the network drops, and people soon learn not to believe those."
+
+[[question]]
+cs.q = "Co když se po výměně telefonu ozývají dva?"
+en.q = "What if two phones ping after I replace mine?"
+cs.a = "Starý přístroj v zásuvce se může hlásit dál pod stejným jménem a zakryje, že ten nový mlčí. Dej proto každému zařízení vlastní označení a to staré z přehledu vyřaď ve chvíli, kdy ho přestaneš nosit, ne až se vybije."
+en.a = "The old device in the drawer may go on reporting under the same name and hide the fact that the new one is quiet. So give each device its own label, and take the old one off the overview when you stop carrying it, not when its battery runs out."
+
+[[question]]
+cs.q = "A co signál, který se pošle, jen když telefon odemknu?"
+en.q = "What about a signal that is sent only when I unlock my phone?"
+cs.a = "Je to o kousek blíž k člověku, ale pořád ne k tobě. Telefon odemkne i dítě, partner nebo servis, a nikdo z nich tím neodpovídá na žádnou otázku. Navíc by takový signál prozradil, kdy vstáváš a kdy nemůžeš spát. Pro plán by to byla zase jen aktivita."
+en.a = "It is a little closer to a person, but still not to you. A child, a partner or a repair shop can unlock the phone too, and none of them is answering any question by it. Besides, such a signal would reveal when you get up and when you cannot sleep. To the plan it would again be mere activity."

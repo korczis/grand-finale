@@ -41,6 +41,7 @@ characters = 7394
 checklist = ["Projdi si, kdo všechno dnes umí číst tvou poštu a zprávy, včetně sdílených zařízení v kanceláři.", "Rozhodni, jestli má za odpověď stačit kód, nebo chceš jen podpis svým klíčem.", "Domluv se s přáteli, že kontakt s tebou podepíšou až po rozhovoru, nikdy po textové zprávě.", "Urči člověka, který přečte záznam, když se plán zastaví, a zastupitele pro případ, že zrovna nemůže.", "Vyškrtni z plánu jména klientů, spisové značky a všechno, podle čeho by se dali poznat.", "Přehraj si v simulaci všech šest podvrhů a u každého si přečti důvod odmítnutí."]
 minutes = 7
 outside = ["https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders", "https://www.accessnow.org/help/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/vedome-potvrzeni/"
@@ -294,7 +295,7 @@ label = "Projít podvržené odpovědi"
 path = "simulace/podvrzene-odpovedi/"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -341,6 +342,14 @@ title = "Novinář v terénu: výpadek brány není mlčení"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
 
 [[extra.related_audiences]]
 description = "Sdílí: Předání důvěrného balíku a odvolání v ochranné lhůtě · Podvržená a znovu použitá odpověď · Důkaz je vázaný na plán, cyklus, účel a výzvu · Ověření důkazů"

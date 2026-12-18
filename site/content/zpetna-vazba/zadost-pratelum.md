@@ -110,6 +110,18 @@ id = "unknown-state"
 path = "zpetna-vazba/neznamy-stav/"
 title = "Neznámý stav: plán neví, a proto se zastaví"
 
+[[extra.read_in]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

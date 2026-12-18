@@ -41,6 +41,133 @@ id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
+[extra.article]
+characters = 7662
+checklist = ["For each way, write down who or what will confirm that it worked for the whole window. Where you write nothing, you do not have that way.", "Decide how many verified ways you want, and keep at least one to spare.", "Agree with one person that they will look at the record after the window ends.", "Play the run with the outage and find the line where the plan says which way it knows nothing about.", "Find the row with an answer by e-mail in the table of exceptions, and say in your own words why the outage suddenly does not matter."]
+minutes = 8
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/architecture/plan-model/"
+title = "What you declare, what is inferred and what the runtime enforces"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/activity/channel-health-recorded/"
+title = "Channel health recorded: could you be reached at all?"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/simulate/contact-outage/"
+title = "Simulation: Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/features/evidence-verification/"
+title = "Evidence verification"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.questions]]
+a = "Not to the plan. A commit is activity: it confirms nothing, and it is no report on the state of the way either. A bot could have pushed it. What the plan accepts and what it turns down is described under [evidence verification](/grand-finale/en/features/evidence-verification/). A signed answer to the check-in, on the other hand, would have closed the cycle at once."
+q = "If Tomáš had pushed a commit during the window, would that not show that Git works?"
+
+[[extra.article.questions]]
+a = "Because it has only one thing to say to friends: a request to try to get hold of someone. News of a broken gateway would be read the same way, as news about Tomáš. The sample plan has no such notice, which is why it needs a person who looks at the record."
+q = "Why did the plan not at least tell the friends that it was in trouble?"
+
+[[extra.article.questions]]
+a = "That no longer wakes the plan. An answer after the deadline helps only where the decision is still running, as with [Klára's late reply](/grand-finale/en/use-cases/late-reply/). Here a new version has to be signed. The good news is that nobody received anything in the meantime, so there is nothing to put right."
+q = "What if Tomáš answers once the plan has stopped?"
+
+[[extra.article.questions]]
+a = "For this cycle a good one: nobody went looking for anyone because of a broken gateway, and the material stayed his. For the weeks ahead a bad one, if nobody notices it. A stopped plan does not issue the next check-in either. Tomáš could travel for a long time believing he has a plan when none is running. That is why a pause is worth something only with a person who reads it."
+q = "Is the pause a good or a bad ending for Tomáš?"
+
+[[extra.article.sections]]
+body = """
+Anyone who plays this run for the first time will point at the SMS gateway. That is what broke, after all. But on its own it decided nothing. The plan wants two verified ways of three, so it can lose one and carry on. Had Git verifiably worked alongside e-mail, Tomáš's silence would have counted and his friends would have been asked, gateway or no gateway.
+
+What decided was the third way, the one where nothing seemed to happen. Perhaps the repository could be written to all along. But nobody showed that it could. The plan waited for that report for another hour after the window ended, and when none came, it decided without it.
+
+That is why this run is worth knowing. You hear about a fault because somebody reports it. Nobody tells you about a report that is missing; you have to notice it yourself. And here it made the whole difference between "Tomáš did not answer" and ["we do not know whether he could"](/grand-finale/en/rules/unknown-is-not-silence/)."""
+id = "article-point"
+title = "The plan could spare the gateway, not the missing report"
+
+[[extra.article.sections]]
+body = """
+At the start the plan issued a [check-in tied to this cycle](/grand-finale/en/features/regular-check-ins/) by three ways at once, and 7 days began to run. Whether the ways worked was of no interest to it just then. A single valid answer, by e-mail say, would have closed the [cycle](/grand-finale/en/glossary/#cycle) whatever SMS and Git were doing. Reports on the ways start to carry weight only once an answer is missing.
+
+After 2 days the gateway went down. The plan noted the report of the outage and did nothing, because an answer could still come another way. But SMS was now out of the game for the whole window. Even a quick repair would not have won its place back: only a way that is vouched for from the first moment to the last counts. Otherwise nobody could say whether the check-in had fallen into that very gap.
+
+At the end one verified way was left where two were needed. So the plan was not allowed to say "silent". It wrote down an unknown state, and from there no path leads to the friends, only to a stop. This was not a sudden attack of caution. It is the shape of [the plan Tomáš signed](/grand-finale/en/architecture/plan-model/).
+
+You may object that this goes too far: e-mail was running, so Tomáš could have answered. He could. But the two possible mistakes do not cost the same. When the plan stops for nothing, time is lost and somebody has to step in. When it declares silence by mistake, people start looking for Tomáš and the steps that follow already lead towards a handover. The second mistake is much harder to take back, which is why Tomáš has set the bar at two ways."""
+id = "article-reasons"
+title = "What the plan knew, and why it stopped only at the end"
+
+[[extra.article.sections]]
+body = """
+Tomáš probably has no idea that anything happened. Nobody told him that the gateway was down, that the window had ended, or that nothing is running any more. [A pause](/grand-finale/en/feedback/plan-paused/) is not announced to anyone. If he believes that it is still keeping watch, he is wrong.
+
+Ana, Ben and Cyril received nothing, so they do not even know how close the plan came to asking them. To them it is an ordinary week. The editor and the lawyer may know that they are named in the plan, because Tomáš told them. That this cycle ended halfway never gets to them.
+
+The one who knows most is whoever opens the record. It says how many ways were verified, how many were needed, which one has no report and since when. These [notes on the state of the ways](/grand-finale/en/activity/channel-health-recorded/) show that Git is the place to look. They do not show the reason. The repository may have failed, or only the monitor that watches it, and the two are repaired in different places."""
+id = "article-seen"
+title = "Which of them learned about the pause"
+
+[[extra.article.sections]]
+body = """
+Leave everything as it was, broken gateway included. Add just one report: Git worked for all 7 days. Now two ways are verified, the silence counts and the friends are asked. Tomáš has done nothing differently. All that changed is what could be shown about the ways to him.
+
+From there it is up to people, and you can look at both endings. In one run the friends sign that they could not get [hold](/grand-finale/en/glossary/#hold) of the person, and after further steps the recipient is given [Jana's family archive](/grand-finale/en/use-cases/digital-archive-handover/). In the other somebody simply gets through on the phone, and [one signature closes the cycle](/grand-finale/en/use-cases/friend-confirmation/).
+
+This is why a missing report is not a detail for technicians. If the plan had filled it in by guessing, it would have set all of that going on an assumption. [Play the outage](/grand-finale/en/simulate/contact-outage/) and then compare it with Jana's run: they part ways at the very first decision.
+
+Imagine the opposite direction too. The monitors say that all was well, the friends sign, and only then does it turn out that two ways were down during the window. The plan backs out at that point: the silence stops counting, and it halts before the handover. So bad news can come later and still help. Only not after the handover; by then a correction is merely written down."""
+id = "article-otherwise"
+title = "One more report would have been enough"
+
+[[extra.article.sections]]
+body = """
+Tomáš had three ways and reliable news of only two. On paper he had one to spare; in fact he had none. The first fault was enough to stop the plan. So before you add another way, ask [who will watch that it really works](/grand-finale/en/connectors/detection/provider-health-observer/). In this version that is only a simulated report: nothing is sent and nobody watches real [channels](/grand-finale/en/glossary/#channel). But it is a good question even today.
+
+The second decision is the number. If one verified way is enough for you, the plan will rarely stop, but a single mistaken "it works" can alarm your friends. If you want all three, every trifle will stop it. The two of the sample plan are a middle course, and it makes sense only when all three ways are watched. Otherwise the reserve exists in the plan and nowhere else.
+
+The third is a person. A pause that nobody reads is simply a quiet end of the plan. Choose someone who will look at the record on the day the window ends, and tell them what to do: find the way with no report, ring whoever looks after it, and let Tomáš know that the plan has stopped. There is no need to alarm the friends over it.
+
+And finally the clearing up. After a pause it is not enough to repair the monitoring, because a plan that stands still does not start again by itself. You have to [make a new version and sign it](/grand-finale/en/actions/revise-a-plan/). Before you do, check the other ways as well, so that you sign only once. For Tomáš that would also mean finding out whether the SMS gateway is back."""
+id = "article-yours"
+title = "Keep an eye on the one who keeps an eye"
+
 [[extra.audiences]]
 description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
 id = "away-for-a-while"
@@ -353,7 +480,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -516,6 +643,38 @@ offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

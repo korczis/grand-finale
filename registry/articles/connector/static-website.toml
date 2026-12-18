@@ -1,0 +1,105 @@
+# Static website publication: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Rozděl text na to, co může být veřejné už dnes, a na to, co opravdu musí čekat.",
+  "Tu první část zveřejni sám a řekni lidem kolem sebe, kde ji najdou.",
+  "Zeptej se každého, kdo je na fotkách nebo v textu, jestli s tím souhlasí i teď.",
+  "Vyber člověka, který stránku opraví nebo stáhne, když u toho nebudeš.",
+  "Dej si do kalendáře den, kdy všechno znovu přečteš očima cizího člověka.",
+]
+en.checklist = [
+  "Divide the text into what may be public today and what truly has to wait.",
+  "Publish the first part yourself and tell the people around you where to find it.",
+  "Ask everyone who is in the photos or in the text whether they still agree.",
+  "Choose a person who will correct the page or take it down when you are not around.",
+  "Put a day in your calendar for reading it all again with a stranger's eyes.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Půlka té stránky čekat nemusí"
+en.title = "Half of that page need not wait"
+cs.body = """
+Eva, která roky píše o horských túrách, má stránku na rozloučenou skoro hotovou. Představ si ji při poslední kontrole. Vedle fotek tam nejspíš bude i něco docela praktického: kdo smí převzít její popisy tras a komu napsat, když některá cesta už neexistuje.
+
+Právě tady stojí za to zpozornět. Proč by to mělo čekat, až se Eva přestane ozývat? Kdo se o web stará, když ona nemůže, to se čtenářům hodí vědět i dnes. Může to vystavit hned a kdykoli opravit. Plán k tomu nepotřebuje a co je venku předem, nemůže vyjít omylem.
+
+Zbude krátký osobní text. U něj patří na stůl tvrdší otázka: komu bude chybět, když nevyjde vůbec? Jestli Evu napadnou tři jména, není to stránka, ale tři dopisy. A [osobní dopis](connector:personal-letters) jde napsat tak, jak se na veřejný web psát nedá.
+"""
+en.body = """
+Eva, who has written about mountain hikes for years, has her farewell page almost ready. Picture her at the last check. Next to the photos there will probably be something quite practical: who may take over her route descriptions, and whom to write to when a path no longer exists.
+
+This is the place to pause. Why should that wait until Eva stops answering? Who looks after the site when she cannot is useful for readers to know today. She can put it up now and correct it whenever she likes. She needs no plan for it, and what is already out cannot go out by mistake.
+
+What remains is a short personal text. That one deserves a harder question: who will miss it if it never appears at all? If Eva thinks of three names, it is not a page but three letters. And [a personal letter](connector:personal-letters) can be written in a way that no public site allows.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Přijdou sami, nebo jim to musíš říct?"
+en.title = "Will they come, or do you have to tell them?"
+cs.body = """
+Stránka nikoho neosloví. Leží na své adrese a čeká, až ji někdo otevře. Hodí se proto pro lidi, které neznáš a kteří budou hledat sami: čtenáře starého webu, uživatele programu, kolegy z oboru. Těm poslouží líp než [příspěvek na síti](connector:social-post), který brzy zapadne pod ostatními.
+
+Kdo se o tebe bude bát, ten nemá hledat adresu. Rodina a kolegové potřebují zprávu od člověka. A pokud máš web na GitHubu, přečti si i o [zveřejnění na GitHub Pages](connector:pages-publication). Ve veřejném repozitáři je totiž vidět nejen stránka, ale i to, co jsi z ní dřív vyškrtl.
+
+Cena se platí až později. Někdo musí hlídat hosting, doménu a také to, co mezitím přestalo platit. Když takového člověka nemáš, dej text spolku nebo komunitě, která svůj web udrží i bez tebe. A když nemáš ani čtenáře, kteří by přišli, nezveřejňuj nic. Nevydaná stránka nikomu neublíží.
+"""
+en.body = """
+A page speaks to nobody. It lies at its address and waits for someone to open it. So it suits people you do not know who will come looking by themselves: readers of an old site, users of a program, others in your field. It serves them better than [a post on a network](connector:social-post), which soon sinks below the rest.
+
+Whoever will worry about you should not have to look for an address. Family and colleagues need word from a person. And if your site is on GitHub, read about [publishing on GitHub Pages](connector:pages-publication) too. In a public repository people see not only the page but also what you once crossed out of it.
+
+The price comes later. Somebody has to mind the hosting, the domain, and whatever has stopped being true in the meantime. If you have no such person, give the text to a club or a community that keeps its site going without you. And if you have no readers who would come, publish nothing. A page that never went out hurts nobody.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Souhlas, který mezitím vypršel"
+en.title = "Consent that has run out"
+cs.body = """
+Vezmi si nevinnou fotku z chaty: tři lidé u ohně, pod ní jména a název údolí. Když vznikla, nikomu nevadila. Od té doby se jeden z nich odstěhoval před bývalým partnerem a dává pozor, aby nebylo znát, kde tráví víkendy. Ty to nevíš. Stránka leží schválená a nikdo z fotky netuší, že jednou vyjde.
+
+Tohle plán nepozná. Má pohlídat, že vyjde přesně ta verze, kterou jsi podepsal, ne že je pořád slušné ji vydat. Čím déle stránka čeká, tím spíš někomu ublíží. A zrovna v den vydání nejsi po ruce, abys obrázek stáhl a omluvil se.
+
+Obrana je prostá. Na veřejnou stránku patří jen lidé, kteří o ní vědí. Ptej se jich znovu pokaždé, když plán [měníš a podepisuješ](guide:revise-plan), a kdo váhá, toho vynech. Počítej i s tím, že stránka míří ven a ty jsi v pořádku. Dokud běží ochranná lhůta, [stačí odvolání nebo pozdní odpověď](rule:hold-and-stand-down). Potom vypneš adresu, ale ne paměť těch, kdo četli.
+"""
+en.body = """
+Take an innocent photo from a cottage: three people by a fire, with names and the name of the valley underneath. When it was taken, nobody minded. Since then one of them has moved away from a former partner and is careful not to show where they spend their weekends. You do not know. The page lies there approved, and nobody in the photo suspects that it will come out one day.
+
+The plan cannot tell. It is meant to make sure that the exact version you signed goes out, not that publishing it is still decent. The longer a page waits, the more likely it is to hurt someone. And on the very day it appears you are not there to take the picture down and say sorry.
+
+The defence is simple. Only people who know about a public page belong on it. Ask them again each time you [change and sign the plan](guide:revise-plan), and leave out anyone who hesitates. It may also happen that the page is about to go out while you are fine. As long as the hold is running, [a stand-down or a late answer is enough](rule:hold-and-stand-down). After that you can switch off the address, but not the memory of those who read it.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Vystav, co můžeš, a zbytek škrtni"
+en.title = "Put up what you can and cross out the rest"
+cs.body = """
+Nasazení stránky dnes neexistuje, ani jako simulace. Přehrát si můžeš jen to, co by mu předcházelo. V [Petřině běhu](simulation:confidential-bundle) jsou splněné všechny podmínky, trvá ochranná lhůta 24 hodin a jediné odvolání všechno zruší. Zeptej se při tom sám sebe, jestli by ti u veřejné stránky takový čas stačil na cestu domů ke klíči.
+
+Pak otevři svůj koncept. Co obstojí i dnes, zveřejni vlastní rukou. Co se týká druhého člověka, přečti mu nahlas a sleduj, jak se u toho tváří. Co patří jen blízkým, přesuň do dopisů. Možná ti na konci nezůstane nic, co by mělo čekat na plán. To je dobrý výsledek.
+
+Nakonec napiš, kdo smí web změnit nebo vypnout, a domluv se s ním. U vlastní adresy sem patří i [předání domény](connector:domain-dns-handover), protože o propadlé jméno si může říct kdokoli. Jak [oddělit soukromé od veřejného](lesson:recipient-and-control), si vyzkoušíš v krátké lekci. Kdo skládá celek z více kousků, najde oporu na stránce o [odkazu, nad kterým máš kontrolu](audience:digital-legacy).
+"""
+en.body = """
+Putting a page online does not exist today, not even as a simulation. You can only play what would come before it. In [Petra's run](simulation:confidential-bundle) every condition is met, a hold of 24 hours is on, and a single stand-down cancels it all. Ask yourself as you watch whether, for a public page, that would give you enough time to get home to your key.
+
+Then open your draft. What holds good today, publish with your own hand. What concerns another person, read aloud to them and watch their face. What belongs only to those close to you, move into letters. Perhaps nothing will be left that should wait for a plan. That is a good result.
+
+Last, write down who may change the site or switch it off, and agree it with them. With an address of your own this includes [handing over the domain](connector:domain-dns-handover), because anyone can ask for a name that has lapsed. A short lesson lets you practise [telling private from public](lesson:recipient-and-control). Those putting together a whole from several pieces will find support on the page about [a legacy you stay in control of](audience:digital-legacy).
+"""
+
+[[question]]
+cs.q = "Nestačí dát stránku na tajnou adresu a nikomu ji neříct?"
+en.q = "Is it not enough to put the page at a secret address and tell nobody?"
+cs.a = "Ne. Adresu prozradí přeposlaný odkaz, historie prohlížeče nebo sám hosting a ty si toho ani nevšimneš. Co nemá nikdo vidět, na veřejný server nepatří, ani na zkoušku. Drž to doma a zašifrované."
+en.a = "No. A forwarded link, the history of a browser or the hosting itself gives the address away, and you will not even notice. What nobody should see does not belong on a public server, not even as a test. Keep it at home and encrypted."
+
+[[question]]
+cs.q = "Kdo stránku opraví, když zrovna nejsem k zastižení?"
+en.q = "Who corrects the page when I cannot be reached?"
+cs.a = "Plán ne, jeho práce nasazením končí. Určeného člověka vyber předem a dej mu vlastní přístup, ne svoje heslo. Domluvte si jedno pravidlo: když o to požádá někdo, kdo je na stránce zmíněný, obsah nejdřív zmizí a teprve pak se mluví."
+en.a = "Not the plan, its work ends once the page is up. Choose a person beforehand and give them access of their own, not your password. Agree on one rule: when somebody mentioned on the page asks for it, the content comes down first and the talking follows."
