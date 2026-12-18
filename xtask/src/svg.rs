@@ -647,19 +647,45 @@ pub fn portrait(motif: &str) -> Result<String, String> {
     Ok(s)
 }
 
+/// The photograph a card is laid over by scripts/cards.mjs: a file under site/static, and where
+/// its frame begins; it reaches the card's right edge.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Photo {
+    pub file: String,
+    pub left: u32,
+}
+
 /// A 1200x630 social card: kicker, a title of up to four lines and a summary of up to three in
-/// the left column, and on the right the people the page is for (`crate::portrait::group`).
+/// the left column, and on the right the people the page is for: their photograph, or the drawn
+/// ones (`crate::portrait::group`) when there is none.
 pub fn card_with(
     kicker: &str,
     title: &str,
     sub: &str,
     lang: &str,
     people: &[&crate::portrait::Persona],
+    photo: Option<&Photo>,
 ) -> String {
-    let person = (!people.is_empty()).then_some(());
+    let person = (photo.is_some() || !people.is_empty()).then_some(());
     let mut s = open(1200, 630, title);
-    let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
-    crate::portrait::group(&mut s, people, 760.0);
+    if let Some(p) = photo {
+        s = s.replacen(
+            "<svg ",
+            &format!(
+                "<svg data-photo=\"{}\" data-left=\"{}\" ",
+                esc(&p.file),
+                p.left
+            ),
+            1,
+        );
+        // The photograph lies under the card: the shade is solid under the text and clears where
+        // the people are.
+        let (solid, clear) = if p.left == 0 { (30, 66) } else { (51, 70) };
+        let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"{solid}%\" stop-color=\"#0b1533\"/><stop offset=\"{clear}%\" stop-color=\"#0b1533\" stop-opacity=\"0\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
+    } else {
+        let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"1200\" height=\"630\" fill=\"url(#g)\"/>");
+        crate::portrait::group(&mut s, people, 760.0);
+    }
     let (title_w, title_lines, title_px, title_dy, sub_w, sub_px) = if person.is_some() {
         (21, 4, 52, 60.0, 42, 25)
     } else {
@@ -708,6 +734,20 @@ pub fn card_with(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_card_with_a_photograph_names_it_and_draws_nobody() {
+        let drawn = crate::portrait::persona("friend").unwrap();
+        let photo = Photo {
+            file: "img/a.webp".into(),
+            left: 600,
+        };
+        let card = card_with("K", "T", "S", "cs", &[&drawn], Some(&photo));
+        assert!(card.contains("data-photo=\"img/a.webp\" data-left=\"600\""));
+        assert!(card.contains("stop-opacity=\"0\""));
+        let plain = card_with("K", "T", "S", "cs", &[&drawn], None);
+        assert!(!plain.contains("data-photo") && plain.len() > 2 * card.len());
+    }
 
     #[test]
     fn a_dark_twin_swaps_each_palette_colour_once_and_keeps_the_rest() {

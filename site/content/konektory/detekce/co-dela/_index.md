@@ -14,8 +14,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "detection"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Co dělá · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom…"
-og_image = "social/cs/facet-detection-role.png"
+og_alt = "Co dělá · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom…"
+og_image = "social/cs/facet-detection-role.jpg"
 path = "konektory/detekce/co-dela/"
 title_tag = "Co dělá · Konektory detekce · Grand Finale"
 

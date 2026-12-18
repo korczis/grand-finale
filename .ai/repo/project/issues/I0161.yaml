@@ -14,7 +14,7 @@ scope:
   - "xtask/src/connectors.rs"
   - "registry/site.toml"
   - "tests/e2e/social.spec.mjs"
-  - ".ai/repo/rules/project/every-page-has-its-own-social-card.v1.md"
+  - ".ai/repo/rules/project/every-page-has-its-own-social-card.v2.md"
 depends_on: [I0147]
 acceptance_criteria:
   - "tests/e2e/social.spec.mjs passes on the build and on production: the full OG and Twitter set on every sitemap page, no shared card, every card a 1200x630 PNG with an illustration"

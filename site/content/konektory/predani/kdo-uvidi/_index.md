@@ -14,8 +14,8 @@ facet_text = "Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezen
 family = "release"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Kdo uvidí · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezený okruh lidí, nebo kdokoli. Přehled…"
-og_image = "social/cs/facet-release-visibility.png"
+og_alt = "Kdo uvidí · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezený okruh lidí, nebo kdokoli. Přehled pro…"
+og_image = "social/cs/facet-release-visibility.jpg"
 path = "konektory/predani/kdo-uvidi/"
 title_tag = "Kdo uvidí · Konektory předání · Grand Finale"
 

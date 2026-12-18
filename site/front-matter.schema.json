@@ -46,7 +46,7 @@
         },
         "og_image": {
           "description": "The page's own social card, 1200x630, rendered by `cargo xtask cards`.",
-          "type": "string", "pattern": "^social/(cs|en)/[a-z0-9_-]+\\.png$"
+          "type": "string", "pattern": "^social/(cs|en)/[a-z0-9_-]+\\.jpg$"
         },
         "og_alt": { "type": "string", "minLength": 10, "maxLength": 200 },
         "tags": {
