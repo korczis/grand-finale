@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T00:22:16Z
+started_at: 2026-12-18T00:22:15Z
+started_event: sha256:8807d846dde16d66597379e9420188b7e4cd9d298a43b2fad737b9a133d91b70
+verified_at: 2026-12-18T00:22:15Z
+verified_event: sha256:d3cfb3cfd7d8becbb7ca677609d8cefd5187552e3e9be9ee4abf24bd75ec4c51
+completed_at: 2026-12-18T00:22:16Z
+completed_event: sha256:d3d5d12f085292f0c0d4fe705c0151bea2a502f5fa3d4691935a18741b837c46
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: test
+    command: "curl -s https://korczis.github.io/grand-finale/revision.txt && GF_LIVE=1 npx playwright test -c tests/e2e/playwright.config.mjs"
+    result: "production serves 100e21b22ac1ed5848b0b316e5baf9de494106b0; 326 passed, 1 skipped against the live site; phone and desktop screenshots of /konektory/ and a connector page checked"
+    artifact: "https://korczis.github.io/grand-finale/konektory/"
+    commit: 100e21b22ac1ed5848b0b316e5baf9de494106b0
+    recorded_at: 2026-12-18T00:22:16Z
