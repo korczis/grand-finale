@@ -217,6 +217,16 @@ path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [[extra.trace]]
 id = "quorum.conflict"
 label = "The attestations conflict; the quorum cannot be decided"

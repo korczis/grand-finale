@@ -261,6 +261,21 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [extra.task]
 path = "en/connectors/release/#hand-over-control-or-run-a-procedure"
 title = "Hand over control or run a procedure"

@@ -208,6 +208,16 @@ path = "en/rules/deliberate-confirmation/"
 status = "implemented"
 title = "A deliberate confirmation closes the cycle"
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [[extra.trace]]
 id = "evidence.ignored.activity_is_not_confirmation"
 label = "Activity recorded, confirms nothing"

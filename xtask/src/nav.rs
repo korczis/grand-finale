@@ -163,7 +163,7 @@ pub struct Navigation {
 }
 
 /// A sidebar item: its key, its overview page and the kind of the pages below it.
-const SECTIONS: [(&str, Kind, Option<Kind>); 12] = [
+const SECTIONS: [(&str, Kind, Option<Kind>); 14] = [
     ("how", Kind::How, None),
     ("audiences", Kind::Audiences, Some(Kind::Audience)),
     ("features", Kind::Features, Some(Kind::Feature)),
@@ -182,7 +182,9 @@ const SECTIONS: [(&str, Kind, Option<Kind>); 12] = [
     ("simulate", Kind::Simulate, Some(Kind::Simulation)),
     ("academy", Kind::Academy, Some(Kind::AcademyLesson)),
     ("faq", Kind::Faq, None),
+    ("topics", Kind::Topics, Some(Kind::Topic)),
     ("architecture", Kind::Architecture, Some(Kind::ArchPage)),
+    ("api", Kind::Api, None),
     ("about", Kind::About, None),
 ];
 
@@ -1112,6 +1114,7 @@ fn sidebar(reg: &Registry, pages: &[Page], lang: &str) -> Value {
             .unwrap_or(match key {
                 "how" => reg.site.how.get(lang).title.clone(),
                 "about" => reg.about.about.get(lang).title.clone(),
+                "api" => reg.tools.page.get(lang).nav.clone(),
                 _ => sec.get(key).cloned().unwrap_or_default(),
             })
     };
@@ -1526,8 +1529,33 @@ fn page_diagrams(ctx: &mut Ctx, pages: &[Page], lang: &str) -> Vec<Diagram> {
     out
 }
 
+/// The entries of a navigation file without a name a reader could see or hear.
+fn nameless(v: &Value) -> Vec<String> {
+    let mut found = Vec::new();
+    match v {
+        Value::Object(o) => {
+            let name = o.get("title").and_then(Value::as_str);
+            if o.contains_key("title") && name.is_none_or(|t| t.trim().is_empty()) {
+                let at = o.get("path").or(o.get("key")).unwrap_or(v);
+                found.push(format!("the navigation entry {at} has no name"));
+            }
+            found.extend(o.values().flat_map(nameless));
+        }
+        Value::Array(a) => found.extend(a.iter().flat_map(nameless)),
+        _ => {}
+    }
+    found
+}
+
 pub fn write(ctx: &mut Ctx, root: &Path, pages: &[Page], out: &mut Out) -> Result<(), String> {
     let reg = ctx.reg;
+    for lang in LANGS {
+        let mut found = nameless(&sidebar(reg, pages, lang));
+        found.extend(nameless(&search(reg, pages, lang)));
+        if !found.is_empty() {
+            return Err(format!("{lang}: {}", found.join("\n  ")));
+        }
+    }
     let mut put = |file: String, v: &Value| {
         // One line per entry keeps the files small; they are data, not reading matter.
         out.write(root, &file, &format!("{v}\n"))
@@ -1597,6 +1625,33 @@ mod tests {
         let mut n = reg.nav.clone();
         change(&mut n);
         problems(&n, &reg, &sims).join("\n")
+    }
+
+    #[test]
+    fn an_entry_without_a_name_is_refused() {
+        let named = json!([{"title": "API", "path": "api/", "children": [{"title": "A"}]}]);
+        assert_eq!(nameless(&named), Vec::<String>::new());
+        let bare = json!({"items": [{"title": " ", "path": "api/"}, {"key": "k", "title": null}]});
+        assert_eq!(
+            nameless(&bare),
+            [
+                "the navigation entry \"api/\" has no name",
+                "the navigation entry \"k\" has no name"
+            ]
+        );
+    }
+
+    #[test]
+    fn every_sidebar_item_has_its_icon() {
+        let file = root().join("site/templates/partials/sidebar.html");
+        let template = std::fs::read_to_string(file).expect("the sidebar's template");
+        let icons = template.split("set icons = {").nth(1).expect("the icons");
+        let icons = icons.split('}').next().expect("the end of the icons");
+        let items = SECTIONS.iter().map(|(key, ..)| *key).chain(SPECIAL);
+        let bare: Vec<&str> = items
+            .filter(|key| !icons.contains(&format!("\"{key}\": \"")))
+            .collect();
+        assert!(bare.is_empty(), "no icon in sidebar.html for {bare:?}");
     }
 
     #[test]

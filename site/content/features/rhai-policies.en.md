@@ -21,6 +21,7 @@ graph = "gen/plan.svg"
 graph_alt = "How it works: Your own plan rules"
 graph_focus = "calm"
 graph_src = "gen/graph/feature-rhai-policies.en.json"
+graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "rhai-policies"
 kind = "feature"
 lang = "en"
@@ -38,6 +39,170 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/run-family-archive-handover.en.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.en.json"
+start = 4
+title = "The designated recipient gets the archive"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "release.2:release.3"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "It went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+node = "release.3"
+node_kind = "action"
+node_name = "Effect"
+offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.hits]]
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the brother"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "en/simulate/digital-archive-handover/"
+state = "effected"
+state_label = "Handed over"
+title = "Passing a digital archive to a designated recipient"
+
+[extra.cases.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.en.json"
+start = 4
+title = "A friend reaches you"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "step-7:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: contact"
+n = 7
+node = "step-7"
+node_kind = "attestation"
+node_name = "Accepted"
+offset = "+8d"
+then = "A friend confirmed contact; the cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[[extra.cases.hits]]
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+
+[extra.cases.story]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
+[extra.cases.use_case]
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
+id = "friend-confirmation"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/run-cancel-during-hold.en.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.en.json"
+start = 4
+title = "You stop it during the hold"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "step-16:release.3"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "You stand down: nothing happens"
+n = 16
+node = "step-16"
+node_kind = "action"
+node_name = "Accepted"
+offset = "+10d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+
+[extra.cases.story]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[extra.cases.use_case]
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+id = "confidential-bundle"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.crumbs]]
 label = "Home"
@@ -77,6 +242,41 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.presence]]
+count = 3
+href = "en/features/rhai-policies/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 1
+href = "en/features/rhai-policies/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 1
+href = "en/features/rhai-policies/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 2
+href = "en/features/rhai-policies/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 1
+href = "en/features/rhai-policies/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/rhai-policies.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#rhai-policies"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
@@ -88,9 +288,22 @@ path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
 title = "The policy proposes, the host enforces"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.task]
 path = "en/features/#decide-when-to-act"
 title = "Decide when to act"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
 
 [[extra.use_cases]]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."

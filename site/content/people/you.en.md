@@ -459,6 +459,26 @@ id = "hold-and-stand-down"
 path = "en/rules/hold-and-stand-down/"
 status = "implemented"
 title = "The hold and the stand-down"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 +++
 You decide in advance how often the plan sends you a challenge, how long you have to answer, which friends it asks when you stay silent, and what must hold before anything is released. Every effect, a letter to your family or an archive for an editor, has its own rule.
 

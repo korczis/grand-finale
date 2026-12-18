@@ -240,6 +240,12 @@ value = "recovery-after-outage"
 
 [[extra.facets.values]]
 count = 1
+label = "Večerní cesta domů: jedno upozornění a nic víc"
+path = "scenare/vecerni-cesta-domu/"
+value = "evening-walk"
+
+[[extra.facets.values]]
+count = 1
 label = "Podvržená a znovu použitá odpověď"
 path = "scenare/podvrzene-odpovedi/"
 value = "forged-replies"
@@ -913,8 +919,8 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Výpadek kontaktu: neznámý stav místo eskalace", "Stejné mlčení, opatrnější pravidlo"]
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Výpadek kontaktu: neznámý stav místo eskalace", "Stejné mlčení, opatrnější pravidlo", "Večerní cesta domů: jedno upozornění a nic víc"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 valid = "Spustí ji jen ověřené mlčení: výzva vypršela bez odpovědi a kanály byly po celé okno prokazatelně zdravé. Když je stav kanálů neznámý, plán se pozastaví a nikoho neburcuje. Opatrnější plán počká i na druhý zmeškaný cyklus."
 visibility = "recipients"
 visibility_label = "jen příjemci"
@@ -1330,6 +1336,26 @@ words = "Balíček pro obnovu Recovery package Balíček pro obnovu · Šifrovan
 [extra.other_family]
 path = "konektory/detekce/"
 title = "Konektory detekce"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [[extra.tree]]
 alt = "alert-a-person-or-a-team"

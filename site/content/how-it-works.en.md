@@ -276,6 +276,12 @@ waiting = "Waiting for the next cycle or evidence"
 path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
+[extra.cases.story]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
@@ -826,6 +832,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-silent-release.svg"
 trace_digest = "sha256:52b226d0b56466db1291bc2dff8389ae260972b54241f36114d8e463f650ffa8"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -866,6 +873,16 @@ offset = "+11d1h"
 reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
 recipient_labels = ["the editor", "the lawyer"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"

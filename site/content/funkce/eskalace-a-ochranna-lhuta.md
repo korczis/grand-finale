@@ -35,6 +35,7 @@ graph = "gen/plan-policy.svg"
 graph_alt = "Jak to funguje: Eskalace a ochranná lhůta"
 graph_focus = "quiet"
 graph_src = "gen/graph/feature-escalation-grace.cs.json"
+graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "escalation-grace"
 kind = "feature"
 lang = "cs"
@@ -71,6 +72,189 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.audiences]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/run-family-archive-handover.cs.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.cs.json"
+start = 4
+title = "Archiv převezme určený příjemce"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "release.2:release.3"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "Předání proběhlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+node = "release.3"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.cases.decided.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["bratr"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "simulace/predani-digitalniho-archivu/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání digitálního archivu určenému příjemci"
+
+[extra.cases.use_case]
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+id = "archive-handover"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.cs.json"
+start = 4
+title = "Přítel tě zastihne"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "step-7:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a"
+n = 7
+node = "step-7"
+node_kind = "attestation"
+node_name = "Přijato"
+offset = "+8d"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[extra.cases.story]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.cases.use_case]
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+id = "friend-confirmation"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/run-cancel-during-hold.cs.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.cs.json"
+start = 4
+title = "Zastavíš to v ochranné lhůtě"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "step-16:release.3"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+node = "step-16"
+node_kind = "action"
+node_name = "Přijato"
+offset = "+10d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.cases.hits]]
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+
+[extra.cases.story]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.cases.use_case]
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
+id = "confidential-bundle"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -123,6 +307,41 @@ id = "hold-started"
 path = "zpetna-vazba/ochranna-lhuta-bezi/"
 title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
 
+[[extra.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/eskalace-a-ochranna-lhuta/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 5
+href = "funkce/eskalace-a-ochranna-lhuta/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 4
+href = "funkce/eskalace-a-ochranna-lhuta/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/escalation-grace.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#death"
 title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
@@ -145,9 +364,44 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
 title = "Ochranná lhůta a odvolání"
 
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [extra.task]
 path = "funkce/#rozhodnout-kdy-zasahnout"
 title = "Rozhodnout, kdy zasáhnout"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cancel-during-hold.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/early-stand-down.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/late-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
@@ -169,6 +423,13 @@ id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.use_cases]]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.walks]]
 coverage = "direct"
@@ -211,5 +472,19 @@ sim = "simulace/potvrzeni-pritelem/"
 step = "simulace/potvrzeni-pritelem/?step=4#s4"
 title = "Potvrzení přítelem uzavře cyklus"
 watch = "Pravidlo navrhuje, hostitel ověřil meze"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "planned-absence"
+label = "Tvoje odvolání: nic se nestane"
+n = 21
+offset = "+24d12h"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+step = "simulace/planovana-nepritomnost/?step=21#s21"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+watch = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
 +++
 Když se neozveš, [plán](/grand-finale/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/grand-finale/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.

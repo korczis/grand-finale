@@ -72,6 +72,10 @@
     const background = [...document.querySelectorAll('body > nav, #main-content, body > a[href="#main"]')];
     const wide = window.matchMedia('(min-width: 1024px)');
     let wasOpen = false;
+    // The browser may drop the focus of a link that narrowing hides before the change is announced,
+    // so the sidebar remembers that it held it.
+    let held = false;
+    document.addEventListener('focusin', (event) => { held = drawer.contains(event.target); });
 
     const revealCurrent = () => {
       const current = scroll.querySelector('[aria-current="page"]');
@@ -106,7 +110,7 @@
     wide.addEventListener('change', () => {
       if (wide.matches && drawer.getAttribute('aria-modal') === 'true') {
         window.FlowbiteInstances.getInstance('Drawer', 'sidebar').hide();
-      } else if (!wide.matches && drawer.contains(document.activeElement)) {
+      } else if (!wide.matches && held) {
         toggle.focus({ preventScroll: true });
       }
       sync();
@@ -142,6 +146,32 @@
           localStorage.setItem('color-theme', this.dark ? 'dark' : 'light');
         } catch (e) {}
         window.dispatchEvent(new CustomEvent('gf:theme'));
+      },
+    }));
+
+    // Narrows the lists inside it as the reader types, without accents or case; a group left with
+    // nothing to show goes too.
+    Alpine.data('filter', () => ({
+      q: '',
+      shown: 0,
+      init() {
+        this.apply();
+        this.$watch('q', () => this.apply());
+      },
+      apply() {
+        const plain = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        const words = plain(this.q).split(/\s+/).filter(Boolean);
+        this.shown = 0;
+        for (const group of this.$root.querySelectorAll('[data-filter-group]')) {
+          let kept = 0;
+          for (const item of group.querySelectorAll('[data-filter-item]')) {
+            const text = plain(item.textContent);
+            item.hidden = !words.every((w) => text.includes(w));
+            if (!item.hidden) kept += 1;
+          }
+          group.hidden = kept === 0;
+          this.shown += kept;
+        }
       },
     }));
 

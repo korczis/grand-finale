@@ -150,6 +150,21 @@ visibility_label = "recipients only"
 kind = "simulator capability"
 ref = "channel.chain.simulated"
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [extra.task]
 path = "en/connectors/detection/#confirm-with-a-signature"
 title = "Confirm with a signature"

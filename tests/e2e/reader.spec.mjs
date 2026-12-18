@@ -21,6 +21,15 @@ test.describe('phone', () => {
       expect(small).toEqual([]);
     });
   }
+  test('narrowing the window moves the focus out of the sidebar that becomes a drawer', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(BASE);
+    await page.locator('#sidebar li a').first().focus();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('[data-drawer-toggle=sidebar]')).toBeFocused();
+    await expect(page.locator('#sidebar')).toHaveJSProperty('inert', true);
+  });
+
   test('a page chosen in the phone drawer closes it, a new tab does not', async ({ page }) => {
     await page.goto(BASE);
     const drawer = page.locator('#sidebar');

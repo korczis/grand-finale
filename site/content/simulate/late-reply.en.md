@@ -108,6 +108,7 @@ state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 timeline = "gen/timeline-late-confirmation.svg"
 trace_digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -303,6 +304,26 @@ id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [extra.use_case]
 description = "Klára answers a day after the deadline, and her signature still stops everything."

@@ -161,6 +161,11 @@ key = "exceptions"
 label = "Exceptions"
 text = "Riskier changes (a shorter [window](/grand-finale/en/glossary/#window), a lower threshold) will need a cooling-off and a second [channel](/grand-finale/en/glossary/#channel): design."
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"

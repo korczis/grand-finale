@@ -224,6 +224,11 @@ path = "pravidla/shoda-uzlu/"
 status = "simulated"
 title = "Shoda serverů na stejném stavu"
 
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [[extra.trace]]
 id = "cancel.stand_down"
 label = "Tvoje odvolání: nic se nestane"

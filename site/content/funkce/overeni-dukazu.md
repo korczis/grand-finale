@@ -38,6 +38,7 @@ graph = "gen/plan.svg"
 graph_alt = "Jak to funguje: Ověření důkazů"
 graph_focus = "yes"
 graph_src = "gen/graph/feature-evidence-verification.cs.json"
+graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-channel-outage.cs.json"]
 id = "evidence-verification"
 kind = "feature"
 lang = "cs"
@@ -74,6 +75,184 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/run-family-archive-handover.cs.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.cs.json"
+start = 3
+title = "Archiv převezme určený příjemce"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "release.2:release.3"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "Předání proběhlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+node = "release.3"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.cases.decided.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.cases.hits]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["bratr"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "simulace/predani-digitalniho-archivu/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání digitálního archivu určenému příjemci"
+
+[extra.cases.use_case]
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+id = "archive-handover"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.cs.json"
+start = 3
+title = "Přítel tě zastihne"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "step-7:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a"
+n = 7
+node = "step-7"
+node_kind = "attestation"
+node_name = "Přijato"
+offset = "+8d"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+
+[extra.cases.story]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.cases.use_case]
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+id = "friend-confirmation"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/run-channel-outage.cs.json"
+id = "channel-outage"
+nodes = ["schedule", "challenge", "window", "review"]
+released = []
+src = "gen/cases/channel-outage.cs.json"
+start = 3
+title = "Vypadne poskytovatel spojení"
+
+[extra.cases.decided]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+edge = "challenge:window"
+engine_rule = "window.unknown_observation"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+node = "window"
+node_kind = "window"
+node_name = "Čas na odpověď"
+offset = "+7d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.cases.hits]]
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d"
+
+[extra.cases.story]
+path = "simulace/vypadek-kontaktu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[extra.cases.use_case]
+description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
+id = "contact-outage"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -148,6 +327,41 @@ id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
+[[extra.presence]]
+count = 3
+href = "funkce/overeni-dukazu/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 3
+href = "funkce/overeni-dukazu/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 4
+href = "funkce/overeni-dukazu/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/evidence-verification.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#evidence-verification"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#outage"
 title = "Co když vypadne SMS brána nebo e-mail?"
@@ -173,9 +387,30 @@ path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [extra.task]
 path = "funkce/#rozhodnout-kdy-zasahnout"
 title = "Rozhodnout, kdy zasáhnout"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/automated-activity.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/channel-outage.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
 
 [[extra.use_cases]]
 description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."

@@ -145,6 +145,8 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [connector-telegram-bot.en.json](connector-telegram-bot.en.json) | — |
 | [connector-trusted-friend-attestation.cs.json](connector-trusted-friend-attestation.cs.json) | — |
 | [connector-trusted-friend-attestation.en.json](connector-trusted-friend-attestation.en.json) | — |
+| [evening-walk.cs.json](evening-walk.cs.json) | Synthetic evening walk: a missed check-in or an SOS raises only a safety notice |
+| [evening-walk.en.json](evening-walk.en.json) | Synthetic evening walk: a missed check-in or an SOS raises only a safety notice |
 | [family-legacy.cs.json](family-legacy.cs.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [family-legacy.en.json](family-legacy.en.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [feature-encrypted-bundle.cs.json](feature-encrypted-bundle.cs.json) | — |
@@ -287,6 +289,8 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [run-conflicting-attestations.en.json](run-conflicting-attestations.en.json) | — |
 | [run-early-stand-down.cs.json](run-early-stand-down.cs.json) | — |
 | [run-early-stand-down.en.json](run-early-stand-down.en.json) | — |
+| [run-evening-walk-missed.cs.json](run-evening-walk-missed.cs.json) | — |
+| [run-evening-walk-missed.en.json](run-evening-walk-missed.en.json) | — |
 | [run-family-archive-handover.cs.json](run-family-archive-handover.cs.json) | — |
 | [run-family-archive-handover.en.json](run-family-archive-handover.en.json) | — |
 | [run-forged-and-replayed.cs.json](run-forged-and-replayed.cs.json) | — |

@@ -61,6 +61,12 @@ state = "awaiting"
 state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
+[[extra.counter]]
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -107,6 +113,7 @@ state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 timeline = "gen/timeline-channel-outage.svg"
 trace_digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -196,6 +203,11 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 
 [extra.use_case]
 description = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."

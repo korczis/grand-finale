@@ -48,6 +48,20 @@ image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.audiences]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
 [[extra.connectors_detection]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -100,7 +114,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
 coverage = "explains"
@@ -326,6 +340,7 @@ state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 timeline = "gen/timeline-late-confirmation.svg"
 trace_digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -516,4 +531,24 @@ name = "Klára"
 paragraph = "Klára byla týden na hřebeni bez signálu a okno na odpověď jí uteklo. Cesty k ní přitom podle hlášení fungovaly, a plán se proto zeptal přátel. Ana už po 2 hodinách podepsala, že Kláru nezastihla. Jenže druhý den sešla Klára do údolí a podepsala odpověď na původní výzvu. Přišla pozdě, ale platila. Plán cyklus zavřel, na další přátele nečekal a nikdo nic nedostal."
 perex = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
 sentence = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 +++

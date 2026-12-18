@@ -242,6 +242,13 @@ path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.related.items]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.related.items]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
@@ -308,6 +315,26 @@ id = "unknown-is-not-silence"
 path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 title = "Unknown is not silence"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.trace]]
 id = "evidence.rejected."

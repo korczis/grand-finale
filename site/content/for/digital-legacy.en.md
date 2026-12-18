@@ -74,7 +74,7 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "SMS check-in"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -106,7 +106,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
@@ -328,7 +328,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -534,6 +534,13 @@ text = "A rule sees no clock and nothing outside the plan, so nobody can sway it
 title = "Escalation and grace periods"
 
 [[extra.related_audiences]]
+description = "Shares: A late reply stops the cycle · The hold and the stand-down · Separate conditions per effect · Escalation and grace periods"
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.related_audiences]]
 description = "Shares: The hold and the stand-down · Encrypted bundle handover · Separate conditions per effect"
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
@@ -541,18 +548,11 @@ path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.related_audiences]]
-description = "Shares: The hold and the stand-down · Separate conditions per effect"
-id = "maintainers-founders"
-image = "gen/audience-successor.svg"
-path = "en/for/maintainers-and-founders/"
-title = "A project that is not left without a maintainer"
-
-[[extra.related_audiences]]
-description = "Shares: Escalation and grace periods"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "en/for/family-and-friends/"
-title = "What a friend sees when asked to confirm"
+description = "Shares: A late reply stops the cycle · The hold and the stand-down · Escalation and grace periods"
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -680,6 +680,16 @@ name = "Jana"
 paragraph = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
 perex = "Jana has been sorting the family archive for years and knows who should have it one day. She does not want anything to move just because she is quiet for a while. The plan asks her first, then her friends, and until the hold ends the last word is hers."
 sentence = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.templates]]
 editor = "en/simulate/?template=family-archive-handover#editor"

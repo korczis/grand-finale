@@ -74,7 +74,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 coverage = "explains"
@@ -1150,6 +1150,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-family-archive-handover.svg"
 trace_digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -1488,4 +1489,24 @@ name = "Jana"
 paragraph = "The plan sent Jana a challenge by e-mail, SMS and in a Git repository. She did not answer for seven days, although all three ways worked. So the plan asked Ana, Ben and Cyril. Ana and Ben signed that they could not reach her. After three days the friends' window closed and two of the three nodes confirmed the same state. Then a hold of 24 hours ran, in which one signature from Jana would have stopped everything. She did not write, so her brother received the archive. The archive is made up and all of this was only simulated."
 perex = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
 sentence = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 +++

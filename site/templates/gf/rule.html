@@ -21,6 +21,9 @@
     </tbody>
   </table>
 </div>
+{%- if ex.cases is defined %}
+{% set g_focus = "" %}{% include "gf/parts/moments.html" %}
+{%- endif %}
 <section class="mt-8" id="engine" aria-labelledby="eng">
   <h2 id="eng" class="mb-2 text-xl font-bold text-heading">{{ trans(key="engine_rules", lang=lang) }}</h2>
   <ul class="flex flex-wrap gap-2">{% for e in ex.engine_rules %}<li><code class="break-all rounded-base bg-neutral-secondary-medium px-2 py-1 text-base sm:text-sm text-heading">{{ e }}{% if e is ending_with(pat=".") %}*{% endif %}</code></li>{% endfor %}</ul>

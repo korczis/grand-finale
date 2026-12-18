@@ -43,6 +43,13 @@ image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -142,6 +149,21 @@ use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 [[extra.simulated_by]]
 kind = "evidence type"
 ref = "evidence.activity"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.task]
 path = "en/connectors/detection/#watch-systems-and-availability"

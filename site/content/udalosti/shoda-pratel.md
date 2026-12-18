@@ -217,6 +217,16 @@ path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [[extra.trace]]
 id = "quorum.conflict"
 label = "Potvrzení si odporují, shodu nelze určit"

@@ -40,6 +40,13 @@ image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
 [[extra.connectors_detection]]
 coverage = "direct"
 coverage_label = "The run really uses it"
@@ -56,7 +63,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 coverage = "explains"
@@ -116,7 +123,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -353,6 +360,7 @@ state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 timeline = "gen/timeline-friend-confirms-contact.svg"
 trace_digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -539,4 +547,19 @@ name = "Ana"
 paragraph = "Jana did not manage to answer within 7 days, although the ways to reach her worked. So the plan asked Ana, Ben and Cyril to confirm. Ana got in touch with Jana and signed the next day that she had reached her. She kept her reason to herself; the plan holds only its digest. The cycle closed at once. Ben and Cyril no longer had to answer, nobody received anything, and the next challenge comes on schedule."
 perex = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
 sentence = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

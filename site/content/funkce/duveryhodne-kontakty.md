@@ -39,6 +39,7 @@ graph = "gen/plan-friends.svg"
 graph_alt = "Jak to funguje: Důvěryhodné kontakty"
 graph_focus = "asked"
 graph_src = "gen/graph/feature-trusted-contacts.cs.json"
+graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
@@ -69,6 +70,201 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
+
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+graph = "gen/graph/run-family-archive-handover.cs.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.cs.json"
+start = 7
+title = "Archiv převezme určený příjemce"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "release.2:release.3"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "Předání proběhlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+node = "release.3"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+11d1h"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.cases.decided.rule]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.cases.hits]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 7
+offset = "+8d"
+
+[[extra.cases.hits]]
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Předání obsahu (simulovaně)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["bratr"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "simulace/predani-digitalniho-archivu/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání digitálního archivu určenému příjemci"
+
+[extra.cases.use_case]
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+id = "archive-handover"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.cs.json"
+start = 8
+title = "Přítel tě zastihne"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "step-7:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a"
+n = 7
+node = "step-7"
+node_kind = "attestation"
+node_name = "Přijato"
+offset = "+8d"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 8
+offset = "+8d"
+
+[extra.cases.story]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.cases.use_case]
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+id = "friend-confirmation"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/run-cancel-during-hold.cs.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.cs.json"
+start = 7
+title = "Zastavíš to v ochranné lhůtě"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "step-16:release.3"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+node = "step-16"
+node_kind = "action"
+node_name = "Přijato"
+offset = "+10d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.cases.hits]]
+label = "Přítel potvrzuje: nezastihl/a"
+n = 7
+offset = "+8d"
+
+[[extra.cases.hits]]
+label = "Shoda přátel splněna"
+n = 11
+offset = "+10d"
+
+[extra.cases.story]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.cases.use_case]
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
+id = "confidential-bundle"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -138,6 +334,41 @@ id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
+[[extra.presence]]
+count = 5
+href = "funkce/duveryhodne-kontakty/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 2
+href = "funkce/duveryhodne-kontakty/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/duveryhodne-kontakty/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 5
+href = "funkce/duveryhodne-kontakty/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 5
+href = "funkce/duveryhodne-kontakty/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/trusted-contacts.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"
@@ -156,9 +387,34 @@ path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
 [extra.task]
 path = "funkce/#nastavit-plan"
 title = "Nastavit plán"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/conflicting-attestations.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conflicting-attestations.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-attestations.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/friend-confirms-contact.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/silent-release.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.use_cases]]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."

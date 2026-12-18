@@ -171,6 +171,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/si
 [[extra.sources]]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 +++
 A node acknowledgment is a signed statement of the [plan revision](/grand-finale/en/glossary/#plan-revision) (digest), [cycle](/grand-finale/en/glossary/#cycle), [action](/grand-finale/en/glossary/#action), round, evidence position and deadline. The host computes the position as the count of log entries received by the time the round opens. A node with a different view fails the round; after the last failed round the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause). A [stand-down](/grand-finale/en/glossary/#stand-down) during the rounds cancels the action.
 

@@ -12,6 +12,7 @@ engine_rules = ["evidence.ignored.activity_is_not_confirmation", "evidence.rejec
 graph_alt = "How it decides: Neither activity nor a link fetch is a confirmation"
 graph_focus = ""
 graph_src = "gen/graph/rule-activity-is-not-confirmation.en.json"
+graphs = ["gen/graph/run-automated-activity.en.json"]
 id = "activity-is-not-confirmation"
 kind = "rule"
 lang = "en"
@@ -66,6 +67,71 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/run-automated-activity.en.json"
+id = "automated-activity"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/automated-activity.en.json"
+start = 3
+title = "Only automation is active"
+
+[extra.cases.decided]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends.2:quorum"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 13
+node = "quorum"
+node_kind = "quorum"
+node_name = "Did enough friends confirm?"
+offset = "+10d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.cases.hits]]
+label = "Evidence rejected"
+n = 3
+offset = "+3h"
+
+[[extra.cases.hits]]
+label = "Activity recorded, confirms nothing"
+n = 4
+offset = "+1d"
+
+[extra.cases.story]
+path = "en/simulate/activity-is-not-proof/"
+state = "paused"
+state_label = "Paused"
+title = "Activity is not confirmation"
+
+[extra.cases.use_case]
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
+id = "activity-not-proof"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+title = "Activity is not confirmation"
 
 [[extra.crumbs]]
 label = "Home"
@@ -155,6 +221,16 @@ text = "Activity `ignored`, link fetch `rejected`; the count is a [policy](/gran
 key = "exceptions"
 label = "Exceptions"
 text = "A signed reply carried by a commit or post is a reply, not activity."
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

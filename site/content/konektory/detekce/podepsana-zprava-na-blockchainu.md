@@ -150,6 +150,21 @@ visibility_label = "jen příjemci"
 kind = "schopnost simulátoru"
 ref = "channel.chain.simulated"
 
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [extra.task]
 path = "konektory/detekce/#potvrdit-podepsanou-odpovedi"
 title = "Potvrdit podepsanou odpovědí"

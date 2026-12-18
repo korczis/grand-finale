@@ -79,6 +79,26 @@ path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 label = "veřejné"
 path = "konektory/predani/kdo-uvidi/verejne/"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [[extra.values]]
 count = 16
 explore = "konektory/predani/?visibility=recipients"

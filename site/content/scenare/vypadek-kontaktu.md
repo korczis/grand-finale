@@ -46,6 +46,13 @@ image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.connectors_detection]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -116,7 +123,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
 coverage = "intended"
@@ -224,7 +231,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_release]]
 coverage = "explains"
@@ -288,7 +295,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -473,6 +480,7 @@ state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 timeline = "gen/timeline-channel-outage.svg"
 trace_digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -557,4 +565,9 @@ name = "Tomáš"
 paragraph = "Výzva odešla Tomášovi třemi cestami. E-mail fungoval celých 7 dní. SMS brána po 2 dnech vypadla a o cestě přes Git nepřišlo jediné hlášení. Plán chce mít ověřené aspoň dvě cesty, tady byla jen jedna. Odpověď nepřišla, ale nejde říct, jestli výzvu vůbec bylo kde číst. Stav je proto neznámý. Plán se zastavil, přátel se neptal a nikomu nic nepředal."
 perex = "Tomáš je na reportáži a neodpovídá. Jenže SMS brána mezitím vypadla a o cestě přes Git nikdo nic neví. Plán proto neřekne, že Tomáš mlčí. Řekne, že neví."
 sentence = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 +++

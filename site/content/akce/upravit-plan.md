@@ -226,6 +226,11 @@ path = "pravidla/politika-navrhuje/"
 status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [[extra.trace]]
 id = "plan.invalid"
 label = "Neplatný plán: pauza"

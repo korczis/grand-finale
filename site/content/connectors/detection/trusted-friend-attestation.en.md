@@ -70,6 +70,34 @@ image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.audiences]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -538,7 +566,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -918,6 +946,21 @@ ref = "evidence.attestation"
 kind = "plan node"
 ref = "node.quorum"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
 [extra.task]
 path = "en/connectors/detection/#a-person-or-a-document"
 title = "A person or a document vouches"
@@ -979,6 +1022,13 @@ path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
 
+[[extra.use_cases]]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "The run really uses it"
@@ -1005,6 +1055,20 @@ path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 step = "en/simulate/digital-archive-handover/?step=7#s7"
 title = "Passing a digital archive to a designated recipient"
+watch = "A friend attests: no contact"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "planned-absence"
+label = "A friend attests: no contact"
+n = 12
+offset = "+22d"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+step = "en/simulate/planned-absence/?step=12#s12"
+title = "A planned absence: a stand-down ahead is not enough"
 watch = "A friend attests: no contact"
 
 [[extra.walks]]

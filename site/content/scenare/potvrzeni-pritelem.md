@@ -40,6 +40,13 @@ image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
 [[extra.connectors_detection]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -56,7 +63,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 coverage = "explains"
@@ -116,7 +123,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -353,6 +360,7 @@ state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 timeline = "gen/timeline-friend-confirms-contact.svg"
 trace_digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -539,4 +547,19 @@ name = "Ana"
 paragraph = "Jana nestihla odpovědět do 7 dní a cesty k ní přitom fungovaly. Plán proto požádal o potvrzení Anu, Bena a Cyrila. Ana se s Janou spojila a druhý den podepsala, že ji zastihla. Důvod si nechala pro sebe, plán drží jen jeho otisk. Cyklus se hned zavřel. Ben a Cyril už odpovídat nemuseli, nikdo nic nedostal a další výzva přijde podle plánu."
 perex = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana jí ale zavolá a zastihne ji. Stačí její jediný podpis a nic dalšího se nestane."
 sentence = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

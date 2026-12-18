@@ -226,6 +226,11 @@ path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
 title = "The policy proposes, the host enforces"
 
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
 [[extra.trace]]
 id = "plan.invalid"
 label = "Invalid plan: pause"

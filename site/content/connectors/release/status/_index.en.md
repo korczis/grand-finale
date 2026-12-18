@@ -75,6 +75,26 @@ path = "en/connectors/release/status/proposed/"
 label = "simulated"
 path = "en/connectors/release/status/simulated/"
 
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
 [[extra.values]]
 count = 24
 explore = "en/connectors/release/?status=proposed"

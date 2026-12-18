@@ -162,6 +162,26 @@ label = "shoda serverů"
 path = "konektory/detekce/co-dela/shoda-serveru/"
 value = "agreement"
 
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
 [[extra.use_cases]]
 description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"

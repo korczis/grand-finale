@@ -27,7 +27,7 @@ items = ["use_cases", "simulate", "editor"]
 id = "learn"
 cs = "Nápověda a technické detaily"
 en = "Learn and reference"
-items = ["academy", "faq", "guide", "architecture", "about"]
+items = ["academy", "faq", "topics", "guide", "architecture", "api", "about"]
 
 # Names the navigation uses where the visitor's word differs from the page's own title. The page
 # title stays searchable.
@@ -420,6 +420,18 @@ scenario = "cautious-policy"
 rule = "rhai.policy.cautious.route"
 cs = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 en = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[moment]]
+scenario = "planned-absence"
+rule = "cancel.stand_down"
+cs = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
+en = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
+
+[[moment]]
+scenario = "evening-walk"
+rule = "effect.simulated_safety_notice"
+cs = "Simulované upozornění dvěma předem vybraným lidem, že kontakt chybí; žádný dokument se nepředá."
+en = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
 
 [[moment]]
 scenario = "archive-handover"

@@ -28,6 +28,7 @@ graph = "gen/plan-schedule.svg"
 graph_alt = "Jak to funguje: Pravidelné výzvy"
 graph_focus = "rhythm"
 graph_src = "gen/graph/feature-regular-challenges.cs.json"
+graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-timely-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "regular-challenges"
 kind = "feature"
 lang = "cs"
@@ -51,6 +52,218 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.audiences]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.audiences]]
+description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.cs.json"
+start = 3
+title = "Někdo podvrhne tvou odpověď"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends.2:quorum"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Potvrdil dost přátel?"
+offset = "+24d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.cases.hits]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Duplicitní záznam započten jednou"
+n = 8
+offset = "+15d"
+
+[[extra.cases.hits]]
+label = "Důkaz odmítnut"
+n = 9
+offset = "+15d1h"
+
+[extra.cases.story]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[extra.cases.use_case]
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+id = "forged-replies"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/run-timely-confirmation.cs.json"
+id = "timely-confirmation"
+nodes = ["schedule", "challenge", "window", "confirmed"]
+released = []
+src = "gen/cases/timely-confirmation.cs.json"
+start = 3
+title = "Ozveš se včas"
+
+[extra.cases.decided]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+edge = "step-8:window.2"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Vědomé potvrzení přijato"
+n = 8
+node = "step-8"
+node_kind = "window"
+node_name = "Přijato"
+offset = "+15d"
+then = "Okno skončilo potvrzením"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.cases.hits]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+
+[[extra.cases.hits]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+2d"
+
+[extra.cases.story]
+path = "simulace/bezne-potvrzeni/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[extra.cases.use_case]
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
+id = "regular-check-in"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Zastaveno tebou"
+graph = "gen/graph/run-early-stand-down.cs.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.cs.json"
+start = 3
+title = "Odvolání pošleš předem a pak znovu včas"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "step-21:release.3"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Tvoje odvolání: nic se nestane"
+n = 21
+node = "step-21"
+node_kind = "action"
+node_name = "Přijato"
+offset = "+24d12h"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.cases.decided.rule]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.cases.hits]]
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Okno skončilo potvrzením"
+n = 4
+offset = "+1d"
+
+[extra.cases.story]
+path = "simulace/planovana-nepritomnost/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[extra.cases.use_case]
+description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
+id = "planned-absence"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -113,6 +326,41 @@ id = "challenge-issued"
 path = "udalosti/vyzva-vydana/"
 title = "Výzva vydána: plán se ptá, jestli jsi v pořádku"
 
+[[extra.presence]]
+count = 8
+href = "funkce/pravidelne-vyzvy/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 6
+href = "funkce/pravidelne-vyzvy/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "funkce/pravidelne-vyzvy/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 3
+href = "funkce/pravidelne-vyzvy/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 5
+href = "funkce/pravidelne-vyzvy/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/cs/features/regular-challenges.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#regular-challenges"
+surface = "docs"
+
 [[extra.questions]]
 path = "otazky/#activity"
 title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
@@ -131,9 +379,31 @@ path = "pravidla/vazba-dukazu/"
 status = "implemented"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
 [extra.task]
 path = "funkce/#nastavit-plan"
 title = "Nastavit plán"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/timely-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
@@ -169,6 +439,13 @@ id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.use_cases]]
+description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."
+id = "evening-walk"
+path = "scenare/vecerni-cesta-domu/"
+sim = "simulace/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.walks]]
 coverage = "direct"
@@ -239,5 +516,19 @@ sim = "simulace/predani-projektu-nastupci/"
 step = "simulace/predani-projektu-nastupci/?step=16#s16"
 title = "Předání projektu jmenovanému nástupci"
 watch = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "evening-walk"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+offset = "+1h32m"
+path = "scenare/vecerni-cesta-domu/"
+sim = "simulace/vecerni-cesta-domu/"
+step = "simulace/vecerni-cesta-domu/?step=8#s8"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+watch = "Simulované upozornění dvěma předem vybraným lidem, že kontakt chybí; žádný dokument se nepředá."
 +++
 Periodicitu nese uzel `schedule`, ne hrana grafu: jeden graf popisuje jeden [cyklus](/grand-finale/slovnik/#cycle) a [plánovač](/grand-finale/slovnik/#schedule) ho opakuje. Každá [výzva](/grand-finale/slovnik/#challenge) má vlastní nonce, takže odpověď z minulého cyklu neplatí. [Kanály](/grand-finale/slovnik/#channel) jsou v této verzi simulované; skutečné doručování je registrované jako [neaktivní adaptér](/grand-finale/slovnik/#inert-adapter).

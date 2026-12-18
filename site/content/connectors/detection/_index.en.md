@@ -181,6 +181,18 @@ path = "en/use-cases/contact-outage/"
 value = "contact-outage"
 
 [[extra.facets.values]]
+count = 1
+label = "An evening walk home: one notice and nothing more"
+path = "en/use-cases/evening-walk-home/"
+value = "evening-walk"
+
+[[extra.facets.values]]
+count = 2
+label = "A planned absence: a stand-down ahead is not enough"
+path = "en/use-cases/planned-absence/"
+value = "planned-absence"
+
+[[extra.facets.values]]
 count = 3
 label = "Recovery after a lost connection"
 path = "en/use-cases/recovery-after-lost-connection/"
@@ -269,8 +281,8 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "SMS check-in"
-use_case_titles = ["Contact outage: unknown, not escalation", "A regular check-in: you answer and nothing happens", "A late reply stops the cycle", "Forged and replayed replies"]
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_case_titles = ["Contact outage: unknown, not escalation", "A regular check-in: you answer and nothing happens", "A late reply stops the cycle", "Forged and replayed replies", "An evening walk home: one notice and nothing more", "A planned absence: a stand-down ahead is not enough"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 valid = "Only a reply that carries the current challenge's code and that the plan's host received while the window was open. The operator's delivery report only says the message reached the phone, not that anyone read it, let alone that you are fine: it does not count. The time shown on the sender's phone plays no role; the time of receipt decides."
 what = "At the start of a cycle a short text with a one-time code reaches you. You reply with that code. The code belongs to this challenge only, so the plan knows you are answering now, not replaying an old message."
 who = "People who always have their phone with them but want no extra app, and older family members. It also works where mobile data does not but the ordinary network does."
@@ -614,8 +626,8 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_case_titles = ["A friend's confirmation closes the cycle", "Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation"]
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_case_titles = ["A friend's confirmation closes the cycle", "Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation", "A planned absence: a stand-down ahead is not enough"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; one confirmation that you are fine is enough to close the cycle."
 what = "When you miss a window, the plan asks the friends you put in it yourself. Each signs a simple answer: I reached them, or I did not. One confirmation that you are fine closes the cycle. For the plan to go further, an agreed number of friends must all say they could not reach you."
 who = "Anyone with a few people who would notice they had gone quiet: family, close friends, colleagues in a newsroom. It also suits places where technology may fail you while the people around you remain."
@@ -716,6 +728,26 @@ words = "Doklad o úmrtí Death record evidence Doklad o úmrtí · Doklad o úm
 [extra.other_family]
 path = "en/connectors/release/"
 title = "Release connectors"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.tree]]
 alt = "odpovedet-na-vyzvu"

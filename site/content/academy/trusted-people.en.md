@@ -327,6 +327,16 @@ id = "node-agreement"
 path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++
 ## Agree on the role
 

@@ -73,8 +73,9 @@ test('every feature and rule page draws its own diagram, and no two draw the sam
     seen.set(shape, url);
   }
   await page.goto(`${BASE}en/features/regular-check-ins/`);
-  await page.locator('[data-graph-canvas]').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-graph-fit]')).toBeVisible();
+  const drawing = page.locator('[data-diagram]');
+  await drawing.locator('[data-graph-canvas]').scrollIntoViewIfNeeded();
+  await expect(drawing.locator('[data-graph-fit]')).toBeVisible();
   expect(page.consoleErrors).toEqual([]);
 });
 

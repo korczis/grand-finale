@@ -727,6 +727,12 @@
       "waiting": "Waiting for the next cycle or evidence"
     }
   ],
+  "story": {
+    "path": "en/simulate/planned-absence/",
+    "state": "awaiting",
+    "state_label": "Waiting",
+    "title": "A planned absence: a stand-down ahead is not enough"
+  },
   "title": "You send the stand-down early, then again in time",
   "trace_digest": "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077"
 }

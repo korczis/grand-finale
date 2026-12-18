@@ -153,6 +153,16 @@ status_label = "proposed"
 title = "PGP-signed challenge"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
 [extra.task]
 path = "en/connectors/detection/#confirm-with-a-signature"
 title = "Confirm with a signature"

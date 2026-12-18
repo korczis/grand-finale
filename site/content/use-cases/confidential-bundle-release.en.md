@@ -41,6 +41,13 @@ image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
@@ -825,6 +832,7 @@ state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 timeline = "gen/timeline-cancel-during-hold.svg"
 trace_digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -1159,4 +1167,24 @@ name = "Petra"
 paragraph = "Petra did not answer for 7 days and two friends signed that they could not reach her. The nodes agreed as well, and a hold of 24 hours began. After 11 hours Petra got to her key. She is well and wants to decide about the bundle herself. She signed a stand-down, the plan accepted it and closed the cycle. Neither the editor nor the lawyer received anything, and Petra did not have to explain herself to anyone."
 perex = "Petra was away for more than ten days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
 sentence = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++

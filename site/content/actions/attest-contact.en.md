@@ -200,6 +200,11 @@ path = "en/rules/friend-attestation/"
 status = "implemented"
 title = "A friend attests under their own identity"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
 [[extra.trace]]
 id = "attestation.contact"
 label = "A friend attests: contact"

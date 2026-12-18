@@ -240,6 +240,11 @@ path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
 [[extra.trace]]
 id = "attestation.conflicting"
 label = "Rozporná potvrzení přítele: zdržení"

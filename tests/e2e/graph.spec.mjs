@@ -200,7 +200,12 @@ test('a feature page opens with the part the engine decides selected', async ({ 
     const focus = await page.evaluate(() => document.querySelector('[data-graph]').getAttribute('x-data'));
     if (/, ''\)$/.test(focus)) continue;
     expect((await view(page)).selected).toBeTruthy();
-    await expect(page.locator('[data-graph-inspector]')).toBeVisible();
+    await expect(page.locator('[data-graph-inspector]').first()).toBeVisible();
+    // The player further down moves on; the graph that explains this feature's step stays on it.
+    const before = (await view(page)).selected;
+    await expect.poll(() => page.evaluate(() => window.Alpine.$data(document.querySelector('[data-cases]')).ready)).toBe(true);
+    await page.locator('[data-moment-of]').last().click();
+    expect((await view(page)).selected).toBe(before);
     return;
   }
   throw new Error('no feature page focuses a node');

@@ -440,6 +440,7 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-partition-recovery.svg"
 trace_digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -850,4 +851,19 @@ name = "Amira"
 paragraph = "Amiřin plán běží na třech serverech a pokračovat smí, jen když dva vidí totéž. V prvním kole jeden server mlčel a druhý pracoval se starším stavem důkazů. Zbyl jediný platný hlas, a to nestačí. Kolo po 1 dni skončilo a začalo nové. Síť už fungovala, dva servery se shodly a začala ochranná lhůta 24 hodin. Odvolání nepřišlo, a tak v simulaci dostali redaktor a právník vymyšlený dokument, každý jednou."
 perex = "Amira se neozvala a přátelé ji nezastihli. Jenže právě teď se rozpadla síť mezi servery jejího plánu. První kolo skončí bez shody. Rozhodne až druhé, když se spojení obnoví."
 sentence = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

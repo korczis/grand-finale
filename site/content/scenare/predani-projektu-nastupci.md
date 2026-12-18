@@ -35,6 +35,13 @@ image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
 [[extra.connectors_release]]
 coverage = "direct"
 coverage_label = "Běh to skutečně používá"
@@ -314,6 +321,7 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 timeline = "gen/timeline-maintainer-handover.svg"
 trace_digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -652,4 +660,24 @@ name = "Marek"
 paragraph = "Marek 7 dní neodpověděl a cesty k němu fungovaly. Plán se zeptal Evy, Filipa a Gity. Eva a Filip podepsali, že ho nezastihli. Dva ze tří serverů se shodly a začala ochranná lhůta, tady delší: 72 hodin. Marek mohl po celou dobu všechno zastavit. Neozval se, a tak nástupce dostal předávací postup, který Marek napsal předem. Repozitář, registr balíčků i nasazení zůstaly beze změny a všechno proběhlo jen v simulaci."
 perex = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
 sentence = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

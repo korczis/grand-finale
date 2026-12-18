@@ -96,7 +96,9 @@ export function facets(html, url, lang, { neutral, place, byWords = () => false 
     let u;
     try { u = new URL(href, url); } catch { return href; }
     const bare = u.origin + u.pathname;
-    return `${neutral(bare).replace(new RegExp(`\\.${lang}(?=\\.[a-z0-9]+$)`), '.*')}${u.search}${u.hash && `#${place(bare, decodeURIComponent(u.hash.slice(1)))}`}`;
+    // A file of one language has it in its name (x.cs.svg) or in its folder (api/v1/cs/x.json).
+    const file = neutral(bare).replace(new RegExp(`\\.${lang}(?=\\.[a-z0-9]+$)`), '.*').replace(new RegExp(`/${lang}/(?=.*\\.[a-z0-9]+$)`), '/*/');
+    return `${file}${u.search}${u.hash && `#${place(bare, decodeURIComponent(u.hash.slice(1)))}`}`;
   };
   const marks = (a) => Object.entries(a).filter(([k]) => k.startsWith('data-')).map(([k, v]) => (v && !/\s/.test(v) && !/[/.]/.test(v) ? `${k}=${v}` : k)).sort().join(' ');
   return {

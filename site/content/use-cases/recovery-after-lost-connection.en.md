@@ -440,6 +440,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-partition-recovery.svg"
 trace_digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -850,4 +851,19 @@ name = "Amira"
 paragraph = "Amira's plan runs on three nodes and may go on only when two of them see the same thing. In the first round one node was silent and another worked with an older state of the evidence. One valid vote was left, and that is not enough. The round ended after 1 day and a new one began. The network was back, two nodes agreed and a hold of 24 hours started. No stand-down came, so in the simulation the editor and the lawyer received a made-up document, once each."
 perex = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
 sentence = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

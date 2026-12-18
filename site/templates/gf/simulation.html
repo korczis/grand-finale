@@ -8,6 +8,8 @@
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
 {%- set sv = ex.sim.state %}
+{#- The words of the ending: a run that only warned people says so, never "handed over". #}
+{%- set sw = ex.sim.worded %}
 {%- set total = ex.steps | length %}
 <div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }})" @keydown.window="key($event)" data-story>
 
@@ -20,7 +22,7 @@
     {%- endif %}
     <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ex.use_case.title }}</h1>
     <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.story.situation }}</p>
-    <p class="mt-4 flex flex-wrap items-center gap-2 text-base text-body" data-verdict>{% set svl = trans(key="story_" ~ sv ~ "_title", lang=lang) %}{% include "gf/parts/state.html" %}<span>{{ trans(key="story_" ~ sv ~ "_line", lang=lang) }}</span></p>
+    <p class="mt-4 flex flex-wrap items-center gap-2 text-base text-body" data-verdict>{% set svl = trans(key="story_" ~ sw ~ "_title", lang=lang) %}{% include "gf/parts/state.html" %}<span>{{ trans(key="story_" ~ sw ~ "_line", lang=lang) }}</span></p>
     <div class="mt-5 flex flex-wrap gap-3">
       <button type="button" @click="play()" class="inline-flex min-h-11 items-center gap-2 rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-play x-cloak x-show="ready">
         <span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span><span x-text="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'">{{ trans(key="story_play", lang=lang) }}</span>
@@ -53,12 +55,12 @@
   <section aria-labelledby="outcome-h">
     <h2 id="outcome-h" class="text-2xl font-bold text-heading">{{ trans(key="story_outcome_h", lang=lang) }}</h2>
     <div class="mt-4 rounded-base border border-default bg-neutral-primary p-5 md:p-6" data-outcome="{{ sv }}">
-      <p class="flex flex-wrap items-center gap-2">{% set svl = trans(key="story_" ~ sv ~ "_title", lang=lang) %}{% include "gf/parts/state.html" %}</p>
-      <p class="mt-3 text-xl font-semibold text-heading">{{ trans(key="story_" ~ sv ~ "_line", lang=lang) }}</p>
+      <p class="flex flex-wrap items-center gap-2">{% set svl = trans(key="story_" ~ sw ~ "_title", lang=lang) %}{% include "gf/parts/state.html" %}</p>
+      <p class="mt-3 text-xl font-semibold text-heading">{{ trans(key="story_" ~ sw ~ "_line", lang=lang) }}</p>
       <p class="mt-2 max-w-3xl text-base text-body">{{ ex.story.outcome }}</p>
       <dl class="mt-4 text-base">
         <dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="story_who_can", lang=lang) }}</dt>
-        <dd class="mt-0.5 text-heading">{{ trans(key="story_" ~ sv ~ "_who", lang=lang) }}</dd>
+        <dd class="mt-0.5 text-heading">{{ trans(key="story_" ~ sw ~ "_who", lang=lang) }}</dd>
       </dl>
       {%- if sv == "paused" %}<p class="mt-3 text-base text-body" data-paused-note>{{ trans(key="story_paused_note", lang=lang) }}</p>{% endif %}
     </div>

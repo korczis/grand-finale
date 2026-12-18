@@ -1,0 +1,50 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "evening-walk-missed",
+  "title": "A missed check-in on an evening walk raises one safety notice",
+  "summary": "The one channel is verified healthy for the whole 90 minutes and nobody confirms. Two nodes agree within minutes, and the two people chosen in advance are told (simulated) that contact is lost. Nothing is released and no friend is asked: a safety notice needs no quorum.",
+  "plan": "evening-walk",
+  "until": "1d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "90m",
+      "status": "healthy",
+      "complete": true
+    }
+  ],
+  "coordinators": {
+    "coord.a": {
+      "delay": "1m"
+    },
+    "coord.b": {
+      "delay": "2m"
+    },
+    "coord.c": {
+      "delay": "3m"
+    }
+  },
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1,
+      "simulated_release": 0,
+      "simulated_notify": 0
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "coordination.agreed",
+      "effect.simulated_safety_notice"
+    ],
+    "absent_rules": [
+      "quorum.met",
+      "attestation.escalated"
+    ]
+  }
+}

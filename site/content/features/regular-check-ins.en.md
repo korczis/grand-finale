@@ -28,6 +28,7 @@ graph = "gen/plan-schedule.svg"
 graph_alt = "How it works: Regular check-ins"
 graph_focus = "rhythm"
 graph_src = "gen/graph/feature-regular-challenges.en.json"
+graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-timely-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "regular-challenges"
 kind = "feature"
 lang = "en"
@@ -51,6 +52,218 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.audiences]]
+description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.audiences]]
+description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/run-forged-and-replayed.en.json"
+id = "forged-and-replayed"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/forged-and-replayed.en.json"
+start = 3
+title = "Someone forges your reply"
+
+[extra.cases.decided]
+at = "2027-01-28T09:00:00Z"
+cycle = 1
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends.2:quorum"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is not met"
+n = 20
+node = "quorum"
+node_kind = "quorum"
+node_name = "Did enough friends confirm?"
+offset = "+24d"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.cases.hits]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "Duplicate entry counted once"
+n = 8
+offset = "+15d"
+
+[[extra.cases.hits]]
+label = "Evidence rejected"
+n = 9
+offset = "+15d1h"
+
+[extra.cases.story]
+path = "en/simulate/forged-replies/"
+state = "paused"
+state_label = "Paused"
+title = "Forged and replayed replies"
+
+[extra.cases.use_case]
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
+id = "forged-replies"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/run-timely-confirmation.en.json"
+id = "timely-confirmation"
+nodes = ["schedule", "challenge", "window", "confirmed"]
+released = []
+src = "gen/cases/timely-confirmation.en.json"
+start = 3
+title = "You reply in time"
+
+[extra.cases.decided]
+at = "2027-01-19T09:00:00Z"
+cycle = 1
+detail = "deliberate response on ch.sms answers this cycle's challenge"
+edge = "step-8:window.2"
+engine_rule = "evidence.accepted.deliberate_confirmation"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "Deliberate confirmation accepted"
+n = 8
+node = "step-8"
+node_kind = "window"
+node_name = "Accepted"
+offset = "+15d"
+then = "The window ends confirmed"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.cases.hits]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+
+[[extra.cases.hits]]
+label = "The window ends confirmed"
+n = 4
+offset = "+2d"
+
+[extra.cases.story]
+path = "en/simulate/regular-check-in/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A regular check-in: you answer and nothing happens"
+
+[extra.cases.use_case]
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
+id = "regular-check-in"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/run-early-stand-down.en.json"
+id = "early-stand-down"
+nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/early-stand-down.en.json"
+start = 3
+title = "You send the stand-down early, then again in time"
+
+[extra.cases.decided]
+at = "2027-01-28T21:00:00Z"
+cycle = 1
+detail = "the principal's signed stand-down for this cycle"
+edge = "step-21:release.3"
+engine_rule = "cancel.stand_down"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "You stand down: nothing happens"
+n = 21
+node = "step-21"
+node_kind = "action"
+node_name = "Accepted"
+offset = "+24d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.cases.hits]]
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+
+[[extra.cases.hits]]
+label = "The window ends confirmed"
+n = 4
+offset = "+1d"
+
+[extra.cases.story]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[extra.cases.use_case]
+description = "Klára stands the plan down before her hike, but the cycle she means is not running at that moment."
+id = "planned-absence"
+path = "en/use-cases/planned-absence/"
+sim = "en/simulate/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.crumbs]]
 label = "Home"
@@ -113,6 +326,41 @@ id = "challenge-issued"
 path = "en/activity/challenge-issued/"
 title = "Challenge issued: the plan asks whether you are well"
 
+[[extra.presence]]
+count = 8
+href = "en/features/regular-check-ins/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 6
+href = "en/features/regular-check-ins/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/regular-check-ins/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 3
+href = "en/features/regular-check-ins/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 5
+href = "en/features/regular-check-ins/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/regular-challenges.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#regular-challenges"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#activity"
 title = "Why doesn't my commit today count?"
@@ -131,9 +379,31 @@ path = "en/rules/evidence-binding/"
 status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
 [extra.task]
 path = "en/features/#set-up-the-plan"
 title = "Set up the plan"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-and-replayed.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-and-replayed.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/timely-confirmation.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
@@ -169,6 +439,13 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.use_cases]]
+description = "Mai does not check in after her walk home, and her sister and flatmate get one notice, nothing more."
+id = "evening-walk"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
 
 [[extra.walks]]
 coverage = "direct"
@@ -239,5 +516,19 @@ sim = "en/simulate/project-handover-to-successor/"
 step = "en/simulate/project-handover-to-successor/?step=16#s16"
 title = "Handing a project to a named successor"
 watch = "The simulated handover of the runbook to the named successor; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "evening-walk"
+label = "Simulated effect (nothing is sent)"
+n = 8
+offset = "+1h32m"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+step = "en/simulate/evening-walk-home/?step=8#s8"
+title = "An evening walk home: one notice and nothing more"
+watch = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
 +++
 Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/grand-finale/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/grand-finale/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/grand-finale/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/grand-finale/en/glossary/#inert-adapter).

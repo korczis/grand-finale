@@ -20,9 +20,10 @@ const shown = (page) => page.locator('[data-view]').evaluateAll((all) => all.fil
 const step = (page) => page.evaluate(() => document.querySelector('[data-scenario-views]').parentElement._x_dataStack[0].step);
 const query = (page, key) => new URL(page.url()).searchParams.get(key);
 
-test('every scenario page in both languages offers the same views of one run', async ({ page }) => {
-  expect(ALL.length).toBeGreaterThanOrEqual(24);
-  for (const url of ALL) {
+test('the scenario pages are all here', () => { expect(ALL.length).toBeGreaterThanOrEqual(24); });
+
+for (const url of ALL) {
+  test(`a scenario page offers the same views of one run: ${url}`, async ({ page }) => {
     await open(page, url);
     expect(await shown(page), url).toEqual(['story']);
     await expect(page.getByRole('tab'), url).toHaveCount(VIEWS.length);
@@ -32,9 +33,9 @@ test('every scenario page in both languages offers the same views of one run', a
     await expect(page.locator('[data-narrate]'), url).toHaveCount(steps);
     // Every row says how the engine ended it; an unproved claim never reaches the page.
     for (const end of await page.locator('[data-engine-end]').allTextContents()) expect(end.trim(), url).not.toBe('');
-  }
-  expect(page.consoleErrors).toEqual([]);
-});
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
 
 for (const [lang, url] of Object.entries(ARCHIVE)) {
   test(`each view shows the same run the engine gives in the browser and in the command line (${lang})`, async ({ page }) => {
@@ -169,8 +170,8 @@ test('an engine that cannot start is said in every view', async ({ page }) => {
   page.consoleErrors.length = 0;
 });
 
-test('the record of every scenario is the trace of the command line, step by step', async ({ page }) => {
-  for (const url of ALL) {
+for (const url of ALL) {
+  test(`the record is the trace of the command line, step by step: ${url}`, async ({ page }) => {
     await page.goto(BASE + url);
     const id = (await page.locator('#view-developer [data-scenario]').textContent()).trim();
     const { events } = JSON.parse(execFileSync(process.env.GF_CLI || 'target/debug/grand-finale',
@@ -192,8 +193,8 @@ test('the record of every scenario is the trace of the command line, step by ste
       expect(shown.includes(label) && (late || shown.includes(at)), `${url} ${n}: ${shown}`).toBe(true);
       if (late) expect(line.at(-1), `${url}: the pause ends the run`).toBe(shown);
     });
-  }
-});
+  });
+}
 
 test('a step keeps its place in every view, and keys move it only where a step is shown', async ({ page }) => {
   await open(page, `${ARCHIVE.en}?view=timeline&step=4`);
@@ -216,8 +217,8 @@ test('a step keeps its place in every view, and keys move it only where a step i
   await expect(page.locator('#player')).toBeInViewport();
 });
 
-test('the flow of every scenario draws its own run, and the step marks what has happened', async ({ page }) => {
-  for (const url of ALL) {
+for (const url of ALL) {
+  test(`the flow draws its own run, and the step marks what has happened: ${url}`, async ({ page }) => {
     await open(page, `${url}?view=flow`);
     const run = await page.evaluate(() => {
       const el = document.querySelector('[data-scenario-views]').parentElement;
@@ -230,8 +231,8 @@ test('the flow of every scenario draws its own run, and the step marks what has 
     await expect.poll(on, url).toEqual([...new Set(run.nodes)].sort());
     expect(await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.node').length), url).toBe(new Set(run.nodes).size);
     await expect(page.locator('[data-path-note]'), url).toBeVisible();
-  }
-});
+  });
+}
 
 test('play opens the flow and runs the engine', async ({ page }) => {
   await open(page, ARCHIVE.en);

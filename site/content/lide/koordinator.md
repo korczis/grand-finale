@@ -227,6 +227,11 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [[extra.trace]]
 id = "coordination.agreed"
 label = "Servery plánu se shodly, běží ochranná lhůta"

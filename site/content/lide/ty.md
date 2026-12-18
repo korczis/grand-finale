@@ -459,6 +459,26 @@ id = "hold-and-stand-down"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
 title = "Ochranná lhůta a odvolání"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 +++
 Předem rozhodneš, jak často ti plán pošle výzvu, kolik času dostaneš na odpověď, kterých přátel se plán zeptá, když se neozveš, a jaké podmínky musí platit, než se cokoli předá. Každý účinek, třeba dopis rodině nebo archiv redakci, má vlastní pravidlo.
 

@@ -12,6 +12,7 @@ engine_rules = ["evidence.ignored.activity_is_not_confirmation", "evidence.rejec
 graph_alt = "Jak se rozhoduje: Aktivita ani otevření odkazu nejsou potvrzení"
 graph_focus = ""
 graph_src = "gen/graph/rule-activity-is-not-confirmation.cs.json"
+graphs = ["gen/graph/run-automated-activity.cs.json"]
 id = "activity-is-not-confirmation"
 kind = "rule"
 lang = "cs"
@@ -66,6 +67,71 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.cases]]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+graph = "gen/graph/run-automated-activity.cs.json"
+id = "automated-activity"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
+released = []
+src = "gen/cases/automated-activity.cs.json"
+start = 3
+title = "Běží jen automat"
+
+[extra.cases.decided]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+edge = "friends.2:quorum"
+engine_rule = "quorum.unmet"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Shoda přátel nesplněna"
+n = 13
+node = "quorum"
+node_kind = "quorum"
+node_name = "Potvrdil dost přátel?"
+offset = "+10d"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.cases.decided.rule]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.cases.hits]]
+label = "Důkaz odmítnut"
+n = 3
+offset = "+3h"
+
+[[extra.cases.hits]]
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+offset = "+1d"
+
+[extra.cases.story]
+path = "simulace/aktivita-neni-potvrzeni/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Aktivita není potvrzení"
+
+[extra.cases.use_case]
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
+id = "activity-not-proof"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -155,6 +221,16 @@ text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem [pol
 key = "exceptions"
 label = "Výjimky"
 text = "Podepsaná odpověď nesená commitem nebo příspěvkem je odpověď, ne aktivita."
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

@@ -80,6 +80,10 @@ test('a file per language is one file, unless a page links the other language\'s
   assert.deepEqual(found({ cs: BODY.cs + file('cs'), en: BODY.en + file('en') }), []);
   assert.deepEqual(found({ cs: BODY.cs + file('en'), en: BODY.en + file('en') }), [
     '/strana/ links: only in Czech: /gen/plan.en.json', '/strana/ links: only in English: /gen/plan.*.json']);
+  const inFolder = (lang) => `<a href="/s/api/${lang}/plan.json">JSON</a>`;
+  assert.deepEqual(found({ cs: BODY.cs + inFolder('cs'), en: BODY.en + inFolder('en') }), []);
+  assert.deepEqual(found({ cs: BODY.cs + inFolder('en'), en: BODY.en + inFolder('en') }), [
+    '/strana/ links: only in Czech: /api/en/plan.json', '/strana/ links: only in English: /api/*/plan.json']);
 });
 
 test('a name both tables share is no word of the other language', () => {
