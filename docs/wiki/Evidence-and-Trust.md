@@ -65,8 +65,8 @@ challenge.
 
 Signatures are Ed25519 (`ed25519-dalek`, RFC 8032) with strict verification. Signature failures
 appear as `evidence.rejected.signature_mismatch`, `.bad_signature_encoding`, `.bad_public_key`
-or `.not_canonical`. A stand-down that does not verify is named this way in every step of its cycle,
-because its sender could otherwise believe that it worked.
+or `.not_canonical`. A stand-down that does not verify is named this way whenever it
+arrives, because its sender could otherwise believe that it worked.
 
 ## A deliberate confirmation
 

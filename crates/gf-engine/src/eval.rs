@@ -882,7 +882,9 @@ impl<'p> Ev<'p> {
                                 );
                                 return End::Cancelled { at };
                             }
-                            // One for another cycle is named by `note_unopened_stand_downs`.
+                            // One for another cycle is named by `note_unopened_stand_downs`, here
+                            // and in the friends' time and the rounds. The hold refuses it itself,
+                            // as `wrong_cycle`.
                             Some(Err(code)) if code != "wrong_cycle" => {
                                 self.refuse_stand_down(k, &node, i, &code)
                             }
@@ -2323,15 +2325,15 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
 }
 
 impl<'p> Ev<'p> {
-    /// A valid stand-down for a cycle that is not open stops nothing, because no cycle reads it.
-    /// The trace says so at the time it came, or its sender could believe that it worked. One that
-    /// the trace already names (accepted, refused, after the effect) is not named again, and a
-    /// paused cycle is neither open nor closed: it waits for a person. Like everything said on
-    /// receipt it stands before what was decided in the same second, so a trace read later only
-    /// grows.
+    /// A stand-down for a cycle that is not open stops nothing, because no cycle reads it, whether
+    /// it verifies or not (I0188). The trace says so at the time it came, or its sender could
+    /// believe that it worked. One that the trace already names (accepted, refused, after the
+    /// effect) is not named again, and a paused cycle is neither open nor closed: it waits for a
+    /// person. Like everything said on receipt it stands before what was decided in the same
+    /// second, so a trace read later only grows.
     fn note_unopened_stand_downs(&mut self, cycles: &[CycleSummary]) {
         let named: BTreeSet<u64> = self.events.iter().filter_map(|e| e.evidence).collect();
-        let unread: Vec<(Instant, u64, String)> = self
+        let unread: Vec<(Instant, u64, String, String)> = self
             .log
             .iter()
             .filter(|e| !named.contains(&e.seq))
@@ -2339,7 +2341,10 @@ impl<'p> Ev<'p> {
                 let Evidence::Cancel { cycle, .. } = e.ev else {
                     return None;
                 };
-                self.cancel_valid(*cycle, e.ev)?.ok()?;
+                if let Err(code) = self.cancel_valid(*cycle, e.ev)? {
+                    let said = format!("cancellation does not verify for cycle {cycle}");
+                    return Some((e.at, e.seq, format!("evidence.rejected.{code}"), said));
+                }
                 let when = |t: &str| parse_instant(t).expect("the trace's own time");
                 let summary = cycles.iter().find(|c| c.cycle == *cycle);
                 let why = match summary {
@@ -2352,6 +2357,7 @@ impl<'p> Ev<'p> {
                 Some((
                     e.at,
                     e.seq,
+                    "cancel.cycle_not_open".into(),
                     format!(
                         "the principal's signed stand-down for cycle {cycle}, which {why}: it stops nothing"
                     ),
@@ -2359,16 +2365,12 @@ impl<'p> Ev<'p> {
             })
             .collect();
         let decided = std::mem::take(&mut self.events);
-        for (at, seq, detail) in unread {
-            self.ev(
-                at,
-                None,
-                None,
-                "ignored",
-                "cancel.cycle_not_open",
-                detail,
-                Some(seq),
-            );
+        for (at, seq, rule, detail) in unread {
+            let kind = match rule.as_str() {
+                "cancel.cycle_not_open" => "ignored",
+                _ => "rejected",
+            };
+            self.ev(at, None, None, kind, &rule, detail, Some(seq));
         }
         self.events.extend(decided);
     }

@@ -449,7 +449,7 @@ path = "en/rules/"
 line = 685
 name = "settled"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L685"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L698"
 
 [extra.enforced.test]
 line = 112
