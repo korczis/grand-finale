@@ -20,7 +20,9 @@
 # Managed pages: every page of docs/wiki except README.md (Home, _Sidebar and the technical
 # pages), and every folder page `readme-index.mjs --wiki` renders from the README tree, which the
 # sidebar's derived "Repository tree" links. A rendered page may not share a name with a docs/wiki
-# page. Wiki pages that neither source holds are listed and left untouched. A page is "edited" when the wiki's copy differs from what the
+# page. A page an earlier sync published that no source produces any more (a removed or renamed
+# folder, a deleted docs/wiki page) is "retired": removed, but only while the wiki still holds
+# what that sync published. Every other wiki page that neither source holds is left untouched. A page is "edited" when the wiki's copy differs from what the
 # last sync published (read from the wiki commit carrying the Wiki-Sync-Source trailer), or when
 # no sync ever published it; overwriting it needs the --apply of a dry run that showed its diff.
 # Exit codes: 0 ok (dry run, applied, no drift), 1 drift or refusal, 2 usage or environment.
@@ -173,8 +175,10 @@ for i in "${!pages[@]}"; do
   [ -f "$dst" ] && theirs="$(sha256 <"$dst")"
   plan="$plan"$'\n'"$class $p $theirs $(sha256 <"$src")"
 done
-digest="$(printf '%s\n' "$plan" | sha256)"
 
+# Wiki pages no source produces: retired when a sync published them and the wiki still holds
+# exactly that, otherwise left untouched (a hand-made page, or a published one edited since).
+synced="$(git -C "$wiki" log --format= --name-only --grep="^$TRAILER: " | sort -u)"
 unmanaged=()
 while IFS= read -r f; do
   [ -n "$f" ] || continue
@@ -182,8 +186,21 @@ while IFS= read -r f; do
   for p in "${pages[@]}"; do
     [ "$f" = "$p" ] && keep=0
   done
-  [ "$keep" -eq 1 ] && unmanaged+=("$f")
+  [ "$keep" -eq 1 ] || continue
+  last="$(git -C "$wiki" log -n 1 --format='%H' --grep="^$TRAILER: " -- "$f")"
+  if grep -qxF -- "$f" <<<"$synced" && [ -n "$last" ] &&
+    git -C "$wiki" cat-file -e "$last:$f" 2>/dev/null &&
+    [ "$(git -C "$wiki" show "$last:$f" | sha256)" = "$(sha256 <"$wiki/$f")" ]; then
+    changed+=("$f")
+    changed_src+=('')
+    classes+=('retired')
+    reasons+=("no source produces it any more; the wiki still holds what sync ${last:0:12} published")
+    plan="$plan"$'\n'"retired $f $(sha256 <"$wiki/$f") -"
+  else
+    unmanaged+=("$f")
+  fi
 done < <(git -C "$wiki" ls-files -- '*.md')
+digest="$(printf '%s\n' "$plan" | sha256)"
 
 edited=0
 for c in "${classes[@]+"${classes[@]}"}"; do
@@ -210,7 +227,8 @@ if [ "$mode" = 'dry' ]; then
     echo "=== $p: ${classes[$i]} (${reasons[$i]})"
     before="$wiki/$p"
     [ -f "$before" ] || before='/dev/null'
-    diff -u --label "wiki/$p" --label "source/$p" "$before" "${changed_src[$i]}" || true
+    after="${changed_src[$i]:-/dev/null}"
+    diff -u --label "wiki/$p" --label "source/$p" "$before" "$after" || true
   done
   echo
   if [ "${#unmanaged[@]}" -gt 0 ]; then
@@ -241,9 +259,13 @@ if [ "${#changed[@]}" -eq 0 ]; then
 fi
 source_sha="$(git -C "$ROOT" rev-parse HEAD)"
 for i in "${!changed[@]}"; do
-  cp "${changed_src[$i]}" "$wiki/${changed[$i]}"
+  if [ "${classes[$i]}" = 'retired' ]; then
+    git -C "$wiki" rm --quiet -- "${changed[$i]}"
+  else
+    cp "${changed_src[$i]}" "$wiki/${changed[$i]}"
+    git -C "$wiki" add -- "${changed[$i]}"
+  fi
 done
-git -C "$wiki" add -- "${changed[@]}"
 {
   echo "docs(wiki): sync ${#changed[@]} page(s) from docs/wiki and the README tree at ${source_sha:0:12}"
   echo
