@@ -52,6 +52,20 @@ jobs:
       - name: test
         run: cargo test --workspace --locked
 
+      # xtask/src/design.rs reads Flowbite's theme tokens (node_modules/flowbite) to map its brand
+      # onto AlgoGlyph's palette, so the drift check needs the same npm tree the site build has.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: npm ci (public registry only)
+        run: |
+          if grep -o '"resolved": "[^"]*"' package-lock.json | grep -vq '"https://registry.npmjs.org/'; then
+            echo "::error::package-lock.json resolves a package outside registry.npmjs.org"; exit 1
+          fi
+          npm ci --no-audit --no-fund
+
       - name: Generated files are current (cargo xtask gen --check)
         run: cargo xtask gen --check
 
