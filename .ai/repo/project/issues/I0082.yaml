@@ -1,0 +1,22 @@
+id: I0082
+milestone: M012
+title: "Form controls follow the theme on the connector explorers"
+slug: atlas-dark-controls
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The explorer checkboxes and inputs use theme tokens, so dark mode shows no white control."
+why: "The owner's orders of 2026-12-18 (relayed verbatim by 84767; and in chat: dark and light inconsistent, charts look bad, handover pages unfinished), one five-minute deliverable per issue as the owner chose the same day."
+scope:
+  - "site/templates/"
+  - "site/styles/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "In dark mode no input or checkbox under main has a background lighter than the page's surface"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production in light and dark"
+created_at: 2026-12-18
+updated_at: 2026-12-18
