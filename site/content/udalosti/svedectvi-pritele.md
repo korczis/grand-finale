@@ -85,7 +85,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]

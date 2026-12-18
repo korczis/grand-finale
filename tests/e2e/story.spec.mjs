@@ -53,6 +53,41 @@ test('every outcome has its own words, a pause says it is a safeguard', async ({
   expect([...seen].sort()).toEqual(['awaiting', 'effected', 'paused']);
 });
 
+// A plan that waits for its next cycle has closed one: somebody answered, was reached or stood the
+// plan down. Until 2026-12-18 these pages said "Waiting. Nothing has happened yet."
+test('a run whose cycle closed says how it closed, in the words of the engine', async ({ page }) => {
+  test.slow(); // walks every simulation in both languages
+  const ends = new Set();
+  for (const lang of ['cs', 'en']) {
+    const words = JSON.parse(siteText(`gen/words.${lang}.json`));
+    for (const url of simulationUrls().filter((u) => u.includes('/en/') === (lang === 'en'))) {
+      await page.goto(url);
+      const scenario = (await page.locator('[data-scenario]').textContent()).trim();
+      const { ending, trace } = await page.evaluate(async (src) => {
+        const [call, f] = await Promise.all([window.gfEngine(), fetch(src).then((r) => r.json())]);
+        return call({ op: 'simulate', plan: f.plan, scenario: f.scenario });
+      }, `${BASE}sim/${scenario}.json`);
+      ends.add(ending);
+      await expect(page.locator('[data-verdict]'), url).toContainText(words[`story_${ending}_line`]);
+      const outcome = page.locator('[data-outcome]');
+      for (const part of ['title', 'line', 'who']) await expect(outcome, url).toContainText(words[`story_${ending}_${part}`]);
+      if (trace.cycles.at(-1).closed_at) expect(ending, url).not.toBe('awaiting');
+    }
+  }
+  expect([...ends].sort()).toEqual(['cancelled', 'confirmed', 'effected', 'notified', 'paused']);
+});
+
+test('no card of a run whose cycle closed says that it waits', async ({ page }) => {
+  for (const [list, waits] of [['simulace/', 'Čeká'], ['scenare/', 'Čeká'], ['en/simulate/', 'Waiting'], ['en/use-cases/', 'Waiting']]) {
+    await page.goto(BASE + list);
+    const closed = await page.locator('[data-state=awaiting]').allTextContents();
+    expect(closed.length, list).toBeGreaterThan(4);
+    for (const label of closed) expect(label, list).not.toContain(waits);
+    // Away from the ribbon of a run's own page, an effect still says that it was simulated.
+    for (const label of await page.locator('[data-state=effected]').allTextContents()) expect(label, list).toMatch(/simul/i);
+  }
+});
+
 // A plan whose only effects are safety notices (class A) hands nothing over, so no page about its
 // run may say that it did. Which runs these are comes from the plans themselves.
 test('a run that only warns people says who was told, never that something was handed over', async ({ page }) => {

@@ -245,7 +245,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "Someone you trust gets in touch"
 
 [extra.cases.use_case]
@@ -363,7 +363,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]

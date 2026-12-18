@@ -398,7 +398,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]
@@ -462,7 +462,7 @@ offset = "+10d"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]

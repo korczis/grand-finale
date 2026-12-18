@@ -425,7 +425,7 @@ title = "Bezpečná cesta k účinku"
 [extra.next]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [extra.own]
@@ -440,7 +440,7 @@ offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+1
 [extra.prev]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.rules]]

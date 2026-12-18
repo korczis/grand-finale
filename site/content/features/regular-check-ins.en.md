@@ -215,7 +215,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -274,7 +274,7 @@ offset = "+1d"
 [extra.cases.story]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.cases.use_case]

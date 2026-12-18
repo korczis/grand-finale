@@ -88,6 +88,8 @@ for (const person of PEOPLE) for (const [lang, home] of [['cs', ''], ['en', 'en/
     await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
     await page.locator('[data-editor=simulate]').click();
     await expect(page.locator('[data-editor=state]')).toHaveText(person.state);
+    // She was reached and the cycle closed, so the page may not say that nothing has happened.
+    if (person === PEOPLE[0]) await expect(page.locator('[data-editor=verdict]')).toHaveText(lang === 'cs' ? 'Uzavřeno. Kontakt je potvrzený a cyklus se uzavřel.' : 'Closed. Contact is confirmed and the cycle has closed.');
     const edited = await editor(page);
     expect(edited.digest).not.toBe(before.digest);
     // The wiki page that walks a reader through these steps prints both digests.

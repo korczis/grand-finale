@@ -790,7 +790,7 @@
   "story": {
     "path": "simulace/planovana-nepritomnost/",
     "state": "awaiting",
-    "state_label": "Čeká",
+    "state_label": "Zastaveno včas",
     "title": "Plánovaná nepřítomnost: odvolání předem nestačí"
   },
   "title": "Odvolání pošleš předem a pak znovu včas",

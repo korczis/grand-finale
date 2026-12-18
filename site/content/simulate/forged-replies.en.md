@@ -36,13 +36,13 @@ title = "Rehearse your plan before you trust it"
 [[extra.counter]]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.counter]]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.counter]]
@@ -54,19 +54,19 @@ title = "Recovery after a lost connection"
 [[extra.counter]]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.counter]]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.counter]]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.crumbs]]
@@ -632,7 +632,7 @@ offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", 
 [extra.prev]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.rules]]

@@ -205,3 +205,39 @@ at about 14:05Z, in Czech; quoted as asked.
   veřejný web; po každém zkontroluji produkci."
 - Consequence: the five land in that order, each with a green CI and after production serves the
   one before it. The answer covers these five pull requests only.
+
+## The wiki is published once, after the approved pull requests
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 14:45Z, in Czech; quoted as asked.
+
+- Question: "Smím zveřejnit wiki projektu Grand Finale na GitHubu? Naposledy se publikovala dnes v
+  01:32 a chybí v ní mimo jiné návod, jak stejný plán vyzkoušet v prohlížeči a v příkazové řádce.
+  Zkušební běh ukázal změnu 60 ze 78 stránek: 14 nových, 1 odstraněná (docs-adr, už nemá zdroj),
+  ostatní upravené. Žádnou z nich nikdo neupravoval ručně."
+- Answer: "Ano, po sloučení řady (Recommended)"
+- What the option said: "Zveřejním ji jednou, až budou v main PR #122, #117, #118 a #119, které jsi
+  už schválil. Wiki pak bude odpovídat webu. Cena: návod tam bude až po nich, podle fronty CI
+  nejspíš za několik hodin."
+- Correction: the question miscounted. The dry run had 15 new pages, 44 updated and 1 removed.
+- Consequence: `scripts/wiki-sync.sh --apply` runs once, from main, after those four are merged, with
+  the digest of a new dry run. A page that someone edited by hand by then stops it and is asked
+  about again.
+
+## Build output of an ended session is deleted
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 16:07Z, in Czech; quoted as asked.
+
+- Question: "Na Macu je volných 39,7 GiB, ale buildy smějí začít až od 40 GiB, takže teď stojí moje
+  kontrola příběhu motorkáře (#112) a jízdy po minutách (#120) a za ní další dvě relace. Místo drží
+  výstupy buildů po relaci, která už skončila, ve složkách grand-finale-wt/feature/shorter-pages
+  (asi 4,0 GiB), feature/whole-plan-player (0,4 GiB) a feature/navigation-redesign (0,6 GiB). Nic
+  v nich neběží a git tyto výstupy ignoruje. Smím je smazat?"
+- Answer: "Ano, ve všech třech (Recommended)"
+- What the option said: "Smažu jen složky target, site/public, test-results a node_modules,
+  dohromady asi 5 GiB. Zdrojové soubory, větve i 6 neuložených změn v shorter-pages zůstanou. Cena:
+  kdo na těch větvích bude pokračovat, musí je znovu sestavit."
+- Consequence: deleted at 16:08Z; `df` read 39.65 GiB free before and 43.57 GiB after. The branches and
+  the six uncommitted changes in feature/shorter-pages are untouched. The answer covers these three
+  worktrees only.

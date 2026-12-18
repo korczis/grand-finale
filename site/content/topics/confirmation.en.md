@@ -188,7 +188,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -269,7 +269,7 @@ path = "en/simulate/activity-is-not-proof/"
 title = "Simulation: Activity is not confirmation"
 
 [[extra.groups.items]]
-description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/regular-check-in/"
 title = "Simulation: A regular check-in: you answer and nothing happens"
 

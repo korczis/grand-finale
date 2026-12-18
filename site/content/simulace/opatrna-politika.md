@@ -448,7 +448,7 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 [extra.next]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.player]

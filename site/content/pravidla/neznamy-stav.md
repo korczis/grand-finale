@@ -303,7 +303,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "simulace/ozve-se-ti-blizky-clovek/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Ozve se ti člověk, kterému věříš"
 
 [extra.cases.use_case]

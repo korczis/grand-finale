@@ -187,7 +187,7 @@ offset = "+10d1h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -253,7 +253,7 @@ at = "en/simulate/"
 title = "Simulation"
 
 [[extra.groups.items]]
-description = "No answer after a motorcycle ride: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
+description = "No answer after a motorcycle ride: 8 steps, outcome “people told”. The command line's engine, in your browser."
 path = "en/simulate/no-answer-after-a-ride/"
 title = "Simulation: No answer after a motorcycle ride"
 
@@ -268,7 +268,7 @@ path = "en/simulate/no-node-agreement/"
 title = "Simulation: Missing node agreement leads to a pause"
 
 [[extra.groups.items]]
-description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
+description = "An evening walk home: one notice and nothing more: 8 steps, outcome “people told”. The command line's engine, in your browser."
 path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
 

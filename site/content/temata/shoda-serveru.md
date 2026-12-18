@@ -187,7 +187,7 @@ offset = "+10d1h"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]
@@ -253,7 +253,7 @@ at = "simulace/"
 title = "Simulace"
 
 [[extra.groups.items]]
-description = "Po jízdě na motorce se neozval: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Po jízdě na motorce se neozval: počet kroků 8, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/po-jizde-se-neozval/"
 title = "Simulace: Po jízdě na motorce se neozval"
 
@@ -268,7 +268,7 @@ path = "simulace/nedosazena-shoda-uzlu/"
 title = "Simulace: Nedosažená shoda serverů vede na pauzu"
 
 [[extra.groups.items]]
-description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/vecerni-cesta-domu/"
 title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
 

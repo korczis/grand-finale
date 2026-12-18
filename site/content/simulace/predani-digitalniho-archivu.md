@@ -431,7 +431,7 @@ title = "Bezpečná cesta k účinku"
 [extra.next]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.player]
