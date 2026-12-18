@@ -78,7 +78,7 @@ jobs:
         run: bash scripts/wiki-sync.test.sh
 
       - name: Link-graph, page inventory and language-parity gate self-tests
-        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs
+        run: node --test scripts/link-graph.test.mjs scripts/page-inventory.test.mjs scripts/language-parity.test.mjs scripts/api-gate.test.mjs scripts/e2e-engine.test.mjs
 
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
@@ -120,6 +120,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The views are compared with the engine's own run (tests/e2e/views.spec.mjs), so
+      # production is checked against the engine of this commit, built here (I0208).
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: pages-cargo-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -148,4 +161,5 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
-          npm run test:e2e
+          cargo build --quiet --locked -p gf-cli
+          GF_CLI="$PWD/target/debug/grand-finale" npm run test:e2e

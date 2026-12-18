@@ -4,7 +4,7 @@
       "from": "challenge",
       "from_label": "A journalist on assignment: Challenge issued (simulated)",
       "id": "challenge:window",
-      "outcome": "+7d",
+      "outcome": "+7d1h",
       "to": "window",
       "to_label": "Unknown: the observation is incomplete"
     },
@@ -12,7 +12,7 @@
       "from": "window",
       "from_label": "Unknown: the observation is incomplete",
       "id": "window:review",
-      "outcome": "+7d",
+      "outcome": "+7d1h",
       "to": "review",
       "to_label": "The plan pauses"
     }
@@ -26,7 +26,7 @@
       "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
       "label": "A journalist on assignment: Challenge issued (simulated)",
       "outcomes": [
-        "+7d"
+        "+7d1h"
       ],
       "source": "crates/gf-engine/src/eval.rs",
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
@@ -43,7 +43,7 @@
       "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
       "label": "Unknown: the observation is incomplete",
       "outcomes": [
-        "+7d"
+        "+7d1h"
       ],
       "source": "crates/gf-engine/src/eval.rs",
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",

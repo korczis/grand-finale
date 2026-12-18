@@ -1,33 +1,25 @@
 {
   "edges": [
     {
-      "from": "step-1",
-      "from_label": "The same report on a channel came twice; it counts once",
-      "id": "step-1:challenge",
-      "outcome": "+0m",
-      "to": "challenge",
-      "to_label": "A journalist on assignment: Challenge issued (simulated)"
-    },
-    {
-      "from": "step-4",
+      "from": "step-3",
       "from_label": "a damaged message",
-      "id": "step-4:window",
+      "id": "step-3:window",
       "outcome": "+1h",
       "to": "window",
       "to_label": "The window ends confirmed"
     },
     {
-      "from": "step-5",
+      "from": "step-4",
       "from_label": "The same answer came twice; it counts once",
-      "id": "step-5:window",
+      "id": "step-4:window",
       "outcome": "+1d",
       "to": "window",
       "to_label": "The window ends confirmed"
     },
     {
-      "from": "step-6",
+      "from": "step-5",
       "from_label": "E-mail: Deliberate confirmation accepted",
-      "id": "step-6:window",
+      "id": "step-5:window",
       "outcome": "+1d",
       "to": "window",
       "to_label": "The window ends confirmed"
@@ -52,23 +44,6 @@
   "lang": "en",
   "nodes": [
     {
-      "id": "step-1",
-      "kind": "pause",
-      "kind_name": "Does not count",
-      "kind_text": "A record the plan sees but does not take as an answer.",
-      "label": "The same report on a channel came twice; it counts once",
-      "outcomes": [
-        "+0m"
-      ],
-      "source": "crates/gf-engine/src/eval.rs",
-      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
-      "status": "implemented",
-      "status_label": "implemented in the simulated core",
-      "sub": "The same report on a channel came twice; it counts once",
-      "terminal": false,
-      "unwired": []
-    },
-    {
       "id": "challenge",
       "kind": "challenge",
       "kind_name": "A check-in request",
@@ -87,7 +62,7 @@
     },
     {
       "after": "challenge",
-      "id": "step-4",
+      "id": "step-3",
       "kind": "threat",
       "kind_name": "Refused",
       "kind_text": "Evidence that failed a check. It changes nothing.",
@@ -105,7 +80,7 @@
     },
     {
       "after": "challenge",
-      "id": "step-5",
+      "id": "step-4",
       "kind": "pause",
       "kind_name": "Does not count",
       "kind_text": "A record the plan sees but does not take as an answer.",
@@ -123,7 +98,7 @@
     },
     {
       "after": "challenge",
-      "id": "step-6",
+      "id": "step-5",
       "kind": "complete",
       "kind_name": "Accepted",
       "kind_text": "Evidence that passed its checks when it came.",

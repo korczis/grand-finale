@@ -334,7 +334,7 @@ coverage_text = "Do not look for it in the simulation. You will see the decision
 id = "contact-outage"
 label = "Unknown: the observation is incomplete"
 n = 3
-offset = "+7d"
+offset = "+7d1h"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 step = "en/simulate/contact-outage/?step=3#s3"

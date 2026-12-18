@@ -1,0 +1,27 @@
+id: I0204
+title: "A health report that promises the future lets silence count as verified"
+slug: health-cannot-vouch-for-the-future
+milestone: M011
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "A channel counts as healthy only for the time that had passed when its report was received, so a monitor that stops reporting makes the window unknown."
+why: "healthy() in crates/gf-engine/src/eval.rs accepts a channel_health report whose period ends after the report was received. Reproduced on 2026-12-18 on maintainer-founder with `grand-finale evaluate` at 2027-01-11T09:00:01Z: reports received on day 0 that cover days 0 to 7, and nothing after them, give window.elapsed_healthy and the friends are asked; the same channels reported honestly up to day 3, and nothing after that, give window.unknown_observation and a pause. So a monitor that promises a week and dies on day 3 turns silence into verified silence, which rule project.silence-is-not-death forbids. An outage that is reported does pause the plan. The simulator writes every health report this way (Act::Health in crates/gf-engine/src/sim.rs), so a repair changes recorded traces and digests. This is a record only: it is a safety fix and waits for the owner's approval of the design."
+scope:
+  - "crates/gf-engine/"
+  - "formal/"
+  - "fixtures/scenarios/"
+  - "docs/wiki/Evidence-and-Trust.md"
+depends_on: []
+acceptance_criteria:
+  - "A report counts for no moment later than the one it was received at"
+  - "A scenario whose monitor stops reporting in the middle of the window ends unknown and paused"
+  - "Every scenario that ends in verified silence says so from reports received after the time they cover"
+  - "The Lean model and the trace documentation say the same"
+validation:
+  - "cargo test --workspace"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the owner's approval of the design, then the merged commit with the scenario"
+created_at: 2026-12-18
+updated_at: 2026-12-18

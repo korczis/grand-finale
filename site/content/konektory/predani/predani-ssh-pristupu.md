@@ -461,7 +461,7 @@ coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čeka
 id = "contact-outage"
 label = "Neznámý stav: pozorování neúplné"
 n = 3
-offset = "+7d"
+offset = "+7d1h"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 step = "simulace/vypadek-kontaktu/?step=3#s3"

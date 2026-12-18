@@ -40,9 +40,9 @@ start = 3
 title = "A provider goes down"
 
 [extra.cases.decided]
-at = "2027-01-11T09:00:00Z"
+at = "2027-01-11T10:00:00Z"
 cycle = 0
-detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
 edge = "challenge:window"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
@@ -55,7 +55,7 @@ n = 3
 node = "window"
 node_kind = "window"
 node_name = "Time to reply"
-offset = "+7d"
+offset = "+7d1h"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -66,12 +66,12 @@ title = "Unknown is not silence"
 [[extra.cases.hits]]
 label = "Unknown: the observation is incomplete"
 n = 3
-offset = "+7d"
+offset = "+7d1h"
 
 [[extra.cases.hits]]
 label = "The plan pauses"
 n = 4
-offset = "+7d"
+offset = "+7d1h"
 
 [extra.cases.story]
 path = "en/simulate/contact-outage/"

@@ -4,7 +4,7 @@
       "from": "challenge",
       "from_label": "Novinář na reportáži: Výzva odeslána (simulovaně)",
       "id": "challenge:window",
-      "outcome": "+7d",
+      "outcome": "+7d1h",
       "to": "window",
       "to_label": "Neznámý stav: pozorování neúplné"
     },
@@ -12,7 +12,7 @@
       "from": "window",
       "from_label": "Neznámý stav: pozorování neúplné",
       "id": "window:review",
-      "outcome": "+7d",
+      "outcome": "+7d1h",
       "to": "review",
       "to_label": "Plán pozastaven"
     }
@@ -26,7 +26,7 @@
       "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
       "label": "Novinář na reportáži: Výzva odeslána (simulovaně)",
       "outcomes": [
-        "+7d"
+        "+7d1h"
       ],
       "source": "crates/gf-engine/src/eval.rs",
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
@@ -43,7 +43,7 @@
       "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
       "label": "Neznámý stav: pozorování neúplné",
       "outcomes": [
-        "+7d"
+        "+7d1h"
       ],
       "source": "crates/gf-engine/src/eval.rs",
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",

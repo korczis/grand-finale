@@ -311,7 +311,7 @@ coverage_text = "The step that opens is the work of this very part of the plan."
 id = "contact-outage"
 label = "Unknown: the observation is incomplete"
 n = 3
-offset = "+7d"
+offset = "+7d1h"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 step = "en/simulate/contact-outage/?step=3#s3"

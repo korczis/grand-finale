@@ -540,7 +540,7 @@ coverage_text = "The step that opens shows the rule this part follows, not the p
 id = "contact-outage"
 label = "Unknown: the observation is incomplete"
 n = 3
-offset = "+7d"
+offset = "+7d1h"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 step = "en/simulate/contact-outage/?step=3#s3"

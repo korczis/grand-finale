@@ -1,33 +1,25 @@
 {
   "edges": [
     {
-      "from": "step-1",
-      "from_label": "Stejná zpráva o stavu kanálu přišla dvakrát, počítá se jednou",
-      "id": "step-1:challenge",
-      "outcome": "+0m",
-      "to": "challenge",
-      "to_label": "Novinář na reportáži: Výzva odeslána (simulovaně)"
-    },
-    {
-      "from": "step-4",
+      "from": "step-3",
       "from_label": "poškozená zpráva",
-      "id": "step-4:window",
+      "id": "step-3:window",
       "outcome": "+1h",
       "to": "window",
       "to_label": "Okno skončilo potvrzením"
     },
     {
-      "from": "step-5",
+      "from": "step-4",
       "from_label": "Stejná odpověď přišla dvakrát, počítá se jednou",
-      "id": "step-5:window",
+      "id": "step-4:window",
       "outcome": "+1d",
       "to": "window",
       "to_label": "Okno skončilo potvrzením"
     },
     {
-      "from": "step-6",
+      "from": "step-5",
       "from_label": "E-mail: Vědomé potvrzení přijato",
-      "id": "step-6:window",
+      "id": "step-5:window",
       "outcome": "+1d",
       "to": "window",
       "to_label": "Okno skončilo potvrzením"
@@ -52,23 +44,6 @@
   "lang": "cs",
   "nodes": [
     {
-      "id": "step-1",
-      "kind": "pause",
-      "kind_name": "Nepočítá se",
-      "kind_text": "Záznam, který plán vidí, ale neodpovídá jím na výzvu.",
-      "label": "Stejná zpráva o stavu kanálu přišla dvakrát, počítá se jednou",
-      "outcomes": [
-        "+0m"
-      ],
-      "source": "crates/gf-engine/src/eval.rs",
-      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
-      "status": "implemented",
-      "status_label": "implementováno v simulovaném jádře",
-      "sub": "Stejná zpráva o stavu kanálu přišla dvakrát, počítá se jednou",
-      "terminal": false,
-      "unwired": []
-    },
-    {
       "id": "challenge",
       "kind": "challenge",
       "kind_name": "Výzva k ozvání",
@@ -87,7 +62,7 @@
     },
     {
       "after": "challenge",
-      "id": "step-4",
+      "id": "step-3",
       "kind": "threat",
       "kind_name": "Odmítnuto",
       "kind_text": "Důkaz, který neprošel kontrolou. Nic nemění.",
@@ -105,7 +80,7 @@
     },
     {
       "after": "challenge",
-      "id": "step-5",
+      "id": "step-4",
       "kind": "pause",
       "kind_name": "Nepočítá se",
       "kind_text": "Záznam, který plán vidí, ale neodpovídá jím na výzvu.",
@@ -123,7 +98,7 @@
     },
     {
       "after": "challenge",
-      "id": "step-6",
+      "id": "step-5",
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
