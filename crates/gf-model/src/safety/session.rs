@@ -13,6 +13,7 @@
 
 use super::fence::{check_fences, Geofence};
 use super::grant::{check_grants, is_guardian, GuardianGrant};
+use super::smooth::Smoothing;
 use super::Problem;
 use crate::canonical::{digest_value, unhex};
 use crate::crypto::{sign_statement, verify_statement};
@@ -114,6 +115,9 @@ pub struct LocationPolicy {
     pub max_fix_age_s: u32,
     /// An implied speed above this many metres per second is an implausible jump.
     pub max_speed_mps: u32,
+    /// How fixes are smoothed before a geofence decision (see [`super::smooth`]).
+    #[serde(default)]
+    pub smoothing: Smoothing,
 }
 
 /// Who may end the session, and how long an incident candidate waits for a cancellation.
@@ -410,6 +414,13 @@ impl SafetySession {
                 "checkin.accepted",
                 "a device heartbeat shows the device is reachable, never that the person is safe"
                     .into(),
+            );
+        }
+        if !self.location.smoothing.is_valid() {
+            add(
+                "smoothing_bounds",
+                "location.smoothing",
+                "min_cutoff_mhz and d_cutoff_mhz must be above 0".into(),
             );
         }
         if self.location.max_fix_age_s == 0 || self.location.max_speed_mps == 0 {

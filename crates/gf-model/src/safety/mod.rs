@@ -5,6 +5,7 @@
 //! number a signed contract carries is an integer (GF-CJ1 refuses fractions): positions are
 //! degrees times 10^7, distances whole metres, times whole seconds.
 //!
+//! - [`smooth`]: fixes smoothed with AlgoGlyph's One Euro filter before a decision.
 //! - [`trig`]: the engine's own trigonometry, so native code and WASM compute identical bits.
 //! - [`point`]: integer positions and spherical distance.
 //! - [`session`]: the session contract `grand-finale.safety-session/v1` and its validation.
@@ -19,6 +20,7 @@ pub mod grant;
 pub mod observe;
 pub mod point;
 pub mod session;
+pub mod smooth;
 pub mod trig;
 
 use serde::{Deserialize, Serialize};
