@@ -66,8 +66,17 @@ flowchart LR
 - **Starts from the reference plan.** The site serves the `journalist` fixture plan; a copy you
   saved earlier wins if one exists in `localStorage` under the key `grand-finale.editor.plan/v1`.
 - **Edits node fields.** For each node the editor lists the fields that hold a string, a number
-  or a list of strings, and lets you change them; a list is typed comma-separated. It does not
-  add or remove nodes or edges: edit the exported JSON and import it to change the graph.
+  or a list of strings, and lets you change them; a list is typed comma-separated. A field that
+  names another step (a window's `challenge`, a quorum's `attestation`) is a choice of steps.
+- **Adds and removes steps.** A new step is a copy of one the plan has, with its settings and the
+  steps after it. A removed step takes its connections along. **Undo** and **Redo** bring back
+  the exact revision, with its digest and its signature.
+- **Draws connections in the graph.** A line from an outcome's dot to a step, or the outcome's
+  button at the chosen step and then the step it leads to, sends `gf:wire`; `connect()` changes the
+  plan and the validator judges it. Which steps may follow is the editor's one rule
+  (`followers()`), and the graph dims the rest. A refusal the connection brought, such as
+  `unsafe_path`, is marked at that connection as well as at the effect. Moving or zooming the
+  drawing changes nothing in the plan, so the signature stays.
 - **Validates after every edit.** The report comes from the engine's `validate` operation:
   errors as `code: message` and the authorization state (`valid`, `missing` or
   `invalid: <reason>`).

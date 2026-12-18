@@ -226,6 +226,8 @@
       { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.7 } },
       { selector: 'node.node:selected', style: { 'border-width': 3, 'border-color': brand } },
       { selector: '.dim', style: { opacity: 0.22 } },
+      // Without the grey slab Cytoscape lays over a pressed card.
+      { selector: 'node:active', style: { 'overlay-opacity': 0 } },
       { selector: '.far', style: { opacity: 0.3 } },
       { selector: 'node.aim', style: { 'border-width': 4, 'border-color': brand } },
       { selector: 'node.on', style: { 'border-width': 2.5, 'border-color': brand } },

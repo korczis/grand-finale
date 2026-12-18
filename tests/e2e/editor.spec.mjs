@@ -735,6 +735,26 @@ test('a connection is made without drawing, and one that changes nothing keeps t
   expect(page.consoleErrors).toEqual([]);
 });
 
+test('on a phone a connection is asked for in a readable box and nothing reaches past the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const figure = await openGraph(page);
+  await expect(page.locator('[data-editor=scenario] option')).not.toHaveCount(0);
+  const past = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(await past(), 'the scenarios are loaded, whose long names set the width of their list').toBe(0);
+  await figure.locator('[data-graph-text] summary').click();
+  await figure.locator('[data-graph-live]').getByRole('button', { name: /^Time to reply/ }).click();
+  const start = figure.locator('[data-graph-wire=elapsed]');
+  const code = await start.locator('code').evaluate((c) => c.getClientRects().length && c.offsetHeight / parseFloat(getComputedStyle(c).lineHeight));
+  expect(code, 'the code stays on one line').toBeLessThan(1.5);
+  await start.click();
+  const box = figure.locator('[data-graph-wiring]');
+  const said = box.locator('p');
+  await expect(said).toContainText('choose the step it leads to');
+  expect((await said.boundingBox()).width).toBeGreaterThan((await box.boundingBox()).width * 0.85);
+  expect(await past()).toBe(0);
+  expect(page.consoleErrors).toEqual([]);
+});
+
 // What is wrong must be readable where it is said: every word and link of the findings reaches
 // 4.5:1 on its coloured box, in both themes.
 for (const theme of ['light', 'dark']) {
