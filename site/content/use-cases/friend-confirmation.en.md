@@ -25,7 +25,7 @@ timeline_alt = "Timeline (derived from the simulation): A friend's confirmation 
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
