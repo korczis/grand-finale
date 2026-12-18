@@ -210,6 +210,16 @@ label = "Technical observation"
 path = "en/connectors/detection/group/observation/"
 value = "observation"
 
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"

@@ -202,6 +202,11 @@ path = "en/rules/hold-and-stand-down/"
 status = "implemented"
 title = "The hold and the stand-down"
 
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
 [[extra.trace]]
 id = "cancel.after_effect"
 label = "Stand-down after the effect: recorded only"

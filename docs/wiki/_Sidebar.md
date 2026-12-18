@@ -3,6 +3,9 @@
 Every effect is simulated. Product story:
 [korczis.github.io/grand-finale/en](https://korczis.github.io/grand-finale/en/)
 
+**Product**
+- [[Features]]
+
 **Build**
 - [[Build and Verify]]
 - [[Testing and Reproduction]]
@@ -17,6 +20,7 @@ Every effect is simulated. Product story:
 
 **Interfaces**
 - [[WASM and Browser Editor]]
+- [[API and Tools]]
 - [[Adapter Authoring]]
 
 **Security**
