@@ -35,6 +35,7 @@ imports and simulates. All decisions come from the module.
 | `{"op": "simulate", "plan": {...}, "scenario": {...}, "until"?: "20d"}` | the simulation result |
 | `{"op": "project", "plan": {...}, "words": {...}}` | the plan as the graph the editor draws, `grand-finale.graph/v1` |
 | `{"op": "describe", "plan": {...}, "words": {...}}` | the plan in plain sentences, `grand-finale.plan-in-words/v1` |
+| `{"op": "safety_simulate", "session": {...}, "scenario": {...}}` | one case of a safety session replayed: `trace`, `trace_digest`, `failures`, the same JSON as `grand-finale safety simulate --json` |
 | `{"op": "registry"}` | the adapter registry |
 | `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
 

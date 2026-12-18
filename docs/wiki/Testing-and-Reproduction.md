@@ -107,6 +107,26 @@ the log can be written out one JSON entry per line and replayed with `evaluate`.
 derived from verifier ids, and Ed25519 signatures are deterministic, so regenerating the fixtures
 (`cargo xtask gen`) writes identical bytes.
 
+## Replay a safety session
+
+A safety session is a ride or a walk home with an end, regular check-ins, agreed contacts and a
+synthetic position. Its recorded cases are in
+[`fixtures/safety/`](https://github.com/korczis/grand-finale/tree/main/fixtures/safety).
+
+```sh
+grand-finale safety simulate fixtures/safety/motorcycle-ride/route-deviation.scenario.json
+grand-finale safety check
+```
+
+- `simulate` prints each step the engine recorded, who would be told what, the phase the session
+  ended in and the digest of the trace. `--json` prints the result the browser's
+  `safety_simulate` gives for the same files. Every alert is simulated; nothing is sent.
+- `route-deviation` leaves the agreed route and returns, in `lost-connectivity` the phone stops
+  reporting, and in `late-return` the rider misses the agreed end.
+- `--session <session.json>` takes another session file. One that was changed after it was signed
+  stays a draft and raises nothing, and the command exits with 1.
+- `check` replays every case of every session and exits with 1 when one does not end as it says.
+
 ## Reproduce a scenario in the browser
 
 Open a simulation at <https://korczis.github.io/grand-finale/en/simulate/>. The page
