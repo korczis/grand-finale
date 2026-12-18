@@ -1,0 +1,25 @@
+id: I0196
+title: "A stand-down sent before its cycle opens makes the engine drop the valid one that follows"
+slug: early-stand-down-swallows-the-next
+milestone: M011
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "A valid signed stand-down received while its cycle is open stops that cycle, whatever was received before it."
+why: "evaluate_with in crates/gf-engine/src/eval.rs drops an entry identical to an earlier one (evidence.duplicate) without asking when the earlier one arrived. A Cancel carries only its cycle and signature, so a repeat is always identical. A stand-down received before its cycle opens is in no window and stops nothing; the same stand-down repeated during the hold is then dropped as a duplicate and stops nothing either. Reproduced on 2026-12-18 by adding one early copy to the log of the scenario cancel-during-hold: the recorded log gives cycle.stood_down, the log with the early copy gives evidence.duplicate and no stand-down. This is a safety fix, so the owner approves the design before it lands (owner record of the next clean push)."
+scope:
+  - "crates/gf-engine/"
+  - "formal/"
+  - "fixtures/scenarios/"
+depends_on: []
+acceptance_criteria:
+  - "A scenario sends the stand-down before its cycle and again during the hold, and the cycle ends stood down"
+  - "A duplicate still never counts twice towards a quorum, a round or a required number of confirmations"
+  - "The Lean model and the trace documentation say the same as the engine"
+validation:
+  - "cargo test --workspace"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the owner's approval of the design, then the merged commit with the scenario"
+created_at: 2026-12-18
+updated_at: 2026-12-18

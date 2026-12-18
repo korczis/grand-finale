@@ -163,6 +163,48 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už nic nevrátí."
+id = "stand-down"
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.guide.items]]
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+id = "simulate-plan"
+path = "akce/vyzkouset-plan/"
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán ověří tvou odpověď a přiřadí ji k této výzvě, dá ti vědět, že platí a kdy přijde další výzva. Bez toho nepředpokládej, že se počítá."
+id = "confirmation-receipt"
+path = "zpetna-vazba/potvrzeni-prijeti/"
+title = "Potvrzení přijetí: tvoje odpověď platí"
+
+[[extra.guide.items]]
+description = "Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do kdy přesně platí tvé odvolání; do té doby se nic nepředá."
+id = "hold-started"
+path = "zpetna-vazba/ochranna-lhuta-bezi/"
+title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už se jen zapíše."
+id = "stand-down-received"
+path = "udalosti/odvolani-prijato/"
+title = "Odvolání přijato: tvůj podpis cyklus zastaví"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

@@ -13,6 +13,8 @@
 mod about;
 #[path = "cases.rs"]
 mod cases;
+#[path = "catalog.rs"]
+mod catalog;
 #[path = "connectors.rs"]
 mod connectors;
 #[path = "templates.rs"]
@@ -467,6 +469,8 @@ struct Registry {
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
     connectors: Vec<connectors::Connector>,
+    /// The guide: every kind and entry of registry/catalog/.
+    catalog: catalog::Catalog,
     /// The engine capabilities the fixture corpus runs (I0054): a connector is `simulated` only
     /// when one of these runs what it names.
     exercised: std::collections::BTreeSet<String>,
@@ -492,6 +496,7 @@ impl Registry {
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             connectors: connectors::load(root)?,
+            catalog: catalog::Catalog::load(root)?,
             exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
         })
@@ -528,6 +533,17 @@ impl Registry {
 
     /// The registry rule that explains an engine rule id: an exact entry, else a prefix entry
     /// (one ending in `.`).
+    /// Whether an engine rule is one of `ids`, the ids registry/trace.toml names records by: an
+    /// id that labels a family of rules covers each of them.
+    fn names(&self, engine_rule: &str, ids: &BTreeSet<String>) -> bool {
+        ids.contains(engine_rule)
+            || self.labels.iter().any(|l| {
+                l.matching.as_deref() == Some("prefix")
+                    && ids.contains(&l.id)
+                    && engine_rule.starts_with(&l.id)
+            })
+    }
+
     fn rule_for(&self, engine_rule: &str) -> Option<&Rule> {
         self.rules
             .iter()
@@ -578,6 +594,9 @@ pub enum Kind {
     /// The project at five lengths, and its longest one, the paper, below it.
     About,
     Paper,
+    /// A list and an entry of the guide: their routes come from registry/catalog/.
+    Catalog,
+    CatalogEntry,
 }
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
@@ -694,6 +713,7 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/connectors/release/"
             }
         }
+        Kind::Catalog | Kind::CatalogEntry => "",
     }
 }
 
@@ -728,6 +748,7 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::DetectionFacet
             | Kind::ReleaseFacet
             | Kind::About
+            | Kind::Catalog
     );
     if is_section {
         if rel.is_empty() {
@@ -1479,6 +1500,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             };
             json!({"title": title, "description": desc, "path": route(*k, lang, None)})
         })
+        .chain(reg.catalog.tiles(lang))
         .collect();
         extra.insert("sections".into(), json!(sections));
         pages.push(Page {
@@ -2939,6 +2961,15 @@ fn config(reg: &Registry) -> String {
         for (k, v) in paths(lang) {
             all.insert(k, v);
         }
+        // The guide's kinds are a navigation group of their own, in their order.
+        let guide = reg.catalog.nav(lang);
+        for (k, name, path, icon) in &guide {
+            all.insert(format!("nav_{k}"), name.clone());
+            all.insert(format!("path_{k}"), path.clone());
+            all.insert(format!("icon_{k}"), icon.clone());
+        }
+        let keys: Vec<&str> = guide.iter().map(|g| g.0.as_str()).collect();
+        all.insert("guide_order".into(), keys.join(" "));
         all.insert(
             "nav_order".into(),
             "how audiences use_cases academy features connectors rules simulate architecture faq about"
@@ -2984,6 +3015,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     };
     check_registry(&mut ctx);
     connectors::check(&mut ctx);
+    catalog::check(&mut ctx);
     templates::check(&mut ctx)?;
     if !ctx.problems.is_empty() {
         return Err(format!("site registry:\n  {}", ctx.problems.join("\n  ")));
@@ -2991,6 +3023,8 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let mut pages = build_pages(&mut ctx);
     connectors::pages(&mut ctx, &mut pages);
     about::pages(&mut ctx, &mut pages)?;
+    pages.extend(catalog::pages(&mut ctx));
+    catalog::backlinks(&ctx, &mut pages);
     // Reverse the typed Academy links into the source entities, including their simulations.
     for page in &mut pages {
         let Some(id) = page.extra.get("id").and_then(Value::as_str) else {
@@ -3121,6 +3155,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(root, "site/static/gen/hero.svg", &svg::hero())?;
     connectors::write(root, &reg, out)?;
+    catalog::write(root, &reg, out)?;
     for a in &reg.audiences {
         out.write(
             root,
@@ -3193,6 +3228,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
     if people.is_empty() {
         return Err("registry/audiences.toml: no audience, so no card can show anyone".into());
     }
+    let guide = catalog::people(&reg)?;
     let mut n = 0;
     let dir = root.join("site/static/social");
     let mut write = |lang: &str,
@@ -3204,8 +3240,8 @@ pub fn cards(root: &Path) -> Result<usize, String> {
      -> Result<(), String> {
         let mut shown: Vec<&crate::portrait::Persona> = Vec::new();
         for id in who {
-            let Some((_, p)) = people.iter().find(|(a, _)| a == id) else {
-                return Err(format!("card {lang}/{name}: unknown audience '{id}'"));
+            let Some((_, p)) = people.iter().chain(&guide).find(|(a, _)| a == id) else {
+                return Err(format!("card {lang}/{name}: unknown person '{id}'"));
             };
             if shown.len() < 3 {
                 shown.push(p);
@@ -3363,6 +3399,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             )?;
         }
         connectors::cards(&reg, lang, &mut write)?;
+        catalog::cards(&reg, lang, &mut write)?;
     }
     Ok(n)
 }

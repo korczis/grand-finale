@@ -489,6 +489,53 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
+id = "coordinator"
+image = "gen/person-coordinator.svg"
+path = "en/people/coordinator/"
+title = "Coordinator (a plan server): checks that everyone sees the same"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+id = "acknowledge-round"
+path = "en/actions/acknowledge-a-round/"
+title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the required number of distinct friends sign that they could not reach you, the plan says so and only then asks coordinators. It is no conclusion about your life."
+id = "quorum-reached"
+path = "en/feedback/quorum-reached/"
+title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Before an effect comes anywhere near, independent coordinators must confirm in a timed round that they see the same state of the log. Without agreement the plan pauses."
+id = "coordination-round"
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
+
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"

@@ -419,7 +419,7 @@ The most serious open threat is **the operator**. The quorum and the agreement a
 
 ## 13. Simulation results {#results}
 
-The engine is checked against 17 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 16 situations this site plays. Every value comes from the engine's traces, not from the text.
+The engine is checked against 17 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 17 situations this site plays. Every value comes from the engine's traces, not from the text.
 
 | Situation | How it ended | What decided | When | Trace digest |
 |---|---|---|---|---|
@@ -434,6 +434,7 @@ The engine is checked against 17 scenarios. Each states in advance how its cycle
 | [Someone poses as your friends](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
 | [A friend reaches you](https://korczis.github.io/grand-finale/en/how-it-works/?case=friend-confirms-contact) | The cycle closes, all is well | A friend attests: contact | +8d | `cca47b75173a` |
 | [You reply late](https://korczis.github.io/grand-finale/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
+| [The named successor takes over the project](@/simulate/project-handover-to-successor.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `396c72eba151` |
 | [A damaged message and a duplicate arrive](https://korczis.github.io/grand-finale/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes, all is well | Deliberate confirmation accepted | +1d | `872a91efa657` |
 | [The servers do not agree](https://korczis.github.io/grand-finale/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `363e680e083a` |
 | [The network splits and heals](https://korczis.github.io/grand-finale/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |

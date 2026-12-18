@@ -78,6 +78,66 @@ path = ""
 label = "Funkce"
 path = "funkce/"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
+id = "trusted-friend"
+image = "gen/person-trusted-friend.svg"
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
+[[extra.guide.items]]
+description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Přítel, kterého plán požádal, podepíše, že autora plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+id = "attest-no-contact"
+path = "akce/atestovat-nezastizeni/"
+title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
+
+[[extra.guide.items]]
+description = "Přítel, který autora plánu opravdu zastihl, to podepíše. Jedno platné svědectví o kontaktu uzavře cyklus a žádný účinek se nestane."
+id = "attest-contact"
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.guide.items]]
+description = "Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen veřejnou část a každý klíč patří k jedné roli; podpis cizím klíčem neplatí."
+id = "register-key"
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když se neozveš a kanály prokazatelně fungovaly, plán požádá přátele, které sis vybral, aby tě zkusili zastihnout a podepsali, jak to dopadlo."
+id = "friends-asked"
+path = "zpetna-vazba/zadost-pratelum/"
+title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Po okně přátel plán spočítá, kolik různých přátel s různými klíči podepsalo „nezastihl/a“. Chybějící shoda nikdy nic nepovolí."
+id = "quorum-evaluated"
+path = "udalosti/shoda-pratel/"
+title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+
 [[extra.questions]]
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"

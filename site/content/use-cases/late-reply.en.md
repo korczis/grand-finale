@@ -163,6 +163,48 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "A signed stand-down or a valid late reply stops the cycle at any point up to and including the end of the hold. After the effect it undoes nothing."
+id = "stand-down"
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.guide.items]]
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+id = "simulate-plan"
+path = "en/actions/simulate-a-plan/"
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan has verified your answer and matched it to this challenge, it says so and when the next one comes. Until then, do not assume it counts."
+id = "confirmation-receipt"
+path = "en/feedback/confirmation-receipt/"
+title = "Confirmation receipt: your answer counts"
+
+[[extra.guide.items]]
+description = "When the coordinators agree, a hold begins. The plan tells you exactly until when your stand-down counts; until then nothing is released."
+id = "hold-started"
+path = "en/feedback/hold-started/"
+title = "Hold started: the last moment to stop everything"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."
+id = "stand-down-received"
+path = "en/activity/stand-down-received/"
+title = "Stand-down received: your signature stops the cycle"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"

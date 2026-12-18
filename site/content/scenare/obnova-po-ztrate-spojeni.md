@@ -227,6 +227,48 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis. Dokud novou verzi nepodepíšeš, plán stojí a nic nespustí."
+id = "revise-plan"
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.guide.items]]
+description = "Záznam o stavu kanálu říká, zda doručování fungovalo celé okno. Jen pak se mlčení počítá; jinak je stav neznámý a plán se pozastaví."
+id = "report-channel-health"
+path = "akce/nahlasit-stav-kanalu/"
+title = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán nemůže ověřit, že tvé kanály fungovaly po celé okno, tvoje mlčení se nepočítá. Stav je neznámý a plán se bezpečně zastaví."
+id = "unknown-state"
+path = "zpetna-vazba/neznamy-stav/"
+title = "Neznámý stav: plán neví, a proto se zastaví"
+
+[[extra.guide.items]]
+description = "Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav, neshoda koordinátorů, nepodepsaná změna. Rozběhne ho jen tvá podepsaná verze."
+id = "plan-paused"
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným termínem potvrdit, že vidí stejný stav deníku. Bez shody se plán pozastaví."
+id = "coordination-round"
+path = "udalosti/kolo-shody-uzlu/"
+title = "Kolo shody koordinátorů: všichni musí vidět totéž"
+
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"

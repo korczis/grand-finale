@@ -50,6 +50,7 @@ Every effect is simulated. Product story:
 - [formal](formal)
   - [GrandFinale](formal-GrandFinale)
 - [registry](registry)
+  - [catalog](registry-catalog)
   - [connectors](registry-connectors)
 - [scripts](scripts)
   - [vendor](scripts-vendor)

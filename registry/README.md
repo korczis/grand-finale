@@ -13,6 +13,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 
 | Folder | What it holds |
 |---|---|
+| [catalog/](catalog/README.md) | The guide: one TOML file per kind (people, actions, feedback, activity), each entry rendered as its own bilingual page with motives, consequences, the situations it happens in and links shown both ways. |
 | [connectors/](connectors/README.md) | The connector atlas: detection connectors (how the plan learns you are there) and release connectors (what it may deliver), one TOML file per family and group; status derived from the engine. |
 
 | File | What it is |

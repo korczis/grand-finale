@@ -83,6 +83,7 @@
 {% block layout %}
 <main id="main" tabindex="-1" class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-6">
   {% block content %}{% endblock content %}
+{% include "gf/parts/guide.html" %}
 {%- if ex.academy_links is defined %}
 {% set ltitle = trans(key="academy_related", lang=lang) %}{% set litems = ex.academy_links %}{% set lid = "related-academy" %}{% include "gf/parts/links.html" %}
 {%- endif %}

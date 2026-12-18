@@ -274,6 +274,43 @@ path = "en/features/rhai-policies/"
 status = "implemented"
 title = "Your own plan rules"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You can change your plan at any time, but every change of content invalidates your signature. Until you sign the new version, the plan stands still."
+id = "revise-plan"
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "When the window ends, the plan decides only on what it received by then: a confirmation, silence on verified healthy channels, or unknown."
+id = "window-closed"
+path = "en/activity/window-closed/"
+title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.guide.items]]
+description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."
+id = "quorum-evaluated"
+path = "en/activity/quorum-evaluated/"
+title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"

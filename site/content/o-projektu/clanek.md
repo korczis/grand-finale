@@ -419,7 +419,7 @@ Nejzávažnější otevřená hrozba je **provozovatel**. Kvórum i shoda jsou d
 
 ## 13. Výsledky simulací {#results}
 
-Jádro se ověřuje na 17 scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje 16 situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
+Jádro se ověřuje na 17 scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje 17 situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
 
 | Situace | Jak skončila | Co rozhodlo | Kdy | Otisk stopy |
 |---|---|---|---|---|
@@ -434,6 +434,7 @@ Jádro se ověřuje na 17 scénářích. Každý má předem zapsané, jak mají
 | [Někdo se vydává za přátele](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-attestations) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +10d | `4ba3349cddd9` |
 | [Přítel tě zastihne](https://korczis.github.io/grand-finale/jak-to-funguje/?case=friend-confirms-contact) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a | +8d | `cca47b75173a` |
 | [Odpovíš pozdě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=late-confirmation) | Zastaveno tebou | Pozdní platná odpověď: odvolání | +8d | `659da8acd88c` |
+| [Projekt převezme jmenovaný nástupce](@/simulace/predani-projektu-nastupci.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +13d1h | `396c72eba151` |
 | [Přijde poškozená a zdvojená zpráva](https://korczis.github.io/grand-finale/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `872a91efa657` |
 | [Servery se neshodnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `363e680e083a` |
 | [Síť se rozdělí a zase spojí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=partition-recovery) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d1h | `176b5333d330` |

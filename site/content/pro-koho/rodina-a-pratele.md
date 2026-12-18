@@ -476,6 +476,17 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Přítel pod svým klíčem podepíše, jestli tě zastihl. Nevidí obsah plánu ani dopisy, jen žádost s termínem; jedno platné „zastihl jsem“ cyklus uzavře."
+id = "trusted-friend"
+image = "gen/person-trusted-friend.svg"
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
 [[extra.limits]]
 path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."

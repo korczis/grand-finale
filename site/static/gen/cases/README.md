@@ -35,6 +35,8 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [friend-confirms-contact.en.json](friend-confirms-contact.en.json) | A friend reaches you |
 | [late-confirmation.cs.json](late-confirmation.cs.json) | Odpovíš pozdě |
 | [late-confirmation.en.json](late-confirmation.en.json) | You reply late |
+| [maintainer-handover.cs.json](maintainer-handover.cs.json) | Projekt převezme jmenovaný nástupce |
+| [maintainer-handover.en.json](maintainer-handover.en.json) | The named successor takes over the project |
 | [malformed-and-duplicates.cs.json](malformed-and-duplicates.cs.json) | Přijde poškozená a zdvojená zpráva |
 | [malformed-and-duplicates.en.json](malformed-and-duplicates.en.json) | A damaged message and a duplicate arrive |
 | [no-agreement.cs.json](no-agreement.cs.json) | Servery se neshodnou |
