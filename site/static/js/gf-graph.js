@@ -275,7 +275,11 @@
         io.observe(this.fig);
         // A graph the page hides has no width to lay out for; showing it fires this again.
         this.ro = new ResizeObserver(() => this.cy && this.$refs.canvas.clientWidth && this.draw());
-        window.addEventListener('gf:step', (ev) => this.mark(ev.detail.node, ev.detail.edge));
+        window.addEventListener('gf:step', (ev) => {
+          // The inspector explains the node the reader chose; a step elsewhere ends that choice.
+          if (this.selected && this.selected.id !== ev.detail.node) this.select('', false);
+          this.mark(ev.detail.node, ev.detail.edge);
+        });
         // A trace or a step may arrive before the drawing exists; it is kept and applied after.
         window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
         if (live) window.addEventListener('gf:graph', (ev) => this.show(ev.detail));
@@ -388,7 +392,8 @@
       room() {
         const player = this.fig.closest('#player');
         const bar = this.bar();
-        if (!bar) return Infinity;
+        // On a short screen the bar follows the drawing instead of staying on the screen.
+        if (!bar || getComputedStyle(bar).position !== 'sticky') return Infinity;
         const above = this.$refs.canvas.getBoundingClientRect().top - player.getBoundingClientRect().top;
         return Math.floor(innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - above - bar.offsetHeight - 8);
       },
@@ -471,6 +476,8 @@
         if (ev.pointerType === 'touch') return;
         if (ev.type === 'pointerdown' && ev.button === 0) {
           this.from = { x: ev.clientX, y: ev.clientY };
+          // A swipe before it says nothing about this click.
+          this.finger.swiped = false;
           return;
         }
         if (ev.type === 'pointermove' && this.from) {
@@ -489,12 +496,17 @@
         }
         this.cy.userZoomingEnabled(this.full);
         this.cy.userPanningEnabled(this.full);
-        this.$nextTick(() => this.draw());
+        this.$nextTick(() => {
+          this.draw();
+          // The control that had the focus may be gone with the full screen.
+          if (!this.full) this.fig.querySelector('[data-graph-full]').focus({ preventScroll: true });
+        });
       },
       /** To the selected step's fields, which full screen would cover. */
       editStep() {
         if (this.full) this.toggleFull();
-        window.dispatchEvent(new CustomEvent('gf:edit', { detail: { node: this.selected.id } }));
+        // After the full screen gave the focus back, so the field keeps it.
+        this.$nextTick(() => window.dispatchEvent(new CustomEvent('gf:edit', { detail: { node: this.selected.id } })));
       },
       /** Select a node (or none), show it in the inspector and, when asked, centre it. */
       select(id, center) {
@@ -524,8 +536,6 @@
         if (!this.cy) return;
         this.cy.elements('.now').removeClass('now');
         if (edge) this.cy.$id(edge).addClass('now');
-        // The inspector explains the node the reader chose; a step elsewhere ends that choice.
-        if (this.selected && this.selected.id !== node) this.select('', false);
         const n = node && this.cy.$id(node);
         if (!n || n.empty()) return;
         n.addClass('now');

@@ -101,7 +101,7 @@
         history.replaceState(null, '', url);
       },
       go(n) {
-        if (this.loading || n < 1 || n > this.total) return;
+        if (!this.ready || this.loading || n < 1 || n > this.total) return;
         this.step = n;
         this.missed = null;
         this.adjusted = false;

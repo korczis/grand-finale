@@ -196,6 +196,11 @@ test.describe('one select', () => {
     const asked = page.url();
     await page.keyboard.press('ArrowRight');
     expect(page.url(), 'a hidden player does not step').toBe(asked);
+    await page.locator('[data-graph-full]').click();
+    for (const b of await page.locator('[data-full-steps] button').all()) await expect(b).toBeDisabled();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('gf:go', { detail: { by: 1 } })));
+    expect(page.url(), 'nor does its full screen').toBe(asked);
+    await page.keyboard.press('Escape');
     await page.unroute('**/gen/cases/channel-outage.en.json');
     await page.locator('[data-retry]').click();
     await expect(page.locator('[data-case-title]')).toHaveText(kase('channel-outage', 'en').title);
@@ -261,10 +266,25 @@ test.describe('one select', () => {
     await expect.poll(async () => (await graph(page)).node).toEqual([c.steps[3].node]);
     await bar.getByRole('button', { name: 'Previous step' }).click();
     await expect(bar).toContainText(c.steps[2].label);
+    await bar.getByRole('button', { name: 'Next step' }).focus();
     await page.keyboard.press('Escape');
     await expect(bar).toBeHidden();
+    await expect(page.locator('[data-graph-full]'), 'the focus returns to what opened it').toBeFocused();
     expect(await page.locator('[inert]').count()).toBe(0);
     await expect(page.locator('[data-now]')).toHaveText(c.steps[2].label);
+  });
+
+  test('in full screen a node the situation never reaches stays explained', async ({ page }) => {
+    await page.goto(`${BASE}en/how-it-works/?case=timely-confirmation`);
+    await ready(page);
+    await page.locator('[data-graph-full]').click();
+    await page.locator('[data-graph-text] summary').click();
+    await page.locator('[data-graph-text] button', { hasText: 'Friends agree' }).click();
+    await expect(page.locator('[data-graph-inspector]')).toBeVisible();
+    // The inspector takes room from the canvas, which lays the drawing out again.
+    await page.waitForTimeout(600);
+    await expect(page.locator('[data-graph-inspector]')).toBeVisible();
+    expect(await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.selected.id)).toBe('quorum');
   });
 
   test('the inspector lets go when the step moves elsewhere, and the text version works without the drawing', async ({ page, context }) => {
@@ -315,7 +335,7 @@ test.describe('phone', () => {
     await expect(now).toBeInViewport();
     // The bar never covers the drawing, and the timeline strip shows the moment it is at, also
     // on a small phone and at the end of a long run.
-    for (const [query, size] of [['case=friend-confirms-contact&step=6', [390, 844]], ['case=no-agreement&step=18', [390, 844]], ['case=no-agreement&step=18', [375, 667]]]) {
+    for (const [query, size] of [['case=friend-confirms-contact&step=6', [390, 844]], ['case=no-agreement&step=18', [390, 844]], ['case=no-agreement&step=18', [375, 667]], ['case=no-agreement&step=18', [844, 390]]]) {
       await page.setViewportSize({ width: size[0], height: size[1] });
       await page.goto(`${BASE}jak-to-funguje/?${query}`);
       await ready(page);

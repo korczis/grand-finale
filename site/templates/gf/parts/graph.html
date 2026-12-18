@@ -29,9 +29,9 @@
   {%- if g_player is defined and g_player %}
   {#- Full screen hides the player's own controls, so its step comes along. -#}
   <div x-cloak x-show="full" class="mt-2 flex items-center gap-2" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-full-steps>
-    <button type="button" @click="$dispatch('gf:go', { by: -1 })" :disabled="step <= 1" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_prev', lang=lang) }}">←</button>
-    <button type="button" @click="$dispatch('gf:go', { by: 1 })" :disabled="step >= total" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_next', lang=lang) }}">→</button>
-    <p class="min-w-0 text-base text-heading" aria-live="polite"><span class="font-mono" x-text="`${step}/${total} ${offsets[step - 1]}`"></span> <strong x-text="labels[step - 1]"></strong></p>
+    <button type="button" @click="$dispatch('gf:go', { by: -1 })" :disabled="!ready || step <= 1" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_prev', lang=lang) }}">←</button>
+    <button type="button" @click="$dispatch('gf:go', { by: 1 })" :disabled="!ready || step >= total" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_next', lang=lang) }}">→</button>
+    <p class="min-w-0 text-base text-heading" aria-live="polite" x-show="ready"><span class="font-mono" x-text="`${step}/${total} ${offsets[step - 1]}`"></span> <strong x-text="labels[step - 1]"></strong></p>
   </div>
   {%- endif %}
   <figcaption class="sr-only">{{ g_label }}</figcaption>

@@ -989,24 +989,32 @@ fn status_label(reg: &Registry, lang: &str, status: &str) -> String {
     reg.ui(lang, &format!("status_{status}"))
 }
 
-/// Who can still change the outcome once everything at step `i`'s instant has happened, as the key
-/// of its `intervene_*` text. It is read from where the cycle then stands, never from the step's
-/// own node: steps that share an instant share the answer, and after an effect, a closed cycle or a
-/// safe pause nobody is offered something that can no longer work.
-fn who_can(sim: &Sim, i: usize) -> String {
-    let events = &sim.trace.events;
-    let here = &events[i];
-    let past: Vec<&Event> = events
+/// What has happened in the cycle of step `i` once everything at its instant has: the one reading
+/// that both the gate and who can intervene are derived from, so steps that share an instant share
+/// the answer and the two never contradict each other. An event that names no cycle (a duplicate)
+/// belongs to the cycle the plan stands in.
+pub fn so_far(events: &[Event], i: usize) -> Vec<&Event> {
+    let cycle = events[..=i].iter().rev().find_map(|x| x.cycle);
+    events
         .iter()
         .enumerate()
-        .filter(|(j, x)| x.cycle == here.cycle && (*j <= i || x.at == here.at))
+        .filter(|(j, x)| {
+            (*j <= i || x.at == events[i].at) && (x.cycle.is_none() || x.cycle == cycle)
+        })
         .map(|(_, x)| x)
-        .collect();
+        .collect()
+}
+
+/// Who can still change the outcome after step `i`, as the key of its `intervene_*` text. It is
+/// read from where the cycle then stands, never from the step's own node: after an effect, a closed
+/// cycle or a safe pause nobody is offered something that can no longer work.
+fn who_can(sim: &Sim, i: usize) -> String {
+    let past = so_far(&sim.trace.events, i);
     let seen = |f: &dyn Fn(&Event) -> bool| past.iter().any(|x| f(x));
-    if seen(&|x| x.rule == "effect.simulated_release" || x.rule == "effect.simulated_notify") {
+    if seen(&|x| x.kind == "intent" && x.rule.starts_with("effect.")) {
         return "after_effected".into();
     }
-    if paused(events, &past) {
+    if paused(&sim.trace.events, &past) {
         return "after_paused".into();
     }
     if seen(&|x| x.rule.starts_with("cycle.")) {

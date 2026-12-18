@@ -50,8 +50,8 @@ cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
 edge = "policy:escalate"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Ne, podmínky zatím nejsou splněné"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
@@ -85,7 +85,7 @@ id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
-title = "Servery neodpoví včas"
+title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
