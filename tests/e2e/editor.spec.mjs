@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, ROOT, expect, siteText, test } from './fixtures.mjs';
+import { BASE, ROOT, expect, siteText, test, widerFont } from './fixtures.mjs';
 
 const KEY = 'grand-finale.editor.plan/v1';
 
@@ -93,6 +93,18 @@ test('list fields, export, import and invalid input', async ({ page }, info) => 
   await page.locator('#editor').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
 });
+
+for (const lang of ['cs', 'en']) {
+  test(`the editor fits a phone, in a wider font too (${lang})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}${lang === 'cs' ? 'simulace' : 'en/simulate'}/?template=maintainer-handover#editor`);
+    await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+    const reach = () => page.evaluate(() => document.scrollingElement.scrollWidth);
+    expect(await reach()).toBeLessThanOrEqual(390);
+    await widerFont(page);
+    expect(await reach()).toBeLessThanOrEqual(390);
+  });
+}
 
 test('the engine failing is reported in the editor', async ({ page, context }) => {
   await context.route('**/wasm/gf_wasm.wasm', (r) => r.fulfill({ status: 500, body: '' }));
