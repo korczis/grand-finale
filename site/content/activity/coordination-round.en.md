@@ -10,7 +10,9 @@ alt_lang = "cs"
 catalog_key = "activity"
 consequences = ["Without enough matching acknowledgments the plan pauses and never proceeds to an effect.", "Agreement opens the hold, not the effect itself.", "An acknowledgment for another round, cycle or action does not count; one for a different log position fails the whole round."]
 example = "Tomáš has three coordinators and the plan wants two acknowledgments. In the first round one of them, just back from a network outage, sees an older log position and the round fails. In the second round all see the same state, two acknowledge and the hold begins."
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: A coordinators' round: each confirms the same state"
+graph_src = "gen/graph/guide-activity-coordination-round.en.json"
+graphs = ["gen/graph/run-no-agreement.en.json", "gen/graph/run-partition-recovery.en.json"]
 id = "coordination-round"
 kind = "entry"
 kind_path = "en/activity/"
@@ -28,7 +30,7 @@ title_tag = "A coordinators' round: each confirms the same state"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -40,7 +42,7 @@ title = "Too few servers answer"
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -48,12 +50,12 @@ intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Check"
 offset = "+12d"
-then = "Paused: waiting for a person and a new authorized revision"
+then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.cases.decided.rule]
@@ -66,19 +68,19 @@ n = 12
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "No node agreement: pause"
-n = 13
-offset = "+10d"
-
-[[extra.cases.hits]]
 label = "A node acknowledges the same state"
-n = 14
+n = 13
 offset = "+10d1h"
 
 [[extra.cases.hits]]
 label = "The round fails"
-n = 15
+n = 14
 offset = "+11d"
+
+[[extra.cases.hits]]
+label = "No node agreement: pause"
+n = 18
+offset = "+12d"
 
 [extra.cases.story]
 path = "en/simulate/no-node-agreement/"
@@ -96,7 +98,7 @@ title = "Missing node agreement leads to a pause"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-partition-recovery.en.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.en.json"
@@ -107,7 +109,7 @@ title = "The network splits and heals"
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.4:release.5"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -116,9 +118,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 20
-node = "release"
+node = "release.5"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+12d1h"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"

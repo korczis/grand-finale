@@ -8,9 +8,10 @@ title = "Publishing to IPFS-like storage, where nothing can be deleted"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/obsahove-adresovane-uloziste/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=content-addressed-storage,public-evidence-archive,public-document,static-website"
 family = "release"
-graph = "gen/connector-content-addressed-storage-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Strictest authorization → Upload to the network → Outcome record"
+graph_src = "gen/graph/connector-content-addressed-storage.en.json"
 group = "publication"
 group_label = "Publication"
 id = "content-addressed-storage"
@@ -254,15 +255,9 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
+[extra.task]
+path = "en/connectors/release/#publish-prepared-content"
+title = "Publish prepared content"
 
 [extra.text]
 configure = ["Prepare the content and review it as if it were public for ever, because it will be.", "Strip metadata and anything that could endanger sources or other people.", "Upload nothing in advance; the plan uploads the content only at publication.", "Give this effect the strictest quorum and the longest hold in the whole plan.", "Check in the simulation that nothing happens without coordinator agreement."]
@@ -316,4 +311,46 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "no-node-agreement"
+label = "The round fails"
+n = 17
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=17#s17"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++

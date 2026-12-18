@@ -4,7 +4,7 @@
     "at": "2027-01-05T09:00:00Z",
     "cycle": 0,
     "detail": "deliberate response on ch.email answers this cycle's challenge",
-    "edge": "challenge:issued",
+    "edge": "step-5:window",
     "engine_rule": "evidence.accepted.deliberate_confirmation",
     "gate": "stopped",
     "gate_label": "No, the cycle ended without it",
@@ -13,9 +13,9 @@
     "kind_label": "accepted",
     "label": "Deliberate confirmation accepted",
     "n": 5,
-    "node": "window",
+    "node": "step-5",
     "node_kind": "window",
-    "node_name": "Time to reply",
+    "node_name": "Accepted",
     "offset": "+1d",
     "rule": {
       "path": "en/rules/deliberate-confirmation/",
@@ -26,7 +26,7 @@
   },
   "end": "confirmed",
   "end_label": "The cycle closes calmly",
-  "graph": "gen/graph/journalist.en.json",
+  "graph": "gen/graph/run-malformed-and-duplicates.en.json",
   "id": "malformed-and-duplicates",
   "moments": [
     {
@@ -57,29 +57,59 @@
       "waited": "23h"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "confirmed"
-          },
-          {
-            "node": "confirmed",
-            "outcome": "closed"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "challenge:issued",
+      "challenge:issued",
+      "window:confirmed"
+    ],
+    "graph": "gen/graph/journalist.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Time to reply",
+      "Time to reply",
+      "Time to reply",
+      "End of the cycle"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "window",
+      "window",
+      "confirmed"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "confirmed"
+            },
+            {
+              "node": "confirmed",
+              "outcome": "closed"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -98,9 +128,9 @@
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+0m",
       "then": "Challenge issued (simulated)",
       "waiting": "Evidence rejected (+1h)"
@@ -109,7 +139,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -129,7 +159,7 @@
       "at": "2027-01-04T10:00:00Z",
       "cycle": 0,
       "detail": "malformed input: truncated MIME body",
-      "edge": "challenge:issued",
+      "edge": "step-3:window",
       "engine_rule": "evidence.rejected.malformed",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -138,9 +168,9 @@
       "kind_label": "rejected",
       "label": "Evidence rejected",
       "n": 3,
-      "node": "window",
+      "node": "step-3",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Refused",
       "offset": "+1h",
       "then": "Duplicate entry counted once",
       "waiting": "Duplicate entry counted once (+1d)"
@@ -149,7 +179,7 @@
       "at": "2027-01-05T09:00:00Z",
       "cycle": 0,
       "detail": "identical to an earlier entry (response): counted once",
-      "edge": "challenge:issued",
+      "edge": "step-4:window",
       "engine_rule": "evidence.duplicate",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -158,9 +188,9 @@
       "kind_label": "ignored",
       "label": "Duplicate entry counted once",
       "n": 4,
-      "node": "window",
+      "node": "step-4",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Does not count",
       "offset": "+1d",
       "rule": {
         "path": "en/rules/evidence-binding/",
@@ -173,7 +203,7 @@
       "at": "2027-01-05T09:00:00Z",
       "cycle": 0,
       "detail": "deliberate response on ch.email answers this cycle's challenge",
-      "edge": "challenge:issued",
+      "edge": "step-5:window",
       "engine_rule": "evidence.accepted.deliberate_confirmation",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -182,9 +212,9 @@
       "kind_label": "accepted",
       "label": "Deliberate confirmation accepted",
       "n": 5,
-      "node": "window",
+      "node": "step-5",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Accepted",
       "offset": "+1d",
       "rule": {
         "path": "en/rules/deliberate-confirmation/",
@@ -197,7 +227,7 @@
       "at": "2027-01-05T09:00:00Z",
       "cycle": 0,
       "detail": "1 valid confirmation(s), 1 required",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.confirmed",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",

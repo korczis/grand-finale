@@ -65,12 +65,13 @@
 <link rel="stylesheet" href="{{ get_url(path='css/app.css', cachebust=true) }}">
 <script>
   // Flowbite dark-mode contract: localStorage 'color-theme', system preference when absent.
-  try {
-    var t = localStorage.getItem('color-theme');
-    var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', dark);
-  } catch (e) {}
+  // A browser that refuses storage still follows the system.
+  var t = null;
+  try { t = localStorage.getItem('color-theme'); } catch (e) {}
+  var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.classList.toggle('dark', dark);
 </script>
+<noscript><style>[data-js] { display: none !important; }</style></noscript>
 <script defer src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
 {%- if ex.views is defined or ex.cases is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate")) %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
@@ -97,9 +98,12 @@
     same navbar, the sidebar persistent from lg, the content beside it. -#}
 {% include "partials/navbar.html" %}
 {% include "partials/sidebar.html" %}
-<div id="main-content" class="relative min-h-screen pt-16 lg:ms-64">
+<div id="main-content" class="relative min-h-screen pt-16 lg:ms-64"{% if ex.kind is defined and ex.kind in ["simulation", "use_case"] %} data-thread="{{ ctx.title }}"{% endif %}>
 {% block layout %}
 <main id="main" tabindex="-1" class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-6">
+{%- if ex.kind is defined and ex.kind in ["feature", "rule", "connector", "entry"] %}
+  <p hidden class="mb-2 rounded-base border-s-4 border-brand bg-neutral-primary px-4 text-base" data-back="{{ trans(key='back_to', lang=lang) }}" data-back-step="{{ trans(key='back_to_step', lang=lang) }}"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline"></a></p>
+{%- endif %}
   {% block content %}{% endblock content %}
 {%- if ex.tags is defined and ex.kind != "topic" and ex.kind != "list-topics" %}
 {% include "gf/parts/tags.html" %}

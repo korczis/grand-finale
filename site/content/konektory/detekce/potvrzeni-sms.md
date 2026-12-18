@@ -8,9 +8,10 @@ title = "Potvrzení přes SMS: odpověz kódem z výzvy"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/sms-check-in/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=sms-check-in,email-check-in,mobile-push,provider-health-observer"
 family = "detection"
-graph = "gen/connector-sms-check-in-cs.svg"
 graph_alt = "Cesta signálu: Ty a tvůj telefon → Operátor a SMS brána → Kontrola kódu → Kontrola výzvy a okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-sms-check-in.cs.json"
 group = "channels"
 group_label = "Komunikační kanály"
 id = "sms-check-in"
@@ -130,7 +131,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -150,7 +151,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -306,9 +307,13 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[extra.task]
+path = "konektory/detekce/#odpovedet-na-vyzvu"
+title = "Odpovědět na výzvu"
 
 [extra.text]
 configure = ["Zadej číslo a potvrď zkušební kód.", "Ulož si číslo, ze kterého výzvy chodí, abys je poznal.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej druhý kanál, třeba e-mail, pro případ výpadku sítě."]
@@ -382,4 +387,88 @@ id = "planned-absence"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 8
+offset = "+15d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=8#s8"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Vědomé potvrzení přijato"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "forged-replies"
+label = "Důkaz odmítnut"
+n = 10
+offset = "+16d"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+step = "simulace/podvrzene-odpovedi/?step=10#s10"
+title = "Podvržená a znovu použitá odpověď"
+watch = "Důkaz odmítnut"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "late-reply"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+offset = "+8d"
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+step = "simulace/pozdni-odpoved/?step=8#s8"
+title = "Pozdní odpověď cyklus zastaví"
+watch = "Pozdní, ale platná odpověď zastaví už zahájenou eskalaci."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "evening-walk"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+offset = "+1h32m"
+path = "scenare/vecerni-cesta-domu/"
+sim = "simulace/vecerni-cesta-domu/"
+step = "simulace/vecerni-cesta-domu/?step=8#s8"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+watch = "Simulované upozornění dvěma předem vybraným lidem, že kontakt chybí; žádný dokument se nepředá."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "planned-absence"
+label = "Tvoje odvolání: nic se nestane"
+n = 21
+offset = "+24d12h"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+step = "simulace/planovana-nepritomnost/?step=21#s21"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+watch = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
 +++

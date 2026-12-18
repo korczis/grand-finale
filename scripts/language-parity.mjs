@@ -73,11 +73,18 @@ const head = (html, re) => tidy(decode(html.match(re)?.[1] ?? ''));
 const slug = (s) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const headings = (list) => list.filter((e) => /^h[1-6]$/.test(e.tag));
 // The ids of a page that are the slugs of its own headings and that its other language lacks, by the
-// heading's place among such headings.
+// heading's place among such headings; and the ids that name their pair themselves (`data-alt-id`),
+// by the pair, when the other language names them back.
 function places(html, lang, other) {
   const shared = new Set(headings(elements(other, lang)).map((e) => e.attrs.id));
   const own = headings(elements(html, lang)).filter((e) => e.attrs.id && e.attrs.id === slug(e.text) && !shared.has(e.attrs.id));
-  return new Map(own.map((e, i) => [e.attrs.id, `heading-${i + 1}`]));
+  const named = (list) => list.filter((e) => e.attrs.id && e.attrs['data-alt-id']);
+  const back = new Map(named(elements(other, lang)).map((e) => [e.attrs.id, e.attrs['data-alt-id']]));
+  const pairs = named(elements(html, lang)).filter((e) => back.get(e.attrs['data-alt-id']) === e.attrs.id);
+  return new Map([
+    ...own.map((e, i) => [e.attrs.id, `heading-${i + 1}`]),
+    ...pairs.map((e) => [e.attrs.id, [e.attrs.id, e.attrs['data-alt-id']].sort().join('=')]),
+  ]);
 }
 
 // What one page has, each facet a list of language-neutral names. `neutral` maps an address to its

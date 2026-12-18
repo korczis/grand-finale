@@ -8,9 +8,10 @@ title = "Potvrzení přístupovým klíčem bez hesla"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/passkey-check-in/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=passkey-webauthn,mobile-push,pgp-signed-challenge,git-signed-commit"
 family = "detection"
-graph = "gen/connector-passkey-webauthn-cs.svg"
 graph_alt = "Cesta signálu: Ty a tvůj přístupový klíč → Stránka plánu → Ověření podpisu a adresy → Kontrola výzvy a okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-passkey-webauthn.cs.json"
 group = "crypto"
 group_label = "Kryptografické potvrzení"
 id = "passkey-webauthn"
@@ -175,6 +176,10 @@ id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
 
+[extra.task]
+path = "konektory/detekce/#potvrdit-podepsanou-odpovedi"
+title = "Potvrdit podepsanou odpovědí"
+
 [extra.text]
 configure = ["Na stránce plánu vytvoř přístupový klíč a pojmenuj ho.", "Přidej druhý klíč na jiném zařízení nebo bezpečnostním klíči jako zálohu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Nastav kanál, kterým ti připomenutí výzvy přijde, třeba e-mail."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne podpis cizím klíčem i starý podpis na minulou výzvu, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
@@ -226,4 +231,46 @@ id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "forged-replies"
+label = "Důkaz odmítnut"
+n = 11
+offset = "+17d"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+step = "simulace/podvrzene-odpovedi/?step=11#s11"
+title = "Podvržená a znovu použitá odpověď"
+watch = "Odpověď s cizím kódem výzvy je odmítnuta a nic neuzavře."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "late-reply"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+offset = "+8d"
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+step = "simulace/pozdni-odpoved/?step=8#s8"
+title = "Pozdní odpověď cyklus zastaví"
+watch = "Pozdní, ale platná odpověď zastaví už zahájenou eskalaci."
 +++
