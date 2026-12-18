@@ -10,7 +10,7 @@
       {%- if items | length > 1 %}
       <a href="{{ base }}{{ it.path }}" class="flex min-h-11 items-center font-semibold text-fg-brand hover:underline xl:w-60 xl:shrink-0">{{ it.title }}</a>
       {%- endif %}
-      <ul class="grid grow grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+      <ul class="grid grow grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-2">
         {%- for c in it.presence %}
         {%- set key = "presence_" ~ c.surface %}
         <li><a href="{% if c.surface == "docs" %}{{ c.href }}{% else %}{{ base }}{{ c.href }}{% endif %}" class="flex min-h-11 items-center justify-between gap-2 rounded-base border border-default bg-neutral-secondary-soft px-3 text-base text-body hover:border-brand hover:text-fg-brand sm:text-sm" data-surface="{{ c.surface }}"><span>{{ trans(key=key, lang=lang) }}</span><b class="text-heading">{{ c.count }}</b></a></li>

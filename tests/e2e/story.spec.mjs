@@ -38,6 +38,7 @@ test('the story comes first: who, what happened, how it ended, and a way straigh
 });
 
 test('every outcome has its own words, a pause says it is a safeguard', async ({ page }) => {
+  test.slow(); // walks a whole section of the site
   const seen = new Set();
   for (const url of sitemapUrls().filter((u) => /\/simulace\/[^/]+\/$/.test(u))) {
     await page.goto(url);
@@ -55,6 +56,7 @@ test('every outcome has its own words, a pause says it is a safeguard', async ({
 // A plan whose only effects are safety notices (class A) hands nothing over, so no page about its
 // run may say that it did. Which runs these are comes from the plans themselves.
 test('a run that only warns people says who was told, never that something was handed over', async ({ page }) => {
+  test.slow(); // walks a whole section of the site
   let warned = 0;
   for (const [list, title] of [['simulace', 'Upozorněno'], ['en/simulate', 'People told']]) {
     for (const url of sitemapUrls().filter((u) => new RegExp(`^${BASE}${list}/[^/]+/$`).test(u))) {

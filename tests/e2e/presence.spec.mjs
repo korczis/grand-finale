@@ -13,13 +13,18 @@ for (const [lang, hub] of [['cs', 'funkce/'], ['en', 'en/features/']]) {
     expect(named.sort()).toEqual(features(hub).sort());
     const surfaces = await rows.evaluateAll((ls) => ls.map((l) => [...l.querySelectorAll('[data-surface]')].map((a) => a.dataset.surface).join(' ')));
     expect(new Set(surfaces).size, 'every feature has the same surfaces').toBe(1);
+    for (const width of [390, 768, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const cut = await page.locator('[data-surface]').evaluateAll((as) => as.filter((x) => x.scrollWidth > x.clientWidth).map((x) => x.textContent));
+      expect(cut, `${width} px: every name and number fits its cell`).toEqual([]);
+    }
     await rows.first().locator('[data-surface=rules]').click();
     await expect(page).toHaveURL(/\/#rules$/);
     await expect(page.locator('#rules')).toBeInViewport();
   });
 
-  test(`every number is what the reader finds there (${lang})`, async ({ page }) => {
-    for (const url of features(hub)) {
+  for (const url of features(hub)) {
+    test(`every number is what the reader finds there: ${url.slice(BASE.length)}`, async ({ page }) => {
       await page.goto(url);
       const cells = await page.locator('[data-presence] [data-surface]').evaluateAll((as) => as.map((a) => ({
         surface: a.dataset.surface, href: a.href, count: Number(a.querySelector('b').textContent),
@@ -37,6 +42,6 @@ for (const [lang, hub] of [['cs', 'funkce/'], ['en', 'en/features/']]) {
           expect(await section.locator(items).count(), `${url} ${surface}`).toBe(count);
         }
       }
-    }
-  });
+    });
+  }
 }

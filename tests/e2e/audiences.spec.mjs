@@ -113,6 +113,7 @@ test('the hub introduces itself, says it is a simulation above the fold, and lab
 });
 
 test('an audience page reads on a phone without sideways scrolling', async ({ page }) => {
+  test.slow(); // walks a whole section of the site
   await page.setViewportSize({ width: 390, height: 844 });
   for (const url of audiences) {
     await page.goto(url);
@@ -122,6 +123,7 @@ test('an audience page reads on a phone without sideways scrolling', async ({ pa
 });
 
 test('every audience of the registry has its photograph, its own picture and its warning', async ({ page }) => {
+  test.slow(); // walks a whole section of the site
   expect(told.flatMap((a) => Object.values(a.urls)).sort()).toEqual([...audiences].sort());
   const pictures = new Set();
   for (const a of told) {
