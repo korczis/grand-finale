@@ -17,7 +17,7 @@ id = "password-manager-emergency-access"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Nouzový přístup ke správci hesel bez předání hesla"
+og_alt = "Nouzový přístup ke správci hesel bez předání hesla – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel…"
 og_image = "social/cs/connector-password-manager-emergency-access.png"
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 reversibility = "revocable"
@@ -70,6 +70,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/klice-a-pristupy/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/odvolatelne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/delegovani/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

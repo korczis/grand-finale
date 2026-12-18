@@ -19,6 +19,7 @@ Tera templates of the site: the shell, the landing, one section page per folder 
 | File | What it is |
 |---|---|
 | [404.html](404.html) | Not found, in both languages, with the way back to each home and section. |
+| [anchor-link.html](anchor-link.html) | With insert_anchor_links = "heading", Zola wraps the heading's own text in this tag and keeps only its attributes. |
 | [base.html](base.html) | Shell of every page in both languages: the Flowbite Pro application shell (a fixed top bar, a sidebar that is a drawer on phones and persistent from lg, the content beside it). |
 
 <!-- readme-index:end -->

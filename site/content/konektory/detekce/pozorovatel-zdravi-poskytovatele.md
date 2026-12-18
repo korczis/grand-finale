@@ -16,7 +16,7 @@ group_label = "Technické pozorování"
 id = "provider-health-observer"
 kind = "connector"
 lang = "cs"
-og_alt = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+og_alt = "Když spadne pošta nebo SMS brána: ticho se nepočítá – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když…"
 og_image = "social/cs/connector-provider-health-observer.png"
 path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
 role = "observer"
@@ -59,7 +59,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -76,6 +76,22 @@ path = "konektory/detekce/"
 [extra.demo_sim]
 path = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/pozorovani/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
 
 [[extra.other_family]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."

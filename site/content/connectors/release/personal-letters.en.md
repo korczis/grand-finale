@@ -17,7 +17,7 @@ id = "personal-letters"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Farewell letters that reach only the person they are for"
+og_alt = "Farewell letters that reach only the person they are for – A Grand Finale card illustrating the made-up people the page is for: Write letters to the people you love now. Each letter goes only to its…"
 og_image = "social/en/connector-personal-letters.png"
 path = "en/connectors/release/personal-letters/"
 reversibility = "irreversible"
@@ -68,6 +68,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/messages/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/private-delivery/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/simulated/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/recipients/"
 
 [[extra.other_family]]
 description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
@@ -318,14 +342,14 @@ id = "q2"
 q = "Can I change a letter at any time?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

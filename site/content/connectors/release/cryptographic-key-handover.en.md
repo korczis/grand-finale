@@ -17,7 +17,7 @@ id = "crypto-key-handover"
 idempotent = true
 kind = "connector"
 lang = "en"
-og_alt = "Handing over PGP and cryptographic keys to a successor"
+og_alt = "Handing over PGP and cryptographic keys to a successor – A Grand Finale card illustrating the made-up people the page is for: A private PGP or other cryptographic key goes only to a named recipient…"
 og_image = "social/en/connector-crypto-key-handover.png"
 path = "en/connectors/release/cryptographic-key-handover/"
 reversibility = "irreversible"
@@ -41,20 +41,6 @@ image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
-[[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
-
-[[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
-id = "whistleblowers"
-image = "gen/audience-bundle.svg"
-path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -70,6 +56,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/secrets/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/private-delivery/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/recipients/"
 
 [[extra.other_family]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -194,8 +204,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
@@ -382,8 +392,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
@@ -420,14 +430,14 @@ id = "q2"
 q = "Are the keys I check in with handed over too?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the release of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

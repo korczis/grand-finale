@@ -12,7 +12,7 @@ engine_rules = ["attestation.contact_confirmed", "attestation.no_contact", "atte
 id = "friend-attestation"
 kind = "rule"
 lang = "cs"
-og_alt = "Přítel potvrzuje pod vlastní identitou"
+og_alt = "Přítel potvrzuje pod vlastní identitou – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům…"
 og_image = "social/cs/rule-friend-attestation.png"
 path = "pravidla/atestace-pritele/"
 status = "implemented"
@@ -177,6 +177,10 @@ id = "trusted-contacts"
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
 title = "Důvěryhodné kontakty"
+
+[[extra.questions]]
+path = "otazky/#friends"
+title = "Co přátelé vidí a co potvrzují?"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

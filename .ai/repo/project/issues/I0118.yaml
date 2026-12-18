@@ -1,0 +1,24 @@
+id: I0118
+milestone: M014
+title: "Safety personas and scenario pages from the registry"
+slug: safety-personas
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Parents and guardians, school journeys, babysitting, motorcyclists, hikers, cyclists and runners, solo workers, seniors, late-night travellers: each a story, template, observation types, permission model, failure scenarios, status evidence and a simulation, in Czech and English."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day; split further by its owner when started."
+scope:
+  - "registry/audiences.toml"
+  - "registry/use_cases.toml"
+  - "xtask/"
+  - "site/"
+depends_on: ["I0114", "I0115"]
+acceptance_criteria:
+  - "gen --check refuses a persona without a simulation or a language, and no page is written by hand"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

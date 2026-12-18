@@ -13,7 +13,7 @@ engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
 id = "deliberate-confirmation"
 kind = "rule"
 lang = "en"
-og_alt = "A deliberate confirmation closes the cycle"
+og_alt = "A deliberate confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: A confirmation counts only when it answers a fresh challenge of this plan, cycle and…"
 og_image = "social/en/rule-deliberate-confirmation.png"
 path = "en/rules/deliberate-confirmation/"
 status = "implemented"
@@ -89,6 +89,14 @@ id = "regular-challenges"
 path = "en/features/regular-check-ins/"
 status = "simulated"
 title = "Regular check-ins"
+
+[[extra.questions]]
+path = "en/faq/#activity"
+title = "Why doesn't my commit today count?"
+
+[[extra.questions]]
+path = "en/faq/#late"
+title = "What if I answer late?"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

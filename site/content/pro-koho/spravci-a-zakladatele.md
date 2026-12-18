@@ -16,7 +16,8 @@ image = "gen/audience-successor.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak větev repozitáře, která po předem dohodnuté cestě přejde k jedinému jmenovanému nástupci."
 kind = "audience"
 lang = "cs"
-og_alt = "Projekt, který nezůstane bez správce"
+limit = "Grand Finale dnes nepřevede repozitář, nepředá práva v registru balíčků ani klíče k nasazení; předání jen simuluje."
+og_alt = "Projekt, který nezůstane bez správce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo…"
 og_image = "social/cs/audience-maintainers-founders.png"
 path = "pro-koho/spravci-a-zakladatele/"
 portrait = "gen/persona-successor.svg"
@@ -218,12 +219,48 @@ path = "funkce/samohostovani/"
 status = "proposed"
 title = "Nezávislé servery, které si provozuješ sám"
 
+[[extra.limits]]
+path = "funkce/duveryhodne-kontakty/"
+text = "Rotace klíčů přátel uprostřed cyklu je návrh."
+title = "Důvěryhodné kontakty"
+
+[[extra.limits]]
+path = "funkce/samostatne-podminky-ucinku/"
+text = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
+title = "Samostatné podmínky každého účinku"
+
+[[extra.limits]]
+path = "funkce/samohostovani/"
+text = "Žádný síťový provoz mezi servery."
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď · Ochranná lhůta a odvolání · Běží jen autorizovaná revize plánu · Samostatné podmínky každého účinku"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď · Shoda přátel: aspoň tolik přátel, kolik plán žádá · Důvěryhodné kontakty"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.related_audiences]]
+description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

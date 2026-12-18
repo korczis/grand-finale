@@ -16,7 +16,7 @@ group_label = "Technical observation"
 id = "distributed-node-observation"
 kind = "connector"
 lang = "en"
-og_alt = "Independent node agreement: one failed server decides nothing"
+og_alt = "Independent node agreement: one failed server decides nothing – A Grand Finale card illustrating the made-up people the page is for: Several independent coordinators must confirm the same step before…"
 og_image = "social/en/connector-distributed-node-observation.png"
 path = "en/connectors/detection/distributed-node-agreement/"
 role = "agreement"
@@ -29,7 +29,7 @@ status_label = "simulated"
 title_tag = "Independent node agreement: one failed server decides nothing"
 
 [[extra.academy_links]]
-description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
@@ -49,11 +49,11 @@ path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
+description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
+title = "A confidential bundle with its own handover conditions"
 
 [[extra.crumbs]]
 label = "Home"
@@ -70,6 +70,22 @@ path = "en/connectors/detection/"
 [extra.demo_sim]
 path = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/observation/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/agreement/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/simulated/"
 
 [[extra.other_family]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
@@ -949,7 +965,7 @@ sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

@@ -17,7 +17,7 @@ id = "encrypted-archive"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+og_alt = "Šifrovaný archiv důkazů pro novináře nebo právníka – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní…"
 og_image = "social/cs/connector-encrypted-archive.png"
 path = "konektory/predani/sifrovany-archiv/"
 reversibility = "irreversible"
@@ -56,7 +56,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
 description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
@@ -87,6 +87,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/dokumenty-a-media/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/soukrome-doruceni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/simulovano/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

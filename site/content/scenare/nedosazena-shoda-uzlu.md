@@ -13,7 +13,7 @@ id = "no-node-agreement"
 inputs = ["Servery B a C mimo provoz v kolech 0 a 1"]
 kind = "use_case"
 lang = "cs"
-og_alt = "Nedosažená shoda serverů vede na pauzu"
+og_alt = "Nedosažená shoda serverů vede na pauzu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný…"
 og_image = "social/cs/use-case-no-node-agreement.png"
 outcome = "Obě kola selžou po termínu; plán se pozastaví."
 path = "scenare/nedosazena-shoda-uzlu/"
@@ -490,11 +490,11 @@ status = "implemented"
 title = "Simulátor s virtuálním časem"
 
 [[extra.rules]]
-description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"
 path = "pravidla/shoda-uzlu/"
 status = "simulated"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [extra.sim]
 cycles = 1
@@ -733,7 +733,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"
@@ -769,7 +769,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
@@ -805,7 +805,7 @@ waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-15T09:00:00Z"
@@ -857,5 +857,5 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
 path = "pravidla/shoda-uzlu/"
-title = "Shoda uzlů na stejném stavu"
+title = "Shoda serverů na stejném stavu"
 +++

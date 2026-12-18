@@ -17,7 +17,7 @@ id = "repository-visibility"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Zveřejnění soukromého repozitáře, když se neozveš"
+og_alt = "Zveřejnění soukromého repozitáře, když se neozveš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde…"
 og_image = "social/cs/connector-repository-visibility.png"
 path = "konektory/predani/zverejneni-repozitare/"
 reversibility = "irreversible"
@@ -41,20 +41,6 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
-[[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
-id = "whistleblowers"
-image = "gen/audience-bundle.svg"
-path = "pro-koho/whistlebloweri/"
-title = "Důvěrný balík s vlastními podmínkami předání"
-
-[[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -70,6 +56,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/zmena-stavu/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/verejne/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

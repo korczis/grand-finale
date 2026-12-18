@@ -61,7 +61,7 @@
   });
 
   // The sidebar is a Flowbite drawer on phones and, where it says data-persistent="lg", a rail
-  // from lg up (the full-bleed landing keeps the drawer at every width). Flowbite marks it
+  // from lg up on every page. Flowbite marks it
   // aria-hidden on init and leaves that on a visible rail (axe aria-hidden-focus): on a rail drop
   // aria-hidden and inert; a closed drawer is inert. Each attribute is
   // written only when its value changes, or the observer would fire on its own writes forever.

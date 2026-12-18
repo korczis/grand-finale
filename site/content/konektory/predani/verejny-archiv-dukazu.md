@@ -17,7 +17,7 @@ id = "public-evidence-archive"
 idempotent = true
 kind = "connector"
 lang = "cs"
-og_alt = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+og_alt = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až…"
 og_image = "social/cs/connector-public-evidence-archive.png"
 path = "konektory/predani/verejny-archiv-dukazu/"
 reversibility = "irreversible"
@@ -46,14 +46,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
-
-[[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "pro-koho/konfliktni-oblasti/"
-title = "Když vypadne infrastruktura a pak se obnoví"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -70,6 +63,30 @@ path = "konektory/predani/"
 [extra.demo_sim]
 path = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/predani/skupina/zverejneni/"
+
+[extra.facet_links.reversibility]
+label = "Vratnost"
+path = "konektory/predani/vratnost/nevratne/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/predani/co-dela/zverejneni/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/predani/stav/navrzeno/"
+
+[extra.facet_links.visibility]
+label = "Kdo uvidí"
+path = "konektory/predani/kdo-uvidi/verejne/"
 
 [[extra.other_family]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

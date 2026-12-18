@@ -165,13 +165,16 @@
       "outcomes": [
         "confirmed",
         "elapsed",
-        "unknown"
+        "unknown",
+        "sos"
       ],
       "source": "fixtures/plans/family-legacy.plan.json#/nodes/2",
       "status": "implemented",
       "sub": "7 dní na odpověď",
       "terminal": false,
-      "unwired": []
+      "unwired": [
+        "sos"
+      ]
     },
     {
       "id": "policy",

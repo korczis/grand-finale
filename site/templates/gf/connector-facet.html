@@ -1,0 +1,112 @@
+{#- A facet of the connector atlas (kind connector-facet: every value with its explanation and
+    count) and one value of it (kind connector-facet-value: what it means, its connectors, how
+    they divide along the family's other facets, the sibling values, the same value in the other
+    family and their use cases), each with a way into the explorer filtered to it. Every route,
+    count and list is derived by xtask/src/connectors.rs and arrives in the front matter. -#}
+{% extends "base.html" %}
+{% block content %}
+{%- set value_page = ex.kind == "connector-facet-value" %}
+{% include "gf/parts/crumbs.html" %}
+<header class="mb-8">
+  <p class="mb-3 flex flex-wrap items-center gap-2">
+    <span class="rounded-base border border-default px-2 py-0.5 text-xs text-body">{{ trans(key="cf_property", lang=lang) }}: {{ ex.facet_label }}</span>
+    {%- if value_page and ex.facet == "status" %}{% set st = ex.value %}{% set stl = ex.value_label %}{% include "gf/parts/status.html" %}{% endif %}
+  </p>
+  <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
+  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <a href="{{ base }}{{ ex.explore }}" class="inline-flex min-h-11 items-center justify-center rounded-base bg-brand px-5 py-2.5 text-center text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-explore>{% if value_page %}{{ trans(key="cf_explore", lang=lang) }}{% else %}{{ trans(key="cf_explore_all", lang=lang) }}{% endif %}</a>
+    {%- if value_page %}
+    <a href="{{ base }}{{ ex.hub.path }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium" data-hub>{{ trans(key="cf_all_values", lang=lang) }}: {{ ex.hub.title }}</a>
+    {%- endif %}
+  </div>
+</header>
+
+{%- if value_page %}
+<section aria-labelledby="meaning" class="mb-10 grid gap-4 lg:grid-cols-2" data-meaning>
+  <div class="rounded-base border-s-4 border-brand bg-neutral-primary p-5">
+    <h2 id="meaning" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="cf_meaning", lang=lang) }}</h2>
+    <p class="text-base text-body"><strong class="text-heading">{{ ex.value_label }}.</strong> {{ ex.value_text }}</p>
+  </div>
+  <div class="rounded-base border border-default bg-neutral-primary p-5">
+    <h3 class="mb-2 text-lg font-semibold text-heading">{{ trans(key="cf_property", lang=lang) }}: {{ ex.facet_label }}</h3>
+    <p class="text-base text-body">{{ ex.facet_text }}</p>
+  </div>
+</section>
+
+<section aria-labelledby="items" class="mb-10" data-facet-items>
+  <h2 id="items" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="cf_connectors", lang=lang) }} <span class="text-body-subtle">({{ ex.count }})</span></h2>
+  {% set items = ex.items %}{% include "gf/parts/cards.html" %}
+</section>
+
+{%- if ex.breakdown | length > 0 %}
+<section aria-labelledby="breakdown" class="mb-10" data-breakdown>
+  <h2 id="breakdown" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="cf_breakdown", lang=lang) }}</h2>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {%- for b in ex.breakdown %}
+    <section class="rounded-base border border-default bg-neutral-primary p-4" aria-labelledby="b-{{ b.facet }}" data-breakdown-facet="{{ b.facet }}">
+      <h3 id="b-{{ b.facet }}" class="mb-2 text-lg font-semibold text-heading"><a href="{{ base }}{{ b.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ b.title }}</a></h3>
+      <ul class="flex flex-wrap gap-2">
+        {%- for v in b.values %}
+        <li><a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-base text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ v.label }}<span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-base sm:text-sm text-body">{{ v.count }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if ex.siblings | length > 0 %}
+<nav aria-labelledby="siblings" class="mb-10" data-siblings>
+  <h2 id="siblings" class="mb-3 text-xl font-bold text-heading">{{ trans(key="cf_siblings", lang=lang) }}</h2>
+  <ul class="flex flex-wrap gap-2">
+    {%- for v in ex.siblings %}
+    <li><a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default bg-neutral-primary px-3 text-base text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ v.label }}<span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-base sm:text-sm text-body">{{ v.count }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+{%- endif %}
+
+{%- if ex.other_family is defined %}
+<p class="mb-10 text-base text-body" data-other-family><a href="{{ base }}{{ ex.other_family.path }}" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="cf_other_family", lang=lang) }}: {{ ex.other_family.title }} ({{ ex.other_family.count }})</a></p>
+{%- endif %}
+
+{% set ltitle = trans(key="c_use_cases", lang=lang) %}{% set litems = ex.use_cases %}{% set lid = "use-cases" %}{% include "gf/parts/links.html" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":{{ ctx.title | json_encode() | safe }},"numberOfItems":{{ ex.items | length }},"itemListElement":[{% for it in ex.items %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ it.title | json_encode() | safe }},"url":{{ (base ~ it.path) | json_encode() | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+
+{%- else %}
+<section aria-labelledby="values" class="mb-10" data-facet-values>
+  <h2 id="values" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="cf_all_values", lang=lang) }}</h2>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {%- for v in ex.values %}
+    <li class="flex flex-col gap-2 rounded-base border border-default bg-neutral-primary p-5 shadow-xs" data-value="{{ v.value }}">
+      <h3 class="flex flex-wrap items-center gap-2 text-lg font-semibold text-heading">
+        {%- if ex.facet == "status" %}{% set st = v.value %}{% set stl = v.label %}{% include "gf/parts/status.html" %}{% endif %}
+        {%- if v.path is defined %}<a href="{{ base }}{{ v.path }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ v.label }}</a>{% else %}<span class="inline-flex min-h-11 items-center">{{ v.label }}</span>{% endif %}
+      </h3>
+      <p class="flex-1 text-base text-body">{{ v.text }}</p>
+      <p class="flex flex-wrap items-center gap-3 text-base text-body">
+        <span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5" data-count="{{ v.count }}">{{ trans(key="cf_count", lang=lang) }}: {{ v.count }}</span>
+        {%- if v.explore is defined %}
+        <a href="{{ base }}{{ v.explore }}" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="cf_explore", lang=lang) }}</a>
+        {%- else %}
+        <span class="text-body-subtle">{{ trans(key="cf_none_yet", lang=lang) }}</span>
+        {%- endif %}
+      </p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":{{ ctx.title | json_encode() | safe }},"numberOfItems":{{ ex.linked | length }},"itemListElement":[{% for v in ex.linked %}{"@type":"ListItem","position":{{ loop.index }},"name":{{ v.label | json_encode() | safe }},"url":{{ (base ~ v.path) | json_encode() | safe }}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
+{%- endif %}
+
+<nav aria-labelledby="facets" class="mt-10" data-facets>
+  <h2 id="facets" class="mb-3 text-xl font-bold text-heading">{{ trans(key="cf_facets", lang=lang) }}</h2>
+  <ul class="flex flex-wrap gap-2">
+    {%- for f in ex.facets %}{% if not f.current %}
+    <li><a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center rounded-base border border-default bg-neutral-primary px-3 text-base text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ f.title }}</a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+</nav>
+{% endblock content %}

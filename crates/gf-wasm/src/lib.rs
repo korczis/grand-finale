@@ -10,6 +10,19 @@
 //! `{"op": "sign_test", "plan": {...}}`, `{"op": "simulate", "plan": {...}, "scenario": {...},
 //! "until"?: "20d"}`, `{"op": "project", "plan": {...}, "words": {...}}` (the plan's graph,
 //! worded with the site strings the caller hands over), `{"op": "registry"}`, `{"op": "test_public_key", "verifier": "id"}`.
+//!
+//! Safety Sessions (ADR 0015), the same Rust semantics the CLI runs, never re-implemented in
+//! JavaScript:
+//!
+//! - `{"op": "safety_validate", "session": {...}}`: `{"ok", "digest", "problems"}`;
+//! - `{"op": "safety_sign_test", "session": {...}, "by": "id"}`: the session approved by `by`
+//!   with its public test key, for the editor and the simulator only;
+//! - `{"op": "geo_sign_test", "observation": {...}}`: an observation signed with its observer's
+//!   test key, for synthetic tracks;
+//! - `{"op": "geo_evaluate", "session": {...}, "entries": [...], "now": "..."}`: the geo trace;
+//! - `{"op": "geo_to_geojson", "geofences": [...]}`: a GeoJSON FeatureCollection;
+//! - `{"op": "geo_from_geojson", "geojson": {...}}`: `{"geofences", "problems"}`.
+//!
 //! Every response is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`.
 
 use gf_engine::adapters::REGISTRY;
@@ -17,6 +30,12 @@ use gf_engine::policy::LIMITS;
 use gf_engine::sim::{parse_scenario, run, run_until};
 use gf_model::crypto::{test_public_key, test_signing_key};
 use gf_model::graph::project;
+use gf_model::safety::fence::{check_fences, Geofence};
+use gf_model::safety::geojson::{fences_from_geojson, fences_to_geojson};
+use gf_model::safety::observe::{GeoEntry, GeoObservation};
+use gf_model::safety::session::{approve, SafetySession};
+use gf_model::safety::track::geo_evaluate;
+use gf_model::safety::Problem;
 use gf_model::time::{parse_instant, parse_span};
 use gf_model::validate::{authorize, parse_and_validate, plan_digest, Report};
 use gf_model::{NodeSpec, Plan, NODE_KINDS};
@@ -25,6 +44,67 @@ use std::cell::RefCell;
 use std::collections::BTreeSet;
 
 pub const ABI_VERSION: u32 = 1;
+
+/// A request field as a contract type, given as JSON or as a JSON string. A macro rather than a
+/// generic function, so the crate needs no direct serde dependency.
+macro_rules! field {
+    ($req:expr, $name:literal, $t:ty) => {{
+        let v = $req
+            .get($name)
+            .ok_or_else(|| format!("missing {}", $name))?;
+        let parsed: Result<$t, _> = match v {
+            Value::String(s) => serde_json::from_str(s),
+            v => serde_json::from_value(v.clone()),
+        };
+        parsed.map_err(|e| format!("{}: {e}", $name))?
+    }};
+}
+
+fn problem(p: Problem) -> String {
+    format!("{}: {}", p.code, p.message)
+}
+
+fn safety(op: &str, req: &Value) -> Result<Value, String> {
+    match op {
+        "safety_validate" => {
+            let s = field!(req, "session", SafetySession);
+            let problems = s.validate();
+            Ok(json!({"ok": problems.is_empty(), "digest": s.digest(), "problems": problems}))
+        }
+        "safety_sign_test" => {
+            let s = field!(req, "session", SafetySession);
+            let by = req.get("by").and_then(Value::as_str).ok_or("missing by")?;
+            Ok(serde_json::to_value(approve(s, by, &test_signing_key(by))).unwrap())
+        }
+        "geo_sign_test" => {
+            let o = field!(req, "observation", GeoObservation);
+            let key = test_signing_key(&o.observer);
+            Ok(serde_json::to_value(o.signed(&key)).unwrap())
+        }
+        "geo_evaluate" => {
+            let s = field!(req, "session", SafetySession);
+            let entries = field!(req, "entries", Vec<GeoEntry>);
+            let now = req
+                .get("now")
+                .and_then(Value::as_str)
+                .ok_or("missing now")?;
+            let trace = geo_evaluate(&s, &entries, now).map_err(problem)?;
+            Ok(serde_json::to_value(trace).unwrap())
+        }
+        "geo_to_geojson" => {
+            let fences = field!(req, "geofences", Vec<Geofence>);
+            Ok(fences_to_geojson(&fences))
+        }
+        "geo_from_geojson" => {
+            let geojson = field!(req, "geojson", Value);
+            let fences = fences_from_geojson(&geojson).map_err(problem)?;
+            let mut problems = Vec::new();
+            check_fences(&fences, "geofences", &mut problems);
+            Ok(json!({"geofences": fences, "problems": problems}))
+        }
+        _ => Err(format!("unknown op '{op}'")),
+    }
+}
 
 /// The request's plan, when the engine can read it, with the validator's report either way.
 fn report_of(req: &Value) -> Result<(Option<Plan>, Report), String> {
@@ -130,6 +210,7 @@ fn dispatch(req: &Value) -> Result<Value, String> {
                 .ok_or("missing verifier")?;
             Ok(json!(test_public_key(v)))
         }
+        Some(op) if op.starts_with("safety_") || op.starts_with("geo_") => safety(op, req),
         Some(op) => Err(format!("unknown op '{op}'")),
         None => Err("missing op".into()),
     }
@@ -301,5 +382,133 @@ mod tests {
         let req = json!({"op": "simulate", "plan": signed["result"], "scenario": scen});
         let v: Value = serde_json::from_str(&call(&req.to_string())).unwrap();
         assert_eq!(v["result"]["trace"]["status"]["state"], "paused");
+    }
+
+    fn ok(req: Value) -> Value {
+        let v: Value = serde_json::from_str(&call(&req.to_string())).unwrap();
+        assert_eq!(v["ok"], true, "{v}");
+        v["result"].clone()
+    }
+
+    fn err(req: Value) -> String {
+        let v: Value = serde_json::from_str(&call(&req.to_string())).unwrap();
+        assert_eq!(v["ok"], false, "{v}");
+        v["error"].as_str().unwrap().to_string()
+    }
+
+    /// A fictional walk home (synthetic coordinates in the open sea near 0.1° N 0.1° E).
+    fn session() -> Value {
+        let party = |id: &str| json!({"id": id, "label": id, "public_key": test_public_key(id)});
+        json!({
+            "schema": "grand-finale.safety-session/v1",
+            "id": "walk-home-2027-03-01",
+            "plan": {"id": "walk-home", "revision": 1, "digest": format!("sha256:{}", "0".repeat(64))},
+            "parties": [party("child"), party("parent"), party("phone")],
+            "subject": "child",
+            "organizer": "parent",
+            "authorizing": ["parent"],
+            "observers": ["phone"],
+            "start": "2027-03-01T15:00:00Z",
+            "expected_at": "2027-03-01T15:40:00Z",
+            "expiry": "2027-03-01T16:30:00Z",
+            "max_duration_s": 7200,
+            "geofences": [{
+                "id": "home", "kind": "circle", "role": "destination", "label": "Home",
+                "hysteresis_m": 15, "min_dwell_s": 0,
+                "center": {"lat_e7": 1_000_000, "lon_e7": 1_000_000}, "radius_m": 60
+            }],
+            "checkin": {"cadence_s": 2400, "accepted": ["safe_completion"]},
+            "deadlines": {"reminder_after_s": 300, "escalate_after_s": 600},
+            "recipients": [{"party": "parent", "precision": "exact"}],
+            "location": {"max_fix_age_s": 180, "max_speed_mps": 15},
+            "retention_s": 604800,
+            "stop": {"cancel_by": ["child", "parent"], "cancel_grace_s": 60,
+                     "emergency_stop_by": ["child", "parent"]}
+        })
+    }
+
+    fn fix(seq: u64, at: &str, lat_e7: i64) -> Value {
+        let observation = ok(json!({"op": "geo_sign_test", "observation": {
+            "schema": "grand-finale.geo-evidence/v1",
+            "session": "walk-home-2027-03-01",
+            "plan_digest": format!("sha256:{}", "0".repeat(64)),
+            "observer": "phone", "nonce": format!("n{seq}"), "seq": seq, "kind": "fix",
+            "position": {"lat_e7": lat_e7, "lon_e7": 1_000_000}, "accuracy_m": 5,
+            "provenance": "synthetic", "sensor_time": at, "signature": ""
+        }}));
+        json!({"seq": seq, "at": at, "observation": observation})
+    }
+
+    #[test]
+    fn safety_ops_answer_as_the_native_calls_do() {
+        // validate: unsigned, then signed in the browser, equal to the native approval
+        let draft = session();
+        let report = ok(json!({"op": "safety_validate", "session": draft}));
+        assert_eq!(report["ok"], false);
+        assert!(report["problems"]
+            .to_string()
+            .contains("session_unauthorized"));
+        let signed = ok(json!({"op": "safety_sign_test", "session": draft, "by": "parent"}));
+        let native: SafetySession = serde_json::from_value(draft.clone()).unwrap();
+        let native = approve(native, "parent", &test_signing_key("parent"));
+        assert_eq!(signed, serde_json::to_value(&native).unwrap());
+        let report = ok(json!({"op": "safety_validate", "session": signed.to_string()}));
+        assert_eq!(
+            report,
+            json!({"ok": true, "digest": native.digest(), "problems": []})
+        );
+
+        // evaluate: walking home, as the native evaluator sees it
+        // 300 m north, 30 m closer every 15 s, then 10 fixes at home
+        let entries: Vec<Value> = (0..20)
+            .map(|k| {
+                let at = format!(
+                    "2027-03-01T15:{:02}:{:02}Z",
+                    (k + 1) * 15 / 60,
+                    (k + 1) * 15 % 60
+                );
+                fix(k + 1, &at, 1_027_000 - (k as i64 * 2_700).min(27_000))
+            })
+            .collect();
+        let now = "2027-03-01T15:05:00Z";
+        let trace =
+            ok(json!({"op": "geo_evaluate", "session": signed, "entries": entries, "now": now}));
+        let native_entries: Vec<GeoEntry> = serde_json::from_value(json!(entries)).unwrap();
+        let expected = geo_evaluate(&native, &native_entries, now).unwrap();
+        assert_eq!(trace, serde_json::to_value(&expected).unwrap());
+        assert!(trace["events"].to_string().contains("arrival"), "{trace}");
+        let e = err(json!({"op": "geo_evaluate", "session": draft, "entries": [], "now": now}));
+        assert!(e.starts_with("session_unauthorized"), "{e}");
+        let e = err(json!({"op": "geo_evaluate", "session": signed, "entries": [], "now": "x"}));
+        assert!(e.starts_with("geo_now"), "{e}");
+        assert_eq!(
+            err(json!({"op": "geo_evaluate", "session": signed, "entries": []})),
+            "missing now"
+        );
+
+        // GeoJSON: out and back through the browser, equal to the native projection
+        let fences = signed["geofences"].clone();
+        let gj = ok(json!({"op": "geo_to_geojson", "geofences": fences}));
+        assert_eq!(gj, fences_to_geojson(&native.geofences));
+        let back = ok(json!({"op": "geo_from_geojson", "geojson": gj.to_string()}));
+        assert_eq!(back, json!({"geofences": fences, "problems": []}));
+        let mut wide = gj.clone();
+        wide["features"][0]["geometry"]["coordinates"] = json!([179.99999, 0.1]);
+        wide["features"][0]["properties"]["radius_m"] = json!(5000);
+        let back = ok(json!({"op": "geo_from_geojson", "geojson": wide}));
+        assert_eq!(back["problems"][0]["code"], "fence_antimeridian");
+        let e = err(json!({"op": "geo_from_geojson", "geojson": {"type": "Feature"}}));
+        assert!(e.starts_with("geojson_not_feature"), "{e}");
+
+        // malformed requests
+        assert_eq!(err(json!({"op": "safety_validate"})), "missing session");
+        assert!(
+            err(json!({"op": "safety_validate", "session": {"id": 1}})).starts_with("session: ")
+        );
+        assert_eq!(
+            err(json!({"op": "safety_sign_test", "session": draft})),
+            "missing by"
+        );
+        assert!(err(json!({"op": "geo_nope"})).contains("unknown op"));
     }
 }

@@ -17,7 +17,7 @@ id = "domain-dns-handover"
 idempotent = false
 kind = "connector"
 lang = "en"
-og_alt = "Handing a domain and its DNS to a successor, registrar's way"
+og_alt = "Handing a domain and its DNS to a successor, registrar's way – A Grand Finale card illustrating the made-up people the page is for: The plan prepares and starts handing a domain or its DNS management…"
 og_image = "social/en/connector-domain-dns-handover.png"
 path = "en/connectors/release/domain-and-dns-handover/"
 reversibility = "irreversible"
@@ -41,13 +41,6 @@ image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
-[[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -63,6 +56,30 @@ path = "en/connectors/release/"
 [extra.demo_sim]
 path = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/code/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/delegation/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/proposed/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/restricted/"
 
 [[extra.other_family]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -293,7 +310,7 @@ id = "q2"
 q = "Can the plan transfer a domain without the registrar's consent?"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

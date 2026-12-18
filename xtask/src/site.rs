@@ -97,6 +97,12 @@ struct HowText {
 #[serde(deny_unknown_fields)]
 struct Faq {
     id: String,
+    /// The rules and features that answer the question: the answer links them, and their pages
+    /// link the question back.
+    #[serde(default)]
+    rules: Vec<String>,
+    #[serde(default)]
+    features: Vec<String>,
     cs: Qa,
     en: Qa,
 }
@@ -121,6 +127,9 @@ struct Audience {
     slug_cs: String,
     slug_en: String,
     use_case: String,
+    /// The connector groups this audience's situation uses; the atlas refuses a connector tagged
+    /// with the audience outside them.
+    connector_groups: Vec<String>,
     also: Vec<String>,
     rules: Vec<String>,
     features: Vec<String>,
@@ -129,6 +138,8 @@ struct Audience {
     /// protects no one yet.
     #[serde(default)]
     at_risk: bool,
+    /// The story's made-up character, named on the hub's card beside the persona.
+    name: String,
     cs: AudienceText,
     en: AudienceText,
 }
@@ -146,6 +157,32 @@ struct AudienceText {
     on_unknown: String,
     on_effect: String,
     cta: String,
+    /// Who the character is, in a word or two: the hub card's label before the name.
+    persona: String,
+    /// The hub card's one line: "Tohle jsi ty, pokud..." / "This is you if...".
+    you_if: String,
+    /// What Grand Finale does not do for this person; `limit_problems` refuses a missing or short
+    /// one. The page opens its "not yet" section with it.
+    #[serde(default)]
+    limit: String,
+}
+
+/// The fewest words an audience's `limit` may have in each language.
+const LIMIT_MIN_WORDS: usize = 8;
+
+/// An audience whose page would not say what Grand Finale does not do for its person: a `limit`
+/// missing, or under `LIMIT_MIN_WORDS` words, in either language.
+fn limit_problems(a: &Audience) -> Vec<String> {
+    LANGS
+        .iter()
+        .filter(|l| a.get(l).limit.split_whitespace().count() < LIMIT_MIN_WORDS)
+        .map(|l| {
+            format!(
+                "audience '{}' ({l}): the limit (what Grand Finale does not do for this person) is missing or under {LIMIT_MIN_WORDS} words",
+                a.id
+            )
+        })
+        .collect()
 }
 
 #[derive(Deserialize)]
@@ -329,6 +366,9 @@ struct Registry {
     arch: Vec<Arch>,
     labels: Vec<TraceLabel>,
     connectors: Vec<connectors::Connector>,
+    /// The engine capabilities the fixture corpus runs (I0054): a connector is `simulated` only
+    /// when one of these runs what it names.
+    exercised: std::collections::BTreeSet<String>,
     /// One plan template per fixture plan (`registry/templates.toml`), steps keyed by node id.
     pub templates: Vec<templates::Template>,
 }
@@ -350,6 +390,7 @@ impl Registry {
             arch: load::<ArchFile>(root, "registry/architecture.toml")?.page,
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             connectors: connectors::load(root)?,
+            exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
         })
     }
@@ -424,8 +465,14 @@ pub enum Kind {
     Connectors,
     DetectionConnectors,
     DetectionConnector,
+    /// A facet of the detection family (a section: its values with their counts).
+    DetectionFacet,
+    /// One value of a detection facet (a page: its connectors), below its facet.
+    DetectionFacetValue,
     ReleaseConnectors,
     ReleaseConnector,
+    ReleaseFacet,
+    ReleaseFacetValue,
 }
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
@@ -508,14 +555,20 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/connectors/"
             }
         }
-        Kind::DetectionConnectors | Kind::DetectionConnector => {
+        Kind::DetectionConnectors
+        | Kind::DetectionConnector
+        | Kind::DetectionFacet
+        | Kind::DetectionFacetValue => {
             if cs {
                 "konektory/detekce/"
             } else {
                 "en/connectors/detection/"
             }
         }
-        Kind::ReleaseConnectors | Kind::ReleaseConnector => {
+        Kind::ReleaseConnectors
+        | Kind::ReleaseConnector
+        | Kind::ReleaseFacet
+        | Kind::ReleaseFacetValue => {
             if cs {
                 "konektory/predani/"
             } else {
@@ -553,6 +606,8 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::Connectors
             | Kind::DetectionConnectors
             | Kind::ReleaseConnectors
+            | Kind::DetectionFacet
+            | Kind::ReleaseFacet
     );
     if is_section {
         if rel.is_empty() {
@@ -733,6 +788,91 @@ impl Ctx<'_> {
     }
 }
 
+/// The FAQ entries whose answer cites an entity, as links to their anchors on the FAQ page: the
+/// inverse of `Faq::rules` and `Faq::features`.
+fn faq_citing(reg: &Registry, lang: &str, cites: impl Fn(&Faq) -> bool) -> Vec<Value> {
+    reg.site.faq
+        .iter()
+        .filter(|q| cites(q))
+        .map(|q| json!({"title": q.get(lang).q, "path": format!("{}#{}", route(Kind::Faq, lang, None), q.id)}))
+        .collect()
+}
+
+/// What an architecture page explains, derived from the registry: the rules whose source file it
+/// lists or whose ADR it shares, and the features built on those rules (registry order both).
+fn arch_relations(reg: &Registry, a: &Arch) -> (Vec<String>, Vec<String>) {
+    let rules: Vec<String> = reg
+        .rules
+        .iter()
+        .filter(|r| a.sources.contains(&r.source) || r.adr == a.adr)
+        .map(|r| r.id.clone())
+        .collect();
+    let features = reg
+        .features
+        .iter()
+        .filter(|f| f.rules.iter().any(|r| rules.contains(r)))
+        .map(|f| f.id.clone())
+        .collect();
+    (rules, features)
+}
+
+/// The audiences most like `a`, derived from what they share (use cases, rules, features), each
+/// with the shared items named: at most three, most shared first, registry order on ties. The
+/// registry check refuses an audience that shares nothing with any other, so none is a dead end.
+fn related_audiences(ctx: &Ctx, reg: &Registry, a: &Audience, lang: &str) -> Vec<Value> {
+    let mut ranked: Vec<(usize, usize, Vec<String>, &Audience)> = Vec::new();
+    for (i, b) in reg.audiences.iter().enumerate() {
+        if b.id == a.id {
+            continue;
+        }
+        let mut shared = Vec::new();
+        let ucs_a: Vec<&String> = std::iter::once(&a.use_case).chain(&a.also).collect();
+        for u in std::iter::once(&b.use_case).chain(&b.also) {
+            if ucs_a.contains(&u) {
+                shared.push(
+                    ctx.link_use_case(u, lang)["title"]
+                        .as_str()
+                        .unwrap_or_default()
+                        .to_string(),
+                );
+            }
+        }
+        for r in b.rules.iter().filter(|r| a.rules.contains(r)) {
+            shared.push(
+                ctx.link_rule(r, lang)["title"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string(),
+            );
+        }
+        for f in b.features.iter().filter(|f| a.features.contains(f)) {
+            shared.push(
+                ctx.link_feature(f, lang)["title"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string(),
+            );
+        }
+        if !shared.is_empty() {
+            ranked.push((shared.len(), i, shared, b));
+        }
+    }
+    ranked.sort_by(|x, y| y.0.cmp(&x.0).then(x.1.cmp(&y.1)));
+    ranked
+        .into_iter()
+        .take(3)
+        .map(|(_, _, shared, b)| {
+            let mut link = ctx.link_audience(&b.id, lang);
+            link["description"] = json!(format!(
+                "{}: {}",
+                reg.ui(lang, "shares"),
+                shared.join(" · ")
+            ));
+            link
+        })
+        .collect()
+}
+
 trait Texts {
     type T;
     fn get(&self, lang: &str) -> &Self::T;
@@ -802,14 +942,25 @@ impl Page {
             .map(|(l, p)| json!({"label": l, "path": p}))
             .collect();
         extra.insert("crumbs".into(), json!(crumbs));
+        // Every page names its own card (`social`); the home card stands in only for a page that
+        // forgot, and tests/e2e/social.spec.mjs refuses two pages sharing one.
         let (card, card_alt) = self.social.clone().unwrap_or_else(|| {
             (
-                format!("social/{}/home.png", self.lang),
-                reg.ui(&self.lang, "og_alt"),
+                format!("social/{}/page-home.png", self.lang),
+                self.title.clone(),
             )
         });
         extra.insert("og_image".into(), json!(card));
-        extra.insert("og_alt".into(), json!(card_alt));
+        // The card's alt text names the card, the people on it and what the page says, derived from
+        // the page's own unique description, so no two pages share it and a short section title
+        // ("Otázky") still reads as a sentence to a screen reader.
+        extra.insert(
+            "og_alt".into(),
+            json!(card_alt_text(
+                &format!("{card_alt} – {}", reg.ui(&self.lang, "og_alt")),
+                &self.description
+            )),
+        );
         let mut fm = Map::new();
         fm.insert("title".into(), json!(self.title));
         fm.insert("description".into(), json!(self.description));
@@ -1000,6 +1151,42 @@ fn crumb_section(reg: &Registry, lang: &str, kind: Kind, key: &str) -> (String, 
             .unwrap_or_default(),
         route(kind, lang, None),
     )
+}
+
+/// `"<alt>: <description>"`, cut at a word boundary to at most `OG_ALT_MAX` characters.
+fn card_alt_text(alt: &str, description: &str) -> String {
+    let full = format!("{alt}: {description}");
+    if chars(&full) <= OG_ALT_MAX {
+        return full;
+    }
+    let mut out = String::new();
+    for w in full.split(' ') {
+        if chars(&out) + chars(w) + 2 > OG_ALT_MAX {
+            break;
+        }
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out.push_str(w);
+    }
+    out.trim_end_matches([',', ';', ':', '.']).to_string() + "…"
+}
+
+/// The longest social card alt text site/front-matter.schema.json accepts.
+const OG_ALT_MAX: usize = 200;
+
+#[cfg(test)]
+mod card_alt_tests {
+    use super::*;
+
+    #[test]
+    fn a_short_alt_reads_as_a_sentence_and_a_long_one_is_cut_at_a_word() {
+        assert_eq!(card_alt_text("Otázky", "Odpovědi."), "Otázky: Odpovědi.");
+        let long = "slovo ".repeat(60);
+        let cut = card_alt_text("Titul", long.trim());
+        assert!(chars(&cut) <= OG_ALT_MAX, "{}", chars(&cut));
+        assert!(cut.ends_with("slovo…"), "{cut}");
+    }
 }
 
 fn social(kind: &str, id: &str, lang: &str, alt: String) -> Option<(String, String)> {
@@ -1193,7 +1380,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             template: "gf/home.html",
             weight: None,
             crumbs: vec![],
-            social: social("page", "home", lang, ui("og_alt")),
+            social: social("page", "home", lang, reg.site.home.get(lang).h1.clone()),
             extra,
             body: String::new(),
         });
@@ -1317,13 +1504,30 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert(
+                "limits".into(),
+                json!(a
+                    .features
+                    .iter()
+                    .filter_map(|id| ctx.feature(id))
+                    .map(|f| json!({"title": f.get(lang).title, "text": f.get(lang).limits,
+                                    "path": route(Kind::Feature, lang, Some(slug(lang, &f.slug_cs, &f.slug_en)))}))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert("limit".into(), json!(t.limit));
+            extra.insert(
+                "related_audiences".into(),
+                json!(related_audiences(ctx, reg, a, lang)),
+            );
+            extra.insert(
                 "image".into(),
                 json!(format!("gen/audience-{}.svg", a.motif)),
             );
             extra.insert("image_alt".into(), json!(ui(&format!("alt_{}", a.motif))));
             items.push(
                 json!({"title": t.title, "description": t.description, "path": path,
-                              "image": format!("gen/audience-{}.svg", a.motif)}),
+                              "image": format!("gen/audience-{}.svg", a.motif),
+                              "persona": format!("{} · {}", t.persona, a.name),
+                              "fiction": ui("fictional"), "you_if": t.you_if}),
             );
             pages.push(Page {
                 kind: Kind::Audience,
@@ -1347,14 +1551,12 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 body: String::new(),
             });
         }
-        pages.push(list_page(
-            reg,
-            lang,
-            Kind::Audiences,
-            "audiences",
-            items,
-            home.clone(),
-        ));
+        // The hub opens with the owner's intro and, above the fold, the simulation-only note.
+        let mut hub = list_page(reg, lang, Kind::Audiences, "audiences", items, home.clone());
+        hub.extra
+            .insert("intro".into(), json!(sec("audiences_intro")));
+        hub.extra.insert("notice".into(), json!(h.status_note));
+        pages.push(hub);
 
         // Use cases and their simulations.
         let mut items = Vec::new();
@@ -1487,6 +1689,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                        "offsets": st.iter().map(|v| v["offset"].clone()).collect::<Vec<_>>()}),
             );
             extra.insert("steps".into(), json!(st));
+            let summary_state = summary["state"].as_str().unwrap_or_default().to_string();
             extra.insert("sim".into(), summary);
             extra.insert(
                 "rules".into(),
@@ -1501,6 +1704,14 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(format!("{}: {}", ui("timeline"), t.title)),
             );
             let title = format!("{}: {}", sec("simulate"), t.title);
+            // Its own description and card, derived from what the engine returned: the use case's
+            // title, the number of steps and the outcome (unique per simulation, never the use
+            // case's description again).
+            let state = summary_state.as_str();
+            let description = ui("sim_page_desc")
+                .replace("{title}", &t.title)
+                .replace("{n}", &st.len().to_string())
+                .replace("{state}", &ui(&format!("state_short_{state}")));
             pages.push(Page {
                 kind: Kind::Simulation,
                 lang: lang.into(),
@@ -1511,14 +1722,14 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     Some(slug(other(lang), &u.slug_cs, &u.slug_en)),
                 ),
                 title,
-                description: t.description.clone(),
+                description,
                 template: "gf/simulation.html",
                 weight: Some(w as i64 + 1),
                 crumbs: vec![
                     home.clone(),
                     crumb_section(reg, lang, Kind::Simulate, "simulate"),
                 ],
-                social: social("use-case", &u.id, lang, t.title.clone()),
+                social: social("simulation", &u.id, lang, t.title.clone()),
                 extra,
                 body: String::new(),
             });
@@ -1570,6 +1781,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("feature"));
             extra.insert("id".into(), json!(f.id));
+            extra.insert(
+                "questions".into(),
+                json!(faq_citing(reg, lang, |q| q.features.contains(&f.id))),
+            );
             extra.insert("status".into(), json!(f.status));
             extra.insert(
                 "status_label".into(),
@@ -1684,6 +1899,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("rule"));
             extra.insert("id".into(), json!(r.id));
+            extra.insert(
+                "questions".into(),
+                json!(faq_citing(reg, lang, |q| q.rules.contains(&r.id))),
+            );
             extra.insert("status".into(), json!(r.status));
             extra.insert(
                 "status_label".into(),
@@ -1794,6 +2013,31 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("adr".into(), json!({"id": a.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|x| ctx.gh(&x)).unwrap_or_default()}));
+            let (arch_rules, arch_features) = arch_relations(reg, a);
+            extra.insert(
+                "arch_rules".into(),
+                json!(arch_rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "arch_features".into(),
+                json!(arch_features
+                    .iter()
+                    .map(|f| ctx.link_feature(f, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "arch_more".into(),
+                json!(reg
+                    .arch
+                    .iter()
+                    .filter(|b| b.id != a.id)
+                    .map(|b| json!({"title": b.get(lang).question, "description": b.get(lang).title,
+                                    "path": route(Kind::ArchPage, lang, Some(slug(lang, &b.slug_cs, &b.slug_en)))}))
+                    .collect::<Vec<_>>()),
+            );
             extra.insert("graph".into(), json!("gen/plan.svg"));
             extra.insert(
                 "graph_src".into(),
@@ -1941,7 +2185,15 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             .site
             .faq
             .iter()
-            .map(|f| json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a}))
+            .map(|f| {
+                let links: Vec<Value> = f
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .chain(f.features.iter().map(|x| ctx.link_feature(x, lang)))
+                    .collect();
+                json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a, "links": links})
+            })
             .collect();
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("faq"));
@@ -2123,7 +2375,61 @@ fn check_registry(ctx: &mut Ctx) {
             }
         }
     }
+    for q in &reg.site.faq {
+        if q.rules.is_empty() && q.features.is_empty() {
+            probs.push(format!(
+                "faq '{}': cites no rule or feature, so its answer leads nowhere",
+                q.id
+            ));
+        }
+        for r in &q.rules {
+            if !has("rule", r) {
+                probs.push(format!("faq '{}': unknown rule '{r}'", q.id));
+            }
+        }
+        for f in &q.features {
+            if !has("feature", f) {
+                probs.push(format!("faq '{}': unknown feature '{f}'", q.id));
+            }
+        }
+    }
     for a in &reg.audiences {
+        let shares = |b: &Audience| {
+            let ucs: Vec<&String> = std::iter::once(&a.use_case).chain(&a.also).collect();
+            std::iter::once(&b.use_case)
+                .chain(&b.also)
+                .any(|u| ucs.contains(&u))
+                || b.rules.iter().any(|r| a.rules.contains(r))
+                || b.features.iter().any(|f| a.features.contains(f))
+        };
+        if !reg.audiences.iter().any(|b| b.id != a.id && shares(b)) {
+            probs.push(format!(
+                "audience '{}': shares no use case, rule or feature with any other audience, so its page links to no similar situation",
+                a.id
+            ));
+        }
+        if a.rules.len() < 2 || a.features.is_empty() {
+            probs.push(format!(
+                "audience '{}': wants at least 2 rules and 1 feature",
+                a.id
+            ));
+        }
+        for l in LANGS {
+            let t = a.get(l);
+            if t.situation.split_whitespace().count() < 25 {
+                probs.push(format!(
+                    "audience '{}' ({l}): the story's situation is under 25 words",
+                    a.id
+                ));
+            }
+            if t.decision.split_whitespace().count() < 12 {
+                probs.push(format!(
+                    "audience '{}' ({l}): the deciding moment is under 12 words",
+                    a.id
+                ));
+            }
+        }
+        probs.extend(limit_problems(a));
         for u in std::iter::once(&a.use_case).chain(&a.also) {
             if !has("use_case", u) {
                 probs.push(format!("audience '{}': unknown use case '{u}'", a.id));
@@ -2299,9 +2605,7 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
             ));
         }
         if let Some(prev) = descs.insert(p.description.clone(), p.path.clone()) {
-            if p.kind != Kind::Simulation {
-                probs.push(format!("{} and {prev}: the same description", p.path));
-            }
+            probs.push(format!("{} and {prev}: the same description", p.path));
         }
     }
     // Every internal path a page names resolves to a generated page (anchors are checked on the
@@ -2659,9 +2963,26 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
 }
 
 /// Social cards (SVG, 1200x630) for every page, written into site/static/social/ (ignored);
-/// scripts/site-build.mjs rasterizes them to PNG.
+/// scripts/site-build.mjs rasterizes them to PNG. Every card shows the people its page is for,
+/// derived from the registry, never chosen per card: an audience's own person; the audiences a
+/// lesson names; the audiences that cite a use case, rule, feature or connector, or share a rule
+/// with an architecture page. A page that concerns everyone (the home page, a section) shows a
+/// group of three, rotated through the audiences so neighbouring cards differ.
 pub fn cards(root: &Path) -> Result<usize, String> {
     let reg = Registry::load(root)?;
+    // The outcome on each simulation card is what the engine returns for its scenario.
+    let mut sims = BTreeMap::new();
+    for u in &reg.use_cases {
+        sims.insert(u.scenario.clone(), simulate(root, &u.scenario)?);
+    }
+    let people: Vec<(String, crate::portrait::Persona)> = reg
+        .audiences
+        .iter()
+        .map(|a| Ok((a.id.clone(), crate::portrait::persona(&a.motif)?)))
+        .collect::<Result<_, String>>()?;
+    if people.is_empty() {
+        return Err("registry/audiences.toml: no audience, so no card can show anyone".into());
+    }
     let mut n = 0;
     let dir = root.join("site/static/social");
     let mut write = |lang: &str,
@@ -2669,22 +2990,43 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                      kicker: &str,
                      title: &str,
                      sub: &str,
-                     person: Option<&crate::portrait::Persona>|
+                     who: &[&str]|
      -> Result<(), String> {
+        let mut shown: Vec<&crate::portrait::Persona> = Vec::new();
+        for id in who {
+            let Some((_, p)) = people.iter().find(|(a, _)| a == id) else {
+                return Err(format!("card {lang}/{name}: unknown audience '{id}'"));
+            };
+            if shown.len() < 3 {
+                shown.push(p);
+            }
+        }
+        if shown.is_empty() {
+            shown = (0..3.min(people.len()))
+                .map(|i| &people[(n / 2 + i) % people.len()].1)
+                .collect();
+        }
         let d = dir.join(lang);
         std::fs::create_dir_all(&d).map_err(|e| e.to_string())?;
         std::fs::write(
             d.join(format!("{name}.svg")),
-            svg::card_with(kicker, title, sub, lang, person),
+            svg::card_with(kicker, title, sub, lang, &shown),
         )
         .map_err(|e| e.to_string())?;
         n += 1;
         Ok(())
     };
+    let cites = |pick: &dyn Fn(&Audience) -> bool| -> Vec<&str> {
+        reg.audiences
+            .iter()
+            .filter(|a| pick(a))
+            .map(|a| a.id.as_str())
+            .collect()
+    };
     for lang in LANGS {
         let sec = reg.site.sections.get(lang);
         let h = reg.site.home.get(lang);
-        write(lang, "page-home", SITE_NAME, &h.h1, &h.lead, None)?;
+        write(lang, "page-home", SITE_NAME, &h.h1, &h.lead, &[])?;
         let how = reg.site.how.get(lang);
         write(
             lang,
@@ -2692,7 +3034,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             SITE_NAME,
             &how.title,
             &how.description,
-            None,
+            &[],
         )?;
         for key in [
             "audiences",
@@ -2706,17 +3048,18 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         ] {
             let t = sec.get(key).cloned().unwrap_or_default();
             let d = sec.get(&format!("{key}_desc")).cloned().unwrap_or_default();
-            write(lang, &format!("page-{key}"), SITE_NAME, &t, &d, None)?;
+            write(lang, &format!("page-{key}"), SITE_NAME, &t, &d, &[])?;
         }
         let k = |key: &str| sec.get(key).cloned().unwrap_or_default();
         for lesson in &reg.academy.lesson {
+            let who: Vec<&str> = lesson.audiences.iter().map(String::as_str).collect();
             write(
                 lang,
                 &format!("lesson-{}", lesson.id),
                 &k("academy"),
                 &lesson.get(lang).title,
                 &lesson.get(lang).description,
-                None,
+                &who,
             )?;
         }
         for a in &reg.audiences {
@@ -2726,17 +3069,43 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("audiences"),
                 &a.get(lang).title,
                 &a.get(lang).description,
-                Some(&crate::portrait::persona(&a.motif)?),
+                &[a.id.as_str()],
             )?;
         }
+        // A use case and its simulation each get their own card with the people whose
+        // story it is (the same portraits as their audience cards), so every story preview shows
+        // people, not only text. The simulation card names its outcome.
         for u in &reg.use_cases {
+            let mut who = cites(&|a| a.use_case == u.id);
+            who.extend(cites(&|a| {
+                a.use_case != u.id
+                    && (a.also.contains(&u.id)
+                        || a.rules.iter().filter(|r| u.rules.contains(r)).count() >= 2)
+            }));
+            let t = u.get(lang);
             write(
                 lang,
                 &format!("use-case-{}", u.id),
                 &k("use_cases"),
-                &u.get(lang).title,
-                &u.get(lang).description,
-                None,
+                &t.title,
+                &t.description,
+                &who,
+            )?;
+            let state = sims
+                .get(&u.scenario)
+                .map(|s| s.trace.status.state.clone())
+                .unwrap_or_default();
+            write(
+                lang,
+                &format!("simulation-{}", u.id),
+                &format!(
+                    "{} · {}",
+                    k("simulate"),
+                    reg.ui(lang, &format!("state_short_{state}"))
+                ),
+                &t.title,
+                &reg.ui(lang, "sim_card_sub"),
+                &who,
             )?;
         }
         for f in &reg.features {
@@ -2751,7 +3120,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &kicker,
                 &f.get(lang).title,
                 &f.get(lang).description,
-                None,
+                &cites(&|a| a.features.contains(&f.id)),
             )?;
         }
         for r in &reg.rules {
@@ -2761,17 +3130,18 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &k("rules"),
                 &r.get(lang).title,
                 &r.get(lang).description,
-                None,
+                &cites(&|a| a.rules.contains(&r.id)),
             )?;
         }
         for a in &reg.arch {
+            let (rules, _) = arch_relations(&reg, a);
             write(
                 lang,
                 &format!("architecture-{}", a.id),
                 &k("architecture"),
                 &a.get(lang).title,
                 &a.get(lang).description,
-                None,
+                &cites(&|x| x.rules.iter().any(|r| rules.contains(r))),
             )?;
         }
         connectors::cards(&reg, lang, &mut write)?;
@@ -2791,9 +3161,11 @@ mod tests {
         let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();
         let site: SiteFile = toml::from_str(&read("registry/site.toml")).unwrap();
         let validator = read("crates/gf-model/src/validate.rs");
+        // A code is named where the issue is raised, or in the `(code, message)` pair passed to it.
         let mut keys: BTreeSet<String> = validator
             .split("issue(")
             .skip(1)
+            .chain(validator.split("((").skip(1))
             .filter_map(|s| s.trim_start().strip_prefix('"')?.split('"').next())
             .map(|code| format!("issue_{code}"))
             .collect();
@@ -2843,5 +3215,52 @@ mod tests {
                 .collect();
             assert!(missing.is_empty(), "{lang}: {missing:?}");
         }
+    }
+
+    fn audiences_toml() -> String {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        std::fs::read_to_string(root.join("registry/audiences.toml")).expect("audiences.toml")
+    }
+
+    fn audiences(text: &str) -> Vec<Audience> {
+        toml::from_str::<AudienceFile>(text)
+            .expect("parses")
+            .audience
+    }
+
+    #[test]
+    fn every_registered_audience_says_what_it_does_not_do() {
+        for a in audiences(&audiences_toml()) {
+            assert_eq!(limit_problems(&a), Vec::<String>::new(), "{}", a.id);
+        }
+    }
+
+    #[test]
+    fn a_limit_left_out_of_the_registry_is_refused_in_its_language() {
+        let without: String = audiences_toml()
+            .lines()
+            .filter(|l| !l.starts_with("cs.limit = "))
+            .map(|l| format!("{l}\n"))
+            .collect();
+        let all = audiences(&without);
+        assert!(!all.is_empty());
+        for a in &all {
+            assert_eq!(
+                limit_problems(a),
+                vec![format!(
+                    "audience '{}' (cs): the limit (what Grand Finale does not do for this person) is missing or under {LIMIT_MIN_WORDS} words",
+                    a.id
+                )]
+            );
+        }
+    }
+
+    #[test]
+    fn a_limit_under_eight_words_is_refused() {
+        let mut a = audiences(&audiences_toml()).remove(0);
+        a.en.limit = "It does not do this for you.".into();
+        let problems = limit_problems(&a);
+        assert_eq!(problems.len(), 1);
+        assert!(problems[0].contains("(en)"), "{problems:?}");
     }
 }

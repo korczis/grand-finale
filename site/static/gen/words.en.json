@@ -22,6 +22,7 @@
   "graph_sub_complete_confirmed": "confirmed, cycle closes",
   "graph_sub_complete_missed": "missed, next cycle",
   "graph_sub_pause": "waits safely",
+  "graph_sub_public": "public, to anyone",
   "graph_sub_quorum": "at least {threshold} of {n}",
   "graph_sub_quorum_policy": "at least {threshold} of {n}, the policy may ask for more",
   "graph_sub_schedule": "once every {every}",
@@ -48,6 +49,7 @@
   "issue_bad_routes": "A policy needs 1 to 8 routes.",
   "issue_bad_span": "“{value}” is not a time. Write a number and a unit: 7d, 12h or 1d12h.",
   "issue_bad_threshold": "The required number must be {range}; this step has no more to count.",
+  "issue_class_boundary": "A call for help may only alert the trusted contacts, never hand over or publish anything.",
   "issue_cycle": "The steps form a loop. One cycle of the plan must have an end.",
   "issue_dangling_edge": "A connection leads to a step that does not exist.",
   "issue_duplicate_id": "The same id is used twice in the plan.",
@@ -81,6 +83,7 @@
   "issue_unknown_policy": "The step refers to a policy the plan does not have.",
   "issue_unknown_recipient": "The plan has no such recipient.",
   "issue_unreachable": "No route leads to this step.",
+  "issue_unsafe_notice_path": "A route to the safety notice skips the signal it must rest on or continues after an uncertain outcome.",
   "issue_unsafe_path": "A route to the effect skips one of the safeguards or continues after an uncertain outcome.",
   "node_action": "A pre-authorized simulated effect behind node agreement and a hold.",
   "node_attestation": "Escalates to registered friends and collects their signed attestations.",
@@ -156,6 +159,9 @@
   "wire_elapsed": "Time ran out with no confirmation on verified channels",
   "wire_issued": "The challenge was issued",
   "wire_met": "Enough friends confirmed they could not reach the person",
+  "wire_none_sos": "nowhere, the plan only records the call",
+  "wire_none_unknown": "nowhere, the plan pauses safely",
+  "wire_sos": "A call for help arrived",
   "wire_unknown": "The state cannot be determined",
   "wire_unmet": "There are too few confirmations"
 }

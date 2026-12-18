@@ -94,4 +94,12 @@ sed -i.bak '/wiki-tree:begin/{n;d;}' copy/docs/wiki/_Sidebar.md && rm copy/docs/
 node copy/scripts/readme-index.mjs --check >/dev/null 2>&1; expect $? 1 "hand-edited sidebar tree refused by --check"
 node copy/scripts/readme-index.mjs >/dev/null 2>&1 && node copy/scripts/readme-index.mjs --check >/dev/null 2>&1; expect $? 0 "default run restores the sidebar tree"
 
+# The formal model's claim is derived from formal/invariants.toml (I0056): a new gap on a row makes the
+# README's claim stale, --check refuses it, and the default run states the new gap.
+node copy/scripts/readme-index.mjs --check >/dev/null 2>&1; expect $? 0 "formal claim current in the source"
+awk '/^id = "INV-001"/{print; print "gap = \"a test gap\""; next} {print}' copy/formal/invariants.toml > copy/inv.tmp && mv copy/inv.tmp copy/formal/invariants.toml
+node copy/scripts/readme-index.mjs --check >/dev/null 2>&1; expect $? 1 "a stale formal claim refused by --check"
+node copy/scripts/readme-index.mjs >/dev/null 2>&1
+expect "$(grep -c 'with a recorded gap (INV-001, ' copy/README.md)" 1 "the regenerated README names the new gap"
+
 echo "$ok passed, $bad failed"; [ "$bad" -eq 0 ]

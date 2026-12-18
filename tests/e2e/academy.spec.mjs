@@ -16,6 +16,9 @@ for (const [lang, index, first, simulation, counterpart] of [
     await expect(page.locator('[data-academy-article] h2')).toHaveCount(3);
     for (const heading of await page.locator('[data-academy-article] h2 .zola-anchor').all()) {
       await expect(heading).toHaveCSS('opacity', '1');
+      // The heading's own text names its link (WCAG 2.5.3), and it is a 44 px tap target.
+      await expect(heading).not.toHaveAttribute('aria-label', /.*/);
+      expect((await heading.boundingBox()).height).toBeGreaterThanOrEqual(44);
     }
     const details = page.locator('[data-academy-self-check] details');
     await expect(details.locator('p')).toBeHidden();

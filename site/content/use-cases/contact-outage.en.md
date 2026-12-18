@@ -13,7 +13,7 @@ id = "contact-outage"
 inputs = ["E-mail healthy for the whole window", "SMS healthy for 2 days, then down", "Git: no reports"]
 kind = "use_case"
 lang = "en"
-og_alt = "Contact outage: unknown, not escalation"
+og_alt = "Contact outage: unknown, not escalation – A Grand Finale card illustrating the made-up people the page is for: What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is…"
 og_image = "social/en/use-case-contact-outage.png"
 outcome = "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released."
 path = "en/use-cases/contact-outage/"
@@ -41,7 +41,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."

@@ -1,4 +1,5 @@
-//! Plan templates from `registry/templates.toml`: one per fixture plan, each with a persona and a
+//! Plan templates from `registry/templates.toml`: one per fixture plan a cycle scenario can replay
+//! (a plan only safety sessions run has no simulation page to link, see [`session_only`]), each with a persona and a
 //! plain-language text for every node of its plan, in Czech and English. A template names the
 //! audience it speaks to and the fixture scenario that replays its plan. The generator refuses a
 //! fixture plan with no template entry, a step key the plan lacks, a node with no step text, an
@@ -81,6 +82,31 @@ pub fn fixture_plans(root: &Path) -> Result<BTreeMap<String, Plan>, String> {
         }
     }
     Ok(plans)
+}
+
+/// The ids of the plans the safety sessions run: `plan.id` of each `fixtures/safety/*.session.json`.
+pub fn session_plans(root: &Path) -> Result<BTreeSet<String>, String> {
+    let mut ids = BTreeSet::new();
+    let entries = std::fs::read_dir(root.join("fixtures/safety"))
+        .map_err(|e| format!("fixtures/safety: {e}"))?;
+    for e in entries.flatten() {
+        let name = e.file_name().to_string_lossy().into_owned();
+        if name.ends_with(".session.json") {
+            let rel = format!("fixtures/safety/{name}");
+            let text = std::fs::read_to_string(e.path()).map_err(|e| format!("{rel}: {e}"))?;
+            let session: Value = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
+            let id = session["plan"]["id"].as_str();
+            ids.insert(id.ok_or(format!("{rel}: names no plan.id"))?.to_string());
+        }
+    }
+    Ok(ids)
+}
+
+/// Whether only safety sessions run `plan`: a session names it and no cycle scenario replays it.
+/// Derived, never listed: the plan needs its template the moment a cycle scenario replays it, and
+/// a plan nothing runs is still refused.
+pub fn session_only(plan: &Plan, sessions: &BTreeSet<String>, replayed: &BTreeSet<&str>) -> bool {
+    sessions.contains(&plan.id) && !replayed.contains(plan.id.as_str())
 }
 
 /// What the templates are checked against.
@@ -169,10 +195,19 @@ pub fn problems(templates: &[Template], known: &Known) -> Vec<String> {
     probs
 }
 
+/// The fixture plans that need a template: all but those only safety sessions run.
+fn template_plans(ctx: &Ctx) -> Result<BTreeMap<String, Plan>, String> {
+    let sessions = session_plans(ctx.root)?;
+    let replayed: BTreeSet<&str> = ctx.sims.values().map(|s| s.plan.id.as_str()).collect();
+    let mut plans = fixture_plans(ctx.root)?;
+    plans.retain(|_, p| !session_only(p, &sessions, &replayed));
+    Ok(plans)
+}
+
 /// The generator's check: the registry's templates against the fixture plans on disk, the
 /// simulated scenarios, the use cases and the audiences.
 pub(super) fn check(ctx: &mut Ctx) -> Result<(), String> {
-    let plans = fixture_plans(ctx.root)?;
+    let plans = template_plans(ctx)?;
     let known = Known {
         plans: &plans,
         scenarios: ctx
@@ -333,6 +368,23 @@ mod tests {
         assert!(all.contains("duplicate id"), "{all}");
     }
 
+    /// Only a plan that a session runs and no cycle scenario replays is left out.
+    #[test]
+    fn a_plan_only_safety_sessions_run_needs_no_template() {
+        let sessions = session_plans(&root()).unwrap();
+        let plans = fixture_plans(&root()).unwrap();
+        let walk = &plans["fixtures/plans/walk-home.plan.json"];
+        let journalist = &plans["fixtures/plans/journalist.plan.json"];
+        assert!(session_only(walk, &sessions, &BTreeSet::new()));
+        assert!(!session_only(
+            walk,
+            &sessions,
+            &BTreeSet::from(["walk-home"])
+        ));
+        assert!(!session_only(walk, &BTreeSet::new(), &BTreeSet::new()));
+        assert!(!session_only(journalist, &sessions, &BTreeSet::new()));
+    }
+
     #[test]
     fn a_node_with_no_step_text_is_refused() {
         let (plans, mut t) = fixture();
@@ -415,7 +467,7 @@ mod tests {
         assert_eq!(ctx.problems, Vec::<String>::new());
         let out = emitted(&ctx);
         assert_eq!(out["schema"], SCHEMA);
-        let plans = fixture_plans(&root).unwrap();
+        let plans = template_plans(&ctx).unwrap();
         let all = out["templates"].as_array().unwrap();
         assert_eq!(all.len(), plans.len());
         let m = all

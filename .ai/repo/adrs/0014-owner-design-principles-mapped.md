@@ -33,6 +33,11 @@ None of them enters the model or the copy without a decision recorded here.
 | Heartbeats of different strength | detection connectors with their own validity rules and derived status |
 | No public dump of the vault; no key held by a third party | ADR 0009: per-recipient encryption, the operator holds ciphertext only |
 
+## Decision
+
+Option 1 below, which this record already names the default: the invariants are kept until the
+owner decides otherwise, and options 2 to 4 are not adopted.
+
 ## Options for the owner (not adopted)
 
 1. **Keep the invariants (default).** A signed stand-down before the hold ends wins; silence is

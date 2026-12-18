@@ -9,18 +9,19 @@ weight = 2
 alt = "en/for/family-and-friends/"
 alt_lang = "en"
 at_risk = false
-decision = "Rozhoduje platné, podepsané potvrzení přítele v okně přátel. Potvrzení pro jiný plán, jiný cyklus nebo od neregistrované osoby se odmítne."
+decision = "Rozhoduje platné potvrzení přítele, podepsané jeho klíčem v okně přátel. Potvrzení pro jiný plán, jiný cyklus nebo od neregistrované osoby se odmítne."
 helps = "Přátelé nemusí hádat. Každý potvrzuje pod svou registrovanou identitou a se svým důvodem, a jediné potvrzené setkání cyklus uzavře."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Ilustrace: telefon s otazníkem a přítelkyně, která podepsaným potvrzením odpovídá, že tě zastihla."
 kind = "audience"
 lang = "cs"
-og_alt = "Co uvidí přítel, když ho požádáš o potvrzení"
+limit = "Tvůj podpis nepotvrzuje, že je Jana v pořádku, jen to, zda jsi ji zastihla. Za tebe to Grand Finale neověří."
+og_alt = "Co uvidí přítel, když ho požádáš o potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho…"
 og_image = "social/cs/audience-family-friends.png"
 path = "pro-koho/rodina-a-pratele/"
 portrait = "img/persona-family-friends.webp"
-situation = "Ana dostane žádost: potvrď do tří dnů, jestli jsi Janu zastihla. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
+situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 steps = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
 templates = []
 title_tag = "Co uvidí přítel, když ho požádáš o potvrzení · Grand Finale"
@@ -131,22 +132,6 @@ title = "Potvrzení přes Slack nebo Discord"
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
-description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
-family = "detection"
-group = "crypto"
-group_label = "Kryptografické potvrzení"
-id = "passkey-webauthn"
-path = "konektory/detekce/pristupovy-klic/"
-role = "authenticator"
-role_label = "ověření identity"
-sensitivity = "medium"
-sensitivity_label = "střední citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Přístupový klíč (passkey)"
-use_cases = ["regular-check-in", "forged-replies", "late-reply"]
-
-[[extra.connectors_detection]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 family = "detection"
 group = "people"
@@ -209,26 +194,6 @@ status = "proposed"
 status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
-
-[[extra.connectors_release]]
-description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
-family = "release"
-group = "continuity"
-group_label = "Kontinuita a provoz"
-id = "multi-recipient-package"
-path = "konektory/predani/balicek-pro-vice-prijemcu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "private-delivery"
-role_label = "soukromé doručení"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Balíček pro více příjemců"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "recipients"
-visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
@@ -391,46 +356,6 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "static-website"
-path = "konektory/predani/zverejneni-webove-stranky/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Zveřejnění webové stránky"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "social-post"
-path = "konektory/predani/prispevek-na-socialni-siti/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Příspěvek na sociální síti"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
 description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
 family = "release"
 group = "secrets"
@@ -551,6 +476,37 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.limits]]
+path = "funkce/duveryhodne-kontakty/"
+text = "Rotace klíčů přátel uprostřed cyklu je návrh."
+title = "Důvěryhodné kontakty"
+
+[[extra.limits]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
+title = "Eskalace a ochranná lhůta"
+
+[[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď · Shoda přátel: aspoň tolik přátel, kolik plán žádá · Důvěryhodné kontakty"
+id = "maintainers-founders"
+image = "gen/audience-successor.svg"
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.related_audiences]]
+description = "Sdílí: Eskalace a ochranná lhůta"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"
@@ -559,11 +515,11 @@ status = "implemented"
 title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.rules]]
-description = "Shoda je splněná, když aspoň tolik různých přátel, kolik plán žádá, potvrdí každý svým klíčem, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik plán určí, potvrdí, že autora nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
-title = "Shoda přátel: dost různých přátel s různými klíči"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [extra.use_case]
 description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
