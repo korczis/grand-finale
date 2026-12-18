@@ -24,7 +24,7 @@ W=repo/scripts/wiki-sync.sh; export GF_WIKI_URL="$T/wiki.git"
 # The folder-page renderer, stubbed: two pages, as readme-index.mjs --wiki writes them.
 cat > render.sh <<'STUB'
 #!/usr/bin/env bash
-printf 'scripts folder\n' > "$1/scripts.md"; printf 'crates folder\n' > "$1/crates.md"
+printf 'scripts folder\n' > "$1/scripts.md"; printf 'crates folder\n' > "$1/${STUB_FOLDER:-crates}.md"
 STUB
 cat > collide.sh <<'STUB'
 #!/usr/bin/env bash
@@ -58,6 +58,22 @@ grep -q '^=== Roadmap.md: edited (changed in the wiki since the last sync' <<< "
 D2=$(echo "$out" | sed -n 's/^plan digest: //p')
 echo more >> w/Home.md; git -C w commit -qam edit2; git -C w push -q origin HEAD
 bash $W --apply "$D2" >/dev/null 2>&1; expect $? 1 "wiki moved after the diff: apply refused"
+
+# A folder renamed after a sync: its old page is retired (removed) while the wiki still holds what
+# the sync published; a retired page edited in the wiki since is left untouched.
+git -C repo commit -qam 'docs: unrelated' --allow-empty
+out=$(STUB_FOLDER=engine bash $W 2>/dev/null)
+grep -q '^=== crates.md: retired' <<< "$out"; expect $? 0 "renamed folder: old page classified retired"
+D3=$(sed -n 's/^plan digest: //p' <<< "$out")
+STUB_FOLDER=engine bash $W --check >/dev/null 2>&1; expect $? 1 "check reports a page to retire as drift"
+STUB_FOLDER=engine bash $W --apply "$D3" >/dev/null 2>&1; expect $? 0 "apply retires the page"
+expect "$(git -C wiki.git ls-tree --name-only HEAD | grep -cx 'crates.md')" 0 "retired page removed from the wiki"
+expect "$(git -C wiki.git ls-tree --name-only HEAD | grep -cx 'engine.md')" 1 "renamed folder page published"
+STUB_FOLDER=engine bash $W --check >/dev/null 2>&1; expect $? 0 "check passes after the retirement"
+rm -rf w; git clone -q wiki.git w; echo 'hand note' >> w/engine.md; git -C w commit -qam edit3; git -C w push -q origin HEAD
+out=$(STUB_FOLDER=other bash $W 2>/dev/null)
+expect "$(grep -c '^=== engine.md: retired' <<< "$out")" 0 "a published page edited since is not retired"
+grep -q '^left untouched.*engine.md' <<< "$out"; expect $? 0 "it is listed as left untouched"
 
 # readme-index --wiki writes folder pages only: Home and _Sidebar are wiki-sync's, and every
 # link of the sidebar's derived "Repository tree" resolves to a page it writes.
