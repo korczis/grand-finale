@@ -133,3 +133,27 @@ test('the plan walked with the reader\'s own keys is drawn whole on a desktop', 
     }), `${width} px`).toBe(true);
   }
 });
+
+// A page's own diagram has no player beside it, so nothing may limit its box: on 2026-12-18 a 620 px
+// box cut 56 of these drawings on a desktop while only the simulations were measured.
+const DIAGRAM = /gfGraph\('[^']*(gen\/graph\/(?:feature|rule|connector|guide)-[^']+)'/;
+const DIAGRAMS = sitemapUrls().map((url) => [url, siteText(`${name(url)}index.html`).match(DIAGRAM)?.[1]]).filter(([, src]) => src);
+
+test('the pages with a diagram of their own are found', () => {
+  expect(new Set(DIAGRAMS.map(([, src]) => src.match(/graph\/([a-z]+)-/)[1]))).toEqual(new Set(['feature', 'rule', 'connector', 'guide']));
+});
+
+for (const [url, src] of DIAGRAMS) {
+  test(`${name(url)} shows its own diagram whole`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(url);
+    const figure = page.locator(`[data-graph][x-data*="${src}"]`);
+    await figure.scrollIntoViewIfNeeded();
+    await expect.poll(() => figure.locator('[data-graph-canvas]').evaluate((el) => {
+      const { cy } = el.__gf || {};
+      if (!cy || cy.nodes('.node').empty()) return 'not drawn';
+      const b = cy.nodes('.node').renderedBoundingBox();
+      return Math.max(0, Math.round(Math.max(-b.x1, -b.y1, b.x2 - cy.width(), b.y2 - cy.height())) - 1);
+    })).toBe(0);
+  });
+}
