@@ -56,6 +56,6 @@ truth."
 - **Quality:** unit, Rust, property, Playwright and visual regression tests; measured performance
   with a budget; bilingual; keyboard and reduced motion; no fabricated numbers or screenshots.
 - **Milestones M1-M7** (spike, projection and layout, renderer, editor, player, architecture and
-  documentation projections, WebMCP and finishing), recorded as M010 with I0059-I0065.
+  documentation projections, WebMCP and finishing), recorded as M011 with I0068-I0074.
 - **First deliverable:** a working vertical slice: existing plan JSON → projection → ELK →
   Svelte Flow → gf-wasm simulation → highlighted trace.

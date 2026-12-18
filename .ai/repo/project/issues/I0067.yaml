@@ -1,5 +1,5 @@
-id: I0058
-milestone: M009
+id: I0067
+milestone: M010
 title: "Security release: formal checks, crypto audit, network tests, disaster recovery"
 slug: ghost-mesh-security-release
 priority: p1
@@ -11,7 +11,7 @@ scope:
   - "crates/"
   - "formal/"
   - "site/"
-depends_on: [I0055, I0056, I0057]
+depends_on: [I0064, I0065, I0066]
 acceptance_criteria:
   - "Documented guarantees and residual risks on the site, derived from the registry"
   - "Recovery after the operator and GitHub disappear is demonstrated from independent copies"

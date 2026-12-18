@@ -1,26 +1,23 @@
 id: M010
-title: "Visual Graph Engine: the plan, its trace and the architecture as derived, laid-out, interactive graphs"
-slug: m010
-order: 100
-priority: p0
-problem: "The owner's mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012): the plan is a graph but the site shows static pictures and a field editor; traces are not shown on the graph; architecture diagrams are drawn, not derived."
-outcome: "One Svelte Flow island laid out by ELK renders every plan, trace and architecture scene from its authoritative source: a visual editor validated by gf-wasm, a simulation player synchronised with the engine's trace and digest, and static SVG projections for README, wiki and no-JavaScript readers, all drift-checked."
+title: "Ghost Mesh: a private handover of an encrypted bundle without an account or our server"
+slug: m009
+order: 90
+priority: p1
+problem: "The owner's proposal of 2026-12-18 (knowledge ghost-mesh-proposal-2026-12-18, ADR 0011): every safety check runs on one host, evidence v1 is ordered by that host and the challenge nonce is predictable, so a plan cannot survive its operator, GitHub or one compromised node."
+outcome: "A private handover of an encrypted bundle works with no account and no Grand Finale server: local identity, Nostr delivery, IPFS replicas, an independent witness mesh with checkpoint certificates and threshold custody, proven through network outage, a stand-down and a compromised custodian; public release stays out of scope until then."
 scope:
-  - "site/"
-  - "scripts/"
-  - "xtask/"
-  - "crates/gf-wasm/"
-  - "tests/e2e/"
+  - "crates/"
+  - "formal/"
+  - ".ai/repo/adrs/"
 acceptance_criteria:
-  - "The vertical slice works on production: plan JSON, projection, ELK layout, Svelte Flow, gf-wasm simulation, highlighted trace"
-  - "Moving a node keeps the plan digest; a semantic edit re-validates in gf-wasm"
-  - "Every graph on the site, README and wiki comes from one registry and a drift check refuses a stale one"
+  - "Each phase I0060-I0067 lands with its own PR, CI and evidence"
+  - "An adversarial test suite (partition, conflicting evidence, a lost relay and replica, a compromised custodian, a late stand-down) shows no release without a final certificate"
+  - "The CLI and the browser give the same trace digest"
 validation:
+  - "cargo test --workspace"
   - "cargo xtask gen --check"
-  - "node scripts/site-build.mjs"
-  - "npm run test:e2e"
 evidence_required:
-  - "the served commit on https://korczis.github.io/grand-finale/ and real-browser screenshots of the graph at phone and desktop width"
+  - "the adversarial suite's report and the served commit of the site that documents it"
 depends_on: []
 created_at: 2026-12-18
 updated_at: 2026-12-18

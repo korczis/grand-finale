@@ -1,22 +1,21 @@
 id: I0061
 milestone: M010
-title: "Premium renderer: node cards per kind, labelled edges, themes, keyboard"
-slug: graph-renderer
-priority: p0
+title: "Accountless client: local identity, recovery and a signed, encrypted plan"
+slug: accountless-client
+priority: p1
 profile: implementation
 parallel_safe: false
-objective: "Custom node cards for the nine node kinds and labelled edges by outcome, semantic states with text as well as colour, light and dark from the derived tokens, responsive canvas, keyboard navigation."
-why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M3."
+objective: "gf-identity and gf-crypto: purpose-separated local keys, invitations, a recovery bundle, a signed plan and per-effect encrypted bundles, working offline in the CLI and WASM."
+why: "The owner's Ghost Mesh proposal of 2026-12-18 (knowledge ghost-mesh-proposal-2026-12-18, ADR 0011), phase 2 of 8."
 scope:
-  - "site/"
-depends_on: [I0059]
+  - "crates/"
+depends_on: [I0060]
 acceptance_criteria:
-  - "Visual regression at phone and desktop, light and dark"
-  - "Keyboard alone selects, focuses and opens every node"
+  - "Works offline with no account and no backend"
+  - "Fresh challenge randomness enters as verified evidence; derive_nonce stays only for simulation"
 validation:
-  - "node scripts/site-build.mjs"
-  - "npm run test:e2e"
+  - "cargo test --workspace"
 evidence_required:
-  - "the served commit and a real-browser check on production"
+  - "the merged PR, its CI run and the test report named in the criteria"
 created_at: 2026-12-18
 updated_at: 2026-12-18

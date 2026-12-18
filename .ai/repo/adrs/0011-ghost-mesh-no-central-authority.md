@@ -57,4 +57,4 @@ and one compromised node cannot rest on that host.
   without a certificate under partition); a proof about the model is not a proof about the code.
 - If no witness and no replica is available, nothing is executed: that is the design, stated to
   every user.
-- Plan: milestone M009, issues I0051-I0058, one phase each.
+- Plan: milestone M010, issues I0060-I0067, one phase each.

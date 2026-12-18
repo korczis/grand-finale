@@ -1,24 +1,22 @@
 id: I0060
 milestone: M010
-title: "Graph projection and layout service: worker, stale-result guard, deterministic SVG"
-slug: graph-projection-layout
-priority: p0
+title: "Ghost Mesh protocol ADR and threat model"
+slug: ghost-mesh-protocol
+priority: p1
 profile: implementation
 parallel_safe: false
-objective: "A typed projection (plan and trace to nodes, ports and labelled edges), an ELK worker adapter that discards stale results, layout modes, and a deterministic SVG export used by README, wiki and no-JavaScript readers."
-why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M2."
+objective: "Turn ADR 0011 from proposed to accepted with a formal threat model: identities, anonymity bounds, observation completeness, consensus, release, and the trust each party holds."
+why: "The owner's Ghost Mesh proposal of 2026-12-18 (knowledge ghost-mesh-proposal-2026-12-18, ADR 0011), phase 1 of 8."
 scope:
-  - "site/"
-  - "scripts/"
-  - "xtask/"
-depends_on: [I0059]
+  - ".ai/repo/adrs/"
+  - "formal/"
+depends_on: []
 acceptance_criteria:
-  - "The projection adds no transition and keeps every semantic id (property tests)"
-  - "SVG export is byte-stable and drift-checked"
+  - "ADR 0011 accepted with no hidden trust in a single operator"
+  - "The Lean model states the distributed properties to prove (checkpoint agreement, no release without a certificate)"
 validation:
-  - "node scripts/site-build.mjs"
-  - "npm run test:e2e"
+  - "cargo test --workspace"
 evidence_required:
-  - "the served commit and a real-browser check on production"
+  - "the merged PR, its CI run and the test report named in the criteria"
 created_at: 2026-12-18
 updated_at: 2026-12-18

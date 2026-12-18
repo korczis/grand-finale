@@ -1,0 +1,26 @@
+id: M011
+title: "Visual Graph Engine: the plan, its trace and the architecture as derived, laid-out, interactive graphs"
+slug: m010
+order: 100
+priority: p0
+problem: "The owner's mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012): the plan is a graph but the site shows static pictures and a field editor; traces are not shown on the graph; architecture diagrams are drawn, not derived."
+outcome: "One Svelte Flow island laid out by ELK renders every plan, trace and architecture scene from its authoritative source: a visual editor validated by gf-wasm, a simulation player synchronised with the engine's trace and digest, and static SVG projections for README, wiki and no-JavaScript readers, all drift-checked."
+scope:
+  - "site/"
+  - "scripts/"
+  - "xtask/"
+  - "crates/gf-wasm/"
+  - "tests/e2e/"
+acceptance_criteria:
+  - "The vertical slice works on production: plan JSON, projection, ELK layout, Svelte Flow, gf-wasm simulation, highlighted trace"
+  - "Moving a node keeps the plan digest; a semantic edit re-validates in gf-wasm"
+  - "Every graph on the site, README and wiki comes from one registry and a drift check refuses a stale one"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/ and real-browser screenshots of the graph at phone and desktop width"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18

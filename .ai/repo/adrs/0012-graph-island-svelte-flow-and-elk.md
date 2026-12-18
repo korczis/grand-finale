@@ -46,4 +46,4 @@ graph and architecture scenes, all derived from authoritative data, with automat
 - The site build gains a compile step; its output is covered by the same Playwright coverage gate.
 - Every graph declares its layout modes and source in a registry; static SVG for README, wiki and
   no-JavaScript readers is produced from the same projection and checked for drift.
-- Plan: milestone M010, issues I0059-I0065.
+- Plan: milestone M011, issues I0068-I0074.

@@ -1,22 +1,22 @@
 id: I0063
 milestone: M010
-title: "Simulation player on the graph: stepper, timeline, both-way focus"
-slug: graph-player
-priority: p0
+title: "Witness mesh: receipts, checkpoints and coordinator certificates (evidence v2)"
+slug: witness-mesh
+priority: p1
 profile: implementation
 parallel_safe: false
-objective: "Play, pause, step, speed and a timeline synchronised with the graph in both directions over every fixture scenario; simulated releases labelled SIMULATED; trace and digest exactly the engine's."
-why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M5."
+objective: "gf-witness and grand-finale.evidence/v2: content-addressed events, witness receipts, a deterministic Merkle checkpoint and a BFT certificate (for example 5 of 7) with locks, view change and partition handling."
+why: "The owner's Ghost Mesh proposal of 2026-12-18 (knowledge ghost-mesh-proposal-2026-12-18, ADR 0011), phase 4 of 8."
 scope:
-  - "site/"
-depends_on: [I0060, I0061]
+  - "crates/"
+  - "formal/"
+depends_on: [I0062]
 acceptance_criteria:
-  - "Every fixture scenario plays on the graph and its digest matches the CLI"
-  - "Forged and replayed responses are never shown accepted; unknown never shows as release"
+  - "Adversarial tests of partition and conflicting evidence show unknown, never release"
+  - "evidence v1 and the simulator keep working"
 validation:
-  - "node scripts/site-build.mjs"
-  - "npm run test:e2e"
+  - "cargo test --workspace"
 evidence_required:
-  - "the served commit and a real-browser check on production"
+  - "the merged PR, its CI run and the test report named in the criteria"
 created_at: 2026-12-18
 updated_at: 2026-12-18
