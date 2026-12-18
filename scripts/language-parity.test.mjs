@@ -63,7 +63,7 @@ for (const [name, change, want] of [
 }
 
 test('code, raw data, scripts and text marked with the other language are no interface', () => {
-  const quiet = '<code>Play</code><pre>Sources</pre><details data-engineers><p>Play</p></details><span lang="en">Play</span><script>Play</script><!-- Play -->';
+  const quiet = '<table><tr><td><code>Play</code></td></tr></table><code>Play</code><pre>Sources</pre><details data-engineers><p>Play</p></details><span lang="en">Play</span><script>Play</script><!-- Play -->';
   assert.deepEqual(leaks(`<main>${quiet}</main>`, 'cs', foreign(TABLES, 'cs')), []);
   assert.deepEqual(leaks('<main><b lang="cs">Play</b></main>', 'cs', foreign(TABLES, 'cs')), ['"Play" (play)']);
 });

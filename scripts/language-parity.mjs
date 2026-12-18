@@ -36,8 +36,9 @@ const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'",
 const decode = (s) => s.replace(/&(amp|lt|gt|quot|nbsp|#39|#x27|#x2F);/g, (_, e) => ENTITIES[e]);
 const tidy = (s) => s.replace(/\s+/g, ' ').trim();
 
-// <main> as a flat list: { tag, attrs, text, silent } in document order; `text` is the element's own
-// and nested text, `silent` whether it stands in code, raw data or another language.
+// <main> as a flat list: { tag, attrs, own, text, said, silent } in document order; `text` is the
+// element's own and nested text, `silent` whether it stands in code, raw data or another language,
+// and `said` the text without its silent parts.
 export function elements(html, lang) {
   const out = [];
   const open = [];
@@ -50,13 +51,17 @@ export function elements(html, lang) {
       const attrs = Object.fromEntries([...m[4].matchAll(/([^\s=>"']+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+)))?/g)].map((a) => [a[1], decode(a[2] ?? a[3] ?? a[4] ?? '')]));
       const silent = (open.at(-1)?.silent ?? false) || ['code', 'pre', 'kbd'].includes(tag)
         || 'data-engineers' in attrs || (attrs.lang && attrs.lang !== lang);
-      const e = { tag, attrs, own: '', text: '', silent: Boolean(silent) };
+      const e = { tag, attrs, own: '', text: '', said: '', silent: Boolean(silent) };
       out.push(e);
       if (!VOID.has(tag)) open.push(e);
     } else if (!m[0].startsWith('<')) {
       const text = decode(m[0]);
       if (open.length) open.at(-1).own += ` ${text} `;
-      for (const e of open) e.text += text;
+      const silent = open.at(-1)?.silent;
+      for (const e of open) {
+        e.text += text;
+        if (!silent) e.said += text;
+      }
     }
   }
   return out;
@@ -115,7 +120,7 @@ export function leaks(html, lang, words) {
   for (const e of elements(html, lang)) {
     if (e.silent) continue;
     test(e.own);
-    test(e.text);
+    test(e.said);
     for (const a of SPOKEN) if (e.attrs[a]) test(e.attrs[a]);
   }
   return [...out];
