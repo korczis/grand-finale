@@ -62,3 +62,19 @@ engine; all four were accepted and repaired with I0184.
 | S2 | low to medium | With one of three channels unhealthy silence still counted (`min_healthy_channels` is 2) | "at least two of the three ways" |
 | S3 | medium | The sentence on a real incident named no source in the repository | the incident is no longer cited; the sentence argues from the plan alone |
 | S4 | low | The 7 days to answer and the friends' 3 days were missing | both are in the steps |
+
+# Review of adding and removing steps (I0191, commit efe0848)
+
+Reviewer: the session that owns `/jak-to-funguje/`, driving the built page in Chromium at 1280x900
+and 390x844. It found nothing unsafe. Six findings were accepted and repaired with I0197; one
+question is open.
+
+| Finding | Severity | Evidence | Answer | Proof |
+|---|---|---|---|---|
+| R1 | medium | A double click on "Remove step" took two steps, the second unseen | accepted: the second click of a double click does nothing | editor.spec "a step that others rely on" |
+| R2 | medium | A removed step that a window or a quorum names could not be replaced, and the text spoke of a wrong kind | accepted: the two references are fields, a missing step has a code and words of its own | the same test; gf-engine `a_reference_to_a_step_that_a_route_does_not_pass_is_reported` |
+| R3 | medium | With the friends asked by a copy, the plan was valid and could never hand anything over, without a word | accepted: the validator warns `reference_not_passed` | the same two tests |
+| R4 | low | A step and its copy looked the same in the drawing | accepted: steps that read the same carry their ids | editor.spec "told apart in the drawing" |
+| R5 | low | The focus moved to the copy only once the engine had answered | accepted: it moves at once | editor.spec "steps are added and removed" checks where it lands, not the delay |
+| R6 | low | After the last undo the focus was lost with the disabled button | accepted: it moves to redo, and the other way round | editor.spec "a step that others rely on" |
+| R7 | open | A second quorum behind `quorum.unmet` is accepted with a lower threshold: "2 of 3, otherwise 1 of 3" passes without a finding | deferred: whether a weaker second vote deserves a warning or a refusal is a rule of the safety lane, not of the editor | none yet |

@@ -82,6 +82,22 @@ fn issue(code: &str, path: impl Into<String>, message: impl Into<String>) -> Iss
     }
 }
 
+/// Whether a route leads from `start` to `goal` that does not pass `skipped`.
+fn reaches_without(plan: &Plan, start: &str, goal: &str, skipped: &str) -> bool {
+    let mut seen = BTreeSet::from([skipped]);
+    let mut open = vec![start];
+    while let Some(id) = open.pop() {
+        if !seen.insert(id) {
+            continue;
+        }
+        if id == goal {
+            return true;
+        }
+        open.extend(plan.edges.iter().filter(|e| e.from == id).map(|e| &*e.to));
+    }
+    false
+}
+
 pub fn valid_id(s: &str) -> bool {
     let b = s.as_bytes();
     !b.is_empty()
@@ -437,10 +453,15 @@ pub fn validate(plan: &Plan) -> Report {
                             ));
                         }
                     }
-                    _ => errors.push(issue(
+                    Some(_) => errors.push(issue(
                         "bad_reference",
                         p("challenge"),
                         format!("'{challenge}' is not a challenge node"),
+                    )),
+                    None => errors.push(issue(
+                        "missing_reference",
+                        p("challenge"),
+                        format!("there is no node '{challenge}'"),
                     )),
                 }
                 if *required_confirmations == 0 || *required_confirmations as usize > most {
@@ -532,10 +553,15 @@ pub fn validate(plan: &Plan) -> Report {
                             ));
                         }
                     }
-                    _ => errors.push(issue(
+                    Some(_) => errors.push(issue(
                         "bad_reference",
                         p("attestation"),
                         format!("'{attestation}' is not an attestation node"),
+                    )),
+                    None => errors.push(issue(
+                        "missing_reference",
+                        p("attestation"),
+                        format!("there is no node '{attestation}'"),
                     )),
                 }
                 if let Some(c) = raise {
@@ -811,6 +837,22 @@ pub fn validate(plan: &Plan) -> Report {
                 for (f, count) in &here {
                     *entry.entry(f | add).or_default() += count;
                 }
+            }
+        }
+        // A window waits for its challenge and a quorum counts its attestation. On a route that
+        // does not pass the step they name, there is nothing to wait for or to count.
+        for (i, n) in plan.nodes.iter().enumerate() {
+            let (field, named) = match &n.spec {
+                NodeSpec::Window { challenge, .. } => ("challenge", challenge),
+                NodeSpec::Quorum { attestation, .. } => ("attestation", attestation),
+                _ => continue,
+            };
+            if plan.node(named).is_some() && reaches_without(plan, start, &n.id, named) {
+                warnings.push(issue(
+                    "reference_not_passed",
+                    format!("nodes[{i}].spec.{field}"),
+                    format!("a route leads here without passing '{named}'"),
+                ));
             }
         }
         for n in &plan.nodes {

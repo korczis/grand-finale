@@ -235,6 +235,12 @@
       } },
     ];
     s.push({ selector: 'edge.now', style: { width: 4, 'line-color': brand, 'target-arrow-color': brand, opacity: 1, 'z-index': 9 } });
+    for (const [found, v] of [['warn', '--color-fg-warning'], ['bad', '--color-fg-danger']]) {
+      const c = token(v, '#b91c1c');
+      s.push({ selector: `node.node.${found}`, style: { 'border-width': 5, 'border-style': 'double', 'border-color': c } });
+      s.push({ selector: `node.port.${found}`, style: { width: 11, height: 11, shape: 'diamond', 'background-color': c, color: c, opacity: 1 } });
+      s.push({ selector: `edge.${found}`, style: { width: 3, 'line-color': c, 'target-arrow-color': c, opacity: 1 } });
+    }
     for (const [kind, v] of Object.entries(KIND_ACCENT)) {
       const c = token(v, brand);
       s.push({ selector: `node.kind-${kind}`, style: { 'background-gradient-stop-colors': [c, c, card, card] } });
@@ -263,6 +269,8 @@
       now: '',
       via: '',
       traced: null,
+      // What the validator says about the plan drawn: each finding with its step and outcome.
+      found: [],
       home: 1,
       from: null,
       pinch: null,
@@ -285,7 +293,10 @@
         });
         // A trace or a step may arrive before the drawing exists; it is kept and applied after.
         window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
-        if (live) window.addEventListener('gf:graph', (ev) => this.show(ev.detail));
+        if (live) {
+          window.addEventListener('gf:graph', (ev) => this.show(ev.detail));
+          window.addEventListener('gf:found', (ev) => this.flag(ev.detail));
+        }
         new MutationObserver(() => this.cy && this.cy.style(style()))
           .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
       },
@@ -383,6 +394,7 @@
         if (sel) this.cy.$id(sel).select();
         if (this.traced) this.trace(this.traced);
         if (this.now) this.mark(this.now, this.via);
+        this.flag(this.found);
         this.fig.dataset.dir = dir;
         this.fig.dataset.scale = this.cy.zoom().toFixed(2);
       },
@@ -562,6 +574,22 @@
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const at = this.cy.pan();
         this.cy.animate({ pan: { x: at.x + dx, y: at.y + dy } }, { duration: reduce ? 0 : 300 });
+      },
+      /** Mark what the validator found where it is: the step, and the outcome and connection it
+       * names. The marks have a shape of their own, and the words are in the inspector and in the
+       * text version. */
+      flag(found) {
+        this.found = found;
+        if (!this.cy) return;
+        this.cy.elements().removeClass('bad warn');
+        for (const { node, outcome, kind } of found) {
+          this.cy.$id(node).addClass(kind);
+          if (outcome) this.cy.elements().filter((x) => [x.id(), x.data('edge')].includes(`${node}:${outcome}`)).addClass(kind);
+        }
+      },
+      /** The findings about one step. */
+      about(id) {
+        return this.found.filter((f) => f.node === id);
       },
       /** Mark the path an engine trace took; everything it did not touch is dimmed. No trace
        * takes the marks back. */

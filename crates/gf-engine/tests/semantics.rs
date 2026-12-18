@@ -6,7 +6,7 @@ use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Stor
 use gf_engine::eval::{evaluate, evaluate_with, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
 use gf_model::time::{parse_instant, parse_span, DAY, HOUR};
-use gf_model::validate::{parse_and_validate, validate, AuthState};
+use gf_model::validate::{parse_and_validate, validate, AuthState, Issue};
 use gf_model::*;
 use proptest::prelude::*;
 use std::path::PathBuf;
@@ -264,6 +264,71 @@ fn confirmations_never_exceed_the_channels_that_can_carry_them() {
         if let Some(e) = found {
             assert_eq!(e.message, format!("1..={channels}"));
         }
+    }
+}
+
+/// A quorum counts the attestation it names and a window waits for the challenge it names. A plan
+/// in which a route passes another step instead is valid and can never hand anything over, so the
+/// validator warns; a step that is gone is told apart from a step of the wrong kind.
+#[test]
+fn a_reference_to_a_step_that_a_route_does_not_pass_is_reported() {
+    for s in all_scenarios() {
+        let r = validate(&plan(&s.plan));
+        let skipped = |w: &&Issue| w.code == "reference_not_passed";
+        assert_eq!(r.warnings.iter().find(skipped), None, "{}", s.plan);
+    }
+    for (from, to, named, at) in [
+        ("schedule", "window", "challenge", "spec.challenge"),
+        ("policy", "quorum", "friends", "spec.attestation"),
+    ] {
+        // The same step under another name, with every connection to it moved there.
+        let mut p = plan("journalist");
+        let mut copy = p.node(named).unwrap().clone();
+        copy.id = format!("{named}-2");
+        p.nodes.push(copy);
+        for e in p.edges.clone().iter().filter(|e| e.from == named) {
+            p.edges.push(Edge {
+                from: format!("{named}-2"),
+                ..e.clone()
+            });
+        }
+        for e in p
+            .edges
+            .iter_mut()
+            .filter(|e| e.from == from && e.to == named)
+        {
+            e.to = format!("{named}-2");
+        }
+        let r = validate(&p);
+        assert!(r.errors.is_empty(), "{:?}", r.errors);
+        let w = r.warnings.iter().find(|w| w.code == "reference_not_passed");
+        let w = w.unwrap_or_else(|| panic!("{named}: {:?}", r.warnings));
+        assert!(w.path.ends_with(at), "{}", w.path);
+        assert!(w.message.contains(&format!("'{named}'")), "{}", w.message);
+
+        let rename = |to: &str| {
+            let mut p = plan("journalist");
+            for n in &mut p.nodes {
+                match &mut n.spec {
+                    NodeSpec::Window { challenge: r, .. } if at == "spec.challenge" => {
+                        *r = to.into()
+                    }
+                    NodeSpec::Quorum { attestation: r, .. } if at == "spec.attestation" => {
+                        *r = to.into()
+                    }
+                    _ => {}
+                }
+            }
+            let errors = validate(&p).errors;
+            errors
+                .into_iter()
+                .find(|e| e.path.ends_with(at))
+                .map(|e| e.code)
+        };
+        assert_eq!(rename("nobody").as_deref(), Some("missing_reference"));
+        assert_eq!(rename("release").as_deref(), Some("bad_reference"));
+        assert_eq!(rename(named), None);
+        assert!(p.node(to).is_some());
     }
 }
 

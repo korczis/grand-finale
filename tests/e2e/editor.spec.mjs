@@ -531,6 +531,94 @@ test('steps are added and removed, the validator judges each and undo brings the
   expect(page.consoleErrors).toEqual([]);
 });
 
+// What the validator finds is marked in the drawing where it is, and said in the inspector and in
+// the text version; when it is repaired, the marks go.
+test('findings are marked in the drawing at the step, the outcome and the connection', async ({ page }) => {
+  await openGraph(page);
+  const marked = (kind) => canvas(page, `cy.elements('.${kind}').map((x) => x.data('edge') || x.id()).sort()`);
+  const figure = page.locator('[data-editor=graph] figure');
+  const said = figure.locator('[data-graph-live] [data-found]');
+  expect(await marked('bad')).toEqual([]);
+  expect(await marked('warn')).toEqual([]);
+
+  // Silence straight to the effect is refused at the effect.
+  await page.locator('[data-wires=window] summary').click();
+  const elapsed = page.locator('[data-field="window.on:elapsed"]');
+  const before = await elapsed.inputValue();
+  await elapsed.selectOption('release');
+  await expect.poll(() => marked('bad')).toEqual(['release']);
+  await figure.locator('[data-graph-text] summary').click();
+  await expect(said.filter({ hasText: 'Fix: A route to the effect skips one of the safeguards' })).toHaveCount(1);
+  await figure.locator('[data-graph-live]').getByRole('button', { name: /^A pre-approved effect/ }).click();
+  await expect(figure.locator('[data-graph-inspector] [data-found=bad]')).toContainText('A route to the effect skips one of the safeguards');
+
+  // An outcome that leads nowhere is marked at its port, a leftover connection on its line.
+  await elapsed.selectOption('');
+  await expect.poll(() => marked('bad')).toEqual(['window', 'window:elapsed']);
+  await elapsed.selectOption(before);
+  await expect.poll(() => marked('bad')).toEqual([]);
+  await expect(said).toHaveCount(0);
+
+  // A warning has a mark of its own; a plan the engine cannot read is marked in the last drawing.
+  await page.locator('[data-node-fields=window] [data-step-copy]').click();
+  await expect.poll(() => marked('warn')).toEqual(['window-2']);
+  await put(page, 'quorum.threshold', '1.5');
+  await expect.poll(() => marked('bad')).toEqual(['quorum']);
+  await page.locator('[data-editor=reset]').click();
+  await expect.poll(() => marked('bad')).toEqual([]);
+  await expect.poll(() => marked('warn')).toEqual([]);
+  expect(page.consoleErrors).toEqual([]);
+});
+
+// What an independent review of adding and removing steps found (2026-12-18): a double click took
+// two steps, a step that others name could not be replaced, and a plan that could never hand
+// anything over had no word about it.
+test('a step that others rely on can be replaced, and one click takes one step', async ({ page }) => {
+  await openGraph(page);
+  const steps = page.locator('[data-node-fields]');
+  const undo = page.locator('[data-editor=undo]');
+  const redo = page.locator('[data-editor=redo]');
+  const count = await steps.count();
+  await page.locator('[data-node-fields=release] [data-step-remove]').dblclick();
+  await expect(page.locator('[data-node-fields=release]')).toHaveCount(0);
+  await expect(steps).toHaveCount(count - 1);
+  await expect(undo).toBeFocused();
+  await undo.click();
+  await expect(steps).toHaveCount(count);
+  await expect(undo).toBeDisabled();
+  await expect(redo, 'the focus is not lost with the last change').toBeFocused();
+
+  // The friends are asked by a copy; the quorum still counts the first request.
+  await page.locator('[data-node-fields=friends] [data-step-copy]').click();
+  await page.locator('[data-wires=policy] summary').click();
+  await page.locator('[data-field="policy.on:escalate"]').selectOption('friends-2');
+  const skipped = page.locator('[data-editor=warnings] [data-issue=reference_not_passed]');
+  await expect(skipped).toContainText('without passing the step “friends”');
+  const counts = page.locator('[data-field="quorum.attestation"]');
+  await skipped.locator('[data-issue-go]').click();
+  await expect(counts).toBeFocused();
+
+  // The first request goes: the quorum says what is missing and takes the other one.
+  await page.locator('[data-node-fields=friends] [data-step-remove]').click();
+  await expect(page.locator('[data-issue=missing_reference]')).toContainText('the step “friends”, which the plan does not have');
+  await expect(counts).toHaveAttribute('aria-invalid', 'true');
+  await expect(counts.locator('option:checked')).toHaveText('friends: no longer in the plan');
+  await counts.selectOption('friends-2');
+  await expect(page.locator('[data-editor=issues]')).toBeHidden();
+  await expect(skipped).toHaveCount(0);
+  await expect(counts.locator('option')).toHaveCount(1);
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('a step and its copy are told apart in the drawing', async ({ page }) => {
+  await openGraph(page);
+  await page.locator('[data-node-fields=window] [data-step-copy]').click();
+  await expect.poll(() => canvas(page, "cy.nodes('.kind-window').map((n) => n.data('sub')).sort()"))
+    .toEqual(['7 days to answer (window)', '7 days to answer (window-2)']);
+  await page.locator('[data-node-fields="window-2"] [data-step-remove]').click();
+  await expect.poll(() => canvas(page, "cy.nodes('.kind-window').map((n) => n.data('sub'))")).toEqual(['7 days to answer']);
+});
+
 // What is wrong must be readable where it is said: every word and link of the findings reaches
 // 4.5:1 on its coloured box, in both themes.
 for (const theme of ['light', 'dark']) {

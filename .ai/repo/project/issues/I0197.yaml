@@ -1,0 +1,25 @@
+id: I0197
+milestone: M011
+title: "The editor's graph marks what the validator finds where it is"
+slug: editor-findings-on-graph
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Each finding of the validator is marked in the drawing at the step, the outcome and the connection it is about, with a shape of its own beside its colour, and said in words in the inspector and in the text version of the graph. A repaired plan has no marks."
+why: "I0071 asks for every error to be placed on the graph. The editor lists the findings and leads to a field, but the drawing above the fields looked the same for a refused plan as for a valid one."
+scope:
+  - "registry/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: [I0191]
+acceptance_criteria:
+  - "A bypassed safeguard is marked at the effect, an outcome that leads nowhere at its port"
+  - "The marks differ from the rest by shape, not only by colour, and their words are in the text version"
+  - "A plan the engine cannot read is marked in the last drawing at the field just edited"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
