@@ -20,7 +20,10 @@
   <div class="relative" :class="full && 'min-h-0 flex-1'">
     <div x-ref="canvas" tabindex="0" role="application" aria-roledescription="{{ trans(key='graph_role', lang=lang) }}" aria-label="{{ g_label }}" @keydown="key($event)" @wheel="wheel($event)" @touchstart="touch($event)" @touchmove="touch($event)" @touchend="touch($event)" @pointerdown="drag($event)" @pointermove="drag($event)" @pointerup="drag($event)" @pointercancel="drag($event)" class="h-72 w-full cursor-grab touch-pan-y overflow-hidden rounded-base border border-default bg-neutral-primary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium" :class="full && 'h-full! touch-none'" data-graph-canvas></div>
     <p x-cloak x-show="state === 'loading'" class="absolute inset-0 flex items-center justify-center text-base text-body">{{ trans(key="graph_loading", lang=lang) }}</p>
-    <p x-cloak x-show="state === 'error'" class="absolute inset-0 flex items-center justify-center p-4 text-center text-base text-fg-danger-strong" data-graph-error>{{ trans(key="graph_error", lang=lang) }}: <span x-text="error"></span></p>
+    <div x-cloak x-show="state === 'error'" class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center text-base text-fg-danger-strong" data-graph-error>
+      <p class="max-w-full break-words">{{ trans(key="graph_error", lang=lang) }}: <span x-text="error"></span></p>
+      <button type="button" @click="retry()" class="inline-flex min-h-11 items-center rounded-base border border-default-medium bg-neutral-primary px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-graph-retry>{{ trans(key="graph_retry", lang=lang) }}</button>
+    </div>
     {%- if g_live is defined and g_live %}
     <svg x-cloak x-show="aim" class="pointer-events-none absolute inset-0 size-full text-fg-brand" aria-hidden="true" data-graph-line><line :x1="aim?.x1 ?? 0" :y1="aim?.y1 ?? 0" :x2="aim?.x2 ?? 0" :y2="aim?.y2 ?? 0" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/></svg>
     {%- endif %}

@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 34
+count = 35
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -65,7 +65,7 @@ offset = "+10d12h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -119,7 +119,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
@@ -178,7 +178,7 @@ offset = "+24d12h"
 [extra.cases.story]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.cases.use_case]
@@ -208,6 +208,11 @@ title = "Grand Finale: if you stop checking in, what should happen?"
 [[extra.groups]]
 at = "en/for/"
 title = "Who it is for"
+
+[[extra.groups.items]]
+description = "Riding alone and not writing on the way? If you do not check in on time, the plan prepares a simulated notice for people you chose. It never guesses the cause."
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.groups.items]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
@@ -263,12 +268,12 @@ at = "en/simulate/"
 title = "Simulation"
 
 [[extra.groups.items]]
-description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A late reply stops the cycle: 9 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
 
 [[extra.groups.items]]
-description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/planned-absence/"
 title = "Simulation: A planned absence: a stand-down ahead is not enough"
 

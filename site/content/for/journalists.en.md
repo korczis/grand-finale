@@ -3,7 +3,7 @@
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 template = "gf/audience.html"
 title = "A journalist in the field: a gateway outage is not silence"
-weight = 4
+weight = 5
 
 [extra]
 alt = "pro-koho/novinari/"
@@ -546,11 +546,11 @@ path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.related_audiences]]
-description = "Shares: Unknown is not silence · Regular check-ins"
-id = "living-alone"
-image = "gen/audience-steady.svg"
-path = "en/for/living-alone/"
-title = "Living alone: answer now and then, and keep your peace"
+description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

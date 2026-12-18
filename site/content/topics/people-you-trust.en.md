@@ -61,7 +61,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "Someone you trust gets in touch"
 
 [extra.cases.use_case]
@@ -184,7 +184,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
@@ -323,7 +323,7 @@ at = "en/simulate/"
 title = "Simulation"
 
 [[extra.groups.items]]
-description = "Someone you trust gets in touch: 7 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "Someone you trust gets in touch: 7 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Simulation: Someone you trust gets in touch"
 
@@ -333,12 +333,12 @@ path = "en/simulate/digital-archive-handover/"
 title = "Simulation: Passing a digital archive to a designated recipient"
 
 [[extra.groups.items]]
-description = "A friend's confirmation closes the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A friend's confirmation closes the cycle: 9 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/friend-confirmation/"
 title = "Simulation: A friend's confirmation closes the cycle"
 
 [[extra.groups.items]]
-description = "A confidential bundle and a stand-down in the hold: 17 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A confidential bundle and a stand-down in the hold: 17 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/confidential-bundle-release/"
 title = "Simulation: A confidential bundle and a stand-down in the hold"
 
@@ -353,7 +353,7 @@ path = "en/simulate/no-node-agreement/"
 title = "Simulation: Missing node agreement leads to a pause"
 
 [[extra.groups.items]]
-description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A late reply stops the cycle: 9 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
 
@@ -368,7 +368,7 @@ path = "en/simulate/project-handover-to-successor/"
 title = "Simulation: Handing a project to a named successor"
 
 [[extra.groups.items]]
-description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/planned-absence/"
 title = "Simulation: A planned absence: a stand-down ahead is not enough"
 

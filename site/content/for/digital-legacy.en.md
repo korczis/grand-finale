@@ -3,7 +3,7 @@
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
 template = "gf/audience.html"
 title = "A digital legacy you stay in control of"
-weight = 2
+weight = 3
 
 [extra]
 alt = "pro-koho/digitalni-pozustalost/"

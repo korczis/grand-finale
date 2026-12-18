@@ -1,0 +1,31 @@
+id: I0216
+title: "A run whose cycle closed says how it closed, not that nothing has happened"
+slug: a-closed-cycle-says-so
+milestone: M005
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The engine names how a run ended (confirmed, cancelled, missed, scheduled, awaiting, paused, effected, notified), and the story pages, the scenario pages, the cards, the pictures, the editor and the command line's JSON all take that word."
+why: "Found on 2026-12-18 while walking the first person's path on production (26a9529c): her sister had reached her and the cycle had closed, and the page and the editor said 'Waiting. Nothing has happened yet.' Every run whose cycle closed said the same, because the words followed the state of the plan, which then waits for its next cycle."
+scope:
+  - "crates/gf-engine/"
+  - "xtask/src/site.rs"
+  - "registry/site.toml"
+  - "site/"
+  - "docs/wiki/One-Plan-in-Browser-and-CLI.md"
+  - "tests/e2e/"
+depends_on: [I0201]
+acceptance_criteria:
+  - "No page names the ending of a run whose last cycle closed as waiting, or says that nothing has happened; the last step of the player may say that the plan waits for its next cycle"
+  - "Before the first cycle the run is scheduled, and no page asks the reader to answer a challenge that has not come"
+  - "The page built ahead, the editor and the browser's engine use the same word for the same run"
+  - "Every ending has its title, its line and who can act in both languages; a missing one fails cargo test -p xtask"
+  - "No plan digest and no trace digest changes"
+validation:
+  - "cargo test -p gf-engine -p xtask"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

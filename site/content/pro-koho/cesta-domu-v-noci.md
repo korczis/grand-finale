@@ -3,7 +3,7 @@
 description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou soukromé upozornění, že kontakt chybí, a nic dalšího."
 template = "gf/audience.html"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
-weight = 14
+weight = 15
 
 [extra]
 alt = "en/for/walking-home-at-night/"
@@ -180,6 +180,13 @@ title = "Večerní cesta domů: jedno upozornění a nic víc"
 view = "timeline"
 
 [[extra.related_audiences]]
+description = "Sdílí: Neznámý stav není mlčení · Shoda serverů na stejném stavu · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.related_audiences]]
 description = "Sdílí: Shoda serverů na stejném stavu · Neznámý stav není mlčení · Simulátor s virtuálním časem"
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
@@ -192,13 +199,6 @@ id = "living-alone"
 image = "gen/audience-steady.svg"
 path = "pro-koho/ziju-sam/"
 title = "Žiješ sám: občas odpovíš a máš svůj klid"
-
-[[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy"
-id = "away-for-a-while"
-image = "gen/audience-away.svg"
-path = "pro-koho/na-cas-mimo-kontakt/"
-title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

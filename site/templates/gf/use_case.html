@@ -75,7 +75,6 @@
 <section id="view-audit" data-view="audit" x-show="view === 'audit'" x-cloak :role="'tabpanel'" aria-labelledby="view-audit-h" class="mt-6">
   <h2 id="view-audit-h" class="text-2xl font-bold text-heading">{{ trans(key="view_audit", lang=lang) }}</h2>
   <p class="mt-3 max-w-3xl text-base text-body">{{ trans(key="view_audit_lead", lang=lang) }}</p>
-  {%- if ex.record is defined %}<p class="mt-2 max-w-3xl text-base text-body" data-record-note>{{ trans(key="view_audit_order", lang=lang) }}</p>{% endif %}
   <div class="mt-4">{% set r_ids = true %}{% include "gf/parts/record_table.html" %}</div>
 </section>
 

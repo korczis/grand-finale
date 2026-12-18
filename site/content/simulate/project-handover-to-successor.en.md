@@ -3,7 +3,7 @@
 description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Handing a project to a named successor"
-weight = 13
+weight = 14
 
 [extra]
 alt = "simulace/predani-projektu-nastupci/"
@@ -425,7 +425,7 @@ title = "A safe path to an effect"
 [extra.next]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.own]
@@ -440,7 +440,7 @@ offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+1
 [extra.prev]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.rules]]

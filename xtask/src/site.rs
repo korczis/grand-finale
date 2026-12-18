@@ -31,6 +31,8 @@ mod nav;
 mod rule_examples;
 #[path = "runs.rs"]
 mod runs;
+#[path = "sessions.rs"]
+mod sessions;
 #[path = "stories.rs"]
 mod stories;
 #[path = "templates.rs"]
@@ -43,9 +45,8 @@ use crate::svg;
 use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
 use gf_engine::sim::{parse_scenario, run as run_scenario};
-use gf_model::plan::EffectClass;
 use gf_model::time::{format_span, parse_instant, parse_span, DAY, HOUR};
-use gf_model::{NodeSpec, Plan, NODE_KINDS};
+use gf_model::{Plan, NODE_KINDS};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
@@ -666,6 +667,8 @@ struct Registry {
     tools: api::ToolsFile,
     /// One plan template per fixture plan (`registry/templates.toml`), steps keyed by node id.
     pub templates: Vec<templates::Template>,
+    /// The safety sessions a page shows minute by minute, replayed (`registry/sessions.toml`).
+    sessions: Vec<sessions::Session>,
 }
 
 fn load<T: for<'de> Deserialize<'de>>(root: &Path, file: &str) -> Result<T, String> {
@@ -696,6 +699,7 @@ impl Registry {
             nav: nav::load(root)?,
             exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
+            sessions: sessions::load(root)?,
             tools: api::load(root)?,
         })
     }
@@ -1076,19 +1080,18 @@ pub struct Sim {
     pub plan_json: Value,
     pub scenario_json: Value,
     pub trace: Trace,
-    /// The engine's own order and times: the step each entry became (`runs::settle`).
-    pub record: Vec<(usize, String)>,
     pub opened: i64,
+}
+
+/// How a run ended, in the engine's one word: what every page, card and picture says about it.
+fn ended(sim: &Sim) -> String {
+    gf_engine::sim::ending(&sim.plan, &sim.trace)
 }
 
 /// The word key for how a run ended: an effect that only told people something (a safety notice)
 /// is `notified`, because nothing was handed over; every other state keeps its name.
 fn worded<'a>(sim: &Sim, state: &'a str) -> &'a str {
-    let told = sim.plan.nodes.iter().all(|n| match &n.spec {
-        NodeSpec::Action { effect, .. } => effect.class() == EffectClass::SafetyNotice,
-        _ => true,
-    });
-    if state == "effected" && told {
+    if state == "effected" && gf_engine::sim::only_warns(&sim.plan) {
         "notified"
     } else {
         state
@@ -1123,11 +1126,10 @@ fn simulate(root: &Path, scenario: &str) -> Result<Sim, String> {
     let plan_text =
         std::fs::read_to_string(root.join(&plan_file)).map_err(|e| format!("{plan_file}: {e}"))?;
     let plan: Plan = serde_json::from_str(&plan_text).map_err(|e| format!("{plan_file}: {e}"))?;
-    let mut r = run_scenario(&plan, &s);
+    let r = run_scenario(&plan, &s);
     if !r.failures.is_empty() {
         return Err(format!("{file}: expectation failed: {:?}", r.failures));
     }
-    let record = runs::settle(&mut r.trace.events);
     let opened = r
         .trace
         .cycles
@@ -1140,7 +1142,6 @@ fn simulate(root: &Path, scenario: &str) -> Result<Sim, String> {
         scenario_json: serde_json::from_str(&text).map_err(|e| e.to_string())?,
         plan,
         trace: r.trace,
-        record,
         opened,
     })
 }
@@ -1241,7 +1242,7 @@ impl Ctx<'_> {
         let sim = &self.sims[&u.scenario];
         let state = &sim.trace.status.state;
         json!({"title": u.get(lang).title, "state": state,
-               "state_label": self.reg.ui(lang, &format!("story_{}_title", worded(sim, state))),
+               "state_label": self.reg.ui(lang, &format!("story_{}_title", ended(sim))),
                "path": route(Kind::Simulation, lang, Some(slug(lang, &u.slug_cs, &u.slug_en)))})
     }
     fn link_rule(&self, id: &str, lang: &str) -> Value {
@@ -1769,8 +1770,8 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
     json!({
         "scenario": sim.scenario,
         "state": st.state,
-        "state_label": reg.ui(lang, &format!("state_{}", st.state)),
-        "worded": worded(sim, &st.state),
+        "state_label": reg.ui(lang, &format!("state_{}", ended(sim))),
+        "worded": ended(sim),
         "reason": st.reason,
         "now": sim.trace.now,
         "trace_digest": sim.trace.trace_digest,
@@ -2198,6 +2199,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(templates::for_audience(ctx, &a.id, lang)),
             );
             extra.insert("at_risk".into(), json!(a.at_risk));
+            if let Some(session) = sessions::for_audience(ctx, &a.id, lang) {
+                extra.insert("session".into(), session);
+            }
             let st = steps(ctx, &uc.scenario, lang);
             let told = a.told(lang);
             let mut sheet = told.sheet(&st, ui);
@@ -2383,9 +2387,6 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(cases::by_moment(reg, &ctx.sims[&u.scenario], &st, lang)),
             );
             extra.insert("steps".into(), json!(st));
-            if let Some(record) = runs::record(&ctx.sims[&u.scenario], &st) {
-                extra.insert("record".into(), json!(record));
-            }
             extra.insert("sim".into(), summary.clone());
             extra.insert("sim_path".into(), json!(sim_path));
             extra.insert("views".into(), json!(SCENARIO_VIEWS));
@@ -2477,7 +2478,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(cases::by_moment(reg, &ctx.sims[&u.scenario], &st, lang)),
             );
             extra.insert("steps".into(), json!(st));
-            let summary_state = summary["state"].as_str().unwrap_or_default().to_string();
+            let ended = summary["worded"].as_str().unwrap_or_default().to_string();
             extra.insert("sim".into(), summary);
             extra.insert(
                 "rules".into(),
@@ -2502,11 +2503,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             // Its own description and card, derived from what the engine returned: the use case's
             // title, the number of steps and the outcome (unique per simulation, never the use
             // case's description again).
-            let state = summary_state.as_str();
             let description = ui("sim_page_desc")
                 .replace("{title}", &t.title)
                 .replace("{n}", &st.len().to_string())
-                .replace("{state}", &ui(&format!("state_short_{state}")));
+                .replace("{state}", &ui(&format!("state_short_{ended}")));
             pages.push(Page {
                 kind: Kind::Simulation,
                 lang: lang.into(),
@@ -4055,6 +4055,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     connectors::check(&mut ctx);
     catalog::check(&mut ctx);
     templates::check(&mut ctx)?;
+    sessions::check(&mut ctx);
     for p in nav::problems(&reg.nav, reg, &ctx.sims) {
         ctx.problem(p);
     }
@@ -4247,6 +4248,9 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         "site/static/sim/templates.json",
         &json_pretty(&templates::emitted(&ctx)),
     )?;
+    for (file, data) in sessions::emitted(&ctx) {
+        out.write(root, &file, &json_pretty(&data))?;
+    }
     for a in &reg.arch {
         for lang in LANGS {
             out.write(
@@ -4471,10 +4475,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 &t.description,
                 &who,
             )?;
-            let state = sims
-                .get(&u.scenario)
-                .map(|s| s.trace.status.state.clone())
-                .unwrap_or_default();
+            let state = sims.get(&u.scenario).map(ended).unwrap_or_default();
             write(
                 lang,
                 &format!("simulation-{}", u.id),
@@ -4619,6 +4620,36 @@ mod tests {
                 .filter(|k| ui.get(*k).is_none_or(|w| w.trim().is_empty()))
                 .collect();
             assert!(missing.is_empty(), "{lang}: {missing:?}");
+        }
+    }
+
+    #[test]
+    fn every_ending_of_a_run_has_its_words_in_both_languages() {
+        let site: SiteFile = load(&root(), "registry/site.toml").unwrap();
+        for lang in LANGS {
+            let ui = site.ui.get(lang);
+            for end in [
+                "effected",
+                "notified",
+                "confirmed",
+                "cancelled",
+                "missed",
+                "awaiting",
+                "scheduled",
+                "paused",
+                "invalid",
+            ] {
+                let story = ["title", "line", "who"].map(|part| format!("story_{end}_{part}"));
+                for key in story
+                    .into_iter()
+                    .chain([format!("state_{end}"), format!("state_short_{end}")])
+                {
+                    assert!(
+                        ui.get(&key).is_some_and(|w| !w.trim().is_empty()),
+                        "{lang}: {key}"
+                    );
+                }
+            }
         }
     }
 

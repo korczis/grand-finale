@@ -3,7 +3,7 @@
 description = "Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Recovery after a lost connection"
-weight = 6
+weight = 7
 
 [extra]
 alt = "simulace/obnova-po-ztrate-spojeni/"
@@ -30,7 +30,7 @@ title = "Silence is not proof: what if contact fails?"
 [[extra.counter]]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.counter]]
@@ -42,7 +42,7 @@ title = "Contact outage: unknown, not escalation"
 [[extra.counter]]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.counter]]
@@ -54,7 +54,7 @@ title = "Missing node agreement leads to a pause"
 [[extra.counter]]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.counter]]
@@ -72,13 +72,13 @@ title = "Activity is not confirmation"
 [[extra.counter]]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.counter]]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.crumbs]]
@@ -595,7 +595,7 @@ offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+1
 [extra.prev]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.rules]]

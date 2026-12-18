@@ -16,7 +16,8 @@
 //! - a pair of examples neither of which reaches one of the rule's own engine rules.
 
 use super::exceptions::{run_changed, Change, Policy};
-use super::{steps, Ctx, EffectClass, Event, Lang, NodeSpec, Plan, Rule, Trace};
+use super::{steps, Ctx, Event, Lang, Plan, Rule, Trace};
+use gf_model::plan::{EffectClass, NodeSpec};
 use gf_model::time::{format_span, parse_instant};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};

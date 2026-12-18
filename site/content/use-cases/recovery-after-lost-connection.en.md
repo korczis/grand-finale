@@ -3,7 +3,7 @@
 description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
 template = "gf/use_case.html"
 title = "Recovery after a lost connection"
-weight = 6
+weight = 7
 
 [extra]
 actors = ["Nodes A, B, C (simulated)", "Friends", "Recipients"]

@@ -3,7 +3,7 @@
 description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
 template = "gf/use_case.html"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
-weight = 4
+weight = 5
 
 [extra]
 actors = ["Autor plánu (vymyšlený)", "Hlídání kanálů (simulované)"]
@@ -19,7 +19,7 @@ og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Fina
 og_image = "social/cs/use-case-contact-outage.png"
 outcome = "Pozorování je [neznámé](/grand-finale/slovnik/#unknown) a [plán](/grand-finale/slovnik/#plan) se pozastaví k lidské kontrole. [Přátelé](/grand-finale/slovnik/#friend) se neosloví, nic se nepředá."
 path = "scenare/vypadek-kontaktu/"
-readers = ["away-for-a-while", "journalists", "researchers"]
+readers = ["away-for-a-while", "motorcycle-riders", "journalists", "researchers"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/vypadek-kontaktu/"
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
@@ -47,6 +47,13 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.audiences]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."

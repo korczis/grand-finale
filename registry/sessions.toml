@@ -1,0 +1,115 @@
+# The safety sessions the site shows, minute by minute: what each recorded case is called and what
+# its moments say. What happens, when, and who is told what comes from fixtures/safety/ and the
+# engine. xtask/src/sessions.rs refuses a case without words, words for nothing, and a case that
+# is not recorded. Every alert is simulated.
+
+[[session]]
+id = "motorcycle-ride"
+audience = "motorcycle-riders"
+cs.title = "Jízda minutu po minutě"
+en.title = "The ride, minute by minute"
+cs.lead = "Výzva z příběhu se ptá jednou. Na samotnou jízdu si Jonas může domluvit i dohled: trasu, návrat do 12 hodin a telefon, který se hlásí po 15 minutách. Vyber, co se stane, a posouvej čas."
+en.lead = "The challenge in the story asks once. For the ride itself Jonas can also agree on a watch: a route, a return by 12:00 and a phone that reports every 15 minutes. Choose what happens and move the time."
+cs.limit = "Tohle je záznam vymyšlené jízdy, ne hlídání. Otevřená stránka v prohlížeči nikoho nesleduje, poloha je smyšlená a nikomu nic nepřijde."
+en.limit = "This is a recording of a made-up ride, not a watch. An open page in a browser follows nobody, the position is invented and nobody receives anything."
+
+[session.people]
+rider = { cs = "Jonas", en = "Jonas" }
+partner = { cs = "Partnerka", en = "His partner" }
+friend = { cs = "Kamarád", en = "A friend" }
+
+[session.phase]
+active = { cs = "Jízda probíhá", en = "The ride is on" }
+checkin_pending = { cs = "Čeká se na Jonase", en = "Waiting for Jonas" }
+attention = { cs = "Něco nesedí", en = "Something does not fit" }
+escalating = { cs = "Blízcí jsou upozorněni", en = "The contacts are alerted" }
+paused_unknown = { cs = "Stav je neznámý", en = "The state is unknown" }
+resolved = { cs = "Jízda je ukončená", en = "The ride is over" }
+
+[session.moment]
+"session.start" = { cs = "Domluvený čas začal.", en = "The agreed time began." }
+"completion.accepted" = { cs = "Jonas jízdu ukončil: je zpátky.", en = "Jonas ended the ride: he is back." }
+"deadline.open" = { cs = "Nastal čas návratu a Jonas se má ozvat.", en = "The time of return came and Jonas should check in." }
+"deadline.reminder" = { cs = "Jonas se zatím neozval. Připomene se to jen jemu.", en = "Jonas has not checked in yet. Only he is reminded." }
+"deadline.escalation" = { cs = "Tolerance vypršela a Jonas se pořád neozval.", en = "The tolerance ran out and Jonas still has not checked in." }
+"geo.stale" = { cs = "Čerstvá poloha nepřišla. Kde Jonas je, není známo.", en = "No recent position has arrived. Where Jonas is, is unknown." }
+"geo.unavailable" = { cs = "Telefon se hlásí, ale svou polohu nezná.", en = "The phone reports, but it does not know its position." }
+"geo.fix" = { cs = "Poloha je zase známá.", en = "The position is known again." }
+"geo.deviation" = { cs = "Poloha je mimo domluvenou trasu. Důvod není známý.", en = "The position is off the agreed route. The reason is unknown." }
+"geo.return" = { cs = "Poloha je zase na domluvené trase.", en = "The position is on the agreed route again." }
+"contact.unknown" = { cs = "Telefon se přestal hlásit. Důvod není známý.", en = "The phone stopped reporting. The reason is unknown." }
+"contact.lost" = { cs = "Telefon se neozval ani v toleranci.", en = "The phone did not report within the tolerance either." }
+"contact.restored" = { cs = "Telefon se zase hlásí.", en = "The phone is reporting again." }
+"candidate.raised" = { cs = "Telefon hlásí možný náraz. Jonas má minutu na to, aby ho odvolal.", en = "The phone reports a possible impact. Jonas has a minute to dismiss it." }
+"candidate.dismissed" = { cs = "Jonas to odvolal: telefon mu jen upadl.", en = "Jonas dismissed it: he had only dropped the phone." }
+"candidate.escalated" = { cs = "Jonas to do minuty neodvolal.", en = "Jonas did not dismiss it within a minute." }
+
+[session.told]
+reminder = { cs = "Ozvi se, nebo jízdu ukonči.", en = "Check in, or end the ride." }
+overdue = { cs = "Jonas se včas neozval. Příčina není známá.", en = "Jonas did not check in on time. The cause is unknown." }
+contact_lost = { cs = "Nepodařilo se navázat kontakt. Příčina není známá.", en = "Contact could not be established. The cause is unknown." }
+deviation = { cs = "Poslední poloha je mimo trasu. Příčina není známá.", en = "The last position is off the route. The cause is unknown." }
+incident_candidate = { cs = "Telefon hlásí možný náraz. Není to potvrzené a příčina není známá.", en = "The phone reports a possible impact. It is not confirmed and the cause is unknown." }
+
+[[session.case]]
+id = "normal-completion"
+cs.title = "Vrátí se včas"
+en.title = "Back on time"
+cs.text = "Jonas projede trasu a v 11:58 jízdu sám ukončí. Nikdo jiný se nic nedozví."
+en.text = "Jonas rides the route and ends the ride himself at 11:58. Nobody else is told anything."
+
+[[session.case]]
+id = "route-deviation"
+cs.title = "Sjede z trasy"
+en.title = "Off the route"
+cs.text = "V 11:10 je poloha asi 5 kilometrů od domluvené trasy. Blízcí se dozvědí, že je mimo trasu a že důvod není známý. O deset minut později je zpátky."
+en.text = "At 11:10 the position is about 5 kilometres from the agreed route. The contacts learn that it is off the route and that the reason is unknown. Ten minutes later he is back."
+
+[[session.case]]
+id = "position-unavailable"
+cs.title = "Poloha chybí"
+en.title = "No position"
+cs.text = "Od 10:50 se telefon hlásí, ale neví, kde je. Chybějící poloha neznamená, že Jonas sjel z trasy. Stav je neznámý a nikdo se neupozorní."
+en.text = "From 10:50 the phone reports but does not know where it is. A missing position does not mean that Jonas left the route. The state is unknown and nobody is alerted."
+
+[[session.case]]
+id = "lost-connectivity"
+cs.title = "Telefon ztichne"
+en.title = "The phone goes silent"
+cs.text = "Po 10:45 nepřijde nic, ani poloha. Teprve po toleranci se blízcí dozvědí, že se nepodařilo navázat kontakt. V 11:20 se telefon zase ozve."
+en.text = "After 10:45 nothing arrives, not even a position. Only after the tolerance do the contacts learn that contact could not be established. At 11:20 the phone reports again."
+
+[[session.case]]
+id = "late-return"
+cs.title = "Trochu se zdrží"
+en.title = "A little late"
+cs.text = "Jonas je zpátky ve 12:08. Připomínku dostal jen on, blízcí se o zpoždění nedozvěděli."
+en.text = "Jonas is back at 12:08. Only he was reminded; his contacts did not hear about the delay."
+
+[[session.case]]
+id = "missed-check-in"
+cs.title = "Zapomene se ozvat"
+en.title = "No check-in"
+cs.text = "Telefon je ve 12 hodin doma a hlásí se, ale Jonas jízdu neukončil. Připomene se to jemu a v 12:10 se to dozvědí i blízcí. Poloha doma sama nic nepotvrzuje."
+en.text = "At 12:00 the phone is home and reports, but Jonas did not end the ride. He is reminded, and at 12:10 his contacts learn of it too. A position at home confirms nothing by itself."
+
+[[session.case]]
+id = "possible-incident"
+cs.title = "Možný náraz"
+en.title = "A possible impact"
+cs.text = "V 10:52 telefon nahlásí možný náraz. Jonas ho do minuty neodvolá, a tak se blízcí dozvědí o nepotvrzeném hlášení. Jestli k nehodě došlo, plán neví."
+en.text = "At 10:52 the phone reports a possible impact. Jonas does not dismiss it within a minute, so his contacts learn of an unconfirmed report. Whether there was an accident, the plan does not know."
+
+[[session.case]]
+id = "false-positive-cancellation"
+cs.title = "Telefon jen upadl"
+en.title = "Only a dropped phone"
+cs.text = "Stejné hlášení jako při možném nárazu, ale Jonas ho za půl minuty odvolá. Nikdo se nic nedozví a jízda pokračuje."
+en.text = "The same report as with a possible impact, but Jonas dismisses it after half a minute. Nobody is told anything and the ride goes on."
+
+[[session.case]]
+id = "no-observer-available"
+cs.title = "Telefon se nepřihlásí"
+en.title = "The phone never reports"
+cs.text = "Od začátku nepřijde vůbec nic. Plán nic netvrdí a blízcí se po toleranci dozvědí jen to, že se nepodařilo navázat kontakt. Polohu nikdo nedostane."
+en.text = "Nothing arrives from the very start. The plan claims nothing, and after the tolerance the contacts learn only that contact could not be established. Nobody gets a position."

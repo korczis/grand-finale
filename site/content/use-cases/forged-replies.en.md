@@ -3,7 +3,7 @@
 description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
 template = "gf/use_case.html"
 title = "Forged and replayed replies"
-weight = 9
+weight = 10
 
 [extra]
 actors = ["Principal", "Attacker (synthetic)"]

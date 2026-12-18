@@ -3,7 +3,7 @@
 description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
 template = "gf/audience.html"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
-weight = 3
+weight = 4
 
 [extra]
 alt = "en/for/family-and-friends/"

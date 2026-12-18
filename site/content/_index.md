@@ -58,7 +58,7 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 image_alt = "Ilustrace: hory, telefon bez signálu a blízký člověk, který se po čase ozve."
 path = "pro-koho/na-cas-mimo-kontakt/"
-portrait = "gen/persona-away.svg"
+portrait = "img/persona-away-for-a-while.webp"
 situation = "Klára, vymyšlená postava, jde na měsíc sama přes hory. V údolích signál je, nahoře ne. Nastavila si jednoduchou věc: jednou za 14 dní odejde výzva a ona má 7 dní na odpověď. Když ji zmešká, nemá z toho být poplach. Má se jí jen ozvat někdo, komu věří: sestra Lenka, kamarád Ondra nebo sousedka Hana."
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
@@ -67,6 +67,22 @@ label = "Příběh"
 path = "scenare/ozve-se-ti-blizky-clovek/?view=story"
 title = "Ozve se ti člověk, kterému věříš"
 view = "story"
+
+[[extra.audiences]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+image_alt = "Ilustrace: motorka na silnici, domluvený čas a dva blízcí lidé, kteří se dozvědí, že se jezdec neozval."
+path = "pro-koho/motorkari/"
+portrait = "img/persona-motorcycle-riders.webp"
+situation = "Jonas, vymyšlená postava, vyráží v sobotu ráno sám na motorce. Výzva odejde v deset dopoledne a na odpověď má 3 hodiny. Když se vrátí, opíše kód ze zprávy a tím to končí. Když se neozve, nemá to hned znamenat nehodu. Může mít vybitý telefon nebo se jen zapovídal. Partnerka a kamarád se ale mají dozvědět, že je čas mu zavolat."
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[extra.audiences.opens]
+label = "Časová osa"
+path = "scenare/po-jizde-se-neozval/?view=timeline"
+title = "Po jízdě na motorce se neozval"
+view = "timeline"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."

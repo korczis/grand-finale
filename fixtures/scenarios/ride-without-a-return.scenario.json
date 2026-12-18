@@ -1,0 +1,46 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "ride-without-a-return",
+  "title": "A ride without a return",
+  "summary": "The rider does not answer the return check-in, and the channel was verified healthy for the whole three hours; two of three nodes agree and the plan raises its safety notice to the two contacts, in simulation only. The notice says that contact was lost and that the cause is unknown.",
+  "plan": "motorcycle-ride",
+  "until": "6h",
+  "coordinators": {
+    "coord.a": {
+      "delay": "5m"
+    },
+    "coord.b": {
+      "delay": "12m"
+    },
+    "coord.c": {
+      "offline_rounds": [
+        0,
+        1
+      ]
+    }
+  },
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "3h",
+      "status": "healthy",
+      "complete": true
+    }
+  ],
+  "expect": {
+    "state": "effected",
+    "cycles": [
+      "effected"
+    ],
+    "intents": {
+      "simulated_safety_notice": 1
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "effect.simulated_safety_notice"
+    ]
+  }
+}

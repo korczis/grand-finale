@@ -87,10 +87,10 @@ test('an outcome gets the room its words take in a wide font', async ({ page }) 
   }
 });
 
-test('left to right, no outcome\'s words run under a node: every feature and rule diagram', async ({ page }) => {
-  test.setTimeout(120000);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  for (const list of ['funkce/', 'pravidla/', 'en/features/', 'en/rules/']) {
+for (const list of ['funkce/', 'pravidla/', 'en/features/', 'en/rules/']) {
+  test(`left to right, no outcome's words run under a node: every diagram under ${list}`, async ({ page }) => {
+    test.setTimeout(120000);
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE + list);
     const urls = new Set(await page.locator(`main a[href^="${BASE + list}"]`).evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
     urls.delete(BASE + list);
@@ -110,8 +110,8 @@ test('left to right, no outcome\'s words run under a node: every feature and rul
       });
       expect(hidden, url).toEqual([]);
     }
-  }
-});
+  });
+}
 
 test('a part of a kind the component has no colour for is drawn like the others', async ({ page, context }) => {
   await context.route('**/gen/graph/feature-regular-challenges.en.json', async (r) => {
@@ -292,9 +292,33 @@ test('a library or a projection that fails to load is said, and the text version
   await expect(page.locator('[data-graph-text] li').first()).toBeAttached();
   await page.unroute('**/vendor/cytoscape.min.js');
   await page.route('**/gen/graph/*.json', (r) => r.fulfill({ status: 404, body: 'gone' }));
-  await page.evaluate(() => document.querySelector('[data-graph]')._x_dataStack[0].mount());
+  await page.locator('[data-graph-retry]').click();
   await expect(page.locator('[data-graph-error]')).toContainText('HTTP 404');
 });
+
+// I0222: the layout worker failed on a live page and the figure said "drawing" for ever.
+for (const [lang, at, again] of [['cs', 'funkce/pravidelne-vyzvy/', 'Zkusit nakreslit znovu'], ['en', 'en/features/regular-check-ins/', 'Try drawing it again']]) {
+  test(`a layout worker that does not arrive is said, and the reader can ask again (${lang})`, async ({ page }) => {
+    let down = true;
+    await page.route('**/vendor/elk-worker.min.js', (r) => (down ? r.fulfill({ status: 503, body: '' }) : r.fallback()));
+    await page.goto(BASE + at);
+    await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
+    const error = page.locator('[data-graph-error]').first();
+    await expect(error).toContainText('elk-worker.min.js: not loaded');
+    await expect(page.locator('[data-graph-text] li').first()).toBeAttached();
+    const button = error.getByRole('button', { name: again });
+    // Still down: the second failure is said as well.
+    await button.click();
+    await expect(error).toBeVisible();
+    down = false;
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await ready(page);
+    await expect(error).toBeHidden();
+    await expect(page.locator('[data-graph-canvas]').first()).toBeFocused();
+    expect(await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.node').length)).toBeGreaterThan(3);
+  });
+}
 
 test('a Czech page draws and lists every node in Czech', async ({ page }) => {
   await page.goto(`${BASE}jak-to-funguje/`);

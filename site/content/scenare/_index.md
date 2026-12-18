@@ -24,8 +24,15 @@ path = ""
 description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
 path = "scenare/ozve-se-ti-blizky-clovek/"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.items]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+path = "scenare/po-jizde-se-neozval/"
+state = "effected"
+state_label = "Simulované upozornění proběhlo, plán skončil"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.items]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
@@ -38,7 +45,7 @@ title = "Předání digitálního archivu určenému příjemci"
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 path = "scenare/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.items]]
@@ -52,7 +59,7 @@ title = "Výpadek kontaktu: neznámý stav místo eskalace"
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 path = "scenare/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.items]]
@@ -73,7 +80,7 @@ title = "Nedosažená shoda serverů vede na pauzu"
 description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 path = "scenare/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.items]]
@@ -101,7 +108,7 @@ title = "Stejné mlčení, opatrnější pravidlo"
 description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 path = "scenare/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.items]]
@@ -115,14 +122,14 @@ title = "Předání projektu jmenovanému nástupci"
 description = "Klára plán odvolá ještě před túrou, jenže cyklus, kterého se to týká, v tu chvíli neběží."
 path = "scenare/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.items]]
 description = "Mai se po cestě domů neozve a její sestra a spolubydlící dostanou jedno upozornění, nic víc."
 path = "scenare/vecerni-cesta-domu/"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulované upozornění proběhlo, plán skončil"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.tags]]

@@ -3,7 +3,7 @@
 description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
 template = "gf/use_case.html"
 title = "A regular check-in: you answer and nothing happens"
-weight = 12
+weight = 13
 
 [extra]
 actors = ["Principal (synthetic)"]
@@ -706,10 +706,10 @@ reason = "next cycle 2 opens"
 released = []
 scenario = "timely-confirmation"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 timeline = "gen/timeline-timely-confirmation.svg"
 trace_digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
-worded = "awaiting"
+worded = "confirmed"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

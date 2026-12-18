@@ -3,7 +3,7 @@
 description = "A measuring station keeps uploading while the scientist has not answered. Why the plan records automatic activity but never counts it as a reply."
 template = "gf/audience.html"
 title = "A field scientist: the station sends, but not your answer"
-weight = 11
+weight = 12
 
 [extra]
 alt = "pro-koho/vyzkumnici-v-terenu/"
@@ -188,18 +188,18 @@ path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.related_audiences]]
+description = "Shares: Contact outage: unknown, not escalation · A deliberate confirmation closes the cycle · Regular check-ins"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.related_audiences]]
 description = "Shares: A deliberate confirmation closes the cycle · Friends' quorum: at least as many friends as the plan asks · Evidence verification"
 id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
-
-[[extra.related_audiences]]
-description = "Shares: Contact outage: unknown, not escalation · Regular check-ins"
-id = "away-for-a-while"
-image = "gen/audience-away.svg"
-path = "en/for/away-for-a-while/"
-title = "Away for a while: someone you trust gets in touch"
 
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
