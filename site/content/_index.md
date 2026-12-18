@@ -252,7 +252,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.timeline]]
 at = "2027-01-14T10:00:00Z"

@@ -27,7 +27,8 @@
 <section class="mt-10" aria-labelledby="story">
   <h2 id="story" class="text-2xl font-bold text-heading">{{ trans(key="story", lang=lang) }}</h2>
   <p class="mt-3 max-w-3xl text-body">{{ ex.situation }}</p>
-  <img src="{{ base }}{{ ex.image }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="mt-5 w-full max-w-2xl rounded-base border border-default">
+  <img src="{{ base }}{{ ex.image }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="mt-5 w-full max-w-2xl rounded-base border border-default dark:hidden">
+  <img src="{{ base }}{{ ex.image | replace(from=".svg", to="-dark.svg") }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="mt-5 hidden w-full max-w-2xl rounded-base border border-default dark:block" data-dark-twin>
   <ol class="mt-4 grid gap-3 md:grid-cols-2">
     {%- for s in ex.steps %}
     <li class="flex gap-3 rounded-base border border-default bg-neutral-primary p-4"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><span class="text-body">{{ s }}</span></li>

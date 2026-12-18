@@ -5,112 +5,112 @@
       "id": "schedule:due",
       "outcome": "due",
       "to": "challenge",
-      "to_label": "Check-in challenge"
+      "to_label": "Výzva k ozvání"
     },
     {
       "from": "challenge",
       "id": "challenge:issued",
       "outcome": "issued",
       "to": "window",
-      "to_label": "7-day answer window"
+      "to_label": "Čas na odpověď"
     },
     {
       "from": "challenge",
       "id": "challenge:unknown",
       "outcome": "unknown",
       "to": "review",
-      "to_label": "Human review"
+      "to_label": "Pauza"
     },
     {
       "from": "window",
       "id": "window:confirmed",
       "outcome": "confirmed",
       "to": "confirmed",
-      "to_label": "Cycle confirmed"
+      "to_label": "Konec cyklu"
     },
     {
       "from": "window",
       "id": "window:elapsed",
       "outcome": "elapsed",
       "to": "policy",
-      "to_label": "Escalation policy"
+      "to_label": "Rozhodné pravidlo"
     },
     {
       "from": "window",
       "id": "window:unknown",
       "outcome": "unknown",
       "to": "review",
-      "to_label": "Human review"
+      "to_label": "Pauza"
     },
     {
       "from": "policy",
       "id": "policy:escalate",
       "outcome": "escalate",
       "to": "friends",
-      "to_label": "Friends' attestation"
+      "to_label": "Dotaz na přátele"
     },
     {
       "from": "policy",
       "id": "policy:recheck",
       "outcome": "recheck",
       "to": "missed",
-      "to_label": "Missed: check again next cycle"
+      "to_label": "Konec cyklu"
     },
     {
       "from": "policy",
       "id": "policy:review",
       "outcome": "review",
       "to": "review",
-      "to_label": "Human review"
+      "to_label": "Pauza"
     },
     {
       "from": "policy",
       "id": "policy:unknown",
       "outcome": "unknown",
       "to": "review",
-      "to_label": "Human review"
+      "to_label": "Pauza"
     },
     {
       "from": "friends",
       "id": "friends:contact",
       "outcome": "contact",
       "to": "confirmed",
-      "to_label": "Cycle confirmed"
+      "to_label": "Konec cyklu"
     },
     {
       "from": "friends",
       "id": "friends:collected",
       "outcome": "collected",
       "to": "quorum",
-      "to_label": "2 of 3 friends"
+      "to_label": "Shoda přátel"
     },
     {
       "from": "friends",
       "id": "friends:unknown",
       "outcome": "unknown",
       "to": "review",
-      "to_label": "Human review"
+      "to_label": "Pauza"
     },
     {
       "from": "quorum",
       "id": "quorum:met",
       "outcome": "met",
       "to": "release",
-      "to_label": "Release synthetic dossier"
+      "to_label": "Předem schválený účinek"
     },
     {
       "from": "quorum",
       "id": "quorum:unmet",
       "outcome": "unmet",
       "to": "review",
-      "to_label": "Human review"
+      "to_label": "Pauza"
     },
     {
       "from": "quorum",
       "id": "quorum:unknown",
       "outcome": "unknown",
       "to": "review",
-      "to_label": "Human review"
+      "to_label": "Pauza"
     }
   ],
   "kinds": [
@@ -136,6 +136,7 @@
       ],
       "source": "fixtures/plans/journalist.plan.json#/nodes/0",
       "status": "implemented",
+      "sub": "jednou za 14 dní",
       "terminal": false,
       "unwired": []
     },
@@ -151,6 +152,7 @@
       ],
       "source": "fixtures/plans/journalist.plan.json#/nodes/1",
       "status": "implemented",
+      "sub": "na 3 kanály",
       "terminal": false,
       "unwired": []
     },
@@ -167,13 +169,14 @@
       ],
       "source": "fixtures/plans/journalist.plan.json#/nodes/2",
       "status": "implemented",
+      "sub": "7 dní na odpověď",
       "terminal": false,
       "unwired": []
     },
     {
       "id": "policy",
       "kind": "branch",
-      "kind_name": "Rozhodne pravidlo",
+      "kind_name": "Rozhodné pravidlo",
       "kind_text": "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav.",
       "label": "Escalation policy",
       "outcomes": [
@@ -184,6 +187,7 @@
       ],
       "source": "fixtures/plans/journalist.plan.json#/nodes/3",
       "status": "implemented",
+      "sub": "cestu volí politika",
       "terminal": false,
       "unwired": []
     },
@@ -200,6 +204,7 @@
       ],
       "source": "fixtures/plans/journalist.plan.json#/nodes/4",
       "status": "implemented",
+      "sub": "3 přátelé, 3 dny",
       "terminal": false,
       "unwired": []
     },
@@ -207,7 +212,7 @@
       "id": "quorum",
       "kind": "quorum",
       "kind_name": "Shoda přátel",
-      "kind_text": "k různých přátel potvrdilo, že tě nezastihli.",
+      "kind_text": "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli.",
       "label": "2 of 3 friends",
       "outcomes": [
         "met",
@@ -216,6 +221,7 @@
       ],
       "source": "fixtures/plans/journalist.plan.json#/nodes/5",
       "status": "implemented",
+      "sub": "stačí 2 z 3",
       "terminal": false,
       "unwired": []
     },
@@ -228,6 +234,7 @@
       "outcomes": [],
       "source": "fixtures/plans/journalist.plan.json#/nodes/6",
       "status": "simulated",
+      "sub": "lhůta 1 den, 2 příjemci",
       "terminal": true,
       "unwired": []
     },
@@ -240,6 +247,7 @@
       "outcomes": [],
       "source": "fixtures/plans/journalist.plan.json#/nodes/7",
       "status": "implemented",
+      "sub": "bezpečně čeká",
       "terminal": true,
       "unwired": []
     },
@@ -252,6 +260,7 @@
       "outcomes": [],
       "source": "fixtures/plans/journalist.plan.json#/nodes/8",
       "status": "implemented",
+      "sub": "potvrzeno, cyklus končí",
       "terminal": true,
       "unwired": []
     },
@@ -264,6 +273,7 @@
       "outcomes": [],
       "source": "fixtures/plans/journalist.plan.json#/nodes/9",
       "status": "implemented",
+      "sub": "zmeškáno, další cyklus",
       "terminal": true,
       "unwired": []
     }

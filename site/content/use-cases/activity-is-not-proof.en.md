@@ -449,7 +449,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"

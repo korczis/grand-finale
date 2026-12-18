@@ -551,11 +551,11 @@ status = "implemented"
 title = "The policy proposes, the host enforces"
 
 [[extra.rules]]
-description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+description = "The quorum is met when at least as many distinct friends as the plan asks for attest no contact, each with their own key. A policy may only raise the threshold."
 id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [extra.sim]
 cycles = 2
@@ -892,7 +892,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.steps.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.steps]]
 at = "2027-01-30T09:00:00Z"

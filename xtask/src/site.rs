@@ -2522,13 +2522,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         let source = format!("fixtures/plans/{stem}.plan.json");
         let digest = gf_model::validate::plan_digest(&sim.plan);
         for lang in ["cs", "en"] {
-            let g = crate::graph::project(
-                &sim.plan,
-                &digest,
-                &source,
-                |k| reg.ui(lang, &format!("nodename_{k}")),
-                |k| reg.ui(lang, &format!("node_{k}")),
-            );
+            let g = crate::graph::project(&sim.plan, &digest, &source, |k| reg.ui(lang, k));
             out.write(
                 root,
                 &format!("site/static/gen/graph/{stem}.{lang}.json"),
@@ -2555,6 +2549,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             root,
             &format!("site/static/gen/audience-{}.svg", a.motif),
             &svg::motif(&a.motif)?,
+        )?;
+        out.write(
+            root,
+            &format!("site/static/gen/audience-{}-dark.svg", a.motif),
+            &svg::dark(&svg::motif(&a.motif)?),
         )?;
     }
     // A stale generated page (its registry entry removed) is an error in --check and deleted

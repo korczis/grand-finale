@@ -94,7 +94,7 @@ n = 9
 kind = "quorum"
 name = "Friends agree"
 outcomes = ["met", "unmet", "unknown"]
-text = "k distinct friends attested no contact."
+text = "As many distinct friends as the plan asks for attested no contact."
 
 [[extra.node_kinds.steps]]
 label = "The policy proposes, the host checked bounds"
@@ -450,7 +450,7 @@ waiting = "A node acknowledges the same state (+10d1h)"
 
 [extra.timeline.rule]
 path = "en/rules/friends-quorum/"
-title = "Friends' quorum: k distinct friends with distinct keys"
+title = "Friends' quorum: enough distinct friends, each with their own key"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"

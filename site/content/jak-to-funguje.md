@@ -56,7 +56,7 @@ n = 3
 
 [[extra.node_kinds]]
 kind = "branch"
-name = "Rozhodne pravidlo"
+name = "Rozhodné pravidlo"
 outcomes = ["unknown"]
 text = "Tvoje pravidlo vybere jednu z předem daných cest; každá chyba znamená neznámý stav."
 
@@ -94,7 +94,7 @@ n = 9
 kind = "quorum"
 name = "Shoda přátel"
 outcomes = ["met", "unmet", "unknown"]
-text = "k různých přátel potvrdilo, že tě nezastihli."
+text = "Tolik různých přátel, kolik plán žádá, potvrdilo, že tě nezastihli."
 
 [[extra.node_kinds.steps]]
 label = "Pravidlo navrhuje, hostitel ověřil meze"
@@ -450,7 +450,7 @@ waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
 [extra.timeline.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.timeline]]
 at = "2027-01-14T09:00:00Z"
