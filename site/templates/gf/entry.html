@@ -10,7 +10,7 @@
   <img src="{{ base }}{{ ex.portrait }}" alt="" width="768" height="480" class="aspect-[16/10] w-full rounded-base object-cover md:w-80" data-portrait>
   {%- endif %}
   <div class="max-w-3xl">
-    <a href="{{ base }}{{ ex.kind_path }}" class="mb-3 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand-softer px-3 text-sm font-medium text-fg-brand hover:underline">{{ ex.kind_singular }}</a>
+    <a href="{{ base }}{{ ex.kind_path }}" class="mb-3 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand-softer px-3 text-sm font-medium text-fg-brand hover:underline dark:bg-brand-soft dark:text-white">{{ ex.kind_singular }}</a>
     <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
     <p class="mt-4 text-lg leading-relaxed text-body md:text-xl">{{ ex.lead }}</p>
   </div>
@@ -43,7 +43,7 @@
       <h2 id="steps-h" class="mb-4 text-xl font-bold text-heading">{{ trans(key="catalog_steps", lang=lang) }}</h2>
       <ol class="relative space-y-6 border-s border-default ms-4">
         {%- for s in ex.steps %}
-        <li class="ms-8"><span class="absolute -start-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-softer text-sm font-bold text-fg-brand ring-4 ring-neutral-primary">{{ loop.index }}</span><p class="pt-1 text-body">{{ s }}</p></li>
+        <li class="ms-8"><span class="absolute -start-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-softer text-sm font-bold text-fg-brand ring-4 ring-neutral-primary dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><p class="pt-1 text-body">{{ s }}</p></li>
         {%- endfor %}
       </ol>
     </section>
@@ -80,7 +80,7 @@
       <h3 class="mt-2 text-lg font-semibold text-heading">{{ c.title }}</h3>
       <ul class="mt-2 flex-1 space-y-2">
         {%- for h in c.hits %}
-        <li><a href="{{ base }}{{ c.use_case.sim }}?step={{ h.n }}#s{{ h.n }}" @click.prevent="choose('{{ c.id }}', {{ h.n }})" :aria-current="id === '{{ c.id }}' && step === {{ h.n }} && 'step'" class="flex min-h-11 items-center gap-3 rounded-base border border-default px-3 py-2 text-base text-heading hover:border-brand aria-[current=step]:border-brand aria-[current=step]:bg-brand-softer" data-moment-of="{{ h.n }}"><span class="shrink-0 font-mono text-sm font-semibold text-fg-brand">{{ h.offset }}</span><span class="min-w-0">{{ h.label }}</span></a></li>
+        <li><a href="{{ base }}{{ c.use_case.sim }}?step={{ h.n }}#s{{ h.n }}" @click.prevent="choose('{{ c.id }}', {{ h.n }})" :aria-current="id === '{{ c.id }}' && step === {{ h.n }} && 'step'" class="flex min-h-11 items-center gap-3 rounded-base border border-default px-3 py-2 text-base text-heading hover:border-brand aria-[current=step]:border-brand aria-[current=step]:bg-brand-softer" data-moment-of="{{ h.n }}"><span class="shrink-0 font-mono text-sm font-semibold text-fg-brand dark:text-fg-brand-strong">{{ h.offset }}</span><span class="min-w-0">{{ h.label }}</span></a></li>
         {%- endfor %}
       </ul>
       <a href="{{ base }}{{ c.use_case.path }}" class="mt-2 inline-flex min-h-11 items-center text-base text-fg-brand hover:underline">{{ c.use_case.title }}</a>
