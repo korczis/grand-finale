@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:54:08Z
+started_at: 2026-12-18T15:54:03Z
+started_event: sha256:d46fd87d60d18388aa1510d8c1556944bb7bdfb2608bfc0ed9053a5afa44ec77
+verified_at: 2026-12-18T15:54:05Z
+verified_event: sha256:594b220131a3868371545d66a4b808b168a26a42b5ad8c1288c19b343416985d
+completed_at: 2026-12-18T15:54:08Z
+completed_event: sha256:a69ffc184532b7b0237999c222b0cb0b051a1d3eaaf7589663121099b7681b7d
+evidence:
+  - covers: "the merged commit, the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: glossary.spec.mjs:9 glossary cs: a term links once, opens its definition and leads back (and 1 more); glossary.spec.mjs:26 glossary cs: every term has a definition, a use and no raw markup (and 1 more); glossary.spec.mjs:44 slovnik/ fits and its details open (and 2 more). ci run 50322062583: site::glossary::tests::a_doubtful_glossary_is_refused"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:54:07Z

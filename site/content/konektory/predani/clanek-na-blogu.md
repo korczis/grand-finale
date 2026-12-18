@@ -22,6 +22,7 @@ lead = "Plán zveřejní článek, který sis předem připravil a schválil, na
 og_alt = "Připravený článek na blogu nebo v CMS, zveřejněný plánem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní článek, který sis předem připravil a schválil…"
 og_image = "social/cs/connector-blog-post.jpg"
 path = "konektory/predani/clanek-na-blogu/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 
@@ -276,7 +278,7 @@ title = "Zveřejnit připravený obsah"
 [extra.text]
 configure = ["Napiš článek a nech ho přečíst někoho, komu věříš, u reportáže editora.", "Projdi, jestli neprozrazuje zdroje nebo lidi, které by mohl ohrozit.", "Rozhodni, jestli koncept bude čekat zašifrovaný u plánu, nebo v redakčním systému.", "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
 demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu v nejasné situaci zvolí bezpečnější cestu a nic nezveřejní. Samotné publikování simulace zatím nemodeluje."
-failure = "Když redakční systém publikování odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí."
+failure = "Když redakční systém publikování odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když článek po schválení někdo upraví, otisk nesedí a článek nevyjde."
 inputs = ["schválený plán s pravidlem pro tento efekt", "připravený článek s otiskem obsahu"]
 interacts = "U novinářů obvykle přichází až po soukromém předání materiálu editorovi nebo právníkovi, nikdy jako první krok. Příspěvek na sociální síti může na článek odkázat."
 name = "Článek na blogu"

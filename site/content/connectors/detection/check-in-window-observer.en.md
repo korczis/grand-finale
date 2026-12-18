@@ -21,6 +21,7 @@ lead = "It watches every window to its close: what arrived on time or late, and 
 og_alt = "A window observer: when silence is a miss, and when it is unknown – A Grand Finale card picturing the made-up people the page is for: Simulated. It watches every window to its close: what arrived on…"
 og_image = "social/en/connector-monitoring-window-observer.jpg"
 path = "en/connectors/detection/check-in-window-observer/"
+readers = ["self-hosters", "journalists", "conflict-zones"]
 role = "observer"
 role_label = "observation"
 role_text = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown."
@@ -29,6 +30,7 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "A window observer: when silence is a miss, and when it is unknown"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."

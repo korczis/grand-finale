@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Stav: navrženo · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí…"
 og_image = "social/cs/facet-release-status-proposed.jpg"
 path = "konektory/predani/stav/navrzeno/"
+readers = ["everyone"]
 title_tag = "Stav: navrženo · Konektory předání · Grand Finale"
 value = "proposed"
 value_label = "navrženo"
 value_text = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

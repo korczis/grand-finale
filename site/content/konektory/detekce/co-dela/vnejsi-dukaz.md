@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: vnější důkaz · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí…"
 og_image = "social/cs/facet-detection-role-evidence.jpg"
 path = "konektory/detekce/co-dela/vnejsi-dukaz/"
+readers = ["everyone"]
 title_tag = "Co dělá: vnější důkaz · Konektory detekce · Grand Finale"
 value = "evidence"
 value_label = "vnější důkaz"
 value_text = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

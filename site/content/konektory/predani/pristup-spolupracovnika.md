@@ -22,6 +22,7 @@ lead = "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu 
 og_alt = "Přístup k repozitářům pro důvěryhodného spolupracovníka – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán pozve člověka, kterého jsi vybral, do repozitářů nebo…"
 og_image = "social/cs/connector-collaborator-access.jpg"
 path = "konektory/predani/pristup-spolupracovnika/"
+readers = ["self-hosters", "maintainers-founders"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "controlled-access"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

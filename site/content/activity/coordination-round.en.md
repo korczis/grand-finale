@@ -24,8 +24,10 @@ og_alt = "A coordinators' round: each confirms the same state – A Grand Finale
 og_image = "social/en/activity-coordination-round.jpg"
 path = "en/activity/coordination-round/"
 position = [9, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "A coordinators' round: each confirms the same state"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

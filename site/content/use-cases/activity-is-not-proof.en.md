@@ -3,7 +3,7 @@
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
 template = "gf/use_case.html"
 title = "Activity is not confirmation"
-weight = 10
+weight = 11
 
 [extra]
 actors = ["Principal", "Bots and scanners"]
@@ -20,12 +20,14 @@ og_alt = "Activity is not confirmation – A Grand Finale card picturing the mad
 og_image = "social/en/use-case-activity-not-proof.jpg"
 outcome = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a [friends' quorum](/grand-finale/en/glossary/#quorum) the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/activity-is-not-proof/"
+readers = ["journalists", "researchers"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/activity-is-not-proof/"
 situation = "Routine automated activity happens during the window, but the principal does not deliberately answer."
 table = [["Normal course", "Routine automated activity happens during the window, but the principal does not deliberately answer.", "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "A signed reply carried by a commit", "Valid when bound to the challenge", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
 title_tag = "Activity is not confirmation · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Dokumenty a média · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co předá soubory, archivy, fotky nebo nahrávky jmenovaným lidem, nebo jim k nim…"
 og_image = "social/cs/facet-release-group-documents.jpg"
 path = "konektory/predani/skupina/dokumenty-a-media/"
+readers = ["everyone"]
 title_tag = "Skupina: Dokumenty a média · Konektory předání · Grand Finale"
 value = "documents"
 value_label = "Dokumenty a média"
 value_text = "Co předá soubory, archivy, fotky nebo nahrávky jmenovaným lidem, nebo jim k nim otevře přístup."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

@@ -47,9 +47,11 @@ limits = "Rotating friends' keys mid-cycle is a design."
 og_alt = "Trusted contacts – A Grand Finale card picturing the made-up people the page is for: Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
 og_image = "social/en/feature-trusted-contacts.jpg"
 path = "en/features/trusted-contacts/"
+readers = ["away-for-a-while", "family-friends", "maintainers-founders", "living-alone", "family-business", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Trusted contacts · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -139,7 +141,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "Someone you trust gets in touch"
 
 [extra.cases.use_case]
@@ -262,7 +264,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
@@ -356,7 +358,7 @@ href = "en/features/trusted-contacts/#rules"
 surface = "rules"
 
 [[extra.presence]]
-count = 5
+count = 6
 href = "en/features/trusted-contacts/#tests"
 surface = "tests"
 
@@ -405,6 +407,10 @@ title = "People you trust"
 [extra.task]
 path = "en/features/#set-up-the-plan"
 title = "Set up the plan"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.tests]]
 path = "fixtures/scenarios/cautious-policy.scenario.json"

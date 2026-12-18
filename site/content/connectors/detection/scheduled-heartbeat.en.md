@@ -22,6 +22,7 @@ og_alt = "A scheduled heartbeat, and why automation cannot confirm you – A Gra
 og_image = "social/en/connector-scheduled-heartbeat.jpg"
 other_family = []
 path = "en/connectors/detection/scheduled-heartbeat/"
+readers = ["self-hosters", "researchers"]
 role = "evidence"
 role_label = "external evidence"
 role_text = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own."
@@ -30,6 +31,7 @@ sensitivity_label = "low sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "A scheduled heartbeat, and why automation cannot confirm you"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
@@ -82,6 +84,10 @@ path = "en/connectors/detection/sensitivity/low/"
 [extra.facet_links.status]
 label = "Status"
 path = "en/connectors/detection/status/documented/"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.related]]
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."

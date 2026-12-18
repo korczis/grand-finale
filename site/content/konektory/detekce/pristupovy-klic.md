@@ -21,6 +21,7 @@ lead = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obl
 og_alt = "Potvrzení přístupovým klíčem bez hesla – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo…"
 og_image = "social/cs/connector-passkey-webauthn.jpg"
 path = "konektory/detekce/pristupovy-klic/"
+readers = ["journalists", "human-rights-defenders"]
 role = "authenticator"
 role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení přístupovým klíčem bez hesla · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Communication channels · Detection connectors – A Grand Finale card picturing the made-up people the page is for: The ways a challenge reaches you and your answer comes back: email, SMS…"
 og_image = "social/en/facet-detection-group-channels.jpg"
 path = "en/connectors/detection/group/channels/"
+readers = ["everyone"]
 title_tag = "Group: Communication channels · Detection connectors"
 value = "channels"
 value_label = "Communication channels"
 value_text = "The ways a challenge reaches you and your answer comes back: email, SMS, phone, chat. They prove nothing; they only carry."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

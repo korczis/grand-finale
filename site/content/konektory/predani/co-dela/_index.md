@@ -17,7 +17,9 @@ lang = "cs"
 og_alt = "Co dělá · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom…"
 og_image = "social/cs/facet-release-role.jpg"
 path = "konektory/predani/co-dela/"
+readers = ["everyone"]
 title_tag = "Co dělá · Konektory předání · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

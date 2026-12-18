@@ -24,8 +24,10 @@ og_alt = "Hlášení o kanálu: dalo se tě vůbec zastihnout? – Karta Grand F
 og_image = "social/cs/activity-channel-health-recorded.jpg"
 path = "udalosti/stav-kanalu/"
 position = [5, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Hlášení o kanálu: dalo se tě vůbec zastihnout? · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

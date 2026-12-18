@@ -3,7 +3,7 @@
 description = "Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Activity is not confirmation"
-weight = 10
+weight = 11
 
 [extra]
 alt = "simulace/aktivita-neni-potvrzeni/"
@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "Activity is not confirmation – A Grand Finale card picturing the made-up people the page is for: Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your browser."
 og_image = "social/en/simulation-activity-not-proof.jpg"
 path = "en/simulate/activity-is-not-proof/"
+readers = ["journalists"]
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
 title_tag = "Simulation: Activity is not confirmation · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -28,13 +30,13 @@ title = "A check-in is more than online activity"
 [[extra.counter]]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.counter]]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.counter]]
@@ -46,19 +48,19 @@ title = "Recovery after a lost connection"
 [[extra.counter]]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.counter]]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.counter]]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.crumbs]]

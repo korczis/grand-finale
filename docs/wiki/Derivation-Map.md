@@ -62,7 +62,7 @@ Ordered by how stale they already are.
 
 ## Related
 
-- [Roadmap](Roadmap.md): the first candidate above.
-- [Testing and Reproduction](Testing-and-Reproduction.md), [Threat Model](Threat-Model.md),
-  [Plan Schema](Plan-Schema.md): pages with candidate tables.
+- [Roadmap](Roadmap): the first candidate above.
+- [Testing and Reproduction](Testing-and-Reproduction), [Threat Model](Threat-Model),
+  [Plan Schema](Plan-Schema): pages with candidate tables.
 - [`PROGRESS.md`](https://github.com/korczis/grand-finale/blob/main/PROGRESS.md): the step log.

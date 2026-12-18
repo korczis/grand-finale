@@ -22,6 +22,7 @@ lead = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jm
 og_alt = "Předání hesla a přihlášení důvěryhodné osobě – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný…"
 og_image = "social/cs/connector-credential-handover.jpg"
 path = "konektory/predani/predani-prihlasovacich-udaju/"
+readers = ["digital-legacy", "family-friends", "self-hosters"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "private-delivery"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Předání hesla a přihlášení důvěryhodné osobě · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

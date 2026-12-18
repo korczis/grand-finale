@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "en/topics/when-you-can-stop-it/"
 alt_lang = "en"
-count = 32
+count = 35
 graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stopping"
 kind = "topic"
@@ -17,7 +17,9 @@ lead = "Než plán cokoli udělá, běží ochranná lhůta. Dokud neskončí, z
 og_alt = "Kdy jde vše zastavit – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ochranná lhůta, podepsané odvolání a pozdní odpověď: do kdy máš poslední slovo ty."
 og_image = "social/cs/topic-stopping.jpg"
 path = "temata/kdy-jde-vse-zastavit/"
+readers = ["everyone"]
 title_tag = "Kdy jde vše zastavit · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "cancelled"
@@ -63,7 +65,7 @@ offset = "+10d12h"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]
@@ -117,7 +119,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.cases.use_case]
@@ -135,14 +137,14 @@ id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/early-stand-down.cs.json"
-start = 21
+start = 6
 title = "Odvolání pošleš předem a pak znovu včas"
 
 [extra.cases.decided]
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -150,8 +152,8 @@ intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Přijato"
 offset = "+24d12h"
@@ -164,14 +166,19 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.cases.hits]]
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
 label = "Tvoje odvolání: nic se nestane"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [extra.cases.story]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [extra.cases.use_case]
@@ -201,6 +208,11 @@ title = "Grand Finale: když se neozveš, co se má stát?"
 [[extra.groups]]
 at = "pro-koho/"
 title = "Pro koho"
+
+[[extra.groups.items]]
+description = "Jedeš sám a nechceš za jízdy psát? Když se po návratu včas neozveš, plán v simulaci připraví upozornění pro lidi, které vybereš. Příčinu nehádá."
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.groups.items]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
@@ -256,9 +268,14 @@ at = "simulace/"
 title = "Simulace"
 
 [[extra.groups.items]]
-description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „zastaveno včas“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/pozdni-odpoved/"
 title = "Simulace: Pozdní odpověď cyklus zastaví"
+
+[[extra.groups.items]]
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 23, výsledek „zastaveno včas“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/planovana-nepritomnost/"
+title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups]]
 at = "funkce/"
@@ -396,6 +413,15 @@ title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
 description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už se jen zapíše."
 path = "udalosti/odvolani-prijato/"
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
+
+[[extra.groups]]
+at = "otazky/"
+title = "Otázky"
+
+[[extra.groups.items]]
+description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.others]]
 description = "Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."

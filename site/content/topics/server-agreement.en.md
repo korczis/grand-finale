@@ -8,8 +8,8 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 29
-graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-partition-recovery.en.json"]
+count = 31
+graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "server-agreement"
 kind = "topic"
 lang = "en"
@@ -17,7 +17,68 @@ lead = "The plan runs on several servers and an effect needs a majority's signat
 og_alt = "Servers must agree – A Grand Finale card picturing the made-up people the page is for: Why one server alone decides nothing, what happens in an outage, and how the plan recovers once connected."
 og_image = "social/en/topic-server-agreement.jpg"
 path = "en/topics/server-agreement/"
+readers = ["everyone"]
 title_tag = "Servers must agree · Grand Finale"
+view = "overview"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The chosen people get a notice (simulated)"
+graph = "gen/graph/run-ride-without-a-return.en.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.en.json"
+start = 7
+title = "No answer after a motorcycle ride"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "The notice went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Effect"
+offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.cases.hits]]
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+3h12m"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "en/simulate/no-answer-after-a-ride/"
+state = "effected"
+state_label = "People told"
+title = "No answer after a motorcycle ride"
+
+[extra.cases.use_case]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.cases]]
 end = "effected"
@@ -126,7 +187,7 @@ offset = "+10d1h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -135,79 +196,6 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
-
-[[extra.cases]]
-end = "effected"
-end_label = "The handover happens (simulated)"
-graph = "gen/graph/run-partition-recovery.en.json"
-id = "partition-recovery"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
-src = "gen/cases/partition-recovery.en.json"
-start = 14
-title = "The network splits and heals"
-
-[extra.cases.decided]
-at = "2027-01-16T10:00:00Z"
-cycle = 0
-detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "release.4:release.5"
-engine_rule = "effect.simulated_release"
-gate = "released"
-gate_label = "It went out (in the simulation only)"
-intervene = "Nobody: the effect ran and history is not rewritten"
-kind = "intent"
-kind_label = "effect intent"
-label = "Simulated effect (nothing is sent)"
-n = 20
-node = "release.5"
-node_kind = "action"
-node_name = "Effect"
-offset = "+12d1h"
-said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
-
-[extra.cases.decided.rule]
-path = "en/rules/safe-path-to-an-effect/"
-title = "A safe path to an effect"
-
-[[extra.cases.hits]]
-label = "A node sees a different state (server B)"
-n = 14
-offset = "+10d1h"
-
-[[extra.cases.hits]]
-label = "The round fails (server B)"
-n = 15
-offset = "+11d"
-
-[[extra.cases.hits]]
-label = "The plan's nodes agree; the hold runs"
-n = 19
-offset = "+11d1h"
-
-[[extra.cases.released]]
-at = "2027-01-16T10:00:00Z"
-effect_id = "fx-49137fa79de930ac"
-kind = "simulated_release"
-kind_label = "Content handed over (simulated)"
-offset = "+12d1h"
-reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
-recipient_labels = ["the editor", "the lawyer"]
-recipients = ["rcpt.editor", "rcpt.lawyer"]
-
-[extra.cases.story]
-path = "en/simulate/recovery-after-lost-connection/"
-state = "effected"
-state_label = "Handed over"
-title = "Recovery after a lost connection"
-
-[extra.cases.use_case]
-description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
-id = "recovery-after-outage"
-path = "en/use-cases/recovery-after-lost-connection/"
-sim = "en/simulate/recovery-after-lost-connection/"
-title = "Recovery after a lost connection"
 
 [[extra.crumbs]]
 label = "Home"
@@ -241,6 +229,11 @@ at = "en/use-cases/"
 title = "Use cases"
 
 [[extra.groups.items]]
+description = "If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose."
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.groups.items]]
 description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
 path = "en/use-cases/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
@@ -260,6 +253,11 @@ at = "en/simulate/"
 title = "Simulation"
 
 [[extra.groups.items]]
+description = "No answer after a motorcycle ride: 8 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/no-answer-after-a-ride/"
+title = "Simulation: No answer after a motorcycle ride"
+
+[[extra.groups.items]]
 description = "Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's engine, in your browser."
 path = "en/simulate/recovery-after-lost-connection/"
 title = "Simulation: Recovery after a lost connection"
@@ -270,7 +268,7 @@ path = "en/simulate/no-node-agreement/"
 title = "Simulation: Missing node agreement leads to a pause"
 
 [[extra.groups.items]]
-description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
+description = "An evening walk home: one notice and nothing more: 8 steps, outcome “people told”. The command line's engine, in your browser."
 path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
 

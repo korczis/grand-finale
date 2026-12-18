@@ -18,9 +18,11 @@ model_path = "architektura/model-planu/"
 og_alt = "Jak to funguje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ…"
 og_image = "social/cs/page-how.jpg"
 path = "jak-to-funguje/"
+readers = ["everyone"]
 reference = "silent-release"
 rules_path = "pravidla/"
 title_tag = "Jak to funguje · Grand Finale"
+view = "flow"
 
 [[extra.cases]]
 end = "confirmed"
@@ -91,7 +93,7 @@ waiting = "Čeká na další cyklus nebo důkaz"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.cases]]
@@ -163,7 +165,7 @@ title = "Vědomé potvrzení uzavře cyklus"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.cases]]
@@ -204,7 +206,7 @@ title = "Ochranná lhůta a odvolání"
 [extra.cases.story]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.cases]]
@@ -245,7 +247,7 @@ title = "Ochranná lhůta a odvolání"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.cases]]
@@ -262,7 +264,7 @@ title = "Odvolání pošleš předem a pak znovu včas"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -270,8 +272,8 @@ intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Přijato"
 offset = "+24d12h"
@@ -286,7 +288,7 @@ title = "Ochranná lhůta a odvolání"
 [extra.cases.story]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.cases]]

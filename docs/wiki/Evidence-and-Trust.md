@@ -151,8 +151,10 @@ log.
 A valid signed `cancel` for this cycle, or a valid late `response` to this cycle's challenge, is
 a stand-down. Received at or before the end of the hold, it wins (`cancel.stand_down`,
 `evidence.accepted.late_confirmation`); a tie goes to the stand-down. Received after the effect,
-it is recorded (`cancel.after_effect`) and rewrites nothing. A cancel that does not verify is
-rejected with its code.
+it is recorded (`cancel.after_effect`) and rewrites nothing. A valid cancel for a cycle that has not
+opened yet, or has closed, stops nothing: the trace names it when it arrives
+(`cancel.cycle_not_open`), and the same cancel sent again while the cycle runs still wins. A cancel
+that does not verify is rejected with its code.
 
 ## Proven by
 

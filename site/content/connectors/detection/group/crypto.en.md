@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Cryptographic proof · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A reply signed with a key only you hold. It shows that it really is you…"
 og_image = "social/en/facet-detection-group-crypto.jpg"
 path = "en/connectors/detection/group/crypto/"
+readers = ["everyone"]
 title_tag = "Group: Cryptographic proof · Detection connectors · Grand Finale"
 value = "crypto"
 value_label = "Cryptographic proof"
 value_text = "A reply signed with a key only you hold. It shows that it really is you, answering this very challenge."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

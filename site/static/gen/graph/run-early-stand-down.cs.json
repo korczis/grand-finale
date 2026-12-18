@@ -25,6 +25,14 @@
       "to_label": "Cyklus se v klidu uzavřel"
     },
     {
+      "from": "step-6",
+      "from_label": "Odvolání pro cyklus, který neběží: nic nezastaví",
+      "id": "step-6:challenge.2",
+      "outcome": "+2d",
+      "to": "challenge.2",
+      "to_label": "Výzva odeslána (simulovaně)"
+    },
+    {
       "from": "confirmed",
       "from_label": "Cyklus se v klidu uzavřel",
       "id": "confirmed:challenge.2",
@@ -57,17 +65,17 @@
       "to_label": "Požádáni registrovaní přátelé"
     },
     {
-      "from": "step-12",
+      "from": "step-13",
       "from_label": "Ana: Přítel potvrzuje: nezastihl/a",
-      "id": "step-12:friends.2",
+      "id": "step-13:friends.2",
       "outcome": "+22d",
       "to": "friends.2",
       "to_label": "Okno přátel skončilo"
     },
     {
-      "from": "step-13",
+      "from": "step-14",
       "from_label": "Ben: Přítel potvrzuje: nezastihl/a",
-      "id": "step-13:friends.2",
+      "id": "step-14:friends.2",
       "outcome": "+22d6h",
       "to": "friends.2",
       "to_label": "Okno přátel skončilo"
@@ -97,17 +105,17 @@
       "to_label": "Začíná kolo shody serverů"
     },
     {
-      "from": "step-18",
+      "from": "step-19",
       "from_label": "Server A: Server plánu potvrzuje stejný stav",
-      "id": "step-18:release.2",
+      "id": "step-19:release.2",
       "outcome": "+24d1h",
       "to": "release.2",
       "to_label": "Servery plánu se shodly, běží ochranná lhůta"
     },
     {
-      "from": "step-19",
+      "from": "step-20",
       "from_label": "Server B: Server plánu potvrzuje stejný stav",
-      "id": "step-19:release.2",
+      "id": "step-20:release.2",
       "outcome": "+24d1h",
       "to": "release.2",
       "to_label": "Servery plánu se shodly, běží ochranná lhůta"
@@ -121,9 +129,9 @@
       "to_label": "Servery plánu se shodly, běží ochranná lhůta"
     },
     {
-      "from": "step-21",
+      "from": "step-22",
       "from_label": "Tvoje odvolání: nic se nestane",
-      "id": "step-21:release.3",
+      "id": "step-22:release.3",
       "outcome": "+24d12h",
       "to": "release.3",
       "to_label": "Zastaveno tebou, nic se nestane"
@@ -209,6 +217,24 @@
       "unwired": []
     },
     {
+      "after": "confirmed",
+      "id": "step-6",
+      "kind": "pause",
+      "kind_name": "Nepočítá se",
+      "kind_text": "Záznam, který plán vidí, ale neodpovídá jím na výzvu.",
+      "label": "Odvolání pro cyklus, který neběží: nic nezastaví",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odvolání pro cyklus, který neběží: nic nezastaví",
+      "terminal": false,
+      "unwired": []
+    },
+    {
       "id": "challenge.2",
       "kind": "challenge",
       "kind_name": "Výzva k ozvání",
@@ -278,7 +304,7 @@
     },
     {
       "after": "friends",
-      "id": "step-12",
+      "id": "step-13",
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
@@ -296,7 +322,7 @@
     },
     {
       "after": "friends",
-      "id": "step-13",
+      "id": "step-14",
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
@@ -365,7 +391,7 @@
     },
     {
       "after": "release",
-      "id": "step-18",
+      "id": "step-19",
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
@@ -383,7 +409,7 @@
     },
     {
       "after": "release",
-      "id": "step-19",
+      "id": "step-20",
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
@@ -418,7 +444,7 @@
     },
     {
       "after": "release.2",
-      "id": "step-21",
+      "id": "step-22",
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",

@@ -3,7 +3,7 @@
 description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
 template = "gf/audience.html"
 title = "What a friend sees when asked to confirm"
-weight = 3
+weight = 4
 
 [extra]
 alt = "pro-koho/rodina-a-pratele/"
@@ -22,9 +22,11 @@ og_alt = "What a friend sees when asked to confirm – A Grand Finale card pictu
 og_image = "social/en/audience-family-friends.jpg"
 path = "en/for/family-and-friends/"
 portrait = "img/persona-family-friends.webp"
+readers = ["family-friends"]
 steps = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
 templates = []
 title_tag = "What a friend sees when asked to confirm · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -640,6 +642,12 @@ title = "Trusted contacts"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[extra.opens]
+label = "Story"
+path = "en/use-cases/friend-confirmation/?view=story"
+title = "A friend's confirmation closes the cycle"
+view = "story"
 
 [[extra.read_in]]
 path = "en/for/digital-legacy/"

@@ -1,12 +1,12 @@
 ---
 title: "motorcycle-ride"
-description: "A two-hour motorcycle ride with a heartbeat every 15 minutes: the seven outcomes of the Grand Finale Safety brief, each with its recorded trace."
+description: "A two-hour motorcycle ride with a heartbeat every 15 minutes: the nine outcomes a page shows minute by minute, each with its recorded trace."
 ---
 
 # motorcycle-ride
 
-A two-hour motorcycle ride with a heartbeat every 15 minutes: the seven outcomes of the Grand
-Finale Safety brief, each with its recorded trace.
+A two-hour motorcycle ride with a heartbeat every 15 minutes: the nine outcomes a page
+shows minute by minute, each with its recorded trace.
 
 The session [`motorcycle-ride.session.json`](../motorcycle-ride.session.json): Jonas rides out and
 back along an agreed corridor, 10:00 to 12:00, and authorizes the session himself. His partner may
@@ -30,10 +30,14 @@ confirmed by the engine.
 | [late-return.trace.json](late-return.trace.json) | Recorded trace: Late return |
 | [lost-connectivity.scenario.json](lost-connectivity.scenario.json) | Lost connectivity |
 | [lost-connectivity.trace.json](lost-connectivity.trace.json) | Recorded trace: Lost connectivity |
+| [missed-check-in.scenario.json](missed-check-in.scenario.json) | Missed check-in |
+| [missed-check-in.trace.json](missed-check-in.trace.json) | Recorded trace: Missed check-in |
 | [no-observer-available.scenario.json](no-observer-available.scenario.json) | No observer available |
 | [no-observer-available.trace.json](no-observer-available.trace.json) | Recorded trace: No observer available |
 | [normal-completion.scenario.json](normal-completion.scenario.json) | Normal completion |
 | [normal-completion.trace.json](normal-completion.trace.json) | Recorded trace: Normal completion |
+| [position-unavailable.scenario.json](position-unavailable.scenario.json) | Position unavailable |
+| [position-unavailable.trace.json](position-unavailable.trace.json) | Recorded trace: Position unavailable |
 | [possible-incident.scenario.json](possible-incident.scenario.json) | Possible incident |
 | [possible-incident.trace.json](possible-incident.trace.json) | Recorded trace: Possible incident |
 | [route-deviation.scenario.json](route-deviation.scenario.json) | Route deviation |

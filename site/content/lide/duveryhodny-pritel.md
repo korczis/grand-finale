@@ -25,8 +25,10 @@ og_image = "social/cs/people-trusted-friend.jpg"
 path = "lide/duveryhodny-pritel/"
 portrait = "gen/person-trusted-friend.svg"
 position = [2, 7]
+readers = ["everyone"]
 steps = ["Přítel si vytvoří vlastní klíč; ty do plánu zaregistruješ jeho veřejnou část.", "Když tvé okno uplyne a kanály byly ověřeně zdravé, dostane žádost s termínem.", "Zkusí tě zastihnout po svém: zavolá, zajde za tebou, zeptá se rodiny.", "Do termínu podepíše „zastihl jsem“, nebo „nezastihl jsem“."]
 title_tag = "Důvěryhodný přítel: podepíše, jestli tě zastihl · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -68,7 +70,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]

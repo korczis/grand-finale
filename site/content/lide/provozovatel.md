@@ -25,8 +25,10 @@ og_image = "social/cs/people-operator.jpg"
 path = "lide/provozovatel/"
 portrait = "gen/person-operator.svg"
 position = [6, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Provozovatel: plán hostuje, ale nerozhoduje · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"
@@ -136,7 +138,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.cases.use_case]

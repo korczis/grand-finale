@@ -3,7 +3,7 @@
 description = "Majitelka dílny zmešká termín a odpoví až během dotazu na přátele. Proč platná pozdní odpověď cyklus zavře a nic se nepředá."
 template = "gf/audience.html"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
-weight = 10
+weight = 11
 
 [extra]
 alt = "en/for/family-business/"
@@ -22,9 +22,11 @@ og_alt = "Rodinná firma: pozdní odpověď nic nepokazí – Karta Grand Finale
 og_image = "social/cs/audience-family-business.jpg"
 path = "pro-koho/rodinna-firma/"
 portrait = "img/persona-family-business.webp"
+readers = ["family-business"]
 steps = ["Výzva odejde e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Ester má plnou dílnu a za 7 dní neodpoví, ačkoli cesty k ní prokazatelně fungovaly.", "Plán se zeptá tří přátel. Ana už po 2 hodinách podepíše, že Ester nezastihla.", "Za 1 den po termínu Ester odpověď podepíše. Je pozdní, ale platná: cyklus se zavře a nic se nepředá."]
 templates = []
 title_tag = "Rodinná firma: pozdní odpověď nic nepokazí · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -330,6 +332,12 @@ title = "Eskalace a ochranná lhůta"
 path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/pozdni-odpoved/?view=story"
+title = "Pozdní odpověď cyklus zastaví"
+view = "story"
 
 [[extra.read_in]]
 path = "pro-koho/novinari/"

@@ -24,8 +24,10 @@ og_alt = "Plán pozastaven: bezpečné zastavení s důvodem – Karta Grand Fin
 og_image = "social/cs/feedback-plan-paused.jpg"
 path = "zpetna-vazba/plan-pozastaven/"
 position = [10, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Plán pozastaven: bezpečné zastavení s důvodem · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Who can see it: public · Release connectors – A Grand Finale card picturing the made-up people the page is for: Anyone can see the result. So it needs the strictest checks, and it never involves a…"
 og_image = "social/en/facet-release-visibility-public.jpg"
 path = "en/connectors/release/visibility/public/"
+readers = ["everyone"]
 title_tag = "Who can see it: public · Release connectors · Grand Finale"
 value = "public"
 value_label = "public"
 value_text = "Anyone can see the result. So it needs the strictest checks, and it never involves a secret."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

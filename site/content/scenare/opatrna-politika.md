@@ -3,7 +3,7 @@
 description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 template = "gf/use_case.html"
 title = "Stejné mlčení, opatrnější pravidlo"
-weight = 11
+weight = 12
 
 [extra]
 actors = ["Autor plánu", "Přátelé", "Pravidlo plánu"]
@@ -19,12 +19,14 @@ og_alt = "Stejné mlčení, opatrnější pravidlo – Karta Grand Finale s obr�
 og_image = "social/cs/use-case-cautious-policy.jpg"
 outcome = "[Cyklus](/grand-finale/slovnik/#cycle) 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a [plán](/grand-finale/slovnik/#plan) se pozastaví."
 path = "scenare/opatrna-politika/"
+readers = ["self-hosters"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/opatrna-politika/"
 situation = "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious."
 table = [["Běžný průběh", "Stejné ověřené mlčení jako při předání archivu, ale plán používá policy.cautious.", "Cyklus 0 jen znovu zkontroluje, v cyklu 1 je potřeba všech tří přátel; dva nestačí a plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Pravidlo navrhne nižší práh", "Hostitel odmítne, pauza", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Po prvním zmeškaném cyklu se ukáže, že v jeho okně nefungovaly dva kanály", "První cyklus přestane platit jako mlčení: plán se zeptá ještě jednou, pak se pozastaví a přátel se neptá", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Stejné mlčení, opatrnější pravidlo"
 title_tag = "Stejné mlčení, opatrnější pravidlo · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

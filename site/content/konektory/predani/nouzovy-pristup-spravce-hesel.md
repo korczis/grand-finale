@@ -22,6 +22,7 @@ lead = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve 
 og_alt = "Nouzový přístup ke správci hesel bez předání hesla – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve…"
 og_image = "social/cs/connector-password-manager-emergency-access.jpg"
 path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+readers = ["digital-legacy", "family-friends", "self-hosters", "family-business"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Nouzový přístup ke správci hesel bez předání hesla · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

@@ -21,6 +21,7 @@ lead = "Plná moc, rozhodnutí soudu nebo opatrovnictví mohou podmínky plánu 
 og_alt = "Právní dokument jako podmínka plánu, nikdy jako povolení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plná moc, rozhodnutí soudu nebo opatrovnictví mohou podmínky…"
 og_image = "social/cs/connector-legal-document-verification.jpg"
 path = "konektory/detekce/overeni-pravniho-dokumentu/"
+readers = ["digital-legacy", "family-friends"]
 role = "evidence"
 role_label = "vnější důkaz"
 role_text = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."

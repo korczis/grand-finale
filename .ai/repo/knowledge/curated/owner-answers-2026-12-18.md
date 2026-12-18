@@ -205,3 +205,86 @@ at about 14:05Z, in Czech; quoted as asked.
   veřejný web; po každém zkontroluji produkci."
 - Consequence: the five land in that order, each with a green CI and after production serves the
   one before it. The answer covers these five pull requests only.
+
+## The wiki is published once, after the approved pull requests
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 14:45Z, in Czech; quoted as asked.
+
+- Question: "Smím zveřejnit wiki projektu Grand Finale na GitHubu? Naposledy se publikovala dnes v
+  01:32 a chybí v ní mimo jiné návod, jak stejný plán vyzkoušet v prohlížeči a v příkazové řádce.
+  Zkušební běh ukázal změnu 60 ze 78 stránek: 14 nových, 1 odstraněná (docs-adr, už nemá zdroj),
+  ostatní upravené. Žádnou z nich nikdo neupravoval ručně."
+- Answer: "Ano, po sloučení řady (Recommended)"
+- What the option said: "Zveřejním ji jednou, až budou v main PR #122, #117, #118 a #119, které jsi
+  už schválil. Wiki pak bude odpovídat webu. Cena: návod tam bude až po nich, podle fronty CI
+  nejspíš za několik hodin."
+- Correction: the question miscounted. The dry run had 15 new pages, 44 updated and 1 removed.
+- Consequence: `scripts/wiki-sync.sh --apply` runs once, from main, after those four are merged, with
+  the digest of a new dry run. A page that someone edited by hand by then stops it and is asked
+  about again.
+
+## Build output of an ended session is deleted
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 16:07Z, in Czech; quoted as asked.
+
+- Question: "Na Macu je volných 39,7 GiB, ale buildy smějí začít až od 40 GiB, takže teď stojí moje
+  kontrola příběhu motorkáře (#112) a jízdy po minutách (#120) a za ní další dvě relace. Místo drží
+  výstupy buildů po relaci, která už skončila, ve složkách grand-finale-wt/feature/shorter-pages
+  (asi 4,0 GiB), feature/whole-plan-player (0,4 GiB) a feature/navigation-redesign (0,6 GiB). Nic
+  v nich neběží a git tyto výstupy ignoruje. Smím je smazat?"
+- Answer: "Ano, ve všech třech (Recommended)"
+- What the option said: "Smažu jen složky target, site/public, test-results a node_modules,
+  dohromady asi 5 GiB. Zdrojové soubory, větve i 6 neuložených změn v shorter-pages zůstanou. Cena:
+  kdo na těch větvích bude pokračovat, musí je znovu sestavit."
+- Consequence: deleted at 16:08Z; `df` read 39.65 GiB free before and 43.57 GiB after. The branches and
+  the six uncommitted changes in feature/shorter-pages are untouched. The answer covers these three
+  worktrees only.
+
+## The third train, the rule explorer, and the design of I0196
+
+Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18
+between 17:35Z and 17:59Z, in Czech; quoted as asked.
+
+- Question: "Smím sloučit PR #125 v Grand Finale do main a tím ho nasadit na veřejný web? Spojuje
+  pět hotových větví: každé publikum se otevře ve svém pohledu, ovládací prvky na telefonu mají
+  aspoň 44 px, stránky konektorů říkají, co konektor neumí, a odkazují na schéma svých dat. V enginu
+  přibývá jen poznámka v záznamu, když odvolání přijde pro kolo, které neběží; rozhodnutí ani účinky
+  se nemění. Zapisuje také 37 hotových úkolů. Druhá relace ho zkontrolovala bez námitek."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude celé CI zelené a až web poslouží a ověří #119. Po nasazení
+  zkontroluji produkci. Cena: změní se otisk jednoho uloženého scénáře (early-stand-down)."
+- Question: "Smím po #125 sloučit a nasadit i PR #123? Stránka každého pravidla nově ukáže jeden
+  případ, který pravidlo přijme, a jeden, který odmítne. Oba spočítá skutečné jádro, čtenář je může
+  změnit a spustit znovu, a u pravidla je odkaz na funkci a test, které ho hlídají. Simulace ani
+  rozhodování jádra se nemění. Připravila ho jiná relace a musí ho ještě spojit s #125."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude spojený s #125, celé CI zelené a web poslouží a ověří #125. Cena:
+  jedno další nasazení, zhruba hodina čekání na CI a kontrolu produkce."
+- Question: "Schvaluješ dodatečně návrh opravy enginu I0196? Je na main už od rána, ale tvůj souhlas
+  s návrhem, který úkol vyžaduje, jsem v záznamech nenašel. Dřív platilo: když odvolání přišlo před
+  začátkem kola a pak znovu včas, engine to včasné zahodil jako kopii a simulované předání proběhlo.
+  Teď včasné odvolání kolo zastaví. Kopie se dál nikdy nepočítá dvakrát do kvora."
+- Answer: "Schvaluji (Recommended)"
+- What the option said: "Zapíšu tvou odpověď do repozitáře a úkol uzavřu. Kód se nemění."
+- Consequence: #125 and then #123 land, each with green CI and once production serves and has
+  verified the one before it.
+- Correction to the third question: it said that no approval of I0196 was on record. One was. The
+  issue's own `why` quotes "Ano, opravit (Recommended)" and "Ano, opravit stejně (Recommended)" from
+  session df513bc2, given before the repair landed. The question was not needed; the answer agrees.
+
+## The long texts: pull request #127 and the branch after it
+
+Asked through the question dialog in session 7e027337-ddf9-4ee4-950f-b0d29373962b on 2026-12-18
+at about 18:56Z, in Czech; quoted as asked.
+
+- Question: "Souhlasíš se sloučením a nasazením dlouhých textů na web, jakmile projdou všechny
+  testy? Jde o dvě části: #127 (15 stránek „Pro koho“ a fotka v náhledu při sdílení) a potom druhou
+  větev (scénáře, 60 konektorů, glosář). Session, která slučuje, na to chce tvůj výslovný souhlas."
+- Answer: "Obě části (Recommended)"
+- What the option said: "Každá se sloučí a nasadí, jakmile jí projdou všechny testy v CI. Výsledek
+  ti pak otevřu na živém webu. Cena: texty uvidíš až po nasazení, případné úpravy půjdou další
+  změnou."
+- Consequence: #127 (I0219) and then feature/page-family-articles (I0220) land, each with all its
+  checks green. The owner reads the texts on the live site; changes they ask for are a new change.

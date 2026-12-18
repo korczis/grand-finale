@@ -27,6 +27,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
 | [record_table.html](record_table.html) | The engine's own record of a run, for engineers: each step with its exact time, kind, rule id and detail, as one table that never scrolls sideways. |
 | [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the run's own flowchart (never the plan's, which many runs share), the controls and the timeline of the run, all on one step. |
+| [session.html](session.html) | A safety session minute by minute (registry/sessions.toml, xtask/src/sessions.rs, component gfSession in js/gf-session.js): what can happen on the way, the position on the agreed route, the state and who is told what. |
 | [sheet.html](sheet.html) | A story on one A4 sheet (I0193, I0194), of a scenario or of an audience: `ex.sheet`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |

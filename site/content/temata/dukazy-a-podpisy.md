@@ -17,7 +17,9 @@ lead = "Každá odpověď nese podpis a patří k jednomu plánu, cyklu a výzv�
 og_alt = "Důkazy a podpisy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak plán pozná pravou odpověď od podvržené, opožděné nebo zopakované a co z toho zapíše."
 og_image = "social/cs/topic-evidence.jpg"
 path = "temata/dukazy-a-podpisy/"
+readers = ["everyone"]
 title_tag = "Důkazy a podpisy · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"
@@ -196,7 +198,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
@@ -277,12 +279,12 @@ path = "simulace/aktivita-neni-potvrzeni/"
 title = "Simulace: Aktivita není potvrzení"
 
 [[extra.groups.items]]
-description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „uzavřeno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/bezne-potvrzeni/"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.items]]
-description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 23, výsledek „zastaveno včas“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/planovana-nepritomnost/"
 title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 

@@ -14,7 +14,9 @@ nav_name = "Vstupní konektory"
 og_alt = "Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je…"
 og_image = "social/cs/page-connectors_detection.jpg"
 path = "konektory/detekce/"
+readers = ["everyone"]
 title_tag = "Konektory detekce · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

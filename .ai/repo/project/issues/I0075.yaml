@@ -42,4 +42,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:51:21Z
+started_at: 2026-12-18T15:51:08Z
+started_event: sha256:818d7f1194fe41577b867ef12e799a16baa8d4c1648a2004cd0a6ab2b3b94903
+verified_at: 2026-12-18T15:51:13Z
+verified_event: sha256:954baf5c1204836dbb4204fb420f7f3f8b910b2e898de0dc493142af6a20d89c
+completed_at: 2026-12-18T15:51:21Z
+completed_event: sha256:6a5b2fbaef7753745b720ae786774561de7e445dc6652b8f63700f8eb47e540d
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: facets.spec.mjs:18 every facet and value of the inventory is a page in both languages; facets.spec.mjs:38 value page detection/group=channels lists its connectors and filters the explorer (and 38 more); facets.spec.mjs:53 facet page detection/group lists every value with its count (and 9 more); facets.spec.mjs:66 a filter is chosen by its name, and every value page is one link away; facets.spec.mjs:84 a connector page links every badge to its value page; facets.spec.mjs:99 a value page switches language to its counterpart; facets.spec.mjs:108 the explorer browse section leads to every value page; facets.spec.mjs:124 facet and value pages fit, with 44 px targets. ci run 50322062583: site::connectors::tests::a_facet_value_without_its_explanation_is_refused, site::connectors::tests::a_query_string_only_facet_is_refused, site::connectors::tests::facet_routes_are_derived_from_labels_and_ids"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:51:18Z

@@ -3,7 +3,7 @@
 description = "Passing a digital archive to a designated recipient: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Passing a digital archive to a designated recipient"
-weight = 2
+weight = 3
 
 [extra]
 alt = "simulace/predani-digitalniho-archivu/"
@@ -17,8 +17,10 @@ lang = "en"
 og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card picturing the made-up people the page is for: Passing a digital archive to a designated recipient: 16 steps, outcome…"
 og_image = "social/en/simulation-archive-handover.jpg"
 path = "en/simulate/digital-archive-handover/"
+readers = ["digital-legacy"]
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
 title_tag = "Simulation: Passing a digital archive to a designated recipient"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -429,7 +431,7 @@ title = "A safe path to an effect"
 [extra.next]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.player]
@@ -438,10 +440,10 @@ nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "st
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
 [extra.prev]
-path = "en/simulate/a-trusted-person-gets-in-touch/"
-state = "awaiting"
-state_label = "Waiting"
-title = "Someone you trust gets in touch"
+path = "en/simulate/no-answer-after-a-ride/"
+state = "effected"
+state_label = "People told"
+title = "No answer after a motorcycle ride"
 
 [[extra.read_in]]
 path = "en/for/digital-legacy/"

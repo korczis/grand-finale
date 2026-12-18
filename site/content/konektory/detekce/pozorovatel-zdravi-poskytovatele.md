@@ -21,6 +21,7 @@ lead = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když pos
 og_alt = "Když spadne pošta nebo SMS brána: ticho se nepočítá – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když…"
 og_image = "social/cs/connector-provider-health-observer.jpg"
 path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+readers = ["self-hosters", "conflict-zones", "journalists"]
 role = "observer"
 role_label = "pozorování"
 role_text = "Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav."
@@ -29,6 +30,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."

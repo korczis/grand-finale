@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Sensitivity: high sensitivity · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A leak would hurt you or the people around you. So: encryption, the smallest…"
 og_image = "social/en/facet-detection-sensitivity-high.jpg"
 path = "en/connectors/detection/sensitivity/high/"
+readers = ["everyone"]
 title_tag = "Sensitivity: high sensitivity · Detection connectors"
 value = "high"
 value_label = "high sensitivity"
 value_text = "A leak would hurt you or the people around you. So: encryption, the smallest possible circle and strict conditions."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

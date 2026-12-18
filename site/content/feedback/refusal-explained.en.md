@@ -24,8 +24,10 @@ og_alt = "Refusal explained: why a piece of evidence does not count – A Grand 
 og_image = "social/en/feedback-refusal-explained.jpg"
 path = "en/feedback/refusal-explained/"
 position = [9, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Refusal explained: why a piece of evidence does not count"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

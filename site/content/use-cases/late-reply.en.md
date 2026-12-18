@@ -3,7 +3,7 @@
 description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
 template = "gf/use_case.html"
 title = "A late reply stops the cycle"
-weight = 8
+weight = 9
 
 [extra]
 actors = ["Principal", "Friends"]
@@ -20,12 +20,14 @@ og_alt = "A late reply stops the cycle – A Grand Finale card picturing the mad
 og_image = "social/en/use-case-late-reply.jpg"
 outcome = "The cycle is stood down; no release starts."
 path = "en/use-cases/late-reply/"
+readers = ["digital-legacy", "conflict-zones", "family-business", "solo-travellers"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/late-reply/"
 situation = "The window ended as verified silence and friends were asked. A day later a signed reply arrives."
 table = [["Normal course", "The window ended as verified silence and friends were asked. A day later a signed reply arrives.", "The cycle is stood down; no release starts.", ["Stopped in time, nothing goes out"]], ["Exception", "A reply made out for another cycle", "Not counted", ["The system stops and waits for a person"]], ["Exception", "A reply after the effect", "Recorded as late", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): A late reply stops the cycle"
 title_tag = "A late reply stops the cycle · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -566,10 +568,10 @@ reason = "next cycle 1 opens"
 released = []
 scenario = "late-confirmation"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 timeline = "gen/timeline-late-confirmation.svg"
 trace_digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
-worded = "awaiting"
+worded = "cancelled"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

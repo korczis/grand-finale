@@ -25,4 +25,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check of /jak-to-funguje/ on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:51:53Z
+started_at: 2026-12-18T15:51:41Z
+started_event: sha256:e7014df044e199d8795dc97127ce78af395273452774b41a1a6d47a1fa6922e3
+verified_at: 2026-12-18T15:51:44Z
+verified_event: sha256:585bf1c6ae2dfe2d76ba7a57ecc3f70843a88e41e5e4e5dd09bcdfad9855a0f5
+completed_at: 2026-12-18T15:51:53Z
+completed_event: sha256:71fb40a94bbda46e67429ca460406918b2844d2bb4974e6de2710e06e9d30c78
+evidence:
+  - covers: "the served commit and a real-browser check of /jak-to-funguje/ on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: reader.spec.mjs:178 how it works: pictures follow the theme at real size, markers never overlap, everything li"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:51:50Z

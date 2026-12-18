@@ -14,7 +14,9 @@ lead = "For each role: what it sees, what it may do, why it takes part, and what
 og_alt = "People and roles – A Grand Finale card picturing the made-up people the page is for: Who takes part in a plan: you, your friends, coordinators, recipients, an independent witness, the operator, and…"
 og_image = "social/en/page-people.jpg"
 path = "en/people/"
+readers = ["everyone"]
 title_tag = "People and roles · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

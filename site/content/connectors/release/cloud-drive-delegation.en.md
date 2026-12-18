@@ -22,6 +22,7 @@ lead = "Instead of copying, named people get time-limited, read-only access to o
 og_alt = "Giving your people access to a cloud drive folder – A Grand Finale card picturing the made-up people the page is for: Proposed. Instead of copying, named people get time-limited, read-only access to…"
 og_image = "social/en/connector-cloud-drive-delegation.jpg"
 path = "en/connectors/release/cloud-drive-delegation/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Giving your people access to a cloud drive folder · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

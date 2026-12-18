@@ -24,8 +24,10 @@ og_alt = "Kolo shody koordinátorů: všichni musí vidět totéž – Karta Gra
 og_image = "social/cs/activity-coordination-round.jpg"
 path = "udalosti/kolo-shody-uzlu/"
 position = [9, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Kolo shody koordinátorů: všichni musí vidět totéž · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

@@ -24,8 +24,10 @@ og_alt = "Simulovaný účinek: co by se stalo, ale nestalo – Karta Grand Fina
 og_image = "social/cs/feedback-effect-simulated.jpg"
 path = "zpetna-vazba/simulovany-ucinek/"
 position = [8, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Simulovaný účinek: co by se stalo, ale nestalo · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

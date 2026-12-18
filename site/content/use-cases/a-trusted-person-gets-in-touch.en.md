@@ -21,12 +21,14 @@ og_alt = "Someone you trust gets in touch – A Grand Finale card picturing the 
 og_image = "social/en/use-case-trusted-person-reaches.jpg"
 outcome = "The [plan](/grand-finale/en/glossary/#plan) asks her sister, a [friend](/grand-finale/en/glossary/#friend) and a neighbour to get in touch. Her sister reaches her, signs it, and the [cycle closes](/grand-finale/en/glossary/#complete)."
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
+readers = ["away-for-a-while"]
 recipients = "Nobody receives anything: the plan has no document, no recipient and no effect."
 sim_path = "en/simulate/a-trusted-person-gets-in-touch/"
 situation = "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time."
 table = [["Normal course", "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time.", "The plan asks her sister, a friend and a neighbour to get in touch. Her sister reaches her, signs it, and the cycle closes.", ["The cycle closes calmly"]], ["Exception", "Klára answers within the 7-day window", "The cycle closes and nobody else is asked", ["The cycle closes calmly"]], ["Exception", "Neither of the ways can be shown to have worked", "Unknown: the plan stops and asks nobody", ["The system stops and waits for a person"]], ["Exception", "Nobody reaches her in 3 days", "The plan stops and the next step is up to people", ["The system stops and waits for a person"]], ["Exception", "Someone signs with a key that is not theirs", "The signature is rejected and closes nothing", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Someone you trust gets in touch"
 title_tag = "Someone you trust gets in touch · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
@@ -354,10 +356,10 @@ reason = "next cycle 1 opens"
 released = []
 scenario = "trusted-person-reaches"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 timeline = "gen/timeline-trusted-person-reaches.svg"
 trace_digest = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
-worded = "awaiting"
+worded = "confirmed"
 
 [[extra.sim.intents]]
 at = "2027-06-07T09:00:00Z"

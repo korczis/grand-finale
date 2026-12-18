@@ -22,6 +22,7 @@ lead = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení ne
 og_alt = "Webová stránka, která vyjde, až to plán dovolí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo…"
 og_image = "social/cs/connector-static-website.jpg"
 path = "konektory/predani/zverejneni-webove-stranky/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Webová stránka, která vyjde, až to plán dovolí · Grand Finale"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 
@@ -336,7 +338,7 @@ title = "Zveřejnit připravený obsah"
 [extra.text]
 configure = ["Napiš a připrav stránku a nech si ji od někoho, komu věříš, přečíst.", "Projdi, jestli neprozrazuje nic o jiných lidech, co by je mohlo ohrozit.", "Vyber hosting a adresu a zjisti, jak dlouho tam stránka vydrží, když ji nikdo neplatí.", "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé doručení.", "V simulaci si vyzkoušej, že podepsané odvolání během zadržení zveřejnění zastaví."]
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: tvoje podepsané odvolání během zadržení efekt zruší. Samotné nasazení stránky simulace zatím nemodeluje."
-failure = "Když hosting nasazení odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí. Plán nehledá jiný hosting sám od sebe."
+failure = "Když hosting nasazení odmítne nebo je nedostupný, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se připravené soubory webu liší od otisku v plánu, nenasadí se. Plán nehledá jiný hosting sám od sebe."
 inputs = ["schválený plán s pravidlem pro tento efekt", "připravená stránka s otiskem obsahu"]
 interacts = "Často jde po soukromém doručení dopisů blízkým: ti se mají dozvědět první, ne z internetu. Stránka na vlastní adrese potřebuje, aby doména nevypršela, proto se pojí s předáním domény a DNS."
 name = "Zveřejnění webové stránky"

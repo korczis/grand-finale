@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Status: documented · Release connectors – A Grand Finale card picturing the made-up people the page is for: The engine knows it, but nothing runs it: either no example uses it, or the engine refuses…"
 og_image = "social/en/facet-release-status-documented.jpg"
 path = "en/connectors/release/status/documented/"
+readers = ["everyone"]
 title_tag = "Status: documented · Release connectors · Grand Finale"
 value = "documented"
 value_label = "documented"
 value_text = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

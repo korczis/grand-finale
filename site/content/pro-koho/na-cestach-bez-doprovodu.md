@@ -3,7 +3,7 @@
 description = "Turistka pošle odvolání ještě před túrou a myslí si, že má klid. Proč ho plán nepočítá a co ho nakonec doopravdy zastaví."
 template = "gf/audience.html"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
-weight = 13
+weight = 14
 
 [extra]
 alt = "en/for/solo-travellers/"
@@ -22,9 +22,11 @@ og_alt = "Sólo na cestách: odvolání poslané předem nestačí – Karta Gra
 og_image = "social/cs/audience-solo-travellers.jpg"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 portrait = "img/persona-solo-travellers.webp"
+readers = ["solo-travellers"]
 steps = ["Na první výzvu Klára odpoví za 1 den. Pak podepíše odvolání pro příští cyklus, který ještě nezačal.", "Nový cyklus se otevře 14 dní po prvním, jako by žádné odvolání nebylo. Klára je na hřebeni a 7 dní neodpoví.", "Ana a Ben podepíšou, že ji nezastihli. Dva ze tří serverů se shodnou a běží 24hodinová ochranná lhůta.", "Za 11 hodin dojde Klára na chatu se signálem a odvolání pošle znovu. Teď platí: cyklus se zavře a nic se nepředá."]
 templates = []
 title_tag = "Sólo na cestách: odvolání poslané předem nestačí · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -347,6 +349,12 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
 
+[extra.opens]
+label = "Časová osa"
+path = "scenare/planovana-nepritomnost/?view=timeline"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+view = "timeline"
+
 [[extra.read_in]]
 path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
@@ -431,6 +439,11 @@ times = 1
 [[extra.sheet.moments]]
 label = "Cyklus uzavřen"
 offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Odvolání pro cyklus, který neběží: nic nezastaví"
+offset = "+2d"
 times = 1
 
 [[extra.sheet.moments]]
@@ -524,7 +537,7 @@ text = ["Grand Finale nenahradí horskou službu ani domluvu doma: nezná tvou t
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077"
+digest = "sha256:8376250d3b8576273c605cf79e58bdf95894168c3ac06787540b6477520d25df"
 scenario = "early-stand-down"
 
 [extra.story]

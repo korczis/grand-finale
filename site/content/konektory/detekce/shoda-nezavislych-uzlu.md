@@ -21,6 +21,7 @@ lead = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán
 og_alt = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Několik nezávislých koordinátorů musí potvrdit totéž…"
 og_image = "social/cs/connector-distributed-node-observation.jpg"
 path = "konektory/detekce/shoda-nezavislych-uzlu/"
+readers = ["self-hosters", "conflict-zones", "whistleblowers"]
 role = "agreement"
 role_label = "shoda serverů"
 role_text = "Několik nezávislých serverů musí dojít ke stejnému závěru. Shoda strojů není svědectví lidí."
@@ -29,6 +30,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."

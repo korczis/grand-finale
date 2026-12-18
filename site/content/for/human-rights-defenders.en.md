@@ -3,7 +3,7 @@
 description = "Someone keeps answering in a lawyer's place. How the plan recognises a forgery, what it records about it and why it then stops."
 template = "gf/audience.html"
 title = "Human rights defenders: a forged answer does not pass"
-weight = 12
+weight = 13
 
 [extra]
 alt = "pro-koho/obhajci-lidskych-prav/"
@@ -22,9 +22,11 @@ og_alt = "Human rights defenders: a forged answer does not pass – A Grand Fina
 og_image = "social/en/audience-human-rights-defenders.jpg"
 path = "en/for/human-rights-defenders/"
 portrait = "img/persona-human-rights-defenders.webp"
+readers = ["human-rights-defenders"]
 steps = ["Lucía signs the first challenge within 1 day and the cycle closes. The next one begins after 14 days.", "Someone repeats her old answer, signs with another key and guesses the code. None of it counts.", "The window ends after 7 days with no valid answer. The plan asks the friends and nobody signs anything within 3 days.", "Without the friends agreeing, the plan stops and waits for a person. Nobody gets anything."]
 templates = []
 title_tag = "Human rights defenders: a forged answer does not pass"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -325,6 +327,12 @@ title = "Evidence verification"
 path = "en/features/trusted-contacts/"
 text = "Rotating friends' keys mid-cycle is a design."
 title = "Trusted contacts"
+
+[extra.opens]
+label = "Story"
+path = "en/use-cases/forged-replies/?view=story"
+title = "Forged and replayed replies"
+view = "story"
 
 [[extra.read_in]]
 path = "en/for/journalists/"

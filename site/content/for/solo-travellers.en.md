@@ -3,7 +3,7 @@
 description = "A hiker sends a stand-down before her trip and thinks the matter is settled. Why the plan does not count it, and what really stops it."
 template = "gf/audience.html"
 title = "Travelling solo: a stand-down sent ahead is not enough"
-weight = 13
+weight = 14
 
 [extra]
 alt = "pro-koho/na-cestach-bez-doprovodu/"
@@ -22,9 +22,11 @@ og_alt = "Travelling solo: a stand-down sent ahead is not enough – A Grand Fin
 og_image = "social/en/audience-solo-travellers.jpg"
 path = "en/for/solo-travellers/"
 portrait = "img/persona-solo-travellers.webp"
+readers = ["solo-travellers"]
 steps = ["Klára answers the first challenge within 1 day. Then she signs a stand-down for the next cycle, which has not begun.", "The new cycle opens 14 days after the first, as if there were no stand-down. Klára is on a ridge and does not answer for 7 days.", "Ana and Ben sign that they could not contact her. Two of three nodes agree and a 24-hour hold is running.", "After 11 hours Klára gets to a hut with signal and sends the stand-down again. Now it counts: the cycle closes and nothing is handed over."]
 templates = []
 title_tag = "Travelling solo: a stand-down sent ahead is not enough"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -347,6 +349,12 @@ path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
 
+[extra.opens]
+label = "Timeline"
+path = "en/use-cases/planned-absence/?view=timeline"
+title = "A planned absence: a stand-down ahead is not enough"
+view = "timeline"
+
 [[extra.read_in]]
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
@@ -431,6 +439,11 @@ times = 1
 [[extra.sheet.moments]]
 label = "The cycle closes"
 offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+offset = "+2d"
 times = 1
 
 [[extra.sheet.moments]]
@@ -524,7 +537,7 @@ text = ["Grand Finale does not replace mountain rescue or a word with people at 
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077"
+digest = "sha256:8376250d3b8576273c605cf79e58bdf95894168c3ac06787540b6477520d25df"
 scenario = "early-stand-down"
 
 [extra.story]

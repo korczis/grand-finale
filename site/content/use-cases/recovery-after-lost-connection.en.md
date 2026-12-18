@@ -3,7 +3,7 @@
 description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
 template = "gf/use_case.html"
 title = "Recovery after a lost connection"
-weight = 6
+weight = 7
 
 [extra]
 actors = ["Nodes A, B, C (simulated)", "Friends", "Recipients"]
@@ -19,12 +19,14 @@ og_alt = "Recovery after a lost connection – A Grand Finale card picturing the
 og_image = "social/en/use-case-recovery-after-outage.jpg"
 outcome = "Round 0 fails on disagreement, round 1 agrees, and after the [hold](/grand-finale/en/glossary/#hold) the [simulated effect](/grand-finale/en/glossary/#simulated-effect) runs under the same [effect](/grand-finale/en/glossary/#action) id."
 path = "en/use-cases/recovery-after-lost-connection/"
+readers = ["conflict-zones"]
 recipients = "Recipients receive the synthetic document only after agreement and the hold."
 sim_path = "en/simulate/recovery-after-lost-connection/"
 situation = "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered."
 table = [["Normal course", "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered.", "Round 0 fails on disagreement, round 1 agrees, and after the hold the simulated effect runs under the same effect id.", ["The handover happens (simulated)"]], ["Exception", "Disagreement in the last round too", "Pause", ["The system stops and waits for a person"]], ["Exception", "A stand-down during the rounds, also after the servers disagreed", "Action cancelled", ["Stopped in time, nothing goes out"]]]
 timeline_alt = "Timeline (derived from the simulation): Recovery after a lost connection"
 title_tag = "Recovery after a lost connection · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

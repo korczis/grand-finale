@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: public disclosure · Release connectors – A Grand Finale card picturing the made-up people the page is for: Makes content available to anyone. A publication cannot be taken back. Release…"
 og_image = "social/en/facet-release-role-public-disclosure.jpg"
 path = "en/connectors/release/role/public-disclosure/"
+readers = ["everyone"]
 title_tag = "What it does: public disclosure · Release connectors"
 value = "public-disclosure"
 value_label = "public disclosure"
 value_text = "Makes content available to anyone. A publication cannot be taken back."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

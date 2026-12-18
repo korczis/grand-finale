@@ -21,6 +21,7 @@ lead = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webho
 og_alt = "Potvrzení podepsaným webhookem z vlastního nástroje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný…"
 og_image = "social/cs/connector-signed-webhook.jpg"
 path = "konektory/detekce/podepsany-webhook/"
+readers = ["self-hosters"]
 role = "authenticator"
 role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení podepsaným webhookem z vlastního nástroje"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."

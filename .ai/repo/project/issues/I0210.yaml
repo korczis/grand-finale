@@ -1,0 +1,27 @@
+id: I0210
+title: "A trace can hold a moment that has not happened yet, and lose one it already showed"
+slug: no-moment-ahead-of-the-clock
+milestone: M011
+priority: p2
+profile: implementation
+parallel_safe: false
+objective: "Every event of a trace happened no later than the trace's `now`, and the trace of a shorter log is the beginning of the trace of a longer one."
+why: "Found on 2026-12-18 while reviewing I0204, and older than it. When a coordination round fails early because a server saw a different evidence position, the engine writes coordination.round_failed at the earlier of the round's deadline and `now`, and opens the next round with its future time. On the journalist plan evaluated at 2027-01-14T10:00:00Z the last event is coordination.round_opened at 2027-01-15T09:00:00Z. When a late answer then arrives inside that round, the longer trace has the answer and no round_failed. The decision is safe, because the cycle is cancelled, but a reader who kept the first trace sees a moment that never came, and the same failure carries a different time at each `now`. After the last failed round the pause is written with the time before the first one, so it stands in the trace ahead of the failures that caused it."
+scope:
+  - "crates/gf-engine/"
+  - "formal/"
+  - "docs/wiki/Coordination-and-Distribution.md"
+depends_on:
+  - I0204
+acceptance_criteria:
+  - "No event, and no step of a cycle's path, carries a time later than the trace's `now`, over every fixture scenario cut at every instant of its log"
+  - "The events of a trace are the beginning of the events of every longer one"
+  - "The pause after failed rounds carries the time of the last failure"
+  - "A stand-down received in the rest of a failed round still cancels the cycle"
+validation:
+  - "cargo test -p gf-engine"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the merged commit with a test that cuts every scenario's log"
+created_at: 2026-12-18
+updated_at: 2026-12-18

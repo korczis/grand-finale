@@ -25,8 +25,10 @@ og_image = "social/en/people-adversary.jpg"
 path = "en/people/adversary/"
 portrait = "gen/person-adversary.svg"
 position = [7, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Adversary: who would set the plan off early, or block it"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

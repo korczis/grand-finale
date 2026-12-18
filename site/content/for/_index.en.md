@@ -14,10 +14,12 @@ notice = "The project is at the simulation stage: every channel and effect is si
 og_alt = "Who it is for – A Grand Finale card picturing the made-up people the page is for: Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a…"
 og_image = "social/en/page-audiences.jpg"
 path = "en/for/"
+readers = ["everyone"]
 title_tag = "Who it is for · Grand Finale"
+view = "overview"
 
 [extra.article]
-characters = 9100
+characters = 9196
 checklist = ["Say in one sentence what you fear will happen once you go quiet.", "Open the page whose question is closest to that sentence, and read first what the plan will not do.", "Play its story in the simulation right to the end.", "Write down the people the plan might ask, and ring the first of them.", "Settle separately what a plan cannot replace: emergency help, a will, access to accounts."]
 minutes = 9
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546", "https://bitwarden.com/help/emergency-access/"]
@@ -41,6 +43,10 @@ title = "Travelling solo: a stand-down sent ahead is not enough"
 [[extra.article.links]]
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.article.links]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.article.links]]
 path = "en/for/journalists/"
@@ -164,6 +170,7 @@ body = """
 - [Klára, out of touch for a month](/grand-finale/en/for/away-for-a-while/), would like someone close to look for her after a missed check-in.
 - [Klára, hiking on her own](/grand-finale/en/for/solo-travellers/), finds out what a [stand-down](/grand-finale/en/glossary/#stand-down) signed in advance can do.
 - [Mai, on her way home at night](/grand-finale/en/for/walking-home-at-night/), counts in minutes, and two people close to her should get no more than a short notice.
+- [Jonas, on his motorcycle](/grand-finale/en/for/motorcycle-riders/), does not pick up while riding, so he promises a single time of return.
 
 **What if someone misreads my silence?** Choose by what might let you down:
 
@@ -223,7 +230,7 @@ title = "When none of them will help you"
 body = """
 Do not begin with settings. Begin with [the decision that comes before a plan](/grand-finale/en/academy/plan-ahead/): who, what, to whom and when not. The last item on that list is easily skipped, yet it is the one that tells a plan from a false alarm.
 
-Then read one of the pages listed above. One, not fourteen. It leads you to a simulation, and you should play that twice. The first time, just watch what happens. The second time, say at each step what you would be doing at that moment and who would know about it. If you would like the simplest case of all, try [a cycle in which you just answer](/grand-finale/en/simulate/regular-check-in/). After that it is good to see the opposite, such as [the ways failing in the middle of the wait](/grand-finale/en/use-cases/contact-outage/).
+Then read one of the pages listed above. One, not fifteen. It leads you to a simulation, and you should play that twice. The first time, just watch what happens. The second time, say at each step what you would be doing at that moment and who would know about it. If you would like the simplest case of all, try [a cycle in which you just answer](/grand-finale/en/simulate/regular-check-in/). After that it is good to see the opposite, such as [the ways failing in the middle of the wait](/grand-finale/en/use-cases/contact-outage/).
 
 Only now sit down with the [plan editor](/grand-finale/en/features/visual-editor/). Use made-up names and put nothing real into it: no passwords, no addresses, no label of a document nobody should know about. You will see where the plan stops by itself and what it lacks.
 
@@ -243,6 +250,15 @@ path = "en/for/away-for-a-while/"
 persona = "Traveller · Klára"
 title = "Away for a while: someone you trust gets in touch"
 you_if = "This is you if you will be out of contact for a while and want someone you trust to get in touch when you miss a check-in."
+
+[[extra.items]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+fiction = "made-up character"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+persona = "Rider · Jonas"
+title = "Riding alone: people you chose learn you did not check in"
+you_if = "This is you if you ride alone and want people you chose to learn that you did not check in after a ride."
 
 [[extra.items]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."

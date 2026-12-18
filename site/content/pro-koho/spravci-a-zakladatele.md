@@ -3,7 +3,7 @@
 description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
 template = "gf/audience.html"
 title = "Projekt, který nezůstane bez správce"
-weight = 8
+weight = 9
 
 [extra]
 alt = "en/for/maintainers-and-founders/"
@@ -22,8 +22,10 @@ og_alt = "Projekt, který nezůstane bez správce – Karta Grand Finale s obrá
 og_image = "social/cs/audience-maintainers-founders.jpg"
 path = "pro-koho/spravci-a-zakladatele/"
 portrait = "img/persona-maintainers-founders.webp"
+readers = ["maintainers-founders"]
 steps = ["Každých 14 dní přijde Markovi výzva. Dnes jen v simulaci, později e-mailem, SMS nebo v Git repozitáři.", "Když do 7 dnů neodpoví a aspoň dvě ze tří cest k němu prokazatelně fungovaly, plán se zeptá Evy, Filipa a Gity. Na odpověď mají 3 dny.", "Až dva z nich potvrdí, že ho nezastihli, a servery se shodnou, běží 72 hodin ochranná lhůta.", "Teprve po ní dostane nástupce předávací postup (zatím jen v simulaci). Forge, registr ani nasazení se nemění."]
 title_tag = "Projekt, který nezůstane bez správce · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -396,6 +398,12 @@ title = "Samostatné podmínky každého účinku"
 path = "funkce/samohostovani/"
 text = "Žádný síťový provoz mezi servery."
 title = "Nezávislé servery, které si provozuješ sám"
+
+[extra.opens]
+label = "Pro vývojáře"
+path = "scenare/predani-projektu-nastupci/?view=developer"
+title = "Předání projektu jmenovanému nástupci"
+view = "developer"
 
 [[extra.read_in]]
 path = "pro-koho/"

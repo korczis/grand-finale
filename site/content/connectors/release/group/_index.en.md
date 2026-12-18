@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Group · Release connectors – A Grand Finale card picturing the made-up people the page is for: A group says where a signal comes from or what is handed over. Connectors in one group meet the same…"
 og_image = "social/en/facet-release-group.jpg"
 path = "en/connectors/release/group/"
+readers = ["everyone"]
 title_tag = "Group · Release connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

@@ -22,6 +22,7 @@ lead = "Plán zveřejní vydání, které sis připravil a zkontroloval: posledn
 og_alt = "Poslední vydání projektu na GitHubu, připravené předem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní vydání, které sis připravil a zkontroloval…"
 og_image = "social/cs/connector-github-release.jpg"
 path = "konektory/predani/vydani-na-githubu/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Poslední vydání projektu na GitHubu, připravené předem"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

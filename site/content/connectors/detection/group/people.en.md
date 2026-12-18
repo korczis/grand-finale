@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: People and evidence · Detection connectors – A Grand Finale card picturing the made-up people the page is for: What the people you chose, and documents from outside, can say about you. They…"
 og_image = "social/en/facet-detection-group-people.jpg"
 path = "en/connectors/detection/group/people/"
+readers = ["everyone"]
 title_tag = "Group: People and evidence · Detection connectors · Grand Finale"
 value = "people"
 value_label = "People and evidence"
 value_text = "What the people you chose, and documents from outside, can say about you. They tighten the conditions but start nothing alone."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

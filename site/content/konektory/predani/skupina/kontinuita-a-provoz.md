@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Kontinuita a provoz · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdo převezme provoz, kdo dostane upozornění a co se bez tebe znovu rozběhne…"
 og_image = "social/cs/facet-release-group-continuity.jpg"
 path = "konektory/predani/skupina/kontinuita-a-provoz/"
+readers = ["everyone"]
 title_tag = "Skupina: Kontinuita a provoz · Konektory předání · Grand Finale"
 value = "continuity"
 value_label = "Kontinuita a provoz"
 value_text = "Kdo převezme provoz, kdo dostane upozornění a co se bez tebe znovu rozběhne."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

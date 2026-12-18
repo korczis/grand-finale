@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Citlivost: střední citlivost · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který…"
 og_image = "social/cs/facet-detection-sensitivity-medium.jpg"
 path = "konektory/detekce/citlivost/stredni-citlivost/"
+readers = ["everyone"]
 title_tag = "Citlivost: střední citlivost · Konektory detekce · Grand Finale"
 value = "medium"
 value_label = "střední citlivost"
 value_text = "Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který chráníš."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

@@ -17,9 +17,11 @@ og_alt = "Co deklaruješ, co se odvodí a co vynucuje běh – Karta Grand Final
 og_image = "social/cs/architecture-plan-model.jpg"
 path = "architektura/model-planu/"
 question = "Kdo rozhoduje: formulář, graf, nebo runtime?"
+readers = ["self-hosters", "maintainers-founders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Co deklaruješ, co se odvodí a co vynucuje běh · Grand Finale"
+view = "developer"
 
 [extra.adr]
 id = "0006"

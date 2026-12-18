@@ -24,8 +24,10 @@ og_alt = "Podepsat, že jsi ho zastihl: cyklus se uzavře – Karta Grand Finale
 og_image = "social/cs/actions-attest-contact.jpg"
 path = "akce/atestovat-kontakt/"
 position = [3, 10]
+readers = ["everyone"]
 steps = ["Přečti si žádost a ověř, že patří k tomuto plánu a cyklu.", "Autora plánu opravdu zastihni, osobně nebo telefonem, tak, abys věděl, že je to on.", "Podepiš svým klíčem „zastihl/a“ do konce okna přátel."]
 title_tag = "Podepsat, že jsi ho zastihl: cyklus se uzavře · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -72,7 +74,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]

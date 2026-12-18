@@ -3,7 +3,7 @@
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 template = "gf/use_case.html"
 title = "Předání digitálního archivu určenému příjemci"
-weight = 2
+weight = 3
 
 [extra]
 actors = ["Jana (vymyšlená postava)", "Její přátelé Ana, Ben a Cyril", "Tři nezávislé servery (simulované)", "Příjemce: Janin bratr"]
@@ -19,12 +19,14 @@ og_alt = "Předání digitálního archivu určenému příjemci – Karta Grand
 og_image = "social/cs/use-case-archive-handover.jpg"
 outcome = "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru [plán](/grand-finale/slovnik/#plan) eviduje, ale žádný jeho krok ho nepředává."
 path = "scenare/predani-digitalniho-archivu/"
+readers = ["digital-legacy"]
 recipients = "Archiv dostane jen Janin bratr (v simulaci). Dcera z tohoto plánu nedostane nic: žádný jeho krok dopis nepředává a samostatné podmínky pro dopis jsou zatím jen navržené. Nikdo jiný nedostane nic."
 sim_path = "simulace/predani-digitalniho-archivu/"
 situation = "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala."
 table = [["Běžný průběh", "Jana neodpoví na výzvu. Všechny tři cesty, kterými ji plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly, a dva ze tří přátel potvrdí, že se jim neozvala.", "Rodinný archiv (vymyšlený) dostane jen Janin bratr, a to právě jednou. Dopis pro dceru plán eviduje, ale žádný jeho krok ho nepředává.", ["Dojde k předání (simulace)"]], ["Výjimka", "Jana se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "U dvou ze tří cest nejde ověřit, že fungovaly", "Neznámý stav, plán počká", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden přítel", "Potvrzení je málo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
 title_tag = "Předání digitálního archivu určenému příjemci · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

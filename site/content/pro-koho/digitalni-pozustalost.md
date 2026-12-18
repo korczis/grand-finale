@@ -3,7 +3,7 @@
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
 template = "gf/audience.html"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
-weight = 2
+weight = 3
 
 [extra]
 alt = "en/for/digital-legacy/"
@@ -22,8 +22,10 @@ og_alt = "Digitální pozůstalost, kterou máš pod kontrolou – Karta Grand F
 og_image = "social/cs/audience-digital-legacy.jpg"
 path = "pro-koho/digitalni-pozustalost/"
 portrait = "img/persona-digital-legacy.webp"
+readers = ["digital-legacy"]
 steps = ["Každých 14 dní Janě přijde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Jana sedm dní neodpoví, ačkoli všechny tři cesty k ní prokazatelně fungovaly.", "Plán se zeptá tří jejích přátel; dva ze tří potvrdí, že ji nezastihli.", "Shodnou se dva ze tří serverů, uplyne 24hodinová ochranná lhůta a archiv dostane bratr (zatím jen v simulaci)."]
 title_tag = "Digitální pozůstalost, kterou máš pod kontrolou · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -677,6 +679,12 @@ title = "Předání šifrovaného balíku"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/predani-digitalniho-archivu/?view=story"
+title = "Předání digitálního archivu určenému příjemci"
+view = "story"
 
 [[extra.read_in]]
 path = "pro-koho/rodina-a-pratele/"

@@ -24,8 +24,10 @@ og_alt = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení – Karta
 og_image = "social/cs/actions-report-channel-health.jpg"
 path = "akce/nahlasit-stav-kanalu/"
 position = [10, 10]
+readers = ["everyone"]
 steps = ["Provozovatel sleduje, zda kanál doručuje a zda doručování bylo úplné.", "Za každé období zapíše záznam: kanál, od kdy do kdy, zdravý nebo ne, úplný nebo ne.", "Záznam musí dorazit před koncem okna, ke kterému se vztahuje."]
 title_tag = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

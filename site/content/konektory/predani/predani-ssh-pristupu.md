@@ -22,6 +22,7 @@ lead = "Na tvé servery se dostane nástupce vlastním klíčem: plán přidá j
 og_alt = "SSH přístup k serverům pro nástupce bez sdílení klíče – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Na tvé servery se dostane nástupce vlastním klíčem: plán přidá…"
 og_image = "social/cs/connector-ssh-key-handover.jpg"
 path = "konektory/predani/predani-ssh-pristupu/"
+readers = ["self-hosters"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "SSH přístup k serverům pro nástupce bez sdílení klíče"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

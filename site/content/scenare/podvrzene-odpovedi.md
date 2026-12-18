@@ -3,7 +3,7 @@
 description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
 template = "gf/use_case.html"
 title = "Podvržená a znovu použitá odpověď"
-weight = 9
+weight = 10
 
 [extra]
 actors = ["Autor plánu", "Útočník (vymyšlený)"]
@@ -19,12 +19,14 @@ og_alt = "Podvržená a znovu použitá odpověď – Karta Grand Finale s obrá
 og_image = "social/cs/use-case-forged-replies.jpg"
 outcome = "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez [shody přátel](/grand-finale/slovnik/#quorum) a [plán](/grand-finale/slovnik/#plan) se pozastaví."
 path = "scenare/podvrzene-odpovedi/"
+readers = ["family-friends", "whistleblowers", "maintainers-founders", "human-rights-defenders"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/podvrzene-odpovedi/"
 situation = "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy."
 table = [["Běžný průběh", "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy.", "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Duplicitní doručení stejné odpovědi", "Počítá se jednou", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Podvržená a znovu použitá odpověď"
 title_tag = "Podvržená a znovu použitá odpověď · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

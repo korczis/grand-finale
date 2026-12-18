@@ -24,8 +24,10 @@ og_alt = "Odpověď přijata: tvé vědomé potvrzení výzvy – Karta Grand Fi
 og_image = "social/cs/activity-response-received.jpg"
 path = "udalosti/odpoved-prijata/"
 position = [3, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Odpověď přijata: tvé vědomé potvrzení výzvy · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -71,7 +73,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]

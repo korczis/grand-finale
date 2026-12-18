@@ -25,9 +25,11 @@ og_image = "social/cs/people-principal.jpg"
 path = "lide/ty/"
 portrait = "gen/person-principal.svg"
 position = [1, 7]
+readers = ["everyone"]
 steps = ["Napiš plán: kanály, lhůty, přátele a pravidlo pro každý účinek.", "Vyzkoušej ho v simulaci, krok po kroku.", "Odpovídej na výzvy svým podpisem.", "Každou změnu plánu podepiš; změna bez platného podpisu plán zastaví a nic nespustí."]
 title_tag = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 trace = []
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -88,7 +90,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
@@ -211,7 +213,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.cases.use_case]

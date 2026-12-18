@@ -21,6 +21,7 @@ lead = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozd�
 og_alt = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Hlídá každé okno od výzvy po zavření: co přišlo včas, co…"
 og_image = "social/cs/connector-monitoring-window-observer.jpg"
 path = "konektory/detekce/pozorovatel-okna/"
+readers = ["self-hosters", "journalists", "conflict-zones"]
 role = "observer"
 role_label = "pozorování"
 role_text = "Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav."
@@ -29,6 +30,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."

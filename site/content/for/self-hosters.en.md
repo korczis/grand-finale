@@ -3,7 +3,7 @@
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 template = "gf/audience.html"
 title = "For integrators and self-hosters: one plan, one decision"
-weight = 7
+weight = 8
 
 [extra]
 alt = "pro-koho/integratori/"
@@ -22,9 +22,11 @@ og_alt = "For integrators and self-hosters: one plan, one decision – A Grand F
 og_image = "social/en/audience-self-hosters.jpg"
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
+readers = ["self-hosters"]
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
 templates = []
 title_tag = "For integrators and self-hosters: one plan, one decision"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -826,6 +828,12 @@ path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
 
+[extra.opens]
+label = "Decisions"
+path = "en/use-cases/no-node-agreement/?view=decisions"
+title = "Missing node agreement leads to a pause"
+view = "decisions"
+
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
@@ -991,7 +999,7 @@ text = ["Grand Finale runs nothing for you: no hosted service, no backups and no
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+digest = "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127"
 scenario = "no-agreement"
 
 [extra.story]

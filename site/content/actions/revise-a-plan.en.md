@@ -24,8 +24,10 @@ og_alt = "Revise a plan: every change needs your new signature – A Grand Final
 og_image = "social/en/actions-revise-plan.jpg"
 path = "en/actions/revise-a-plan/"
 position = [8, 10]
+readers = ["everyone"]
 steps = ["Open the plan in the editor and change its deadlines, thresholds or list of friends; add a new key or channel in the plan file and import that file into the editor.", "Have the new version checked and try it in the simulation.", "Sign the new version; until then the plan stands still.", "Tell your friends about any change that concerns them."]
 title_tag = "Revise a plan: every change needs your new signature"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"
@@ -108,6 +110,10 @@ title = "Set up a plan: a schedule, people and a rule for every effect"
 [[extra.read_in]]
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.read_in]]
 path = "en/for/digital-legacy/"

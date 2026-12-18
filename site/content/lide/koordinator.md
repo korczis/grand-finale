@@ -25,8 +25,10 @@ og_image = "social/cs/people-coordinator.jpg"
 path = "lide/koordinator/"
 portrait = "gen/person-coordinator.svg"
 position = [3, 7]
+readers = ["everyone"]
 steps = ["Shoda přátel je splněná na bezpečné cestě k účinku; plán otevře kolo.", "Každý koordinátor podepíše „pokračovat“, nebo „počkat“, vázané na stejných šest údajů.", "Dost shodných „pokračovat“ před termínem kola znamená shodu; jinak přijde další kolo.", "Po posledním neúspěšném kole se plán pozastaví."]
 title_tag = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

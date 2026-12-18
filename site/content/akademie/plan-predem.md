@@ -17,7 +17,9 @@ og_alt = "Nejdřív rozhodni, potom nastav plán – Karta Grand Finale s obráz
 og_image = "social/cs/lesson-plan-before-an-absence.jpg"
 path = "akademie/plan-predem/"
 prompt = "Chceš, aby dopis dostala dcera a rodinný archiv bratr. Stačí pro obojí jedna podmínka?"
+readers = ["digital-legacy", "family-friends"]
 title_tag = "Nejdřív rozhodni, potom nastav plán · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."

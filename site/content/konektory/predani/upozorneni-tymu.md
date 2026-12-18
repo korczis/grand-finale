@@ -22,6 +22,7 @@ lead = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozo
 og_alt = "Upozornění týmu, když se člen přestane ozývat – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a…"
 og_image = "social/cs/connector-team-escalation.jpg"
 path = "konektory/predani/upozorneni-tymu/"
+readers = ["conflict-zones", "self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "střední citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Upozornění týmu, když se člen přestane ozývat · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

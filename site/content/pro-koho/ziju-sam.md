@@ -3,7 +3,7 @@
 description = "Jak vypadá běžný cyklus pro člověka, který žije sám: jedna vědomá odpověď stačí, přátelé se nic nedozví a nic se neodešle."
 template = "gf/audience.html"
 title = "Žiješ sám: občas odpovíš a máš svůj klid"
-weight = 9
+weight = 10
 
 [extra]
 alt = "en/for/living-alone/"
@@ -22,9 +22,11 @@ og_alt = "Žiješ sám: občas odpovíš a máš svůj klid – Karta Grand Fina
 og_image = "social/cs/audience-living-alone.jpg"
 path = "pro-koho/ziju-sam/"
 portrait = "img/persona-living-alone.webp"
+readers = ["living-alone"]
 steps = ["Každých 14 dní odejde Karlovi výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Na první odpoví po 2 dnech podpisem. Klíč i repozitář mu nastavila vnučka.", "Na druhou mu stačí za 1 den opsat kód z SMS.", "Cyklus se pokaždé zavře jako potvrzený. Přátel se nikdo neptal a nic se neodeslalo."]
 templates = []
 title_tag = "Žiješ sám: občas odpovíš a máš svůj klid · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -328,6 +330,12 @@ path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
 
+[extra.opens]
+label = "Časová osa"
+path = "scenare/bezne-potvrzeni/?view=timeline"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+view = "timeline"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
@@ -340,18 +348,18 @@ path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.related_audiences]]
+description = "Sdílí: Neznámý stav není mlčení · Vědomé potvrzení uzavře cyklus · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.related_audiences]]
 description = "Sdílí: Běžné potvrzení: odpovíš a nic se neděje · Neznámý stav není mlčení · Pravidelné výzvy"
 id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
-
-[[extra.related_audiences]]
-description = "Sdílí: Potvrzení přítelem uzavře cyklus · Důvěryhodné kontakty"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "pro-koho/rodina-a-pratele/"
-title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

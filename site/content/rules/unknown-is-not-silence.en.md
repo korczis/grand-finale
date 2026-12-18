@@ -9,19 +9,23 @@ weight = 4
 alt = "pravidla/neznamy-stav/"
 alt_lang = "cs"
 engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
+examples_data = "sim/rule/unknown-is-not-silence.json"
 graph_alt = "How it decides: Unknown is not silence"
 graph_focus = ""
 graph_src = "gen/graph/rule-unknown-is-not-silence.en.json"
-graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "unknown-is-not-silence"
 kind = "rule"
 lang = "en"
 og_alt = "Unknown is not silence – A Grand Finale card picturing the made-up people the page is for: An elapsed window is verified silence only if the channels were verifiably healthy for the whole window…"
 og_image = "social/en/rule-unknown-is-not-silence.jpg"
 path = "en/rules/unknown-is-not-silence/"
+proposed = false
+readers = ["away-for-a-while", "motorcycle-riders", "journalists", "conflict-zones", "living-alone", "walking-home"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Unknown is not silence · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -45,6 +49,18 @@ title = "Someone you trust gets in touch"
 label = "Verified silence: channels healthy all window"
 n = 3
 offset = "+7d"
+
+[[extra.applied]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.applied.steps]]
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+3h"
 
 [[extra.applied]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
@@ -192,7 +208,7 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "Verified silence: channels healthy all window"
-n = 8
+n = 9
 offset = "+21d"
 
 [[extra.applied]]
@@ -213,6 +229,13 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -282,7 +305,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "Someone you trust gets in touch"
 
 [extra.cases.use_case]
@@ -291,6 +314,65 @@ id = "trusted-person-reaches"
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 sim = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The chosen people get a notice (simulated)"
+graph = "gen/graph/run-ride-without-a-return.en.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.en.json"
+start = 3
+title = "No answer after a motorcycle ride"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "The notice went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Effect"
+offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.cases.hits]]
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+3h"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "en/simulate/no-answer-after-a-ride/"
+state = "effected"
+state_label = "People told"
+title = "No answer after a motorcycle ride"
+
+[extra.cases.use_case]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.cases]]
 end = "effected"
@@ -355,56 +437,6 @@ path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
-[[extra.cases]]
-end = "confirmed"
-end_label = "The cycle closes calmly"
-graph = "gen/graph/run-friend-confirms-contact.en.json"
-id = "friend-confirms-contact"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
-released = []
-src = "gen/cases/friend-confirms-contact.en.json"
-start = 3
-title = "A friend reaches you"
-
-[extra.cases.decided]
-at = "2027-01-12T09:00:00Z"
-cycle = 0
-detail = "friend.ana attests deliberate contact with the principal"
-edge = "step-7:friends.2"
-engine_rule = "attestation.contact"
-gate = "stopped"
-gate_label = "No, the cycle ended without it"
-intervene = "Nobody: the cycle is closed; the next comes on schedule"
-kind = "accepted"
-kind_label = "accepted"
-label = "A friend attests: contact (Ana)"
-n = 7
-node = "step-7"
-node_kind = "attestation"
-node_name = "Accepted"
-offset = "+8d"
-said = "A friend attests: contact"
-then = "A friend confirmed contact; the cycle closes"
-waiting = "Waiting for the next cycle or evidence"
-
-[[extra.cases.hits]]
-label = "Verified silence: channels healthy all window"
-n = 3
-offset = "+7d"
-
-[extra.cases.story]
-path = "en/simulate/friend-confirmation/"
-state = "awaiting"
-state_label = "Waiting"
-title = "A friend's confirmation closes the cycle"
-
-[extra.cases.use_case]
-description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
-id = "friend-confirmation"
-path = "en/use-cases/friend-confirmation/"
-sim = "en/simulate/friend-confirmation/"
-title = "A friend's confirmation closes the cycle"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -412,6 +444,94 @@ path = "en/"
 [[extra.crumbs]]
 label = "Rules"
 path = "en/rules/"
+
+[extra.enforced.function]
+line = 685
+name = "settled"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L685"
+
+[extra.enforced.test]
+line = 112
+name = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed"]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+label = "Verified silence: channels healthy all window"
+n = 0
+scenario = "trusted-person-reaches"
+step = 3
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+kind = "outcome"
+offset = "+7d"
+rule = "window.elapsed_healthy"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.lenka, observation: contact)"
+
+[extra.examples.use_case]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "Unknown: the observation is incomplete"
+n = 1
+scenario = "channel-outage"
+step = 3
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+kind = "outcome"
+offset = "+7d1h"
+rule = "window.unknown_observation"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 2d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +2d · a channel health report (channel: ch.sms, complete: false, span: 3d, status: down)"
+
+[extra.examples.use_case]
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
+id = "contact-outage"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+title = "Contact outage: unknown, not escalation"
 
 [[extra.features]]
 description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
@@ -536,6 +656,13 @@ sim = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
 
 [[extra.use_cases]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
@@ -569,4 +696,48 @@ id = "evening-walk"
 path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+kind_violation = "The host refused what the policy proposed"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "Cycle, and time from its start"
 +++

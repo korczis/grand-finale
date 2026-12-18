@@ -21,6 +21,7 @@ lead = "A power of attorney, a court decision or a guardianship order can tighte
 og_alt = "A legal document as a plan condition, never authorization – A Grand Finale card picturing the made-up people the page is for: Proposed. A power of attorney, a court decision or a guardianship order…"
 og_image = "social/en/connector-legal-document-verification.jpg"
 path = "en/connectors/detection/legal-document-verification/"
+readers = ["digital-legacy", "family-friends"]
 role = "evidence"
 role_label = "external evidence"
 role_text = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A legal document as a plan condition, never authorization"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."

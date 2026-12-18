@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Citlivost: vysoká citlivost · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Únik by ublížil tobě nebo lidem kolem tebe. Proto šifrování, co nejmenší okruh…"
 og_image = "social/cs/facet-release-sensitivity-high.jpg"
 path = "konektory/predani/citlivost/vysoka-citlivost/"
+readers = ["everyone"]
 title_tag = "Citlivost: vysoká citlivost · Konektory předání · Grand Finale"
 value = "high"
 value_label = "vysoká citlivost"
 value_text = "Únik by ublížil tobě nebo lidem kolem tebe. Proto šifrování, co nejmenší okruh a přísné podmínky."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

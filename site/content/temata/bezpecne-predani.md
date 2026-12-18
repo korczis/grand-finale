@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 40
+count = 41
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -17,7 +17,9 @@ lead = "K předání vede jediná cesta: ověřené ticho, potvrzení přátel, 
 og_alt = "Bezpečné předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co všechno musí platit, než se něco předá, kdo co dostane a proč se to stane jen jednou."
 og_image = "social/cs/topic-handover.jpg"
 path = "temata/bezpecne-predani/"
+readers = ["everyone"]
 title_tag = "Bezpečné předání · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"
@@ -237,6 +239,11 @@ title = "Jak to funguje"
 [[extra.groups]]
 at = "pro-koho/"
 title = "Pro koho"
+
+[[extra.groups.items]]
+description = "Jedeš sám a nechceš za jízdy psát? Když se po návratu včas neozveš, plán v simulaci připraví upozornění pro lidi, které vybereš. Příčinu nehádá."
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.groups.items]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."

@@ -24,8 +24,10 @@ og_alt = "Stand down: your signature stops the cycle until the hold ends – A G
 og_image = "social/en/actions-stand-down.jpg"
 path = "en/actions/stand-down/"
 position = [5, 10]
+readers = ["everyone"]
 steps = ["Open the channel your challenges come by; in this release that is the simulator.", "Sign a stand-down for the current cycle (or answer its challenge, even late).", "Check that the plan shows the cycle as cancelled; do it before the hold ends."]
 title_tag = "Stand down: your signature stops the cycle until the hold ends"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"
@@ -71,7 +73,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]

@@ -24,8 +24,10 @@ og_alt = "Evidence rejected: an entry the plan does not count – A Grand Finale
 og_image = "social/en/activity-evidence-rejected.jpg"
 path = "en/activity/evidence-rejected/"
 position = [12, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Evidence rejected: an entry the plan does not count"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: změna stavu · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Změní něco ve světě: převod repozitáře, spuštění procesu. Často nevratné. Konektory…"
 og_image = "social/cs/facet-release-role-state-change.jpg"
 path = "konektory/predani/co-dela/zmena-stavu/"
+readers = ["everyone"]
 title_tag = "Co dělá: změna stavu · Konektory předání · Grand Finale"
 value = "state-change"
 value_label = "změna stavu"
 value_text = "Změní něco ve světě: převod repozitáře, spuštění procesu. Často nevratné."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

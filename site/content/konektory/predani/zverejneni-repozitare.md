@@ -22,6 +22,7 @@ lead = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozi
 og_alt = "Zveřejnění soukromého repozitáře, když se neozveš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář…"
 og_image = "social/cs/connector-repository-visibility.jpg"
 path = "konektory/predani/zverejneni-repozitare/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Zveřejnění soukromého repozitáře, když se neozveš · Grand Finale"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 
@@ -276,7 +278,7 @@ title = "Zveřejnit připravený obsah"
 [extra.text]
 configure = ["Vyber repozitáře, které se smí zveřejnit; ostatní nech stranou.", "Projdi celou historii: žádná hesla, klíče, tokeny ani soukromá nastavení.", "Odstraň nebo anonymizuj osobní údaje třetích lidí v kódu, issues i commitech.", "Doplň licenci a README, aby bylo jasné, co smí ostatní s kódem dělat.", "Nastav pro tento efekt přísnější kvorum a delší zadržení než pro soukromé předání.", "V simulaci si vyzkoušej, že podepsané odvolání během zadržení efekt zastaví."]
 demo = "Simulace důvěrného balíčku ukazuje pravidlo, které platí i tady: když během zadržení dorazí tvoje podepsané odvolání, efekt se nespustí. Samotnou změnu viditelnosti simulace zatím nemodeluje."
-failure = "Když forge změnu odmítne (chybí právo, zakazuje ji pravidlo organizace, token vypršel), repozitář zůstane soukromý a plán zapíše odmítnutí s důvodem. Nic se nesnaží obejít. Když kontrola historie najde tajemství nebo cizí osobní údaje, efekt se nespustí a čeká na novou schválenou verzi plánu."
+failure = "Když forge změnu odmítne (chybí právo, zakazuje ji pravidlo organizace, token vypršel), repozitář zůstane soukromý a plán zapíše odmítnutí s důvodem. Plán pak nezkouší jiný token ani jiný účet. Když kontrola historie najde tajemství nebo cizí osobní údaje, efekt se nespustí a čeká na novou schválenou verzi plánu."
 inputs = ["schválený plán s pravidlem pro tento efekt", "seznam repozitářů povolených ke zveřejnění", "výsledek kontroly historie"]
 interacts = "Obvykle jde spolu s předáním repozitáře nástupci, s posledním vydáním a se zveřejněním stránek. Každý z nich má vlastní pravidlo. Zveřejnění by mělo přijít až po soukromém předání, nikdy jako první krok."
 name = "Zveřejnění repozitáře"

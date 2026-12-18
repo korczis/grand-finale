@@ -24,8 +24,10 @@ og_alt = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty – Karta Gr
 og_image = "social/cs/actions-stand-down.jpg"
 path = "akce/odvolat/"
 position = [5, 10]
+readers = ["everyone"]
 steps = ["Otevři kanál, kterým ti chodí výzvy; v tomto vydání je to simulátor.", "Podepiš odvolání pro aktuální cyklus (nebo odpověz na jeho výzvu, i pozdě).", "Zkontroluj, že plán ukazuje zrušený cyklus; stihni to do konce ochranné lhůty."]
 title_tag = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"
@@ -71,7 +73,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.cases.use_case]

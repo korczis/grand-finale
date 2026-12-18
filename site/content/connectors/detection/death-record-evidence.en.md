@@ -21,6 +21,7 @@ lead = "A death certificate can be a condition for effects that cannot be undone
 og_alt = "Death record evidence: a careful condition for final effects – A Grand Finale card picturing the made-up people the page is for: Proposed. A death certificate can be a condition for effects that…"
 og_image = "social/en/connector-death-record-evidence.jpg"
 path = "en/connectors/detection/death-record-evidence/"
+readers = ["digital-legacy", "family-friends"]
 role = "evidence"
 role_label = "external evidence"
 role_text = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Death record evidence: a careful condition for final effects"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -931,7 +933,7 @@ failure = "Without a record or without a review, the condition stays unmet and t
 inputs = ["a record presented by the named person", "the reviewer's signed decision"]
 interacts = "It complements friend attestation, an independent witness and legal document verification. For a public disclosure, which cannot be undone, the plan can require it together with an independent voice."
 name = "Death record evidence"
-not_built = "None of this exists yet: the simulation does not model records, no review step is built, and the plan checks nothing with any authority. This is a proposal."
+not_built = "None of this exists yet: the simulation does not model records, no review step is built, and the plan checks nothing with any authority. This page only describes how a death record would be reviewed."
 outputs = ["a met or unmet condition for a specific effect", "an entry in the evidence log"]
 payload = []
 permissions = ["A named person who may present the record.", "A named reviewer with a signing key of their own.", "No access to civil registers or any other register; the plan never contacts them itself."]

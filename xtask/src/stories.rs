@@ -144,17 +144,12 @@ impl Told<'_> {
     }
 }
 
-/// The steps a printed timeline needs: what a rule proposed is left out, equal neighbours are
-/// counted once, and a pause for lack of agreement stands where the rounds end. The engine names
-/// that pause at the action's start, before the rounds it speaks of (I0187); `runs::settle` puts it
-/// right for every page, and a trace read without it still prints in order.
+/// The steps a printed timeline needs: what a rule proposed is left out, and equal neighbours are
+/// counted once.
 fn moments(steps: &[Value]) -> Vec<Value> {
-    let pause = |s: &&Value| s["engine_rule"] == "coordination.pause";
-    let last = steps.last().map_or(Value::Null, |s| s["offset"].clone());
     let mut out: Vec<Value> = Vec::new();
-    let shown = steps.iter().filter(|s| s["kind"] != "policy" && !pause(s));
-    for s in shown.chain(steps.iter().filter(pause)) {
-        let at = if pause(&s) { &last } else { &s["offset"] };
+    for s in steps.iter().filter(|s| s["kind"] != "policy") {
+        let at = &s["offset"];
         // One sheet counts those who said the same (`said`); the record names each of them.
         let label = s.get("said").unwrap_or(&s["label"]);
         match out.last_mut() {
@@ -613,7 +608,7 @@ mod tests {
     }
 
     #[test]
-    fn the_sheet_counts_equal_moments_and_puts_the_pause_after_the_rounds() {
+    fn the_sheet_counts_equal_moments_and_leaves_out_what_a_rule_proposed() {
         let step = |at: &str, kind: &str, rule: &str, label: &str| json!({"offset": at, "kind": kind, "engine_rule": rule, "label": label});
         // The record names who spoke; the sheet counts what was said.
         let by = |who: &str| {
@@ -623,10 +618,10 @@ mod tests {
         };
         let m = moments(&[
             step("+7d", "policy", "policy.accepted", "rule"),
-            step("+10d", "status", "coordination.pause", "pause"),
             by("A"),
             by("B"),
             step("+11d", "outcome", "coordination.round_failed", "failed"),
+            step("+11d", "status", "coordination.pause", "pause"),
         ]);
         let seen: Vec<String> = m
             .iter()

@@ -25,8 +25,10 @@ og_alt = "Aktivita zaznamenána, ale nic nepotvrzuje – Karta Grand Finale s ob
 og_image = "social/cs/activity-activity-ignored.jpg"
 path = "udalosti/aktivita-nepotvrzuje/"
 position = [4, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Aktivita zaznamenána, ale nic nepotvrzuje · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

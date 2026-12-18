@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Code, repositories and infrastructure · Release connectors – A Grand Finale card picturing the made-up people the page is for: Repositories, releases, web pages, domains and runbooks: who…"
 og_image = "social/en/facet-release-group-code.jpg"
 path = "en/connectors/release/group/code/"
+readers = ["everyone"]
 title_tag = "Group: Code, repositories and infrastructure · Release connectors"
 value = "code"
 value_label = "Code, repositories and infrastructure"
 value_text = "Repositories, releases, web pages, domains and runbooks: who takes over a project, and what may be made public."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

@@ -3,7 +3,7 @@
 description = "After an evening walk home the check-in is missing. Two people chosen in advance get a private notice that contact is lost, and nothing else."
 template = "gf/audience.html"
 title = "Walking home at night: a missed check-in tells your people"
-weight = 14
+weight = 15
 
 [extra]
 alt = "pro-koho/cesta-domu-v-noci/"
@@ -22,8 +22,10 @@ og_alt = "Walking home at night: a missed check-in tells your people – A Grand
 og_image = "social/en/audience-walking-home.jpg"
 path = "en/for/walking-home-at-night/"
 portrait = "img/persona-walking-home.webp"
+readers = ["walking-home"]
 steps = ["On Friday at 22:30 a challenge goes out to Mai by SMS (only simulated today).", "She does not answer it for 90 minutes, although the way by SMS verifiably worked the whole time.", "Within 2 minutes two of three nodes agree that they see the same thing.", "Her sister and her flatmate get one simulated notice that contact is missing."]
 title_tag = "Walking home at night: a missed check-in tells your people"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -336,9 +338,22 @@ path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
 
+[extra.opens]
+label = "Timeline"
+path = "en/use-cases/evening-walk-home/?view=timeline"
+title = "An evening walk home: one notice and nothing more"
+view = "timeline"
+
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.related_audiences]]
+description = "Shares: Unknown is not silence · Node agreement on the same state · Regular check-ins"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.related_audiences]]
 description = "Shares: Node agreement on the same state · Unknown is not silence · Simulator with virtual time"
@@ -353,13 +368,6 @@ id = "living-alone"
 image = "gen/audience-steady.svg"
 path = "en/for/living-alone/"
 title = "Living alone: answer now and then, and keep your peace"
-
-[[extra.related_audiences]]
-description = "Shares: Unknown is not silence · Regular check-ins"
-id = "away-for-a-while"
-image = "gen/audience-away.svg"
-path = "en/for/away-for-a-while/"
-title = "Away for a while: someone you trust gets in touch"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

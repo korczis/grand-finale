@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: a person's attestation · Detection connectors – A Grand Finale card picturing the made-up people the page is for: Someone you trust signs what they know: that they reached you, or that…"
 og_image = "social/en/facet-detection-role-attestation.jpg"
 path = "en/connectors/detection/role/attestation/"
+readers = ["everyone"]
 title_tag = "What it does: a person's attestation · Detection connectors"
 value = "attestation"
 value_label = "a person's attestation"
 value_text = "Someone you trust signs what they know: that they reached you, or that they did not. It is testimony, not a decision."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

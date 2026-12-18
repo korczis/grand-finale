@@ -36,9 +36,11 @@ limits = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
 og_alt = "Pravidelné výzvy – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git…"
 og_image = "social/cs/feature-regular-challenges.jpg"
 path = "funkce/pravidelne-vyzvy/"
+readers = ["away-for-a-while", "motorcycle-riders", "journalists", "living-alone", "researchers", "solo-travellers", "walking-home"]
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Pravidelné výzvy · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -52,6 +54,13 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.audiences]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
@@ -206,7 +215,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
@@ -231,7 +240,7 @@ title = "Odvolání pošleš předem a pak znovu včas"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -239,8 +248,8 @@ intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Přijato"
 offset = "+24d12h"
@@ -265,7 +274,7 @@ offset = "+1d"
 [extra.cases.story]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [extra.cases.use_case]
@@ -342,7 +351,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 7
+count = 8
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -357,7 +366,7 @@ href = "funkce/pravidelne-vyzvy/#tests"
 surface = "tests"
 
 [[extra.presence]]
-count = 6
+count = 7
 href = "funkce/pravidelne-vyzvy/#audiences"
 surface = "audiences"
 
@@ -421,6 +430,13 @@ id = "trusted-person-reaches"
 path = "scenare/ozve-se-ti-blizky-clovek/"
 sim = "simulace/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.use_cases]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
@@ -491,6 +507,20 @@ sim = "simulace/ozve-se-ti-blizky-clovek/"
 step = "simulace/ozve-se-ti-blizky-clovek/?step=6#s6"
 title = "Ozve se ti člověk, kterému věříš"
 watch = "Sestra se ti dovolá a pod vlastní identitou to potvrdí. Cyklus končí a plán nic nepředává."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "ride-without-a-return"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+offset = "+3h12m"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+step = "simulace/po-jizde-se-neozval/?step=8#s8"
+title = "Po jízdě na motorce se neozval"
+watch = "Jezdec se po návratu neozval a simulované upozornění dostanou dva blízcí lidé. Příčinu plán nehádá."
 
 [[extra.walks]]
 coverage = "explains"

@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Who can see it: recipients only · Release connectors – A Grand Finale card picturing the made-up people the page is for: Only the people you named can see the result. Encrypting it for them is still…"
 og_image = "social/en/facet-release-visibility-recipients.jpg"
 path = "en/connectors/release/visibility/recipients/"
+readers = ["everyone"]
 title_tag = "Who can see it: recipients only · Release connectors"
 value = "recipients"
 value_label = "recipients only"
 value_text = "Only the people you named can see the result. Encrypting it for them is still a design."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

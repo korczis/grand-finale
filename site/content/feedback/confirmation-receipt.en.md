@@ -24,8 +24,10 @@ og_alt = "Confirmation receipt: your answer counts – A Grand Finale card pictu
 og_image = "social/en/feedback-confirmation-receipt.jpg"
 path = "en/feedback/confirmation-receipt/"
 position = [2, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Confirmation receipt: your answer counts · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -76,7 +78,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -130,7 +132,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]

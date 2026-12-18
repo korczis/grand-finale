@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: state change · Release connectors – A Grand Finale card picturing the made-up people the page is for: Changes something in the world: a repository transfer, a started process. Often…"
 og_image = "social/en/facet-release-role-state-change.jpg"
 path = "en/connectors/release/role/state-change/"
+readers = ["everyone"]
 title_tag = "What it does: state change · Release connectors · Grand Finale"
 value = "state-change"
 value_label = "state change"
 value_text = "Changes something in the world: a repository transfer, a started process. Often irreversible."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

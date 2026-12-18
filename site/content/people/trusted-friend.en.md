@@ -25,8 +25,10 @@ og_image = "social/en/people-trusted-friend.jpg"
 path = "en/people/trusted-friend/"
 portrait = "gen/person-trusted-friend.svg"
 position = [2, 7]
+readers = ["everyone"]
 steps = ["The friend creates their own key; you register its public half in the plan.", "When your window elapses on verifiably healthy channels, they receive a request with a deadline.", "They try to reach you their own way: a call, a visit, a word with your family.", 'Before the deadline they sign "I reached them" or "I did not".']
 title_tag = "Trusted friend: signs whether they reached you · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -68,7 +70,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]

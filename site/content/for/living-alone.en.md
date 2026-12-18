@@ -3,7 +3,7 @@
 description = "What an ordinary cycle looks like for someone living alone: one deliberate answer is enough, friends hear nothing and nothing is sent."
 template = "gf/audience.html"
 title = "Living alone: answer now and then, and keep your peace"
-weight = 9
+weight = 10
 
 [extra]
 alt = "pro-koho/ziju-sam/"
@@ -22,9 +22,11 @@ og_alt = "Living alone: answer now and then, and keep your peace – A Grand Fin
 og_image = "social/en/audience-living-alone.jpg"
 path = "en/for/living-alone/"
 portrait = "img/persona-living-alone.webp"
+readers = ["living-alone"]
 steps = ["Every 14 days a challenge goes out to Karel by e-mail, SMS and in a Git repository (only simulated today).", "He answers the first one after 2 days with a signature. His granddaughter set up the key and the repository.", "For the second, copying the code from the SMS within 1 day is enough.", "Each cycle closes as confirmed. Nobody asked his friends and nothing was sent."]
 templates = []
 title_tag = "Living alone: answer now and then, and keep your peace"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -328,6 +330,12 @@ path = "en/features/trusted-contacts/"
 text = "Rotating friends' keys mid-cycle is a design."
 title = "Trusted contacts"
 
+[extra.opens]
+label = "Timeline"
+path = "en/use-cases/regular-check-in/?view=timeline"
+title = "A regular check-in: you answer and nothing happens"
+view = "timeline"
+
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
@@ -340,18 +348,18 @@ path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.related_audiences]]
+description = "Shares: Unknown is not silence · A deliberate confirmation closes the cycle · Regular check-ins"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.related_audiences]]
 description = "Shares: A regular check-in: you answer and nothing happens · Unknown is not silence · Regular check-ins"
 id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
-
-[[extra.related_audiences]]
-description = "Shares: A friend's confirmation closes the cycle · Trusted contacts"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "en/for/family-and-friends/"
-title = "What a friend sees when asked to confirm"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

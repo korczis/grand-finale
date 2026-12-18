@@ -25,8 +25,10 @@ og_alt = "Potvrdit kolo shody: koordinátor podepíše, co vidí – Karta Grand
 og_image = "social/cs/actions-acknowledge-round.jpg"
 path = "akce/potvrdit-kolo-shody/"
 position = [4, 10]
+readers = ["everyone"]
 steps = ["Koordinátor načte záznam důkazů a zjistí, na jaké pozici je.", "Podepíše plán, cyklus, akci, kolo, pozici a termín spolu s hlasem „pokračovat“ nebo „počkat“.", "Plán potvrzení ověří a shodné hlasy porovná s prahem."]
 title_tag = "Potvrdit kolo shody: koordinátor podepíše, co vidí · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

@@ -5,7 +5,7 @@
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
 use gf_engine::eval::{evaluate, evaluate_with, Event, Intent, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
-use gf_model::crypto::{test_signing_key, verify_statement};
+use gf_model::crypto::{sign_statement, test_signing_key, verify_statement};
 use gf_model::time::{format_instant, parse_instant, parse_span, DAY, HOUR};
 use gf_model::validate::{authorize, parse_and_validate, validate, AuthState, Issue};
 use gf_model::*;
@@ -1272,6 +1272,109 @@ fn an_early_stand_down_does_not_swallow_the_same_one_in_time() {
     assert!(t.intents.iter().all(|i| i.kind != "simulated_release"));
 }
 
+/// I0202: a valid stand-down for a cycle that is not open stops nothing, and the trace says so when
+/// it arrives, before the cycle opens and after it closed. Nothing else about the run changes.
+#[test]
+fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
+    const RULE: &str = "cancel.cycle_not_open";
+    let named = |t: &Trace| -> Vec<(String, Option<u64>, String)> {
+        t.events
+            .iter()
+            .filter(|e| e.rule == RULE)
+            .map(|e| (e.at.clone(), e.evidence, e.detail.clone()))
+            .collect()
+    };
+    let cancels = |log: &[LogEntry]| -> Vec<LogEntry> {
+        log.iter()
+            .filter(|e| matches!(e.evidence, Evidence::Cancel { .. }))
+            .cloned()
+            .collect()
+    };
+    // Only the scenario that sends one names one: the first copy, at its own time.
+    for s in all_scenarios() {
+        let r = run(&plan(&s.plan), &s);
+        let found = named(&r.trace);
+        if s.id != "early-stand-down" {
+            assert!(found.is_empty(), "{}: {found:?}", s.id);
+            continue;
+        }
+        let sent = cancels(&r.log);
+        assert_eq!((found.len(), sent.len()), (1, 2));
+        assert_eq!(found[0].1, Some(sent[0].seq));
+        assert_eq!(found[0].0, sent[0].at);
+        assert!(found[0].2.contains("cycle 1, which is not open yet"));
+        assert!(rules(&r.trace).contains(&"cancel.stand_down"), "in time");
+    }
+    // The same words again, a day after the cycle they closed: recorded, and nothing moves.
+    let p = plan("journalist");
+    let r = run(&p, &scenario("early-stand-down"));
+    let now = parse_instant(&r.trace.now).unwrap() + 2 * 86_400;
+    let mut log = r.log.clone();
+    let mut again = cancels(&r.log).remove(1);
+    again.seq = log.len() as u64;
+    again.at = r.trace.now.clone();
+    log.push(again.clone());
+    let (before, after) = (evaluate(&p, &r.log, now), evaluate(&p, &log, now));
+    let found = named(&after);
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert_eq!(found[1].1, Some(again.seq));
+    assert!(found[1].2.contains("cycle 1, which is closed already"));
+    assert_eq!(
+        (&before.status, &before.cycles, &before.intents),
+        (&after.status, &after.cycles, &after.intents)
+    );
+    // Received in the very second the hold of another cycle ends, it is read there and refused as
+    // one of the wrong cycle. It is told once, not twice, and it stands before the effect that
+    // comes a second later, so the longer trace begins with the shorter one.
+    let s = scenario("silent-release");
+    let p = plan(&s.plan);
+    let r = run(&p, &s);
+    let effect = |t: &Trace| {
+        t.intents
+            .iter()
+            .find(|i| i.kind == "simulated_release")
+            .map(|i| parse_instant(&i.at).unwrap())
+    };
+    let end = effect(&r.trace).expect("it releases");
+    let mut tie: Vec<LogEntry> = r
+        .log
+        .iter()
+        .filter(|e| parse_instant(&e.at).unwrap() <= end)
+        .cloned()
+        .collect();
+    let digest = gf_model::validate::plan_digest(&p);
+    let seq = tie.len() as u64;
+    let told = |t: &Trace| -> Vec<String> {
+        let of_it = t.events.iter().filter(|e| e.evidence == Some(seq));
+        of_it.map(|e| e.rule.clone()).collect()
+    };
+    tie.push(LogEntry {
+        seq,
+        at: format_instant(end),
+        source: "simulator".into(),
+        evidence: Evidence::Cancel {
+            cycle: 9,
+            signature: sign_statement(
+                &test_signing_key(&p.principal.verifier),
+                &cancel_statement(&digest, 9),
+            ),
+        },
+    });
+    let (short, long) = (evaluate(&p, &tie, end), evaluate(&p, &tie, end + 1));
+    assert_eq!(told(&short), ["evidence.rejected.wrong_cycle"]);
+    assert_eq!((told(&long), effect(&short)), (told(&short), None));
+    assert_eq!(effect(&long), Some(end));
+    assert_eq!(long.events[..short.events.len()], short.events[..]);
+    // One that does not verify is not the principal's word, so it is not named as theirs.
+    let mut forged = again;
+    if let Evidence::Cancel { signature, .. } = &mut forged.evidence {
+        *signature = "00".repeat(64);
+    }
+    log.pop();
+    log.push(forged);
+    assert_eq!(named(&evaluate(&p, &log, now)).len(), 1);
+}
+
 /// Asking again for fewer friends after a quorum failed is the author's choice, and the validator
 /// says what it costs; asking again for as many is not reported.
 #[test]
@@ -1333,9 +1436,9 @@ fn a_weaker_quorum_behind_a_failed_one_is_reported() {
 
 /// The promise of every page and of the README: the principal stops the plan at any moment before
 /// the hold ends, by a signed stand-down or by a valid reply, whatever the servers are doing. It is
-/// swept hour by hour over every fixture that ends in an effect, a release or a safety notice alike,
-/// and over rounds in which a server
-/// saw a different position or voted hold, because the rest of such a round once went unread.
+/// swept over every fixture that ends in an effect, a release or a safety notice alike, and over
+/// rounds in which a server saw a different position or voted hold, because the rest of such a round
+/// once went unread. The step is an hour, and shorter in a plan that takes only hours.
 #[test]
 fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     const EFFECTS: [&str; 2] = ["simulated_release", "simulated_safety_notice"];
@@ -1365,20 +1468,22 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
             .find(|i| EFFECTS.contains(&i.kind.as_str()));
         let at = parse_instant(&effect.expect("ends in an effect").at).unwrap();
         let channel = &p.channels.last().expect("a channel to answer on").id;
-        for hour in 0..=(at - first(&p)) / HOUR {
+        let lasts = at - first(&p);
+        let step = HOUR.min(lasts / 24 / 60 * 60) as usize;
+        for minute in (0..=lasts).step_by(step).map(|t| t / 60) {
             for act in [
                 serde_json::json!({"do": "cancel"}),
                 serde_json::json!({"do": "confirm", "channel": channel}),
             ] {
                 let mut event = act.clone();
                 event["cycle"] = 0.into();
-                event["after"] = format!("{hour}h").into();
+                event["after"] = format!("{minute}m").into();
                 let mut s = base.clone();
                 // A stand-down the fixture itself holds is not what is tested here.
                 s.events.retain(|e| !matches!(e.act, Act::Cancel { .. }));
                 s.events.push(serde_json::from_value(event).unwrap());
                 if releases(&run(&p, &s).trace) > 0 {
-                    lost.push(format!("{name}: {} at +{hour}h", act["do"]));
+                    lost.push(format!("{name}: {} at +{minute}m", act["do"]));
                 }
             }
         }
@@ -1388,6 +1493,131 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
         "an effect ran in spite of the principal:\n{}",
         lost.join("\n")
     );
+}
+
+/// Every fixture scenario, and two whose rounds end in a dispute, which no fixture holds: the first
+/// round only, and every round.
+fn runs_with_disputes() -> Vec<(String, Scenario)> {
+    let servers = |base: &str, b: serde_json::Value, c: serde_json::Value| {
+        let mut s = scenario(base);
+        s.coordinators =
+            serde_json::from_value(serde_json::json!({"coord.b": b, "coord.c": c})).unwrap();
+        s
+    };
+    let (both, first) = (serde_json::json!([0, 1]), serde_json::json!([0]));
+    let mut runs: Vec<(String, Scenario)> = all_scenarios()
+        .into_iter()
+        .map(|s| (s.id.clone(), s))
+        .collect();
+    runs.push((
+        "a server votes hold in the first round".into(),
+        servers(
+            "partition-recovery",
+            serde_json::json!({"hold_rounds": first}),
+            serde_json::json!({"offline_rounds": first}),
+        ),
+    ));
+    runs.push((
+        "every round is disputed".into(),
+        servers(
+            "no-agreement",
+            serde_json::json!({"stale_rounds": both}),
+            serde_json::json!({"hold_rounds": both}),
+        ),
+    ));
+    runs
+}
+
+/// A trace is read while the plan runs. It holds nothing that has not happened yet, and a longer
+/// log only adds to it, so what a reader saw once stays true. A disputed round once failed at the
+/// moment somebody looked, and opened the next one with a time still to come (I0210).
+#[test]
+fn a_trace_holds_no_moment_ahead_of_its_clock_and_only_grows() {
+    let mut wrong = Vec::new();
+    for (name, s) in runs_with_disputes() {
+        let p = plan(&s.plan);
+        let report = validate(&p);
+        let full = run(&p, &s);
+        let end = parse_instant(&full.trace.now).unwrap();
+        let told = full.log.iter().map(|e| &e.at);
+        let decided = full.trace.events.iter().map(|e| &e.at);
+        let due = full.trace.cycles.iter().flat_map(|c| c.deadlines.values());
+        // The second before and after each moment too: a boundary is where a time goes wrong.
+        let cuts: std::collections::BTreeSet<i64> = told
+            .chain(decided)
+            .chain(due)
+            .map(|at| parse_instant(at).unwrap())
+            .flat_map(|t| [t - 1, t, t + 1])
+            .chain([end])
+            .filter(|t| *t <= end)
+            .collect();
+        let mut seen: Vec<Event> = Vec::new();
+        for now in cuts {
+            let mut log = full.log.clone();
+            log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+            let t = evaluate_with(&p, &report, &log, now);
+            let steps = t.cycles.iter().flat_map(|c| &c.path);
+            let dated = (t.events.iter().map(|e| (&e.rule, &e.at)))
+                .chain(steps.map(|x| (&x.node, &x.at)))
+                .chain(t.intents.iter().map(|i| (&i.kind, &i.at)))
+                .chain(t.cycles.iter().map(|c| (&c.result, &c.opened_at)));
+            for (what, at) in dated {
+                if parse_instant(at).unwrap() > now {
+                    wrong.push(format!("{name}, read at {}: {what} at {at}", t.now));
+                }
+            }
+            if !t.events.starts_with(&seen) {
+                wrong.push(format!("{name}, read at {}: an earlier event moved", t.now));
+            }
+            seen = t.events;
+        }
+        assert_eq!(
+            seen, full.trace.events,
+            "{name}: the last cut is the whole run"
+        );
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// A disputed round stays open until its deadline, and the pause carries the time of the last
+/// failure, in the trace and on the path of the cycle.
+#[test]
+fn a_disputed_round_ends_at_its_deadline_and_the_pause_with_the_last_one() {
+    let (_, s) = runs_with_disputes().pop().unwrap();
+    let p = plan(&s.plan);
+    let full = run(&p, &s);
+    let cycle = &full.trace.cycles[0];
+    let deadline = |r: u32| {
+        let of = cycle.deadlines.iter();
+        let mut of = of.filter(|(k, _)| k.ends_with(&format!(".round{r}_deadline")));
+        of.next().unwrap().1.clone()
+    };
+    let at = |t: &Trace, rule: &str| -> Vec<String> {
+        let of = t.events.iter().filter(|e| e.rule == rule);
+        of.map(|e| e.at.clone()).collect()
+    };
+    assert_eq!(
+        at(&full.trace, "coordination.round_failed"),
+        [deadline(0), deadline(1)]
+    );
+    assert_eq!(at(&full.trace, "coordination.pause"), [deadline(1)]);
+    let last = cycle.path.last().unwrap();
+    assert_eq!((last.outcome.as_str(), &last.at), ("paused", &deadline(1)));
+    // Right after the dispute the round still runs, and the status says until when.
+    let dispute = at(&full.trace, "coordination.disagreement").remove(0);
+    let now = parse_instant(&dispute).unwrap();
+    let mut log = full.log.clone();
+    log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+    let t = evaluate(&p, &log, now);
+    assert_eq!(t.status.state, "awaiting");
+    assert_eq!(t.status.next_deadline, Some(deadline(0)));
+    assert!(
+        t.status.reason.contains("different evidence position"),
+        "{}",
+        t.status.reason
+    );
+    assert_eq!(at(&t, "coordination.round_opened").len(), 1);
+    assert!(at(&t, "coordination.round_failed").is_empty());
 }
 
 #[test]

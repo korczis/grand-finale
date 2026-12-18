@@ -20,4 +20,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:51:38Z
+started_at: 2026-12-18T15:51:25Z
+started_event: sha256:d9c716df4644c3aa697ba7678b87514069452015ec0e9912da5a25392a1b4d59
+verified_at: 2026-12-18T15:51:30Z
+verified_event: sha256:5e5bb5f1385bc16f4d0aab6420d4041e7aa37af78f32d6686e40e77ee593104a
+completed_at: 2026-12-18T15:51:38Z
+completed_event: sha256:e91b10dea7d18de0784cccb3ebf2a6e8d4167e4b086fbf80af752a8f3c730090
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: reader.spec.mjs:372 the plan editor is described as the form it is, never as a diagram builder (I0051)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:51:36Z

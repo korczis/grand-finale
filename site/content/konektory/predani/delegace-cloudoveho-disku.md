@@ -22,6 +22,7 @@ lead = "Místo kopírování dostanou jmenovaní lidé časově omezený příst
 og_alt = "Přístup blízkých ke složce na cloudovém disku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke…"
 og_image = "social/cs/connector-cloud-drive-delegation.jpg"
 path = "konektory/predani/delegace-cloudoveho-disku/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Přístup blízkých ke složce na cloudovém disku · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

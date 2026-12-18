@@ -24,8 +24,10 @@ og_alt = "Simulated effect: what would happen, but did not – A Grand Finale ca
 og_image = "social/en/feedback-effect-simulated.jpg"
 path = "en/feedback/effect-simulated/"
 position = [8, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Simulated effect: what would happen, but did not · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

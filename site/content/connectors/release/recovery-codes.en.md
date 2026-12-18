@@ -22,6 +22,7 @@ lead = "Two-factor backup codes go only to a named person, encrypted for them on
 og_alt = "Recovery codes and backup keys for the people close to you – A Grand Finale card picturing the made-up people the page is for: Proposed. Two-factor backup codes go only to a named person, encrypted…"
 og_image = "social/en/connector-recovery-codes.jpg"
 path = "en/connectors/release/recovery-codes/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "private-delivery"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Recovery codes and backup keys for the people close to you"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

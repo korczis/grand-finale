@@ -22,6 +22,7 @@ lead = "A written guide to what runs where, how to shut it down safely, what to 
 og_alt = "A server runbook for whoever takes your infrastructure over – A Grand Finale card picturing the made-up people the page is for: Simulated. A written guide to what runs where, how to shut it down…"
 og_image = "social/en/connector-infrastructure-runbook.jpg"
 path = "en/connectors/release/infrastructure-runbook-handover/"
+readers = ["self-hosters", "maintainers-founders"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "A server runbook for whoever takes your infrastructure over"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

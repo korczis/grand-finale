@@ -1,5 +1,7 @@
-{#- A rule: how it decides, drawn (registry/diagrams.toml); trigger, conditions, authority, time boundary, result and exceptions as a table; the
-    engine's rule ids; source, tests and ADR; every simulation step where it decided. -#}
+{#- A rule: how it decides, drawn (registry/diagrams.toml); trigger, conditions, authority, time boundary, result and exceptions as a table;
+    what it accepts and what it refuses, each an engine run the reader can change and run again (I0173, xtask/src/rule_examples.rs), or the
+    notice that a proposed rule has no run; the engine's rule ids; the function and the test that enforce it, source, tests and ADR; every
+    simulation step where it decided. -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
@@ -21,6 +23,72 @@
     </tbody>
   </table>
 </div>
+{%- set w = ex.words %}
+<section class="mt-8 scroll-mt-20" id="examples" aria-labelledby="examples-h" data-rule-examples>
+  <h2 id="examples-h" class="mb-2 text-2xl font-bold text-heading">{{ w.examples_h }}</h2>
+  {%- if ex.proposed %}
+  <p class="max-w-3xl rounded-base border border-default bg-neutral-secondary-soft p-4 text-base text-body" data-proposed>{{ w.proposed }}</p>
+  {%- elif ex.examples is defined %}
+  <p class="mb-4 max-w-3xl text-base text-body">{{ w.examples_lead }}</p>
+  <div class="grid gap-4 md:grid-cols-2">
+    {%- for e in ex.examples %}
+    {%- if e.step %}{% set href = base ~ e.use_case.sim ~ "?step=" ~ e.step ~ "#s" ~ e.step %}{% set go = w.open_step %}{% else %}{% set href = base ~ e.use_case.sim %}{% set go = w.open_sim %}{% endif %}
+    <article class="flex flex-col rounded-base border border-default bg-neutral-primary p-4" data-example="{{ e.verdict }}">
+      <p><span class="inline-flex items-center gap-1.5 rounded-base px-2 py-0.5 text-sm font-medium {% if e.verdict == "accepts" %}bg-success-soft text-fg-success-strong{% else %}bg-danger-soft text-fg-danger-strong{% endif %}"><span aria-hidden="true">{% if e.verdict == "accepts" %}✓{% else %}✕{% endif %}</span>{{ e.verdict_label }}</span></p>
+      <h3 class="mt-2 text-lg font-semibold text-heading"><a href="{{ href }}" class="inline-flex min-h-11 items-center hover:underline" data-example-link>{{ e.label }}</a></h3>
+      <dl class="mt-1 grid gap-x-3 gap-y-1 text-base sm:text-sm sm:grid-cols-[11rem_1fr]">
+        <dt class="text-body-subtle">{{ w.engine_wrote }}</dt>
+        <dd><code class="break-all rounded-base bg-neutral-secondary-medium px-1.5 py-0.5 text-heading" data-event>{{ e.event.kind }} · {{ e.event.rule }}</code><span class="mt-1 block break-words font-mono text-sm text-body" lang="en" data-detail>{{ e.event.detail }}</span></dd>
+        {%- if e.event.offset %}
+        <dt class="text-body-subtle">{{ w.when }}</dt>
+        <dd class="font-mono" data-when>{{ w.cycle }} {{ e.event.cycle }} · {{ e.event.offset }}</dd>
+        {%- endif %}
+        <dt class="text-body-subtle">{{ w.ended }}</dt>
+        <dd>{% set sv = e.end %}{% set svl = e.end_label %}{% include "gf/parts/state.html" %}{% if e.cycles | length > 1 %} <span class="text-sm text-body-subtle">({{ w.cycles }}: {{ e.cycles | join(sep=", ") }})</span>{% endif %}</dd>
+      </dl>
+      {%- if e.changes | length > 0 %}
+      <p class="mt-3 text-sm font-medium text-heading">{{ w.changed }}</p>
+      <ul class="mt-1 list-disc space-y-1 ps-5 text-sm text-body" data-changes>{% for c in e.changes %}<li class="break-words">{{ c }}</li>{% endfor %}</ul>
+      {%- endif %}
+      <p class="mt-auto flex flex-wrap gap-x-4 pt-3"><a href="{{ href }}" class="inline-flex min-h-11 items-center text-base text-fg-brand hover:underline">{{ go }}</a><a href="{{ base }}{{ e.use_case.path }}" class="inline-flex min-h-11 items-center text-base text-fg-brand hover:underline">{{ e.use_case.title }}</a></p>
+    </article>
+    {%- endfor %}
+  </div>
+  <div class="mt-6 rounded-base border border-default bg-neutral-secondary-soft p-4" x-data="gfRuleRun('{{ base }}{{ ex.examples_data }}', {{ ex.examples | length }})" data-rule-run data-js>
+    <h3 class="text-lg font-semibold text-heading">{{ w.try_h }}</h3>
+    <p class="mt-1 max-w-3xl text-base text-body">{{ w.try_lead }}</p>
+    <fieldset class="mt-3">
+      <legend class="text-sm font-medium text-heading">{{ w.example }}</legend>
+      <div class="mt-1 flex flex-wrap gap-2">
+        {%- for e in ex.examples %}
+        <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-base border border-default bg-neutral-primary px-3 text-base text-heading has-[:checked]:border-brand"><input type="radio" name="rule-example" value="{{ e.n }}" x-model.number="pick" @change="result = null" class="h-4 w-4"{% if loop.first %} checked{% endif %} data-pick="{{ e.verdict }}">{{ e.verdict_label }}: {{ e.label }}</label>
+        {%- endfor %}
+      </div>
+    </fieldset>
+    {%- for e in ex.examples %}
+    <fieldset class="mt-3"{% if not loop.first %} hidden{% endif %} :hidden="pick !== {{ e.n }}" data-events-of="{{ e.n }}">
+      <legend class="text-sm font-medium text-heading">{{ w.events }}</legend>
+      <ul class="mt-1 space-y-1">
+        {%- for v in e.events %}
+        <li><label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-base px-2 text-base text-body hover:bg-neutral-primary"><input type="checkbox" checked class="h-4 w-4 shrink-0" @change="toggle({{ e.n }}, {{ v.n }}, $event.target.checked)" data-event-n="{{ v.n }}"><span class="break-words font-mono text-sm">{{ v.text }}</span></label></li>
+        {%- endfor %}
+      </ul>
+    </fieldset>
+    {%- endfor %}
+    <button type="button" class="mt-3 inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium disabled:opacity-60" @click="run()" :disabled="busy" data-rule-run-button><span x-show="!busy">{{ w.run }}</span><span x-cloak x-show="busy">{{ w.running }}</span></button>
+    <div x-cloak x-show="result" class="mt-4" aria-live="polite" data-rule-result>
+      <p class="text-base text-heading"><span class="font-medium">{{ w.state }}:</span> <code class="rounded-base bg-neutral-primary px-1.5 py-0.5" x-text="result && result.state" data-result-state></code></p>
+      <p class="mt-1 text-sm"><span x-show="result && result.same" class="text-fg-success-strong" data-result-same>{{ w.same }}</span><span x-show="result && !result.same" class="text-body" data-result-differs>{{ w.differs }}</span></p>
+      <p class="mt-3 text-sm font-medium text-heading">{{ w.decided }}</p>
+      <ul class="mt-1 space-y-1" data-result-decisions>
+        <template x-for="d in (result ? result.decided : [])" :key="d.n"><li class="break-words font-mono text-sm text-body"><span class="text-heading" x-text="d.kind + ' · ' + d.rule"></span> <span x-text="d.detail"></span></li></template>
+      </ul>
+      <p x-show="result && result.decided.length === 0" class="text-sm text-body" data-result-nothing>{{ w.nothing }}</p>
+    </div>
+    <p x-cloak x-show="error" class="mt-3 text-base text-fg-danger-strong" data-rule-error>{{ w.error }}: <span x-text="error"></span></p>
+  </div>
+  {%- endif %}
+</section>
 {%- if ex.cases is defined %}
 {% set g_focus = "" %}{% include "gf/parts/moments.html" %}
 {%- endif %}
@@ -31,6 +99,12 @@
 <section class="mt-8" id="evidence" aria-labelledby="evd">
   <h2 id="evd" class="mb-2 text-xl font-bold text-heading">{{ trans(key="evidence", lang=lang) }}</h2>
   <dl class="grid gap-x-4 gap-y-2 text-base sm:text-sm sm:grid-cols-[12rem_1fr]">
+    {%- if ex.enforced is defined and ex.enforced.function is defined %}
+    <dt class="text-body-subtle">{{ w.function }}</dt><dd><a class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand underline hover:no-underline" href="{{ ex.enforced.function.url }}" data-enforced="function">{{ ex.enforced.function.name }} ({{ ex.enforced.function.path }}:{{ ex.enforced.function.line }})</a></dd>
+    {%- endif %}
+    {%- if ex.enforced is defined and ex.enforced.test is defined %}
+    <dt class="text-body-subtle">{{ w.test }}</dt><dd><a class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand underline hover:no-underline" href="{{ ex.enforced.test.url }}" data-enforced="test">{{ ex.enforced.test.name }} ({{ ex.enforced.test.path }}:{{ ex.enforced.test.line }})</a></dd>
+    {%- endif %}
     <dt class="text-body-subtle">{{ trans(key="source", lang=lang) }}</dt><dd><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ ex.source.url }}">{{ ex.source.path }}</a></dd>
     <dt class="text-body-subtle">{{ trans(key="tests", lang=lang) }}</dt><dd><ul>{% for t in ex.tests %}<li><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ t.url }}">{{ t.path }}</a></li>{% endfor %}</ul></dd>
     <dt class="text-body-subtle">{{ trans(key="adr", lang=lang) }}</dt><dd><a class="inline-flex min-h-11 items-center font-mono text-fg-brand underline hover:no-underline" href="{{ ex.adr.url }}">{{ ex.adr.path }}</a></dd>

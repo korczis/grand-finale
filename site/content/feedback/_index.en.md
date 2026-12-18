@@ -14,7 +14,9 @@ lead = "Every message has a reason you can check. It never frightens you and nev
 og_alt = "Feedback – A Grand Finale card picturing the made-up people the page is for: What the plan tells you at each step: that a challenge arrived, that a confirmation counts, that a state is unknown, or…"
 og_image = "social/en/page-feedback.jpg"
 path = "en/feedback/"
+readers = ["everyone"]
 title_tag = "Feedback · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

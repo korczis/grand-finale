@@ -17,7 +17,9 @@ og_alt = "A check-in is more than online activity – A Grand Finale card pictur
 og_image = "social/en/lesson-confirmation-is-evidence.jpg"
 path = "en/academy/deliberate-check-ins/"
 prompt = "A scheduled social media post appears during the waiting window. Does it close the cycle?"
+readers = ["journalists", "self-hosters"]
 title_tag = "A check-in is more than online activity · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -71,7 +73,7 @@ title = "A deliberate confirmation closes the cycle"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]

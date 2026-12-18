@@ -21,6 +21,7 @@ lead = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán m
 og_alt = "Nezávislý svědek, který na výsledku nic nezíská – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví…"
 og_image = "social/cs/connector-independent-witness.jpg"
 path = "konektory/detekce/nezavisly-svedek/"
+readers = ["whistleblowers", "journalists", "digital-legacy"]
 role = "attestation"
 role_label = "svědectví člověka"
 role_text = "Člověk, kterému věříš, podepíše, co ví: že tě zastihl, nebo že ne. Je to svědectví, ne rozhodnutí."
@@ -29,6 +30,7 @@ sensitivity_label = "vysoká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Nezávislý svědek, který na výsledku nic nezíská · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."

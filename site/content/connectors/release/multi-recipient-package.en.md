@@ -22,6 +22,7 @@ lead = "Each recipient gets only their own part, encrypted for them: family the 
 og_alt = "An encrypted package with a separate part for each recipient – A Grand Finale card picturing the made-up people the page is for: Documented. Each recipient gets only their own part, encrypted for…"
 og_image = "social/en/connector-multi-recipient-package.jpg"
 path = "en/connectors/release/multi-recipient-package/"
+readers = ["whistleblowers"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "An encrypted package with a separate part for each recipient"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

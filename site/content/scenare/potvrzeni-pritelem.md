@@ -3,7 +3,7 @@
 description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
 template = "gf/use_case.html"
 title = "Potvrzení přítelem uzavře cyklus"
-weight = 3
+weight = 4
 
 [extra]
 actors = ["Autor plánu (vymyšlený)", "Přítelkyně Ana"]
@@ -19,12 +19,14 @@ og_alt = "Potvrzení přítelem uzavře cyklus – Karta Grand Finale s obrázke
 og_image = "social/cs/use-case-friend-confirmation.jpg"
 outcome = "[Cyklus se uzavře](/grand-finale/slovnik/#complete) jako potvrzený; žádný [účinek](/grand-finale/slovnik/#action), další výzva podle plánu."
 path = "scenare/potvrzeni-pritelem/"
+readers = ["family-friends", "living-alone"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/potvrzeni-pritelem/"
 situation = "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla."
 table = [["Běžný průběh", "Okno vyprší bez odpovědi, kanály byly zdravé. Ana během okna přátel podepíše, že autora plánu zastihla.", "Cyklus se uzavře jako potvrzený; žádný účinek, další výzva podle plánu.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Potvrzení pro jinou revizi plánu", "Odmítnuto", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrzení po konci okna přátel", "Nepočítá se", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Stejný přítel podepíše „nezastihla“ a pak „zastihla“", "Zdržení a označení, pauza", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Stejný přítel podepíše „zastihla“ a pak „nezastihla“", "Cyklus je potvrzený hned, druhý podpis nic nezmění", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Potvrzení přítelem uzavře cyklus"
 title_tag = "Potvrzení přítelem uzavře cyklus · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -562,10 +564,10 @@ reason = "next cycle 1 opens"
 released = []
 scenario = "friend-confirms-contact"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 timeline = "gen/timeline-friend-confirms-contact.svg"
 trace_digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
-worded = "awaiting"
+worded = "confirmed"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

@@ -14,7 +14,9 @@ lead = "Události, o kterých plán rozhodl, najdeš v rozhodovací stopě. Tady
 og_alt = "Události – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý…"
 og_image = "social/cs/page-activity.jpg"
 path = "udalosti/"
+readers = ["everyone"]
 title_tag = "Události · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

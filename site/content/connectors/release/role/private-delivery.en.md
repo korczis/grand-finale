@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: private delivery · Release connectors – A Grand Finale card picturing the made-up people the page is for: Delivers content only to named recipients. Encrypting it for them is still a…"
 og_image = "social/en/facet-release-role-private-delivery.jpg"
 path = "en/connectors/release/role/private-delivery/"
+readers = ["everyone"]
 title_tag = "What it does: private delivery · Release connectors"
 value = "private-delivery"
 value_label = "private delivery"
 value_text = "Delivers content only to named recipients. Encrypting it for them is still a design."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

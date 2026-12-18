@@ -13,7 +13,9 @@ lang = "en"
 og_alt = "About – A Grand Finale card picturing the made-up people the page is for: What Grand Finale is, why it exists and what it does today: in one sentence, a short intro, a paragraph, one page and a…"
 og_image = "social/en/page-about.jpg"
 path = "en/about/"
+readers = ["everyone"]
 title_tag = "About · Grand Finale"
+view = "story"
 
 [[extra.crumbs]]
 label = "Home"
@@ -26,7 +28,7 @@ path = "en/rules/"
 
 [[extra.facts]]
 label = "situations to play"
-n = 21
+n = 22
 path = "en/how-it-works/"
 
 [[extra.facts]]

@@ -25,8 +25,10 @@ og_alt = "Quorum reached: enough people could not reach you, nothing more – A 
 og_image = "social/en/feedback-quorum-reached.jpg"
 path = "en/feedback/quorum-reached/"
 position = [6, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Quorum reached: enough people could not reach you, nothing more"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

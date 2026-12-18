@@ -3,7 +3,7 @@
 description = "The same silence, a more cautious rule: 17 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: The same silence, a more cautious rule"
-weight = 11
+weight = 12
 
 [extra]
 alt = "simulace/opatrna-politika/"
@@ -17,8 +17,10 @@ lang = "en"
 og_alt = "The same silence, a more cautious rule – A Grand Finale card picturing the made-up people the page is for: The same silence, a more cautious rule: 17 steps, outcome “paused”. The command line's…"
 og_image = "social/en/simulation-cautious-policy.jpg"
 path = "en/simulate/cautious-policy/"
+readers = ["self-hosters"]
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "Simulation: The same silence, a more cautious rule · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
@@ -446,7 +448,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 [extra.next]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.player]

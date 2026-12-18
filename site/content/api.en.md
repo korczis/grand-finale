@@ -28,7 +28,9 @@ limit = "No tool can hand anything over, sign, send or give out a key. They only
 og_alt = "API and tools for AI assistants – A Grand Finale card picturing the made-up people the page is for: All public data of the site as JSON, tools for a browser or an assistant, and a place to try each…"
 og_image = "social/en/page-api.jpg"
 path = "en/api/"
+readers = ["self-hosters", "maintainers-founders"]
 title_tag = "API and tools for AI assistants · Grand Finale"
+view = "developer"
 
 [[extra.crumbs]]
 label = "Home"
@@ -40,7 +42,7 @@ openapi = "api/v1/openapi.json"
 tools = "api/v1/en/tools.json"
 
 [[extra.kinds]]
-count = 14
+count = 15
 id = "audiences"
 index = "api/v1/en/audiences/index.json"
 name = "Audiences"
@@ -52,7 +54,7 @@ file = "api/v1/en/audiences/away-for-a-while.json"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 15
+count = 16
 id = "use-cases"
 index = "api/v1/en/use-cases/index.json"
 name = "Use cases"
@@ -64,7 +66,7 @@ file = "api/v1/en/use-cases/trusted-person-reaches.json"
 title = "Someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 15
+count = 16
 id = "simulations"
 index = "api/v1/en/simulations/index.json"
 name = "Simulations"
@@ -76,7 +78,7 @@ file = "api/v1/en/simulations/trusted-person-reaches.json"
 title = "Simulation: Someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 21
+count = 22
 id = "scenarios"
 index = "api/v1/en/scenarios/index.json"
 name = "Sample scenarios"
@@ -226,9 +228,14 @@ title = "Simulator with virtual time"
 
 [extra.states]
 awaiting = "Waiting for the next cycle or evidence"
+cancelled = "Stopped in time; the cycle has closed"
+confirmed = "Contact confirmed; the cycle has closed"
 effected = "The simulated effect ran; the plan has ended"
 invalid = "Invalid plan"
+missed = "No answer; the cycle has ended"
+notified = "The simulated notice ran; the plan has ended"
 paused = "Paused: waiting for a person and a new authorized revision"
+scheduled = "Scheduled: the first challenge has not come yet"
 
 [[extra.tags]]
 id = "evidence"
@@ -637,6 +644,10 @@ label = "The network splits and heals"
 value = "partition-recovery"
 
 [[extra.tools.params.options]]
+label = "No answer after a motorcycle ride"
+value = "ride-without-a-return"
+
+[[extra.tools.params.options]]
 label = "Two friends cannot reach you"
 value = "silent-release"
 
@@ -748,6 +759,10 @@ value = "no-agreement"
 [[extra.tools.params.options]]
 label = "The network splits and heals"
 value = "partition-recovery"
+
+[[extra.tools.params.options]]
+label = "No answer after a motorcycle ride"
+value = "ride-without-a-return"
 
 [[extra.tools.params.options]]
 label = "Two friends cannot reach you"

@@ -29,9 +29,11 @@ limits = "A rule has no way out, by design."
 og_alt = "Your own plan rules – A Grand Finale card picturing the made-up people the page is for: When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of…"
 og_image = "social/en/feature-rhai-policies.jpg"
 path = "en/features/rhai-policies/"
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Your own plan rules · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -158,7 +160,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
@@ -222,7 +224,7 @@ offset = "+10d"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]

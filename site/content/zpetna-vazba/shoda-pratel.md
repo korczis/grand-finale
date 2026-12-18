@@ -25,8 +25,10 @@ og_alt = "Shoda přátel: dost lidí tě nezastihlo, nic víc – Karta Grand Fi
 og_image = "social/cs/feedback-quorum-reached.jpg"
 path = "zpetna-vazba/shoda-pratel/"
 position = [6, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Shoda přátel: dost lidí tě nezastihlo, nic víc · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

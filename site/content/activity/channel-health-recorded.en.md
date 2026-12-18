@@ -24,8 +24,10 @@ og_alt = "Channel health recorded: could you be reached at all? – A Grand Fina
 og_image = "social/en/activity-channel-health-recorded.jpg"
 path = "en/activity/channel-health-recorded/"
 position = [5, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Channel health recorded: could you be reached at all?"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

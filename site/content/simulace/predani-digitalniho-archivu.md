@@ -3,7 +3,7 @@
 description = "Předání digitálního archivu určenému příjemci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Předání digitálního archivu určenému příjemci"
-weight = 2
+weight = 3
 
 [extra]
 alt = "en/simulate/digital-archive-handover/"
@@ -17,8 +17,10 @@ lang = "cs"
 og_alt = "Předání digitálního archivu určenému příjemci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Předání digitálního archivu určenému příjemci: počet kroků 16, výsledek…"
 og_image = "social/cs/simulation-archive-handover.jpg"
 path = "simulace/predani-digitalniho-archivu/"
+readers = ["digital-legacy"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
 title_tag = "Simulace: Předání digitálního archivu určenému příjemci"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -429,7 +431,7 @@ title = "Bezpečná cesta k účinku"
 [extra.next]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.player]
@@ -438,10 +440,10 @@ nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "st
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
 [extra.prev]
-path = "simulace/ozve-se-ti-blizky-clovek/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Ozve se ti člověk, kterému věříš"
+path = "simulace/po-jizde-se-neozval/"
+state = "effected"
+state_label = "Upozorněno"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.read_in]]
 path = "pro-koho/digitalni-pozustalost/"

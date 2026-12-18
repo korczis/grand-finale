@@ -3,7 +3,7 @@
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 template = "gf/audience.html"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
-weight = 7
+weight = 8
 
 [extra]
 alt = "en/for/self-hosters/"
@@ -22,9 +22,11 @@ og_alt = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí – Kart
 og_image = "social/cs/audience-self-hosters.jpg"
 path = "pro-koho/integratori/"
 portrait = "img/persona-self-hosters.webp"
+readers = ["self-hosters"]
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
 templates = []
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -826,6 +828,12 @@ path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
 
+[extra.opens]
+label = "Rozhodnutí"
+path = "scenare/nedosazena-shoda-uzlu/?view=decisions"
+title = "Nedosažená shoda serverů vede na pauzu"
+view = "decisions"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
@@ -991,7 +999,7 @@ text = ["Grand Finale za tebe nic neprovozuje: žádná hostovaná služba, žá
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+digest = "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127"
 scenario = "no-agreement"
 
 [extra.story]

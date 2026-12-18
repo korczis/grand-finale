@@ -105,9 +105,11 @@ limits = "Editor je formulář po uzlech: plán v něm nenakreslíš a nepřidá
 og_alt = "Editor plánu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako…"
 og_image = "social/cs/feature-visual-editor.jpg"
 path = "funkce/vizualni-editor/"
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Editor plánu · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."

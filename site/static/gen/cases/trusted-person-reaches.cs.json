@@ -275,7 +275,7 @@
   "story": {
     "path": "simulace/ozve-se-ti-blizky-clovek/",
     "state": "awaiting",
-    "state_label": "Čeká",
+    "state_label": "Uzavřeno",
     "title": "Ozve se ti člověk, kterému věříš"
   },
   "title": "Blízký člověk se ti ozve",

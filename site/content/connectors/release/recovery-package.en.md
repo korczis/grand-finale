@@ -22,6 +22,7 @@ lead = "Everything your successor needs to take over your accounts, in one bundl
 og_alt = "An encrypted recovery package for your accounts – A Grand Finale card picturing the made-up people the page is for: Documented. Everything your successor needs to take over your accounts, in one…"
 og_image = "social/en/connector-recovery-package.jpg"
 path = "en/connectors/release/recovery-package/"
+readers = ["digital-legacy", "family-friends", "self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "critical sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "An encrypted recovery package for your accounts · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

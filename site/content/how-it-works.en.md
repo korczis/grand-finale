@@ -18,9 +18,11 @@ model_path = "en/architecture/plan-model/"
 og_alt = "How it works – A Grand Finale card picturing the made-up people the page is for: One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and…"
 og_image = "social/en/page-how.jpg"
 path = "en/how-it-works/"
+readers = ["everyone"]
 reference = "silent-release"
 rules_path = "en/rules/"
 title_tag = "How it works · Grand Finale"
+view = "flow"
 
 [[extra.cases]]
 end = "confirmed"
@@ -91,7 +93,7 @@ waiting = "Waiting for the next cycle or evidence"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.cases]]
@@ -163,7 +165,7 @@ title = "A deliberate confirmation closes the cycle"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.cases]]
@@ -204,7 +206,7 @@ title = "The hold and the stand-down"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.cases]]
@@ -245,7 +247,7 @@ title = "The hold and the stand-down"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.cases]]
@@ -262,7 +264,7 @@ title = "You send the stand-down early, then again in time"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -270,8 +272,8 @@ intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "You stand down: nothing happens"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+24d12h"
@@ -286,7 +288,7 @@ title = "The hold and the stand-down"
 [extra.cases.story]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.cases]]

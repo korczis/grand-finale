@@ -22,6 +22,7 @@ lead = "The plan publishes a release you prepared and reviewed: the last version
 og_alt = "A final GitHub release of your project, prepared in advance – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan publishes a release you prepared and reviewed: the…"
 og_image = "social/en/connector-github-release.jpg"
 path = "en/connectors/release/github-release-publication/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A final GitHub release of your project, prepared in advance"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

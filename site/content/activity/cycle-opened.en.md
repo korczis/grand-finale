@@ -24,8 +24,10 @@ og_alt = "A new cycle opens: the plan checks in on schedule – A Grand Finale c
 og_image = "social/en/activity-cycle-opened.jpg"
 path = "en/activity/cycle-opened/"
 position = [1, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "A new cycle opens: the plan checks in on schedule · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -76,7 +78,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]

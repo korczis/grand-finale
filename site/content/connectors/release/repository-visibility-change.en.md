@@ -22,6 +22,7 @@ lead = "A private repository goes public only when the plan allows it and it pas
 og_alt = "Making a private repository public if you go silent – A Grand Finale card picturing the made-up people the page is for: Proposed. A private repository goes public only when the plan allows it and it…"
 og_image = "social/en/connector-repository-visibility.jpg"
 path = "en/connectors/release/repository-visibility-change/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Making a private repository public if you go silent"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 
@@ -276,7 +278,7 @@ title = "Publish prepared content"
 [extra.text]
 configure = ["Pick the repositories that may go public; leave the rest out.", "Review the whole history: no passwords, keys, tokens or private configuration.", "Remove or anonymise third parties' personal data in code, issues and commits.", "Add a licence and a README so others know what they may do with the code.", "Give this effect a stricter quorum and a longer hold than a private delivery.", "Check in the simulation that a signed stand-down during the hold stops the effect."]
 demo = "The confidential bundle simulation shows a rule that applies here too: when your signed stand-down arrives during the hold, the effect does not start. The simulator does not model the visibility change itself yet."
-failure = "When the forge refuses the change (a missing permission, an organisation rule that forbids it, an expired token), the repository stays private and the plan records the refusal with its reason. Nothing tries to work around it. When the history review finds a secret or third-party personal data, the effect does not start and waits for a new authorized plan revision."
+failure = "When the forge refuses the change (a missing permission, an organisation rule that forbids it, an expired token), the repository stays private and the plan records the refusal with its reason. The plan then tries no other token and no other account. When the history review finds a secret or third-party personal data, the effect does not start and waits for a new authorized plan revision."
 inputs = ["an authorized plan with a rule for this effect", "the list of repositories allowed to go public", "the result of the history review"]
 interacts = "Usually paired with handing the repository to a successor, a final release and publishing its pages. Each has its own rule. Going public should come after the private handover, never as the first step."
 name = "Repository visibility change"

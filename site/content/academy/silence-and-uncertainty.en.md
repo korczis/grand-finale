@@ -17,7 +17,9 @@ og_alt = "Silence is not proof: what if contact fails? – A Grand Finale card p
 og_image = "social/en/lesson-unknown-is-a-state.jpg"
 path = "en/academy/silence-and-uncertainty/"
 prompt = "The SMS gateway was down and nobody replied. Is that grounds to start a delivery?"
+readers = ["journalists", "conflict-zones"]
 title_tag = "Silence is not proof: what if contact fails? · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -370,6 +372,10 @@ offset = "+7d1h"
 path = "en/simulate/contact-outage/?step=3#s3"
 timeline = "gen/timeline-channel-outage.svg"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

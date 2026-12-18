@@ -3,7 +3,7 @@
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 template = "gf/use_case.html"
 title = "Passing a digital archive to a designated recipient"
-weight = 2
+weight = 3
 
 [extra]
 actors = ["Jana (a made-up character)", "Her friends Ana, Ben and Cyril", "Three independent nodes (simulated)", "Recipient: Jana's brother"]
@@ -19,12 +19,14 @@ og_alt = "Passing a digital archive to a designated recipient – A Grand Finale
 og_image = "social/en/use-case-archive-handover.jpg"
 outcome = "The (made-up) family archive goes to Jana's brother alone, exactly once. The [plan](/grand-finale/en/glossary/#plan) lists the letter for her daughter, but no step of it hands the letter over."
 path = "en/use-cases/digital-archive-handover/"
+readers = ["digital-legacy"]
 recipients = "Only Jana's brother receives the archive (simulated). Her daughter gets nothing from this plan: no step of it hands the letter over, and separate conditions for the letter are only proposed so far. Nobody else receives anything."
 sim_path = "en/simulate/digital-archive-handover/"
 situation = "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her."
 table = [["Normal course", "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her.", "The (made-up) family archive goes to Jana's brother alone, exactly once. The plan lists the letter for her daughter, but no step of it hands the letter over.", ["The handover happens (simulated)"]], ["Exception", "Jana answers any time before the hold ends", "The cycle closes, nothing is released", ["The cycle closes calmly", "Stopped in time, nothing goes out"]], ["Exception", "Two of the three channels cannot be shown to have worked", "Unknown, the plan waits", ["The system stops and waits for a person"]], ["Exception", "Only one friend confirms", "Too few confirmations, the plan waits", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
 title_tag = "Passing a digital archive to a designated recipient"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

@@ -22,6 +22,7 @@ lead = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klí�
 og_alt = "Šifrovaný archiv důkazů pro novináře nebo právníka – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se…"
 og_image = "social/cs/connector-encrypted-archive.jpg"
 path = "konektory/predani/sifrovany-archiv/"
+readers = ["journalists", "whistleblowers", "conflict-zones", "human-rights-defenders"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "kritická citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Šifrovaný archiv důkazů pro novináře nebo právníka · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

@@ -25,8 +25,10 @@ og_alt = "Cycle closed: how it ended and what comes next – A Grand Finale card
 og_image = "social/en/feedback-cycle-closed.jpg"
 path = "en/feedback/cycle-closed/"
 position = [3, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Cycle closed: how it ended and what comes next · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -72,7 +74,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -127,7 +129,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]

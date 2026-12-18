@@ -13,7 +13,9 @@ lang = "en"
 og_alt = "Glossary – A Grand Finale card picturing the made-up people the page is for: What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the…"
 og_image = "social/en/page-glossary.jpg"
 path = "en/glossary/"
+readers = ["everyone"]
 title_tag = "Glossary · Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Home"
@@ -58,6 +60,10 @@ other = "přítel, důvěryhodný kontakt"
 [[extra.groups.terms.uses]]
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.groups.terms.uses]]
 path = "en/for/digital-legacy/"
@@ -118,6 +124,10 @@ title = "Who it is for"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
@@ -210,6 +220,10 @@ path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.groups.terms.uses]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.groups.terms.uses]]
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
@@ -268,6 +282,10 @@ title = "Who it is for"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
@@ -518,6 +536,10 @@ path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.groups.terms.uses]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.groups.terms.uses]]
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
@@ -674,6 +696,10 @@ path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
@@ -738,6 +764,10 @@ other = "okno"
 [[extra.groups.terms.uses]]
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.groups.terms.uses]]
 path = "en/for/journalists/"
@@ -870,6 +900,10 @@ definition = "A step of the plan authorized beforehand (a message, a handover, a
 id = "action"
 name = "action, effect"
 other = "akce, účinek"
+
+[[extra.groups.terms.uses]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.groups.terms.uses]]
 path = "en/for/maintainers-and-founders/"
@@ -1132,6 +1166,10 @@ other = "neznámý stav"
 [[extra.groups.terms.uses]]
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/contact-outage/"
@@ -1490,6 +1528,10 @@ path = "en/features/self-hosting/"
 title = "Self-hosted independent nodes"
 
 [[extra.groups.terms.uses]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.groups.terms.uses]]
 path = "en/architecture/self-hosted-check-ins/"
 title = "Self-hosted check-in and escalation workflows"
 
@@ -1563,7 +1605,7 @@ path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 +++

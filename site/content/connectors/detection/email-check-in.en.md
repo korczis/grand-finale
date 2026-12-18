@@ -21,6 +21,7 @@ lead = "The plan emails you a challenge and you answer it. Opening the message o
 og_alt = "Email check-in: answer the challenge, not just open it – A Grand Finale card picturing the made-up people the page is for: Simulated. The plan emails you a challenge and you answer it. Opening the…"
 og_image = "social/en/connector-email-check-in.jpg"
 path = "en/connectors/detection/email-check-in/"
+readers = ["family-friends", "digital-legacy", "living-alone", "family-business", "researchers"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -29,6 +30,7 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "Email check-in: answer the challenge, not just open it"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

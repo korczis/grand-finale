@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Reversibility: irreversible · Release connectors – A Grand Finale card picturing the made-up people the page is for: Once it happens, it cannot be undone: the message is sent, the content is out. So…"
 og_image = "social/en/facet-release-reversibility-irreversible.jpg"
 path = "en/connectors/release/reversibility/irreversible/"
+readers = ["everyone"]
 title_tag = "Reversibility: irreversible · Release connectors · Grand Finale"
 value = "irreversible"
 value_label = "irreversible"
 value_text = "Once it happens, it cannot be undone: the message is sent, the content is out. So: strict conditions and a hold."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

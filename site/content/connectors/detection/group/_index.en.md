@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Group · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A group says where a signal comes from or what is handed over. Connectors in one group meet the same…"
 og_image = "social/en/facet-detection-group.jpg"
 path = "en/connectors/detection/group/"
+readers = ["everyone"]
 title_tag = "Group · Detection connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

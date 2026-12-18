@@ -23,9 +23,11 @@ limit = "Grand Finale calls no rescue service, does not search for you and does 
 og_alt = "Away for a while: someone you trust gets in touch – A Grand Finale card picturing the made-up people the page is for: Going away and not always reachable? If you miss a check-in, the plan asks people…"
 og_image = "social/en/audience-away-for-a-while.jpg"
 path = "en/for/away-for-a-while/"
-portrait = "gen/persona-away.svg"
+portrait = "img/persona-away-for-a-while.webp"
+readers = ["away-for-a-while"]
 steps = ["Every 14 days a challenge goes out by e-mail and SMS (only simulated today).", "Klára does not answer within 7 days, although the ways to reach her worked.", "The plan asks Lenka, Ondra and Hana to get in touch. They have 3 days.", "Lenka calls her and signs that she reached her. The cycle closes."]
 title_tag = "Away for a while: someone you trust gets in touch · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -260,6 +262,12 @@ path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
 
+[extra.opens]
+label = "Story"
+path = "en/use-cases/a-trusted-person-gets-in-touch/?view=story"
+title = "Someone you trust gets in touch"
+view = "story"
+
 [[extra.read_in]]
 path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
@@ -277,6 +285,13 @@ path = "en/for/"
 title = "Who it is for"
 
 [[extra.related_audiences]]
+description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.related_audiences]]
 description = "Shares: A friend attests under their own identity · Trusted contacts · Escalation and grace periods"
 id = "family-friends"
 image = "gen/audience-friend.svg"
@@ -289,13 +304,6 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
-
-[[extra.related_audiences]]
-description = "Shares: Unknown is not silence · Regular check-ins · Trusted contacts"
-id = "living-alone"
-image = "gen/audience-steady.svg"
-path = "en/for/living-alone/"
-title = "Living alone: answer now and then, and keep your peace"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

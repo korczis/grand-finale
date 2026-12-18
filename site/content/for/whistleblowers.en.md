@@ -3,7 +3,7 @@
 description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 template = "gf/audience.html"
 title = "A confidential bundle with its own handover conditions"
-weight = 5
+weight = 6
 
 [extra]
 alt = "pro-koho/whistlebloweri/"
@@ -22,9 +22,11 @@ og_alt = "A confidential bundle with its own handover conditions – A Grand Fin
 og_image = "social/en/audience-whistleblowers.jpg"
 path = "en/for/whistleblowers/"
 portrait = "img/persona-whistleblowers.webp"
+readers = ["whistleblowers"]
 steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, two of three friends attest they could not reach her, and the plan's nodes agree.", "A 24-hour hold runs; until it ends, Petra can stop everything.", "Petra signs a stand-down with her key: nothing is handed over and the cycle closes."]
 templates = []
 title_tag = "A confidential bundle with its own handover conditions"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -465,6 +467,12 @@ title = "Separate conditions per effect"
 path = "en/features/evidence-verification/"
 text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
+
+[extra.opens]
+label = "Story"
+path = "en/use-cases/confidential-bundle-release/?view=story"
+title = "A confidential bundle and a stand-down in the hold"
+view = "story"
 
 [[extra.read_in]]
 path = "en/for/journalists/"

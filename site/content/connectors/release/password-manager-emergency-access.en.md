@@ -22,6 +22,7 @@ lead = "The safest route to your passwords: emergency access in the password man
 og_alt = "Password manager emergency access, with no password handed over – A Grand Finale card picturing the made-up people the page is for: Proposed. The safest route to your passwords: emergency access in…"
 og_image = "social/en/connector-password-manager-emergency-access.jpg"
 path = "en/connectors/release/password-manager-emergency-access/"
+readers = ["digital-legacy", "family-friends", "self-hosters", "family-business"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Password manager emergency access, with no password handed over"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

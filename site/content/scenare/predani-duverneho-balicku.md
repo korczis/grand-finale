@@ -3,7 +3,7 @@
 description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
 template = "gf/use_case.html"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-weight = 5
+weight = 6
 
 [extra]
 actors = ["Autorka plánu (vymyšlená)", "Přátelé", "Servery A, B, C", "Příjemci: editor a právník (vymyšlení)"]
@@ -20,12 +20,14 @@ og_alt = "Předání důvěrného balíku a odvolání v ochranné lhůtě – K
 og_image = "social/cs/use-case-confidential-bundle.jpg"
 outcome = "Odvolání vyhraje; [cyklus se uzavře](/grand-finale/slovnik/#complete) bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument."
 path = "scenare/predani-duverneho-balicku/"
+readers = ["whistleblowers", "human-rights-defenders"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/predani-duverneho-balicku/"
 situation = "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání."
 table = [["Běžný průběh", "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání.", "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný balík je v této verzi návrh, simuluje se syntetický dokument.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání podepsané cizím klíčem", "Odmítnuto, předání pokračuje", ["Dojde k předání (simulace)"]], ["Výjimka", "Odvolání po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
 title_tag = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -1238,10 +1240,10 @@ reason = "next cycle 1 opens"
 released = []
 scenario = "cancel-during-hold"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 timeline = "gen/timeline-cancel-during-hold.svg"
 trace_digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
-worded = "awaiting"
+worded = "cancelled"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

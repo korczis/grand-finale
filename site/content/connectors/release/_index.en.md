@@ -14,7 +14,9 @@ nav_name = "Output connectors"
 og_alt = "Release connectors – A Grand Finale card picturing the made-up people the page is for: What may happen once your conditions hold: a letter, an archive, access, a repository handover. Each says…"
 og_image = "social/en/page-connectors_release.jpg"
 path = "en/connectors/release/"
+readers = ["everyone"]
 title_tag = "Release connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

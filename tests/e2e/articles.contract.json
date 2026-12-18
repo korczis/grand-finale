@@ -11,6 +11,12 @@
     },
     {
       "by": [
+        "pro-koho/"
+      ],
+      "path": "pro-koho/motorkari/"
+    },
+    {
+      "by": [
         "pro-koho/rodina-a-pratele/",
         "pro-koho/ziju-sam/",
         "pro-koho/"
@@ -108,6 +114,12 @@
         "pro-koho/na-cas-mimo-kontakt/"
       ],
       "path": "simulace/ozve-se-ti-blizky-clovek/"
+    },
+    {
+      "by": [
+        "pro-koho/motorkari/"
+      ],
+      "path": "simulace/po-jizde-se-neozval/"
     },
     {
       "by": [
@@ -294,6 +306,12 @@
     },
     {
       "by": [
+        "pro-koho/motorkari/"
+      ],
+      "path": "akademie/ticho-a-nejistota/"
+    },
+    {
+      "by": [
         "pro-koho/na-cas-mimo-kontakt/",
         "pro-koho/konfliktni-oblasti/",
         "pro-koho/vyzkumnici-v-terenu/"
@@ -321,6 +339,12 @@
         "en/for/"
       ],
       "path": "en/for/away-for-a-while/"
+    },
+    {
+      "by": [
+        "en/for/"
+      ],
+      "path": "en/for/motorcycle-riders/"
     },
     {
       "by": [
@@ -421,6 +445,12 @@
         "en/for/away-for-a-while/"
       ],
       "path": "en/simulate/a-trusted-person-gets-in-touch/"
+    },
+    {
+      "by": [
+        "en/for/motorcycle-riders/"
+      ],
+      "path": "en/simulate/no-answer-after-a-ride/"
     },
     {
       "by": [
@@ -607,6 +637,12 @@
     },
     {
       "by": [
+        "en/for/motorcycle-riders/"
+      ],
+      "path": "en/academy/silence-and-uncertainty/"
+    },
+    {
+      "by": [
         "en/for/away-for-a-while/",
         "en/for/conflict-zones/",
         "en/for/field-researchers/"
@@ -637,6 +673,7 @@
     {
       "by": [
         "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/motorkari/",
         "pro-koho/novinari/",
         "pro-koho/vyzkumnici-v-terenu/"
       ],
@@ -650,9 +687,21 @@
     },
     {
       "by": [
+        "pro-koho/motorkari/"
+      ],
+      "path": "konektory/detekce/pravidelny-heartbeat/"
+    },
+    {
+      "by": [
         "pro-koho/vyzkumnici-v-terenu/"
       ],
       "path": "konektory/predani/provozni-prirucka-infrastruktury/"
+    },
+    {
+      "by": [
+        "pro-koho/motorkari/"
+      ],
+      "path": "konektory/predani/nouzova-eskalace/"
     },
     {
       "by": [
@@ -665,6 +714,7 @@
     {
       "by": [
         "en/for/away-for-a-while/",
+        "en/for/motorcycle-riders/",
         "en/for/journalists/",
         "en/for/field-researchers/"
       ],
@@ -678,9 +728,21 @@
     },
     {
       "by": [
+        "en/for/motorcycle-riders/"
+      ],
+      "path": "en/connectors/detection/scheduled-heartbeat/"
+    },
+    {
+      "by": [
         "en/for/field-researchers/"
       ],
       "path": "en/connectors/release/infrastructure-runbook-handover/"
+    },
+    {
+      "by": [
+        "en/for/motorcycle-riders/"
+      ],
+      "path": "en/connectors/release/emergency-escalation/"
     },
     {
       "by": [
@@ -746,6 +808,7 @@
     {
       "by": [
         "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/motorkari/",
         "pro-koho/digitalni-pozustalost/",
         "pro-koho/ziju-sam/",
         "pro-koho/rodinna-firma/",
@@ -875,6 +938,7 @@
     {
       "by": [
         "en/for/away-for-a-while/",
+        "en/for/motorcycle-riders/",
         "en/for/digital-legacy/",
         "en/for/living-alone/",
         "en/for/family-business/",
@@ -990,6 +1054,7 @@
     {
       "by": [
         "pro-koho/na-cas-mimo-kontakt/",
+        "pro-koho/motorkari/",
         "pro-koho/cesta-domu-v-noci/"
       ],
       "path": "temata/zkouska-nanecisto/"
@@ -1044,6 +1109,7 @@
     {
       "by": [
         "en/for/away-for-a-while/",
+        "en/for/motorcycle-riders/",
         "en/for/walking-home-at-night/"
       ],
       "path": "en/topics/rehearsal/"
@@ -1118,6 +1184,55 @@
         "Co si zařídit bez plánu, než zamkneš byt"
       ],
       "twin": "en/for/away-for-a-while/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "cs",
+      "links": [
+        "pravidla/vedome-potvrzeni/",
+        "funkce/pravidelne-vyzvy/",
+        "konektory/detekce/potvrzeni-sms/",
+        "funkce/samostatne-podminky-ucinku/",
+        "pravidla/shoda-uzlu/",
+        "simulace/po-jizde-se-neozval/",
+        "pravidla/neznamy-stav/",
+        "scenare/vypadek-kontaktu/",
+        "konektory/predani/nouzova-eskalace/",
+        "temata/zkouska-nanecisto/",
+        "akademie/ticho-a-nejistota/",
+        "konektory/detekce/pravidelny-heartbeat/",
+        "akce/upravit-plan/",
+        "pro-koho/na-cas-mimo-kontakt/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.zachrankaapp.cz/"
+      ],
+      "path": "pro-koho/motorkari/",
+      "questions": [
+        "Zdržím se u oběda. Mám kvůli tomu opsat kód?",
+        "Jezdíme ve dvou. K čemu by mi to bylo?",
+        "Nestačilo by, aby se hlásil sám telefon?",
+        "A co když jedu na delší cestu do ciziny?"
+      ],
+      "steps": 7,
+      "titles": [
+        "Nepřijatý hovor, který nic neznamená",
+        "Čas, dva lidé a trasa, která se do plánu nevejde",
+        "Co by se dělo mezi desátou a čtvrt na dvě",
+        "Opsaný kód u benzinky a údolí bez signálu",
+        "Co má viset na lednici, než vyjedeš",
+        "Co pomůže hned, ne až po jedné"
+      ],
+      "twin": "en/for/motorcycle-riders/"
     },
     {
       "family": "audience",
@@ -1798,6 +1913,7 @@
         "pro-koho/na-cas-mimo-kontakt/",
         "pro-koho/na-cestach-bez-doprovodu/",
         "pro-koho/cesta-domu-v-noci/",
+        "pro-koho/motorkari/",
         "pro-koho/novinari/",
         "pro-koho/vyzkumnici-v-terenu/",
         "pro-koho/konfliktni-oblasti/",
@@ -1895,6 +2011,55 @@
         "What to arrange without the plan before you lock the door"
       ],
       "twin": "pro-koho/na-cas-mimo-kontakt/"
+    },
+    {
+      "family": "audience",
+      "ids": [
+        "article-why",
+        "article-setup",
+        "article-course",
+        "article-trouble",
+        "article-people",
+        "article-elsewhere"
+      ],
+      "lang": "en",
+      "links": [
+        "en/rules/deliberate-confirmation/",
+        "en/features/regular-check-ins/",
+        "en/connectors/detection/sms-check-in/",
+        "en/features/separate-effect-conditions/",
+        "en/rules/node-agreement/",
+        "en/simulate/no-answer-after-a-ride/",
+        "en/rules/unknown-is-not-silence/",
+        "en/use-cases/contact-outage/",
+        "en/connectors/release/emergency-escalation/",
+        "en/topics/rehearsal/",
+        "en/academy/silence-and-uncertainty/",
+        "en/connectors/detection/scheduled-heartbeat/",
+        "en/actions/revise-a-plan/",
+        "en/for/away-for-a-while/"
+      ],
+      "outside": [
+        "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "https://www.zachrankaapp.cz/"
+      ],
+      "path": "en/for/motorcycle-riders/",
+      "questions": [
+        "Lunch is taking longer. Should I copy the code because of that?",
+        "There are two of us. What good would it do me?",
+        "Would it not be enough for the phone to report by itself?",
+        "What about a longer trip abroad?"
+      ],
+      "steps": 7,
+      "titles": [
+        "A missed call that means nothing",
+        "A time, two people and a route that does not fit in the plan",
+        "What would happen between ten and a quarter past one",
+        "A code typed at the petrol station and a valley with no signal",
+        "What should be on the fridge before you set off",
+        "What helps at once, not after one o'clock"
+      ],
+      "twin": "pro-koho/motorkari/"
     },
     {
       "family": "audience",
@@ -2575,6 +2740,7 @@
         "en/for/away-for-a-while/",
         "en/for/solo-travellers/",
         "en/for/walking-home-at-night/",
+        "en/for/motorcycle-riders/",
         "en/for/journalists/",
         "en/for/field-researchers/",
         "en/for/conflict-zones/",

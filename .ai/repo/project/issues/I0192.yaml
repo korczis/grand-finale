@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the served commit and real-browser screenshots at phone and desktop width"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T16:10:03Z
+started_at: 2026-12-18T16:09:54Z
+started_event: sha256:b17db757e2931e6dfbc84690cca66aa626f78263da8ee14d67fbadafd8d7d4a5
+verified_at: 2026-12-18T16:09:58Z
+verified_event: sha256:535ecec138cbb105772ece7e418afed11ba246426c50461eda41e4f59e50e67f
+completed_at: 2026-12-18T16:10:03Z
+completed_event: sha256:b01c11e3f1907863e7a75b7adf84d1dba0da3ab9789977fde520d569517fcd67
+evidence:
+  - covers: "the served commit and real-browser screenshots at phone and desktop width"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: typography.spec.mjs:24 the generated scale is current and a config it cannot derive is refused; typography.spec.mjs:35 no source types a size beside the scale; typography.spec.mjs:43 a size set in the page itself is found (negative control); typography.spec.mjs:56 every text size is a step of the scale: akce/upravit-plan/ and 7 more (and 64 more). Looked at in a real browser on production of 72376465, screenshots taken at 390 and 1440 px in light and dark, no console error, no sideways scroll (the pictures are not in the repository): the home page, jak-to-funguje/, o-projektu/, akce/odvolat/, a scenario, an audience and two connector pages"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T16:10:01Z

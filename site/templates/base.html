@@ -75,11 +75,14 @@
 </script>
 <noscript><style>[data-js] { display: none !important; }</style></noscript>
 <script defer src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
-{%- if ex.views is defined or ex.cases is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate")) %}
+{%- if ex.views is defined or ex.cases is defined or ex.examples is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate")) %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 {%- endif %}
 {%- if ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
 <script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
+{%- endif %}
+{%- if ex.session is defined %}
+<script defer src="{{ get_url(path='js/gf-session.js', cachebust=true) }}"></script>
 {%- endif %}
 {%- if ex.kind is defined and ex.kind == "own_keys" %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
@@ -102,7 +105,7 @@
 {% include "partials/sidebar.html" %}
 <div id="main-content" class="relative min-h-screen pt-16 lg:ms-64"{% if ex.kind is defined and ex.kind in ["simulation", "use_case"] %} data-thread="{{ ctx.title }}"{% endif %}>
 {% block layout %}
-<main id="main" tabindex="-1" class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-6">
+<main id="main" tabindex="-1"{% if ex.readers is defined %} data-audience="{{ ex.readers | join(sep=" ") }}" data-page-view="{{ ex.view }}"{% endif %} class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-6">
 {%- if ex.kind is defined and ex.kind in ["feature", "rule", "connector", "entry"] %}
   <p hidden class="mb-2 rounded-base border-s-4 border-brand bg-neutral-primary px-4 text-base" data-back="{{ trans(key='back_to', lang=lang) }}" data-back-step="{{ trans(key='back_to_step', lang=lang) }}"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline"></a></p>
 {%- endif %}

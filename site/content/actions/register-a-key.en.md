@@ -24,8 +24,10 @@ og_alt = "Register a key: who may sign in the plan – A Grand Finale card pictu
 og_image = "social/en/actions-register-key.jpg"
 path = "en/actions/register-a-key/"
 position = [6, 10]
+readers = ["everyone"]
 steps = ["Each participant creates their own key and sends the plan's author only the public half.", "The author adds it to the plan with a role: friend or coordinator.", "The author signs the new plan version; without that signature the plan pauses."]
 title_tag = "Register a key: who may sign in the plan · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

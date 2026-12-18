@@ -3,7 +3,7 @@
 description = "Měřicí stanice dál nahrává data, i když se vědec neozval. Proč plán automatickou aktivitu zapíše, ale nikdy ji nepočítá jako odpověď."
 template = "gf/audience.html"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
-weight = 11
+weight = 12
 
 [extra]
 alt = "en/for/field-researchers/"
@@ -22,9 +22,11 @@ og_alt = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe – Karta
 og_image = "social/cs/audience-researchers.jpg"
 path = "pro-koho/vyzkumnici-v-terenu/"
 portrait = "img/persona-researchers.webp"
+readers = ["researchers"]
 steps = ["Po 3 hodinách otevře odkaz z e-mailu poštovní skener. Plán ho pozná jako automat a odmítne.", "Stanice nahraje data, vyjde předem napsaný příspěvek a proběhne automatická platba. Plán to zapíše jen jako aktivitu.", "Za 7 dní Arjun sám neodpověděl, a tak se plán zeptá přátel. Během 3 dnů nikdo z nich nic nepodepíše.", "Bez shody přátel nejde pokračovat. Plán se zastaví a nic se nepředá."]
 templates = []
 title_tag = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -321,6 +323,12 @@ path = "funkce/pravidelne-vyzvy/"
 text = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
 title = "Pravidelné výzvy"
 
+[extra.opens]
+label = "Rozhodnutí"
+path = "scenare/aktivita-neni-potvrzeni/?view=decisions"
+title = "Aktivita není potvrzení"
+view = "decisions"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
@@ -333,18 +341,18 @@ path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.related_audiences]]
+description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Vědomé potvrzení uzavře cyklus · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.related_audiences]]
 description = "Sdílí: Vědomé potvrzení uzavře cyklus · Shoda přátel: aspoň tolik přátel, kolik plán žádá · Ověření důkazů"
 id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
-
-[[extra.related_audiences]]
-description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Pravidelné výzvy"
-id = "away-for-a-while"
-image = "gen/audience-away.svg"
-path = "pro-koho/na-cas-mimo-kontakt/"
-title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."

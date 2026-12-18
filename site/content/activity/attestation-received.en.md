@@ -25,8 +25,10 @@ og_alt = "A friend's attestation: did they reach you or not? – A Grand Finale 
 og_image = "social/en/activity-attestation-received.jpg"
 path = "en/activity/attestation-received/"
 position = [7, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "A friend's attestation: did they reach you or not? · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -83,7 +85,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]

@@ -3,7 +3,7 @@
 description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
 template = "gf/use_case.html"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
-weight = 12
+weight = 13
 
 [extra]
 actors = ["Ty (vymyšlený autor plánu)"]
@@ -20,12 +20,14 @@ og_alt = "Běžné potvrzení: odpovíš a nic se neděje – Karta Grand Finale
 og_image = "social/cs/use-case-regular-check-in.jpg"
 outcome = "Okno skončí [potvrzením](/grand-finale/slovnik/#confirmation), [cyklus se uzavře](/grand-finale/slovnik/#complete), [přátelé](/grand-finale/slovnik/#friend) se nic nedozví a nic se neodešle."
 path = "scenare/bezne-potvrzeni/"
+readers = ["living-alone", "walking-home"]
 recipients = "Nikdo nic nedostane; přátelé ani příjemci se o cyklu nedozví."
 sim_path = "simulace/bezne-potvrzeni/"
 situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
 table = [["Běžný průběh", "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy.", "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Odpověď na starou výzvu", "Nepočítá se, okno běží dál", ["Cyklus běží dál"]], ["Výjimka", "Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál", ["Cyklus běží dál"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
 title_tag = "Běžné potvrzení: odpovíš a nic se neděje · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
@@ -704,10 +706,10 @@ reason = "next cycle 2 opens"
 released = []
 scenario = "timely-confirmation"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 timeline = "gen/timeline-timely-confirmation.svg"
 trace_digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
-worded = "awaiting"
+worded = "confirmed"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

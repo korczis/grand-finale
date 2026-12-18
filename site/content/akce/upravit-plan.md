@@ -24,8 +24,10 @@ og_alt = "Upravit plán: každá změna potřebuje tvůj nový podpis – Karta 
 og_image = "social/cs/actions-revise-plan.jpg"
 path = "akce/upravit-plan/"
 position = [8, 10]
+readers = ["everyone"]
 steps = ["Otevři plán v editoru a změň lhůty, prahy nebo seznam přátel; nový klíč nebo kanál přidej v souboru plánu a ten do editoru nahraj.", "Nech novou verzi zkontrolovat a vyzkoušej ji v simulaci.", "Podepiš novou verzi; do té doby plán stojí.", "Řekni přátelům o změně, která se jich týká."]
 title_tag = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"
@@ -108,6 +110,10 @@ title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
 [[extra.read_in]]
 path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.read_in]]
 path = "pro-koho/digitalni-pozustalost/"

@@ -3,7 +3,7 @@
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 template = "gf/audience.html"
 title = "A journalist in the field: a gateway outage is not silence"
-weight = 4
+weight = 5
 
 [extra]
 alt = "pro-koho/novinari/"
@@ -22,8 +22,10 @@ og_alt = "A journalist in the field: a gateway outage is not silence – A Grand
 og_image = "social/en/audience-journalists.jpg"
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
+readers = ["journalists"]
 steps = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses, the friends are not asked and nothing is handed over."]
 title_tag = "A journalist in the field: a gateway outage is not silence"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -670,6 +672,12 @@ path = "en/features/evidence-verification/"
 text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
 
+[extra.opens]
+label = "Flow"
+path = "en/use-cases/contact-outage/?view=flow"
+title = "Contact outage: unknown, not escalation"
+view = "flow"
+
 [[extra.read_in]]
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
@@ -693,11 +701,11 @@ path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.related_audiences]]
-description = "Shares: Unknown is not silence · Regular check-ins"
-id = "living-alone"
-image = "gen/audience-steady.svg"
-path = "en/for/living-alone/"
-title = "Living alone: answer now and then, and keep your peace"
+description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

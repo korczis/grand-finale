@@ -22,6 +22,7 @@ lead = "The password to an account with no emergency access goes only to a named
 og_alt = "Handing over a password to someone you trust – A Grand Finale card picturing the made-up people the page is for: Proposed. The password to an account with no emergency access goes only to a named…"
 og_image = "social/en/connector-credential-handover.jpg"
 path = "en/connectors/release/credential-handover/"
+readers = ["digital-legacy", "family-friends", "self-hosters"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "private-delivery"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Handing over a password to someone you trust · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

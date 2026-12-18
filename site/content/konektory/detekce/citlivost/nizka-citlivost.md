@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Citlivost: nízká citlivost · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdyby se signál dostal do cizích rukou, škoda by byla malá: neprozradí obsah ani…"
 og_image = "social/cs/facet-detection-sensitivity-low.jpg"
 path = "konektory/detekce/citlivost/nizka-citlivost/"
+readers = ["everyone"]
 title_tag = "Citlivost: nízká citlivost · Konektory detekce · Grand Finale"
 value = "low"
 value_label = "nízká citlivost"
 value_text = "Kdyby se signál dostal do cizích rukou, škoda by byla malá: neprozradí obsah ani žádné tvé tajemství."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

@@ -25,8 +25,10 @@ og_alt = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor – Kart
 og_image = "social/cs/activity-quorum-evaluated.jpg"
 path = "udalosti/shoda-pratel/"
 position = [8, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

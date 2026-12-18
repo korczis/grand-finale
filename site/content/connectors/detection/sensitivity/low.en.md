@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Sensitivity: low sensitivity · Detection connectors – A Grand Finale card picturing the made-up people the page is for: If the signal reached the wrong hands, little harm would follow: it reveals no…"
 og_image = "social/en/facet-detection-sensitivity-low.jpg"
 path = "en/connectors/detection/sensitivity/low/"
+readers = ["everyone"]
 title_tag = "Sensitivity: low sensitivity · Detection connectors"
 value = "low"
 value_label = "low sensitivity"
 value_text = "If the signal reached the wrong hands, little harm would follow: it reveals no content and no secret of yours."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

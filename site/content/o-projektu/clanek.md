@@ -15,7 +15,9 @@ lang = "cs"
 og_alt = "Ticho není důkaz: návrh a ověření Grand Finale – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda…"
 og_image = "social/cs/page-paper.jpg"
 path = "o-projektu/clanek/"
+readers = ["everyone"]
 title_tag = "Ticho není důkaz: návrh a ověření Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -439,7 +441,7 @@ Nejzávažnější otevřená hrozba je **provozovatel**. Kvórum i shoda jsou d
 
 ## 13. Výsledky simulací {#results}
 
-Jádro se ověřuje na 21 scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje 21 situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
+Jádro se ověřuje na 22 scénářích. Každý má předem zapsané, jak mají cykly skončit, kolik účinků smí vzniknout a která pravidla se musí použít. Otisky stop jsou součástí zveřejněných souborů a jiná kontrola odmítne změnu, po které by nesouhlasily. Tabulka ukazuje 22 situací, které web přehrává. Všechny hodnoty pocházejí ze stop jádra, ne z textu.
 
 | Situace | Jak skončila | Co rozhodlo | Kdy | Otisk stopy |
 |---|---|---|---|---|
@@ -449,7 +451,7 @@ Jádro se ověřuje na 21 scénářích. Každý má předem zapsané, jak mají
 | [Opatrnější pravidlo plán zastaví](@/simulace/opatrna-politika.md) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +26d | `fe5a4b3a9e78` |
 | [Vypadne poskytovatel spojení](https://korczis.github.io/grand-finale/jak-to-funguje/?case=channel-outage) | Systém se zastaví a čeká na člověka | Neznámý stav: pozorování neúplné | +7d1h | `222e329e3eaf` |
 | [Přítel si protiřečí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=conflicting-attestations) | Systém se zastaví a čeká na člověka | Potvrzení si odporují, shodu nelze určit | +10d | `ac49ba14fae9` |
-| [Odvolání pošleš předem a pak znovu včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `a2c4aeb6a7d6` |
+| [Odvolání pošleš předem a pak znovu včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=early-stand-down) | Zastaveno tebou | Tvoje odvolání: nic se nestane | +24d12h | `8376250d3b85` |
 | [Po cestě domů se neozveš a blízcí dostanou upozornění](@/simulace/vecerni-cesta-domu.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +1h32m | `9ba1823ef14c` |
 | [Archiv převezme určený příjemce](@/simulace/predani-digitalniho-archivu.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `56c39fb425e0` |
 | [Někdo podvrhne tvou odpověď](https://korczis.github.io/grand-finale/jak-to-funguje/?case=forged-and-replayed) | Systém se zastaví a čeká na člověka | Shoda přátel nesplněna | +24d | `9aad5c92b46f` |
@@ -459,8 +461,9 @@ Jádro se ověřuje na 21 scénářích. Každý má předem zapsané, jak mají
 | [Odpovíš pozdě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=late-confirmation) | Zastaveno tebou | Pozdní platná odpověď: odvolání | +8d | `659da8acd88c` |
 | [Projekt převezme jmenovaný nástupce](@/simulace/predani-projektu-nastupci.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +13d1h | `396c72eba151` |
 | [Přijde poškozená a zdvojená zpráva](https://korczis.github.io/grand-finale/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `0683f98e0f35` |
-| [Odpoví příliš málo serverů](https://korczis.github.io/grand-finale/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `363e680e083a` |
+| [Odpoví příliš málo serverů](https://korczis.github.io/grand-finale/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `759fdcb65e46` |
 | [Síť se rozdělí a zase spojí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=partition-recovery) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d1h | `176b5333d330` |
+| [Po jízdě na motorce se neozval](@/simulace/po-jizde-se-neozval.md) | Vybraní lidé dostanou upozornění (simulace) | Simulovaný účinek (nic se neodešle) | +3h12m | `f5342bf10956` |
 | [Dva přátelé tě nezastihnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=silent-release) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `52b226d0b564` |
 | [Ozveš se včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=timely-confirmation) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +15d | `ea24defc3706` |
 | [Blízký člověk se ti ozve](@/simulace/ozve-se-ti-blizky-clovek.md) | Cyklus se v klidu uzavře | Přítel potvrzuje: zastihl/a (Lenka) | +8d | `f1d45f0ed935` |

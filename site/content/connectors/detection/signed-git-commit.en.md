@@ -21,6 +21,7 @@ lead = "Check in the way you already work: a signed commit that answers one spec
 og_alt = "Checking in with a signed Git commit – A Grand Finale card picturing the made-up people the page is for: Simulated. Check in the way you already work: a signed commit that answers one specific…"
 og_image = "social/en/connector-git-signed-commit.jpg"
 path = "en/connectors/detection/signed-git-commit/"
+readers = ["self-hosters", "journalists", "maintainers-founders"]
 role = "authenticator"
 role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
@@ -29,6 +30,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "Checking in with a signed Git commit · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -236,7 +238,7 @@ title = "Confirm with a signature"
 [extra.text]
 configure = ["Pick the repository and branch you will answer in.", "Register the public half of the key you sign commits with.", "Choose how often a challenge comes and how long the window for an answer stays open.", "Try one timely, one late and one forged answer in the simulation."]
 demo = "The forged and replayed replies simulation shows the host refusing a reply with someone else's signature and an old reply to a past challenge, and why the cycle stays open."
-failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A reply that arrives after the window closes is recorded as late and no longer confirms the cycle."
+failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A commit that arrives after the window closes is recorded as late and no longer confirms the cycle."
 inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a signed commit on the watched branch"]
 interacts = "Usually one of several channels in the same window: a valid answer on any of them is enough. A channel observer watches the channel's health; without one, silence on Git is only unknown."
 name = "Signed Git commit"

@@ -29,9 +29,11 @@ limits = "Pravidlo záměrně nemá přístup ven."
 og_alt = "Vlastní pravidla plánu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale…"
 og_image = "social/cs/feature-rhai-policies.jpg"
 path = "funkce/rhai-politiky/"
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Vlastní pravidla plánu · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -158,7 +160,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]
@@ -222,7 +224,7 @@ offset = "+10d"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]

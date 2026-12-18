@@ -22,6 +22,7 @@ lead = "Plán připraví a zahájí předání domény nebo správy DNS nástupc
 og_alt = "Předání domény a správy DNS nástupci podle registrátora – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán připraví a zahájí předání domény nebo správy DNS…"
 og_image = "social/cs/connector-domain-dns-handover.jpg"
 path = "konektory/predani/predani-domeny-a-dns/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Předání domény a správy DNS nástupci podle registrátora"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

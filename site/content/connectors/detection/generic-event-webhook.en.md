@@ -21,6 +21,7 @@ lead = "Your systems can send the plan events: a login, a backup, a home automat
 og_alt = "An event webhook: what happens around you, not proof it is you – A Grand Finale card picturing the made-up people the page is for: Proposed. Your systems can send the plan events: a login, a backup…"
 og_image = "social/en/connector-event-webhook.jpg"
 path = "en/connectors/detection/generic-event-webhook/"
+readers = ["self-hosters", "researchers"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "An event webhook: what happens around you, not proof it is you"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."

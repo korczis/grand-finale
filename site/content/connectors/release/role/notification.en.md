@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: notification · Release connectors – A Grand Finale card picturing the made-up people the page is for: Lets someone know that something is happening. It carries nothing sensitive…"
 og_image = "social/en/facet-release-role-notification.jpg"
 path = "en/connectors/release/role/notification/"
+readers = ["everyone"]
 title_tag = "What it does: notification · Release connectors · Grand Finale"
 value = "notification"
 value_label = "notification"
 value_text = "Lets someone know that something is happening. It carries nothing sensitive."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

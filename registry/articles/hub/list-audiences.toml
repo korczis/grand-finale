@@ -46,6 +46,7 @@ cs.body = """
 - [Klára na měsíc mimo kontakt](audience:away-for-a-while) si přeje, aby ji po zmeškané výzvě sháněl někdo blízký.
 - [Klára na túře bez doprovodu](audience:solo-travellers) zjišťuje, co zmůže odvolání podepsané předem.
 - [Mai na večerní cestě domů](audience:walking-home) počítá na minuty a dva blízcí mají dostat jen krátké upozornění.
+- [Jonas na motorce](audience:motorcycle-riders) telefon za jízdy nebere, a tak slibuje jediný čas návratu.
 
 **Co když si moje ticho někdo špatně vyloží?** Vyber podle toho, co tě může zradit:
 
@@ -78,6 +79,7 @@ en.body = """
 - [Klára, out of touch for a month](audience:away-for-a-while), would like someone close to look for her after a missed check-in.
 - [Klára, hiking on her own](audience:solo-travellers), finds out what a stand-down signed in advance can do.
 - [Mai, on her way home at night](audience:walking-home), counts in minutes, and two people close to her should get no more than a short notice.
+- [Jonas, on his motorcycle](audience:motorcycle-riders), does not pick up while riding, so he promises a single time of return.
 
 **What if someone misreads my silence?** Choose by what might let you down:
 
@@ -165,7 +167,7 @@ en.title = "How to make a start this evening"
 cs.body = """
 Nezačínej nastavením. Začni [rozhodnutím, které předchází plánu](lesson:plan-before-an-absence): kdo, co, komu a kdy ne. Poslední bod toho seznamu se snadno přeskočí, a přitom právě on rozliší plán od planého poplachu.
 
-Potom si přečti jednu stránku z nabídky výš. Jednu, ne čtrnáct. Vede z ní cesta k simulaci a tu si pusť dvakrát. Poprvé jen sleduj, co se děje. Podruhé si u každého kroku řekni, co bys v tu chvíli dělal ty a kdo by o tom věděl. Jestli chceš začít úplně nejjednodušším případem, zkus [cyklus, ve kterém prostě odpovíš](simulation:regular-check-in). Pak je dobré vidět i opak, třeba [výpadek cest uprostřed čekání](use_case:contact-outage).
+Potom si přečti jednu stránku z nabídky výš. Jednu, ne patnáct. Vede z ní cesta k simulaci a tu si pusť dvakrát. Poprvé jen sleduj, co se děje. Podruhé si u každého kroku řekni, co bys v tu chvíli dělal ty a kdo by o tom věděl. Jestli chceš začít úplně nejjednodušším případem, zkus [cyklus, ve kterém prostě odpovíš](simulation:regular-check-in). Pak je dobré vidět i opak, třeba [výpadek cest uprostřed čekání](use_case:contact-outage).
 
 Teprve teď si sedni k [editoru plánu](feature:visual-editor). Používej vymyšlená jména a nic skutečného do něj nepiš: ani hesla, ani adresy, ani popis dokumentu, o kterém nikdo nemá vědět. Uvidíš, kde se plán sám zastaví a co mu chybí.
 
@@ -174,7 +176,7 @@ Nejtěžší krok je až ten poslední a nepotřebuješ k němu žádný web. Za
 en.body = """
 Do not begin with settings. Begin with [the decision that comes before a plan](lesson:plan-before-an-absence): who, what, to whom and when not. The last item on that list is easily skipped, yet it is the one that tells a plan from a false alarm.
 
-Then read one of the pages listed above. One, not fourteen. It leads you to a simulation, and you should play that twice. The first time, just watch what happens. The second time, say at each step what you would be doing at that moment and who would know about it. If you would like the simplest case of all, try [a cycle in which you just answer](simulation:regular-check-in). After that it is good to see the opposite, such as [the ways failing in the middle of the wait](use_case:contact-outage).
+Then read one of the pages listed above. One, not fifteen. It leads you to a simulation, and you should play that twice. The first time, just watch what happens. The second time, say at each step what you would be doing at that moment and who would know about it. If you would like the simplest case of all, try [a cycle in which you just answer](simulation:regular-check-in). After that it is good to see the opposite, such as [the ways failing in the middle of the wait](use_case:contact-outage).
 
 Only now sit down with the [plan editor](feature:visual-editor). Use made-up names and put nothing real into it: no passwords, no addresses, no label of a document nobody should know about. You will see where the plan stops by itself and what it lacks.
 

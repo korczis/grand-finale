@@ -25,8 +25,10 @@ og_image = "social/en/people-recipient.jpg"
 path = "en/people/recipient/"
 portrait = "gen/person-recipient.svg"
 position = [4, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Recipient: the person an effect is meant for · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

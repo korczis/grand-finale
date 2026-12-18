@@ -22,6 +22,7 @@ lead = "The plan prepares and starts handing a domain or its DNS management to a
 og_alt = "Handing a domain and its DNS to a successor, registrar's way – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan prepares and starts handing a domain or its DNS…"
 og_image = "social/en/connector-domain-dns-handover.jpg"
 path = "en/connectors/release/domain-and-dns-handover/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Handing a domain and its DNS to a successor, registrar's way"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

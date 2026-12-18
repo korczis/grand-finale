@@ -9,6 +9,7 @@ weight = 9
 alt = "pravidla/bezpecna-cesta-k-ucinku/"
 alt_lang = "cs"
 engine_rules = ["invariant.r1", "effect.simulated_release"]
+examples_data = "sim/rule/safe-path-to-action.json"
 graph_alt = "How it decides: A safe path to an effect"
 graph_focus = ""
 graph_src = "gen/graph/rule-safe-path-to-action.en.json"
@@ -19,10 +20,13 @@ lang = "en"
 og_alt = "A safe path to an effect – A Grand Finale card picturing the made-up people the page is for: Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The…"
 og_image = "social/en/rule-safe-path-to-action.jpg"
 path = "en/rules/safe-path-to-an-effect/"
+proposed = false
 questions = []
+readers = ["digital-legacy", "self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A safe path to an effect · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -288,6 +292,118 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[extra.enforced.function]
+line = 973
+name = "path_refusal"
+path = "crates/gf-model/src/validate.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L973"
+
+[extra.enforced.test]
+line = 1113
+name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1113"
+
+[[extra.examples]]
+changes = []
+cycles = ["effected"]
+end = "effected"
+end_label = "The handover happens (simulated)"
+label = "Simulated effect (nothing is sent)"
+n = 0
+scenario = "family-archive-handover"
+step = 16
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+kind = "intent"
+offset = "+11d1h"
+rule = "effect.simulated_release"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "The friends' quorum is not met"
+n = 1
+scenario = "automated-activity"
+step = 13
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+kind = "outcome"
+offset = "+10d"
+rule = "quorum.unmet"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +1d · routine activity (source: git_commit)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +2d · routine activity (source: scheduled_social_post)"
+
+[[extra.examples.events]]
+n = 5
+text = "cycle 0 · +3h · a bot fetched the challenge link (channel: ch.email)"
+
+[[extra.examples.events]]
+n = 6
+text = "cycle 0 · +4d · routine activity (source: chain_transaction)"
+
+[extra.examples.use_case]
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
+id = "activity-not-proof"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
 [[extra.features]]
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
 id = "separate-effect-conditions"
@@ -437,4 +553,48 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+kind_violation = "The host refused what the policy proposed"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "Cycle, and time from its start"
 +++

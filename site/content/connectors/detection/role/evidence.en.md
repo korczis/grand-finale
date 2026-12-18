@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: external evidence · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A document or record from outside. It can tighten the conditions, but it…"
 og_image = "social/en/facet-detection-role-evidence.jpg"
 path = "en/connectors/detection/role/evidence/"
+readers = ["everyone"]
 title_tag = "What it does: external evidence · Detection connectors"
 value = "evidence"
 value_label = "external evidence"
 value_text = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

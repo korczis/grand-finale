@@ -25,8 +25,10 @@ og_alt = "Challenge issued: the plan asks whether you are well – A Grand Final
 og_image = "social/en/activity-challenge-issued.jpg"
 path = "en/activity/challenge-issued/"
 position = [2, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Challenge issued: the plan asks whether you are well"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -72,7 +74,7 @@ offset = "+0m"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]

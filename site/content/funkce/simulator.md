@@ -21,7 +21,7 @@ graph = "gen/plan.svg"
 graph_alt = "Jak to funguje: Simulátor s virtuálním časem"
 graph_focus = ""
 graph_src = "gen/graph/feature-simulator.cs.json"
-graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-partition-recovery.cs.json"]
+graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "simulator"
 kind = "feature"
 lang = "cs"
@@ -29,9 +29,11 @@ limits = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 og_alt = "Simulátor s virtuálním časem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v…"
 og_image = "social/cs/feature-simulator.jpg"
 path = "funkce/simulator/"
+readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Simulátor s virtuálním časem · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
@@ -59,6 +61,65 @@ id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Vybraní lidé dostanou upozornění (simulace)"
+graph = "gen/graph/run-ride-without-a-return.cs.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.cs.json"
+start = 7
+title = "Po jízdě na motorce se neozval"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "Upozornění odešlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+3h12m"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[[extra.cases.hits]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+3h12m"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "simulace/po-jizde-se-neozval/"
+state = "effected"
+state_label = "Upozorněno"
+title = "Po jízdě na motorce se neozval"
+
+[extra.cases.use_case]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.cases]]
 end = "effected"
@@ -167,7 +228,7 @@ offset = "+10d1h"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]
@@ -176,79 +237,6 @@ id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-
-[[extra.cases]]
-end = "effected"
-end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/run-partition-recovery.cs.json"
-id = "partition-recovery"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
-src = "gen/cases/partition-recovery.cs.json"
-start = 14
-title = "Síť se rozdělí a zase spojí"
-
-[extra.cases.decided]
-at = "2027-01-16T10:00:00Z"
-cycle = 0
-detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "release.4:release.5"
-engine_rule = "effect.simulated_release"
-gate = "released"
-gate_label = "Předání proběhlo (jen v simulaci)"
-intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
-kind = "intent"
-kind_label = "záměr účinku"
-label = "Simulovaný účinek (nic se neodešle)"
-n = 20
-node = "release.5"
-node_kind = "action"
-node_name = "Účinek"
-offset = "+12d1h"
-said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
-
-[extra.cases.decided.rule]
-path = "pravidla/bezpecna-cesta-k-ucinku/"
-title = "Bezpečná cesta k účinku"
-
-[[extra.cases.hits]]
-label = "Server plánu vidí jiný stav (server B)"
-n = 14
-offset = "+10d1h"
-
-[[extra.cases.hits]]
-label = "Kolo bez shody (server B)"
-n = 15
-offset = "+11d"
-
-[[extra.cases.hits]]
-label = "Servery plánu se shodly, běží ochranná lhůta"
-n = 19
-offset = "+11d1h"
-
-[[extra.cases.released]]
-at = "2027-01-16T10:00:00Z"
-effect_id = "fx-49137fa79de930ac"
-kind = "simulated_release"
-kind_label = "Předání obsahu (simulovaně)"
-offset = "+12d1h"
-reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
-recipient_labels = ["redaktor", "právník"]
-recipients = ["rcpt.editor", "rcpt.lawyer"]
-
-[extra.cases.story]
-path = "simulace/obnova-po-ztrate-spojeni/"
-state = "effected"
-state_label = "Předáno"
-title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
-
-[extra.cases.use_case]
-description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
-id = "recovery-after-outage"
-path = "scenare/obnova-po-ztrate-spojeni/"
-sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -306,12 +294,12 @@ path = "udalosti/novy-cyklus/"
 title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
 
 [[extra.presence]]
-count = 5
+count = 3
 href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 6
+count = 7
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -399,6 +387,13 @@ sim = "simulace/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.use_cases]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
@@ -460,6 +455,20 @@ sim = "simulace/ozve-se-ti-blizky-clovek/"
 step = "simulace/ozve-se-ti-blizky-clovek/?step=6#s6"
 title = "Ozve se ti člověk, kterému věříš"
 watch = "Sestra se ti dovolá a pod vlastní identitou to potvrdí. Cyklus končí a plán nic nepředává."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "ride-without-a-return"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+3h12m"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+step = "simulace/po-jizde-se-neozval/?step=7#s7"
+title = "Po jízdě na motorce se neozval"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
 
 [[extra.walks]]
 coverage = "direct"

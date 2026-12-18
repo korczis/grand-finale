@@ -23,9 +23,11 @@ limit = "Grand Finale nevolá záchranku, nehledá tě a nezná tvou polohu. Do 
 og_alt = "Na čas mimo kontakt: ozve se ti někdo, komu věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odjíždíš a nebudeš pořád na příjmu? Když neodpovíš na výzvu, plán požádá…"
 og_image = "social/cs/audience-away-for-a-while.jpg"
 path = "pro-koho/na-cas-mimo-kontakt/"
-portrait = "gen/persona-away.svg"
+portrait = "img/persona-away-for-a-while.webp"
+readers = ["away-for-a-while"]
 steps = ["Jednou za 14 dní odejde výzva e-mailem a SMS (dnes jen v simulaci).", "Klára do 7 dní neodpoví, i když cesty k ní fungovaly.", "Plán požádá Lenku, Ondru a Hanu, aby se jí ozvali. Mají na to 3 dny.", "Lenka jí zavolá a podepíše, že ji zastihla. Cyklus se zavře."]
 title_tag = "Na čas mimo kontakt: ozve se ti někdo, komu věříš · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -260,6 +262,12 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
 
+[extra.opens]
+label = "Příběh"
+path = "scenare/ozve-se-ti-blizky-clovek/?view=story"
+title = "Ozve se ti člověk, kterému věříš"
+view = "story"
+
 [[extra.read_in]]
 path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
@@ -277,6 +285,13 @@ path = "pro-koho/"
 title = "Pro koho"
 
 [[extra.related_audiences]]
+description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.related_audiences]]
 description = "Sdílí: Přítel potvrzuje pod vlastní identitou · Důvěryhodné kontakty · Eskalace a ochranná lhůta"
 id = "family-friends"
 image = "gen/audience-friend.svg"
@@ -289,13 +304,6 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
-
-[[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy · Důvěryhodné kontakty"
-id = "living-alone"
-image = "gen/audience-steady.svg"
-path = "pro-koho/ziju-sam/"
-title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

@@ -3,7 +3,7 @@
 description = "Někdo opakovaně odpovídá místo právničky. Podle čeho plán pozná podvrh, co o něm zapíše a proč se potom zastaví."
 template = "gf/audience.html"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
-weight = 12
+weight = 13
 
 [extra]
 alt = "en/for/human-rights-defenders/"
@@ -22,9 +22,11 @@ og_alt = "Obhájci lidských práv: cizí odpověď neprojde – Karta Grand Fin
 og_image = "social/cs/audience-human-rights-defenders.jpg"
 path = "pro-koho/obhajci-lidskych-prav/"
 portrait = "img/persona-human-rights-defenders.webp"
+readers = ["human-rights-defenders"]
 steps = ["První výzvu Lucía podepíše za 1 den a cyklus se zavře. Další začne po 14 dnech.", "Někdo zopakuje její starou odpověď, podepíše se cizím klíčem a hádá kód. Plán nic z toho nezapočítá.", "Okno skončí po 7 dnech bez platné odpovědi. Plán se zeptá přátel a během 3 dnů nikdo nic nepodepíše.", "Bez shody přátel se plán zastaví a čeká na člověka. Nikdo nic nedostane."]
 templates = []
 title_tag = "Obhájci lidských práv: cizí odpověď neprojde · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -325,6 +327,12 @@ title = "Ověření důkazů"
 path = "funkce/duveryhodne-kontakty/"
 text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/podvrzene-odpovedi/?view=story"
+title = "Podvržená a znovu použitá odpověď"
+view = "story"
 
 [[extra.read_in]]
 path = "pro-koho/novinari/"

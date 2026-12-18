@@ -22,6 +22,7 @@ lead = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které urč
 og_alt = "Předání závěti, smluv a pokynů jmenovaným lidem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Simulováno. Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které…"
 og_image = "social/cs/connector-private-document-handover.jpg"
 path = "konektory/predani/predani-soukromych-dokumentu/"
+readers = ["digital-legacy", "family-friends", "journalists", "family-business"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Předání závěti, smluv a pokynů jmenovaným lidem · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

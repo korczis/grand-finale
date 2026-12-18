@@ -483,6 +483,17 @@ pub fn motif(name: &str) -> Result<String, String> {
             person(&mut s, 540.0, 172.0, INK);
             check(&mut s, 566.0, 142.0, GREEN);
         }
+        // A motorcycle on the road, the agreed time, then the two people who learn of the silence.
+        "ride" => {
+            let _ = writeln!(s, "<path d=\"M20 262 H300\" stroke=\"{INK}\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M34 282 h36 M98 282 h36 M162 282 h36 M226 282 h36\" stroke=\"{MUTED}\" stroke-width=\"4\" stroke-linecap=\"round\"/><g fill=\"none\" stroke=\"{INK}\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"92\" cy=\"228\" r=\"32\" fill=\"#fff\"/><circle cx=\"226\" cy=\"228\" r=\"32\" fill=\"#fff\"/><path d=\"M92 228 L126 190 H190 L226 228 M190 190 L176 150 h-16 M126 190 L150 232 H184 L190 190\"/></g><path d=\"M92 184 h52 q10 0 14 -10 h30 q14 8 8 24 h-60 q-30 2 -44 -14 Z\" fill=\"{BRAND}\"/>");
+            hourglass(&mut s, 340.0, 166.0);
+            path(
+                &mut s,
+                "M384 196 C430 196 430 120 480 120 M384 196 C430 196 430 270 480 270",
+            );
+            person(&mut s, 530.0, 98.0, INK);
+            person(&mut s, 530.0, 248.0, INK);
+        }
         "outage" => {
             phone(&mut s, 60.0, 140.0);
             for (i, hgt) in [14.0, 26.0, 38.0, 50.0].iter().enumerate() {
@@ -625,16 +636,26 @@ pub fn motif(name: &str) -> Result<String, String> {
     Ok(s)
 }
 
+/// Draws a whole scene into an open picture.
+type Draw = fn(&mut String);
+
 /// An audience's portrait (768x480, the editorial photographs' size) for an audience that has no
 /// photograph yet: the invented person of its motif (`crate::portrait`) on the cards' backdrop.
 pub fn portrait(motif: &str) -> Result<String, String> {
-    if motif == "away" {
-        let mut s = open(
-            768,
-            480,
+    let scene: Option<(&str, Draw)> = match motif {
+        "away" => Some((
             "A hiker with a backpack, seen from behind, above the valleys",
-        );
-        crate::scene::away(&mut s);
+            crate::scene::away,
+        )),
+        "ride" => Some((
+            "A motorcycle rider, seen from behind, on an open road",
+            crate::scene::ride,
+        )),
+        _ => None,
+    };
+    if let Some((label, draw)) = scene {
+        let mut s = open(768, 480, label);
+        draw(&mut s);
         s.push_str("</svg>\n");
         return Ok(s);
     }

@@ -3,7 +3,7 @@
 description = "Stejné mlčení, opatrnější pravidlo: počet kroků 17, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Stejné mlčení, opatrnější pravidlo"
-weight = 11
+weight = 12
 
 [extra]
 alt = "en/simulate/cautious-policy/"
@@ -17,8 +17,10 @@ lang = "cs"
 og_alt = "Stejné mlčení, opatrnější pravidlo – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Stejné mlčení, opatrnější pravidlo: počet kroků 17, výsledek „pauza“. Stejný engine jako…"
 og_image = "social/cs/simulation-cautious-policy.jpg"
 path = "simulace/opatrna-politika/"
+readers = ["self-hosters"]
 timeline_alt = "Časová osa (odvozená ze simulace): Stejné mlčení, opatrnější pravidlo"
 title_tag = "Simulace: Stejné mlčení, opatrnější pravidlo · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
@@ -446,7 +448,7 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 [extra.next]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.player]

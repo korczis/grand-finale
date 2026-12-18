@@ -22,6 +22,7 @@ lead = "Plán požádá forge o převod vybraných repozitářů na nástupce, k
 og_alt = "Převod repozitáře na nástupce podle pravidel forge – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán požádá forge o převod vybraných repozitářů na nástupce…"
 og_image = "social/cs/connector-repository-succession.jpg"
 path = "konektory/predani/predani-repozitare-nastupci/"
+readers = ["self-hosters", "maintainers-founders"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Převod repozitáře na nástupce podle pravidel forge · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

@@ -3,7 +3,7 @@
 description = "Forged and replayed replies: 21 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Forged and replayed replies"
-weight = 9
+weight = 10
 
 [extra]
 alt = "simulace/podvrzene-odpovedi/"
@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "Forged and replayed replies – A Grand Finale card picturing the made-up people the page is for: Forged and replayed replies: 21 steps, outcome “paused”. The command line's engine, in your browser."
 og_image = "social/en/simulation-forged-replies.jpg"
 path = "en/simulate/forged-replies/"
+readers = ["family-friends"]
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Simulation: Forged and replayed replies · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -34,13 +36,13 @@ title = "Rehearse your plan before you trust it"
 [[extra.counter]]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.counter]]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.counter]]
@@ -52,19 +54,19 @@ title = "Recovery after a lost connection"
 [[extra.counter]]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.counter]]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.counter]]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.crumbs]]
@@ -630,7 +632,7 @@ offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", 
 [extra.prev]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.read_in]]

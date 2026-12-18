@@ -22,6 +22,7 @@ lead = "Plán spustí předem připravený postup obnovy: odvolá tvé přístup
 og_alt = "Spuštění postupu obnovy, když správce chybí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá…"
 og_image = "social/cs/connector-recovery-procedure.jpg"
 path = "konektory/predani/spusteni-postupu-obnovy/"
+readers = ["self-hosters", "conflict-zones"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Spuštění postupu obnovy, když správce chybí · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

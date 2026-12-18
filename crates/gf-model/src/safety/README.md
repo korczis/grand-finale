@@ -21,6 +21,7 @@ Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence,
 | [grant.rs](grant.rs) | The guardian grant `grand-finale.guardian-grant/v1` and material changes (ADR 0015 decision 2). |
 | [lifecycle.rs](lifecycle.rs) | The session lifecycle (I0138): where a session stands, kept apart from what the geography shows ([`super::track`]) and from what happened to an alert ([`super::alert::DeliveryState`]). |
 | [mod.rs](mod.rs) | Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence, decided in Rust only. |
+| [moments.rs](moments.rs) | The moments of a replayed session (I0181): what happened, the phase it led to and who was told what. One reading of a trace for every view, so the page, the browser and the command line tell the same story. A position that arrived or a heartbeat that kept the rhythm is routine and is left out; nothing else is. |
 | [observe.rs](observe.rs) | Geo observations `grand-finale.geo-evidence/v1` (ADR 0015 decision 8), bound to one session. |
 | [point.rs](point.rs) | Integer positions and spherical distance. |
 | [scenario.rs](scenario.rs) | Safety scenarios `grand-finale.safety-scenario/v1` (I0114, I0139): a fixture session, a list of timed steps, and what the replay must show. Each step becomes a signed log entry with the fixture parties' test keys, so a scenario replays to the same trace on every machine; the recorded trace beside it is generated (`cargo xtask gen`) and checked in CI. |

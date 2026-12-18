@@ -23,4 +23,18 @@ validation:
 evidence_required:
   - "the merged commit, a green Pages run and the production walk with GF_LIVE=1"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:53:15Z
+started_at: 2026-12-18T15:53:07Z
+started_event: sha256:700216fec9ef24f3a9b2f5214905176bc88dbc8e72040b6687b2d6ea49453455
+verified_at: 2026-12-18T15:53:11Z
+verified_event: sha256:226892bf0458f35c7ecc4e7849c7a568a7d565b6b5e668a763cdc5f44ea17181
+completed_at: 2026-12-18T15:53:15Z
+completed_event: sha256:be9df5984f2e5e24410ff730008e389b7c091a4ad1133386db43662ac4d87256
+evidence:
+  - covers: "the merged commit, a green Pages run and the production walk with GF_LIVE=1"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: audiences.spec.mjs:35 audience en/for/away-for-a-while/ meets the bar (and 27 more). refusal planted by hand: en.situation of journalists cut to three words: 'the story's situation is under 25 words', exit 1"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:53:14Z

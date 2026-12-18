@@ -47,9 +47,11 @@ limits = "Rotace klíčů přátel uprostřed [cyklu](/grand-finale/slovnik/#cyc
 og_alt = "Důvěryhodné kontakty – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus…"
 og_image = "social/cs/feature-trusted-contacts.jpg"
 path = "funkce/duveryhodne-kontakty/"
+readers = ["away-for-a-while", "family-friends", "maintainers-founders", "living-alone", "family-business", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Důvěryhodné kontakty · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
@@ -139,7 +141,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/ozve-se-ti-blizky-clovek/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Ozve se ti člověk, kterému věříš"
 
 [extra.cases.use_case]
@@ -262,7 +264,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]
@@ -356,7 +358,7 @@ href = "funkce/duveryhodne-kontakty/#rules"
 surface = "rules"
 
 [[extra.presence]]
-count = 5
+count = 6
 href = "funkce/duveryhodne-kontakty/#tests"
 surface = "tests"
 
@@ -405,6 +407,10 @@ title = "Lidé, kterým věříš"
 [extra.task]
 path = "funkce/#nastavit-plan"
 title = "Nastavit plán"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.tests]]
 path = "fixtures/scenarios/cautious-policy.scenario.json"

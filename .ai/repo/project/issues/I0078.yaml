@@ -12,7 +12,8 @@ scope:
   - "xtask/src/connectors.rs"
   - "registry/"
   - "tests/e2e/"
-depends_on: []  # stacks on 32720's facet routes (I0075, not yet recorded on main)
+# stacks on 32720's facet routes (I0075, not yet recorded on main)
+depends_on: []
 acceptance_criteria:
   - "At 390 px the first screen shows grouped connector cards, not a column of checkboxes"
 validation:

@@ -3,7 +3,7 @@
 description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou soukromé upozornění, že kontakt chybí, a nic dalšího."
 template = "gf/audience.html"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
-weight = 14
+weight = 15
 
 [extra]
 alt = "en/for/walking-home-at-night/"
@@ -22,8 +22,10 @@ og_alt = "Cesta domů v noci: když se neozveš, blízcí se to dozví – Karta
 og_image = "social/cs/audience-walking-home.jpg"
 path = "pro-koho/cesta-domu-v-noci/"
 portrait = "img/persona-walking-home.webp"
+readers = ["walking-home"]
 steps = ["V pátek ve 22:30 odejde Mai výzva přes SMS (dnes jen v simulaci).", "Za 90 minut na ni neodpoví, i když cesta přes SMS po celou dobu prokazatelně fungovala.", "Do 2 minut se dva ze tří serverů shodnou, že vidí totéž.", "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí."]
 title_tag = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -336,9 +338,22 @@ path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
 
+[extra.opens]
+label = "Časová osa"
+path = "scenare/vecerni-cesta-domu/?view=timeline"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+view = "timeline"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.related_audiences]]
+description = "Sdílí: Neznámý stav není mlčení · Shoda serverů na stejném stavu · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.related_audiences]]
 description = "Sdílí: Shoda serverů na stejném stavu · Neznámý stav není mlčení · Simulátor s virtuálním časem"
@@ -353,13 +368,6 @@ id = "living-alone"
 image = "gen/audience-steady.svg"
 path = "pro-koho/ziju-sam/"
 title = "Žiješ sám: občas odpovíš a máš svůj klid"
-
-[[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy"
-id = "away-for-a-while"
-image = "gen/audience-away.svg"
-path = "pro-koho/na-cas-mimo-kontakt/"
-title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

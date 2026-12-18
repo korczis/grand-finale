@@ -25,8 +25,10 @@ og_alt = "Cyklus uzavřen: jak skončil a co bude dál – Karta Grand Finale s 
 og_image = "social/cs/feedback-cycle-closed.jpg"
 path = "zpetna-vazba/cyklus-uzavren/"
 position = [3, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Cyklus uzavřen: jak skončil a co bude dál · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -72,7 +74,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
@@ -127,7 +129,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]

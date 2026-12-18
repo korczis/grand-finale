@@ -28,7 +28,9 @@ limit = "Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klí�
 og_alt = "API a nástroje pro umělou inteligenci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si…"
 og_image = "social/cs/page-api.jpg"
 path = "api/"
+readers = ["self-hosters", "maintainers-founders"]
 title_tag = "API a nástroje pro umělou inteligenci · Grand Finale"
+view = "developer"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -40,7 +42,7 @@ openapi = "api/v1/openapi.json"
 tools = "api/v1/cs/tools.json"
 
 [[extra.kinds]]
-count = 14
+count = 15
 id = "audiences"
 index = "api/v1/cs/audiences/index.json"
 name = "Pro koho to je"
@@ -52,7 +54,7 @@ file = "api/v1/cs/audiences/away-for-a-while.json"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.kinds]]
-count = 15
+count = 16
 id = "use-cases"
 index = "api/v1/cs/use-cases/index.json"
 name = "Scénáře použití"
@@ -64,7 +66,7 @@ file = "api/v1/cs/use-cases/trusted-person-reaches.json"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.kinds]]
-count = 15
+count = 16
 id = "simulations"
 index = "api/v1/cs/simulations/index.json"
 name = "Simulace"
@@ -76,7 +78,7 @@ file = "api/v1/cs/simulations/trusted-person-reaches.json"
 title = "Simulace: Ozve se ti člověk, kterému věříš"
 
 [[extra.kinds]]
-count = 21
+count = 22
 id = "scenarios"
 index = "api/v1/cs/scenarios/index.json"
 name = "Ukázkové situace"
@@ -226,9 +228,14 @@ title = "Simulátor s virtuálním časem"
 
 [extra.states]
 awaiting = "Čeká na další cyklus nebo důkaz"
+cancelled = "Zastaveno včas, cyklus se uzavřel"
+confirmed = "Kontakt potvrzen, cyklus se uzavřel"
 effected = "Simulovaný účinek proběhl, plán skončil"
 invalid = "Neplatný plán"
+missed = "Bez odpovědi, cyklus skončil"
+notified = "Simulované upozornění proběhlo, plán skončil"
 paused = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+scheduled = "Naplánováno: první výzva ještě nepřišla"
 
 [[extra.tags]]
 id = "evidence"
@@ -637,6 +644,10 @@ label = "Síť se rozdělí a zase spojí"
 value = "partition-recovery"
 
 [[extra.tools.params.options]]
+label = "Po jízdě na motorce se neozval"
+value = "ride-without-a-return"
+
+[[extra.tools.params.options]]
 label = "Dva přátelé tě nezastihnou"
 value = "silent-release"
 
@@ -748,6 +759,10 @@ value = "no-agreement"
 [[extra.tools.params.options]]
 label = "Síť se rozdělí a zase spojí"
 value = "partition-recovery"
+
+[[extra.tools.params.options]]
+label = "Po jízdě na motorce se neozval"
+value = "ride-without-a-return"
 
 [[extra.tools.params.options]]
 label = "Dva přátelé tě nezastihnou"

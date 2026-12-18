@@ -14,10 +14,12 @@ notice = "Projekt je ve fázi simulace: všechny kanály a účinky jsou simulov
 og_alt = "Pro koho – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci…"
 og_image = "social/cs/page-audiences.jpg"
 path = "pro-koho/"
+readers = ["everyone"]
 title_tag = "Pro koho · Grand Finale"
+view = "overview"
 
 [extra.article]
-characters = 7785
+characters = 7861
 checklist = ["Řekni jednou větou, čeho se bojíš, že se stane, až se odmlčíš.", "Otevři stránku, jejíž otázka se té větě podobá nejvíc, a přečti nejdřív, co plán neudělá.", "Pusť si její příběh v simulaci až do konce.", "Napiš na papír jména lidí, kterých by se plán směl ptát, a zavolej prvnímu z nich.", "Vyřiď bokem to, co plán nahradit neumí: tísňovou pomoc, závěť, přístup k účtům."]
 minutes = 7
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546", "https://bitwarden.com/help/emergency-access/"]
@@ -41,6 +43,10 @@ title = "Sólo na cestách: odvolání poslané předem nestačí"
 [[extra.article.links]]
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.article.links]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.article.links]]
 path = "pro-koho/novinari/"
@@ -164,6 +170,7 @@ body = """
 - [Klára na měsíc mimo kontakt](/grand-finale/pro-koho/na-cas-mimo-kontakt/) si přeje, aby ji po zmeškané [výzvě](/grand-finale/slovnik/#challenge) sháněl někdo blízký.
 - [Klára na túře bez doprovodu](/grand-finale/pro-koho/na-cestach-bez-doprovodu/) zjišťuje, co zmůže [odvolání](/grand-finale/slovnik/#stand-down) podepsané předem.
 - [Mai na večerní cestě domů](/grand-finale/pro-koho/cesta-domu-v-noci/) počítá na minuty a dva blízcí mají dostat jen krátké upozornění.
+- [Jonas na motorce](/grand-finale/pro-koho/motorkari/) telefon za jízdy nebere, a tak slibuje jediný čas návratu.
 
 **Co když si moje ticho někdo špatně vyloží?** Vyber podle toho, co tě může zradit:
 
@@ -223,7 +230,7 @@ title = "Kdy ti nepomůže žádný z nich"
 body = """
 Nezačínej nastavením. Začni [rozhodnutím, které předchází plánu](/grand-finale/akademie/plan-predem/): kdo, co, komu a kdy ne. Poslední bod toho seznamu se snadno přeskočí, a přitom právě on rozliší plán od planého poplachu.
 
-Potom si přečti jednu stránku z nabídky výš. Jednu, ne čtrnáct. Vede z ní cesta k simulaci a tu si pusť dvakrát. Poprvé jen sleduj, co se děje. Podruhé si u každého kroku řekni, co bys v tu chvíli dělal ty a kdo by o tom věděl. Jestli chceš začít úplně nejjednodušším případem, zkus [cyklus, ve kterém prostě odpovíš](/grand-finale/simulace/bezne-potvrzeni/). Pak je dobré vidět i opak, třeba [výpadek cest uprostřed čekání](/grand-finale/scenare/vypadek-kontaktu/).
+Potom si přečti jednu stránku z nabídky výš. Jednu, ne patnáct. Vede z ní cesta k simulaci a tu si pusť dvakrát. Poprvé jen sleduj, co se děje. Podruhé si u každého kroku řekni, co bys v tu chvíli dělal ty a kdo by o tom věděl. Jestli chceš začít úplně nejjednodušším případem, zkus [cyklus, ve kterém prostě odpovíš](/grand-finale/simulace/bezne-potvrzeni/). Pak je dobré vidět i opak, třeba [výpadek cest uprostřed čekání](/grand-finale/scenare/vypadek-kontaktu/).
 
 Teprve teď si sedni k [editoru plánu](/grand-finale/funkce/vizualni-editor/). Používej vymyšlená jména a nic skutečného do něj nepiš: ani hesla, ani adresy, ani popis dokumentu, o kterém nikdo nemá vědět. Uvidíš, kde se plán sám zastaví a co mu chybí.
 
@@ -243,6 +250,15 @@ path = "pro-koho/na-cas-mimo-kontakt/"
 persona = "Cestovatelka · Klára"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 you_if = "Tohle jsi ty, pokud budeš na čas mimo kontakt a chceš, aby se ti po zmeškané výzvě ozval někdo, komu věříš."
+
+[[extra.items]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+fiction = "vymyšlená postava"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+persona = "Motorkář · Jonas"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+you_if = "Tohle jsi ty, pokud jezdíš sám a chceš, aby se vybraní lidé dozvěděli, že ses z jízdy včas neozval."
 
 [[extra.items]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."

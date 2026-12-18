@@ -17,7 +17,9 @@ og_alt = "Urči příjemce, hranice a možnost odvolání – Karta Grand Finale
 og_image = "social/cs/lesson-recipient-and-control.jpg"
 path = "akademie/prijemce-a-kontrola/"
 prompt = "Ověření proběhla, ale v ochranné lhůtě dorazí platné odvolání. Má předání pokračovat?"
+readers = ["digital-legacy", "whistleblowers"]
 title_tag = "Urči příjemce, hranice a možnost odvolání · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
@@ -71,7 +73,7 @@ title = "Ochranná lhůta a odvolání"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]
@@ -119,7 +121,7 @@ title = "Ochranná lhůta a odvolání"
 [extra.cases.story]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.cases.use_case]

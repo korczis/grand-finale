@@ -3,7 +3,7 @@
 description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá."
 template = "gf/use_case.html"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
-weight = 15
+weight = 16
 
 [extra]
 actors = ["Mai (vymyšlená postava)", "Servery A, B, C (simulované)", "Sestra a spolubydlící (vymyšlené)"]
@@ -19,12 +19,14 @@ og_alt = "Večerní cesta domů: jedno upozornění a nic víc – Karta Grand F
 og_image = "social/cs/use-case-evening-walk.jpg"
 outcome = "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. [Přátel](/grand-finale/slovnik/#friend) se [plán](/grand-finale/slovnik/#plan) neptá, protože nic nepředává."
 path = "scenare/vecerni-cesta-domu/"
+readers = ["walking-home"]
 recipients = "Jen Maina sestra a spolubydlící, a to jedno upozornění bez polohy a bez dokumentu (simulace)."
 sim_path = "simulace/vecerni-cesta-domu/"
 situation = "Mai se v pátek vrací z práce pěšky. Do 90 minut nepotvrdí, že je doma, a cesta přes SMS po celou dobu prokazatelně fungovala."
 table = [["Běžný průběh", "Mai se v pátek vrací z práce pěšky. Do 90 minut nepotvrdí, že je doma, a cesta přes SMS po celou dobu prokazatelně fungovala.", "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. Přátel se plán neptá, protože nic nepředává.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Mai odpoví kódem během cesty", "Cyklus se zavře a nikdo se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Nejde ověřit, že SMS fungovaly", "Plán se zastaví a neupozorní nikoho", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Mai sama pošle tísňové volání", "Upozornění odejde hned, na konec okna se nečeká", ["Vybraní lidé dostanou upozornění (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Večerní cesta domů: jedno upozornění a nic víc"
 title_tag = "Večerní cesta domů: jedno upozornění a nic víc · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
@@ -399,7 +401,7 @@ plan_digest = "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd
 reason = "the simulated effect was produced; the plan ends"
 scenario = "evening-walk-missed"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-evening-walk-missed.svg"
 trace_digest = "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
 worded = "notified"

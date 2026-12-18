@@ -25,8 +25,10 @@ og_image = "social/en/people-operator.jpg"
 path = "en/people/operator/"
 portrait = "gen/person-operator.svg"
 position = [6, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Operator: hosts the plan but does not decide · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"
@@ -136,7 +138,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]

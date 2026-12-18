@@ -25,8 +25,10 @@ og_alt = "Hold started: the last moment to stop everything – A Grand Finale ca
 og_image = "social/en/feedback-hold-started.jpg"
 path = "en/feedback/hold-started/"
 position = [7, 10]
+readers = ["everyone"]
 steps = ["Check in the message when the hold ends.", "Sign a stand-down, or answer this cycle's challenge.", "Wait for the confirmation that the plan accepted it; the cycle then ends as stood down."]
 title_tag = "Hold started: the last moment to stop everything · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"
@@ -72,7 +74,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]

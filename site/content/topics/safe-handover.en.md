@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 40
+count = 41
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
@@ -17,7 +17,9 @@ lead = "Only one way leads to a handover: verified silence, friends' attestation
 og_alt = "Safe handover – A Grand Finale card picturing the made-up people the page is for: Everything that must hold before anything is handed over, who receives what, and why it happens only once."
 og_image = "social/en/topic-handover.jpg"
 path = "en/topics/safe-handover/"
+readers = ["everyone"]
 title_tag = "Safe handover · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"
@@ -237,6 +239,11 @@ title = "How it works"
 [[extra.groups]]
 at = "en/for/"
 title = "Who it is for"
+
+[[extra.groups.items]]
+description = "Riding alone and not writing on the way? If you do not check in on time, the plan prepares a simulated notice for people you chose. It never guesses the cause."
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.groups.items]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."

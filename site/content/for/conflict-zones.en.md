@@ -3,7 +3,7 @@
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
 template = "gf/audience.html"
 title = "When infrastructure fails and then comes back"
-weight = 6
+weight = 7
 
 [extra]
 alt = "pro-koho/konfliktni-oblasti/"
@@ -22,9 +22,11 @@ og_alt = "When infrastructure fails and then comes back – A Grand Finale card 
 og_image = "social/en/audience-conflict-zones.jpg"
 path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
+readers = ["conflict-zones"]
 steps = ["Node C is unreachable; node B acknowledges an older state of the evidence.", "The first round fails at its deadline because the nodes each see something different.", "The network recovers; in the second round two of three nodes see the same state and agree.", "The 24-hour hold passes with no stand-down, and the simulated effect runs."]
 templates = []
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -459,6 +461,12 @@ path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
 
+[extra.opens]
+label = "Story"
+path = "en/use-cases/recovery-after-lost-connection/?view=story"
+title = "Recovery after a lost connection"
+view = "story"
+
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
@@ -478,11 +486,11 @@ path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.related_audiences]]
-description = "Shares: Missing node agreement leads to a pause · Self-hosted independent nodes"
-id = "maintainers-founders"
-image = "gen/audience-successor.svg"
-path = "en/for/maintainers-and-founders/"
-title = "A project that is not left without a maintainer"
+description = "Shares: Unknown is not silence · Node agreement on the same state"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

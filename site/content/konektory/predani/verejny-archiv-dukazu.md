@@ -22,6 +22,7 @@ lead = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněn�
 og_alt = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Očištěný soubor důkazů s otisky ke každému souboru…"
 og_image = "social/cs/connector-public-evidence-archive.jpg"
 path = "konektory/predani/verejny-archiv-dukazu/"
+readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 
@@ -247,7 +249,7 @@ title = "Zveřejnit připravený obsah"
 [extra.text]
 configure = ["Vyber jen to, co je pro věc nutné, a ke každému souboru spočítej otisk.", "Odstraň metadata, začerni tváře, jména a podrobnosti, podle kterých by šlo poznat zdroje.", "Nastav nejdřív soukromé předání právníkovi nebo redakci.", "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tady záleží nejvíc: bez shody se nic nezveřejní. Samotné zveřejnění archivu simulace zatím nemodeluje."
-failure = "Když místo zveřejnění nahrání odmítne nebo je nedostupné, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
+failure = "Když archiv soubory odmítne nebo je nedostupný, důkazy zůstanou nezveřejněné a plán zapíše proč. Když přestane odpovídat během nahrávání, část důkazů už může být veřejná a plán zapíše, že výsledek nezná. Když se obsah neshoduje s otisky v plánu nebo chybí nezávislé potvrzení, efekt se nespustí."
 inputs = ["schválený plán s pravidlem pro tento efekt", "očištěný archiv s otisky souborů", "nezávislé potvrzení příjemce soukromé kopie"]
 interacts = "Vždy až po soukromém předání téhož materiálu právníkovi nebo redakci. Krátké prohlášení k archivu nese zveřejnění dokumentu; trvalou dostupnost může doplnit obsahově adresované úložiště, které už nejde smazat."
 name = "Veřejný archiv důkazů"

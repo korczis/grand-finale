@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Zprávy a upozornění · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co dá jmenovanému člověku vědět, že se něco stalo: e-mail, SMS, zpráva v…"
 og_image = "social/cs/facet-release-group-messages.jpg"
 path = "konektory/predani/skupina/zpravy-a-upozorneni/"
+readers = ["everyone"]
 title_tag = "Skupina: Zprávy a upozornění · Konektory předání · Grand Finale"
 value = "messages"
 value_label = "Zprávy a upozornění"
 value_text = "Co dá jmenovanému člověku vědět, že se něco stalo: e-mail, SMS, zpráva v messengeru nebo upozornění týmu."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

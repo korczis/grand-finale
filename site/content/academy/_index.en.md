@@ -12,8 +12,10 @@ lang = "en"
 og_alt = "Academy – A Grand Finale card picturing the made-up people the page is for: Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and…"
 og_image = "social/en/page-academy.jpg"
 path = "en/academy/"
+readers = ["everyone"]
 title_tag = "Academy · Grand Finale"
 total_minutes = 30
+view = "story"
 
 [[extra.crumbs]]
 label = "Home"

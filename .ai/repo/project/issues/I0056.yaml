@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:50:58Z
+started_at: 2026-12-18T15:50:50Z
+started_event: sha256:eb9d4a838bcbc77fbf67088d2fe253b05dd078f5634bc7c4f410d4abc28f9b9f
+verified_at: 2026-12-18T15:50:53Z
+verified_event: sha256:a5570743e5ffe3aca78aa2a9a5cbe9db034d5fa312731e46b07c9f219519d210
+completed_at: 2026-12-18T15:50:58Z
+completed_event: sha256:415a39a1e95d325ac299b398b631025d73a42e2021b6302ba7e0b5742f528da5
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "site job: 36 passed, 0 failed; readme-index --check: 58 folder(s), every README.md current"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:50:56Z

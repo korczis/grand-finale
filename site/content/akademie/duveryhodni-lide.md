@@ -17,7 +17,9 @@ og_alt = "Co mohou potvrdit lidé, kterým věříš – Karta Grand Finale s ob
 og_image = "social/cs/lesson-trusted-people.jpg"
 path = "akademie/duveryhodni-lide/"
 prompt = "Dva servery se shodují, ale žádný přítel nepotvrdil kontakt. Je strojová shoda svědectvím?"
+readers = ["family-friends", "journalists"]
 title_tag = "Co mohou potvrdit lidé, kterým věříš · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
@@ -67,7 +69,7 @@ waiting = "Čeká na další cyklus nebo důkaz"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]

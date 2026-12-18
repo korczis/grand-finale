@@ -22,6 +22,7 @@ lead = "Plán zveřejní krátký příspěvek, který sis připravil, na sociá
 og_alt = "Připravený příspěvek na sociální síti, zveřejněný plánem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní krátký příspěvek, který sis připravil, na…"
 og_image = "social/cs/connector-social-post.jpg"
 path = "konektory/predani/prispevek-na-socialni-siti/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

@@ -22,6 +22,7 @@ lead = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, k
 og_alt = "Stránka projektu na GitHub Pages, zveřejněná plánem – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní připravenou stránku na GitHub Pages: stav projektu…"
 og_image = "social/cs/connector-pages-publication.jpg"
 path = "konektory/predani/zverejneni-github-pages/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

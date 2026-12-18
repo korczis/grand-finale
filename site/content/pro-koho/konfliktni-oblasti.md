@@ -3,7 +3,7 @@
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 template = "gf/audience.html"
 title = "Když vypadne infrastruktura a pak se obnoví"
-weight = 6
+weight = 7
 
 [extra]
 alt = "en/for/conflict-zones/"
@@ -22,9 +22,11 @@ og_alt = "Když vypadne infrastruktura a pak se obnoví – Karta Grand Finale s
 og_image = "social/cs/audience-conflict-zones.jpg"
 path = "pro-koho/konfliktni-oblasti/"
 portrait = "img/persona-conflict-zones.webp"
+readers = ["conflict-zones"]
 steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
 templates = []
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -459,6 +461,12 @@ path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
 
+[extra.opens]
+label = "Příběh"
+path = "scenare/obnova-po-ztrate-spojeni/?view=story"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+view = "story"
+
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
@@ -478,11 +486,11 @@ path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.related_audiences]]
-description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Nezávislé servery, které si provozuješ sám"
-id = "maintainers-founders"
-image = "gen/audience-successor.svg"
-path = "pro-koho/spravci-a-zakladatele/"
-title = "Projekt, který nezůstane bez správce"
+description = "Sdílí: Neznámý stav není mlčení · Shoda serverů na stejném stavu"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

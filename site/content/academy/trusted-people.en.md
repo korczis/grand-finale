@@ -17,7 +17,9 @@ og_alt = "What the people you trust can confirm – A Grand Finale card picturin
 og_image = "social/en/lesson-trusted-people.jpg"
 path = "en/academy/trusted-people/"
 prompt = "Two servers agree, but no friend has attested to contact. Does machine agreement count as human testimony?"
+readers = ["family-friends", "journalists"]
 title_tag = "What the people you trust can confirm · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -67,7 +69,7 @@ waiting = "Waiting for the next cycle or evidence"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]

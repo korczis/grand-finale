@@ -1,0 +1,185 @@
+# Riding a motorcycle alone: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Dej jednomu člověku trasu, místo, kde se otočíš, a čas, kdy chceš být doma.",
+  "Dohodněte se, co udělá, když ten čas mine: komu zavolá a kdy volá 112.",
+  "Podívej se do návodu, jestli tvoje motorka nebo telefon umí nouzové volání a jestli ho máš zapnuté.",
+  "Ulož si do telefonu kontakt pro případ nouze tak, aby se dal najít i na zamčeném displeji, pokud to telefon umí.",
+  "Když změníš trasu, pošli to z první zastávky, než znovu nastartuješ.",
+  "Na výzvu odpovídej až doma, s motorkou v garáži.",
+  "Přehraj si simulaci s oběma lidmi a nech je nahlas říct, co by udělali.",
+]
+en.checklist = [
+  "Give one person your route, the place where you turn back and the time you mean to be home.",
+  "Agree what they do once that time has passed: whom they ring, and when they call 112.",
+  "Look in the manual to see whether your motorcycle or phone can make an emergency call, and whether you have it switched on.",
+  "Save an emergency contact so that it can be found on the locked screen, if your phone allows that.",
+  "If you change the route, send word from the first stop, before you start the engine again.",
+  "Answer the check-in only at home, with the motorcycle in the garage.",
+  "Play the simulation with both people and have them say aloud what they would do.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Nepřijatý hovor, který nic neznamená"
+en.title = "A missed call that means nothing"
+cs.body = """
+Kdo jezdí rozumně, ten za jízdy telefon nebere. Pro lidi doma z toho plyne nepříjemná věc: když to Jonas nezvedá, nic se z toho nepozná. Nezvedne to v zatáčkách, které si právě užívá, a nezvedl by to ani u krajnice, kdyby potřeboval pomoc. Z kuchyně zní obojí stejně.
+
+Obvyklé rady na to nestačí. Psát z každé zastávky se daří jen do první, na které zapomeneš. Od té chvíle doma čekají na zprávu a ty o tom nevíš. Věta „vrátím se odpoledne“ je zase tak široká, že si nikdo nevšimne, kdy odpoledne skončilo.
+
+Jonas proto neslibuje zprávy, ale jeden čas. Do něj se může toulat, kudy chce, a nikdo se nediví. Teprve potom se má někdo začít ptát. Že se musí ozvat on sám, a ne jeho přístroj, říká pravidlo o [vědomém potvrzení](rule:deliberate-confirmation). Telefon na řídítkách se totiž může hlásit dál, i když jezdec u něj dávno není.
+"""
+en.body = """
+Sensible riders do not pick up the phone while riding. For the people at home that has an awkward result: when Jonas does not answer, it tells them nothing. He will not pick up in the bends he is enjoying, and he would not pick up at the roadside if he needed help. From the kitchen, both sound the same.
+
+The usual advice falls short. Writing from every stop works until the first one you forget. From then on they are waiting at home for a message, and you have no idea. "Back in the afternoon", on the other hand, is so vague that nobody notices when the afternoon has ended.
+
+So Jonas does not promise messages, he promises one time. Until then he can wander wherever he likes and nobody wonders. Only after that should somebody start asking. That he has to get in touch himself, and not his device, is the rule of [deliberate confirmation](rule:deliberate-confirmation). A phone on the handlebars can go on reporting long after the rider has left its side.
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Čas, dva lidé a trasa, která se do plánu nevejde"
+en.title = "A time, two people and a route that does not fit in the plan"
+cs.body = """
+Nejdřív čas. Jonas má na odpověď 3 hodiny a ty běží od deseti, kdy odchází [sobotní výzva](feature:regular-challenges), ne od chvíle, kdy nastartuje. Kdo vyjede v jedenáct, má o kus méně. Měř podle svého nejdelšího okruhu s obědem a tankováním, ne podle průměru. Krátké okno bude plašit lidi kvůli dobrému guláši. Dlouhé zase znamená, že tě začnou hledat později. Lidem doma proto řekni skutečný čas návratu a okno nech o něco delší. Zavolat ti mohou dřív, než se plán vůbec pohne.
+
+Pak lidé. Partnerka a kamarád nejsou v plánu dvakrát totéž. Jeden má být u telefonu a vědět, co jste si řekli. Druhý má umět sednout do auta a znát silnice, po kterých jezdíš. Když ale ten druhý jede zrovna s tebou, je to dobré pro jízdu a špatné pro plán: oba jste na stejné silnici. Na takovou sobotu si domluv někoho jiného.
+
+Ozvat se dá jediným způsobem, [kódem z textové zprávy](connector:sms-check-in). Stačí prázdná baterie a tvoje ticho se počítá, i když sedíš v pořádku na zahrádce.
+
+A trasa? Lákalo by ji přibalit k upozornění. To tenhle plán nedovede: pošle jen krátkou větu. Předat i dokument by mělo [vlastní podmínky](feature:separate-effect-conditions) a víc účinků v jednom cyklu je zatím návrh. Řekni proto trasu rovnou lidem, ještě než vyjedeš.
+"""
+en.body = """
+The time comes first. Jonas has 3 hours to answer, and they run from ten, when the [Saturday check-in](feature:regular-challenges) goes out, not from the moment he starts the engine. Anyone who leaves at eleven has that much less. Go by your longest loop, with lunch and fuel, not by the average one. A short window will alarm people over a good goulash. A long one means that they start looking for you later. So tell the people at home the real time of your return and leave the window somewhat longer. They can ring you before the plan makes any move.
+
+Then the people. In the plan, a partner and a friend are not the same thing twice. One should be near a phone and know what you agreed. The other should be able to get into a car and know the roads you ride. But if that other person is riding with you, it is good for the ride and bad for the plan: you are both on the same road. For such a Saturday, find somebody else.
+
+There is only one way to answer, the [code from a text message](connector:sms-check-in). An empty battery is enough for your silence to count, even if you are sitting happily in a beer garden.
+
+And the route? It would be tempting to tuck it in with the notice. This plan cannot do that: it sends one short sentence. Handing over a document as well would need [conditions of its own](feature:separate-effect-conditions), and several effects in one cycle are still only a proposal. So tell people your route directly, before you set off.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Co by se dělo mezi desátou a čtvrt na dvě"
+en.title = "What would happen between ten and a quarter past one"
+cs.body = """
+V deset odejde otázka, jestli je Jonas zpátky. Nejspíš už jede, telefon má v kapse a dobře dělá. Plán do jedné nic nepodniká. Ve 13:00 okno končí bez odpovědi, SMS celou dobu fungovaly a ticho se smí počítat. Ještě se ale musí [shodnout dva ze tří serverů](rule:node-agreement). První podepíše ve 13:05, druhý ve 13:12. Tehdy vznikne upozornění pro partnerku a kamaráda.
+
+Teď si to spočítej jako jezdec. Kdyby Jonas zůstal stát u silnice v půl jedenácté, plán by do 13:12 nikomu nic neřekl. Na první pomoc je to beznadějně pozdě. Takový plán umí jedinou věc: postarat se, aby si toho odpoledne někdo vůbec všiml. [Projdi si Jonasovu sobotu](simulation:ride-without-a-return) a zastav ji v poledne, ať vidíš, jak prázdné to místo je.
+
+Na téhle stránce najdeš i jízdu minutu po minutě, s trasou a s telefonem, který se sám hlásí. Je to záznam vymyšlené jízdy. Dnešní verze žádnou trasu nesleduje. Přesto z ní jde něco vytěžit: partnerka by v ní dostala i poslední polohu, kamarád ne. Stejně se rozhodni i ty, komu řekneš, kudy jedeš, a komu jen to, že jedeš.
+"""
+en.body = """
+At ten the question goes out: is Jonas back? Most likely he is already riding with the phone in his pocket, and quite right too. Until one o'clock the plan does nothing. At 13:00 the window ends with no answer; SMS worked the whole time, so the silence may count. But [two of the three nodes have to agree](rule:node-agreement) first. One signs at 13:05, another at 13:12. Only then is there a notice for his partner and his friend.
+
+Now do the sum as a rider. Had Jonas been stuck at the roadside at half past ten, the plan would have told nobody until 13:12. For first aid that is hopelessly late. A plan like this can do one thing: see to it that somebody notices at all that afternoon. [Walk through Jonas's Saturday](simulation:ride-without-a-return) and stop it at noon, to see how empty that stretch is.
+
+This page also has a ride minute by minute, with a route and a phone that reports by itself. It is a recording of an invented ride. Today's version follows no route. Still, there is something to take from it: in that ride his partner would also get the last position and his friend would not. Decide the same for yourself: whom you tell which way you are going, and whom only that you are going.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Opsaný kód u benzinky a údolí bez signálu"
+en.title = "A code typed at the petrol station and a valley with no signal"
+cs.body = """
+Nejzrádnější chyba vypadá jako svědomitost. Zastavíš na benzín, uvidíš nepřečtenou SMS a kód rovnou opíšeš, ať je to z krku. Tím cyklus skončil. Plán nepozná, že jsi teprve v půlce, a na zpáteční cestu už se tě nikdo nezeptá. Odpověď má znamenat „jsem doma“, ne „viděl jsem zprávu“.
+
+Druhá potíž je signál. Plán ví, jestli SMS jako služba běžely. O tvém údolí neví nic. Když v něm strávíš celé odpoledne, může to pro něj být obyčejné ticho. A naopak, bez dokladu o tom, že SMS fungovaly, se ticho nepočítá: [neznámý stav není mlčení](rule:unknown-is-not-silence). Jonasova partnerka se pak nedozví ani slovo, protože plán zůstane stát. Přesně to ukazuje [Tomášův týden s rozbitou bránou](use_case:contact-outage). Klid v telefonu tedy doma nikdo nesmí číst jako „dojel“.
+
+Třetí věc přijde až za týden. Po upozornění i po zastavení tenhle plán stojí, dokud ho znovu nepodepíšeš. Další sobotu bys jel s pocitem, že se po tobě bude někdo ptát, a nikdo by se neptal. Počítej i s deštěm: výzva odejde také v sobotu, kdy Jonas zůstal doma. Když na ni zapomene, půjde všechno dál, jako by jel.
+
+A nakonec to nejdůležitější: s plánem se nejezdí dál ani osaměleji než bez něj. Nikdy kvůli němu nevynechej větu, kam jedeš a kdy se vrátíš.
+"""
+en.body = """
+The most treacherous mistake looks like diligence. You stop for petrol, see an unread text and copy the code at once, to have it done. With that the cycle is over. The plan cannot tell that you are only halfway, and nobody will ask about you on the way back. The answer should mean "I am home", not "I have seen the message".
+
+The second trouble is signal. The plan knows whether SMS was running as a service. About your valley it knows nothing. Spend the whole afternoon there, and to the plan it may be ordinary silence. The other way round, if nobody can show that SMS worked, then [unknown is not silence](rule:unknown-is-not-silence). The plan stops and does not say a word to Jonas's partner. That is exactly what you see in [Tomáš's week with a broken gateway](use_case:contact-outage). So nobody at home may read a quiet phone as "he made it".
+
+The third thing shows up only a week later. After a notice, and after a stop, this plan stands still until you sign it again. The next Saturday you would ride off feeling that somebody will ask after you, and nobody would. Allow for rain as well: the question also goes out on a Saturday when Jonas stayed at home. If he forgets about it, everything runs on as if he had been riding.
+
+And finally the one that matters most: a plan is no reason to ride further, or more alone, than you would without it. Never let it replace the sentence about where you are going and when you will be back.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Co má viset na lednici, než vyjedeš"
+en.title = "What should be on the fridge before you set off"
+cs.body = """
+Upozornění říká jen to, že kontakt chybí. Všechno ostatní musí jeho příjemci vědět od tebe. Jonas by mohl nechat doma lístek: kudy jede tam a kudy zpátky, kde se otočí, kde chce jíst, jakou má motorku a značku a kdy chce být doma. Na každou jízdu patří nový, protože lístek s minulou trasou pošle pomoc jinam. Pod to napiš postup:
+
+1. Partnerka zavolá Jonasovi a pošle mu zprávu. Po domluveném čase je nepřijatý hovor důvod jednat.
+2. Hned potom volá kamarádovi, ať nečeká každý na toho druhého.
+3. Kdo má obavu, volá 112 hned. Nemusí nic dokazovat a nemusí čekat, až se zmešká něco dalšího.
+4. Teprve potom může někdo vyjet po trase. Jízda naslepo hovor na tísňovou linku nenahradí.
+
+Linka se bude ptát přesně na to, co je na lístku. Bez něj by partnerka řekla jen „jel se projet“.
+
+Řekni jim i druhou půlku: upozornění není zpráva o nehodě. Může za ním být i dlouhý oběd nebo prázdná baterie. Kdo zavolá zbytečně, zaslouží si „díky“, ne otrávený tón. Jinak příště zaváhá. Jak má taková zpráva znít a co v ní nemá být, rozebírá [upozornění nouzovému kontaktu](connector:emergency-escalation).
+"""
+en.body = """
+The notice says only that contact is missing. Everything else its recipients must know from you. Jonas could leave a slip of paper at home: which way he is going out and coming back, where he turns round, where he means to eat, what he rides and its number plate, and when he wants to be home. Every ride needs a new one, because a slip with last week's route sends help the wrong way. Below that goes what to do:
+
+1. His partner rings Jonas and sends him a message. After the agreed time, a missed call is a reason to act.
+2. The next call goes to the friend, so that neither waits for the other.
+3. Whoever is worried calls 112 at once. They need not prove anything, nor wait until something else is missed.
+4. Only then may somebody drive along the route. Setting out blindly never replaces a call to the emergency line.
+
+The operator will ask for exactly what is on that slip. Without it, his partner could only say "he went for a ride".
+
+Tell them the other half too: a notice is not news of an accident. There may be a long lunch or an empty battery behind it. Whoever rings for nothing deserves a "thank you", not a weary tone. Otherwise they will hesitate next time. How such a message should sound, and what does not belong in it, is covered by [the notice to an emergency contact](connector:emergency-escalation).
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Co pomůže hned, ne až po jedné"
+en.title = "What helps at once, not after one o'clock"
+cs.body = """
+Grand Finale dnes jen simuluje. Žádnou SMS nepošle, nikoho neupozorní, nehodu nepozná a záchranku nezavolá. Na skutečnou jízdu s ním nepočítej.
+
+Když se něco stane tobě nebo někomu před tebou, volej [tísňovou linku 112](out:emergency-112). Funguje v celé Evropské unii. Budou se ptát, kde jsi. Pomůže číslo silnice, směr jízdy, nejbližší obec nebo kilometr, pokud ho u cesty najdeš. Když to nevíš, volej i tak.
+
+Telefon voz v kapse bundy, ne v brašně na nádrži: po pádu může motorka skončit jinde než jezdec. V Česku se hodí mít v telefonu [aplikaci Záchranka](out:zachranka-app), která s voláním o pomoc pošle i tvou polohu. Nainstaluj si ji a projdi doma, ne až v příkopu.
+
+Pak je tu pomoc, která nečeká na tebe. Některé motorky a některé telefony se po nehodě samy pokusí přivolat pomoc. Neber to jako samozřejmost. Zjisti si u výrobce, jestli to tvůj kus umí, jestli počítá s motorkou, jestli je služba zapnutá a co dělá bez signálu. Tohle je nástroj na první minuty. Plán ne.
+
+A nejspolehlivější zůstává člověk, který zná tvou trasu, dívá se na hodiny a ví, co udělá. K čemu si tedy hrát s plánem? Při [zkoušce nanečisto](topic:rehearsal) zjistíte, jestli tví dva lidé opravdu vědí, co dělat, když se Jonas ve 13:12 ještě neozval. A [lekce o tichu](lesson:unknown-is-a-state) jim vysvětlí, proč z něj nemají dělat závěry.
+"""
+en.body = """
+Today Grand Finale only simulates. It sends no text, alerts nobody, cannot recognise an accident and does not call an ambulance. Do not count on it for a real ride.
+
+If something happens to you, or to somebody ahead of you, call [the emergency number 112](out:emergency-112). It works all over the European Union. They will ask where you are. The road number helps, and so do your direction, the nearest village or a kilometre mark if you can find one by the road. If you do not know, call all the same.
+
+Carry the phone in your jacket, not in the bag on the tank: after a fall, the motorcycle may end up somewhere other than the rider. In Czechia it is worth having the [Záchranka app](out:zachranka-app) on your phone, which sends your position along with the call for help. Install it and go through it at home, not in a ditch. Other countries have apps of their own.
+
+Then there is help that does not wait for you. Some motorcycles and some phones try to summon help by themselves after a crash. Do not take that for granted. Ask the maker whether yours can do it, whether it allows for motorcycles, whether the service is switched on and what it does without signal. That is a tool for the first minutes. The plan is not.
+
+And the most dependable thing is still a person who knows your route, keeps an eye on the clock and knows what they will do. So why play with a plan? In a [rehearsal](topic:rehearsal) you find out whether your two people really know what to do when it is 13:12 and Jonas has not been in touch. And the [lesson on silence](lesson:unknown-is-a-state) explains to them why they should not draw conclusions from it.
+"""
+
+[[question]]
+cs.q = "Zdržím se u oběda. Mám kvůli tomu opsat kód?"
+en.q = "Lunch is taking longer. Should I copy the code because of that?"
+cs.a = "Raději ne. Kód by zavřel celou sobotu i s cestou domů. Zavolej domů a řekni nový čas. Člověk ho posunout umí, plán ne. Když pak upozornění přesto vznikne, budou doma vědět proč a počkají do chvíle, na které jste se domluvili."
+en.a = "Better not. The code would close the whole Saturday, the way home included. Ring home and give them the new time. A person can move it, the plan cannot. If a notice is raised all the same, they will know why, and will wait until the time you agreed."
+
+[[question]]
+cs.q = "Jezdíme ve dvou. K čemu by mi to bylo?"
+en.q = "There are two of us. What good would it do me?"
+cs.a = "Skoro k ničemu. Kamarád v zrcátku si všimne dřív než jakýkoli plán. Domluvte se, kde na sebe čekáte, a kdo se vrátí, když ten druhý nepřijede. Jednoho člověka doma s trasou a časem ale mějte i tak, protože něco se může stát vám oběma."
+en.a = "Hardly any. A friend in your mirror notices sooner than any plan. Agree where you wait for each other, and who turns back if the other does not come. But have one person at home with the route and the time all the same, because something can happen to you both."
+
+[[question]]
+cs.q = "Nestačilo by, aby se hlásil sám telefon?"
+en.q = "Would it not be enough for the phone to report by itself?"
+cs.a = "Nestačilo. [Pravidelný signál z přístroje](connector:scheduled-heartbeat) říká, že žije přístroj, ne že je v pořádku jezdec. Když signál zmizí, může za to tunel nebo baterie. Proto ho plán nebere jako odpověď ani jako zprávu o nehodě. Odpovědět máš ty sám, ne přístroj za tebe."
+en.a = "It would not. A [regular signal from a device](connector:scheduled-heartbeat) says that the device is alive, not that the rider is well. If the signal goes, the cause may be a tunnel or the battery. So the plan takes it neither as an answer nor as news of an accident. The answer should come from you, not from a device on your behalf."
+
+[[question]]
+cs.q = "A co když jedu na delší cestu do ciziny?"
+en.q = "What about a longer trip abroad?"
+cs.a = "Sobotní okno ti sedět nebude. Buď si ho prodluž a [upravený plán znovu podepiš](guide:revise-plan), nebo si s někým domluv krátký telefonát každý večer z místa, kde spíš. Na delší dobu mimo kontakt myslí spíš [plán Kláry, která jde do hor](audience:away-for-a-while)."
+en.a = "The Saturday window will not suit you. Either make it longer and [sign the changed plan again](guide:revise-plan), or agree with somebody on a short call every evening from where you are sleeping. For a longer time out of contact, [the plan of Klára, who goes to the mountains](audience:away-for-a-while), is a better match."

@@ -3,7 +3,7 @@
 description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
 template = "gf/use_case.html"
 title = "Forged and replayed replies"
-weight = 9
+weight = 10
 
 [extra]
 actors = ["Principal", "Attacker (synthetic)"]
@@ -19,12 +19,14 @@ og_alt = "Forged and replayed replies – A Grand Finale card picturing the made
 og_image = "social/en/use-case-forged-replies.jpg"
 outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a [friends' quorum](/grand-finale/en/glossary/#quorum) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/forged-replies/"
+readers = ["family-friends", "whistleblowers", "maintainers-founders", "human-rights-defenders"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/forged-replies/"
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
 table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The same reply delivered twice", "Counted once", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Forged and replayed replies · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

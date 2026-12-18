@@ -22,6 +22,7 @@ og_alt = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ – Karta
 og_image = "social/cs/connector-scheduled-heartbeat.jpg"
 other_family = []
 path = "konektory/detekce/pravidelny-heartbeat/"
+readers = ["self-hosters", "researchers"]
 role = "evidence"
 role_label = "vnější důkaz"
 role_text = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí."
@@ -30,6 +31,7 @@ sensitivity_label = "nízká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
@@ -82,6 +84,10 @@ path = "konektory/detekce/citlivost/nizka-citlivost/"
 [extra.facet_links.status]
 label = "Stav"
 path = "konektory/detekce/stav/popsano/"
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.related]]
 description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."

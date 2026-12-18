@@ -9,6 +9,7 @@ weight = 10
 alt = "pravidla/politika-navrhuje/"
 alt_lang = "cs"
 engine_rules = ["rhai."]
+examples_data = "sim/rule/policy-proposes-host-enforces.json"
 graph_alt = "How it decides: The policy proposes, the host enforces"
 graph_focus = ""
 graph_src = "gen/graph/rule-policy-proposes-host-enforces.en.json"
@@ -19,9 +20,12 @@ lang = "en"
 og_alt = "The policy proposes, the host enforces – A Grand Finale card picturing the made-up people the page is for: A Rhai policy picks a route and the friends' window and may raise a threshold. No clock…"
 og_image = "social/en/rule-policy-proposes-host-enforces.jpg"
 path = "en/rules/policy-proposes-host-enforces/"
+proposed = false
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The policy proposes, the host enforces · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
@@ -258,17 +262,17 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "The policy chose the next step"
-n = 9
-offset = "+21d"
-
-[[extra.applied.steps]]
-label = "The policy set how long to wait for friends"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
+label = "The policy set how long to wait for friends"
+n = 11
+offset = "+21d"
+
+[[extra.applied.steps]]
 label = "The policy set how many friends must agree"
-n = 15
+n = 16
 offset = "+24d"
 
 [[extra.audiences]]
@@ -396,7 +400,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
@@ -460,7 +464,7 @@ offset = "+10d"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -477,6 +481,133 @@ path = "en/"
 [[extra.crumbs]]
 label = "Rules"
 path = "en/rules/"
+
+[extra.enforced.function]
+line = 74
+name = "sandboxed_engine"
+path = "crates/gf-engine/src/policy.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+
+[extra.enforced.test]
+line = 1146
+name = "policies_only_propose_and_the_host_enforces_bounds"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1146"
+
+[[extra.examples]]
+changes = []
+cycles = ["missed", "paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "The policy set how long to wait for friends"
+n = 0
+scenario = "cautious-policy"
+step = 10
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+cycle = 1
+detail = "grace period 5d (bounds 1d..7d)"
+kind = "policy"
+offset = "+7d"
+rule = "rhai.policy.cautious.grace_hours"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 1 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 1 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 5
+text = "cycle 1 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 6
+text = "cycle 1 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 7
+text = "cycle 1 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
+id = "cautious-policy"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.examples]]
+changes = ["policy replaced: policy.cautious"]
+cycles = ["missed", "paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "The host refused what the policy proposed"
+n = 1
+scenario = "cautious-policy"
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+cycle = 1
+detail = "policy proposed 500h outside 1d..7d; host refuses"
+kind = "violation"
+offset = "+7d"
+rule = "rhai.policy.cautious.grace_hours"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 1 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 1 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 5
+text = "cycle 1 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 6
+text = "cycle 1 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 7
+text = "cycle 1 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
+id = "cautious-policy"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+title = "The same silence, a more cautious rule"
 
 [[extra.features]]
 description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
@@ -586,4 +717,48 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+kind_violation = "The host refused what the policy proposed"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "Cycle, and time from its start"
 +++

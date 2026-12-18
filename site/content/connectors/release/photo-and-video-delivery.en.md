@@ -22,6 +22,7 @@ lead = "Chosen albums and videos go to the people you name once the plan passes 
 og_alt = "Family photos and videos for your people, when you no longer can – A Grand Finale card picturing the made-up people the page is for: Simulated. Chosen albums and videos go to the people you name once…"
 og_image = "social/en/connector-photo-video-delivery.jpg"
 path = "en/connectors/release/photo-and-video-delivery/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "Family photos and videos for your people, when you no longer can"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -293,7 +295,7 @@ title = "Deliver content privately"
 [extra.text]
 configure = ["Choose the albums and videos and name the recipients of each selection.", "Consider stripping location and other hidden data from the photos.", "For large collections, choose delivery through storage access with a limited lifetime.", "Update the selection now and then; the plan hands over the latest version you approved."]
 demo = "The archive handover simulation shows the path every photo delivery must take: verified silence, the friends' quorum, node agreement and the hold, then one simulated handover of a synthetic document."
-failure = "When a delivery fails, the host records it and the selection keeps waiting; it is never handed to anyone else. After a network outage heals, the effect runs at most once."
+failure = "When a delivery fails, the host records it and the selection keeps waiting; it is never handed to anyone else. When the connection drops and comes back, the selection is not handed over twice."
 inputs = ["the plan's decision that the effect may run", "the chosen albums and videos with their recipients"]
 interacts = "A short email or SMS notice suits the delivery. Large collections are better handed over by cloud drive delegation or object storage access. A voice or video message is a personal recording."
 name = "Photo and video delivery"

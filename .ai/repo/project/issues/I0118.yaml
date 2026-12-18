@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:52:32Z
+started_at: 2026-12-18T15:52:25Z
+started_event: sha256:63a56d1a3e53c5f238bf332bea3c0c007a6fbb1bb575789138533d51df4ca67d
+verified_at: 2026-12-18T15:52:28Z
+verified_event: sha256:8ffabe716d00702e306a8fe02591c54ab9f3a2fe44ef5b52c9cd26ac054e6bfc
+completed_at: 2026-12-18T15:52:32Z
+completed_event: sha256:6bc056031df3dd872c3f3e4c9ac5cef777eba4d3c4c4f55f6ef1b8da09d4a7ed
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: audiences.spec.mjs:27 both languages list the same number of audience pages; audiences.spec.mjs:79 the hub links every audience page of its language; audiences.spec.mjs:129 every audience of the registry has its photograph, its own picture and its warning. refusal planted by hand: an audience without its English texts and one with an unknown use case: gen --check exits 1"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:52:31Z

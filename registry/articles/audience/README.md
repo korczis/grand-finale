@@ -23,6 +23,7 @@ One text per audience, told through its made-up person. The skeleton `audience` 
 | [journalists.toml](journalists.toml) | Journalists: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [living-alone.toml](living-alone.toml) | Living alone: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [maintainers-founders.toml](maintainers-founders.toml) | Maintainers and founders: the long text of the page (rule project.long-texts-follow-a-skeleton). |
+| [motorcycle-riders.toml](motorcycle-riders.toml) | Riding a motorcycle alone: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [researchers.toml](researchers.toml) | Field researchers: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [self-hosters.toml](self-hosters.toml) | Self-hosters: the long text of the page (rule project.long-texts-follow-a-skeleton). |
 | [solo-travellers.toml](solo-travellers.toml) | Travelling solo: the long text of the page (rule project.long-texts-follow-a-skeleton). |

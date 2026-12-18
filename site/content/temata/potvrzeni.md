@@ -17,7 +17,9 @@ lead = "Plán se pravidelně ptá a odpověď musí být vědomá: kód z výzvy
 og_alt = "Vědomé potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."
 og_image = "social/cs/topic-confirmation.jpg"
 path = "temata/potvrzeni/"
+readers = ["everyone"]
 title_tag = "Vědomé potvrzení · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"
@@ -186,7 +188,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
@@ -207,6 +209,11 @@ path = "temata/"
 [[extra.groups]]
 at = "pro-koho/"
 title = "Pro koho"
+
+[[extra.groups.items]]
+description = "Jedeš sám a nechceš za jízdy psát? Když se po návratu včas neozveš, plán v simulaci připraví upozornění pro lidi, které vybereš. Příčinu nehádá."
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.groups.items]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
@@ -233,6 +240,11 @@ at = "scenare/"
 title = "Scénáře"
 
 [[extra.groups.items]]
+description = "Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral."
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.groups.items]]
 description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
 path = "scenare/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
@@ -252,14 +264,9 @@ path = "simulace/aktivita-neni-potvrzeni/"
 title = "Simulace: Aktivita není potvrzení"
 
 [[extra.groups.items]]
-description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „uzavřeno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/bezne-potvrzeni/"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
-
-[[extra.groups.items]]
-description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/planovana-nepritomnost/"
-title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups]]
 at = "funkce/"
@@ -340,11 +347,6 @@ title = "Otázky"
 description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
 path = "otazky/"
 title = "Otázky"
-
-[[extra.groups.items]]
-description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
-path = "slovnik/"
-title = "Slovník pojmů"
 
 [[extra.groups]]
 at = "konektory/"

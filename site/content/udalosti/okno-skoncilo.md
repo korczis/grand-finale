@@ -24,8 +24,10 @@ og_alt = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo – Kart
 og_image = "social/cs/activity-window-closed.jpg"
 path = "udalosti/okno-skoncilo/"
 position = [6, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

@@ -22,6 +22,7 @@ lead = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adres
 og_alt = "Dopisy na rozloučenou, které dostane jen ten, komu patří – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho…"
 og_image = "social/cs/connector-personal-letters.jpg"
 path = "konektory/predani/osobni-dopisy/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "vysoká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

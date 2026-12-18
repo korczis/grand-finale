@@ -25,9 +25,11 @@ og_image = "social/cs/people-independent-witness.jpg"
 path = "lide/nezavisly-svedek/"
 portrait = "gen/person-independent-witness.svg"
 position = [5, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 trace = []
+view = "reference"
 
 [[extra.cases]]
 end = "effected"
@@ -256,7 +258,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [extra.cases.use_case]

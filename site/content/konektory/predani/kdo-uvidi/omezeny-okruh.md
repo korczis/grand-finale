@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Kdo uvidí: omezený okruh · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy…"
 og_image = "social/cs/facet-release-visibility-restricted.jpg"
 path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
+readers = ["everyone"]
 title_tag = "Kdo uvidí: omezený okruh · Konektory předání · Grand Finale"
 value = "restricted"
 value_label = "omezený okruh"
 value_text = "Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy veřejnost."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

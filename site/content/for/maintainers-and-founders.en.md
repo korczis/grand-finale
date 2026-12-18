@@ -3,7 +3,7 @@
 description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
 template = "gf/audience.html"
 title = "A project that is not left without a maintainer"
-weight = 8
+weight = 9
 
 [extra]
 alt = "pro-koho/spravci-a-zakladatele/"
@@ -22,8 +22,10 @@ og_alt = "A project that is not left without a maintainer – A Grand Finale car
 og_image = "social/en/audience-maintainers-founders.jpg"
 path = "en/for/maintainers-and-founders/"
 portrait = "img/persona-maintainers-founders.webp"
+readers = ["maintainers-founders"]
 steps = ["Every 14 days a challenge goes out to Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
 title_tag = "A project that is not left without a maintainer · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -396,6 +398,12 @@ title = "Separate conditions per effect"
 path = "en/features/self-hosting/"
 text = "No network traffic between nodes."
 title = "Self-hosted independent nodes"
+
+[extra.opens]
+label = "For developers"
+path = "en/use-cases/project-handover-to-successor/?view=developer"
+title = "Handing a project to a named successor"
+view = "developer"
 
 [[extra.read_in]]
 path = "en/for/"

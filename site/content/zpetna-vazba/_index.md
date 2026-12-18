@@ -14,7 +14,9 @@ lead = "Každá zpráva má důvod, který si můžeš ověřit. Nikdy tě nestr
 og_alt = "Zpětná vazba – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co ti plán v každém kroku řekne: že výzva přišla, že potvrzení platí, že je stav neznámý, nebo proč něco odmítl."
 og_image = "social/cs/page-feedback.jpg"
 path = "zpetna-vazba/"
+readers = ["everyone"]
 title_tag = "Zpětná vazba · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

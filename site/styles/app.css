@@ -139,6 +139,9 @@ main code {
 .gf-band { padding-block: clamp(3rem, 6vw, 6.5rem); }
 .gf-section-head { max-width: 54rem; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
 .gf-heading { max-width: 41rem; font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); letter-spacing: -.035em; font-weight: 720; text-wrap: balance; }
+/* A heading or a list item that is one link is a target of its own, not a word in a sentence: it
+   fits a finger. */
+main :is(h2, h3, dt, legend, .gf-link-item) > a:only-child { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; }
 /* A heading that leads to its page reads as a heading; hover and keyboard focus show the link. */
 .gf-heading-link { color: inherit; text-decoration: none; border-radius: .25rem; }
 .gf-heading-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }

@@ -25,8 +25,10 @@ og_alt = "Activity is recorded but confirms nothing – A Grand Finale card pict
 og_image = "social/en/activity-activity-ignored.jpg"
 path = "en/activity/activity-ignored/"
 position = [4, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Activity is recorded but confirms nothing · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

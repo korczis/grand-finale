@@ -24,8 +24,10 @@ og_alt = "Vysvětlené odmítnutí: proč se důkaz nepočítá – Karta Grand 
 og_image = "social/cs/feedback-refusal-explained.jpg"
 path = "zpetna-vazba/vysvetlene-odmitnuti/"
 position = [9, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Vysvětlené odmítnutí: proč se důkaz nepočítá · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

@@ -12,8 +12,10 @@ lang = "cs"
 og_alt = "Akademie – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Krátké lekce o plánu kontinuity, důkazech, nejistotě, důvěryhodných osobách, předání a bezpečné simulaci. Otázky a…"
 og_image = "social/cs/page-academy.jpg"
 path = "akademie/"
+readers = ["everyone"]
 title_tag = "Akademie · Grand Finale"
 total_minutes = 30
+view = "story"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -24,8 +24,10 @@ og_alt = "Plan paused: a safe stop with a stated reason – A Grand Finale card 
 og_image = "social/en/feedback-plan-paused.jpg"
 path = "en/feedback/plan-paused/"
 position = [10, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Plan paused: a safe stop with a stated reason · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

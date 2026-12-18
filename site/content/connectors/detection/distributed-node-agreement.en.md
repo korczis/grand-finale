@@ -21,6 +21,7 @@ lead = "Several independent coordinators must confirm the same step before the p
 og_alt = "Independent node agreement: one failed server decides nothing – A Grand Finale card picturing the made-up people the page is for: Simulated. Several independent coordinators must confirm the same…"
 og_image = "social/en/connector-distributed-node-observation.jpg"
 path = "en/connectors/detection/distributed-node-agreement/"
+readers = ["self-hosters", "conflict-zones", "whistleblowers"]
 role = "agreement"
 role_label = "node agreement"
 role_text = "Several independent nodes must reach the same conclusion. Machines agreeing is not people attesting."
@@ -29,6 +30,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "Independent node agreement: one failed server decides nothing"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."

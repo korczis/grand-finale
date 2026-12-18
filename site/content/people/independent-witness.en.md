@@ -25,9 +25,11 @@ og_image = "social/en/people-independent-witness.jpg"
 path = "en/people/independent-witness/"
 portrait = "gen/person-independent-witness.svg"
 position = [5, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Independent witness: attests, but receives nothing · Grand Finale"
 trace = []
+view = "reference"
 
 [[extra.cases]]
 end = "effected"
@@ -256,7 +258,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]

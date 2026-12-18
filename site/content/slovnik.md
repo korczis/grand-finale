@@ -13,7 +13,9 @@ lang = "cs"
 og_alt = "Slovník pojmů – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách…"
 og_image = "social/cs/page-glossary.jpg"
 path = "slovnik/"
+readers = ["everyone"]
 title_tag = "Slovník pojmů · Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -194,6 +196,10 @@ path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.groups.terms.uses]]
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
@@ -252,6 +258,10 @@ title = "Pro koho"
 [[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.groups.terms.uses]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"
@@ -510,6 +520,10 @@ path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.groups.terms.uses]]
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
@@ -662,6 +676,10 @@ path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.groups.terms.uses]]
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
@@ -712,6 +730,10 @@ title = "Pro koho"
 [[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.groups.terms.uses]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"
@@ -790,6 +812,10 @@ other = "window"
 [[extra.groups.terms.uses]]
 path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.groups.terms.uses]]
 path = "pro-koho/novinari/"
@@ -954,6 +980,10 @@ definition = "Předem autorizovaný krok plánu (zpráva, předání, zveřejně
 id = "action"
 name = "akce, účinek"
 other = "action, effect"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.groups.terms.uses]]
 path = "pro-koho/spravci-a-zakladatele/"
@@ -1466,6 +1496,10 @@ path = "funkce/samohostovani/"
 title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.groups.terms.uses]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.groups.terms.uses]]
 path = "architektura/rust-rhai-wasm/"
 title = "Rust, Rhai a WASM: kde co běží a proč"
 
@@ -1547,7 +1581,7 @@ path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 +++

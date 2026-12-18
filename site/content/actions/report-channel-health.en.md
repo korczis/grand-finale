@@ -24,8 +24,10 @@ og_alt = "Report channel health: no proof of health, no silence – A Grand Fina
 og_image = "social/en/actions-report-channel-health.jpg"
 path = "en/actions/report-channel-health/"
 position = [10, 10]
+readers = ["everyone"]
 steps = ["The operator watches whether the channel delivers and whether delivery was complete.", "For each period they write a record: channel, from when to when, healthy or not, complete or not.", "The record must arrive before the end of the window it covers."]
 title_tag = "Report channel health: no proof of health, no silence"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

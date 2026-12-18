@@ -22,6 +22,7 @@ lead = "The plan publishes a short post you prepared on the network where people
 og_alt = "A prepared social media post, published by your plan – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan publishes a short post you prepared on the network where…"
 og_image = "social/en/connector-social-post.jpg"
 path = "en/connectors/release/social-media-post/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A prepared social media post, published by your plan"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

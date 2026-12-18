@@ -21,6 +21,7 @@ lead = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím k�
 og_alt = "Potvrzení přes Slack nebo Discord – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená…"
 og_image = "social/cs/connector-team-chat-check-in.jpg"
 path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+readers = ["self-hosters", "family-friends"]
 role = "transport"
 role_label = "přenos"
 role_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení přes Slack nebo Discord · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -251,7 +253,7 @@ title = "Odpovědět na výzvu"
 [extra.text]
 configure = ["Požádej správce o povolení bota plánu.", "Spáruj svůj účet s plánem kódem z nastavení.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej kanál, který ti zůstane i po odchodu z prostoru, třeba e-mail."]
 demo = "Tento kanál zatím simulace nepokrývá. Že běžná aktivita cyklus nepotvrdí, ukazuje simulace automatické aktivity na commitech, plánovaných příspěvcích a skeneru odkazů."
-failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
+failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Co v týmovém prostoru napíšeš až po zavření okna, se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
 inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje odpověď botovi s tímto kódem"]
 interacts = "Hodí se jako jeden z více kanálů. Týmová oznámení a eskalace ve stejném prostoru jsou samostatné konektory na straně předání a s potvrzením nesouvisí."
 name = "Potvrzení přes Slack nebo Discord"

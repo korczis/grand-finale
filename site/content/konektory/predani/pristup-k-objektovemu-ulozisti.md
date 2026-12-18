@@ -22,6 +22,7 @@ lead = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úlo
 og_alt = "Časově omezené odkazy k souborům v úložišti typu S3 – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v…"
 og_image = "social/cs/connector-object-storage-delivery.jpg"
 path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+readers = ["journalists", "digital-legacy", "researchers"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "controlled-access"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Časově omezené odkazy k souborům v úložišti typu S3"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

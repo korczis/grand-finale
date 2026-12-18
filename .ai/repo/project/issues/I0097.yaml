@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:52:23Z
+started_at: 2026-12-18T15:52:13Z
+started_event: sha256:436f12ad63e78e501a20061c9f7fa33844b75fce290cbf09ebfa6572392c0766
+verified_at: 2026-12-18T15:52:17Z
+verified_event: sha256:f19ec654fa2c1901231ad9c3be198f14eee127ed998cdae2001ff2391a43cfa3
+completed_at: 2026-12-18T15:52:23Z
+completed_event: sha256:fbc0629b3c38100a016eef85f026f7ebe3ce4feaa4c1007f09c5d57c5a5a2a6d
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: own-keys.spec.mjs:40 a handover signed with the browser's own keys is the same on the command line (cs) (and 1 more); own-keys.spec.mjs:77 a signed confirmation, a friend in contact and a signed stand-down each stop the handover; own-keys.spec.mjs:99 a forged signature is refused and does not count; own-keys.spec.mjs:145 a browser without Ed25519 and a failure are said, and the next try can succeed. ci run 50322062583: tests::a_key_the_engine_never_holds_signs_what_it_verifies, a_statement_to_sign_is_the_statement_that_is_verified"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:52:21Z

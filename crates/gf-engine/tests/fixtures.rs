@@ -4,7 +4,8 @@
 //! classes existed; `cargo xtask gen` cannot rewrite them, so a change that moves a trace fails
 //! here even when the generated pages are regenerated with it.
 
-use gf_engine::sim::{parse_scenario, run};
+use gf_engine::sim::{ending, parse_scenario, run, run_until};
+use gf_model::time::parse_instant;
 use gf_model::validate::{parse_and_validate, AuthState};
 use gf_model::*;
 use std::path::PathBuf;
@@ -44,7 +45,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "early-stand-down",
         "awaiting",
-        "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077",
+        "sha256:8376250d3b8576273c605cf79e58bdf95894168c3ac06787540b6477520d25df",
     ),
     (
         "evening-walk-missed",
@@ -94,12 +95,17 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "no-agreement",
         "paused",
-        "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba",
+        "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127",
     ),
     (
         "partition-recovery",
         "effected",
         "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7",
+    ),
+    (
+        "ride-without-a-return",
+        "effected",
+        "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2",
     ),
     (
         "silent-release",
@@ -247,4 +253,45 @@ fn every_existing_effect_stays_class_c() {
         serde_json::to_string(&EffectClass::ALL).unwrap(),
         r#"["safety_notice","location_disclosure","sensitive_release","public_disclosure"]"#
     );
+}
+
+/// A reader is told how a run ended, and a plan that waits for its next cycle has closed one.
+#[test]
+fn a_closed_cycle_names_the_ending_and_an_open_one_is_still_waiting() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures");
+    let read = |rel: String| std::fs::read_to_string(root.join(rel)).unwrap();
+    let play = |scenario: &str| {
+        let s = parse_scenario(&read(format!("scenarios/{scenario}.scenario.json"))).unwrap();
+        let p: Plan = serde_json::from_str(&read(format!("plans/{}.plan.json", s.plan))).unwrap();
+        let r = run(&p, &s);
+        (p, r)
+    };
+    for (scenario, state, ended) in [
+        ("trusted-person-reaches", "awaiting", "confirmed"),
+        ("timely-confirmation", "awaiting", "confirmed"),
+        ("late-confirmation", "awaiting", "cancelled"),
+        ("cancel-during-hold", "awaiting", "cancelled"),
+        ("channel-outage", "paused", "paused"),
+        ("silent-release", "effected", "effected"),
+        ("evening-walk-missed", "effected", "notified"),
+    ] {
+        let (_, r) = play(scenario);
+        assert_eq!(r.trace.status.state, state, "{scenario}");
+        assert_eq!(r.ending, ended, "{scenario}");
+    }
+    let (plan, r) = play("trusted-person-reaches");
+    let first = parse_instant(&r.trace.cycles[0].opened_at).unwrap();
+    let early = parse_scenario(&read(
+        "scenarios/trusted-person-reaches.scenario.json".into(),
+    ))
+    .unwrap();
+    let before = run_until(&plan, &early, first - 3600);
+    assert_eq!(before.trace.status.state, "awaiting");
+    assert_eq!(before.ending, "scheduled", "no challenge has come yet");
+    assert_eq!(run_until(&plan, &early, first + 3600).ending, "awaiting");
+    let mut trace = r.trace;
+    trace.cycles.last_mut().unwrap().result = "missed".into();
+    assert_eq!(ending(&plan, &trace), "missed");
+    trace.cycles.last_mut().unwrap().closed_at = None;
+    assert_eq!(ending(&plan, &trace), "awaiting");
 }

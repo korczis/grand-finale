@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the merged commit, the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:53:52Z
+started_at: 2026-12-18T15:53:46Z
+started_event: sha256:263b7b24ef2c47a146b93c23c41f9fd8cc6b793f946290f311f1d5b2a2ed2597
+verified_at: 2026-12-18T15:53:48Z
+verified_event: sha256:8992cfa389edb279fbb9950bbe266f71287f588373dfb34ad5ede27781ba368c
+completed_at: 2026-12-18T15:53:52Z
+completed_event: sha256:783395a8a2c32acb4edcc74bddf268635c3f982fae25e62b0bcc6bf56ff52866
+evidence:
+  - covers: "the merged commit, the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "site job: page-inventory: 257 entities, 514 pages; 0 refusal(s)"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:53:51Z

@@ -21,6 +21,7 @@ lead = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může pod
 og_alt = "Nouzový kontakt: rodina potvrdí, co se s tebou děje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může…"
 og_image = "social/cs/connector-emergency-contact.jpg"
 path = "konektory/detekce/nouzovy-kontakt/"
+readers = ["family-friends", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
 role = "attestation"
 role_label = "svědectví člověka"
 role_text = "Člověk, kterému věříš, podepíše, co ví: že tě zastihl, nebo že ne. Je to svědectví, ne rozhodnutí."
@@ -29,6 +30,7 @@ sensitivity_label = "vysoká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+view = "reference"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."

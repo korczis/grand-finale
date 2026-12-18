@@ -38,7 +38,7 @@ graph = "gen/plan.svg"
 graph_alt = "Jak to funguje: Ověření důkazů"
 graph_focus = "yes"
 graph_src = "gen/graph/feature-evidence-verification.cs.json"
-graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
+graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "evidence-verification"
 kind = "feature"
 lang = "cs"
@@ -46,9 +46,11 @@ limits = "Hlídání zdraví skutečných [kanálů](/grand-finale/slovnik/#chan
 og_alt = "Ověření důkazů – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu…"
 og_image = "social/cs/feature-evidence-verification.jpg"
 path = "funkce/overeni-dukazu/"
+readers = ["journalists", "whistleblowers", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Ověření důkazů · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -130,7 +132,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "simulace/ozve-se-ti-blizky-clovek/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Ozve se ti člověk, kterému věříš"
 
 [extra.cases.use_case]
@@ -139,6 +141,65 @@ id = "trusted-person-reaches"
 path = "scenare/ozve-se-ti-blizky-clovek/"
 sim = "simulace/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Vybraní lidé dostanou upozornění (simulace)"
+graph = "gen/graph/run-ride-without-a-return.cs.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.cs.json"
+start = 3
+title = "Po jízdě na motorce se neozval"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "Upozornění odešlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+3h12m"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[[extra.cases.hits]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+3h"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "simulace/po-jizde-se-neozval/"
+state = "effected"
+state_label = "Upozorněno"
+title = "Po jízdě na motorce se neozval"
+
+[extra.cases.use_case]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.cases]]
 end = "effected"
@@ -202,56 +263,6 @@ id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
-
-[[extra.cases]]
-end = "confirmed"
-end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/run-friend-confirms-contact.cs.json"
-id = "friend-confirms-contact"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
-released = []
-src = "gen/cases/friend-confirms-contact.cs.json"
-start = 3
-title = "Přítel tě zastihne"
-
-[extra.cases.decided]
-at = "2027-01-12T09:00:00Z"
-cycle = 0
-detail = "friend.ana attests deliberate contact with the principal"
-edge = "step-7:friends.2"
-engine_rule = "attestation.contact"
-gate = "stopped"
-gate_label = "Ne, cyklus skončil bez předání"
-intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
-kind = "accepted"
-kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a (Ana)"
-n = 7
-node = "step-7"
-node_kind = "attestation"
-node_name = "Přijato"
-offset = "+8d"
-said = "Přítel potvrzuje: zastihl/a"
-then = "Přítel potvrdil kontakt, cyklus uzavřen"
-waiting = "Čeká na další cyklus nebo důkaz"
-
-[[extra.cases.hits]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-n = 3
-offset = "+7d"
-
-[extra.cases.story]
-path = "simulace/potvrzeni-pritelem/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Potvrzení přítelem uzavře cyklus"
-
-[extra.cases.use_case]
-description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
-id = "friend-confirmation"
-path = "scenare/potvrzeni-pritelem/"
-sim = "simulace/potvrzeni-pritelem/"
-title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.crumbs]]
 label = "Domů"

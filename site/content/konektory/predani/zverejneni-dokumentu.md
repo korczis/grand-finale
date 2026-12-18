@@ -22,6 +22,7 @@ lead = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou js
 og_alt = "Zveřejnění připraveného prohlášení nebo dokumentu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi…"
 og_image = "social/cs/connector-public-document.jpg"
 path = "konektory/predani/zverejneni-dokumentu/"
+readers = ["journalists", "whistleblowers"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Zveřejnění připraveného prohlášení nebo dokumentu · Grand Finale"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

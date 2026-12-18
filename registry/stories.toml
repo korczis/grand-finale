@@ -35,6 +35,24 @@ cs.limit = "Plán neví, proč Klára mlčí, a nic o tom netvrdí. Nevolá zác
 en.limit = "The plan does not know why Klára is silent and claims nothing about it. It calls no rescue service and does not know where she is. If nobody reaches her, the plan stops and the next step is up to people, not to a program."
 
 [[story]]
+use_case = "ride-without-a-return"
+name = "Jonas"
+cs.sentence = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+en.sentence = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+cs.perex = "Jonas vyjel na motorce a do 3 hodin měl odpovědět, že je zpátky. Neodpověděl. Plán nehádá proč. Ověří, že cesta k němu fungovala, počká na shodu serverů a v simulaci připraví upozornění pro partnerku a kamaráda."
+en.perex = "Jonas went for a motorcycle ride and did not answer within 3 hours that he was back. The plan does not guess why. It checks that the way to him worked, waits for the nodes to agree and prepares a simulated notice for his partner and a friend."
+cs.paragraph = "Výzva odešla v sobotu v deset dopoledne a Jonas na ni do 3 hodin neodpověděl. Cesta k němu přitom celou dobu fungovala, takže nešlo o výpadek. Plán z toho nevyvodil, že se něco stalo. Zeptal se tří serverů, jestli viděly totéž, a dva z nich to brzy podepsaly. Teprve pak zapsal upozornění pro partnerku a kamaráda: kontakt se ztratil a příčina není známá. Všechno proběhlo jen v simulaci a nikomu nic nepřišlo."
+en.paragraph = "The challenge went out on Saturday at 10:00 and Jonas did not answer it within 3 hours. The way to him worked the whole time, so this was not an outage. The plan did not conclude that something had happened. It asked its three nodes whether they had seen the same, and two of them soon signed that they had. Only then did it record a notice for his partner and a friend: contact was lost and the cause is unknown. All of this was only simulated, and nobody received anything."
+cs.stakes = "Jonas, vymyšlená postava, jezdí v sobotu sám na motorce. Za jízdy nechce sahat na telefon a nechce ani psát z každé zastávky. Doma ale nikdo nechce zjistit až večer, že se nevrátil. Domluvili se proto předem. Když se po obědě neozve, mají se to dozvědět dva lidé, kterým věří."
+en.stakes = "Jonas, a made-up character, rides his motorcycle alone on Saturdays. He does not want to touch his phone while riding, nor write from every stop. But nobody at home wants to find out in the evening that he never came back. So they agreed in advance. If he has not been heard from after lunch, two people he trusts should learn about it."
+cs.setup = "Výzva odejde každou sobotu v deset dopoledne jako SMS a Jonas má 3 hodiny na odpověď. Stačí opsat kód, až zastaví. Mlčení se počítá, jen když cesta k němu celou dobu fungovala. Pak se musí shodnout dva ze tří serverů. Upozornění smí říct jediné: kontakt se ztratil a příčina není známá."
+en.setup = "The challenge goes out every Saturday at 10:00 as a text message and Jonas has 3 hours to answer. Copying the code once he has stopped is enough. Silence counts only when the way to him worked the whole time. Then two of three nodes have to agree. The notice may say one thing only: contact was lost and the cause is unknown."
+cs.course = "Okno skončilo bez odpovědi. Dva servery podepsaly, že viděly stejné důkazy, třetí se neozval. Shoda tím platila a plán zapsal simulované upozornění pro partnerku a kamaráda. Kdyby Jonas odpověděl ještě během té domluvy, plán by upozornění zrušil. Kdyby cestou poslal podepsané SOS, nečekalo by se na konec okna."
+en.course = "The window ended without an answer. Two nodes signed that they had seen the same evidence, the third stayed silent. That was enough to agree, and the plan recorded a simulated notice for his partner and a friend. Had Jonas answered while they were still agreeing, the plan would have cancelled the notice. Had he sent a signed SOS on the way, nobody would have waited for the window to end."
+cs.limit = "Plán neví, co se stalo, a nic o tom netvrdí. Nevolá záchranku a nepozná nehodu. Otevřená stránka v prohlížeči nikoho nehlídá. Na cestu potřebuje Jonas i vlastní domluvu pro případ nouze."
+en.limit = "The plan does not know what happened and claims nothing about it. It calls no rescue service and cannot recognise an accident. An open page in a browser watches over nobody. For the road Jonas also needs an arrangement of his own for an emergency."
+
+[[story]]
 use_case = "archive-handover"
 name = "Jana"
 cs.sentence = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

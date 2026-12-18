@@ -22,6 +22,7 @@ lead = "Your successor reaches your servers with their own key: the plan adds th
 og_alt = "SSH access to your servers without sharing your key – A Grand Finale card picturing the made-up people the page is for: Proposed. Your successor reaches your servers with their own key: the plan adds…"
 og_image = "social/en/connector-ssh-key-handover.jpg"
 path = "en/connectors/release/ssh-key-handover/"
+readers = ["self-hosters"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "SSH access to your servers without sharing your key"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

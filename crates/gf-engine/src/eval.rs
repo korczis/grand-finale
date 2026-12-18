@@ -20,7 +20,8 @@
 //! - An action of class C or D needs (runtime invariant R1) a path through window→elapsed and
 //!   quorum→met with no unknown or sos edge, then `threshold` matching coordinator acknowledgments bound to the plan digest,
 //!   cycle, action, round, evidence position and deadline, then a hold. A signed stand-down
-//!   (cancel) received at or before the end of the hold wins; one received after is recorded late.
+//!   (cancel) received at or before the end of the hold wins; one received after is recorded late,
+//!   and one for a cycle that is not open is recorded as stopping nothing.
 
 use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
 use gf_model::canonical::{hex, sha256_tagged, to_canonical};
@@ -1687,6 +1688,7 @@ impl<'p> Ev<'p> {
         let hold = parse_span(hold).expect("validated");
         let mut agreed_at = None;
         let mut why_failed = String::new();
+        let mut ended = t;
         for r in 0..coord.rounds {
             let open = t + ack * r as i64;
             let deadline = open + ack;
@@ -1822,27 +1824,21 @@ impl<'p> Ev<'p> {
             if agreed_at.is_some() {
                 break;
             }
-            if let Some(d) = disputed {
-                why_failed = d;
-            } else if deadline > self.now {
+            let count = format!("{}/{} acknowledgments", proceed.len(), coord.threshold);
+            // A round without agreement ends at its deadline, a disputed one too: until then a
+            // stand-down still counts, and the next round has not opened (I0210).
+            if deadline > self.now {
+                let why = disputed.unwrap_or(count);
                 return End::Pending {
                     node: node.into(),
                     deadline,
-                    why: format!(
-                        "coordination round {r}: {}/{} acknowledgments",
-                        proceed.len(),
-                        coord.threshold
-                    ),
+                    why: format!("coordination round {r}: {why}"),
                 };
-            } else {
-                why_failed = format!(
-                    "{}/{} acknowledgments by the deadline",
-                    proceed.len(),
-                    coord.threshold
-                );
             }
+            why_failed = disputed.unwrap_or(format!("{count} by the deadline"));
+            ended = deadline;
             self.ev(
-                deadline.min(self.now),
+                deadline,
                 Some(k),
                 Some(node),
                 "outcome",
@@ -1856,10 +1852,10 @@ impl<'p> Ev<'p> {
                 node: node.into(),
                 kind: "action".into(),
                 outcome: "paused".into(),
-                at: format_instant(t),
+                at: format_instant(ended),
             });
             self.ev(
-                t,
+                ended,
                 Some(k),
                 Some(node),
                 "status",
@@ -2274,6 +2270,7 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
             k += 1;
         }
     })();
+    ev.note_unopened_stand_downs(&cycles);
     let mut order: Vec<(usize, Event)> = ev.events.into_iter().enumerate().collect();
     order.sort_by(|a, b| a.1.at.cmp(&b.1.at).then(a.0.cmp(&b.0)));
     let events: Vec<Event> = order.into_iter().map(|(_, e)| e).collect();
@@ -2296,6 +2293,56 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
 }
 
 impl<'p> Ev<'p> {
+    /// A valid stand-down for a cycle that is not open stops nothing, because no cycle reads it.
+    /// The trace says so at the time it came, or its sender could believe that it worked. One that
+    /// the trace already names (accepted, refused, after the effect) is not named again, and a
+    /// paused cycle is neither open nor closed: it waits for a person. Like everything said on
+    /// receipt it stands before what was decided in the same second, so a trace read later only
+    /// grows.
+    fn note_unopened_stand_downs(&mut self, cycles: &[CycleSummary]) {
+        let named: BTreeSet<u64> = self.events.iter().filter_map(|e| e.evidence).collect();
+        let unread: Vec<(Instant, u64, String)> = self
+            .log
+            .iter()
+            .filter(|e| !named.contains(&e.seq))
+            .filter_map(|e| {
+                let Evidence::Cancel { cycle, .. } = e.ev else {
+                    return None;
+                };
+                self.cancel_valid(*cycle, e.ev)?.ok()?;
+                let when = |t: &str| parse_instant(t).expect("the trace's own time");
+                let summary = cycles.iter().find(|c| c.cycle == *cycle);
+                let why = match summary {
+                    Some(c) if e.at >= when(&c.opened_at) => {
+                        let closed = when(c.closed_at.as_deref()?);
+                        (e.at >= closed).then_some("is closed already")?
+                    }
+                    _ => "is not open yet",
+                };
+                Some((
+                    e.at,
+                    e.seq,
+                    format!(
+                        "the principal's signed stand-down for cycle {cycle}, which {why}: it stops nothing"
+                    ),
+                ))
+            })
+            .collect();
+        let decided = std::mem::take(&mut self.events);
+        for (at, seq, detail) in unread {
+            self.ev(
+                at,
+                None,
+                None,
+                "ignored",
+                "cancel.cycle_not_open",
+                detail,
+                Some(seq),
+            );
+        }
+        self.events.extend(decided);
+    }
+
     /// The first schedule slot after `open` that is not before `closed`.
     fn next_open(&self, open: Instant, closed: Instant) -> Instant {
         let mut j = (open - self.first) / self.every + 1;

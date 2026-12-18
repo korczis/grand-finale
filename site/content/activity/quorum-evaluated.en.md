@@ -25,8 +25,10 @@ og_alt = "The friends' quorum is evaluated: met, unmet, or in conflict – A Gra
 og_image = "social/en/activity-quorum-evaluated.jpg"
 path = "en/activity/quorum-evaluated/"
 position = [8, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "The friends' quorum is evaluated: met, unmet, or in conflict"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

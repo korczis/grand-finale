@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Who can see it · Release connectors – A Grand Finale card picturing the made-up people the page is for: Who can see what a release produces: only the named recipients, a restricted circle, or anyone…"
 og_image = "social/en/facet-release-visibility.jpg"
 path = "en/connectors/release/visibility/"
+readers = ["everyone"]
 title_tag = "Who can see it · Release connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

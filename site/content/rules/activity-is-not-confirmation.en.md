@@ -9,6 +9,7 @@ weight = 2
 alt = "pravidla/aktivita-neni-potvrzeni/"
 alt_lang = "cs"
 engine_rules = ["evidence.ignored.activity_is_not_confirmation", "evidence.rejected.automated_link_fetch"]
+examples_data = "sim/rule/activity-is-not-confirmation.json"
 graph_alt = "How it decides: Neither activity nor a link fetch is a confirmation"
 graph_focus = ""
 graph_src = "gen/graph/rule-activity-is-not-confirmation.en.json"
@@ -19,9 +20,12 @@ lang = "en"
 og_alt = "Neither activity nor a link fetch is a confirmation – A Grand Finale card picturing the made-up people the page is for: A commit, a scheduled post, a hashtag, a transaction or a mail scanner never…"
 og_image = "social/en/rule-activity-is-not-confirmation.jpg"
 path = "en/rules/activity-is-not-confirmation/"
+proposed = false
+readers = ["journalists", "researchers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Neither activity nor a link fetch is a confirmation"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -142,6 +146,106 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[extra.enforced.function]
+line = 721
+name = "run_cycle"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
+
+[extra.enforced.test]
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed", "confirmed"]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+label = "Deliberate confirmation accepted"
+n = 0
+scenario = "timely-confirmation"
+step = 3
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+cycle = 0
+detail = "deliberate response on ch.git answers this cycle's challenge"
+kind = "accepted"
+offset = "+2d"
+rule = "evidence.accepted.deliberate_confirmation"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +2d · the principal's reply (channel: ch.git)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 1 · +1d · the principal's reply (channel: ch.sms)"
+
+[extra.examples.use_case]
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
+id = "regular-check-in"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "Activity recorded, confirms nothing"
+n = 1
+scenario = "automated-activity"
+step = 4
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+cycle = 0
+detail = "activity (git_commit) does not answer a challenge"
+kind = "ignored"
+offset = "+1d"
+rule = "evidence.ignored.activity_is_not_confirmation"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +1d · routine activity (source: git_commit)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +2d · routine activity (source: scheduled_social_post)"
+
+[[extra.examples.events]]
+n = 5
+text = "cycle 0 · +3h · a bot fetched the challenge link (channel: ch.email)"
+
+[[extra.examples.events]]
+n = 6
+text = "cycle 0 · +4d · routine activity (source: chain_transaction)"
+
+[extra.examples.use_case]
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
+id = "activity-not-proof"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
 [[extra.features]]
 description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
@@ -247,4 +351,48 @@ id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
 title = "Activity is not confirmation"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+kind_violation = "The host refused what the policy proposed"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "Cycle, and time from its start"
 +++

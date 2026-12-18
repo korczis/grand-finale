@@ -57,6 +57,36 @@ test('a connector is simulated only when an example runs what is its own', () =>
   for (const id of ['private-document-handover', 'photo-video-delivery', 'infrastructure-runbook']) expect(status[id], id).toBe('simulated');
 });
 
+// I0174: what every connector page answers. A run is shown only where the connector's own part ran;
+// elsewhere the walk is labelled as an explanation, and nothing on the page looks like a form to use.
+test('every connector page answers the same questions and shows a run only where one exists', () => {
+  const both = ['what', 'who', 'valid', 'story', 'path', 'threats', 'prepare', 'timing', 'failure', 'retention', 'demo', 'faq', 'status', 'io', 'use-cases', 'related', 'audiences'];
+  const asks = { detection: new Set(), release: new Set() };
+  for (const c of all) for (const url of Object.values(c.url)) {
+    const main = siteText(`${url.slice(BASE.length)}index.html`).split(/<main\b/)[1].split('</main>')[0];
+    const text = (id) => main.split(new RegExp(`<h2 id="${id}"[^>]*>`))[1]?.split('</h2>')[0].trim();
+    for (const id of [...both, ...(c.family === 'release' ? ['summary', 'payload'] : [])]) expect(text(id), `${url} #${id}`).toBeTruthy();
+    if (c.family === 'detection') expect(text('payload'), url).toBeUndefined();
+    asks[c.family].add(text('valid'));
+    const walks = [...main.matchAll(/data-walk="[^"]+" data-coverage="(\w+)"/g)].map((m) => m[1]);
+    if (c.status === 'simulated') expect(walks, url).toContain('direct');
+    else {
+      expect([...new Set(walks)], url).toEqual(['intended']);
+      // A reader sees it in words, above the title of the run and again below it.
+      const cards = main.split('data-coverage="intended"').slice(1);
+      const [label, hint] = url.startsWith(`${BASE}en/`) ? ['Not built yet; the run shows the decision', 'Do not look for it in the simulation.'] : ['Ještě není postavené, běh ukazuje rozhodnutí', 'V simulaci ho nehledej.'];
+      for (const card of cards) {
+        expect(card.split('<h3')[0], `${url}: label`).toContain(label);
+        expect(card.split('</li>')[0], `${url}: hint`).toContain(hint);
+      }
+    }
+    expect(main, `${url}: a form`).not.toMatch(/<(form|input|textarea|select)\b/);
+  }
+  // One question per family and language, and never the same one.
+  expect([...asks.detection, ...asks.release]).toHaveLength(4);
+  expect(new Set([...asks.detection, ...asks.release]).size).toBe(4);
+});
+
 test('no built page carries a credential-shaped string', () => {
   test.skip(LIVE, 'scans the local build');
   const bad = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\bghp_[A-Za-z0-9]{20,}|\bAKIA[0-9A-Z]{16}\b|\bxox[bp]-[0-9A-Za-z-]{10,}/;

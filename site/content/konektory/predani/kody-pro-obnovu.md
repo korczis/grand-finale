@@ -22,6 +22,7 @@ lead = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, za�
 og_alt = "Kódy pro obnovu a záložní klíče pro blízké – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované…"
 og_image = "social/cs/connector-recovery-codes.jpg"
 path = "konektory/predani/kody-pro-obnovu/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "private-delivery"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Kódy pro obnovu a záložní klíče pro blízké · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

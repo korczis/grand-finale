@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Sensitivity · Release connectors – A Grand Finale card picturing the made-up people the page is for: How much harm it would do if the signal or content reached the wrong hands. The higher it is, the…"
 og_image = "social/en/facet-release-sensitivity.jpg"
 path = "en/connectors/release/sensitivity/"
+readers = ["everyone"]
 title_tag = "Sensitivity · Release connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

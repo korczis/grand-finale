@@ -25,8 +25,10 @@ og_alt = "Simulate a plan: a whole cycle as a dry run, step by step – A Grand 
 og_image = "social/en/actions-simulate-plan.jpg"
 path = "en/actions/simulate-a-plan/"
 position = [9, 10]
+readers = ["everyone"]
 steps = ["Pick a plan and a scenario, or put a scenario together yourself.", "Move time forward and watch what the plan sees and decides at each step.", "For each step, read the rule the plan decided by."]
 title_tag = "Simulate a plan: a whole cycle as a dry run, step by step"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"
@@ -72,7 +74,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]

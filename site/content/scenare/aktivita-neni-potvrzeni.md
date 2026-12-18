@@ -3,7 +3,7 @@
 description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
 template = "gf/use_case.html"
 title = "Aktivita není potvrzení"
-weight = 10
+weight = 11
 
 [extra]
 actors = ["Autor plánu", "Automaty a skenery"]
@@ -20,12 +20,14 @@ og_alt = "Aktivita není potvrzení – Karta Grand Finale s obrázkem vymyšlen
 og_image = "social/cs/use-case-activity-not-proof.jpg"
 outcome = "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez [shody přátel](/grand-finale/slovnik/#quorum) se [plán](/grand-finale/slovnik/#plan) pozastaví."
 path = "scenare/aktivita-neni-potvrzeni/"
+readers = ["journalists", "researchers"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/aktivita-neni-potvrzeni/"
 situation = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
 table = [["Běžný průběh", "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví.", "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Podepsaná odpověď nesená commitem", "Platná, pokud je vázaná na výzvu", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 title_tag = "Aktivita není potvrzení · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

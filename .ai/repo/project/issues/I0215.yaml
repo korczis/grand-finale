@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "a green production check on the main branch that contains the change"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:55:48Z
+started_at: 2026-12-18T15:55:39Z
+started_event: sha256:4434df1ab3ab6388f49411db8bc7bf3912aa56c901290c5754b54083dcf07b5e
+verified_at: 2026-12-18T15:55:42Z
+verified_event: sha256:b68a654c93d5f985ae6dc1496fc5caecafc7e69e5852270b5f63a8f8ecf26324
+completed_at: 2026-12-18T15:55:48Z
+completed_event: sha256:def0eb745446a076e5ad4632613cc25f0a01425db8ef14cbd9423420d2d58392
+evidence:
+  - covers: "a green production check on the main branch that contains the change"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: home-navigable.spec.mjs:98 the live check reads a file once, and what it could not read ahead it asks for again; home-navigable.spec.mjs:56 a page is loaded again when the host refuses a file of it, also at an address with a #; home-navigable.spec.mjs:23 the live check asks again after a 5xx, and refuses one that stays and any 404; home-navigable.spec.mjs:81 a refusal the test planted itself is not asked about again, one over the network is; editor.spec.mjs:753 a step chosen before the way out appears is connected without an error"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:55:46Z

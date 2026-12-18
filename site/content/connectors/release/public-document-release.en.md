@@ -22,6 +22,7 @@ lead = "The plan publishes a statement, open letter or report you prepared and s
 og_alt = "Releasing a prepared statement or document to the public – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan publishes a statement, open letter or report you…"
 og_image = "social/en/connector-public-document.jpg"
 path = "en/connectors/release/public-document-release/"
+readers = ["journalists", "whistleblowers"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Releasing a prepared statement or document to the public"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

@@ -3,7 +3,7 @@
 description = "Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Předání projektu jmenovanému nástupci"
-weight = 13
+weight = 14
 
 [extra]
 alt = "en/simulate/project-handover-to-successor/"
@@ -17,8 +17,10 @@ lang = "cs"
 og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“…"
 og_image = "social/cs/simulation-maintainer-handover.jpg"
 path = "simulace/predani-projektu-nastupci/"
+readers = ["maintainers-founders"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
 title_tag = "Simulace: Předání projektu jmenovanému nástupci · Grand Finale"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -423,7 +425,7 @@ title = "Bezpečná cesta k účinku"
 [extra.next]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [extra.own]
@@ -438,7 +440,7 @@ offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+1
 [extra.prev]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.read_in]]

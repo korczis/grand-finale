@@ -22,6 +22,7 @@ lead = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane h
 og_alt = "Zvukový nebo video vzkaz pro blízké na později – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho…"
 og_image = "social/cs/connector-personal-recording.jpg"
 path = "konektory/predani/osobni-nahravka/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "vysoká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Zvukový nebo video vzkaz pro blízké na později · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

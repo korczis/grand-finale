@@ -22,6 +22,7 @@ lead = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový ko
 og_alt = "Upozornění nouzovému kontaktu, že se neozýváš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě…"
 og_image = "social/cs/connector-emergency-escalation.jpg"
 path = "konektory/predani/nouzova-eskalace/"
+readers = ["family-friends", "conflict-zones", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "vysoká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Upozornění nouzovému kontaktu, že se neozýváš · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -340,6 +342,10 @@ status = "proposed"
 status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
+
+[[extra.read_in]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.related]]
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."

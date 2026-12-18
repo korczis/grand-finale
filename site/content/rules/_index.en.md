@@ -13,7 +13,9 @@ more_title = "Where the rules end"
 og_alt = "Rules – A Grand Finale card picturing the made-up people the page is for: The rules the engine enforces in the simulation: what starts them, who may step in, by when, what follows, and which tests…"
 og_image = "social/en/page-rules.jpg"
 path = "en/rules/"
+readers = ["everyone"]
 title_tag = "Rules · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

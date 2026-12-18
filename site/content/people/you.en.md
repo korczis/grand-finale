@@ -25,9 +25,11 @@ og_image = "social/en/people-principal.jpg"
 path = "en/people/you/"
 portrait = "gen/person-principal.svg"
 position = [1, 7]
+readers = ["everyone"]
 steps = ["Write the plan: channels, deadlines, friends and a rule for every effect.", "Try it in the simulation, step by step.", "Answer challenges with your signature.", "Sign every change; a change without a valid signature pauses the plan and sets nothing off."]
 title_tag = "The plan's author (you): writes it and can stop any cycle"
 trace = []
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"
@@ -88,7 +90,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -211,7 +213,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]

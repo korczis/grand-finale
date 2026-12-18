@@ -9,19 +9,23 @@ weight = 7
 alt = "pravidla/shoda-uzlu/"
 alt_lang = "cs"
 engine_rules = ["coordination.agreed", "coordination.disagreement", "coordination.round_failed", "coordination.pause"]
+examples_data = "sim/rule/node-agreement.json"
 graph_alt = "How it decides: Node agreement on the same state"
 graph_focus = ""
 graph_src = "gen/graph/rule-node-agreement.en.json"
-graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-partition-recovery.en.json"]
+graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "node-agreement"
 kind = "rule"
 lang = "en"
 og_alt = "Node agreement on the same state – A Grand Finale card picturing the made-up people the page is for: Independent nodes acknowledge the same revision, cycle, action, round, evidence position and…"
 og_image = "social/en/rule-node-agreement.jpg"
 path = "en/rules/node-agreement/"
+proposed = false
+readers = ["motorcycle-riders", "conflict-zones", "self-hosters", "walking-home"]
 status = "simulated"
 status_label = "simulated"
 title_tag = "Node agreement on the same state · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -39,6 +43,18 @@ title = "What the people you trust can confirm"
 id = "0008"
 path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
+
+[[extra.applied]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.applied.steps]]
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+3h12m"
 
 [[extra.applied]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
@@ -129,7 +145,7 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "The plan's nodes agree; the hold runs"
-n = 20
+n = 21
 offset = "+24d1h"
 
 [[extra.applied]]
@@ -143,6 +159,13 @@ title = "An evening walk home: one notice and nothing more"
 label = "The plan's nodes agree; the hold runs"
 n = 7
 offset = "+1h32m"
+
+[[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.audiences]]
 description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
@@ -164,6 +187,65 @@ id = "walking-home"
 image = "gen/audience-lamplight.svg"
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The chosen people get a notice (simulated)"
+graph = "gen/graph/run-ride-without-a-return.en.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.en.json"
+start = 7
+title = "No answer after a motorcycle ride"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "The notice went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Effect"
+offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.cases.hits]]
+label = "The plan's nodes agree; the hold runs"
+n = 7
+offset = "+3h12m"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "en/simulate/no-answer-after-a-ride/"
+state = "effected"
+state_label = "People told"
+title = "No answer after a motorcycle ride"
+
+[extra.cases.use_case]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.cases]]
 end = "effected"
@@ -272,7 +354,7 @@ offset = "+10d1h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -282,79 +364,6 @@ path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
-[[extra.cases]]
-end = "effected"
-end_label = "The handover happens (simulated)"
-graph = "gen/graph/run-partition-recovery.en.json"
-id = "partition-recovery"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
-src = "gen/cases/partition-recovery.en.json"
-start = 14
-title = "The network splits and heals"
-
-[extra.cases.decided]
-at = "2027-01-16T10:00:00Z"
-cycle = 0
-detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "release.4:release.5"
-engine_rule = "effect.simulated_release"
-gate = "released"
-gate_label = "It went out (in the simulation only)"
-intervene = "Nobody: the effect ran and history is not rewritten"
-kind = "intent"
-kind_label = "effect intent"
-label = "Simulated effect (nothing is sent)"
-n = 20
-node = "release.5"
-node_kind = "action"
-node_name = "Effect"
-offset = "+12d1h"
-said = "Simulated effect (nothing is sent)"
-then = "The simulated effect ran; the plan has ended"
-waiting = "The simulated effect ran; the plan has ended"
-
-[extra.cases.decided.rule]
-path = "en/rules/safe-path-to-an-effect/"
-title = "A safe path to an effect"
-
-[[extra.cases.hits]]
-label = "A node sees a different state (server B)"
-n = 14
-offset = "+10d1h"
-
-[[extra.cases.hits]]
-label = "The round fails (server B)"
-n = 15
-offset = "+11d"
-
-[[extra.cases.hits]]
-label = "The plan's nodes agree; the hold runs"
-n = 19
-offset = "+11d1h"
-
-[[extra.cases.released]]
-at = "2027-01-16T10:00:00Z"
-effect_id = "fx-49137fa79de930ac"
-kind = "simulated_release"
-kind_label = "Content handed over (simulated)"
-offset = "+12d1h"
-reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
-recipient_labels = ["the editor", "the lawyer"]
-recipients = ["rcpt.editor", "rcpt.lawyer"]
-
-[extra.cases.story]
-path = "en/simulate/recovery-after-lost-connection/"
-state = "effected"
-state_label = "Handed over"
-title = "Recovery after a lost connection"
-
-[extra.cases.use_case]
-description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
-id = "recovery-after-outage"
-path = "en/use-cases/recovery-after-lost-connection/"
-sim = "en/simulate/recovery-after-lost-connection/"
-title = "Recovery after a lost connection"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -362,6 +371,110 @@ path = "en/"
 [[extra.crumbs]]
 label = "Rules"
 path = "en/rules/"
+
+[extra.enforced.function]
+line = 1638
+name = "action"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1638"
+
+[extra.enforced.test]
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.examples]]
+changes = []
+cycles = ["effected"]
+end = "effected"
+end_label = "The handover happens (simulated)"
+label = "The plan's nodes agree; the hold runs"
+n = 0
+scenario = "family-archive-handover"
+step = 15
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+cycle = 0
+detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
+kind = "outcome"
+offset = "+10d1h"
+rule = "coordination.agreed"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "The round fails"
+n = 1
+scenario = "no-agreement"
+step = 14
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+cycle = 0
+detail = "round 0 failed: 1/2 acknowledgments by the deadline"
+kind = "outcome"
+offset = "+11d"
+rule = "coordination.round_failed"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
+id = "no-node-agreement"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
 
 [[extra.features]]
 description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
@@ -475,12 +588,23 @@ path = "en/topics/server-agreement/"
 title = "Servers must agree"
 
 [[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
 path = "fixtures/scenarios/partition-recovery.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.tests]]
 path = "fixtures/scenarios/no-agreement.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
+
+[[extra.use_cases]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
@@ -523,4 +647,48 @@ id = "evening-walk"
 path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+kind_violation = "The host refused what the policy proposed"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "Cycle, and time from its start"
 +++

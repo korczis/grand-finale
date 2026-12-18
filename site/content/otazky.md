@@ -13,7 +13,9 @@ lang = "cs"
 og_alt = "Otázky – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
 og_image = "social/cs/page-faq.jpg"
 path = "otazky/"
+readers = ["everyone"]
 title_tag = "Otázky · Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Domů"

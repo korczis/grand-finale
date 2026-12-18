@@ -24,4 +24,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T15:54:37Z
+started_at: 2026-12-18T15:54:29Z
+started_event: sha256:a920288f4c02664b397b96c87a16d06d6935379f2a8765f545aea212be34dcaf
+verified_at: 2026-12-18T15:54:31Z
+verified_event: sha256:26a2281ce4cf2bfc7e3cde78bb3fbfdd3be9473f83adb81309ec40e6d12d6203
+completed_at: 2026-12-18T15:54:37Z
+completed_event: sha256:18eaff225cff22742d19c6beec5dda0a41cb641f3439e9c9635f011e86bdf9b5
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50322062645) on 72376465: editor.spec.mjs:419 connections change, a bypassed safeguard is refused, and undo brings the signed plan back. ci run 50322062583: site::tests::the_editor_has_words_for_every_code_and_field"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50322062645"
+    commit: 723764658e4983466e5c16a0654f8feda96e9f14
+    recorded_at: 2026-12-18T15:54:35Z

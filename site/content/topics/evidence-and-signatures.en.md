@@ -17,7 +17,9 @@ lead = "Every answer carries a signature and belongs to one plan, cycle and chal
 og_alt = "Evidence and signatures – A Grand Finale card picturing the made-up people the page is for: How the plan tells a real answer from a forged, late or repeated one, and what it writes down."
 og_image = "social/en/topic-evidence.jpg"
 path = "en/topics/evidence-and-signatures/"
+readers = ["everyone"]
 title_tag = "Evidence and signatures · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"
@@ -196,7 +198,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -277,12 +279,12 @@ path = "en/simulate/activity-is-not-proof/"
 title = "Simulation: Activity is not confirmation"
 
 [[extra.groups.items]]
-description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/regular-check-in/"
 title = "Simulation: A regular check-in: you answer and nothing happens"
 
 [[extra.groups.items]]
-description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/planned-absence/"
 title = "Simulation: A planned absence: a stand-down ahead is not enough"
 

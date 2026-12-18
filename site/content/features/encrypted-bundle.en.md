@@ -31,9 +31,11 @@ og_alt = "Encrypted bundle handover – A Grand Finale card picturing the made-u
 og_image = "social/en/feature-encrypted-bundle.jpg"
 path = "en/features/encrypted-bundle/"
 questions = []
+readers = ["digital-legacy", "whistleblowers"]
 status = "proposed"
 status_label = "proposed"
 title_tag = "Encrypted bundle handover · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
@@ -99,7 +101,7 @@ offset = "+10d12h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -153,7 +155,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
@@ -171,14 +173,14 @@ id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/early-stand-down.en.json"
-start = 21
+start = 6
 title = "You send the stand-down early, then again in time"
 
 [extra.cases.decided]
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -186,8 +188,8 @@ intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "You stand down: nothing happens"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+24d12h"
@@ -200,14 +202,19 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [extra.cases.story]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.cases.use_case]
@@ -251,7 +258,7 @@ path = "en/people/adversary/"
 title = "Adversary: who would set the plan off early, or block it"
 
 [[extra.presence]]
-count = 3
+count = 4
 href = "en/features/encrypted-bundle/#moments"
 surface = "moments"
 

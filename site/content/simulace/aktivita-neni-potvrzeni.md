@@ -3,7 +3,7 @@
 description = "Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Aktivita není potvrzení"
-weight = 10
+weight = 11
 
 [extra]
 alt = "en/simulate/activity-is-not-proof/"
@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Aktivita není potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v…"
 og_image = "social/cs/simulation-activity-not-proof.jpg"
 path = "simulace/aktivita-neni-potvrzeni/"
+readers = ["journalists"]
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 title_tag = "Simulace: Aktivita není potvrzení · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -28,13 +30,13 @@ title = "Odpověď je víc než aktivita na internetu"
 [[extra.counter]]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.counter]]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.counter]]
@@ -46,19 +48,19 @@ title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 [[extra.counter]]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.counter]]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.counter]]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.crumbs]]

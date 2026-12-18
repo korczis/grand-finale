@@ -24,8 +24,10 @@ og_alt = "The hold is running: the last moment to stop everything – A Grand Fi
 og_image = "social/en/activity-hold-running.jpg"
 path = "en/activity/hold-running/"
 position = [10, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "The hold is running: the last moment to stop everything"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"
@@ -76,7 +78,7 @@ offset = "+10d12h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]

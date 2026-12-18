@@ -17,7 +17,9 @@ og_alt = "Procvič plán dřív, než mu začneš věřit – Karta Grand Finale
 og_image = "social/cs/lesson-rehearse-then-review.jpg"
 path = "akademie/zkouska-a-revize/"
 prompt = "Jeden scénář prošel. Dokládá to, že jsou produkční kanály a šifrované předání bezpečné?"
+readers = ["self-hosters", "family-friends"]
 title_tag = "Procvič plán dřív, než mu začneš věřit · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."

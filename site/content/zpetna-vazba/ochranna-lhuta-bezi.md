@@ -25,8 +25,10 @@ og_alt = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš – K
 og_image = "social/cs/feedback-hold-started.jpg"
 path = "zpetna-vazba/ochranna-lhuta-bezi/"
 position = [7, 10]
+readers = ["everyone"]
 steps = ["Zkontroluj ve zprávě, kdy lhůta končí.", "Podepiš odvolání, nebo odpověz na výzvu tohoto cyklu.", "Počkej na potvrzení, že plán odvolání přijal; cyklus pak skončí jako odvolaný."]
 title_tag = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"
@@ -72,7 +74,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.cases.use_case]

@@ -966,10 +966,40 @@ pub fn check(ctx: &mut Ctx) {
             }
         }
     }
+    probs.extend(repeated_limits(&reg.connectors));
     check_facets(ctx, &mut probs);
     for p in probs {
         ctx.problem(p);
     }
+}
+
+/// The sentences about limits that two connectors share (I0174). What can go wrong, what happens
+/// then and what is not built belong to one connector: a sentence that fits two says nothing
+/// about either. The rules every plan keeps (what triggers an effect, what is recorded) may repeat.
+fn repeated_limits(connectors: &[Connector]) -> Vec<String> {
+    let mut probs = Vec::new();
+    for lang in LANGS {
+        let mut said: BTreeMap<&str, &str> = BTreeMap::new();
+        for c in connectors {
+            let t = c.get(lang);
+            for (field, text) in [
+                ("threats", &t.threats),
+                ("failure", &t.failure),
+                ("not_built", &t.not_built),
+            ] {
+                for s in text.split_inclusive(['.', '!', '?']).map(str::trim) {
+                    let first = *said.entry(s).or_insert(&c.id);
+                    if first != c.id {
+                        probs.push(format!(
+                            "connector {} ({lang}): {field} repeats a sentence of '{first}': \"{s}\"",
+                            c.id
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    probs
 }
 
 /// A crude guard: text that looks like a live credential (a private-key armour, a cloud key id,
@@ -1832,6 +1862,23 @@ mod tests {
         }
     }
 
+    /// A limit of one connector is written for it; a sentence taken from another is named (I0174).
+    #[test]
+    fn a_limit_shared_by_two_connectors_is_refused() {
+        let mut all = load(&root()).unwrap();
+        assert_eq!(repeated_limits(&all), Vec::<String>::new());
+        let (from, taken) = (all[0].id.clone(), all[0].en.failure.clone());
+        let first = taken.split_inclusive('.').next().unwrap().to_string();
+        all[1].en.not_built = format!("Not built. {first}");
+        let probs = repeated_limits(&all);
+        assert_eq!(probs.len(), 1, "{probs:?}");
+        assert!(probs[0].contains(&all[1].id) && probs[0].contains("(en): not_built"));
+        assert!(probs[0].contains(&format!("'{from}'")) && probs[0].contains(&first));
+        // A connector may say its own sentence twice.
+        all[1].en.not_built = "Not built. Not built.".into();
+        assert_eq!(repeated_limits(&all), Vec::<String>::new());
+    }
+
     #[test]
     fn the_engine_index_holds_what_the_engine_has() {
         let idx = engine_index();
@@ -1912,6 +1959,10 @@ mod tests {
                 let t = if lang == "cs" { &mut c.cs } else { &mut c.en };
                 t.title = format!("Probe {id} {lang}");
                 t.description = format!("{id} ({lang}): a synthetic probe added by data alone to prove the atlas is generic.");
+                // Its limits are its own, as for every connector (I0174).
+                t.threats = format!("What can go wrong with {id} ({lang}).");
+                t.failure = format!("What happens when {id} fails ({lang}).");
+                t.not_built = format!("What {id} does not do yet ({lang}).");
             }
         }
         reg.connectors.push(det);
@@ -2108,6 +2159,45 @@ mod tests {
         assert!(all.contains("never released publicly"), "{all}");
         assert!(all.contains("is 'critical'"), "{all}");
         assert!(all.contains("nothing the engine has"), "{all}");
+    }
+
+    /// A connector on the page of an audience whose situation never uses its group is refused
+    /// (I0149): journalists once listed the handover of SSH keys.
+    #[test]
+    fn a_connector_outside_an_audiences_groups_is_refused() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let of = |id: &str| reg.connectors.iter().position(|c| c.id == id).unwrap();
+        let keys = of("ssh-key-handover");
+        reg.connectors[keys].audiences.push("journalists".into());
+        let mut c = ctx(&reg);
+        check(&mut c);
+        let all = c.problems.join("\n");
+        let want = "ssh-key-handover: audience 'journalists' uses no 'secrets' connectors";
+        assert!(all.contains(want), "{all}");
+    }
+
+    /// A page that leaves a question open is refused, whichever text or list is missing (I0174).
+    #[test]
+    fn a_connector_that_leaves_a_question_open_is_refused() {
+        let mut reg = Registry::load(&root()).unwrap();
+        let of = |family: &str| reg.connectors.iter().position(|c| c.family == family);
+        let (detection, release) = (of("detection").unwrap(), of("release").unwrap());
+        reg.connectors[detection].cs.threats = " ".into();
+        reg.connectors[detection].en.not_built = String::new();
+        reg.connectors[release].en.permissions.clear();
+        reg.connectors[release].cs.payload.clear();
+        let ids = [detection, release].map(|i| reg.connectors[i].id.clone());
+        let mut c = ctx(&reg);
+        check(&mut c);
+        let all = c.problems.join("\n");
+        for want in [
+            format!("{} (cs): threats is empty", ids[0]),
+            format!("{} (en): not_built is empty", ids[0]),
+            format!("{} (en): permissions, configure", ids[1]),
+            format!("{} (cs): a release connector says what it delivers", ids[1]),
+        ] {
+            assert!(all.contains(&want), "{want}\n{all}");
+        }
     }
 
     // -----------------------------------------------------------------------------------------

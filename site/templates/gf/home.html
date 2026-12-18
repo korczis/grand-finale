@@ -4,7 +4,7 @@
 {% block layout %}
 {% set editorial = load_data(path="landing.toml") %}
 {% set copy = editorial[lang] %}
-<main id="main" tabindex="-1" class="min-w-0 gf-landing" data-landing>
+<main id="main" tabindex="-1" data-audience="{{ ex.readers | join(sep=" ") }}" data-page-view="{{ ex.view }}" class="min-w-0 gf-landing" data-landing>
   <section class="gf-hero relative isolate overflow-hidden" aria-labelledby="hero-h">
     <picture aria-hidden="true" class="gf-hero-picture pointer-events-none">
       <source media="(max-width: 639px)" srcset="{{ base }}img/continuity-hero-mobile.webp">
@@ -46,7 +46,7 @@
             <h3 class="text-2xl font-bold leading-tight tracking-tight text-heading md:text-3xl"><a href="{{ base }}{{ a.path }}" class="gf-heading-link">{{ a.title }}</a></h3>
             <p class="mt-4 text-base leading-relaxed text-body md:text-lg">{{ a.situation }}</p>
             <p class="mt-5 border-s-2 border-brand ps-4 text-base text-heading">{{ a.description }}</p>
-            <div class="mt-6"><a href="{{ base }}{{ a.path }}" class="gf-text-link inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.read_story }} <span aria-hidden="true">→</span></a></div>
+            <div class="mt-6 flex flex-wrap gap-x-6"><a href="{{ base }}{{ a.path }}" class="gf-text-link inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline" data-read-story>{{ copy.read_story }} <span aria-hidden="true">→</span></a><a href="{{ base }}{{ a.opens.path }}" class="inline-flex min-h-11 items-center gap-2 text-body hover:text-fg-brand hover:underline" data-opens-view="{{ a.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ a.opens.label }} <span aria-hidden="true">→</span></a></div>
           </div>
         </article>
         {% endif %}
@@ -54,15 +54,16 @@
       <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-personas>
         {% for a in ex.audiences %}{% if not loop.first %}
         <li class="flex" data-persona="{{ a.id }}">
-          <a href="{{ base }}{{ a.path }}" class="gf-story-card group flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs transition hover:border-brand hover:shadow-md focus:outline-none focus:ring-4 focus:ring-brand-medium motion-reduce:transition-none">
+          <article class="gf-story-card group relative flex w-full flex-col overflow-hidden rounded-base border border-default bg-neutral-primary shadow-xs transition hover:border-brand hover:shadow-md has-[[data-read-story]:focus-visible]:ring-4 has-[[data-read-story]:focus-visible]:ring-brand-medium motion-reduce:transition-none">
             <div class="gf-story-photo overflow-hidden"><img src="{{ base }}{{ a.portrait }}" alt="" width="768" height="480" loading="lazy" decoding="async"></div>
             <div class="flex flex-1 flex-col p-5 sm:p-6">
               <p class="gf-kicker mb-3">{{ copy.fiction }}</p>
-              <h3 class="text-xl font-bold leading-snug text-heading group-hover:text-fg-brand">{{ a.title }}</h3>
+              <h3 class="text-xl font-bold leading-snug text-heading group-hover:text-fg-brand"><a href="{{ base }}{{ a.path }}" class="after:absolute after:inset-0 focus:outline-none" data-read-story>{{ a.title }}</a></h3>
               <p class="mt-3 text-base leading-relaxed text-body">{{ a.situation }}</p>
-              <span class="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 font-semibold text-fg-brand">{{ copy.read_story }} <span aria-hidden="true">→</span></span>
+              <span class="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 font-semibold text-fg-brand" aria-hidden="true">{{ copy.read_story }} →</span>
+              <a href="{{ base }}{{ a.opens.path }}" class="relative z-10 inline-flex min-h-11 items-center gap-2 self-start text-body hover:text-fg-brand hover:underline" data-opens-view="{{ a.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ a.opens.label }} <span aria-hidden="true">→</span></a>
             </div>
-          </a>
+          </article>
         </li>{% endif %}{% endfor %}
       </ul>
       <a href="{{ base }}{{ ex.cta_primary.path }}" class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-fg-brand hover:underline">{{ copy.all_audiences }} <span aria-hidden="true">→</span></a>

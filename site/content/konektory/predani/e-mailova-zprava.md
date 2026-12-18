@@ -22,6 +22,7 @@ lead = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všec
 og_alt = "Automatický e-mail blízkým, když se přestaneš ozývat – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Předem napsaný e-mail odejde jmenovaným lidem, až plán splní…"
 og_image = "social/cs/connector-email-message.jpg"
 path = "konektory/predani/e-mailova-zprava/"
+readers = ["digital-legacy", "family-friends", "journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "střední citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Automatický e-mail blízkým, když se přestaneš ozývat"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

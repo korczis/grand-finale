@@ -8,8 +8,8 @@ weight = 2
 [extra]
 alt = "en/topics/silence-and-doubt/"
 alt_lang = "en"
-count = 104
-graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
+count = 107
+graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "silence"
 kind = "topic"
 lang = "cs"
@@ -17,7 +17,9 @@ lead = "Ticho něco znamená, jen když cesty k tobě po celou dobu prokazateln�
 og_alt = "Ticho a nejistota – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdy se ticho počítá, kdy je stav neznámý a proč plán při pochybnosti raději zastaví."
 og_image = "social/cs/topic-silence.jpg"
 path = "temata/ticho-a-nejistota/"
+readers = ["everyone"]
 title_tag = "Ticho a nejistota · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "confirmed"
@@ -59,7 +61,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "simulace/ozve-se-ti-blizky-clovek/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Ozve se ti člověk, kterému věříš"
 
 [extra.cases.use_case]
@@ -68,6 +70,65 @@ id = "trusted-person-reaches"
 path = "scenare/ozve-se-ti-blizky-clovek/"
 sim = "simulace/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Vybraní lidé dostanou upozornění (simulace)"
+graph = "gen/graph/run-ride-without-a-return.cs.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.cs.json"
+start = 3
+title = "Po jízdě na motorce se neozval"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "Upozornění odešlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+3h12m"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[[extra.cases.hits]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+3h"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "simulace/po-jizde-se-neozval/"
+state = "effected"
+state_label = "Upozorněno"
+title = "Po jízdě na motorce se neozval"
+
+[extra.cases.use_case]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.cases]]
 end = "effected"
@@ -132,56 +193,6 @@ path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
-[[extra.cases]]
-end = "confirmed"
-end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/run-friend-confirms-contact.cs.json"
-id = "friend-confirms-contact"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
-released = []
-src = "gen/cases/friend-confirms-contact.cs.json"
-start = 3
-title = "Přítel tě zastihne"
-
-[extra.cases.decided]
-at = "2027-01-12T09:00:00Z"
-cycle = 0
-detail = "friend.ana attests deliberate contact with the principal"
-edge = "step-7:friends.2"
-engine_rule = "attestation.contact"
-gate = "stopped"
-gate_label = "Ne, cyklus skončil bez předání"
-intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
-kind = "accepted"
-kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a (Ana)"
-n = 7
-node = "step-7"
-node_kind = "attestation"
-node_name = "Přijato"
-offset = "+8d"
-said = "Přítel potvrzuje: zastihl/a"
-then = "Přítel potvrdil kontakt, cyklus uzavřen"
-waiting = "Čeká na další cyklus nebo důkaz"
-
-[[extra.cases.hits]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-n = 3
-offset = "+7d"
-
-[extra.cases.story]
-path = "simulace/potvrzeni-pritelem/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Potvrzení přítelem uzavře cyklus"
-
-[extra.cases.use_case]
-description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
-id = "friend-confirmation"
-path = "scenare/potvrzeni-pritelem/"
-sim = "simulace/potvrzeni-pritelem/"
-title = "Potvrzení přítelem uzavře cyklus"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -207,6 +218,11 @@ title = "Pro koho"
 description = "Odjíždíš a nebudeš pořád na příjmu? Když neodpovíš na výzvu, plán požádá lidi, které vybereš, aby se ti ozvali. Nikomu nic nepředává."
 path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.items]]
+description = "Jedeš sám a nechceš za jízdy psát? Když se po návratu včas neozveš, plán v simulaci připraví upozornění pro lidi, které vybereš. Příčinu nehádá."
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.groups.items]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
@@ -241,6 +257,11 @@ title = "Scénáře"
 description = "Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se ti ozvali. Jeden podpis cyklus zavře."
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.groups.items]]
+description = "Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral."
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.groups.items]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
@@ -282,12 +303,17 @@ at = "simulace/"
 title = "Simulace"
 
 [[extra.groups.items]]
-description = "Ozve se ti člověk, kterému věříš: počet kroků 7, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Ozve se ti člověk, kterému věříš: počet kroků 7, výsledek „uzavřeno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/ozve-se-ti-blizky-clovek/"
 title = "Simulace: Ozve se ti člověk, kterému věříš"
 
 [[extra.groups.items]]
-description = "Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Po jízdě na motorce se neozval: počet kroků 8, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/po-jizde-se-neozval/"
+title = "Simulace: Po jízdě na motorce se neozval"
+
+[[extra.groups.items]]
+description = "Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „uzavřeno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/potvrzeni-pritelem/"
 title = "Simulace: Potvrzení přítelem uzavře cyklus"
 
@@ -297,12 +323,12 @@ path = "simulace/vypadek-kontaktu/"
 title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.groups.items]]
-description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „zastaveno včas“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/pozdni-odpoved/"
 title = "Simulace: Pozdní odpověď cyklus zastaví"
 
 [[extra.groups.items]]
-description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
+description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „upozorněno“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/vecerni-cesta-domu/"
 title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
 

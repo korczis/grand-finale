@@ -12,7 +12,9 @@ lang = "cs"
 og_alt = "Konektory – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Čím Grand Finale zjistí, že se ozýváš, a čím pak doručí, co jsi připravil. Každý konektor s vlastním příběhem a…"
 og_image = "social/cs/page-connectors.jpg"
 path = "konektory/"
+readers = ["everyone"]
 title_tag = "Konektory · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Kdo uvidí: veřejné · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká tajemství…"
 og_image = "social/cs/facet-release-visibility-public.jpg"
 path = "konektory/predani/kdo-uvidi/verejne/"
+readers = ["everyone"]
 title_tag = "Kdo uvidí: veřejné · Konektory předání · Grand Finale"
 value = "public"
 value_label = "veřejné"
 value_text = "Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká tajemství."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

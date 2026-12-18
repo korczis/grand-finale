@@ -25,8 +25,10 @@ og_alt = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek – Kart
 og_image = "social/cs/actions-set-up-plan.jpg"
 path = "akce/sestavit-plan/"
 position = [7, 10]
+readers = ["everyone"]
 steps = ["Zvol rozvrh výzev, kanály a délku okna na odpověď.", "Vyber přátele, kolik se jich musí shodnout, a koordinátory s prahem.", "Pro každý účinek napiš vlastní pravidlo a nastav ochrannou lhůtu.", "Nech plán zkontrolovat, vyzkoušej ho v simulaci a podepiš ho."]
 title_tag = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+view = "reference"
 
 [[extra.cases]]
 end = "effected"
@@ -135,7 +137,7 @@ offset = "+0m"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]

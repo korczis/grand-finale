@@ -17,9 +17,11 @@ og_alt = "Pravidelné kontroly a eskalace na vlastním počítači – Karta Gra
 og_image = "social/cs/architecture-self-hosted-workflows.jpg"
 path = "architektura/samohostovane-kontroly/"
 question = "Jak to provozovat u sebe?"
+readers = ["self-hosters", "maintainers-founders"]
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Pravidelné kontroly a eskalace na vlastním počítači"
+view = "developer"
 
 [extra.adr]
 id = "0008"

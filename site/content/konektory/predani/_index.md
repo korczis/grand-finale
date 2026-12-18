@@ -14,7 +14,9 @@ nav_name = "Výstupní konektory"
 og_alt = "Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. U…"
 og_image = "social/cs/page-connectors_release.jpg"
 path = "konektory/predani/"
+readers = ["everyone"]
 title_tag = "Konektory předání · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

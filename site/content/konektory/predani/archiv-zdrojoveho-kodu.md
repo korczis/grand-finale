@@ -22,6 +22,7 @@ lead = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které j
 og_alt = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které…"
 og_image = "social/cs/connector-source-archive.jpg"
 path = "konektory/predani/archiv-zdrojoveho-kodu/"
+readers = ["self-hosters", "maintainers-founders", "researchers"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "vysoká citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

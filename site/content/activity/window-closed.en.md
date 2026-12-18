@@ -24,8 +24,10 @@ og_alt = "The window closes: confirmed, verified silence, or unknown – A Grand
 og_image = "social/en/activity-window-closed.jpg"
 path = "en/activity/window-closed/"
 position = [6, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "The window closes: confirmed, verified silence, or unknown"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

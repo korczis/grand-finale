@@ -3,7 +3,7 @@
 description = "Nedosažená shoda serverů vede na pauzu: počet kroků 18, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Nedosažená shoda serverů vede na pauzu"
-weight = 7
+weight = 8
 
 [extra]
 alt = "en/simulate/no-node-agreement/"
@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Nedosažená shoda serverů vede na pauzu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nedosažená shoda serverů vede na pauzu: počet kroků 18, výsledek „pauza“. Stejný engine…"
 og_image = "social/cs/simulation-no-node-agreement.jpg"
 path = "simulace/nedosazena-shoda-uzlu/"
+readers = ["conflict-zones"]
 timeline_alt = "Časová osa (odvozená ze simulace): Nedosažená shoda serverů vede na pauzu"
 title_tag = "Simulace: Nedosažená shoda serverů vede na pauzu · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
@@ -28,13 +30,13 @@ title = "Co mohou potvrdit lidé, kterým věříš"
 [[extra.counter]]
 path = "simulace/potvrzeni-pritelem/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.counter]]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.counter]]
@@ -46,19 +48,19 @@ title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 [[extra.counter]]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.counter]]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.counter]]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.crumbs]]
@@ -526,7 +528,7 @@ title = "Shoda serverů na stejném stavu"
 [extra.next]
 path = "simulace/pozdni-odpoved/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.player]
@@ -564,7 +566,7 @@ scenario = "no-agreement"
 state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 timeline = "gen/timeline-no-agreement.svg"
-trace_digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+trace_digest = "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127"
 worded = "paused"
 
 [[extra.sim.intents]]

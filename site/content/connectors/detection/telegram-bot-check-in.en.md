@@ -21,6 +21,7 @@ lead = "A bot sends you a challenge on Telegram and you reply with its code. Rea
 og_alt = "Check in through a Telegram bot – A Grand Finale card picturing the made-up people the page is for: Proposed. A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your…"
 og_image = "social/en/connector-telegram-bot.jpg"
 path = "en/connectors/detection/telegram-bot-check-in/"
+readers = ["family-friends", "conflict-zones", "journalists"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Check in through a Telegram bot · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -270,7 +272,7 @@ pipeline = ["You and your account", "Telegram and the bot", "Account and code ch
 retention = "The append-only log keeps the message identifier, the check result and the time of receipt. The chat's content is not stored, although Telegram keeps it on its own terms."
 story = "Tomáš writes to his family on Telegram every day, so the plan's challenges go there. One day he forwards the bot an old message with last week's code by mistake. The bot replies that the code belongs to another challenge and nothing was confirmed. Tomáš copies the code from the current challenge and the cycle closes."
 story_title = "Last week's code"
-threats = "A chat with a bot is not end-to-end encrypted: Telegram sees it and stores it on its servers. Someone who takes over your account, for example through the SMS login code, can answer for you, so turn on a two-step verification password. A replayed old message fails, because it carries another challenge's code. In a country where Telegram is watched, contact with the bot can itself reveal something."
+threats = "A chat with a bot is not end-to-end encrypted: Telegram sees it and stores it on its servers. Someone who takes over your account, for example through the SMS login code, can answer for you, so turn on a two-step verification password. Someone who resends your older message fails: the plan expects the code of the latest challenge. In a country where Telegram is watched, contact with the bot can itself reveal something."
 timing = "Messages are usually instant, but blocking or an outage can delay them. The window counts the time of receipt at the host."
 valid = "Only a message from your registered account that carries the current challenge's code and that the host received while the window was open. Two ticks, a last-seen status or a reaction do not count. The time Telegram or your phone assigns to the message does not decide; the time the plan's host received it does."
 what = "The plan has its own Telegram bot. At the start of a cycle it sends you a challenge with a code, and you reply with that code. You answer where you already spend your time, with no extra app."

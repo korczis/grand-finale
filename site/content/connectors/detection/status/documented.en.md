@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Status: documented · Detection connectors – A Grand Finale card picturing the made-up people the page is for: The engine knows it, but nothing runs it: either no example uses it, or the engine…"
 og_image = "social/en/facet-detection-status-documented.jpg"
 path = "en/connectors/detection/status/documented/"
+readers = ["everyone"]
 title_tag = "Status: documented · Detection connectors · Grand Finale"
 value = "documented"
 value_label = "documented"
 value_text = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

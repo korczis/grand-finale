@@ -3,7 +3,7 @@
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 template = "gf/audience.html"
 title = "Novinář v terénu: výpadek brány není mlčení"
-weight = 4
+weight = 5
 
 [extra]
 alt = "en/for/journalists/"
@@ -22,8 +22,10 @@ og_alt = "Novinář v terénu: výpadek brány není mlčení – Karta Grand Fi
 og_image = "social/cs/audience-journalists.jpg"
 path = "pro-koho/novinari/"
 portrait = "img/persona-journalists.webp"
+readers = ["journalists"]
 steps = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví, přátelé se neosloví a nic se nepředá."]
 title_tag = "Novinář v terénu: výpadek brány není mlčení · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -670,6 +672,12 @@ path = "funkce/overeni-dukazu/"
 text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
 
+[extra.opens]
+label = "Průběh"
+path = "scenare/vypadek-kontaktu/?view=flow"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+view = "flow"
+
 [[extra.read_in]]
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
@@ -693,11 +701,11 @@ path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy"
-id = "living-alone"
-image = "gen/audience-steady.svg"
-path = "pro-koho/ziju-sam/"
-title = "Žiješ sám: občas odpovíš a máš svůj klid"
+description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

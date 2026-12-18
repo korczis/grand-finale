@@ -8,8 +8,8 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 104
-graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
+count = 107
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "silence"
 kind = "topic"
 lang = "en"
@@ -17,7 +17,9 @@ lead = "Silence means something only when the ways to reach you verifiably worke
 og_alt = "Silence and doubt – A Grand Finale card picturing the made-up people the page is for: When silence counts, when the state is unknown, and why the plan would rather stop when in doubt."
 og_image = "social/en/topic-silence.jpg"
 path = "en/topics/silence-and-doubt/"
+readers = ["everyone"]
 title_tag = "Silence and doubt · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "confirmed"
@@ -59,7 +61,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "Someone you trust gets in touch"
 
 [extra.cases.use_case]
@@ -68,6 +70,65 @@ id = "trusted-person-reaches"
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 sim = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The chosen people get a notice (simulated)"
+graph = "gen/graph/run-ride-without-a-return.en.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.en.json"
+start = 3
+title = "No answer after a motorcycle ride"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "The notice went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Effect"
+offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.cases.hits]]
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+3h"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "en/simulate/no-answer-after-a-ride/"
+state = "effected"
+state_label = "People told"
+title = "No answer after a motorcycle ride"
+
+[extra.cases.use_case]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.cases]]
 end = "effected"
@@ -132,56 +193,6 @@ path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
-[[extra.cases]]
-end = "confirmed"
-end_label = "The cycle closes calmly"
-graph = "gen/graph/run-friend-confirms-contact.en.json"
-id = "friend-confirms-contact"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
-released = []
-src = "gen/cases/friend-confirms-contact.en.json"
-start = 3
-title = "A friend reaches you"
-
-[extra.cases.decided]
-at = "2027-01-12T09:00:00Z"
-cycle = 0
-detail = "friend.ana attests deliberate contact with the principal"
-edge = "step-7:friends.2"
-engine_rule = "attestation.contact"
-gate = "stopped"
-gate_label = "No, the cycle ended without it"
-intervene = "Nobody: the cycle is closed; the next comes on schedule"
-kind = "accepted"
-kind_label = "accepted"
-label = "A friend attests: contact (Ana)"
-n = 7
-node = "step-7"
-node_kind = "attestation"
-node_name = "Accepted"
-offset = "+8d"
-said = "A friend attests: contact"
-then = "A friend confirmed contact; the cycle closes"
-waiting = "Waiting for the next cycle or evidence"
-
-[[extra.cases.hits]]
-label = "Verified silence: channels healthy all window"
-n = 3
-offset = "+7d"
-
-[extra.cases.story]
-path = "en/simulate/friend-confirmation/"
-state = "awaiting"
-state_label = "Waiting"
-title = "A friend's confirmation closes the cycle"
-
-[extra.cases.use_case]
-description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
-id = "friend-confirmation"
-path = "en/use-cases/friend-confirmation/"
-sim = "en/simulate/friend-confirmation/"
-title = "A friend's confirmation closes the cycle"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -207,6 +218,11 @@ title = "Who it is for"
 description = "Going away and not always reachable? If you miss a check-in, the plan asks people you chose to get in touch with you. It hands nothing to anyone."
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.items]]
+description = "Riding alone and not writing on the way? If you do not check in on time, the plan prepares a simulated notice for people you chose. It never guesses the cause."
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.groups.items]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
@@ -241,6 +257,11 @@ title = "Use cases"
 description = "Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. One signature closes the cycle."
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.groups.items]]
+description = "If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose."
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.groups.items]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
@@ -282,12 +303,17 @@ at = "en/simulate/"
 title = "Simulation"
 
 [[extra.groups.items]]
-description = "Someone you trust gets in touch: 7 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "Someone you trust gets in touch: 7 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Simulation: Someone you trust gets in touch"
 
 [[extra.groups.items]]
-description = "A friend's confirmation closes the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "No answer after a motorcycle ride: 8 steps, outcome “people told”. The command line's engine, in your browser."
+path = "en/simulate/no-answer-after-a-ride/"
+title = "Simulation: No answer after a motorcycle ride"
+
+[[extra.groups.items]]
+description = "A friend's confirmation closes the cycle: 9 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/friend-confirmation/"
 title = "Simulation: A friend's confirmation closes the cycle"
 
@@ -297,12 +323,12 @@ path = "en/simulate/contact-outage/"
 title = "Simulation: Contact outage: unknown, not escalation"
 
 [[extra.groups.items]]
-description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A late reply stops the cycle: 9 steps, outcome “stopped in time”. The command line's engine, in your browser."
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
 
 [[extra.groups.items]]
-description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
+description = "An evening walk home: one notice and nothing more: 8 steps, outcome “people told”. The command line's engine, in your browser."
 path = "en/simulate/evening-walk-home/"
 title = "Simulation: An evening walk home: one notice and nothing more"
 
