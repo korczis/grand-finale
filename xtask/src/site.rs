@@ -807,7 +807,10 @@ impl Page {
             )
         });
         extra.insert("og_image".into(), json!(card));
-        extra.insert("og_alt".into(), json!(card_alt));
+        // The card's alt text names what the card shows and what the page says, derived from
+        // the page's own unique description, so no two pages share it and a short section title
+        // ("Otázky") still reads as a sentence to a screen reader.
+        extra.insert("og_alt".into(), json!(card_alt_text(&card_alt, &self.description)));
         let mut fm = Map::new();
         fm.insert("title".into(), json!(self.title));
         fm.insert("description".into(), json!(self.description));
@@ -965,6 +968,42 @@ fn crumb_section(reg: &Registry, lang: &str, kind: Kind, key: &str) -> (String, 
             .unwrap_or_default(),
         route(kind, lang, None),
     )
+}
+
+/// `"<alt>: <description>"`, cut at a word boundary to at most `OG_ALT_MAX` characters.
+fn card_alt_text(alt: &str, description: &str) -> String {
+    let full = format!("{alt}: {description}");
+    if chars(&full) <= OG_ALT_MAX {
+        return full;
+    }
+    let mut out = String::new();
+    for w in full.split(' ') {
+        if chars(&out) + chars(w) + 2 > OG_ALT_MAX {
+            break;
+        }
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out.push_str(w);
+    }
+    out.trim_end_matches([',', ';', ':', '.']).to_string() + "…"
+}
+
+/// The longest social card alt text site/front-matter.schema.json accepts.
+const OG_ALT_MAX: usize = 200;
+
+#[cfg(test)]
+mod card_alt_tests {
+    use super::*;
+
+    #[test]
+    fn a_short_alt_reads_as_a_sentence_and_a_long_one_is_cut_at_a_word() {
+        assert_eq!(card_alt_text("Otázky", "Odpovědi."), "Otázky: Odpovědi.");
+        let long = "slovo ".repeat(60);
+        let cut = card_alt_text("Titul", long.trim());
+        assert!(chars(&cut) <= OG_ALT_MAX, "{}", chars(&cut));
+        assert!(cut.ends_with("slovo…"), "{cut}");
+    }
 }
 
 fn social(kind: &str, id: &str, lang: &str, alt: String) -> Option<(String, String)> {
@@ -1402,6 +1441,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("id".into(), json!(u.id));
             extra.insert("use_case".into(), ctx.link_use_case(&u.id, lang));
             extra.insert("steps".into(), json!(st));
+            let summary_state = summary["state"].as_str().unwrap_or_default().to_string();
             extra.insert("sim".into(), summary);
             extra.insert(
                 "rules".into(),
@@ -1416,6 +1456,14 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(format!("{}: {}", ui("timeline"), t.title)),
             );
             let title = format!("{}: {}", sec("simulate"), t.title);
+            // Its own description and card, derived from what the engine returned: the use case's
+            // title, the number of steps and the outcome (unique per simulation, never the use
+            // case's description again).
+            let state = summary_state.as_str();
+            let description = ui("sim_page_desc")
+                .replace("{title}", &t.title)
+                .replace("{n}", &st.len().to_string())
+                .replace("{state}", &ui(&format!("state_short_{state}")));
             pages.push(Page {
                 kind: Kind::Simulation,
                 lang: lang.into(),
@@ -1426,14 +1474,14 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     Some(slug(other(lang), &u.slug_cs, &u.slug_en)),
                 ),
                 title,
-                description: t.description.clone(),
+                description,
                 template: "gf/simulation.html",
                 weight: Some(w as i64 + 1),
                 crumbs: vec![
                     home.clone(),
                     crumb_section(reg, lang, Kind::Simulate, "simulate"),
                 ],
-                social: social("use-case", &u.id, lang, t.title.clone()),
+                social: social("simulation", &u.id, lang, t.title.clone()),
                 extra,
                 body: String::new(),
             });
@@ -2209,9 +2257,7 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
             ));
         }
         if let Some(prev) = descs.insert(p.description.clone(), p.path.clone()) {
-            if p.kind != Kind::Simulation {
-                probs.push(format!("{} and {prev}: the same description", p.path));
-            }
+            probs.push(format!("{} and {prev}: the same description", p.path));
         }
     }
     // Every internal path a page names resolves to a generated page (anchors are checked on the
@@ -2543,6 +2589,11 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
 /// scripts/site-build.mjs rasterizes them to PNG.
 pub fn cards(root: &Path) -> Result<usize, String> {
     let reg = Registry::load(root)?;
+    // The outcome on each simulation card is what the engine returns for its scenario.
+    let mut sims = BTreeMap::new();
+    for u in &reg.use_cases {
+        sims.insert(u.scenario.clone(), simulate(root, &u.scenario)?);
+    }
     let mut n = 0;
     let dir = root.join("site/static/social");
     let mut write = |lang: &str,
@@ -2610,14 +2661,40 @@ pub fn cards(root: &Path) -> Result<usize, String> {
                 Some(&crate::portrait::persona(&a.motif)?),
             )?;
         }
+        // A use case and its simulation each get their own card with the person of the first
+        // audience that lives it (the same portrait as that audience's card), so every story
+        // preview shows a person, not only text. The simulation card names its outcome.
         for u in &reg.use_cases {
+            let who = reg
+                .audiences
+                .iter()
+                .find(|a| a.use_case == u.id || a.also.contains(&u.id))
+                .map(|a| crate::portrait::persona(&a.motif))
+                .transpose()?;
+            let t = u.get(lang);
             write(
                 lang,
                 &format!("use-case-{}", u.id),
                 &k("use_cases"),
-                &u.get(lang).title,
-                &u.get(lang).description,
-                None,
+                &t.title,
+                &t.description,
+                who.as_ref(),
+            )?;
+            let state = sims
+                .get(&u.scenario)
+                .map(|s| s.trace.status.state.clone())
+                .unwrap_or_default();
+            write(
+                lang,
+                &format!("simulation-{}", u.id),
+                &format!(
+                    "{} · {}",
+                    k("simulate"),
+                    reg.ui(lang, &format!("state_short_{state}"))
+                ),
+                &t.title,
+                &reg.ui(lang, "sim_card_sub"),
+                who.as_ref(),
             )?;
         }
         for f in &reg.features {
