@@ -198,6 +198,11 @@ description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdn
 path = "otazky/"
 title = "Otázky"
 
+[[extra.sections]]
+description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném odborném článku."
+path = "o-projektu/"
+title = "O projektu"
+
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0

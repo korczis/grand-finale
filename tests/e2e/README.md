@@ -13,6 +13,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 
 | File | What it is |
 |---|---|
+| [about.spec.mjs](about.spec.mjs) | I0190: the project told at five lengths. |
 | [academy.spec.mjs](academy.spec.mjs) | The Academy uses the same localized routes and synthetic scenarios as the rest of the atlas. |
 | [architecture-graphs.spec.mjs](architecture-graphs.spec.mjs) | I0073: every architecture page draws its own topology from its graph JSON, with each part's status and source, every connection linking both ends, and no page reusing another's graph. |
 | [atlas.spec.mjs](atlas.spec.mjs) | The connector atlas: every connector of the public inventory has a page in both languages, reachable from its family's explorer; the explorer filters, compares and keeps its state in the URL; the page is complete without JavaScript; a connector page shows the status the inventory derived, leads into a simulation and back to its use cases; no built page carries anything that looks like a live credential. |

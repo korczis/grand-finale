@@ -9,6 +9,8 @@
 //! a missing translation, a duplicate id or path, a dangling relation, a missing source, test or
 //! ADR, an engine rule id no trace or engine source produces, and a trace rule without a label.
 
+#[path = "about.rs"]
+mod about;
 #[path = "cases.rs"]
 mod cases;
 #[path = "connectors.rs"]
@@ -456,6 +458,7 @@ struct LessonText {
 
 struct Registry {
     site: SiteFile,
+    about: about::AboutFile,
     academy: AcademyFile,
     audiences: Vec<Audience>,
     use_cases: Vec<UseCase>,
@@ -480,6 +483,7 @@ impl Registry {
     fn load(root: &Path) -> Result<Self, String> {
         Ok(Registry {
             site: load(root, "registry/site.toml")?,
+            about: about::load(root)?,
             academy: load(root, "registry/academy.toml")?,
             audiences: load::<AudienceFile>(root, "registry/audiences.toml")?.audience,
             use_cases: load::<UseCaseFile>(root, "registry/use_cases.toml")?.use_case,
@@ -571,6 +575,9 @@ pub enum Kind {
     ReleaseConnector,
     ReleaseFacet,
     ReleaseFacetValue,
+    /// The project at five lengths, and its longest one, the paper, below it.
+    About,
+    Paper,
 }
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
@@ -637,6 +644,20 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "architektura/"
             } else {
                 "en/architecture/"
+            }
+        }
+        Kind::About => {
+            if cs {
+                "o-projektu/"
+            } else {
+                "en/about/"
+            }
+        }
+        Kind::Paper => {
+            if cs {
+                "o-projektu/clanek/"
+            } else {
+                "en/about/paper/"
             }
         }
         Kind::Faq => {
@@ -706,6 +727,7 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::ReleaseConnectors
             | Kind::DetectionFacet
             | Kind::ReleaseFacet
+            | Kind::About
     );
     if is_section {
         if rel.is_empty() {
@@ -1445,18 +1467,15 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             (Kind::Simulate, "simulate"),
             (Kind::Architecture, "architecture"),
             (Kind::Faq, "faq"),
+            (Kind::About, "about"),
         ]
         .iter()
         .map(|(k, key)| {
-            let title = if *key == "how" {
-                reg.site.how.get(lang).title.clone()
-            } else {
-                sec(key)
-            };
-            let desc = if *key == "how" {
-                reg.site.how.get(lang).description.clone()
-            } else {
-                sec(&format!("{key}_desc"))
+            let (how, about) = (reg.site.how.get(lang), reg.about.about.get(lang));
+            let (title, desc) = match *key {
+                "how" => (how.title.clone(), how.description.clone()),
+                "about" => (about.title.clone(), about.description.clone()),
+                _ => (sec(key), sec(&format!("{key}_desc"))),
             };
             json!({"title": title, "description": desc, "path": route(*k, lang, None)})
         })
@@ -2295,6 +2314,12 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("faq"));
         extra.insert("faq".into(), json!(qa));
+        let about = reg.about.about.get(lang);
+        extra.insert(
+            "more".into(),
+            json!([{"title": about.title, "description": about.description,
+                    "path": route(Kind::About, lang, None)}]),
+        );
         pages.push(Page {
             kind: Kind::Faq,
             lang: lang.into(),
@@ -2326,6 +2351,14 @@ fn list_page(
     let mut extra = Map::new();
     extra.insert("kind".into(), json!(format!("list-{key}")));
     extra.insert("items".into(), json!(items));
+    if kind == Kind::Architecture {
+        let p = reg.about.paper.get(lang);
+        extra.insert(
+            "more".into(),
+            json!([{"title": p.title, "description": p.description,
+                    "path": route(Kind::Paper, lang, None)}]),
+        );
+    }
     Page {
         kind,
         lang: lang.into(),
@@ -2854,6 +2887,7 @@ fn config(reg: &Registry) -> String {
         ] {
             v.push((k.to_string(), sec.get(k).cloned().unwrap_or_default()));
         }
+        v.push(("about".into(), reg.about.about.get(lang).title.clone()));
         v
     };
     let paths = |lang: &str| -> Vec<(String, String)> {
@@ -2871,6 +2905,7 @@ fn config(reg: &Registry) -> String {
             ("simulate", Kind::Simulate),
             ("architecture", Kind::Architecture),
             ("faq", Kind::Faq),
+            ("about", Kind::About),
         ]
         .iter()
         .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
@@ -2906,7 +2941,7 @@ fn config(reg: &Registry) -> String {
         }
         all.insert(
             "nav_order".into(),
-            "how audiences use_cases academy features connectors rules simulate architecture faq"
+            "how audiences use_cases academy features connectors rules simulate architecture faq about"
                 .into(),
         );
         for (k, v) in &all {
@@ -2955,6 +2990,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     let mut pages = build_pages(&mut ctx);
     connectors::pages(&mut ctx, &mut pages);
+    about::pages(&mut ctx, &mut pages)?;
     // Reverse the typed Academy links into the source entities, including their simulations.
     for page in &mut pages {
         let Some(id) = page.extra.get("id").and_then(Value::as_str) else {
@@ -3210,6 +3246,14 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             &how.description,
             &[],
         )?;
+        let (about, paper) = (reg.about.about.get(lang), reg.about.paper.get(lang));
+        let project = [
+            ("page-about", &about.title, &about.description),
+            ("page-paper", &paper.title, &paper.description),
+        ];
+        for (name, title, sub) in project {
+            write(lang, name, SITE_NAME, title, sub, &[])?;
+        }
         for key in [
             "audiences",
             "use_cases",

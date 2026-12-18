@@ -1,0 +1,46 @@
+{#- The About page: the project at five lengths, from registry/about.toml (xtask/src/about.rs).
+    The short ones are plain text a reader copies; the numbers come from the repository. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":{{ ctx.title | json_encode() | safe }},"description":{{ ctx.description | json_encode() | safe }},"inLanguage":"{{ lang }}","url":{{ here | json_encode() | safe }},"mainEntity":{"@type":"SoftwareSourceCode","name":{{ config.title | json_encode() | safe }},"description":{{ ex.short[0].text | json_encode() | safe }},"codeRepository":{{ config.extra.repo_url | json_encode() | safe }},"license":"https://opensource.org/license/mit"}}</script>
+<header class="mb-10 rounded-2xl border border-default bg-neutral-primary p-6 sm:p-10">
+  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
+  <p class="mt-4 max-w-3xl text-lg text-body">{{ trans(key="about_depths_lead", lang=lang) }}</p>
+  <nav class="mt-6" aria-label="{{ trans(key='about_depths', lang=lang) }}" data-depths>
+    <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      {%- for d in ex.short %}
+      <li><a href="#{{ d.id }}" data-depth="{{ d.id }}" class="flex h-full min-h-14 flex-col rounded-base border border-default bg-neutral-primary-soft p-4 hover:border-brand"><span class="font-semibold text-heading">{{ d.label }}</span><span class="text-base text-body">{{ d.words }} {{ trans(key="about_words", lang=lang) }}</span></a></li>
+      {%- endfor %}
+      <li><a href="#page" data-depth="page" class="flex h-full min-h-14 flex-col rounded-base border border-default bg-neutral-primary-soft p-4 hover:border-brand"><span class="font-semibold text-heading">{{ ex.page.label }}</span><span class="text-base text-body">{{ ex.page.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</span></a></li>
+      <li><a href="{{ base }}{{ ex.paper_link.path }}" data-depth="paper" class="flex h-full min-h-14 flex-col rounded-base border border-brand bg-brand-softer p-4 hover:bg-brand-soft"><span class="font-semibold text-heading">{{ ex.paper.label }} →</span><span class="text-base text-body">{{ ex.paper.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</span></a></li>
+    </ol>
+  </nav>
+</header>
+{%- for d in ex.short %}
+<section id="{{ d.id }}" class="mb-8 scroll-mt-20 rounded-xl border border-default bg-neutral-primary p-6 sm:p-8" aria-labelledby="{{ d.id }}-h" x-data="{ done: false }">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 id="{{ d.id }}-h" class="text-xl font-bold text-heading">{{ d.label }}</h2>
+    <button type="button" x-cloak @click="navigator.clipboard.writeText($refs.text.textContent).then(() => { done = true; setTimeout(() => done = false, 2500) })" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-no-print data-copy="{{ d.id }}"><span x-text="done ? '{{ trans(key='about_copied', lang=lang) }}' : '{{ trans(key='about_copy', lang=lang) }}'" aria-live="polite">{{ trans(key="about_copy", lang=lang) }}</span><span class="sr-only">: {{ d.label }}</span></button>
+  </div>
+  <p x-ref="text" class="mt-4 max-w-4xl text-body {% if loop.first %}text-2xl font-semibold leading-snug text-heading md:text-3xl{% elif loop.index == 2 %}text-xl leading-relaxed{% else %}text-lg leading-relaxed{% endif %}" data-text="{{ d.id }}">{{ d.text }}</p>
+</section>
+{%- endfor %}
+<section class="mb-10" aria-labelledby="facts-h">
+  <h2 id="facts-h" class="mb-3 text-xl font-bold text-heading">{{ trans(key="about_facts", lang=lang) }}</h2>
+  <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-facts>
+    {%- for f in ex.facts %}
+    <li><a href="{{ base }}{{ f.path }}" class="flex h-full flex-col rounded-base border border-default bg-neutral-primary p-5 hover:border-brand"><span class="text-3xl font-extrabold text-heading">{{ f.n }}</span><span class="mt-1 text-base text-body">{{ f.label }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</section>
+<section id="page" class="scroll-mt-20" aria-labelledby="page-h">
+  <h2 id="page-h" class="mb-4 text-2xl font-bold text-heading md:text-3xl">{{ ex.page.label }}</h2>
+  <article class="format format-lg format-blue dark:format-invert max-w-3xl" data-about-page>{{ ctx.content | safe }}</article>
+</section>
+<a href="{{ base }}{{ ex.paper_link.path }}" class="mt-10 block rounded-2xl border border-brand bg-brand-softer p-6 hover:bg-brand-soft sm:p-8" data-paper-link>
+  <span class="text-base font-semibold text-fg-brand">{{ trans(key="about_read_paper", lang=lang) }} →</span>
+  <span class="mt-2 block text-2xl font-bold text-heading">{{ ex.paper_link.title }}</span>
+  <span class="mt-2 block max-w-3xl text-base text-body">{{ ex.paper_link.description }}</span>
+</a>
+{% endblock content %}

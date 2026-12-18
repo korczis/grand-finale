@@ -1,0 +1,29 @@
+id: I0190
+title: "The About page tells the project at five lengths, from one sentence to a detailed paper"
+slug: about-page
+milestone: M011
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "On /o-projektu/ and /en/about/ a reader picks one sentence, a short intro, one paragraph or one page, copies the short ones, and opens a detailed paper at /o-projektu/clanek/ and /en/about/paper/ whose counts, tables and figure come from the engine, the formal model and the threat register."
+why: "The owner's order of 2026-12-18, verbatim: 'pridej ceskou \"O projektu\" page (Anglicky About) ... Napis perex / JEdnu vetu / JEden odstavec / Jednu page / ... a velice detailni paper'."
+scope:
+  - "site/"
+  - "xtask/"
+  - "registry/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Both languages carry all five lengths, each longer than the one before"
+  - "No count in the text is typed: an unknown token, a dead link, a missing repository path and an uncited source refuse the generation"
+  - "The paper tabulates the reference plan, the invariants and their gaps, the threats and the result of every situation the site plays"
+  - "The paper says what is simulated, what is only proposed and what the formal proofs do not cover"
+  - "The page is in the navigation, the home page, the sitemap and the search, with its own social card"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit on https://korczis.github.io/grand-finale/o-projektu/ and real-browser screenshots at phone and desktop width"
+created_at: 2026-12-18
+updated_at: 2026-12-18
