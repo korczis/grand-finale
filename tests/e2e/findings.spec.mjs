@@ -99,13 +99,26 @@ for (const [lang, place, harm, fix] of [
     await expect(box.locator('[data-issue-engine]')).toContainText('line 2');
     await expect(page.locator('[data-editor=status]')).toContainText('muj-plan.json');
 
-    // JSON that is not a plan has no line, and the engine's own message says what it met.
-    await choose('{"nodes": 1}');
-    p = await parts(page, 'schema');
-    expect(p.where).toMatch(/^muj-plan\.json: /);
-    expect(p.fix).toContain(fix);
-    await expect(box.locator('[data-issue-engine] code')).toHaveText(/\S/);
-    await expect(box.locator('li')).toHaveCount(1);
+    // JSON that is not a plan has no line, and the engine's own message says what it met: a value
+    // of another kind, a field that is missing, or one the plan does not know.
+    for (const [file, met] of [
+      ['{"nodes": 1}', /\S/],
+      ['{}', 'missing field'],
+      [JSON.stringify({ ...JSON.parse(before), surprise: 1 }), 'surprise'],
+    ]) {
+      await choose(file);
+      await expect(box.locator('[data-issue-engine] code')).toHaveText(met);
+      p = await parts(page, 'schema');
+      expect(p.where).toBe(`muj-plan.json: ${words(lang).issue_schema_file}`);
+      expect(p.fix).toContain(fix);
+      await expect(box.locator('li')).toHaveCount(1);
+    }
+
+    // A file over the engine's limit has a repair of its own.
+    await choose(JSON.stringify({ text: 'x'.repeat(262144) }));
+    p = await parts(page, 'too_large');
+    expect(p.where).toContain(words(lang).issue_too_large);
+    expect(p.fix).toContain(words(lang).fix_too_large);
 
     // The plan stayed, and the same file, repaired, can be chosen again.
     expect(await page.locator('#editor').evaluate((el) => JSON.stringify(window.Alpine.$data(el).plan))).toBe(before);

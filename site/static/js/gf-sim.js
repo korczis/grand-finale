@@ -753,9 +753,10 @@
           const { digest, errors: [e] } = call({ op: 'validate', plan: text });
           if (!digest) {
             const [, line = ''] = /^line (\d+)$/.exec(e.path) || [];
-            const said = this.word(`issue_${e.code}`, e.message);
-            // Whatever is wrong in a file, it is repaired in the file or by exporting the plan again.
-            this.unread = [{ ...e, text: said, where: file.name, line, fix: this.word('fix_malformed_json', ''), node: '', field: '' }];
+            // In a file a value of the wrong kind is only one of the ways not to be a plan.
+            const key = e.code === 'schema' ? 'schema_file' : e.code;
+            const said = this.word(`issue_${key}`, e.message);
+            this.unread = [{ ...e, text: said, where: file.name, line, fix: this.word(`fix_${key}`, ''), node: '', field: '' }];
             this.errors = `${file.name}: ${said} (${e.code})`;
             return;
           }
