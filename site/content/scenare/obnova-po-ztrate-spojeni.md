@@ -24,6 +24,12 @@ table = [["Běžný průběh", "V prvním kole server C neodpovídá a server B 
 timeline_alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 title_tag = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
+[[extra.academy_links]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
 [[extra.audiences]]
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 id = "conflict-zones"

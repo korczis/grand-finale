@@ -24,6 +24,12 @@ table = [["Normal course", "The same verified silence as in the archive handover
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "The same silence, a more cautious rule · Grand Finale"
 
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"
@@ -531,11 +537,11 @@ status = "implemented"
 title = "Your own plan rules"
 
 [[extra.features]]
-description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
+description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
 id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
-title = "Visual plan editor"
+title = "Plan editor"
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."

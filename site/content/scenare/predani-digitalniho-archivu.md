@@ -24,6 +24,12 @@ table = [["Běžný průběh", "Jana neodpoví na výzvu. Všechny tři cesty, k
 timeline_alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
 title_tag = "Předání digitálního archivu určenému příjemci · Grand Finale"
 
+[[extra.academy_links]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+id = "plan-before-an-absence"
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
 [[extra.audiences]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
 id = "digital-legacy"

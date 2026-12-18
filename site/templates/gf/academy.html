@@ -1,0 +1,61 @@
+{#- A lesson: educational copy, one no-JS self-check and linked real simulation scenarios. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<header class="mb-8 rounded-2xl border border-default bg-neutral-primary p-6 sm:p-10">
+  <p class="mb-3 text-base font-semibold text-fg-brand">{{ trans(key="nav_academy", lang=lang) }} · {{ ex.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</p>
+  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
+  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-body">{{ ctx.description }}</p>
+</header>
+<div class="grid items-start gap-8 xl:grid-cols-12">
+  <div class="min-w-0 xl:col-span-8">
+    <article class="format format-blue dark:format-invert max-w-none" data-academy-article>{{ ctx.content | safe }}</article>
+    <section class="mt-8 rounded-xl border border-default bg-neutral-primary p-6" aria-labelledby="self-check-h" data-academy-self-check>
+      <h2 id="self-check-h" class="text-xl font-bold text-heading">{{ trans(key="academy_question", lang=lang) }}</h2>
+      <p class="mt-3 text-lg text-heading">{{ ex.prompt }}</p>
+      <details class="mt-4 rounded-base border border-default bg-neutral-secondary-soft p-4">
+        <summary class="min-h-11 cursor-pointer py-2 font-semibold text-fg-brand">{{ trans(key="academy_show_answer", lang=lang) }}</summary>
+        <p class="mt-3 leading-relaxed text-body">{{ ex.answer }}</p>
+      </details>
+    </section>
+  </div>
+  <aside class="min-w-0 xl:col-span-4">
+    <section class="rounded-xl border border-default bg-neutral-primary p-5" aria-labelledby="practice-h">
+      <h2 id="practice-h" class="text-xl font-bold text-heading">{{ trans(key="academy_practice", lang=lang) }}</h2>
+      <ul class="mt-4 grid gap-3" data-academy-practice>
+        {%- for c in ex.use_cases %}
+        <li class="rounded-base border border-default p-4">
+          <p class="font-semibold text-heading">{{ c.title }}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="{{ base }}{{ c.sim }}" class="inline-flex min-h-11 items-center rounded-base bg-brand px-3 text-base font-semibold text-white hover:bg-brand-strong" data-academy-simulation>{{ trans(key="open_simulation", lang=lang) }}</a>
+            <a href="{{ base }}{{ c.path }}" class="inline-flex min-h-11 items-center px-2 font-medium text-fg-brand hover:underline">{{ trans(key="section_use_cases", lang=lang) }}</a>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="mt-4 text-base text-body-subtle">{{ trans(key="simulation_badge", lang=lang) }}</p>
+    </section>
+    {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "lesson-rules" %}{% include "gf/parts/links.html" %}
+  </aside>
+</div>
+{% set ltitle = trans(key="c_related", lang=lang) %}{% set litems = ex.connectors %}{% set lid = "lesson-connectors" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = ex.features %}{% set lid = "lesson-features" %}{% include "gf/parts/links.html" %}
+{% set ltitle = trans(key="related_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "lesson-audiences" %}{% include "gf/parts/links.html" %}
+<nav class="mt-10 grid gap-3 sm:grid-cols-2" aria-label="{{ trans(key='academy_related', lang=lang) }}">
+  {%- if ex.previous is defined %}
+  <a href="{{ base }}{{ ex.previous.path }}" class="flex min-h-14 flex-col rounded-base border border-default bg-neutral-primary p-4 hover:border-brand">
+    <span class="text-base text-body">{{ trans(key="academy_previous", lang=lang) }}</span><span class="font-semibold text-heading">{{ ex.previous.title }}</span>
+  </a>
+  {%- else %}
+  <a href="{{ base }}{{ trans(key='path_academy', lang=lang) }}" class="flex min-h-14 items-center rounded-base border border-default bg-neutral-primary p-4 font-medium text-fg-brand hover:underline">{{ trans(key="academy_index", lang=lang) }}</a>
+  {%- endif %}
+  {%- if ex.next is defined %}
+  <a href="{{ base }}{{ ex.next.path }}" class="flex min-h-14 flex-col rounded-base border border-default bg-neutral-primary p-4 hover:border-brand" data-academy-next>
+    <span class="text-base text-body">{{ trans(key="academy_next", lang=lang) }}</span><span class="font-semibold text-heading">{{ ex.next.title }}</span>
+  </a>
+  {%- else %}
+  <a href="{{ base }}{{ trans(key='path_simulate', lang=lang) }}" class="flex min-h-14 items-center rounded-base bg-brand p-4 font-semibold text-white hover:bg-brand-strong">{{ trans(key="academy_practice", lang=lang) }}</a>
+  {%- endif %}
+</nav>
+{% set ltitle = trans(key="academy_related", lang=lang) %}{% set litems = ex.lessons %}{% set lid = "lesson-related" %}{% include "gf/parts/links.html" %}
+{% endblock content %}

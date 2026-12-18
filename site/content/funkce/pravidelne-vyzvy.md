@@ -37,6 +37,12 @@ status = "simulated"
 status_label = "simulováno"
 title_tag = "Pravidelné výzvy · Grand Finale"
 
+[[extra.academy_links]]
+description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
+id = "confirmation-is-evidence"
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
 [[extra.audiences]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 id = "journalists"

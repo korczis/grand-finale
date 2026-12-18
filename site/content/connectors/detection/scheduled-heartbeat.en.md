@@ -29,6 +29,12 @@ status = "simulated"
 status_label = "simulated"
 title_tag = "A scheduled heartbeat, and why automation cannot confirm you"
 
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"

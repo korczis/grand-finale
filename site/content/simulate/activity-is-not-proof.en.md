@@ -17,6 +17,12 @@ path = "en/simulate/activity-is-not-proof/"
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
 title_tag = "Simulation: Activity is not confirmation · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

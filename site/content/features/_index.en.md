@@ -75,11 +75,11 @@ status_label = "implemented in the simulated core"
 title = "Your own plan rules"
 
 [[extra.items]]
-description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
+description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
 path = "en/features/visual-editor/"
 status = "implemented"
 status_label = "implemented in the simulated core"
-title = "Visual plan editor"
+title = "Plan editor"
 
 [[extra.items]]
 description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."

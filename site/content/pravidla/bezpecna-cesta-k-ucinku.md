@@ -19,10 +19,22 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Bezpečná cesta k účinku · Grand Finale"
 
+[[extra.academy_links]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+id = "plan-before-an-absence"
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
 [extra.adr]
-id = "0002"
-path = ".ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
+id = "0006"
+path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.applied]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
@@ -78,11 +90,11 @@ status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.features]]
-description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
+description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
 id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
-title = "Vizuální editor plánu"
+title = "Editor plánu"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

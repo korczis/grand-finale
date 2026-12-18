@@ -20,10 +20,16 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Only an authorized plan revision runs · Grand Finale"
 
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [extra.adr]
-id = "0002"
-path = ".ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
+id = "0006"
+path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.audiences]]
 description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
@@ -48,11 +54,11 @@ status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.features]]
-description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
+description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
 id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
-title = "Visual plan editor"
+title = "Plan editor"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

@@ -19,10 +19,16 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Přítel potvrzuje pod vlastní identitou · Grand Finale"
 
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
 [extra.adr]
-id = "0003"
-path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
+id = "0007"
+path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."

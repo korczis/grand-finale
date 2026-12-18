@@ -19,10 +19,16 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The policy proposes, the host enforces · Grand Finale"
 
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [extra.adr]
-id = "0001"
-path = ".ai/repo/adrs/0001-a-module-is-a-folder-markdown-lean-rhai-wiring-front-end-and.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0001-a-module-is-a-folder-markdown-lean-rhai-wiring-front-end-and.md"
+id = "0005"
+path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 
 [[extra.applied]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."

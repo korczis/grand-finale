@@ -20,10 +20,16 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Vědomé potvrzení uzavře cyklus · Grand Finale"
 
+[[extra.academy_links]]
+description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
+id = "confirmation-is-evidence"
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
 [extra.adr]
-id = "0003"
-path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
+id = "0007"
+path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
 description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."

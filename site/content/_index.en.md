@@ -17,7 +17,7 @@ hero = "gen/hero.svg"
 hero_alt = "Illustration: a broken connection between a phone and three friends, joined by a pre-agreed path to a sealed archive."
 kind = "home"
 lang = "en"
-lead = "You choose who checks on you, how long they wait, and which friends must agree before a message or archive is released. Silence alone never counts as proof."
+lead = "Prepare what family, friends or colleagues should receive if they cannot reach you. You choose who, when and under what conditions. Rehearse everything safely in the simulator first."
 not_death = "A missed reply is a state of the scenario, not a conclusion about your life."
 og_alt = "Grand Finale page preview"
 og_image = "social/en/page-home.png"
@@ -29,13 +29,34 @@ timeline_title = "From check-in to decision"
 title_tag = "Grand Finale: if you stop checking in, what should happen?"
 today = "Today a simulation: nothing is sent, all data is made up."
 
+[[extra.academy_lessons]]
+description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+id = "plan-before-an-absence"
+minutes = 4
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.academy_lessons]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+minutes = 4
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
+[[extra.academy_lessons]]
+description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
+id = "unknown-is-a-state"
+minutes = 5
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
 [[extra.audiences]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then two separate paths: a letter to one recipient, a sealed archive to another."
 path = "en/for/digital-legacy/"
-situation = "Jana (a synthetic character) wants a letter for her daughter and the family photo archive never to leave by mistake. The letter goes only to her daughter, the archive only to her brother, and neither before Jana truly cannot stop it."
+situation = "Jana is sorting family photographs and preparing a personal letter for her daughter. She wants her brother to receive the archive and only her daughter to receive the letter – never by mistake or before her own conditions are met."
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
@@ -44,7 +65,7 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Illustration: a phone with a question mark and a friend who answers with a signed confirmation that she reached you."
 path = "en/for/family-and-friends/"
-situation = "Ana (synthetic) receives a request: confirm within three days whether you reached Jana. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
+situation = "Ana receives a request: confirm within three days whether you reached Jana. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
@@ -53,7 +74,7 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 path = "en/for/journalists/"
-situation = "Tomáš (synthetic) is on assignment. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A trusted person needs to know whether Tomáš is silent or simply cannot be verified."
+situation = "Tomáš is on assignment. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A trusted person needs to know whether Tomáš is silent or simply cannot be verified."
 title = "A journalist off the grid: a missed check-in is not an outage"
 
 [[extra.audiences]]
@@ -62,7 +83,7 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Illustration: a sealed envelope with a lock, the hold and a single designated recipient."
 path = "en/for/whistleblowers/"
-situation = "Petra (synthetic) prepared a bundle for one specific journalist. She wants nobody to release it before every condition holds, and to be able to stop it at any point during the hold."
+situation = "Petra prepared a bundle for one specific journalist. She wants nobody to release it before every condition holds, and to be able to stop it at any point during the hold."
 title = "A confidential bundle with its own release conditions"
 
 [[extra.audiences]]
@@ -71,7 +92,7 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 path = "en/for/conflict-zones/"
-situation = "Amira (synthetic) travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
+situation = "Amira travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
@@ -125,6 +146,11 @@ title = "Try everything first"
 description = "One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and what the runtime guards."
 path = "en/how-it-works/"
 title = "How it works"
+
+[[extra.sections]]
+description = "Short lessons on continuity plans, evidence, uncertainty, trusted people, handover and safe simulation, with questions and practical exercises."
+path = "en/academy/"
+title = "Academy"
 
 [[extra.sections]]
 description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."

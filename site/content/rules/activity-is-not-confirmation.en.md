@@ -19,10 +19,16 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Neither activity nor a link fetch is a confirmation"
 
+[[extra.academy_links]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
 [extra.adr]
-id = "0003"
-path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
+id = "0007"
+path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."

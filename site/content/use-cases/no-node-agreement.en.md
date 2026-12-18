@@ -24,6 +24,12 @@ table = [["Normal course", "The friends reached a quorum, but nodes B and C answ
 timeline_alt = "Timeline (derived from the simulation): Missing node agreement leads to a pause"
 title_tag = "Missing node agreement leads to a pause · Grand Finale"
 
+[[extra.academy_links]]
+description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+id = "trusted-people"
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
 [[extra.audiences]]
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
 id = "conflict-zones"

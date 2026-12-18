@@ -25,6 +25,12 @@ table = [["Normal course", "Routine automated activity happens during the window
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
 title_tag = "Activity is not confirmation · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
 [[extra.audiences]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 id = "journalists"

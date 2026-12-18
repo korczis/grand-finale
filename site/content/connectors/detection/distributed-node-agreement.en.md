@@ -28,6 +28,12 @@ status = "simulated"
 status_label = "simulated"
 title_tag = "Independent node agreement: one failed server decides nothing"
 
+[[extra.academy_links]]
+description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+id = "trusted-people"
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"

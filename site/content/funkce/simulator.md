@@ -30,6 +30,12 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Simulátor s virtuálním časem · Grand Finale"
 
+[[extra.academy_links]]
+description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
+id = "rehearse-then-review"
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
+
 [[extra.audiences]]
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 id = "conflict-zones"

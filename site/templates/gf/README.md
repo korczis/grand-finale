@@ -17,6 +17,8 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 
 | File | What it is |
 |---|---|
+| [academy-index.html](academy-index.html) | The bilingual learning path. |
+| [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and linked real simulation scenarios. |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, the way into the simulation and the exact rules. |
 | [connector.html](connector.html) | One connector, customer first: what it does for you, who it is for, what counts (or what triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next, a way into the simulation, and its derived status. |
@@ -24,7 +26,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [connectors.html](connectors.html) | The connector atlas: the two families (detection, release), each with its groups and counts, derived from registry/connectors/*.toml by cargo xtask gen. |
 | [faq.html](faq.html) | FAQ: every question has its own anchor. |
 | [feature.html](feature.html) | A feature: its real status, what it does, the plan graph with its node highlighted, its limits and where it is used; the configuration fragment read from the reference plan sits behind the "For engineers" disclosure. |
-| [home.html](home.html) | Home, cs at / and en at /en/: full-bleed bands, mobile first. |
+| [home.html](home.html) | Customer-first landing. |
 | [how.html](how.html) | How it works: one cycle from the node kinds, the reference plan's graph and its full simulation, all derived. |
 | [list.html](list.html) | A section's index: its items with status or simulated state, from the generated front matter. |
 | [rule.html](rule.html) | A rule: trigger, conditions, authority, time boundary, result and exceptions as a table; the engine's rule ids; source, tests and ADR; every simulation step where it decided. |

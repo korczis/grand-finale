@@ -19,10 +19,16 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Neznámý stav není mlčení · Grand Finale"
 
+[[extra.academy_links]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
 [extra.adr]
-id = "0004"
-path = ".ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
-url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"
+id = "0008"
+path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.applied]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."

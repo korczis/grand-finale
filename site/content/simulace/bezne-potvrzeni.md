@@ -17,6 +17,12 @@ path = "simulace/bezne-potvrzeni/"
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
 title_tag = "Simulace: Běžné potvrzení: odpovíš a nic se neděje · Grand Finale"
 
+[[extra.academy_links]]
+description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
+id = "confirmation-is-evidence"
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

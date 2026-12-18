@@ -190,3 +190,14 @@ test('desktop landing: full-bleed, the sidebar a drawer behind the menu button',
     await expect(sidebar.locator('a').first()).toBeInViewport();
   }
 });
+
+test('the plan editor is described as the form it is, never as a diagram builder (I0051)', async ({ page }) => {
+  for (const [url, title, form] of [['funkce/vizualni-editor/', 'Editor plánu', 'formulář'], ['en/features/visual-editor/', 'Plan editor', 'form']]) {
+    const r = await page.goto(`${BASE}${url}`);
+    expect(r.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveText(title);
+    const text = await page.locator('main').innerText();
+    expect(text).toContain(form);
+    expect(text).not.toMatch(/Build your plan as a diagram|Sestav si plán jako schéma|Visual plan editor|Vizuální editor/);
+  }
+});

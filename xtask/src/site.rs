@@ -283,8 +283,42 @@ struct TraceLabel {
     en: String,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AcademyFile {
+    schema: String,
+    lesson: Vec<Lesson>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Lesson {
+    id: String,
+    slug_cs: String,
+    slug_en: String,
+    minutes: u32,
+    use_cases: Vec<String>,
+    rules: Vec<String>,
+    features: Vec<String>,
+    audiences: Vec<String>,
+    connectors: Vec<String>,
+    cs: LessonText,
+    en: LessonText,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LessonText {
+    title: String,
+    description: String,
+    body: String,
+    prompt: String,
+    answer: String,
+}
+
 struct Registry {
     site: SiteFile,
+    academy: AcademyFile,
     audiences: Vec<Audience>,
     use_cases: Vec<UseCase>,
     features: Vec<Feature>,
@@ -303,6 +337,7 @@ impl Registry {
     fn load(root: &Path) -> Result<Self, String> {
         Ok(Registry {
             site: load(root, "registry/site.toml")?,
+            academy: load(root, "registry/academy.toml")?,
             audiences: load::<AudienceFile>(root, "registry/audiences.toml")?.audience,
             use_cases: load::<UseCaseFile>(root, "registry/use_cases.toml")?.use_case,
             features: load::<FeatureFile>(root, "registry/features.toml")?.feature,
@@ -364,6 +399,8 @@ impl Registry {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Kind {
     Home,
+    Academy,
+    AcademyLesson,
     How,
     Audiences,
     Audience,
@@ -393,6 +430,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 ""
             } else {
                 "en/"
+            }
+        }
+        Kind::Academy | Kind::AcademyLesson => {
+            if cs {
+                "akademie/"
+            } else {
+                "en/academy/"
             }
         }
         Kind::How => {
@@ -493,6 +537,7 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
     let is_section = matches!(
         kind,
         Kind::Home
+            | Kind::Academy
             | Kind::Audiences
             | Kind::UseCases
             | Kind::Features
@@ -603,6 +648,20 @@ impl Ctx<'_> {
         self.root.join(rel).exists()
     }
 
+    /// Whether the ADR numbered `n` is tagged `engine`: a rule or a mechanism page cites an
+    /// engine decision, never a product one (the two shared one numbering until 2026-12-18).
+    fn adr_is_engine(&self, n: &str) -> bool {
+        self.adr_file(n)
+            .and_then(|f| std::fs::read_to_string(self.root.join(f)).ok())
+            .is_some_and(|s| {
+                s.split("\n---")
+                    .next()
+                    .unwrap_or("")
+                    .lines()
+                    .any(|l| l.trim() == "- engine")
+            })
+    }
+
     fn adr_file(&self, n: &str) -> Option<String> {
         let dir = self.root.join(".ai/repo/adrs");
         let mut names: Vec<String> = std::fs::read_dir(dir)
@@ -666,7 +725,7 @@ macro_rules! texts {
     })*};
 }
 texts!(Audience => AudienceText, UseCase => UseCaseText, Feature => FeatureText,
-       Rule => RuleText, Arch => ArchText, Faq => Qa);
+       Rule => RuleText, Arch => ArchText, Faq => Qa, Lesson => LessonText);
 
 /// One generated page: its route, the counterpart's route, and its front matter.
 struct Page {
@@ -893,6 +952,13 @@ fn social(kind: &str, id: &str, lang: &str, alt: String) -> Option<(String, Stri
     Some((format!("social/{lang}/{kind}-{id}.png"), alt))
 }
 
+fn link_lesson(lesson: &Lesson, lang: &str) -> Value {
+    let t = lesson.get(lang);
+    json!({"title": t.title, "description": t.description, "id": lesson.id,
+           "minutes": lesson.minutes,
+           "path": route(Kind::AcademyLesson, lang, Some(slug(lang, &lesson.slug_cs, &lesson.slug_en)))})
+}
+
 fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
     let reg = ctx.reg;
     let mut pages = Vec::new();
@@ -1008,6 +1074,16 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 ))
             )),
         );
+        extra.insert(
+            "academy_lessons".into(),
+            json!(reg
+                .academy
+                .lesson
+                .iter()
+                .take(3)
+                .map(|lesson| link_lesson(lesson, lang))
+                .collect::<Vec<_>>()),
+        );
         extra.insert("audiences_title".into(), json!(h.audiences_title));
         extra.insert("audiences".into(), json!(audiences));
         extra.insert("status_note".into(), json!(h.status_note));
@@ -1028,6 +1104,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("hero_alt".into(), json!(ui("hero_alt")));
         let sections: Vec<Value> = [
             (Kind::How, "how"),
+            (Kind::Academy, "academy"),
             (Kind::UseCases, "use_cases"),
             (Kind::Features, "features"),
             (Kind::Rules, "rules"),
@@ -1625,6 +1702,106 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             home.clone(),
         ));
 
+        // Academy: a localized learning path with lessons and linked engine-backed practice.
+        let lesson_link = |l: &Lesson| link_lesson(l, lang);
+        let lessons = &reg.academy.lesson;
+        let items: Vec<Value> = lessons.iter().map(&lesson_link).collect();
+        let mut index = list_page(reg, lang, Kind::Academy, "academy", items, home.clone());
+        index.template = "gf/academy-index.html";
+        index.extra.insert(
+            "total_minutes".into(),
+            json!(lessons.iter().map(|l| l.minutes).sum::<u32>()),
+        );
+        pages.push(index);
+        for (i, lesson) in lessons.iter().enumerate() {
+            let t = lesson.get(lang);
+            let mut extra = Map::new();
+            extra.insert("kind".into(), json!("academy-lesson"));
+            extra.insert("id".into(), json!(lesson.id));
+            extra.insert("minutes".into(), json!(lesson.minutes));
+            extra.insert("prompt".into(), json!(t.prompt));
+            extra.insert("answer".into(), json!(t.answer));
+            extra.insert(
+                "use_cases".into(),
+                json!(lesson
+                    .use_cases
+                    .iter()
+                    .map(|u| ctx.link_use_case(u, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "rules".into(),
+                json!(lesson
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "features".into(),
+                json!(lesson
+                    .features
+                    .iter()
+                    .map(|f| ctx.link_feature(f, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "audiences".into(),
+                json!(lesson
+                    .audiences
+                    .iter()
+                    .map(|a| ctx.link_audience(a, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "connectors".into(),
+                json!(lesson.connectors.iter().map(|id| {
+                    let c = reg.connectors.iter().find(|c| &c.id == id).expect("checked");
+                    let t = c.get(lang);
+                    json!({"id": c.id, "title": t.title, "description": t.description, "path": c.path(lang)})
+                }).collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "lessons".into(),
+                json!(lessons
+                    .iter()
+                    .filter(|l| l.id != lesson.id)
+                    .map(&lesson_link)
+                    .collect::<Vec<_>>()),
+            );
+            if let Some(p) = i.checked_sub(1).and_then(|j| lessons.get(j)) {
+                extra.insert("previous".into(), lesson_link(p));
+            }
+            if let Some(n) = lessons.get(i + 1) {
+                extra.insert("next".into(), lesson_link(n));
+            }
+            pages.push(Page {
+                kind: Kind::AcademyLesson,
+                lang: lang.into(),
+                path: route(
+                    Kind::AcademyLesson,
+                    lang,
+                    Some(slug(lang, &lesson.slug_cs, &lesson.slug_en)),
+                ),
+                alt: route(
+                    Kind::AcademyLesson,
+                    other(lang),
+                    Some(slug(other(lang), &lesson.slug_cs, &lesson.slug_en)),
+                ),
+                title: t.title.clone(),
+                description: t.description.clone(),
+                template: "gf/academy.html",
+                weight: Some(i as i64 + 1),
+                crumbs: vec![
+                    home.clone(),
+                    crumb_section(reg, lang, Kind::Academy, "academy"),
+                ],
+                social: social("lesson", &lesson.id, lang, t.title.clone()),
+                extra,
+                body: t.body.trim().to_string() + "\n",
+            });
+        }
+
         // FAQ.
         let qa: Vec<Value> = reg
             .site
@@ -1725,6 +1902,22 @@ fn check_registry(ctx: &mut Ctx) {
                 x.slug_en.as_str(),
             )
         }))
+        .chain(reg.connectors.iter().map(|x| {
+            (
+                "connector",
+                x.id.as_str(),
+                x.slug_cs.as_str(),
+                x.slug_en.as_str(),
+            )
+        }))
+        .chain(reg.academy.lesson.iter().map(|x| {
+            (
+                "lesson",
+                x.id.as_str(),
+                x.slug_cs.as_str(),
+                x.slug_en.as_str(),
+            )
+        }))
         .chain(reg.arch.iter().map(|x| {
             (
                 "architecture",
@@ -1754,6 +1947,48 @@ fn check_registry(ctx: &mut Ctx) {
         }
     }
     let has = |k: &str, id: &str| ids.contains(&(k, id));
+    if reg.academy.schema != "grand-finale.academy/v1" {
+        probs.push(format!(
+            "academy: unsupported schema '{}'",
+            reg.academy.schema
+        ));
+    }
+    if reg.academy.lesson.is_empty() {
+        probs.push("academy: at least one lesson is required".into());
+    }
+    for lesson in &reg.academy.lesson {
+        if lesson.minutes == 0 || lesson.use_cases.is_empty() {
+            probs.push(format!(
+                "lesson '{}': positive duration and a practice scenario required",
+                lesson.id
+            ));
+        }
+        for (kind, targets) in [
+            ("use_case", &lesson.use_cases),
+            ("rule", &lesson.rules),
+            ("feature", &lesson.features),
+            ("audience", &lesson.audiences),
+            ("connector", &lesson.connectors),
+        ] {
+            for id in targets {
+                if !has(kind, id) {
+                    probs.push(format!("lesson '{}': unknown {kind} '{id}'", lesson.id));
+                }
+            }
+        }
+        for lang in LANGS {
+            let t = lesson.get(lang);
+            if [&t.title, &t.description, &t.body, &t.prompt, &t.answer]
+                .iter()
+                .any(|text| text.trim().is_empty())
+            {
+                probs.push(format!(
+                    "lesson '{}' ({lang}): incomplete translation",
+                    lesson.id
+                ));
+            }
+        }
+    }
     for a in &reg.audiences {
         for u in std::iter::once(&a.use_case).chain(&a.also) {
             if !has("use_case", u) {
@@ -1839,6 +2074,11 @@ fn check_registry(ctx: &mut Ctx) {
         }
         if ctx.adr_file(&r.adr).is_none() {
             probs.push(format!("rule '{}': no .ai/repo/adrs/{}-*.md", r.id, r.adr));
+        } else if !ctx.adr_is_engine(&r.adr) {
+            probs.push(format!(
+                "rule '{}': ADR {} is not an engine decision",
+                r.id, r.adr
+            ));
         }
         for e in &r.engine_rules {
             let in_trace = ctx.sims.values().any(|s| {
@@ -1865,6 +2105,11 @@ fn check_registry(ctx: &mut Ctx) {
         if ctx.adr_file(&a.adr).is_none() {
             probs.push(format!(
                 "architecture '{}': no .ai/repo/adrs/{}-*.md",
+                a.id, a.adr
+            ));
+        } else if !ctx.adr_is_engine(&a.adr) {
+            probs.push(format!(
+                "architecture '{}': ADR {} is not an engine decision",
                 a.id, a.adr
             ));
         }
@@ -1995,6 +2240,7 @@ fn config(reg: &Registry) -> String {
         for k in [
             "audiences",
             "use_cases",
+            "academy",
             "features",
             "connectors",
             "rules",
@@ -2011,6 +2257,7 @@ fn config(reg: &Registry) -> String {
             ("home", Kind::Home),
             ("how", Kind::How),
             ("audiences", Kind::Audiences),
+            ("academy", Kind::Academy),
             ("use_cases", Kind::UseCases),
             ("features", Kind::Features),
             ("connectors", Kind::Connectors),
@@ -2055,7 +2302,8 @@ fn config(reg: &Registry) -> String {
         }
         all.insert(
             "nav_order".into(),
-            "how audiences use_cases features connectors rules simulate architecture faq".into(),
+            "how audiences use_cases academy features connectors rules simulate architecture faq"
+                .into(),
         );
         for (k, v) in &all {
             s.push_str(&format!("{k} = {}\n", esc(v)));
@@ -2102,6 +2350,31 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     let mut pages = build_pages(&mut ctx);
     connectors::pages(&mut ctx, &mut pages);
+    // Reverse the typed Academy links into the source entities, including their simulations.
+    for page in &mut pages {
+        let Some(id) = page.extra.get("id").and_then(Value::as_str) else {
+            continue;
+        };
+        let lang = page.lang.as_str();
+        let lessons: Vec<Value> = reg.academy.lesson.iter().filter(|l| {
+            let ids = match page.kind {
+                Kind::Audience => &l.audiences,
+                Kind::UseCase | Kind::Simulation => &l.use_cases,
+                Kind::Rule => &l.rules,
+                Kind::Feature => &l.features,
+                Kind::DetectionConnector | Kind::ReleaseConnector => &l.connectors,
+                _ => return false,
+            };
+            ids.iter().any(|target| target == id)
+        }).map(|l| {
+            let t = l.get(lang);
+            json!({"title": t.title, "description": t.description, "id": l.id,
+                   "path": route(Kind::AcademyLesson, lang, Some(slug(lang, &l.slug_cs, &l.slug_en)))})
+        }).collect();
+        if !lessons.is_empty() {
+            page.extra.insert("academy_links".into(), json!(lessons));
+        }
+    }
     let mut rendered = BTreeMap::new();
     for p in &pages {
         let file = content_file(p.kind, &p.path, &p.lang);
@@ -2237,6 +2510,7 @@ pub fn cards(root: &Path) -> Result<usize, String> {
         for key in [
             "audiences",
             "use_cases",
+            "academy",
             "features",
             "rules",
             "simulate",
@@ -2248,6 +2522,16 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             write(lang, &format!("page-{key}"), SITE_NAME, &t, &d, None)?;
         }
         let k = |key: &str| sec.get(key).cloned().unwrap_or_default();
+        for lesson in &reg.academy.lesson {
+            write(
+                lang,
+                &format!("lesson-{}", lesson.id),
+                &k("academy"),
+                &lesson.get(lang).title,
+                &lesson.get(lang).description,
+                None,
+            )?;
+        }
         for a in &reg.audiences {
             write(
                 lang,
