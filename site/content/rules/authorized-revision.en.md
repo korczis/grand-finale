@@ -48,11 +48,11 @@ status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.features]]
-description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
+description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
 id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
-title = "Visual plan editor"
+title = "Plan editor"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

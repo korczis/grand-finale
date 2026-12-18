@@ -708,11 +708,11 @@ status = "implemented"
 title = "Vlastní pravidla plánu"
 
 [[extra.features]]
-description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
+description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
 id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
-title = "Vizuální editor plánu"
+title = "Editor plánu"
 
 [[extra.features]]
 description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
