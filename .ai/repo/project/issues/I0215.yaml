@@ -1,0 +1,22 @@
+id: I0215
+title: "The production check reads each page of the site once, and asks again for a refused file"
+slug: live-check-reads-once
+milestone: M005
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The production check finishes inside its time limits without asking the host for the same page over and over, and one 5xx on a script or a style does not turn it red."
+why: "The production check of eb44d01a (run 50289064398, 2026-12-18) was red with 1658 tests passed and no fault in the site. One test read every page from production one by one, the ones with a drawing five times more: 2.3 minutes against a limit of 30 seconds. Another met one 503 on a file of a page that had itself answered 200, and I0212 asks again only for the page."
+scope:
+  - "tests/e2e/"
+depends_on: [I0212]
+acceptance_criteria:
+  - "In the live check every page is read once at the start, in parallel, and all workers read that copy"
+  - "A page is loaded again while the host answers it or one of its files with a 5xx, also at an address with a #"
+  - "A 5xx that stays, any 404 and a 5xx a test planted itself are still seen by the test"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "a green production check on the main branch that contains the change"
+created_at: 2026-12-18
+updated_at: 2026-12-18

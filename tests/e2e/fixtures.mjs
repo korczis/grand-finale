@@ -43,9 +43,34 @@ export async function serveBuild(context) {
 // 5xx or drops the connection right after a deploy is retried (3 times, 2 s apart, 30 s per try);
 // a 404 still fails at once.
 const CURL = ['-fsSL', '--retry', '3', '--retry-delay', '2', '--retry-connrefused', '--max-time', '30'];
-export function siteText(rel) {
-  if (!LIVE) return fs.readFileSync(path.join(PUBLIC, rel), 'utf8');
-  return execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8' });
+const curled = (rel) => execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8' });
+
+/** What this run has read of the live site, shared by all its workers; coverage-setup.mjs empties it
+ * and reads every page once. Each test used to ask the host for the pages again, one by one. */
+export const LIVE_DIR = path.join(ROOT, 'test-results/live');
+function keep(dir, rel, text) {
+  const f = path.join(dir, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(`${f}.${process.pid}`, text);
+  fs.renameSync(`${f}.${process.pid}`, f);
+  return text;
+}
+export function siteText(rel, { live = LIVE, ask = curled, dir = LIVE_DIR } = {}) {
+  const f = path.join(live ? dir : PUBLIC, rel);
+  return live && !fs.existsSync(f) ? keep(dir, rel, ask(rel)) : fs.readFileSync(f, 'utf8');
+}
+
+/** Reads many files of the live site at once. A file the host does not give is left for `siteText`
+ * to ask for again and refuse. */
+export async function readAhead(rels, { live = LIVE, get = fetch, dir = LIVE_DIR, lanes = 8 } = {}) {
+  const left = live ? [...new Set(rels)].filter((rel) => !fs.existsSync(path.join(dir, rel))) : [];
+  await Promise.all(Array.from({ length: lanes }, async () => {
+    while (left.length) {
+      const rel = left.pop();
+      const res = await get(BASE + rel).catch(() => null);
+      if (res?.ok) keep(dir, rel, await res.text());
+    }
+  }));
 }
 
 // What the host answers in the live check, asked again in siteText's way: a 5xx that passes is the
@@ -62,13 +87,33 @@ async function untilAnswered(ask, { tries = 4, wait = 2000 } = {}) {
 
 export const hostAnswer = (request, url, patience) => untilAnswered(() => request.get(url), patience);
 
-/** Makes `page.goto` open a page again while the host answers it with a 5xx. What the refused load
- * wrote to the console goes with it; every other error stays for the test to see. */
-export function openPatiently(page, errors, patience) {
+/** Whether the host gave this answer; one a test plants with `route.fulfill` has no server. */
+const fromHost = async (response) => (await response.serverAddr()) !== null;
+
+/** Makes `page.goto` load a page again while the host answers it, or a file it loads with it, with a
+ * 5xx. What the refused load wrote to the console goes with it; every other error stays for the
+ * test to see, and so does a 5xx the test planted itself. A reload, because opening the same address
+ * with a `#` again loads nothing. */
+export function openPatiently(page, errors, { counts = fromHost, ...patience } = {}) {
   const open = page.goto.bind(page);
-  page.goto = (...args) => {
+  page.goto = async (...args) => {
     const before = errors.length;
-    return untilAnswered(() => { errors.length = before; return open(...args); }, patience);
+    let refusals;
+    const watch = (r) => { if (r.status() >= 500 && r.url().startsWith(BASE)) refusals.push(r); };
+    let load = () => open(...args);
+    let answer;
+    page.on('response', watch);
+    try {
+      await untilAnswered(async () => {
+        errors.length = before;
+        refusals = [];
+        answer = await load();
+        load = () => page.reload(args[1]);
+        for (const r of refusals) if (await counts(r)) return r;
+        return null;
+      }, patience);
+    } finally { page.off('response', watch); }
+    return answer;
   };
 }
 
