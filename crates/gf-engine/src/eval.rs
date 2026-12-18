@@ -710,6 +710,9 @@ impl<'p> Ev<'p> {
                     let mut confirmed_at = None;
                     let mut sos_at = None;
                     let (mut activity, mut rejected) = (0i64, 0i64);
+                    // Ingest keeps every copy of an SOS, so a refused one delivered again is told
+                    // apart here: a policy reads how many refusals a window saw.
+                    let mut refused_sos: Vec<&Evidence> = Vec::new();
                     for i in self.entries_in(ws, we) {
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
                         if let Some(r) = self.cancel_valid(k, ev) {
@@ -750,7 +753,17 @@ impl<'p> Ev<'p> {
                                     "a verified SOS, but this plan routes no SOS from this window",
                                     Some(seq),
                                 ),
+                                Err(_) if refused_sos.contains(&ev) => self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "ignored",
+                                    "evidence.duplicate",
+                                    "identical to a refused SOS of this window: counted once",
+                                    Some(seq),
+                                ),
                                 Err(code) => {
+                                    refused_sos.push(ev);
                                     rejected += 1;
                                     self.ev(
                                         at,

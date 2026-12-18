@@ -41,6 +41,13 @@ image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
+[[extra.audiences]]
+description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"
@@ -343,6 +350,7 @@ state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-automated-activity.svg"
 trace_digest = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -629,4 +637,19 @@ name = "Tomáš"
 paragraph = "After 3 hours an automatic scanner opened the link in the e-mail. Then came a commit, a post prepared in advance and a transaction on a blockchain. But Tomáš himself did not answer. The plan wrote the activity down and counted it neither for him nor against him. After 7 days it asked his friends, no signature came within 3 days and the plan stopped. Nothing was handed over."
 perex = "New commits appear in the repository and a post has gone out. It looks as if Tomáš is fine. But all of that can run without him, so the plan waits for a deliberate answer."
 sentence = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++

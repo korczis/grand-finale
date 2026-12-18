@@ -61,6 +61,12 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.counter]]
+path = "en/simulate/planned-absence/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A planned absence: a stand-down ahead is not enough"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -162,6 +168,7 @@ state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-forged-and-replayed.svg"
 trace_digest = "sha256:9aad5c92b46fb46ce14e45b029120a9a634d1d5cd095e0a56e3755fc5ad756c7"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -591,6 +598,11 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [extra.use_case]
 description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."

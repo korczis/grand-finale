@@ -81,7 +81,7 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "SMS check-in"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -145,7 +145,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
@@ -331,7 +331,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -505,18 +505,18 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
-description = "Shares: Escalation and grace periods"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
+description = "Shares: Forged and replayed replies · Friends' quorum: at least as many friends as the plan asks · Trusted contacts"
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.related_audiences]]
-description = "Shares: Forged and replayed replies"
-id = "whistleblowers"
-image = "gen/audience-bundle.svg"
-path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own handover conditions"
+description = "Shares: A friend's confirmation closes the cycle · Trusted contacts"
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
@@ -619,6 +619,11 @@ name = "Ana"
 paragraph = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana calls her and reaches her. She knows what she confirms, whom it is about, and that her signature counts for this cycle only."
 perex = "Jana's plan asks Ana one thing: did you reach her? Ana calls her and reaches her, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
 sentence = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [extra.use_case]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."

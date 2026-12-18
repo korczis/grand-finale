@@ -129,8 +129,46 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 title = "Handing a project to a named successor"
 
+[[extra.items]]
+description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
+path = "en/simulate/planned-absence/"
+plan = "journalist"
+scenario = "early-stand-down"
+state = "awaiting"
+state_label = "Waiting for the next cycle or evidence"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.items]]
+description = "The check-in after a walk home is missing. Two people chosen in advance get a simulated notice that contact is lost; no document moves."
+path = "en/simulate/evening-walk-home/"
+plan = "evening-walk"
+scenario = "evening-walk-missed"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "An evening walk home: one notice and nothing more"
+
 [extra.own]
 description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
 path = "en/simulate/own-keys/"
 title = "Walk a handover with your own keys"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++

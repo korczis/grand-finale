@@ -54,6 +54,7 @@ counts, and rule ids that must or must not appear.
 | `cautious-policy` | paused | A different Rhai policy changes behaviour without recompiling. |
 | `silent-release` | effected | The full path ends in the simulated release. |
 | `partition-recovery` | effected | A stale view fails round 0; round 1 agrees after the partition heals. |
+| `evening-walk-missed` | effected | A missed check-in on a class A plan raises one safety notice: no quorum, no document. |
 | `cancel-after-effect` | effected | A forged stand-down is rejected; the genuine one after the effect is recorded late. |
 
 ## The Rust tests

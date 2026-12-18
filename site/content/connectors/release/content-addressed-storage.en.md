@@ -118,7 +118,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
@@ -243,6 +243,26 @@ title = "Static website publication"
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "public"
 visibility_label = "public"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [extra.text]
 configure = ["Prepare the content and review it as if it were public for ever, because it will be.", "Strip metadata and anything that could endanger sources or other people.", "Upload nothing in advance; the plan uploads the content only at publication.", "Give this effect the strictest quorum and the longest hold in the whole plan.", "Check in the simulation that nothing happens without coordinator agreement."]

@@ -42,6 +42,13 @@ image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -157,6 +164,16 @@ status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení e-mailem"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [extra.text]
 configure = ["Na stránce plánu vytvoř přístupový klíč a pojmenuj ho.", "Přidej druhý klíč na jiném zařízení nebo bezpečnostním klíči jako zálohu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Nastav kanál, kterým ti připomenutí výzvy přijde, třeba e-mail."]

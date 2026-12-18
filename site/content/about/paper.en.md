@@ -86,6 +86,26 @@ id = "rfc9591"
 text = "D. Connolly, C. Komlo, I. Goldberg, C. Wood: The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol. RFC 9591, 2024."
 url = "https://www.rfc-editor.org/rfc/rfc9591"
 
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
 [[extra.toc]]
 id = "introduction"
 n = 1
@@ -419,7 +439,7 @@ The most serious open threat is **the operator**. The quorum and the agreement a
 
 ## 13. Simulation results {#results}
 
-The engine is checked against 19 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 19 situations this site plays. Every value comes from the engine's traces, not from the text.
+The engine is checked against 20 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 20 situations this site plays. Every value comes from the engine's traces, not from the text.
 
 | Situation | How it ended | What decided | When | Trace digest |
 |---|---|---|---|---|
@@ -430,6 +450,7 @@ The engine is checked against 19 scenarios. Each states in advance how its cycle
 | [A provider goes down](https://korczis.github.io/grand-finale/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `222e329e3eaf` |
 | [A friend contradicts themselves](https://korczis.github.io/grand-finale/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
 | [You send the stand-down early, then again in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=early-stand-down) | Stopped by you | The principal stands down: nothing happens | +24d12h | `a2c4aeb6a7d6` |
+| [You do not check in after a walk home, and your people get a notice](@/simulate/evening-walk-home.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1h32m | `9ba1823ef14c` |
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |
 | [Someone forges your reply](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `9aad5c92b46f` |
 | [Someone poses as your friends](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |

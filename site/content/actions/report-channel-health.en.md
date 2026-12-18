@@ -265,6 +265,11 @@ path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 title = "Unknown is not silence"
 
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
 [[extra.trace]]
 id = "challenge.no_channel"
 label = "No channel to issue the challenge on"

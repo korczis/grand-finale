@@ -60,6 +60,13 @@ image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.connectors_detection]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 family = "detection"
@@ -90,7 +97,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
@@ -497,6 +504,7 @@ state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 timeline = "gen/timeline-forged-and-replayed.svg"
 trace_digest = "sha256:9aad5c92b46fb46ce14e45b029120a9a634d1d5cd095e0a56e3755fc5ad756c7"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -921,4 +929,9 @@ name = "Petra"
 paragraph = "První výzvu Petra potvrdila podpisem už po 1 dni. Další cyklus začal po 14 dnech a tentokrát se ozval někdo jiný. Zopakoval její starou odpověď, podepsal se cizím klíčem, hádal kód a mířil na jinou výzvu, jiný cyklus i jinou verzi plánu. Nic z toho neprošlo. Okno skončilo jako ticho, přátelé během 3 dnů nic nepodepsali a plán se zastavil. Nikdo nic nedostal."
 perex = "Petra nedávno odpověděla správně. V dalším cyklu už ale přicházejí jen podvrhy: stará odpověď, cizí podpis, uhodnutý kód. Plán je jeden po druhém vyřadí a u každého zapíše proč."
 sentence = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 +++

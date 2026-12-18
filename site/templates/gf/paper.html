@@ -39,7 +39,7 @@
       <h2 id="references" class="mb-3 scroll-mt-20 text-2xl font-bold text-heading">{{ trans(key="paper_references", lang=lang) }}</h2>
       <ol class="space-y-2">
         {%- for r in ex.references %}
-        <li id="ref-{{ r.id }}" class="flex scroll-mt-24 gap-3 rounded-base p-2 text-base text-body target:bg-brand-softer"><span class="shrink-0 tabular-nums">[{{ loop.index }}]</span><span class="min-w-0">{{ r.text }} <a href="{{ r.url }}" class="inline-flex min-h-11 items-center break-all text-fg-brand underline hover:no-underline">{{ r.url }}</a></span></li>
+        <li id="ref-{{ r.id }}" class="flex scroll-mt-24 gap-3 rounded-base p-2 text-base text-body target:bg-brand-softer"><span class="shrink-0 tabular-nums">[{{ loop.index }}]</span><span class="min-w-0"><span lang="en">{{ r.text }}</span> <a href="{{ r.url }}" class="inline-flex min-h-11 items-center break-all text-fg-brand underline hover:no-underline">{{ r.url }}</a></span></li>
         {%- endfor %}
       </ol>
     </section>

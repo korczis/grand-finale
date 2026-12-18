@@ -71,4 +71,24 @@ title = "Plán se bezpečně zastavil kvůli rozporu"
 stage = "effected"
 text = "Lhůta uplynula bez odvolání. Engine zapsal záměr předat návod nástupci; nic se neodeslalo."
 title = "Předáno, jen simulovaně"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

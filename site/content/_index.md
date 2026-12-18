@@ -116,9 +116,69 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak větev repozitáře, která po předem dohodnuté cestě přejde k jedinému jmenovanému nástupci."
 path = "pro-koho/spravci-a-zakladatele/"
-portrait = "gen/persona-successor.svg"
+portrait = "img/persona-maintainers-founders.webp"
 situation = "Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní desítky dalších projektů. Práva k forge, registru balíčků i nasazení má jen on. Když se odmlčí, nová verze nevyjde. A kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
 title = "Projekt, který nezůstane bez správce"
+
+[[extra.audiences]]
+description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+image_alt = "Ilustrace: telefon s potvrzením, klidná řada kontrol, z nichž první dvě jsou zelené, a hrnek čaje."
+path = "pro-koho/ziju-sam/"
+portrait = "img/persona-living-alone.webp"
+situation = "Karel, vymyšlená postava, žije sám, pěstuje kytky a čaj si vaří v konvici po babičce. Děti by mu rády volaly každé ráno, jenže jemu to připadá jako dozor. Zároveň ví, že kdyby se dlouho neozval, hned by si toho nikdo nevšiml. Hledal něco mezi tím: krátkou otázku, na kterou odpoví, až bude mít chvíli."
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.audiences]]
+description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+image_alt = "Ilustrace: otevřená dílenská kniha, přesýpací hodiny, čára termínu a za ní pozdní podepsaná odpověď, která platí."
+path = "pro-koho/rodinna-firma/"
+portrait = "img/persona-family-business.webp"
+situation = "Ester, vymyšlená postava, vede knihařskou dílnu, kterou převzala od rodičů. Rozdělané zakázky, ceny papíru i přístup k účtům má v hlavě jen ona. Kdyby se dlouho neozvala, měl by někdo vědět, co dál. Jenže před trhy pracuje od rána do noci a telefon leží pod hromadou papíru. Nechce, aby zmeškaný termín vypadal, jako by dílnu zavírala."
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+image_alt = "Ilustrace: měřicí stanice u vody sama vysílá tři záznamy, ty končí u čáry a za ní zůstává otazník."
+path = "pro-koho/vyzkumnici-v-terenu/"
+portrait = "img/persona-researchers.webp"
+situation = "Arjun, vymyšlená postava, měří vodu v jezeře daleko od města. Stanice nahrává hodnoty sama, příspěvky o projektu má napsané dopředu a platby za úložiště odcházejí automaticky. Kolegové doma proto vidí čilý provoz, i když je Arjun sám už několik dní nedostupný. Chce, aby plán rozlišil, co udělal přístroj a co on."
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.audiences]]
+description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+image_alt = "Ilustrace: tři podvržené podpisy jsou odmítnuté křížkem, štít s klíčem a vedle něj zapečetěný spis."
+path = "pro-koho/obhajci-lidskych-prav/"
+portrait = "img/persona-human-rights-defenders.webp"
+situation = "Lucía, vymyšlená postava, má malou advokátní kancelář a pomáhá lidem, kterým nikdo jiný pomoct nechce. Ví, že někomu by se hodilo, kdyby její ticho nebudilo otázky. Stačilo by poslat za ni pár slov. Chce proto plán, který se nenechá uklidnit zprávou od někoho jiného, a kterému může kdokoli z kanceláře zkontrolovat záznam."
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.audiences]]
+description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+image_alt = "Ilustrace: cesta přes hřeben, obálka odeslaná před začátkem cyklu nikam nevede, druhá odeslaná včas má zelené potvrzení."
+path = "pro-koho/na-cestach-bez-doprovodu/"
+portrait = "img/persona-solo-travellers.webp"
+situation = "Klára, vymyšlená postava, chodí po horách sama a má to tak ráda. Před delší túrou chtěla mít klid, a tak plánu dopředu podepsala, že příští cyklus nemá nic dělat. Zdálo se jí to samozřejmé, jako když doma řekne, kdy se vrátí. Plán ale na sliby dopředu nehraje: odvolání platí jen pro cyklus, který právě běží."
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.audiences]]
+description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+image_alt = "Ilustrace: večerní ulice s lampami, telefon a dvě cesty k dvěma lidem, z nichž každý dostane jedno upozornění."
+path = "pro-koho/cesta-domu-v-noci/"
+portrait = "img/persona-walking-home.webp"
+situation = "Mai, vymyšlená postava, končí v pátek pozdě a domů to má kousek pěšky. Cestu zná a chodí ji ráda. Přesto se s blízkými domluvila, že by chtěli vědět, kdyby se neozvala. Nechce sdílet polohu ani psát každému zvlášť. Dnes potvrzení chybí. Proč, to plán neví a nikomu to netvrdí."
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.connector_families]]
 count = 21
@@ -254,6 +314,26 @@ title = "Zpětná vazba"
 description = "Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý důkaz."
 path = "udalosti/"
 title = "Události"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"

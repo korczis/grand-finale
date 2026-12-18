@@ -122,6 +122,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.
 [[extra.sources]]
 path = "crates/gf-engine/src/adapters.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 +++
 ```sh
 cargo run -p gf-cli -- validate fixtures/plans/journalist.plan.json

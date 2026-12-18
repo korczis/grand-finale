@@ -25,6 +25,8 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [arch-self-hosted-workflows.en.json](arch-self-hosted-workflows.en.json) | — |
 | [arch-threat-model.cs.json](arch-threat-model.cs.json) | — |
 | [arch-threat-model.en.json](arch-threat-model.en.json) | — |
+| [evening-walk.cs.json](evening-walk.cs.json) | Synthetic evening walk: a missed check-in or an SOS raises only a safety notice |
+| [evening-walk.en.json](evening-walk.en.json) | Synthetic evening walk: a missed check-in or an SOS raises only a safety notice |
 | [family-legacy.cs.json](family-legacy.cs.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [family-legacy.en.json](family-legacy.en.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [journalist-cautious.cs.json](journalist-cautious.cs.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |
