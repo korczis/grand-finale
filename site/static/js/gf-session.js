@@ -18,9 +18,6 @@ document.addEventListener('alpine:init', () => {
       if (asked && q.has('minute') && minute >= 0 && minute <= this.current.until) this.minute = Math.ceil(minute);
       this.ready = true;
     },
-    destroy() {
-      this.pause();
-    },
     get current() {
       return cases.find((c) => c.id === this.id);
     },
