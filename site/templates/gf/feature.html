@@ -7,33 +7,33 @@
 <header class="mb-8">
   <p class="mb-3">{% set st = ex.status %}{% set stl = ex.status_label %}{% include "gf/parts/status.html" %}</p>
 {%- if ex.task is defined %}<p class="gf-kicker"><a href="{{ base }}{{ ex.task.path }}" class="inline-flex min-h-11 items-center hover:underline" data-task>{{ ex.task.title }}</a></p>{% endif %}
-  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
   <p class="mt-5 flex flex-wrap gap-3">
     {%- set go = ex.walks | first %}
     <a href="{{ base }}{{ go.step }}" class="inline-flex min-h-11 items-center justify-center rounded-base bg-brand px-5 py-2.5 text-center text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-demo="{{ go.coverage }}">{% if go.coverage == "direct" %}{{ trans(key="walk_try_direct", lang=lang) }}{% else %}{{ trans(key="walk_try_other", lang=lang) }}{% endif %}: {{ go.title }}</a>
   </p>
 </header>
-<article class="format format-blue dark:format-invert max-w-3xl">{{ ctx.content | safe }}</article>
-<section class="mt-8" aria-labelledby="diagram" data-diagram>
-  <h2 id="diagram" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="diagram_feature", lang=lang) }}</h2>
+<article class="format format-blue dark:format-invert">{{ ctx.content | safe }}</article>
+<section class="gf-section" aria-labelledby="diagram" data-diagram>
+  <h2 id="diagram" class="gf-h2 mb-3">{{ trans(key="diagram_feature", lang=lang) }}</h2>
   {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
 </section>
 {% include "gf/parts/walks.html" %}
 {% set g_focus = "" %}{% include "gf/parts/moments.html" %}
-<details class="mt-8 rounded-base border border-default bg-neutral-primary p-5" data-engineers>
+<details class="gf-panel gf-section" data-engineers>
   <summary class="flex min-h-11 cursor-pointer items-center text-lg font-bold text-heading">{{ trans(key="c_engineers", lang=lang) }}: {{ trans(key="config_example", lang=lang) }}</summary>
   <p class="mt-2 mb-2 text-base sm:text-sm text-body-subtle"><code class="break-all">fixtures/plans/journalist.plan.json{{ ex.config_pointer }}</code></p>
-  <pre data-lang="json" class="max-h-[28rem] overflow-auto rounded-base border border-default bg-neutral-secondary-soft p-4 text-base sm:text-sm text-heading"><code>{{ ex.config }}</code></pre>
+  <pre data-lang="json" class="max-h-[28rem] overflow-auto rounded-base bg-neutral-secondary-medium p-4 text-base sm:text-sm text-heading"><code>{{ ex.config }}</code></pre>
 </details>
-<section class="mt-8 rounded-base border-s-4 border-warning bg-neutral-primary p-5" aria-labelledby="lim">
-  <h2 id="lim" class="font-semibold text-heading">{{ trans(key="limits", lang=lang) }}</h2>
+<section class="gf-panel border-s-4 border-s-warning gf-section" aria-labelledby="lim">
+  <h2 id="lim" class="gf-h2-box">{{ trans(key="limits", lang=lang) }}</h2>
   <p class="mt-1 text-body">{{ ex.limits | markdown(inline=true) | safe }}</p>
 </section>
 {% set ltitle = trans(key="scenario_connectors", lang=lang) %}{% set litems = config.extra.atlas.feature_connectors[ex.id] %}{% set lkey = lang ~ "_connectors" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-connectors" %}{% include "gf/parts/links.html" %}{% set lindex = false %}
 {% set ltitle = trans(key="related_rules", lang=lang) %}{% set litems = ex.rules %}{% set lid = "rules" %}{% include "gf/parts/links.html" %}
-<section id="tests" class="mt-10 scroll-mt-20" aria-labelledby="tests-h">
-  <h2 id="tests-h" class="text-xl font-bold text-heading">{{ trans(key="tests", lang=lang) }}</h2>
+<section id="tests" class="gf-section" aria-labelledby="tests-h">
+  <h2 id="tests-h" class="gf-h2">{{ trans(key="tests", lang=lang) }}</h2>
   <ul class="mt-2">{% for t in ex.tests %}<li><a class="inline-flex min-h-11 items-center break-all font-mono text-base text-fg-brand underline hover:no-underline sm:text-sm" href="{{ t.url }}">{{ t.path }}</a></li>{% endfor %}</ul>
 </section>
 {% set ltitle = trans(key="related_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "audiences" %}{% include "gf/parts/links.html" %}

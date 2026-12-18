@@ -1,9 +1,9 @@
 {#- Where each feature can be seen: `groups` holds lists of features, each with `presence` (a count and an
     address per surface); on a feature's own page it is that one feature. Wide screens read a
     table, phones one card per feature. -#}
-<section class="mt-12" aria-labelledby="presence" data-presence>
-  <h2 id="presence" class="scroll-mt-20 text-2xl font-bold text-heading">{{ ptitle }}</h2>
-  <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="presence_note", lang=lang) }}</p>
+<section class="gf-section" aria-labelledby="presence" data-presence>
+  <h2 id="presence" class="gf-h2 scroll-mt-20">{{ ptitle }}</h2>
+  <p class="mt-2 text-base text-body">{{ trans(key="presence_note", lang=lang) }}</p>
   <ul class="mt-4 divide-y divide-default rounded-base border border-default bg-neutral-primary">
     {%- for g in groups %}{% for it in g.items %}
     <li class="p-4 xl:flex xl:items-center xl:gap-4">

@@ -2,10 +2,10 @@
     its sections, a checklist and questions. Links are resolved by xtask/src/articles.rs. -#}
 {%- set a = ex.article %}
 <article class="mt-14 border-t border-default pt-10" aria-labelledby="article" data-article data-characters="{{ a.characters }}">
-  <h2 id="article" class="text-2xl font-bold text-heading md:text-3xl">{{ a.title }}</h2>
+  <h2 id="article" class="gf-h2">{{ a.title }}</h2>
   <p class="mt-2 text-base text-body">{{ a.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</p>
   <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
-  <nav class="rounded-base border border-default bg-neutral-primary p-5 lg:sticky lg:top-24 lg:order-last lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto" aria-label="{{ trans(key='article_contents', lang=lang) }}">
+  <nav class="gf-panel lg:sticky lg:top-24 lg:order-last lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto" aria-label="{{ trans(key='article_contents', lang=lang) }}">
     <p class="font-semibold text-heading">{{ trans(key="article_contents", lang=lang) }}</p>
     <ol class="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-1">
       {%- for s in a.sections %}
@@ -19,10 +19,10 @@
   {%- for s in a.sections %}
   <section aria-labelledby="{{ s.id }}" data-article-section>
     <h3 id="{{ s.id }}" class="scroll-mt-24 text-xl font-bold text-heading md:text-2xl">{{ s.title }}</h3>
-    <div class="format gf-article mt-3 max-w-3xl text-body dark:format-invert">{{ s.body | markdown | safe }}</div>
+    <div class="format gf-article mt-3 text-body dark:format-invert">{{ s.body | markdown | safe }}</div>
   </section>
   {%- endfor %}
-  <section class="max-w-3xl rounded-base border border-default bg-neutral-primary p-5 sm:p-6" aria-labelledby="article-checklist">
+  <section class="gf-panel" aria-labelledby="article-checklist">
     <h3 id="article-checklist" class="scroll-mt-24 text-xl font-bold text-heading">{{ trans(key="article_checklist", lang=lang) }}</h3>
     <ol class="mt-4 space-y-3" data-article-checklist>
       {%- for c in a.checklist %}
@@ -30,7 +30,7 @@
       {%- endfor %}
     </ol>
   </section>
-  <section class="max-w-3xl" aria-labelledby="article-questions">
+  <section aria-labelledby="article-questions">
     <h3 id="article-questions" class="scroll-mt-24 text-xl font-bold text-heading">{{ trans(key="article_questions", lang=lang) }}</h3>
     <dl class="mt-4 divide-y divide-default rounded-base border border-default bg-neutral-primary" data-article-questions>
       {%- for q in a.questions %}

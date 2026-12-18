@@ -38,7 +38,7 @@
       <input type="range" min="1" :max="total" step="1" :value="step" @input="go(Number($event.target.value))" :style="`--fill:${total > 1 ? (step - 1) / (total - 1) * 100 : 0}%`" class="h-11 min-w-0 flex-1 cursor-pointer lg:basis-full gf-range" aria-label="{{ trans(key='story_scrub', lang=lang) }}" :aria-valuetext="`{{ trans(key='sim_step', lang=lang) }} ${step}, ${offsets[step - 1]}`" data-scrub>
     </div>
   </div>
-    <aside class="min-h-72 rounded-base border border-default bg-neutral-primary p-4" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" x-cloak data-narration>
+    <aside class="gf-card min-h-72" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" x-cloak data-narration>
       <template x-if="ready"><div :class="loading && 'opacity-50'">
         <p class="text-sm text-body-subtle"><span x-text="chosen.title" class="font-medium text-heading" data-case-title></span> · {{ trans(key="sim_step", lang=lang) }} <span x-text="step"></span>/<span x-text="total"></span> · <span class="font-mono" x-text="now.offset"></span></p>
         <dl class="mt-3 space-y-3 text-base">
@@ -62,7 +62,7 @@
       <div{% if ex.graphs | length > 1 %} x-show="graph === '{{ g_src }}'"{% endif %} data-case-graph="{{ g_src }}">{% include "gf/parts/graph.html" %}</div>
       {%- endfor %}
       <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{% if p_nav %}{{ trans(key="graph_path", lang=lang) }}{% else %}{{ trans(key="story_run_note", lang=lang) }}{% endif %}</p>
-      <div x-cloak x-show="missed" class="mt-3 rounded-base border border-default bg-neutral-primary p-4 text-base text-body" aria-live="polite" data-unreached>
+      <div x-cloak x-show="missed" class="gf-card mt-3 text-base text-body" aria-live="polite" data-unreached>
         <p>{{ trans(key="how_unreached", lang=lang) }}</p>
         <ul class="mt-2 flex flex-wrap gap-2"><template x-for="c in missed || []" :key="c.id"><li><button type="button" @click="choose(c.id)" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-base text-heading hover:bg-neutral-secondary-soft" x-text="c.title"></button></li></template></ul>
       </div>

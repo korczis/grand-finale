@@ -1,5 +1,5 @@
 {#- The page's topics (`ex.tags`, derived by xtask/src/topics.rs), each a link to its own page. -#}
-<nav class="mt-12 flex flex-wrap items-center gap-2" aria-label="{{ trans(key='tags_label', lang=lang) }}" data-tags>
+<nav class="gf-section flex flex-wrap items-center gap-2" aria-label="{{ trans(key='tags_label', lang=lang) }}" data-tags>
   {%- for t in ex.tags %}
   <a rel="tag" href="{{ base }}{{ t.path }}" class="inline-flex min-h-11 items-center rounded-full border border-default bg-neutral-primary px-4 text-base text-fg-brand hover:bg-brand-softer">{{ t.title }}</a>
   {%- endfor %}
