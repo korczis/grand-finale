@@ -3,7 +3,7 @@
 // 1200x630 PNG whose declared size and type match the file. The cards themselves are generated
 // by `cargo xtask cards` and show the people the page is for (xtask/src/site.rs `cards`).
 import fs from 'node:fs';
-import { BASE, LIVE, expect, fileFor, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, LIVE, expect, fileFor, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const urls = sitemapUrls();
 const REQUIRED = [
@@ -31,7 +31,7 @@ function metas(html) {
   return out;
 }
 
-/** The bytes behind an address: from the build, or from production with siteText's patience. */
+/** The bytes of a card: from the build, or from production with siteText's patience. */
 async function bytesOf(url) {
   if (!LIVE) return fs.readFileSync(fileFor(url));
   for (let left = 3; ; left -= 1) {
@@ -42,7 +42,7 @@ async function bytesOf(url) {
   }
 }
 
-/** Eight at a time: one by one, production's hundreds of pages outlast the time limit. */
+/** Eight at a time: one by one, production's hundreds of cards outlast the time limit. */
 async function eachOf(list, act) {
   const queue = list.entries();
   await Promise.all(Array.from({ length: 8 }, async () => {
@@ -52,9 +52,9 @@ async function eachOf(list, act) {
 
 /** The tags of every page, read once, in the order of the sitemap. */
 const tags = [];
-test.beforeAll(() => eachOf(urls, async (url, i) => {
-  tags[i] = metas((await bytesOf(url)).toString('utf8'));
-}));
+test.beforeAll(() => {
+  for (const url of urls) tags.push(metas(siteText(`${url.slice(BASE.length)}index.html`)));
+});
 
 test('every page carries the full Open Graph and Twitter set', () => {
   test.slow(); // walks a whole section of the site
