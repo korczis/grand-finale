@@ -7,8 +7,8 @@ use serde_json::Value;
 use std::path::PathBuf;
 
 fn reference() -> Value {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../fixtures/plans/journalist.plan.json");
+    let path =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/plans/journalist.plan.json");
     serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
 }
 
@@ -49,7 +49,9 @@ fn the_reference_plan_passes_every_guard() {
 fn each_simulation_only_guard_refuses_its_mutation() {
     type Mutation = fn(&mut Value);
     let cases: [(&str, Mutation); 4] = [
-        ("live_carrier", |p| p["channels"][0]["carrier"] = "smtp".into()),
+        ("live_carrier", |p| {
+            p["channels"][0]["carrier"] = "smtp".into()
+        }),
         ("real_document", |p| {
             p["documents"][0]["synthetic"] = false.into()
         }),
