@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 38
+count = 39
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json", "gen/graph/maintainer-founder.cs.json"]
 id = "handover"
 kind = "topic"
@@ -462,6 +462,15 @@ title = "Kolo shody koordinátorů: všichni musí vidět totéž"
 description = "Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé podepsané odvolání nebo platná pozdní odpověď všechno zastaví."
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.groups]]
+at = "api/"
+title = "API a nástroje pro umělou inteligenci"
+
+[[extra.groups.items]]
+description = "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují."
+path = "api/"
+title = "API a nástroje pro umělou inteligenci"
 
 [[extra.others]]
 description = "Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."

@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 72
+count = 73
 graphs = ["gen/graph/journalist.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -626,6 +626,15 @@ title = "Aktivita zaznamenána, ale nic nepotvrzuje"
 description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.groups]]
+at = "api/"
+title = "API a nástroje pro umělou inteligenci"
+
+[[extra.groups.items]]
+description = "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují."
+path = "api/"
+title = "API a nástroje pro umělou inteligenci"
 
 [[extra.others]]
 description = "Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."

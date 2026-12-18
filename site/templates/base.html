@@ -57,6 +57,10 @@
 {%- elif ex.kind is not defined or ex.kind != "404" %}
 <link rel="alternate" hreflang="en" href="{{ here }}">
 {%- endif %}
+{#- The page as data: the API document of the entry it shows (rule project.public-data-has-an-api). -#}
+{%- if ex.id is defined and ex.kind in config.extra.api %}
+<link rel="alternate" type="application/json" href="{{ base }}api/v1/{{ lang }}/{{ config.extra.api[ex.kind] }}/{{ ex.id }}.json">
+{%- endif %}
 <link rel="icon" href="{{ base }}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ get_url(path='css/app.css', cachebust=true) }}">
 <script>
@@ -73,6 +77,9 @@
 {%- endif %}
 {%- if ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
 <script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
+{%- endif %}
+{%- if ex.kind is defined and ex.kind == "api" %}
+<script type="module" src="{{ get_url(path='js/gf-console.js', cachebust=true) }}"></script>
 {%- endif %}
 <script defer src="{{ base }}vendor/alpine.min.js"></script>
 {%- if ex.views is defined %}
@@ -102,5 +109,7 @@
 {% include "partials/footer.html" %}
 </div>
 <script defer src="{{ base }}vendor/flowbite.min.js"></script>
+{#- WebMCP: a browser that has it is offered the site's tools; any other loads nothing. -#}
+<script type="module">if ('toolManager' in window) import('{{ base }}js/gf-webmcp.js').then((m) => m.offer()).catch((e) => console.warn(e));</script>
 </body>
 </html>

@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "temata/zkouska-nanecisto/"
 alt_lang = "cs"
-count = 9
+count = 10
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "rehearsal"
 kind = "topic"
@@ -288,6 +288,15 @@ title = "Actions"
 description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
 path = "en/actions/simulate-a-plan/"
 title = "Simulate a plan: a whole cycle as a dry run, step by step"
+
+[[extra.groups]]
+at = "en/api/"
+title = "API and tools for AI assistants"
+
+[[extra.groups.items]]
+description = "All public data of the site as JSON, tools for a browser or an assistant, and a place to try each one yourself. The tools only read and simulate."
+path = "en/api/"
+title = "API and tools for AI assistants"
 
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."

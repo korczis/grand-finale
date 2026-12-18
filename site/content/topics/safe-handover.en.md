@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 38
+count = 39
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json", "gen/graph/maintainer-founder.en.json"]
 id = "handover"
 kind = "topic"
@@ -462,6 +462,15 @@ title = "A coordinators' round: each confirms the same state"
 description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.groups]]
+at = "en/api/"
+title = "API and tools for AI assistants"
+
+[[extra.groups.items]]
+description = "All public data of the site as JSON, tools for a browser or an assistant, and a place to try each one yourself. The tools only read and simulate."
+path = "en/api/"
+title = "API and tools for AI assistants"
 
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."

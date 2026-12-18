@@ -16,6 +16,7 @@ inventory those steps start from, and it shrinks as they land.
 | Topics of every page (`extra.tags`) and the pages under `/temata/` and `/en/topics/` | `registry/topics.toml` (which rules and features a topic is about) and the links between pages | `xtask/src/topics.rs` | `gen --check`; a page that inherits no topic and a rule or feature without one are refused; `tests/e2e/topics.spec.mjs` |
 | Connector status and `site/static/data/connectors.json` | `adapters::REGISTRY` plus `registry/connectors/` | `xtask/src/connectors.rs` | `gen --check`; `the_status_is_derived_never_typed`; `atlas.spec.mjs` |
 | Simulation data `site/static/sim/*.json` with their expected digests | `fixtures/` run by the native engine | `xtask/src/site.rs` | `gen --check`; `every_fixture_scenario_meets_its_expectation`; `simulation.spec.mjs` |
+| JSON API (`/api/v1/`: documents, indexes, schemas, OpenAPI), the tools of the console, WebMCP and the MCP server | the pages' own records, `registry/tools.toml`, the engine's runs | `xtask/src/api.rs` (`cargo xtask api`, in the site build) | `scripts/api-gate.mjs`; `scripts/tools.test.mjs`; `scripts/mcp-server.test.mjs`; `api.spec.mjs` |
 | Site counts, footer build line, social cards | registry, fixtures, git | `xtask`, `scripts/site-build.mjs` | rebuilt on every build |
 | Terminal recording pictures | `scripts/terminal-session.json` | `scripts/illustrations.mjs` | `illustrations --check` (picture against JSON only) |
 

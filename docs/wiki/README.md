@@ -28,6 +28,7 @@ overwritten. Pages in the wiki that this folder does not hold are left untouched
 | File | What it is |
 |---|---|
 | [ADR-Index.md](ADR-Index.md) | ADR Index: the architecture and product decisions, where they live, and their status |
+| [API-and-Tools.md](API-and-Tools.md) | API and Tools: the static JSON API, WebMCP in the browser and the stdio MCP server |
 | [Actions-and-Recovery.md](Actions-and-Recovery.md) | Actions and Recovery: R1, node agreement, the hold, the stand-down, effect ids and replay recovery |
 | [Adapter-Authoring.md](Adapter-Authoring.md) | Adapter Authoring: the Clock, Store and ActionSink traits, the registry, and why real adapters stay inert |
 | [Build-and-Verify.md](Build-and-Verify.md) | Build and Verify: toolchain, the CI commands, the grand-finale CLI and a first simulated run |

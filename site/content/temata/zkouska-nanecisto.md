@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "en/topics/rehearsal/"
 alt_lang = "en"
-count = 9
+count = 10
 graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
 id = "rehearsal"
 kind = "topic"
@@ -288,6 +288,15 @@ title = "Akce"
 description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
 path = "akce/vyzkouset-plan/"
 title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+
+[[extra.groups]]
+at = "api/"
+title = "API a nástroje pro umělou inteligenci"
+
+[[extra.groups.items]]
+description = "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují."
+path = "api/"
+title = "API a nástroje pro umělou inteligenci"
 
 [[extra.others]]
 description = "Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."

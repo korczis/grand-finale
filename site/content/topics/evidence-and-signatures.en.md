@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 72
+count = 73
 graphs = ["gen/graph/journalist.en.json"]
 id = "evidence"
 kind = "topic"
@@ -626,6 +626,15 @@ title = "Activity is recorded but confirms nothing"
 description = "An answer for another cycle, someone else's signature, a damaged entry or one with an impossible time is rejected, and the trace says why."
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.groups]]
+at = "en/api/"
+title = "API and tools for AI assistants"
+
+[[extra.groups.items]]
+description = "All public data of the site as JSON, tools for a browser or an assistant, and a place to try each one yourself. The tools only read and simulate."
+path = "en/api/"
+title = "API and tools for AI assistants"
 
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."
