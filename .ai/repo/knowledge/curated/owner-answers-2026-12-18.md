@@ -50,3 +50,17 @@ The plan is quoted in [next-clean-push-2026-12-18](next-clean-push-2026-12-18.md
   S06-S22 (S21 with the formal session), the site and docs session S00-S03, the site-side
   derivations of S23-S34 and S35-S50; the owner approves before the safety fixes land and
   before S49. The ADR the plan calls 0011 is 0016 (0011 is taken).
+
+## The "next clean push" plan: S03, the order of the site lane
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 03:40Z, after a fifteen-point summary of S01-S02 ([Derivation Map](../../../../docs/wiki/Derivation-Map.md)),
+as the plan's S03 asks.
+
+- Question: "S03 of the \"next clean push\" plan: do you approve the summary above (15 points)
+  and this order for my lane?"
+- Answer: "First path, then derivations (Recommended)"
+- Consequence: the site lane first delivers the first person's path of the owner's brief of
+  2026-12-18 and S35/S36 (M001); then the derivations by staleness: S33 (Roadmap, ADR index,
+  status notes), S26a (the false "schemas generated" claim), S23, S24/S25, S27/S30, S28/S29, S32,
+  S34, then S37-S48.

@@ -40,3 +40,4 @@ them. The plan's S00 lists it before `lake build`. Recorded as a candidate for t
 | S00 | baseline recorded above; all gates green on `8a02b41` | f5e6890 |
 | S01 | [Derivation Map](docs/wiki/Derivation-Map.md): 6 derived artifacts, 20 candidates, ordered by staleness; three already wrong (Roadmap, PR #1 notes, ADR index) and one false claim (JSON Schemas "generated") | this change |
 | S02 | the same page's seam table: 8 seams; 2 with no test at all (terminal recording, wiki against code), 5 with a named gap, 1 with none known | this change |
+| S03 | the owner approved the summary and the order: the first path and S35/S36 first, then the derivations by staleness ([owner answers](.ai/repo/knowledge/curated/owner-answers-2026-12-18.md)) | this change |
