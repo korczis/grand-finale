@@ -243,11 +243,19 @@ ui:
   publish: []
   evidence: []
   exempt:
-    - {path: "site/templates/gf/home.html", because: "Owner authorized the customer landing redesign on existing Flowbite 4/Tailwind without access to the private Pro reference (2026-12-18); no licensed source is used."}
-    - {path: "site/templates/partials/navbar.html", because: "Owner authorized the same bounded navigation redesign without private Pro evidence (2026-12-18)."}
-    - {path: "site/templates/gf/academy.html", because: "Owner authorized the same bounded Academy redesign without private Pro evidence (2026-12-18)."}
-    - {path: "site/styles/app.css", because: "Owner authorized the original landing styling on the existing component layer without private Pro evidence (2026-12-18)."}
-    - {path: "site/templates/gf/academy-index.html", because: "Owner authorized the same bounded Academy redesign without private Pro evidence (2026-12-18)."}
-    - {path: "site/templates/base.html", because: "Owner authorized shared shell additions for Academy cross-links without private Pro evidence (2026-12-18)."}
-    - {path: "site/templates/partials/sidebar.html", because: "Owner authorized shared navigation additions for Academy without private Pro evidence (2026-12-18)."}
-    - {path: "site/templates/gf/audience.html", because: "Owner authorized original persona artwork and its responsive placement in the audience story (2026-12-18)."}
+    - path: "site/templates/gf/home.html"
+      because: "Owner authorized the customer landing redesign on existing Flowbite 4/Tailwind without access to the private Pro reference (2026-12-18); no licensed source is used."
+    - path: "site/templates/partials/navbar.html"
+      because: "Owner authorized the same bounded navigation redesign without private Pro evidence (2026-12-18)."
+    - path: "site/templates/gf/academy.html"
+      because: "Owner authorized the same bounded Academy redesign without private Pro evidence (2026-12-18)."
+    - path: "site/styles/app.css"
+      because: "Owner authorized the original landing styling on the existing component layer without private Pro evidence (2026-12-18)."
+    - path: "site/templates/gf/academy-index.html"
+      because: "Owner authorized the same bounded Academy redesign without private Pro evidence (2026-12-18)."
+    - path: "site/templates/base.html"
+      because: "Owner authorized shared shell additions for Academy cross-links without private Pro evidence (2026-12-18)."
+    - path: "site/templates/partials/sidebar.html"
+      because: "Owner authorized shared navigation additions for Academy without private Pro evidence (2026-12-18)."
+    - path: "site/templates/gf/audience.html"
+      because: "Owner authorized original persona artwork and its responsive placement in the audience story (2026-12-18)."
