@@ -63,3 +63,13 @@ enabled and the account's Actions usage cost nothing. Question and answer verbat
 - Consequence: no self-hosted runner is registered for this public repository and no queued run
   is cancelled; the merge queue waits, and work continues locally with the site build and the
   Playwright suite run as CI runs them.
+
+## Safety Sessions brief pasted into the homenet loop: handed to this repository
+
+2026-12-18, relayed by the homenet session ("Majordomus tailnet dokumentace"), which asked the
+owner through AskUserQuestion where the pasted Grand Finale Safety Sessions brief should run.
+Answer as relayed verbatim: "Hand it to that session (Recommended)", meaning the session that owns
+~/dev/grand-finale. The homenet session touches nothing here and records the same answer in its
+own repository. Consequence: the brief is the same mission already sliced as M014 (ADR 0015,
+issues I0111-I0146); its order, two reference scenarios first, is the order the engine stack
+(#47 to #59) follows.
