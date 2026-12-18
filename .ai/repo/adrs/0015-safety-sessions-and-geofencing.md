@@ -108,6 +108,31 @@ bounded safety: a child walking home, a motorcycle ride, a hike, a solo worker. 
      fixture so the demo and the tests need no third-party tile host.
    - No real coordinates appear in a public artifact, a shared URL or a log.
 
+8. **Numbers and shapes.** GF-CJ1 refuses fractions (`crates/gf-model/src/canonical.rs`), so the
+   signed contracts carry integers only. A position is `{lat_e7, lon_e7}` (degrees times 10^7,
+   about 1 cm). Distances are whole metres and times whole seconds.
+   - A geofence is `{id, kind, role, label, node?, hysteresis_m, min_dwell_s}` plus its shape:
+     - `circle`: `center` and `radius_m`;
+     - `polygon`: `rings`, the first ring the outline and any later rings holes;
+     - `corridor`: `path` (two or more points) and `half_width_m`.
+   - `role` is one of `zone`, `start`, `destination` or `route`.
+   - v1 refuses a shape that spans the antimeridian or a pole. This is a stated limit, not a
+     silent error.
+   - GeoJSON (RFC 7946, `[lon, lat]` in WGS84) is the import and export projection: a Feature
+     with Point, Polygon or LineString geometry. Its `properties` carry the same keys. The
+     conversion lives in Rust, is served through WASM and round-trips exactly at 7 decimals.
+   - A geo observation (`grand-finale.geo-evidence/v1`) is
+     `{session, plan_digest, observer, nonce, seq, kind, position?, accuracy_m?, provenance,
+     sensor_time}`, signed like every statement.
+     - `kind` is `fix`, `unavailable` or `permission_revoked`.
+     - `provenance` is `gnss`, `network`, `manual` or `synthetic`.
+     - The host assigns the receive time and the log position. `sensor_time` is a claim and
+       never places an observation in a window.
+   - The geometry runs on f64, using only IEEE basic operations, `sqrt` and the engine's own
+     trigonometry written in Rust, with no platform libm. The same input therefore gives the
+     same bits in native code and in WASM.
+   - The trace records decisions and whole-metre distances, never raw floats.
+
 ## Consequences
 
 - Milestone M014 delivers in the order of the brief: the contract, geo evidence, the
