@@ -18,6 +18,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [follow.html](follow.html) | The next step after a simulation or a story: follow the project on GitHub (watch, discussions). |
 | [graph.html](graph.html) | The one node graph (rule project.graphs-are-responsive, component gfGraph in js/gf-graph.js). |
 | [links.html](links.html) | A titled list of links: `ltitle`, `litems`, `lid`. |
+| [player.html](player.html) | The player of situations (component gfCases in js/gf-sim.js, which the including page opens around it): timeline, graph, narration, controls and the run in the browser, all on one step of one engine trace. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |
 | [step.html](step.html) | One simulation step `s`: number (stable anchor #sN), offset, label, time, what is pending, who can intervene and the rule, in plain words; the engine rule id and its raw detail sit behind the "For engineers" disclosure. |

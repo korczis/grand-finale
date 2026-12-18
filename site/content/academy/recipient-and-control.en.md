@@ -9,6 +9,7 @@ weight = 5
 alt = "akademie/prijemce-a-kontrola/"
 alt_lang = "cs"
 answer = "No. A valid cancellation during the hold stops the handover. After real delivery, not every consequence can be automatically reversed."
+graphs = ["gen/graph/journalist.en.json"]
 id = "recipient-and-control"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +33,100 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "cancel-during-hold"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/cancel-during-hold.en.json"
+title = "You stop it during the hold"
+
+[extra.cases.decided]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+edge = "quorum:met"
+engine_rule = "cancel.stand_down"
+gate = "waiting"
+gate_label = "Waits for the servers to agree and for the hold; nothing has left"
+intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
+kind = "accepted"
+kind_label = "accepted"
+label = "The principal stands down: nothing happens"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+10d12h"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[extra.cases.story]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[extra.cases.use_case]
+description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+id = "confidential-bundle"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.cases]]
+end = "cancelled"
+end_label = "Stopped by you"
+graph = "gen/graph/journalist.en.json"
+id = "late-confirmation"
+nodes = ["schedule", "challenge", "window", "policy", "friends"]
+released = []
+src = "gen/cases/late-confirmation.en.json"
+title = "You reply late"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
+edge = "policy:escalate"
+engine_rule = "evidence.accepted.late_confirmation"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "The principal (late reply) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "Valid late reply: stand-down"
+n = 8
+node = "friends"
+node_kind = "attestation"
+node_name = "Friends are asked"
+offset = "+8d"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.decided.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[extra.cases.story]
+path = "en/simulate/late-reply/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A late reply stops the cycle"
+
+[extra.cases.use_case]
+description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+id = "late-reply"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+title = "A late reply stops the cycle"
 
 [[extra.connectors]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
@@ -142,20 +237,6 @@ id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
-
-[[extra.use_cases]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
-id = "confidential-bundle"
-path = "en/use-cases/confidential-bundle-release/"
-sim = "en/simulate/confidential-bundle-release/"
-title = "A confidential bundle and a stand-down in the hold"
-
-[[extra.use_cases]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
-id = "late-reply"
-path = "en/use-cases/late-reply/"
-sim = "en/simulate/late-reply/"
-title = "A late reply stops the cycle"
 +++
 ## Private delivery is not publication
 

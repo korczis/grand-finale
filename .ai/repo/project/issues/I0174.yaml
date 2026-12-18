@@ -1,0 +1,27 @@
+id: I0174
+milestone: M016
+title: "A connector page answers what it needs, what can fail and what proves it"
+slug: connector-page-contract
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every detection and release connector page states its purpose, evidence or effect type, permissions, configuration, limits, threats, failure states, retry, scenarios, a synthetic example, its status and proof, and related connectors."
+why: "Mission section 4E: a connector is a product entity, and a proposal must not look like an integration."
+scope:
+  - "registry/"
+  - "xtask/src/connectors.rs"
+  - "site/templates/gf/connector.html"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "The generator refuses a connector that lacks a required field or repeats a generic limit sentence"
+  - "A connector whose capability a fixture runs shows that run; any other shows a labelled explanation and no form"
+  - "Detection and release pages keep their different questions"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

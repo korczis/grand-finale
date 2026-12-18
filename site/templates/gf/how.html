@@ -1,5 +1,5 @@
-{#- How it works: one cycle from the node kinds, the reference plan's graph and its full
-    simulation, all derived. -#}
+{#- How it works: what the plan does in every situation the engine has run on it, the kinds of
+    node it is made of, and the reference run as a static record; all derived. -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
@@ -7,9 +7,35 @@
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.intro }}</p>
 </header>
-{#- The plan graph is the site's one graph component, laid out to fit the reader's width. -#}
-<div data-how-graph>{% set g_src = ex.graph_src %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}</div>
-<section class="mt-8" aria-labelledby="kinds">
+{#- "What happens when ...": one plan, every engine run on it. The situation and the step live in
+    the URL (?case=<scenario>&step=N). Graph, timeline, explanation, rule and the run in the
+    browser all show the same step of the same trace (gfCases in js/gf-sim.js). Without
+    JavaScript the comparison below and the reference run carry every fact. -#}
+<div x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.reference }}')" @keydown.window="key($event)" data-cases>
+<section aria-labelledby="cases-h">
+  <h2 id="cases-h" class="text-2xl font-bold text-heading"><a href="#cases-h" class="hover:text-fg-brand">{{ trans(key="how_cases_h", lang=lang) }}</a></h2>
+  <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="how_cases_lead", lang=lang) }}</p>
+  <p x-cloak x-show="failed" class="mt-3 text-base text-fg-danger-strong" data-case-error>{{ trans(key="sim_error", lang=lang) }}: <span x-text="failed"></span></p>
+</section>
+
+{% set p_nav = true %}{% include "gf/parts/player.html" %}
+
+<section class="mt-12" aria-labelledby="compare-h" data-compare>
+  <h2 id="compare-h" class="text-2xl font-bold text-heading"><a href="#compare-h" class="hover:text-fg-brand">{{ trans(key="how_compare_h", lang=lang) }}</a></h2>
+  <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="how_compare_lead", lang=lang) }}</p>
+  <div class="mt-4 overflow-x-auto rounded-base border border-default" tabindex="0" role="region" aria-labelledby="compare-h">
+    <table class="w-full min-w-[44rem] text-left text-base sm:text-sm text-body">
+      <thead class="bg-neutral-secondary-soft text-sm text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="how_case_pick", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_end", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_decided", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_when", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_left", lang=lang) }}</th></tr></thead>
+      <tbody>{% for c in ex.cases %}
+        <tr class="border-t border-default bg-neutral-primary" data-compare-row="{{ c.id }}"><th scope="row" class="px-4 py-1 font-medium text-heading">{% if c.story %}<a class="inline-flex min-h-11 items-center text-fg-brand hover:underline" href="{{ base }}{{ c.story.path }}">{{ c.title }}</a>{% else %}<span class="inline-flex min-h-11 items-center">{{ c.title }}</span>{% endif %}</th>
+          <td class="px-4 py-1">{{ c.end_label }}</td><td class="px-4 py-1">{{ c.decided.label }}</td><td class="px-4 py-1 font-mono">{{ c.decided.offset }}</td>
+          <td class="px-4 py-1">{% if c.released | length > 0 %}{% for r in c.released %}{{ r.recipient_labels | join(sep=", ") }}{% endfor %}{% else %}{{ trans(key="how_nothing", lang=lang) }}{% endif %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+<section class="mt-12" aria-labelledby="kinds">
   <h2 id="kinds" class="mb-3 text-2xl font-bold text-heading"><a href="#kinds" class="hover:text-fg-brand">{{ trans(key="node_kinds", lang=lang) }}</a></h2>
   <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-steps>{% for k in ex.node_kinds %}
     <li id="kind-{{ k.kind }}" class="rounded-base border border-default bg-neutral-primary p-4" data-kind="{{ k.kind }}"><h3 class="text-base font-semibold text-heading"><a href="#kind-{{ k.kind }}" class="hover:text-fg-brand hover:underline">{{ loop.index }}. {{ k.name }}</a></h3><p class="mt-1 text-base text-body">{{ k.text }}</p>
@@ -27,8 +53,8 @@
   <p class="mt-3 text-base sm:text-sm"><a class="inline-flex min-h-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.model_path }}">{{ trans(key="declared_inferred", lang=lang) }}</a> · <a class="inline-flex min-h-11 min-w-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.rules_path }}">{{ trans(key="section_rules", lang=lang) }}</a></p>
 </section>
 <section class="mt-10" aria-labelledby="ref">
-  <h2 id="ref" class="mb-3 text-2xl font-bold text-heading"><a href="#ref" class="hover:text-fg-brand">{{ trans(key="timeline", lang=lang) }}</a></h2>
-  <figure class="gf-svg mb-4 hidden overflow-hidden rounded-base border border-default sm:block" role="group" aria-label="{{ trans(key='timeline', lang=lang) }}" data-how-timeline>{{ load_data(path="static/" ~ ex.sim.timeline, format="plain") | safe }}</figure>
+  <h2 id="ref" class="mb-3 text-2xl font-bold text-heading"><a href="#ref" class="hover:text-fg-brand">{{ trans(key="how_record_h", lang=lang) }}</a></h2>
+  <figure class="gf-svg mb-4 hidden overflow-hidden rounded-base border border-default sm:block" role="group" aria-label="{{ trans(key='timeline', lang=lang) }}" data-how-timeline>{#- The figure names it in the page's language; the drawing's own name is for its file. -#}{{ load_data(path="static/" ~ ex.sim.timeline, format="plain") | replace(from='role="img" aria-label="timeline ' ~ ex.sim.scenario ~ '"', to='aria-hidden="true"') | safe }}</figure>
   <ol class="space-y-3">{% for s in ex.timeline %}{% include "gf/parts/step.html" %}{% endfor %}</ol>
 </section>
 {% endblock content %}

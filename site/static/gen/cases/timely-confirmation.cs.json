@@ -1,0 +1,342 @@
+{
+  "data": "sim/timely-confirmation.json",
+  "decided": {
+    "at": "2027-01-19T09:00:00Z",
+    "cycle": 1,
+    "detail": "deliberate response on ch.sms answers this cycle's challenge",
+    "edge": "challenge:issued",
+    "engine_rule": "evidence.accepted.deliberate_confirmation",
+    "gate": "shut",
+    "gate_label": "Nic nesmí odejít",
+    "intervene": "Ty (do konce okna kódem nebo podpisem)",
+    "kind": "accepted",
+    "kind_label": "přijato",
+    "label": "Vědomé potvrzení přijato",
+    "n": 8,
+    "node": "window",
+    "node_kind": "window",
+    "node_name": "Čas na odpověď",
+    "offset": "+15d",
+    "rule": {
+      "path": "pravidla/vedome-potvrzeni/",
+      "title": "Vědomé potvrzení uzavře cyklus"
+    },
+    "then": "Okno skončilo potvrzením",
+    "waiting": "Čeká na další cyklus nebo důkaz"
+  },
+  "end": "confirmed",
+  "end_label": "Cyklus se v klidu uzavře",
+  "graph": "gen/graph/journalist.cs.json",
+  "id": "timely-confirmation",
+  "moments": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Výzva k ozvání",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-01-06T09:00:00Z",
+      "first": 3,
+      "last": 5,
+      "name": "Konec cyklu",
+      "offset": "+2d",
+      "refused": false,
+      "waited": "2d"
+    },
+    {
+      "at": "2027-01-18T09:00:00Z",
+      "first": 6,
+      "last": 7,
+      "name": "Výzva k ozvání",
+      "offset": "+14d",
+      "refused": false,
+      "waited": "12d"
+    },
+    {
+      "at": "2027-01-19T09:00:00Z",
+      "first": 8,
+      "last": 10,
+      "name": "Konec cyklu",
+      "offset": "+15d",
+      "refused": false,
+      "waited": "1d"
+    }
+  ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "confirmed"
+          },
+          {
+            "node": "confirmed",
+            "outcome": "closed"
+          }
+        ]
+      },
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "confirmed"
+          },
+          {
+            "node": "confirmed",
+            "outcome": "closed"
+          }
+        ]
+      }
+    ]
+  },
+  "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "Nic nesmí odejít",
+      "intervene": "Ty (odpovědí na výzvu)",
+      "kind": "cycle",
+      "kind_label": "cyklus",
+      "label": "Začíná nový cyklus",
+      "n": 1,
+      "node": "schedule",
+      "node_kind": "schedule",
+      "node_name": "Plán kontrol",
+      "offset": "+0m",
+      "then": "Výzva odeslána (simulovaně)",
+      "waiting": "Vědomé potvrzení přijato (+2d)"
+    },
+    {
+      "at": "2027-01-04T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "schedule:due",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "Nic nesmí odejít",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "request",
+      "kind_label": "požadavek",
+      "label": "Výzva odeslána (simulovaně)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "Výzva k ozvání",
+      "offset": "+0m",
+      "then": "Vědomé potvrzení přijato",
+      "waiting": "Vědomé potvrzení přijato (+2d)"
+    },
+    {
+      "at": "2027-01-06T09:00:00Z",
+      "cycle": 0,
+      "detail": "deliberate response on ch.git answers this cycle's challenge",
+      "edge": "challenge:issued",
+      "engine_rule": "evidence.accepted.deliberate_confirmation",
+      "gate": "shut",
+      "gate_label": "Nic nesmí odejít",
+      "intervene": "Ty (do konce okna kódem nebo podpisem)",
+      "kind": "accepted",
+      "kind_label": "přijato",
+      "label": "Vědomé potvrzení přijato",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Čas na odpověď",
+      "offset": "+2d",
+      "rule": {
+        "path": "pravidla/vedome-potvrzeni/",
+        "title": "Vědomé potvrzení uzavře cyklus"
+      },
+      "then": "Okno skončilo potvrzením",
+      "waiting": "Začíná nový cyklus (+14d)"
+    },
+    {
+      "at": "2027-01-06T09:00:00Z",
+      "cycle": 0,
+      "detail": "1 valid confirmation(s), 1 required",
+      "edge": "challenge:issued",
+      "engine_rule": "window.confirmed",
+      "gate": "shut",
+      "gate_label": "Nic nesmí odejít",
+      "intervene": "Ty (do konce okna kódem nebo podpisem)",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Okno skončilo potvrzením",
+      "n": 4,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Čas na odpověď",
+      "offset": "+2d",
+      "rule": {
+        "path": "pravidla/vedome-potvrzeni/",
+        "title": "Vědomé potvrzení uzavře cyklus"
+      },
+      "then": "Cyklus uzavřen",
+      "waiting": "Začíná nový cyklus (+14d)"
+    },
+    {
+      "at": "2027-01-06T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 closed as confirmed",
+      "edge": "window:confirmed",
+      "engine_rule": "cycle.confirmed",
+      "gate": "stopped",
+      "gate_label": "Cyklus skončil bez předání",
+      "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Cyklus uzavřen",
+      "n": 5,
+      "node": "confirmed",
+      "node_kind": "complete",
+      "node_name": "Konec cyklu",
+      "offset": "+2d",
+      "then": "Začíná nový cyklus",
+      "waiting": "Začíná nový cyklus (+14d)"
+    },
+    {
+      "at": "2027-01-18T09:00:00Z",
+      "cycle": 1,
+      "detail": "cycle 1 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "Nic nesmí odejít",
+      "intervene": "Ty (odpovědí na výzvu)",
+      "kind": "cycle",
+      "kind_label": "cyklus",
+      "label": "Začíná nový cyklus",
+      "n": 6,
+      "node": "schedule",
+      "node_kind": "schedule",
+      "node_name": "Plán kontrol",
+      "offset": "+14d",
+      "then": "Výzva odeslána (simulovaně)",
+      "waiting": "Vědomé potvrzení přijato (+15d)"
+    },
+    {
+      "at": "2027-01-18T09:00:00Z",
+      "cycle": 1,
+      "detail": "fresh nonce bound to plan, cycle 1 and purpose liveness",
+      "edge": "schedule:due",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "Nic nesmí odejít",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "request",
+      "kind_label": "požadavek",
+      "label": "Výzva odeslána (simulovaně)",
+      "n": 7,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "Výzva k ozvání",
+      "offset": "+14d",
+      "then": "Vědomé potvrzení přijato",
+      "waiting": "Vědomé potvrzení přijato (+15d)"
+    },
+    {
+      "at": "2027-01-19T09:00:00Z",
+      "cycle": 1,
+      "detail": "deliberate response on ch.sms answers this cycle's challenge",
+      "edge": "challenge:issued",
+      "engine_rule": "evidence.accepted.deliberate_confirmation",
+      "gate": "shut",
+      "gate_label": "Nic nesmí odejít",
+      "intervene": "Ty (do konce okna kódem nebo podpisem)",
+      "kind": "accepted",
+      "kind_label": "přijato",
+      "label": "Vědomé potvrzení přijato",
+      "n": 8,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Čas na odpověď",
+      "offset": "+15d",
+      "rule": {
+        "path": "pravidla/vedome-potvrzeni/",
+        "title": "Vědomé potvrzení uzavře cyklus"
+      },
+      "then": "Okno skončilo potvrzením",
+      "waiting": "Čeká na další cyklus nebo důkaz"
+    },
+    {
+      "at": "2027-01-19T09:00:00Z",
+      "cycle": 1,
+      "detail": "1 valid confirmation(s), 1 required",
+      "edge": "challenge:issued",
+      "engine_rule": "window.confirmed",
+      "gate": "shut",
+      "gate_label": "Nic nesmí odejít",
+      "intervene": "Ty (do konce okna kódem nebo podpisem)",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Okno skončilo potvrzením",
+      "n": 9,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Čas na odpověď",
+      "offset": "+15d",
+      "rule": {
+        "path": "pravidla/vedome-potvrzeni/",
+        "title": "Vědomé potvrzení uzavře cyklus"
+      },
+      "then": "Cyklus uzavřen",
+      "waiting": "Čeká na další cyklus nebo důkaz"
+    },
+    {
+      "at": "2027-01-19T09:00:00Z",
+      "cycle": 1,
+      "detail": "cycle 1 closed as confirmed",
+      "edge": "window:confirmed",
+      "engine_rule": "cycle.confirmed",
+      "gate": "stopped",
+      "gate_label": "Cyklus skončil bez předání",
+      "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Cyklus uzavřen",
+      "n": 10,
+      "node": "confirmed",
+      "node_kind": "complete",
+      "node_name": "Konec cyklu",
+      "offset": "+15d",
+      "then": "Čeká na další cyklus nebo důkaz",
+      "waiting": "Čeká na další cyklus nebo důkaz"
+    }
+  ],
+  "story": {
+    "path": "simulace/bezne-potvrzeni/",
+    "state": "awaiting",
+    "state_label": "Čeká",
+    "title": "Běžné potvrzení: odpovíš a nic se neděje"
+  },
+  "title": "Ozveš se včas",
+  "trace_digest": "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+}

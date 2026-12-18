@@ -18,7 +18,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | File | What it is |
 |---|---|
 | [academy-index.html](academy-index.html) | The bilingual learning path. |
-| [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and linked real simulation scenarios. |
+| [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and its situations played in place: each card and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules. |
 | [connector-facet.html](connector-facet.html) | A facet of the connector atlas (kind connector-facet: every value with its explanation and count) and one value of it (kind connector-facet-value: what it means, its connectors, how they divide along the family's other facets, the sibling values, the same value in the other family and their use cases), each with a way into the explorer filtered to it. |
@@ -28,7 +28,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [faq.html](faq.html) | FAQ: every question has its own anchor. |
 | [feature.html](feature.html) | A feature: its real status, what it does, the plan graph with its node highlighted, its limits and where it is used; the configuration fragment read from the reference plan sits behind the "For engineers" disclosure. |
 | [home.html](home.html) | Customer-first landing. |
-| [how.html](how.html) | How it works: one cycle from the node kinds, the reference plan's graph and its full simulation, all derived. |
+| [how.html](how.html) | How it works: what the plan does in every situation the engine has run on it, the kinds of node it is made of, and the reference run as a static record; all derived. |
 | [list.html](list.html) | A section's index: its items with status or simulated state, from the generated front matter. |
 | [rule.html](rule.html) | A rule: trigger, conditions, authority, time boundary, result and exceptions as a table; the engine's rule ids; source, tests and ADR; every simulation step where it decided. |
 | [simulate.html](simulate.html) | The simulation index: every branch (one per use case, its simulated end state) and the plan editor, which runs the same engine in the browser. |

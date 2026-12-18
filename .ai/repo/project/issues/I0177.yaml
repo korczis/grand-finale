@@ -1,0 +1,26 @@
+id: I0177
+milestone: M016
+title: "An academy lesson ends with a question the engine answers"
+slug: academy-exercises
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Give each lesson a short decision question with explained answers and a link to the simulation that shows the result, from the existing lesson data."
+why: "Mission section 4H: lessons are read today, not practised."
+scope:
+  - "registry/"
+  - "xtask/src/"
+  - "site/templates/gf/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Every lesson has one question, every wrong answer explains why, and the right one links an engine scenario"
+  - "The questions work by keyboard and stay readable without JavaScript"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

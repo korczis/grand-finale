@@ -1,0 +1,368 @@
+//! The situations of the how-it-works page ("what happens when ...") and of the Academy's lessons:
+//! an engine run projected for one language as `grand-finale.case/v1`. Nothing is written by
+//! hand but a plain name (`case_<scenario>` in registry/site.toml): the steps, the edge that led
+//! to each node, the moments of the timeline, what the effect was allowed to do at every step and
+//! how the last cycle ended all come from the engine's trace.
+
+use super::{graph_src, offset, sim_summary, steps, Ctx, Sim};
+use gf_engine::eval::{Event, Trace};
+use serde_json::{json, Value};
+use std::collections::BTreeSet;
+
+/// The contract name every case file carries.
+pub const SCHEMA: &str = "grand-finale.case/v1";
+
+/// How a last cycle can end, in the order the page groups the situations.
+const GROUPS: [&str; 4] = ["confirmed", "cancelled", "paused", "effected"];
+
+/// The file a case is written to, under `site/static/`.
+pub fn path(scenario: &str, lang: &str) -> String {
+    format!("gen/cases/{scenario}.{lang}.json")
+}
+
+/// Every scenario that runs the same authorized plan as `reference`, grouped by how it ends and
+/// then by length, the reference itself included.
+pub fn on_plan_of(ctx: &mut Ctx, reference: &str) -> Vec<String> {
+    let digest = ctx.sims[reference].trace.plan_digest.clone();
+    let mut found: Vec<(usize, usize, String)> = Vec::new();
+    let mut unknown = Vec::new();
+    for s in ctx.sims.values().filter(|s| s.trace.plan_digest == digest) {
+        let end = ending(&s.trace);
+        match GROUPS.iter().position(|g| *g == end) {
+            Some(g) => found.push((g, s.trace.events.len(), s.scenario.clone())),
+            None => unknown.push(format!(
+                "{}: no group for a cycle that ends '{end}'",
+                s.scenario
+            )),
+        }
+    }
+    for u in unknown {
+        ctx.problem(u);
+    }
+    found.sort();
+    found.into_iter().map(|(_, _, s)| s).collect()
+}
+
+/// Every scenario a page plays: those on the reference plan and those a lesson rehearses, which
+/// may run another plan.
+pub fn played(ctx: &mut Ctx, reference: &str) -> BTreeSet<String> {
+    let mut all: BTreeSet<String> = on_plan_of(ctx, reference).into_iter().collect();
+    for u in ctx.reg.academy.lesson.iter().flat_map(|l| &l.use_cases) {
+        all.extend(ctx.use_case(u).map(|u| u.scenario.clone()));
+    }
+    all
+}
+
+/// The distinct graph projections of some case summaries, in their order.
+pub fn graphs(cases: &[Value]) -> Vec<Value> {
+    let mut out: Vec<Value> = Vec::new();
+    for c in cases {
+        if !out.contains(&c["graph"]) {
+            out.push(c["graph"].clone());
+        }
+    }
+    out
+}
+
+/// The path every cycle of a run took, in the shape of the engine's trace, so the graph marks it
+/// as it marks a run in the browser.
+pub fn path_taken(t: &Trace) -> Value {
+    let cycles: Vec<Value> = t
+        .cycles
+        .iter()
+        .map(|c| {
+            let path: Vec<Value> = c
+                .path
+                .iter()
+                .map(|s| json!({"node": s.node, "outcome": s.outcome}))
+                .collect();
+            json!({ "path": path })
+        })
+        .collect();
+    json!({ "cycles": cycles })
+}
+
+/// The result of the last cycle the trace holds.
+fn ending(t: &Trace) -> String {
+    t.cycles
+        .last()
+        .map(|c| c.result.clone())
+        .unwrap_or_default()
+}
+
+/// One situation with its steps, for its JSON file.
+pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
+    let mut st = steps(ctx, scenario, lang);
+    let summary = sim_summary(ctx, scenario, lang);
+    let reg = ctx.reg;
+    let sim = &ctx.sims[scenario];
+    let events = &sim.trace.events;
+    // An event on no node (a stand-down closing the cycle, a duplicate) happens while the plan
+    // stands where the step before it left it, so the graph keeps that place.
+    let (mut node, mut edge) = (String::new(), String::new());
+    for (i, v) in st.iter_mut().enumerate() {
+        if let Some(n) = &events[i].node {
+            node = n.clone();
+            edge = entered_by(&sim.trace, &events[i]);
+        }
+        let kind = super::node_kind(&sim.plan, Some(&node)).unwrap_or("schedule");
+        let gate = gate(sim, i);
+        v["node"] = json!(node);
+        v["node_kind"] = json!(kind);
+        v["node_name"] = json!(reg.ui(lang, &format!("nodename_{kind}")));
+        v["edge"] = json!(edge);
+        v["gate"] = json!(gate);
+        v["gate_label"] = json!(reg.ui(lang, &format!("gate_{gate}")));
+    }
+    let story = reg.use_cases.iter().find(|u| u.scenario == scenario);
+    let end = ending(&sim.trace);
+    let mut out = json!({
+        "schema": SCHEMA,
+        "id": scenario,
+        "title": reg.ui(lang, &format!("case_{scenario}")),
+        "end": end,
+        "end_label": reg.ui(lang, &format!("case_end_{end}")),
+        "data": summary["data"],
+        "graph": graph_src(sim, lang),
+        "path": path_taken(&sim.trace),
+        "plan_digest": summary["plan_digest"],
+        "trace_digest": summary["trace_digest"],
+        "released": summary["released"],
+        "decided": decided(events, &end).map(|i| st[i].clone()),
+        "moments": moments(sim, &st),
+        "steps": st,
+    });
+    if let Some(u) = story {
+        out["story"] = ctx.link_simulation(u, lang);
+    }
+    // The page check does not read these files, so a missing string is refused here.
+    if out.to_string().contains("[[missing ui.") {
+        ctx.problem(format!(
+            "{scenario} ({lang}): a case string is missing in registry/site.toml"
+        ));
+    }
+    out
+}
+
+/// The step that decided how the last cycle ended: the simulated effect itself, the evidence that
+/// confirmed or stopped it, or the last outcome before the pause. Closing the cycle is the
+/// consequence, never the reason.
+fn decided(events: &[Event], end: &str) -> Option<usize> {
+    let kind = match end {
+        "effected" => "intent",
+        "paused" => "outcome",
+        _ => "accepted",
+    };
+    events.iter().rposition(|e| e.kind == kind)
+}
+
+/// What the page itself carries of a case: enough to choose it, compare it and know which nodes
+/// it reaches, without its steps.
+pub fn summary(case: &Value, lang: &str) -> Value {
+    let steps = case["steps"].as_array().expect("project() wrote steps");
+    let mut nodes: Vec<&str> = Vec::new();
+    for n in steps.iter().filter_map(|s| s["node"].as_str()) {
+        if !n.is_empty() && !nodes.contains(&n) {
+            nodes.push(n);
+        }
+    }
+    json!({
+        "id": case["id"], "title": case["title"], "end": case["end"], "end_label": case["end_label"],
+        "src": path(case["id"].as_str().unwrap_or_default(), lang),
+        "graph": case["graph"], "nodes": nodes, "story": case["story"], "released": case["released"],
+        "decided": case["decided"],
+    })
+}
+
+/// The edge the engine took into the node of this event, as the graph names edges
+/// (`<from>:<outcome>`); empty for the first node of a cycle and for an event on no node.
+pub fn entered_by(t: &Trace, e: &Event) -> String {
+    let (Some(cycle), Some(node)) = (e.cycle, &e.node) else {
+        return String::new();
+    };
+    let Some(c) = t.cycles.iter().find(|c| c.cycle == cycle) else {
+        return String::new();
+    };
+    let at = c.path.iter().position(|s| &s.node == node);
+    // A node the cycle stood on without leaving it is not in the path yet: the last one led here.
+    let before = match at {
+        Some(i) => i.checked_sub(1),
+        None => c.path.len().checked_sub(1),
+    };
+    before
+        .map(|i| crate::graph::edge_id(&c.path[i].node, &c.path[i].outcome))
+        .unwrap_or_default()
+}
+
+/// What an effect is allowed to do at step `i`: `shut` (nothing may leave), `waiting` (the
+/// action is reached, agreement and the hold are still ahead), `released` (the simulated effect
+/// is in the trace) or `stopped` (the cycle closed without it).
+fn gate(sim: &Sim, i: usize) -> &'static str {
+    let e = &sim.trace.events[i];
+    let same = |x: &&Event| x.cycle == e.cycle;
+    let past = &sim.trace.events[..=i];
+    if past.iter().filter(same).any(|x| x.kind == "intent") {
+        return "released";
+    }
+    let closed = past
+        .iter()
+        .filter(same)
+        .any(|x| x.rule.starts_with("cycle.") || x.rule.starts_with("pause."));
+    if closed {
+        return "stopped";
+    }
+    let action = |x: &Event| super::node_kind(&sim.plan, x.node.as_deref()) == Some("action");
+    if past.iter().filter(same).any(action) {
+        "waiting"
+    } else {
+        "shut"
+    }
+}
+
+/// The timeline: the steps that share an instant are one moment. A moment says which steps it
+/// holds, how long the plan waited for it and whether evidence was refused in it.
+fn moments(sim: &Sim, steps: &[Value]) -> Vec<Value> {
+    let mut out: Vec<Value> = Vec::new();
+    let mut last = sim.opened;
+    for (i, e) in sim.trace.events.iter().enumerate() {
+        let n = i + 1;
+        let refused = e.kind == "rejected";
+        if let Some(m) = out.last_mut().filter(|m| m["at"] == json!(e.at)) {
+            m["last"] = json!(n);
+            m["refused"] = json!(m["refused"] == json!(true) || refused);
+            m["name"] = steps[i]["node_name"].clone();
+            continue;
+        }
+        let at = gf_model::time::parse_instant(&e.at).unwrap_or(last);
+        out.push(json!({
+            "at": e.at, "offset": offset(sim, &e.at), "first": n, "last": n, "refused": refused,
+            "waited": if at > last { gf_model::time::format_span(at - last) } else { String::new() },
+            "name": steps[i]["node_name"],
+        }));
+        last = at;
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::Path;
+
+    fn sim(id: &str) -> Sim {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        super::super::simulate(&root, id).unwrap()
+    }
+
+    /// The gates of a run, without repeats, in order.
+    fn gates(s: &Sim) -> Vec<&'static str> {
+        let mut g: Vec<&str> = (0..s.trace.events.len()).map(|i| gate(s, i)).collect();
+        g.dedup();
+        g
+    }
+
+    #[test]
+    fn an_effect_is_released_only_after_the_wait_and_a_closed_cycle_stays_closed() {
+        assert_eq!(
+            gates(&sim("silent-release")),
+            ["shut", "waiting", "released"]
+        );
+        assert_eq!(
+            gates(&sim("partition-recovery")),
+            ["shut", "waiting", "released"]
+        );
+        assert_eq!(
+            gates(&sim("cancel-during-hold")),
+            ["shut", "waiting", "stopped"]
+        );
+        assert_eq!(gates(&sim("channel-outage")), ["shut", "stopped"]);
+        // A stand-down after the effect is recorded and does not rewrite it.
+        assert_eq!(
+            gates(&sim("cancel-after-effect")),
+            ["shut", "waiting", "released"]
+        );
+        // The next cycle starts shut again.
+        assert_eq!(
+            gates(&sim("timely-confirmation")),
+            ["shut", "stopped", "shut", "stopped"]
+        );
+    }
+
+    #[test]
+    fn every_entered_edge_is_an_edge_of_the_plan() {
+        for id in ["silent-release", "forged-and-replayed", "late-confirmation"] {
+            let s = sim(id);
+            for e in &s.trace.events {
+                let edge = entered_by(&s.trace, e);
+                if edge.is_empty() {
+                    let first = e.node.is_none() || e.node.as_deref() == Some("schedule");
+                    assert!(first, "{id}: {} has no edge", e.rule);
+                    continue;
+                }
+                let known = s.plan.edges.iter().any(|p| {
+                    crate::graph::edge_id(&p.from, &p.on) == edge && Some(&p.to) == e.node.as_ref()
+                });
+                assert!(known, "{id}: {edge} does not lead to {:?}", e.node);
+            }
+        }
+    }
+
+    #[test]
+    fn situations_on_one_plan_take_their_own_paths() {
+        let path = |id: &str| path_taken(&sim(id).trace);
+        let nodes = |v: &Value| -> Vec<String> {
+            v["cycles"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|c| c["path"].as_array().unwrap())
+                .map(|s| s["node"].as_str().unwrap().to_string())
+                .collect()
+        };
+        let released = nodes(&path("silent-release"));
+        assert!(released.contains(&"quorum".to_string()), "{released:?}");
+        let confirmed = nodes(&path("timely-confirmation"));
+        assert!(!confirmed.contains(&"quorum".to_string()), "{confirmed:?}");
+        assert_ne!(path("channel-outage"), path("timely-confirmation"));
+    }
+
+    #[test]
+    fn a_graph_shared_by_situations_is_listed_once() {
+        let c = |g: &str| json!({ "graph": g });
+        assert_eq!(
+            graphs(&[c("a"), c("b"), c("a")]),
+            vec![json!("a"), json!("b")]
+        );
+    }
+
+    #[test]
+    fn the_deciding_step_is_the_reason_not_the_closing() {
+        let rule = |id: &str| {
+            let s = sim(id);
+            let i = decided(&s.trace.events, &ending(&s.trace)).unwrap();
+            s.trace.events[i].rule.clone()
+        };
+        assert_eq!(rule("cancel-during-hold"), "cancel.stand_down");
+        assert_eq!(
+            rule("timely-confirmation"),
+            "evidence.accepted.deliberate_confirmation"
+        );
+        assert_eq!(rule("conflicting-attestations"), "quorum.conflict");
+        assert_eq!(rule("silent-release"), "effect.simulated_release");
+    }
+
+    #[test]
+    fn moments_cover_every_step_once_and_flag_refused_evidence() {
+        let s = sim("forged-and-replayed");
+        let steps = vec![json!({"node_name": "x"}); s.trace.events.len()];
+        let m = moments(&s, &steps);
+        let mut next = 1;
+        for x in &m {
+            assert_eq!(x["first"], json!(next));
+            next = x["last"].as_u64().unwrap() + 1;
+        }
+        assert_eq!(next as usize, s.trace.events.len() + 1);
+        assert!(m.iter().any(|x| x["refused"] == json!(true)));
+        assert_eq!(m[0]["waited"], "");
+    }
+}

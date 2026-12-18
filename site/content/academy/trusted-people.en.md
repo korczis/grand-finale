@@ -9,6 +9,7 @@ weight = 4
 alt = "akademie/duveryhodni-lide/"
 alt_lang = "cs"
 answer = "No. Node agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person."
+graphs = ["gen/graph/journalist.en.json"]
 id = "trusted-people"
 kind = "academy-lesson"
 lang = "en"
@@ -32,6 +33,96 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes, all is well"
+graph = "gen/graph/journalist.en.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.en.json"
+title = "A friend reaches you"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "policy:escalate"
+engine_rule = "attestation.contact"
+gate = "shut"
+gate_label = "Nothing may leave"
+intervene = "The principal (late reply) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: contact"
+n = 7
+node = "friends"
+node_kind = "attestation"
+node_name = "Friends are asked"
+offset = "+8d"
+then = "A friend confirmed contact; the cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.cases.story]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
+[extra.cases.use_case]
+description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+id = "friend-confirmation"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.cases]]
+end = "paused"
+end_label = "The system stops and waits for a person"
+graph = "gen/graph/journalist.en.json"
+id = "no-agreement"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+released = []
+src = "gen/cases/no-agreement.en.json"
+title = "The servers do not agree"
+
+[extra.cases.decided]
+at = "2027-01-16T09:00:00Z"
+cycle = 0
+detail = "round 1 failed: 1/2 acknowledgments by the deadline"
+edge = "quorum:met"
+engine_rule = "coordination.round_failed"
+gate = "waiting"
+gate_label = "Waits for the servers to agree and for the hold; nothing has left"
+intervene = "Only the principal, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "The round fails"
+n = 18
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+12d"
+then = "Paused: waiting for a person and a new authorized revision"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.cases.decided.rule]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[extra.cases.story]
+path = "en/simulate/no-node-agreement/"
+state = "paused"
+state_label = "Paused"
+title = "Missing node agreement leads to a pause"
+
+[extra.cases.use_case]
+description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+id = "no-node-agreement"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
 
 [[extra.connectors]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -129,20 +220,6 @@ id = "node-agreement"
 path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
-
-[[extra.use_cases]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
-id = "friend-confirmation"
-path = "en/use-cases/friend-confirmation/"
-sim = "en/simulate/friend-confirmation/"
-title = "A friend's confirmation closes the cycle"
-
-[[extra.use_cases]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
-id = "no-node-agreement"
-path = "en/use-cases/no-node-agreement/"
-sim = "en/simulate/no-node-agreement/"
-title = "Missing node agreement leads to a pause"
 +++
 ## Agree on the role
 
