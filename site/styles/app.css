@@ -188,8 +188,8 @@ main code {
     padding: 0;
     border: 0;
     box-shadow: none;
-    font-size: 10.5pt;
-    line-height: 1.45;
+    font-size: 9.5pt;
+    line-height: 1.4;
   }
   [data-sheet],
   [data-sheet] * {
@@ -198,11 +198,11 @@ main code {
     border-color: #bbb !important;
   }
   [data-sheet] h3 { font-size: 17pt; line-height: 1.2; }
-  [data-sheet] h4 { font-size: 11.5pt; }
-  [data-sheet] [data-sheet-lead] { font-size: 12pt; line-height: 1.4; }
+  [data-sheet] h4 { font-size: 10.5pt; }
+  [data-sheet] [data-sheet-lead] { font-size: 11pt; line-height: 1.4; }
   [data-sheet] section { break-inside: avoid; }
   [data-sheet] [data-sheet-part] { margin-top: 3mm; }
   [data-sheet] [data-sheet-run] { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; padding-top: 3mm; }
-  [data-sheet] :is([data-sheet-moments], [data-sheet-else], [data-sheet-source]) { font-size: 9pt; line-height: 1.4; }
+  [data-sheet] :is([data-sheet-moments], [data-sheet-else], [data-sheet-source]) { font-size: 8.5pt; line-height: 1.35; }
   [data-sheet] [data-sheet-source] { margin-top: 4mm; }
 }

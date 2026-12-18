@@ -21,7 +21,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [links.html](links.html) | A titled list of links: `ltitle`, `litems`, `lid`. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
 | [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the plan graph, the narration of the current step and the scrubber, all on one step. |
-| [sheet.html](sheet.html) | A scenario's story on one A4 sheet (I0189). |
+| [sheet.html](sheet.html) | A scenario's story on one A4 sheet (I0193). |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |
 | [step.html](step.html) | One simulation step `s`: number (stable anchor #sN), offset, label, time, what is pending, who can intervene and the rule, in plain words; the engine rule id and its raw detail sit behind the "For engineers" disclosure. |

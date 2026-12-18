@@ -1,4 +1,4 @@
-//! The story of every use case in four lengths (`registry/stories.toml`, I0189): a sentence, a
+//! The story of every use case in four lengths (`registry/stories.toml`, I0193): a sentence, a
 //! lead, a paragraph and the parts of one A4 sheet. The generator refuses a story that is
 //! missing, outside its lengths, harder to read than the doctrine allows, or that states a
 //! duration its plan and its engine run do not have.

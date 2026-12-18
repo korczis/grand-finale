@@ -1,4 +1,4 @@
-// Every scenario tells its story in four lengths (I0189): a sentence on its card, a lead under the
+// Every scenario tells its story in four lengths (I0193): a sentence on its card, a lead under the
 // title, a paragraph in the story view and a sheet that prints on exactly one A4 page.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
