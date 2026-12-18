@@ -7,6 +7,7 @@ Every effect is simulated. Product story:
 - [[Features]]
 
 **Build**
+- [[One Plan in Browser and CLI]]
 - [[Build and Verify]]
 - [[Testing and Reproduction]]
 

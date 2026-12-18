@@ -7,10 +7,7 @@ on the site: <https://korczis.github.io/grand-finale/en/>. This wiki is the tech
 the engine decides, what it accepts as evidence, where the policy boundary is, and how to build
 and verify all of it from source.
 
-> **Landing note.** The engine (`crates/`, `fixtures/`, the CLI, Rust CI) lands with PR #1
-> (`feat/engine-simulator`). The site, the browser editor, the Playwright suite and
-> `docs/adr/0001` to `0006` land with PR #2 (`feat/bilingual-site`). Until they merge, links to
-> those paths on `main` answer 404. The reader's version of the mechanisms is
+> The reader's version of the mechanisms is
 > [Mechanisms and principles](https://korczis.github.io/grand-finale/en/architecture/).
 
 ## Technical map
@@ -27,6 +24,7 @@ and verify all of it from source.
 | JSON API, the public tools, WebMCP and the MCP server | `registry/tools.toml`, `xtask/src/api.rs`, `scripts/mcp-server.mjs` | [[API and Tools]] |
 | Adapter traits and registry | `crates/gf-engine/src/adapters.rs` | [[Adapter Authoring]] |
 | CLI: `grand-finale validate, describe, digest, sign, simulate, evaluate, check` | `crates/gf-cli` | [[Build and Verify]] |
+| One plan from the site to your own machine, step by step | `tests/e2e/first-person.spec.mjs` | [[One Plan in Browser and CLI]] |
 | Threats, mitigations, limits, with the rule id and test for each | all of the above | [[Threat Model]] |
 | Tests, fixture scenarios, CI, reproducing a trace digest | `crates/gf-engine/tests`, `fixtures/`, `.github/workflows/ci.yml` | [[Testing and Reproduction]] |
 | Decision records | `docs/adr/`, `.ai/repo/adrs/` | [[ADR Index]] |
@@ -39,7 +37,7 @@ and verify all of it from source.
 ## Build and verify in one screen
 
 ```sh
-git fetch origin feat/engine-simulator && git switch feat/engine-simulator   # until PR #1 merges
+git clone https://github.com/korczis/grand-finale.git && cd grand-finale
 cargo test --workspace --locked
 cargo run --quiet --locked -p gf-cli -- check fixtures/scenarios
 cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown --locked
@@ -56,13 +54,13 @@ proposed, illustrated, simulated, implemented, operationally verified.
 
 | Component | Status | Where |
 |---|---|---|
-| Plan model, validator, static invariant S1 | implemented | PR #1 (`gf-model`) |
-| Deterministic evaluator, runtime invariant R1 | implemented | PR #1 (`gf-engine`) |
-| Sandboxed Rhai policy host | implemented | PR #1 (`gf-engine/src/policy.rs`) |
-| Check-ins, escalation, friends' quorum, node agreement, hold | simulated | PR #1 fixtures |
+| Plan model, validator, static invariant S1 | implemented | `crates/gf-model` |
+| Deterministic evaluator, runtime invariant R1 | implemented | `crates/gf-engine` |
+| Sandboxed Rhai policy host | implemented | `crates/gf-engine/src/policy.rs` |
+| Check-ins, escalation, friends' quorum, node agreement, hold | simulated | `fixtures/scenarios` |
 | Release and notification effects | simulated | outbox only |
-| `grand-finale` CLI | implemented | PR #1 (`gf-cli`) |
-| Engine in WASM, browser editor | implemented | PR #2 |
+| `grand-finale` CLI | implemented | `crates/gf-cli` |
+| Engine in WASM, browser editor | implemented | `crates/gf-wasm`, `site/static/js/gf-sim.js` |
 | Real carriers (e-mail, SMS, Git, social, chain) | proposed | registered inert |
 | Network protocol between independent nodes | proposed | [[Coordination and Distribution]] |
 | Threshold custody of release material | proposed | ADR 0009 |

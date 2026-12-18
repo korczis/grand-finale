@@ -26,17 +26,14 @@ nezávislý důkaz; plán ji z mlčení nikdy neodvozuje.
 Pojmy, které tu potkáte, vysvětluje [slovník](slovnik.md). Jak jeden cyklus rozhoduje, ukazuje
 web na stránce [Jak to funguje](https://korczis.github.io/grand-finale/jak-to-funguje/).
 
-## Co je dnes na `main` a co zatím ne
+## Co je dnes na `main`
 
 | Část | Kde je | Stav (štítek podle `project.honest-status`) |
 |---|---|---|
 | Dokumentační web (Zola, Flowbite 4, Alpine.js, ECharts) | `main` | implemented (implementováno) |
 | Rozcestníky `README.md` v každé složce | `main` | implemented (implementováno) |
 | Git hooky a vrstva Majordomus (`.ai/`) | `main` | implemented (implementováno) |
-| Jádro, simulátor, CLI a sestavení pro WASM | větev `feat/engine-simulator`, [pull request #1](https://github.com/korczis/grand-finale/pull/1), zatím nesloučená | simulated (simulace) |
-
-Příkazy pro jádro (oddíl Jádro a simulace níže) fungují až po sloučení pull requestu #1, do té
-doby jen na jeho větvi.
+| Jádro, simulátor, CLI a sestavení pro WASM | `main` | simulated (simulace) |
 
 ## Co budete potřebovat
 
@@ -44,8 +41,7 @@ doby jen na jeho větvi.
 - **Zola** přesně ve verzi ze souboru `.zola-version`; sestavení webu jinou verzi odmítne.
 - **`rsvg-convert`** (librsvg) pro obrázky sociálních karet.
 - **[Majordomus](https://majordomus.dev)**: bez něj oba Git hooky odmítnou běžet.
-- **Rust** jen pro jádro: rustup si verzi přečte ze souboru `rust-toolchain.toml` na větvi
-  jádra.
+- **Rust** jen pro jádro: rustup si verzi přečte ze souboru `rust-toolchain.toml`.
 
 ## Stažení a hooky
 
@@ -85,7 +81,7 @@ Text mimo generovanou oblast píše autor, generovanou oblast nikdo ručně neup
 
 ## Jádro a simulace
 
-Tyto příkazy existují na větvi `feat/engine-simulator` (pull request #1) a spouští je její CI:
+Tyto příkazy spouští i CI:
 
 ```sh
 cargo test --workspace --locked                           # všechny testy
@@ -114,6 +110,8 @@ Nic neodejde: simulované účinky zůstanou v lokální schránce (outbox), a s
 
 ## Co dál
 
+- [Jeden plán v prohlížeči a v příkazové řádce](../wiki/One-Plan-in-Browser-and-CLI.md):
+  postup krok za krokem s otisky, které musí vyjít (anglicky).
 - [Slovník pojmů](slovnik.md) s anglickými ekvivalenty, které používá kód a web.
 - [CONTRIBUTING.md](../../CONTRIBUTING.md): jak navrhnout změnu (anglicky).
 - [SECURITY.md](../../SECURITY.md): jak soukromě nahlásit zranitelnost (anglicky).

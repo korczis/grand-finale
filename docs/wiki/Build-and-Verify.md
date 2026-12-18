@@ -4,9 +4,7 @@ This page takes you from a clone to a simulated scenario and its trace. Everythi
 your machine. **No command here has an external effect:** simulated effects are written to a
 local outbox, and every signature uses the published test keys.
 
-> **Landing note.** The crates, fixtures and the `grand-finale` command line land with PR #1
-> (`feat/engine-simulator`). Until it merges, check out that branch. There are no release
-> binaries; you build from source.
+> There are no release binaries; you build from source.
 > The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
@@ -22,8 +20,6 @@ local outbox, and every signature uses the published test keys.
 ```sh
 git clone https://github.com/korczis/grand-finale.git
 cd grand-finale
-git fetch origin feat/engine-simulator
-git switch feat/engine-simulator        # until PR #1 is merged
 ```
 
 The toolchain is pinned in `rust-toolchain.toml` (Rust 1.98.1 with the `wasm32-unknown-unknown`
@@ -32,7 +28,7 @@ checks use the same compiler.
 
 ## 2. Build and test
 
-These are the commands CI runs (`.github/workflows/ci.yml` on PR #1):
+These are the commands CI runs (`.github/workflows/ci.yml`):
 
 ```sh
 cargo fmt --all --check
@@ -147,7 +143,7 @@ exist: `journalist` and `journalist-cautious`, the same graph under a stricter p
 
 `cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown` builds
 `target/wasm32-unknown-unknown/wasm/gf_wasm.wasm`, the module the site loads for its simulations
-and the editor. Its interface is on [[WASM and Browser Editor]]; the site's copy lands with PR #2
+and the editor. Its interface is on [[WASM and Browser Editor]]; the site's copy runs
 at <https://korczis.github.io/grand-finale/en/simulate/>.
 
 ## Next
