@@ -40,18 +40,17 @@ for (const url of SIMS) {
   });
 }
 
-test('a moment is a line or two in a wide font too', async ({ page }) => {
-  await wideInter(page);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  const high = {};
-  for (const url of SIMS) {
+// One test per page: a walk over all of them ran out of its time on the Linux runner (I0205).
+for (const url of SIMS) {
+  test(`a moment is a line or two in a wide font: ${url.slice(BASE.length)}`, async ({ page }) => {
+    await wideInter(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(url);
     await ready(page);
-    const names = await page.locator('[data-timeline=play] [data-when] > a').evaluateAll((as) => as.filter((a) => a.getBoundingClientRect().height > 80).map((a) => a.querySelector('strong').innerText));
-    for (const name of names) (high[name] ??= []).push(url.slice(BASE.length));
-  }
-  expect(high).toEqual({});
-});
+    const high = await page.locator('[data-timeline=play] [data-when] > a').evaluateAll((as) => as.filter((a) => a.getBoundingClientRect().height > 80).map((a) => a.querySelector('strong').innerText));
+    expect(high).toEqual([]);
+  });
+}
 
 test('the timeline, the graph, the keys and the address are on one step', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
