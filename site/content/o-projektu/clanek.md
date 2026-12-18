@@ -309,7 +309,7 @@ Uzel `action` nejdřív znovu zkontroluje cestu, kterou cyklus opravdu prošel. 
 
 Následující tabulka je celá stopa situace, ve které autora nikdo nezastihne. Časy se počítají od začátku cyklu a poslední sloupec říká, co v tu chvíli smí opustit systém.
 
-| Kdy | Krok | Co dělá | Pravidlo jádra | Co smí odejít |
+| Kdy | Krok | Co se stalo | Pravidlo jádra | Co smí odejít |
 |---|---|---|---|---|
 | +0m | Plán kontrol | Začíná nový cyklus | `schedule.due` | Nic nesmí odejít |
 | +0m | Výzva k ozvání | Výzva odeslána (simulovaně) | `challenge.issued` | Nic nesmí odejít |

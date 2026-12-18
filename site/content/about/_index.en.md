@@ -77,7 +77,7 @@ minutes = 1
 text = "Grand Finale is an open project that turns a person's decisions into a plan that can be read, verified and replayed. The plan regularly asks whether you are all right. When you do not answer, it first finds out whether the question could have reached you at all, and only then asks the people you chose. A handover happens only when enough friends agree, when independent servers see the same evidence and when nobody stops the plan during a protective hold. Any step that cannot be verified leads to a pause, not to a guess. The decision is made by a small core with no access to a network, a clock or randomness, so the same plan and the same evidence always give the same result, on the command line and in a browser. The safety rules are also described by a formal model with machine-checked proofs. The project is in its simulation stage: it sends nothing, publishes nothing and must not be used to protect a real person in danger."
 words = 171
 +++
-## Why it exists
+### Why it exists
 
 Almost everyone has something that must not end with their being reachable: access to a family archive, a project others depend on, a message, evidence, the care of another person. Today's tools offer two extremes. Either they wait for an official proof of death, or it is enough that nobody has answered for a while. The first does not help a person lying in a hospital. The second can expose sensitive things only because someone's phone did not work.
 

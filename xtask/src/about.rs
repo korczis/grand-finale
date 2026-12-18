@@ -273,7 +273,7 @@ impl Writer<'_, '_> {
                         text("gate_label"),
                     ]
                 });
-                let head = ["tab_when", "tab_step", "tab_what", "tab_rule", "tab_gate"].map(ui);
+                let head = ["tab_when", "tab_step", "tab_event", "tab_rule", "tab_gate"].map(ui);
                 table(&head, rows.collect())
             }
             "invariants" => {
@@ -423,7 +423,14 @@ fn table(head: &[String], rows: Vec<Vec<String>>) -> String {
 
 /// The About page's headings sit below the heading of its length.
 fn one_level_down(markdown: &str) -> String {
-    markdown.replace("\n## ", "\n### ")
+    let lines = markdown
+        .trim_start()
+        .lines()
+        .map(|l| match l.strip_prefix("## ") {
+            Some(title) => format!("### {title}\n"),
+            None => format!("{l}\n"),
+        });
+    lines.collect()
 }
 
 fn check(about: &AboutFile) -> Result<(), String> {
@@ -646,7 +653,8 @@ mod tests {
                 assert!(!text.contains("[[missing"), "{lang}: {}", p.path);
             }
             assert_eq!(paper.body.matches(FIGURE).count(), 1);
-            assert!(!about.body.contains("\n## "));
+            assert!(about.body.starts_with("### "), "{lang}");
+            assert!(!about.body.lines().any(|l| l.starts_with("## ")), "{lang}");
         }
     }
 

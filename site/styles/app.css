@@ -163,6 +163,11 @@ main code {
   margin-inline: auto;
 }
 
+/* In the paper an identifier stays whole: its table scrolls inside the article instead. */
+[data-paper] .format td code {
+  white-space: nowrap;
+}
+
 /* Printing: the text alone, black on white, with every link's table and figure kept whole. */
 @media print {
   nav, aside, footer, [role='toolbar'], [data-no-print] { display: none !important; }

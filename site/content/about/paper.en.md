@@ -309,7 +309,7 @@ effect(cycle) ⇒  the window ended `elapsed`
 
 The table below is the whole trace of the situation in which nobody reaches the author. Times count from the start of the cycle, and the last column says what may leave the system at that moment.
 
-| When | Step | What it does | Engine rule | What may leave |
+| When | Step | What happened | Engine rule | What may leave |
 |---|---|---|---|---|
 | +0m | The schedule | A new cycle opens | `schedule.due` | Nothing may leave |
 | +0m | A check-in request | Challenge issued (simulated) | `challenge.issued` | Nothing may leave |

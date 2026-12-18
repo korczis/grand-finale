@@ -63,6 +63,10 @@ for (const [lang, p] of Object.entries(PAGES)) {
       expect(rows.length).toBeGreaterThan(2);
       expect(new Set(rows).size, `${rows}`).toBe(1);
     }
+    // An identifier in a cell is never broken across lines.
+    const broken = await page.locator('[data-paper] article td code').evaluateAll((cs) => cs
+      .filter((c) => c.getClientRects().length > 1).map((c) => c.textContent));
+    expect(broken).toEqual([]);
     const cited = page.locator('[data-paper] article a[href^="#ref-"]').first();
     const ref = await cited.getAttribute('href');
     await cited.click();
