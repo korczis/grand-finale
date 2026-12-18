@@ -5,7 +5,10 @@ import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
 test('llms-full.txt has the text of every page, and llms.txt leads to it', async () => {
   const text = siteText('llms-full.txt');
   const lines = text.split('\n');
-  expect(lines.filter((l) => l.startsWith(BASE))).toEqual(sitemapUrls());
+  // One part per language, each in the order of the sitemap.
+  const inEnglish = (u) => u.startsWith(`${BASE}en/`);
+  const pages = sitemapUrls();
+  expect(lines.filter((l) => l.startsWith(BASE))).toEqual([...pages.filter((u) => !inEnglish(u)), ...pages.filter(inEnglish)]);
   expect(text.match(/^# /gm)).toHaveLength(3);
   const english = text.indexOf('\n# English\n');
   const czech = text.indexOf('\n# Čeština\n');

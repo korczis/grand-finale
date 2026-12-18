@@ -1,7 +1,8 @@
 {#- The call for design partners (I0093, ADR 0013): a link to a public issue form on GitHub. The site
     itself has no form, sends nothing and stores nothing. -#}
+{%- set form = config.extra.repo_url ~ "/issues/new?template=" ~ trans(key="partner_form", lang=lang) %}
 <section class="gf-panel gf-section border-s-4 border-s-brand" aria-labelledby="partner" data-partner>
-  <h2 id="partner" class="gf-h2-box">{{ trans(key="partner_title", lang=lang) }}</h2>
+  <h2 id="partner" class="gf-h2-box"><a href="{{ form }}" class="gf-heading-link">{{ trans(key="partner_title", lang=lang) }}</a></h2>
   <p class="mt-2 text-base text-body">{{ trans(key="partner_text", lang=lang) }}</p>
-  <a href="{{ config.extra.repo_url }}/issues/new?template={{ trans(key="partner_form", lang=lang) }}" class="mt-4 inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ trans(key="partner_cta", lang=lang) }}</a>
+  <a href="{{ form }}" class="mt-4 inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ trans(key="partner_cta", lang=lang) }}</a>
 </section>
