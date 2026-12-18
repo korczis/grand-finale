@@ -1,0 +1,26 @@
+id: I0180
+milestone: M016
+title: "The home page lets a visitor try one decision"
+slug: home-live-demonstration
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Put one short demonstration from the existing simulator on the home page, with the pre-alpha limits in plain words beside it."
+why: "Mission section 4A: a visitor should see what the product does before reading about it."
+scope:
+  - "site/templates/"
+  - "site/static/js/"
+  - "xtask/src/"
+  - "tests/e2e/"
+depends_on: [I0072]
+acceptance_criteria:
+  - "The demonstration runs the engine in the browser, loads on use and keeps the first-load budget"
+  - "The page says what is simulated before the demonstration starts"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

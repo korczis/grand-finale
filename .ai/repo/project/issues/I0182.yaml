@@ -1,0 +1,27 @@
+id: I0182
+milestone: M016
+title: "Each slice is reviewed by a peer who did not write it"
+slug: independent-reviews
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Have each page family reviewed for product fit, accessibility, engine semantics, security, visuals, and languages with SEO by a reviewer who sees the code and the contracts, not the author's conclusion."
+why: "Mission section 10: a review without evidence does not count."
+scope:
+  - ".ai/repo/knowledge/curated/"
+  - "site/"
+  - "xtask/"
+  - "tests/"
+depends_on: []
+acceptance_criteria:
+  - "Every finding has an id, file, evidence, severity, reason, repair, reproduction and confidence"
+  - "Every accepted finding has a fix with a test, every refused one a written reason"
+  - "The record names who reviewed and which reviews could not be obtained"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
