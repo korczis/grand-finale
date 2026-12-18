@@ -38,6 +38,101 @@ id = "trusted-people"
 path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
+[extra.article]
+characters = 4475
+checklist = ["Napiš si, kterého omylu se bojíš víc: předčasného předání, nebo žádného.", "U každého serveru zapiš člověka, který ho smí vypnout, a jak ti to dá vědět.", "Domluv postup pro výměnu stroje: nejdřív starý vypnout, potom nový zapnout.", "Řekni správcům, že z deníku uvidí, kdy odpovídáš, a zeptej se, jestli s tím počítají.", "Zahraj si s přáteli kolo shody na papíře, než začneš cokoli instalovat."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "lide/koordinator/"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.article.links]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.article.links]]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.article.links]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.links]]
+path = "udalosti/kolo-shody-uzlu/"
+title = "Kolo shody koordinátorů: všichni musí vidět totéž"
+
+[[extra.article.links]]
+path = "simulace/nedosazena-shoda-uzlu/"
+title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.article.links]]
+path = "architektura/distribuovana-koordinace/"
+title = "Distribuovaná koordinace: co je simulované a co je návrh"
+
+[[extra.article.questions]]
+a = "Může. Stačí, aby jeho stroj podepsal jiný stav dřív, než se ostatní shodnou, a kolo propadne. Sám předání nevynutí, ale zablokovat ho umí. Proto vybírej lidi, kteří by ti řekli do očí, že s plánem nesouhlasí."
+q = "Může správce serveru předání schválně zdržet?"
+
+[[extra.article.questions]]
+a = "Plán na to chce dva různé klíče, protože každý klíč má jedinou roli. Zakázané to není, jen tím jednomu člověku svěříš dva kusy rozhodnutí. Navíc vidí do deníku a může podepsat, co v něm vyčetl, místo aby ti zavolal."
+q = "Může být správce serveru zároveň přítel, který podepisuje?"
+
+[[extra.article.sections]]
+body = """
+Jana kývla, že u ní může stát jeden z Markových serverů. Dostala krabičku velikosti knihy a strčila ji pod schody vedle vysavače. Od té doby na ni většinou nemyslí. Jen když vypadne proud, vzpomene si, že by ji měla zkontrolovat, a někdy to i udělá.
+
+Přesto na ní něco visí. Server pod schody si vede stejný [deník](/grand-finale/slovnik/#evidence-log) jako ty ostatní, takže by v něm Jana viděla, kdy [výzvy](/grand-finale/slovnik/#challenge) odcházejí a kdy na ně Marek odpovídá. Obsah, který se má jednou předat, v něm nenajde. O rytmu jeho života ale ví víc než většina společných známých. To má vědět dřív, než řekne ano, a on taky.
+
+[Koordinátor](/grand-finale/lide/koordinator/) je tedy víc domluva než stroj. Jana potřebuje vědět, že ho nesmí jen tak odpojit kvůli vysavači, komu zavolat, když začne blikat, a že za jeho podpis neručí svým úsudkem. Server potvrzuje, co je v deníku. Na to, jestli je Marek v pořádku, se Jany takhle nikdo neptá."""
+id = "article-day"
+title = "Krabička pod Janinými schody"
+
+[[extra.article.sections]]
+body = """
+Předat příliš brzy, nebo nepředat vůbec. Počet serverů a potřebných hlasů není technický detail, je to odpověď na tuhle otázku. Když budeš chtít shodu všech, předčasné předání ztížíš, ale stačí jedna vytažená zástrčka a nestane se nic. Když ti bude stačit jediný hlas, zástrčka nevadí, zato za všechny servery rozhodne kterýkoli stroj sám. Podpisy [přátel](/grand-finale/slovnik/#friend) ani [ochrannou lhůtu](/grand-finale/slovnik/#hold) tím neobejde, ale tahle pojistka je pryč.
+
+Vzorové [plány](/grand-finale/slovnik/#plan) volí dva ze tří serverů. Jeden se smí rozbít a jeden sám nic neprosadí. Pro rodinné fotografie, jaké předává [Jana v jiném příběhu](/grand-finale/scenare/predani-digitalniho-archivu/), je to rozumný střed. U věcí, jejichž předání nejde vzít zpátky a mohlo by někomu ublížit, přidej radši přísnost než pohodlí.
+
+Dřív než přidáš čtvrtý stroj, zeptej se ale, jestli ti nechybí spíš člověk. Servery se shodnou na deníku, o tobě nevědí nic. To umí jen [svědectví přítele](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/). A když tě trápí, že se plán zastavuje kvůli poště, na servery vůbec nedošlo: řeš [hlídání cest](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/)."""
+id = "article-choose"
+title = "Který omyl by tě mrzel víc?"
+
+[[extra.article.sections]]
+body = """
+Krabička pod schody zestárne a Marek pošle Janě novou. Obnoví do ní zálohu i s podpisovým klíčem, nový stroj naběhne a všechno vypadá dobře. Starý ale Jana nevypne, protože ji o to nikdo nepožádal. Teď běží dva servery s jedním klíčem. Ten starý se zasekl na dávném stavu deníku.
+
+Hlas navíc tím Marek nezískal, protože plán počítá různé koordinátory, ne krabičky. Získal něco horšího. Když jednou dojde na kolo shody a starý stroj podepíše svůj zastaralý pohled dřív, než se shodnou dva, [rozpor ukončí celé kolo](/grand-finale/pravidla/shoda-uzlu/). V dalším kole to může udělat znovu. Podpis je pravý, takže nikdo nepodezírá útok, a Jana přísahá, že její server běží. Běží, dokonce dvakrát.
+
+Poznávací znamení je jedno jméno se dvěma různými odpověďmi v deníku. Pořadí při výměně je proto důležitější než rychlost: starý vypnout, teprve potom zapnout nový. Nebo dát novému stroji vlastní klíč a podepsat novou verzi plánu. Jak vypadá kolo, které pokazí opožděný pohled, ukazuje [obnova po ztrátě spojení](/grand-finale/scenare/obnova-po-ztrate-spojeni/)."""
+id = "article-trouble"
+title = "Dvojník, který zůstal zapnutý"
+
+[[extra.article.sections]]
+body = """
+Skutečné servery, které by se mezi sebou domlouvaly, zatím nejsou. Dnešní verze jejich hlasy jen simuluje, všechny v jednom programu. Princip si ale zahrajete za chvíli.
+
+Tři lidé ze společného chatu si v domluvenou minutu napíšou na papírek poslední zprávu, kterou vidí, a podepíšou se. Pak papírky ukažte. Většinou se shodnete. Zopakujte to, když jeden sedí ve vlaku a druhému se chat ještě nenačetl. Najednou máte před sebou poctivého člověka, který podepsal včerejšek, a hádku, kdo má pravdu. Přesně tohle řeší [kolo koordinátorů](/grand-finale/udalosti/kolo-shody-uzlu/), jen bez hádky: neshoda znamená nepokračovat.
+
+Pak si pusťte [běh, ve kterém dva servery mlčí](/grand-finale/simulace/nedosazena-shoda-uzlu/), a tipujte, kdy se plán vzdá. Komu jde o to, aby mu stroj nemohl nikdo zabavit, ať si přečte i stránku pro [oznamovatele](/grand-finale/pro-koho/whistlebloweri/). Co přesně je hotové a co zůstává návrhem, vymezuje [popis shody mezi servery](/grand-finale/architektura/distribuovana-koordinace/). Dokud je to návrh, nenech na třech krabičkách stát nic, co musí být předáno včas."""
+id = "article-today"
+title = "Kolo shody s tužkou a papírem"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -392,7 +487,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -552,7 +647,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.other_family]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -851,6 +946,10 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
 [[extra.related]]
 description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
 family = "detection"
@@ -924,19 +1023,9 @@ kind = "typ důkazu"
 ref = "evidence.ack"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
 
 [extra.task]
 path = "konektory/detekce/#overit-shodu-serveru"
@@ -945,7 +1034,7 @@ title = "Ověřit shodu serverů"
 [extra.text]
 configure = ["Vyber koordinátory u různých lidí, poskytovatelů a pokud možno v různých zemích.", "Zaregistruj jejich klíče.", "Stanov, kolik z nich se musí shodnout.", "Vyzkoušej v simulaci, co se stane, když se neshodnou."]
 demo = "Simulace „žádná shoda serverů“ ukáže, jak se dva ze tří koordinátorů neozvou, práh není splněný a plán nic neudělá, i když přátelé už podepsali."
-failure = "Když se koordinátoři nesejdou v potřebném počtu, například protože je část z nich odříznutá, nestane se nic. Po obnovení spojení se zpožděná potvrzení zpracují v pořadí přijetí."
+failure = "Když se koordinátoři nesejdou v potřebném počtu, například protože je část z nich odříznutá, nestane se nic. Potvrzení, které dorazí po termínu kola, se nepočítá; když se neshodnou v žádném kole, plán se pozastaví."
 inputs = ["podepsaná potvrzení koordinátorů vázaná na krok plánu"]
 interacts = "Navazuje na pozorovatele okna a na potvrzení přátel: ti rozhodují, co se stalo, servery jen ověřují, že to všechny viděly stejně. Po shodě serverů ještě běží ochranná lhůta."
 name = "Shoda nezávislých serverů"
@@ -955,7 +1044,7 @@ payload = []
 permissions = ["Podpisové klíče koordinátorů zaregistrované v plánu.", "Každý koordinátor potřebuje kopii zašifrovaného plánu a deníku, ne obsah, který by se doručoval."]
 pipeline = ["Nezávislí koordinátoři", "Doručení potvrzení", "Ověření podpisu", "Kontrola vazby a prahu", "Pravidlo plánu"]
 retention = "Hostitel zapíše potvrzení každého koordinátora, jeho podpis a čas přijetí do neměnného deníku."
-story = "Marek má plán na třech koordinátorech: doma, u Jany a u kamaráda v jiné zemi. Když Marek dlouho mlčí a přátelé podepíšou, že ho nezastihli, potvrdí to jen jeho domácí server. Druhé dva jsou kvůli výpadku sítě odříznuté. Práh dvou ze tří není splněný a plán nic neudělá. Až se spojení obnoví, zpožděná potvrzení se zpracují v pořadí a teprve potom začne běžet ochranná lhůta."
+story = "Marek má plán na třech koordinátorech: doma, u Jany a u kamaráda v jiné zemi. Když Marek dlouho mlčí a přátelé podepíšou, že ho nezastihli, potvrdí to jen jeho domácí server. Druhé dva jsou kvůli výpadku sítě odříznuté. Práh dvou ze tří není splněný a první kolo propadne. Spojení se obnoví včas pro druhé: servery potvrdí znovu, shodnou se dva ze tří a teprve potom začne běžet ochranná lhůta."
 story_title = "Dva servery mlčí"
 threats = "Kdo ovládne jeden server, získá jeden hlas, ne rozhodnutí. Servery, které běží u stejného poskytovatele nebo ve stejné zemi, mohou vypadnout najednou, proto je rozlož. Shoda serverů není svědectví lidí: servery se shodnou na tom, co viděly v deníku, ne na tom, jestli jsi v pořádku. Proto ji plán nikdy nebere jako náhradu potvrzení přátel, ani jako povolení."
 timing = "Koordinátoři potvrzují až ve chvíli, kdy plán dospěje k účinku, a mají na to lhůtu. Po ní kolo propadne a nic se nestane."

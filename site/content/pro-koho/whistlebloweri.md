@@ -47,6 +47,7 @@ characters = 7879
 checklist = ["Než cokoli komu slíbíš, prober svou situaci s právníkem, který se oznamováním zabývá.", "Napiš si jednou větou, co má předání způsobit. Co té větě neslouží, do balíku nepatří.", "Rozhodni, jestli mají editor a právník dostat totéž. Jestli ne, dnešní plán na to nestačí.", "Představ si týden bez telefonu a najdi, čím by i tak šlo podepsat odvolání.", "Přehraj si v simulaci Petřino odvolání a na stránce scénáře zjisti, jak dopadne odvolání cizím klíčem.", "Do zkoušky piš jen smyšlená jména a smyšlené názvy dokumentů."]
 minutes = 7
 outside = ["https://oznamovatel.justice.cz/", "https://www.transparency.cz/", "https://securedrop.org/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "akademie/prijemce-a-kontrola/"
@@ -422,7 +423,7 @@ status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -481,6 +482,10 @@ title = "Novinář v terénu: výpadek brány není mlčení"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
 
 [[extra.related_audiences]]
 description = "Sdílí: Podvržená a znovu použitá odpověď · Ochranná lhůta a odvolání · Běží jen autorizovaná revize plánu · Samostatné podmínky každého účinku"

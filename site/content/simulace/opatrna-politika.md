@@ -462,6 +462,34 @@ state = "paused"
 state_label = "Pozastaveno"
 title = "Aktivita není potvrzení"
 
+[[extra.read_in]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.read_in]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
+[[extra.read_in]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.read_in]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.read_in]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+
+[[extra.read_in]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"

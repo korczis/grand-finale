@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 53
+count = 64
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -245,12 +245,17 @@ path = "en/use-cases/no-answer-after-a-ride/"
 title = "No answer after a motorcycle ride"
 
 [[extra.groups.items]]
+description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.groups.items]]
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
 path = "en/use-cases/activity-is-not-proof/"
 title = "Activity is not confirmation"
 
 [[extra.groups.items]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "The most common path: the plan sends a challenge, you answer with a code or a signature, the cycle closes and the next one goes out on schedule."
 path = "en/use-cases/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
@@ -348,9 +353,34 @@ description = "Short answers to common questions about Grand Finale: death, late
 path = "en/faq/"
 title = "FAQ"
 
+[[extra.groups.items]]
+description = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.groups]]
 at = "en/connectors/"
 title = "Connectors"
+
+[[extra.groups.items]]
+description = "How Grand Finale learns you are still there, and how it then delivers what you prepared. Each connector with its story and status."
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.groups.items]]
+description = "How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What counts as proof and what never does."
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.groups.items]]
+description = "A group says where a signal comes from or what is handed over. Connectors in one group meet the same need in different ways. Overview: detection connectors."
+path = "en/connectors/detection/group/"
+title = "Group · Detection connectors"
+
+[[extra.groups.items]]
+description = "The ways a challenge reaches you and your answer comes back: email, SMS, phone, chat. They prove nothing; they only carry. Detection connectors with this value: 6."
+path = "en/connectors/detection/group/channels/"
+title = "Group: Communication channels · Detection connectors"
 
 [[extra.groups.items]]
 description = "A reply signed with a key only you hold. It shows that it really is you, answering this very challenge. Detection connectors with this value: 5."
@@ -358,9 +388,19 @@ path = "en/connectors/detection/group/crypto/"
 title = "Group: Cryptographic proof · Detection connectors"
 
 [[extra.groups.items]]
+description = "What watches the windows, the channels and the servers, and what it may not conclude. Without it, silence is only unknown. Detection connectors with this value: 5."
+path = "en/connectors/detection/group/observation/"
+title = "Group: Technical observation · Detection connectors"
+
+[[extra.groups.items]]
 description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: detection connectors."
 path = "en/connectors/detection/role/"
 title = "What it does · Detection connectors"
+
+[[extra.groups.items]]
+description = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries. Detection connectors with this value: 7."
+path = "en/connectors/detection/role/transport/"
+title = "What it does: transport · Detection connectors"
 
 [[extra.groups.items]]
 description = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge. Detection connectors with this value: 5."
@@ -378,19 +418,34 @@ path = "en/connectors/detection/role/observer/"
 title = "What it does: observation · Detection connectors"
 
 [[extra.groups.items]]
+description = "How far the connector really is. Never estimated: derived from what the engine really has, and never stated higher. Overview: detection connectors."
+path = "en/connectors/detection/status/"
+title = "Status · Detection connectors"
+
+[[extra.groups.items]]
+description = "Designed in words, nothing built yet. It describes what the connector would do, not what it can already do. Detection connectors with this value: 10."
+path = "en/connectors/detection/status/proposed/"
+title = "Status: proposed · Detection connectors"
+
+[[extra.groups.items]]
 description = "The engine knows it, but nothing runs it: either no example uses it, or the engine refuses to construct its real carrier. Detection connectors with this value: 4."
 path = "en/connectors/detection/status/documented/"
 title = "Status: documented · Detection connectors"
 
 [[extra.groups.items]]
+description = "How much harm it would do if the signal or content reached the wrong hands. The higher it is, the stricter the conditions. Overview: detection connectors."
+path = "en/connectors/detection/sensitivity/"
+title = "Sensitivity · Detection connectors"
+
+[[extra.groups.items]]
+description = "If the signal reached the wrong hands, little harm would follow: it reveals no content and no secret of yours. Detection connectors with this value: 9."
+path = "en/connectors/detection/sensitivity/low/"
+title = "Sensitivity: low sensitivity · Detection connectors"
+
+[[extra.groups.items]]
 description = "A leak would reveal something about your habits or contacts, but not the content you protect. Detection connectors with this value: 6."
 path = "en/connectors/detection/sensitivity/medium/"
 title = "Sensitivity: medium sensitivity · Detection connectors"
-
-[[extra.groups.items]]
-description = "Simulated. The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
-path = "en/connectors/detection/email-check-in/"
-title = "Email check-in: answer the challenge, not just open it"
 
 [[extra.groups.items]]
 description = "Proposed. The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -403,34 +458,14 @@ path = "en/connectors/detection/telegram-bot-check-in/"
 title = "Check in through a Telegram bot"
 
 [[extra.groups.items]]
-description = "Proposed. The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
-path = "en/connectors/detection/matrix-check-in/"
-title = "Check in over Matrix in an encrypted room"
-
-[[extra.groups.items]]
-description = "Proposed. A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
-path = "en/connectors/detection/slack-discord-check-in/"
-title = "Check in from Slack or Discord"
-
-[[extra.groups.items]]
 description = "Simulated. Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
 path = "en/connectors/detection/signed-git-commit/"
 title = "Checking in with a signed Git commit"
 
 [[extra.groups.items]]
-description = "Proposed. Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
-path = "en/connectors/detection/passkey-check-in/"
-title = "Checking in with a passkey, no password"
-
-[[extra.groups.items]]
 description = "Documented. Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 path = "en/connectors/detection/blockchain-signed-message/"
 title = "Checking in with a message signed by your wallet key"
-
-[[extra.groups.items]]
-description = "Proposed. Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
-path = "en/connectors/detection/signed-webhook/"
-title = "Checking in with a signed webhook from your own tool"
 
 [[extra.groups.items]]
 description = "Proposed. Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
@@ -441,6 +476,26 @@ title = "An event webhook: what happens around you, not proof it is you"
 description = "Documented. A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.groups.items]]
+description = "Documented. A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.groups.items]]
+description = "Documented. When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
+
+[[extra.groups.items]]
+description = "Proposed. The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers pick it up at once."
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.groups.items]]
+description = "Proposed. The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
+path = "en/connectors/release/social-media-post/"
+title = "A prepared social media post, published by your plan"
 
 [[extra.groups]]
 at = "en/about/"
@@ -574,6 +629,10 @@ title = "A digital legacy you stay in control of"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
 
 [[extra.tags]]
 id = "confirmation"

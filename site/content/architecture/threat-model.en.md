@@ -75,6 +75,46 @@ title = "For integrators and self-hosters: one plan, one decision"
 path = "en/for/"
 title = "Who it is for"
 
+[[extra.read_in]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/blockchain-signed-message/"
+title = "Checking in with a message signed by your wallet key"
+
+[[extra.read_in]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.read_in]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
+
+[[extra.read_in]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md"

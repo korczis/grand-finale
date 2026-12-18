@@ -37,10 +37,11 @@ sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [extra.article]
-characters = 8917
+characters = 8919
 checklist = ["Find out on which day of the hike the next cycle begins, and write it next to your route.", "Answer the check-in that is open now before you leave, so that nothing is pending.", "For a longer crossing, lengthen the window and sign the changed plan while you are at home.", "Test that you can stop the plan with only what you carry in your rucksack.", "Tell your friends from when to when you will have no signal, and where they can find you afterwards.", "Leave your route at home, with the hour after which somebody should call mountain rescue."]
 minutes = 9
 outside = ["https://www.horskasluzba.cz/", "https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/evidence-binding/"
@@ -158,7 +159,7 @@ title = "What works before a hike instead of a stand-down"
 
 [[extra.article.sections]]
 body = """
-Klára answered the first check-in within 1 day. The day after, she signed a stand-down for the next cycle and went to pack. The new cycle began on [schedule](/grand-finale/en/glossary/#schedule). By then she was on a ridge, and for 7 days she did not answer. The ways to her worked all the same.
+Klára answered the first check-in within 1 day. Then she called off the next cycle with a signed stand-down and went to pack. The new cycle began on [schedule](/grand-finale/en/glossary/#schedule). By then she was on a ridge, and for 7 days she did not answer. The ways to her worked all the same.
 
 The plan asked her friends. Ana signed that she had not been able to contact Klára, and Ben signed the same 6 hours later. Two signatures were enough, but the plan still let the friends' window run to its end. Only then did the nodes speak up. When two of the three nodes agreed, a hold of 24 hours began.
 
@@ -362,6 +363,14 @@ title = "Away for a while: someone you trust gets in touch"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Separate conditions per effect · Escalation and grace periods"

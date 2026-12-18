@@ -47,6 +47,7 @@ characters = 7727
 checklist = ["Vypiš všechna místa, kde máš práva jen ty: repozitář, registr, doména, nasazení, platby.", "Zeptej se nástupce, jestli to chce dělat, a ověř si s ním jeho účet osobně.", "Vyber strážce tak, aby tě aspoň jeden znal i mimo projekt a žádný z nich nebyl nástupce.", "Napiš předávací postup bez hesel a nech podle něj někoho připravit zkušební vydání.", "Nastav nástupce a druhého vlastníka přímo tam, kde projekt žije.", "Přidej do projektu větu o tom, že předání má pravidla a žádost v diskusi na ně nestačí."]
 minutes = 7
 outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories", "https://doc.rust-lang.org/cargo/reference/publishing.html", "https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/", "https://www.nkcr.cz/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/shoda-pratel/"
@@ -408,6 +409,18 @@ view = "developer"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.read_in]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
+[[extra.read_in]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 
 [[extra.related_audiences]]
 description = "Sdílí: Podvržená a znovu použitá odpověď · Ochranná lhůta a odvolání · Běží jen autorizovaná revize plánu · Samostatné podmínky každého účinku"

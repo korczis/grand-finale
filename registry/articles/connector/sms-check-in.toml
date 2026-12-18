@@ -1,0 +1,105 @@
+# SMS check-in: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vypni náhledy zpráv na zamčené obrazovce, aby kód nepřečetl každý, kdo projde kolem.",
+  "Zeptej se operátora, čím je chráněný převod tvého čísla na jinou SIM, a ochranu si nastav.",
+  "Vzpomeň si na místa, kde pravidelně nemáš signál, a porovnej je s délkou okna.",
+  "Přidej cestu, která nezmizí spolu s telefonem.",
+  "Přehraj si výpadek brány a všimni si, že se přátel nikdo na nic nezeptal.",
+]
+en.checklist = [
+  "Turn off message previews on the locked screen, so that the code is not there for anyone walking past.",
+  "Ask your operator what protects your number from being moved to another SIM, and set that protection up.",
+  "Think of the places where you regularly have no signal and compare them with the length of the window.",
+  "Add a way that does not disappear together with the phone.",
+  "Play the gateway outage and notice that nobody asked the friends anything.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Stejná esemeska, dva různé životy"
+en.title = "The same text message, two different lives"
+cs.body = """
+Mai chodí v pátek z práce pěšky. Výzva odejde ve 22:30 a na odpověď má 90 minut, tedy přesně do půlnoci. Kód může opsat na rohu ulice, v tramvaji nebo až doma v předsíni. Když to stihne, sestra ani spolubydlící se nedozvědí, že se jí někdo ptal. V příběhu na tomhle webu to nestihne a obě dostanou [jedno simulované upozornění](use_case:evening-walk).
+
+Klára používá tutéž cestu úplně jinak. Ptají se jí jednou za 14 dní a času má 7 dní. Esemeska u ní může ležet přes víkend mezi vzkazem od zubaře a kódem k balíku. Nic tím nepokazí.
+
+Rozdíl není v technice, ale v tom, co si můžeš dovolit. S oknem na jeden večer nejde mít vypnutý telefon v kině. S oknem na celý týden to jde, jen se na zprávu snáz zapomene. Nejdřív si proto ujasni, na co se tě má plán ptát: jestli jsi došel domů, nebo jestli ses za poslední dny vůbec ozval. Míchat obojí do jednoho plánu se nevyplatí.
+"""
+en.body = """
+On Fridays Mai walks home from work. The check-in goes out at 22:30 and she has 90 minutes to answer, which takes her exactly to midnight. She can copy the code at a street corner, on the tram or once she is in her own hall. If she manages it, neither her sister nor her flatmate learns that anyone asked. In the story on this site she does not, and both of them get [one simulated notice](use_case:evening-walk).
+
+Klára uses the same way quite differently. She is asked once every 14 days and has 7 days for it. Her text message can lie there over a weekend, between a note from the dentist and the code for a parcel. It does no harm.
+
+The difference is not in the technology but in what you can afford. With a window for one evening you cannot have your phone off at the cinema. With a window for a whole week you can, though the message is easier to forget. So first settle what the plan should ask you: whether you got home, or whether you have been in touch at all lately. Mixing the two in one plan does not pay.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Číslo, které není tak úplně tvoje"
+en.title = "A number that is not quite yours"
+cs.body = """
+SMS vyhrává tam, kde selhávají chytřejší věci: na chalupě bez dat nebo ve starém telefonu s tlačítky. Platíš za to tím, že číslo patří operátorovi a někdy i zaměstnavateli. Až ho vrátíš spolu se služebním mobilem, přijdeš o cestu a kódy může číst další majitel.
+
+[Potvrzení e-mailem](connector:email-check-in) funguje z kteréhokoli počítače, jen si ho nemusíš všimnout. [Oznámení v aplikaci](connector:mobile-push) by podepisovalo klíčem, takže by k odpovědi nestačilo přečíst displej přes rameno. Je to ale zatím návrh, kdežto SMS si aspoň vyzkoušíš v simulaci.
+
+Snadno se stane, že máš SMS i e-mail v jednom telefonu a považuješ to za dvě cesty. Plán je opravdu počítá jako dvě, protože se dívá na bránu a na poštovní server. Když ale mobil zapomeneš ve vlaku, nemáš ani jednu. Plán přitom uvidí dvě zdravé cesty a ticho začne počítat. Druhá cesta má smysl teprve tehdy, když se k ní dostaneš odjinud.
+"""
+en.body = """
+SMS wins where cleverer things fail: at a cottage without data, or on an old phone with buttons. You pay for it in that the number belongs to the operator, and sometimes to your employer. Once you hand it back with the work phone, you lose the way, and the codes may be read by its next owner.
+
+An [e-mail check-in](connector:email-check-in) works from any computer, but you may not notice it. A [notification in an app](connector:mobile-push) would sign with a key, so reading the screen over your shoulder would not be enough to answer. But that is still a proposal, while SMS can at least be tried in the simulation.
+
+It is easy to have SMS and e-mail on one phone and take them for two ways. The plan really does count them as two, because it looks at the gateway and at the mail server. But if you leave the phone on a train, you have neither. The plan meanwhile sees two healthy ways and the silence starts to count. A second way makes sense only if you can get to it from somewhere else.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Brána běží, signál nemáš ty"
+en.title = "The gateway runs, the signal is missing"
+cs.body = """
+Čekal bys, že když jsi bez signálu, plán to pochopí jako výpadek. Nepochopí. Vidí, že brána zprávy odbavuje, a o tvém telefonu pod skálou neví nic. Pro něj je to stejné, jako kdybys mobil držel v ruce a mlčel. Takové ticho se počítá.
+
+Opačný případ ukazuje Tomáš. Jemu po 2 dnech spadla sama brána a o cestě přes Git nepřišlo žádné hlášení. Ověřený zůstal jen e-mail, plán chtěl dvě cesty ze tří, a tak [skončil v neznámém stavu](guide:unknown-state). Nikoho neoslovil a sám se znovu nerozběhne. Mai má v plánu cestu jedinou. Kdyby nešlo ověřit SMS, nedozví se sestra ani spolubydlící vůbec nic, ani to, že plán stojí.
+
+Včas si toho všimneš jen předem, nad mapou. Víš-li o místě bez signálu, prodluž okno a novou verzi podepiš ještě doma. [Odvolání poslané před začátkem cyklu](use_case:planned-absence) se totiž nepočítá. A když se vrátíš pozdě, pošli kód i tak. U plánu, který něco předává, [platí až do konce ochranné lhůty](rule:hold-and-stand-down). Upozornění pro Mainu sestru žádnou takovou lhůtu nemá a vzít zpátky nejde.
+"""
+en.body = """
+You might expect that when you have no signal, the plan takes it for an outage. It does not. It sees that the gateway is passing messages on, and knows nothing of your phone under a rock face. To the plan this is the same as if you held the phone in your hand and kept quiet. Such silence counts.
+
+Tomáš shows the opposite case. For him the gateway itself went down after 2 days, and no report came about the way through Git. Only e-mail stayed verified, the plan wanted two ways of the three, and so it [ended in the unknown state](guide:unknown-state). It wrote to nobody, and it does not start again by itself. Mai has a single way in her plan. If SMS could not be verified, her sister and her flatmate would learn nothing at all, not even that the plan has stopped.
+
+The only time to notice is beforehand, over a map. If you know of a place without signal, lengthen the window and sign the new version while you are still at home. A [stand-down sent before the cycle begins](use_case:planned-absence) is not counted. And if you come back late, send the code all the same. In a plan that hands something over it [counts right up to the end of the hold](rule:hold-and-stand-down). The notice to Mai's sister has no such hold, and cannot be taken back.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Než bude existovat brána"
+en.title = "Until there is a gateway"
+cs.body = """
+Tahle verze žádnou esemesku nepošle ani nepřijme, všechno je jen simulace. Pusť si v ní [výpadek SMS brány](simulation:contact-outage) a po něm krátkou [lekci o tichu a výpadku](lesson:unknown-is-a-state). Společně ti ukážou, proč se plán raději zastaví, než aby hádal.
+
+Na telefonu ale můžeš udělat kus práce hned. Podívej se na zamčenou obrazovku, až ti přijde příští zpráva. Jestli je vidět celý text, uvidí ho i kolega u vedlejšího stolu a jednou by tam stál i kód. Pak zavolej operátorovi a zjisti, co by musel říct někdo, kdo by si chtěl tvoje číslo převést na sebe.
+
+Pro cestu domů stačí dnes dohoda se sestrou nebo spolubydlícím. Řekněte si, do kdy se ozveš, a hlavně co udělá ten druhý, když to nepřijde: nejdřív ti zavolá, potom zavolá tomu, s kým jsi byl. Bez téhle druhé půlky je to jen slib. A když jde o vážnou věc, volá se [linka 112](out:emergency-112), ne plán. Jak vypadá celý takový večer, popisuje stránka o [noční cestě domů](audience:walking-home).
+"""
+en.body = """
+This version neither sends nor receives a text message, all of it is only a simulation. Play the [SMS gateway outage](simulation:contact-outage) in it, and after that a short [lesson on silence and outages](lesson:unknown-is-a-state). Together they show why the plan would rather stop than guess.
+
+On your phone, though, you can do part of the work now. Look at your locked screen when the next message comes. If the whole text is visible, the colleague at the next desk can see it too, and one day the code would be there as well. Then ring your operator and find out what someone would have to say to move your number to themselves.
+
+For a walk home, an agreement with your sister or flatmate is enough today. Settle by when you will write, and above all what the other person does if nothing comes: first they ring you, then they ring whoever you were with. Without that second half it is only a promise. And in danger you ring the emergency services, [112 across the European Union](out:emergency-112), not the plan. What a whole evening like that looks like is described on the page about [walking home at night](audience:walking-home).
+"""
+
+[[question]]
+cs.q = "Jak poznám, že mi někdo převedl číslo na svou SIM?"
+en.q = "How would I notice that someone moved my number to their SIM?"
+cs.a = "Telefon najednou ztratí síť i tam, kde ji vždycky má, a po restartu se to nespraví. Zavolej operátorovi z jiného přístroje. Do té doby počítej s tím, že kódy ze zpráv může číst někdo cizí a může jimi i odpovídat."
+en.a = "Your phone suddenly loses the network in a place where it always has one, and restarting does not help. Ring your operator from another phone. Until then, assume that a stranger can read the codes in your messages and can answer with them."
+
+[[question]]
+cs.q = "Můžu kód nadiktovat někomu, kdo ho pošle za mě?"
+en.q = "Can I read the code out to someone who sends it for me?"
+cs.a = "Plán to nepozná, protože u SMS ověřuje jen kód. Jestli sis to sám přál, je to pořád tvoje rozhodnutí. Nedělej z toho ale zvyk. Kdo za tebe odpovídá pravidelně, bude odpovídat i v den, kdy o tobě sám nic neví."
+en.a = "The plan cannot tell, because with SMS it checks only the code. If you asked for it yourself, it is still your decision. But do not make it a habit. Someone who answers for you regularly will also answer on the day when they know nothing about you."

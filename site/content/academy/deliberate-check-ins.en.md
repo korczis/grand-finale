@@ -228,7 +228,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -367,6 +367,10 @@ title = "Living alone: answer now and then, and keep your peace"
 [[extra.read_in]]
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

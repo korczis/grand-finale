@@ -1,0 +1,158 @@
+# A regular check-in: the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vypni na zamčené obrazovce náhledy zpráv, ať kód z SMS nepřečte každý, kdo sedí u stolu.",
+  "Rozhodni se, jestli ti stačí jedna odpověď, nebo chceš odpovídat dvěma cestami.",
+  "Pošli odpověď, jakmile na výzvu narazíš. Odkládání ti žádný čas nepřidá.",
+  "Řekni přátelům, že o běžných cyklech neuslyší, a že z toho nemají nic vyvozovat.",
+  "Přehraj si oba cykly v simulaci a najdi místo, kde se okno zavřelo dřív, než muselo.",
+]
+en.checklist = [
+  "Turn off message previews on your locked screen, so that nobody at the table can read the code from a text message.",
+  "Decide whether one answer is enough for you, or whether you want to answer by two ways.",
+  "Send your answer as soon as you come across the check-in. Putting it off gains you no time.",
+  "Tell your friends that they will not hear about ordinary cycles, and that they should read nothing into it.",
+  "Play both cycles in the simulation and find the place where the window closed earlier than it had to.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Dveře, které zůstaly zavřené"
+en.title = "The door that stayed shut"
+cs.body = """
+Tenhle běh se rozhodne v jediné chvíli: když plán přijme Klářin podepsaný commit. Okno tím končí okamžitě. Plán nečeká, až uplyne celých 7 dní, a nic si neschovává na později. Od té chvíle je cyklus hotový.
+
+Vypadá to jako maličkost. Jenže všechno, co tě na plánu může znepokojovat, leží až za oknem, které skončilo bez odpovědi. Otázka přátelům, shoda serverů, ochranná lhůta, předání. Klára k těm dveřím ani nepřišla. Pokud ti ostatní scénáře připadají složité, začni tady. Každý z nich vypráví, co se děje, když chybí právě tahle jedna odpověď.
+
+Stejně důležité je, co se po odpovědi nestane. Nikdo Kláře nepřipíše body za spolehlivost. Plán si po zavření nenechá žádnou zásobu důvěry a příště začne znovu od nuly. I kdyby odpovídala vzorně celé roky, jediné zmeškané okno by vzorové pravidlo posoudilo stejně přísně jako u nováčka. Proto má smysl vědět, co přesně odpověď dělá platnou. Vyzkoušíš si to v krátké [lekci o vědomé odpovědi](lesson:confirmation-is-evidence).
+"""
+en.body = """
+A single moment decides this run: the one in which the plan receives Klára's signed commit. The window ends there and then. The plan does not wait for all 7 days to pass, and it keeps nothing back for later. From that moment the cycle is finished.
+
+It looks like a trifle. Yet everything about a plan that might trouble you lies beyond a window that ended without an answer. The question to friends, the agreement of the nodes, the hold, the handover. Klára never came near that door. If the other scenarios seem complicated, start here. Each of them tells what happens when this one answer is missing.
+
+What does not happen after the answer matters just as much. Nobody awards Klára points for being reliable. Once the cycle closes, the plan keeps no store of trust and starts from nothing next time. Even if she answered faithfully for years, the sample rule would judge one missed window as strictly as a newcomer's. So it makes sense to know what exactly makes an answer valid. You can try that in a short [lesson on answering on purpose](lesson:confirmation-is-evidence).
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co plán zkontroloval a na co se ani nezeptal"
+en.title = "What the plan checked, and what it never asked"
+cs.body = """
+U prvního cyklu prověřil podpis a to, k čemu se hlásí. Musel patřit Kláře a mířit k této výzvě, ne k nějaké jiné. Tomu se říká [vazba důkazu na výzvu](rule:evidence-binding). Víc k zavření nepotřeboval.
+
+Všimni si, co v záznamu chybí. Není tam jediná zpráva o tom, jestli fungoval e-mail, SMS nebo repozitář. Není to nedbalost. Stav cest plán zajímá teprve ve chvíli, kdy má posoudit ticho. Když odpověď přišla, není co posuzovat.
+
+Podruhé Klára odepsala kódem z SMS a výsledek byl stejný, i když to znamená něco jiného. Podpis říká, že odpověděl někdo s jejím klíčem. Kód říká, že odpověděl někdo, kdo četl její zprávu. Plán bere první platnou odpověď, ať přijde kudykoli. Je tedy přesně tak přísný jako nejméně chráněná z jeho cest.
+
+A ještě rozvrh. Po první odpovědi zbývalo do další výzvy 12 dní. Kdyby Klára odpověděla později, zbývalo by méně. Další [pravidelná výzva](feature:regular-challenges) se řídí začátkem cyklu, ne tím, kdy jsi odpověděl.
+"""
+en.body = """
+In the first cycle it checked the signature and what the signature was for. It had to be Klára's, and it had to belong to this check-in and no other. This is called [binding the evidence to the check-in](rule:evidence-binding). The plan needed nothing more to close.
+
+Notice what the record lacks. There is not one report on whether e-mail, SMS or the repository was working. That is no oversight. The plan cares about the state of the ways only when it has to judge a silence. Once an answer is in, there is nothing to judge.
+
+The second time Klára replied with the code from the text message, and the result was the same, though it means something else. A signature says that someone with her key answered. A code says that someone who read her message answered. The plan takes the first valid answer, whichever way it comes. So it is exactly as strict as the least protected of its ways.
+
+Then there is the timetable. After the first answer, 12 days were left until the next check-in. Had Klára answered later, fewer would have been left. The next [regular check-in](feature:regular-challenges) goes by the start of the cycle, not by when you answered.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Zdravý plán a stojící plán mlčí stejně"
+en.title = "A healthy plan and a stopped one are equally quiet"
+cs.body = """
+Ana, Ben a Cyril z obou cyklů neviděli nic, ani to, že nějaká výzva odešla. Pro Kláru je to dobře, nikdo ji nesleduje. Pro ně to má háček. Kdyby se plán kdykoli později [pozastavil](guide:plan-paused), z jejich strany by to vypadalo úplně stejně. Ticho plánu jim tedy neřekne, že je Klára v pořádku, ba ani že plán běží. Ať se zeptají jí.
+
+Redaktor a právník, kterým by jednou mohl připadnout její materiál, nevědí o ničem. Servery plán vůbec nezavolal.
+
+A Klára? Ta by si měla všimnout jedné věci: odeslat odpověď a mít ji přijatou není totéž. V hotovém plánu jí to řekne [potvrzení přijetí](guide:confirmation-receipt) spolu s tím, kdy začne další cyklus. Dokud ho nemáš, ber odpověď jen jako odeslanou. Dnes totéž vyčteš ze záznamu simulace.
+
+Nejvíc uvidí ten, kdo má přístup k záznamu. Obsah Klářiny pošty v něm není. Je tam ale čas každé odpovědi a cesta, kterou přišla. Z jednoho cyklu nevyčteš nic, po delší době se ukáže zvyk: kdy odpovídá z počítače a kdy z telefonu. Jestli ti plán hostuje někdo jiný, čte to taky. Co smí a co ne, popisuje stránka o [provozovateli](guide:operator).
+"""
+en.body = """
+Ana, Ben and Cyril saw nothing of either cycle, not even that a check-in had gone out. For Klára that is good, nobody is watching her. For them there is a catch. If the plan were ever [paused](guide:plan-paused) later on, it would look exactly the same from where they stand. So the plan's silence does not tell them that Klára is fine, nor even that the plan is running. Let them ask her.
+
+The editor and the lawyer, who might one day be given her material, know of none of this. The nodes were never called at all.
+
+And Klára? She should notice one thing: sending an answer and having it accepted are not the same. In a finished plan a [confirmation receipt](guide:confirmation-receipt) tells her so, along with when the next cycle begins. Until you have it, treat your answer as merely sent. Today you can read the same in the record of the simulation.
+
+Whoever can open the record sees the most. The contents of Klára's mail are not in it. But the time of each answer is, and the way it came. One cycle tells you nothing; over a longer time a habit shows: when she answers from the computer and when from her phone. If somebody else hosts your plan, they read that too. The page about the [operator](guide:operator) says what they may and may not do.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Stejný commit, jen bez podpisu výzvy"
+en.title = "The same commit, without the signed answer"
+cs.body = """
+Nejmenší změna, která by běh otočila, není vidět na první pohled. Klára by do repozitáře uložila commit jako každý jiný den a odpověď na výzvu by v něm chyběla. Na stránce repozitáře by to vypadalo skoro stejně. Plán by ho zapsal jako běžný provoz a čekal dál. Jak to dopadne, když nic lepšího nepřijde, ukazuje Tomáš a jeho [týden plný aktivity bez odpovědi](use_case:activity-not-proof).
+
+Splést se dá i s podepsanou odpovědí v ruce. V telefonu leží dvě zprávy od plánu a Klára odepíše kódem z té spodní, minulé. Plán ji odmítne, protože patří k zavřenému cyklu, a okno běží dál. Nic se tím nezkazilo, dokud si toho všimne. Důvod najde ve [vysvětleném odmítnutí](guide:refusal-explained) a má čas odpovědět znovu.
+
+Další změna je čas. Táž odpověď poslaná až po konci okna by cyklus také zavřela, ale mezitím by plán stihl oslovit přátele. To se Kláře opravdu jednou stane a popisuje to scénář, kdy její [odpověď přijde den po termínu](use_case:late-reply).
+
+A kdyby neodpověděla vůbec? Pak by záleželo na lidech. Stačilo by, aby se jí někdo z trojice dovolal a podepsal to. Takhle [uzavře cyklus přítelkyně](use_case:friend-confirmation). Konec je pak podobně klidný, jen o něm ví víc lidí.
+"""
+en.body = """
+The smallest change that would turn this run round is not obvious. Klára would put a commit in the repository as on any other day, and the answer to the check-in would be missing from it. On the repository's page it would look almost the same. The plan would note it as ordinary traffic and go on waiting. How that ends when nothing better comes is shown by Tomáš and his [week full of activity without an answer](use_case:activity-not-proof).
+
+You can also slip with a good answer in your hand. Two messages from the plan sit in the phone, and Klára replies with the code from the lower one, the old one. The plan refuses it, because it belongs to a cycle already closed, and the window runs on. Nothing is spoilt as long as she notices. She finds the reason in the [explanation of the refusal](guide:refusal-explained) and has time to answer again.
+
+Another change is time. The same answer sent after the window had ended would close the cycle too, but by then the plan would have written to her friends. That does happen to Klára once, in the scenario where her [answer comes a day after the deadline](use_case:late-reply).
+
+And if she had not answered at all? Then it would be up to people. It would be enough for one of the three to get her on the phone and sign it. That is how [a friend closes the cycle](use_case:friend-confirmation). The ending is just as calm, only more people know about it.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Jedna odpověď, nebo dvě?"
+en.title = "One answer or two?"
+cs.body = """
+Vzorovému plánu stačí jedna odpověď kteroukoli cestou. Dá se nastavit i tak, aby chtěl potvrzení dvěma. Kdo by ti pak četl jen esemesky, tvoji odpověď nenapodobí. Zaplatíš za to ve chvíli, kdy ztratíš telefon a nedostaneš se ani k poště: podpis pošleš, kód ne, okno skončí jako nepotvrzené a plán se zeptá přátel, přestože ses ozval. Pro většinu lidí je rozumnější jedna odpověď a dobře hlídaný telefon.
+
+Nejslabší místo bývá směšně obyčejné. Mobil leží displejem nahoru, zpráva blikne a kód je vidět i bez odemčení. Než začneš řešit klíče, vypni náhledy. Co všechno tahle cesta umí a neumí, rozebírá [odpověď kódem z SMS](connector:sms-check-in).
+
+Druhé pokušení je napsat si na odpovědi skript. Podpis by seděl, kód taky a [vědomé potvrzení](rule:deliberate-confirmation) by přitom zmizelo. Plán to nepozná. Každých 14 dní by poctivě zapsal platnou odpověď, ale svědčila by jen o tvém skriptu.
+
+Tahle verze všechno jen simuluje, žádnou výzvu ti nepošle. O to snáz si můžeš [pustit oba Klářiny cykly](simulation:regular-check-in) a zkusit si, co u tebe doma znamená odpovědět do konce okna.
+"""
+en.body = """
+The sample plan is content with one answer by any of the ways. It can also be set to want confirmation by two. Someone who reads only your text messages could not imitate you then. You pay for it when you lose your phone and cannot get to your mail either: you send the signature but not the code, the window ends unconfirmed and the plan asks your friends, although you did answer. For most people a single answer and a well-kept phone make more sense.
+
+The weakest spot tends to be absurdly ordinary. A phone lies face up, a message lights the screen and the code can be read without unlocking it. Before you worry about keys, turn the previews off. What this way can and cannot do is covered under [answering with the code from a text message](connector:sms-check-in).
+
+The second temptation is to write a script for your answers. The signature would fit, so would the code, and the [deliberate confirmation](rule:deliberate-confirmation) would be gone. The plan would not notice. Every 14 days it would faithfully write down a valid answer, and all it could vouch for would be your script.
+
+This version only simulates everything and will send you no check-in. That makes it all the easier to [play both of Klára's cycles](simulation:regular-check-in) and think through what answering before the window ends would mean in your own week.
+"""
+
+[[question]]
+cs.q = "Co když odpovím dvěma cestami zároveň?"
+en.q = "What if I answer by two ways at once?"
+cs.a = "Nic se nepokazí. Ve vzorovém plánu cyklus zavře první platná odpověď a druhá na tom už nic nezmění. Neprodlouží ti klid a nepočítá se dopředu na příští výzvu. Jak se posuzuje každá z nich, popisuje [ověření důkazů](feature:evidence-verification)."
+en.a = "Nothing goes wrong. In the sample plan the first valid answer closes the cycle and the second changes nothing. It does not buy you extra quiet and does not count towards the next check-in. How each of them is judged is described under [evidence verification](feature:evidence-verification)."
+
+[[question]]
+cs.q = "Můžu odpovědět dopředu, než odjedu?"
+en.q = "Can I answer in advance, before I leave?"
+cs.a = "Ne. Platí jen odpověď na výzvu, která právě běží. Co se stane, když se Klára pokusí vyřídit příští cyklus předem, ukazuje její [odvolání podepsané před túrou](use_case:planned-absence). Když budeš pryč déle, potřebuješ delší okno."
+en.a = "No. Only an answer to the check-in that is running now counts. What happens when Klára tries to settle the next cycle beforehand is shown by her [stand-down signed before a hike](use_case:planned-absence). If you will be away longer, you need a longer window."
+
+[[question]]
+cs.q = "Co když to nechám na poslední den?"
+en.q = "What if I leave it until the last day?"
+cs.a = "Platí to až do konce okna. Rozhoduje ale chvíle, kdy odpověď přijal plán, ne čas, kdy jsi ji odeslal. E-mail, který se někde po cestě zdrží, může skončit až za termínem. Pak ještě zastaví další kroky, ale přátelé už otázku dostanou."
+en.a = "It counts right up to the end of the window. But what matters is when the plan received your answer, not when you sent it. An e-mail held up along the way may land past the deadline. It will still stop the next steps, but your friends will have been asked."
+
+[[question]]
+cs.q = "Proč se plán neptá častěji, když je odpověď tak snadná?"
+en.q = "Why does the plan not ask more often, when answering is so easy?"
+cs.a = "Protože každá další výzva je i další příležitost na ni zapomenout. Kdo se nechá ptát příliš často, dřív nebo později nějakou mine a přátelé dostanou zbytečnou otázku. Po pár takových otázkách přestanou spěchat. Rytmus proto nastav tak, abys odpovídal v klidu i v rušném týdnu."
+en.a = "Because every extra check-in is also an extra chance to forget one. Anyone who is asked too often will sooner or later miss one, and their friends will be asked for nothing. After a few such requests the friends stop hurrying. So set a rhythm that you can keep calmly even in a busy week."
+
+[[question]]
+cs.q = "Pozná plán, že místo mě odpověděl někdo jiný?"
+en.q = "Can the plan tell that someone else answered for me?"
+cs.a = "Jen tehdy, když mu chybí tvůj klíč nebo správný kód. Takové pokusy skončí odmítnutím, jak uvidíš u [podvržených odpovědí Petry](use_case:forged-replies). Kdo má tvůj odemčený telefon, pošle odpověď platnou a plán ji přijme jako tvoji. Proto se vyplatí hlídat telefon víc než plán samotný."
+en.a = "Only when that person lacks your key or the right code. Such attempts end in a refusal, as you will see with the [answers forged in Petra's name](use_case:forged-replies). Whoever holds your unlocked phone sends a valid answer, and the plan takes it as yours. So it pays to guard the phone more than the plan itself."

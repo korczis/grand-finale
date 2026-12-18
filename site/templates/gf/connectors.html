@@ -1,12 +1,14 @@
 {#- The connector atlas: the two families (detection, release), each with its groups and counts,
     derived from registry/connectors/*.toml by cargo xtask gen; each group links to its own page. -#}
-{% extends "base.html" %}
-{% block content %}
-{% include "gf/parts/crumbs.html" %}
+{% extends "gf/skeleton.html" %}
+{% block hero %}
 <header class="mb-8">
   <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
 </header>
+{% endblock hero %}
+
+{% block body %}
 <div class="grid gap-6 md:grid-cols-2">
   {%- for f in ex.families %}
   <section class="flex flex-col rounded-base border border-default bg-neutral-primary p-6 shadow-xs" aria-labelledby="fam-{{ f.family }}" data-family="{{ f.family }}">
@@ -22,5 +24,8 @@
   </section>
   {%- endfor %}
 </div>
+{% endblock body %}
+
+{% block links %}
 <p class="mt-8 text-base text-body"><a href="{{ base }}data/connectors.json" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_inventory", lang=lang) }}</a> · <a href="{{ base }}{{ trans(key="path_api", lang=lang) }}" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="nav_api", lang=lang) }}</a></p>
-{% endblock content %}
+{% endblock links %}

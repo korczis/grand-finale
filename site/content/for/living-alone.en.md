@@ -41,6 +41,7 @@ characters = 9197
 checklist = ["Pick a way you already use. If that is text messages, do not take up anything new for the sake of the plan.", "Tie the answer to something you like doing, such as watering the plants or making your morning tea.", "Find three people the plan may ask, at least one of them near enough to ring your doorbell.", "Give one of them a key to your home, or tell them who has it.", "Agree with the family that nobody answers for you, not even out of kindness.", "Decide what you will use after a fall or if you feel ill. The plan is not it.", "Play an ordinary cycle in the simulation and show it to your children before you explain anything."]
 minutes = 9
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.zivot90.cz/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/deliberate-confirmation/"
@@ -339,6 +340,10 @@ view = "timeline"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
 
 [[extra.related_audiences]]
 description = "Shares: Unknown is not silence · Regular check-ins · Trusted contacts"

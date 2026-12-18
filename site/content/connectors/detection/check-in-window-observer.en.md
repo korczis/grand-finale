@@ -38,6 +38,101 @@ id = "unknown-is-a-state"
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
+[extra.article]
+characters = 5527
+checklist = ["Put the end of the window in your calendar with its time zone, not just the hour.", "Set a reminder of your own for a day when there is still time to answer another way.", "Go through this year's calendar and find the places where you would not fit into the window.", "Work out when the plan would ask your friends if the window were longer.", "Play the late answer and find the moment at which the window ended."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/activity/window-closed/"
+title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.article.links]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.article.links]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.article.links]]
+path = "en/simulate/late-reply/"
+title = "Simulation: A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.questions]]
+a = "In the sample plan it does, because one valid answer is enough for it. The cycle is then confirmed and nobody waits for the end of the window. But a plan may ask for an answer by two ways. Then the window keeps running until it has both."
+q = "Does the window close as soon as I answer?"
+
+[[extra.article.questions]]
+a = "Not without it showing. The length of the window is part of the signed plan, and any change makes the signature invalid. Whoever rewrote it without you would only bring the plan to a stop. If you change it yourself, expect to start with a new version."
+q = "Can somebody shorten my window halfway through?"
+
+[[extra.article.questions]]
+a = "It will not set the plan going again. After an unknown result it stands still and waits for a new version with your signature, not for a delayed code. First find out which way had no report, have it repaired, and only then sign. There is no need to ring your friends, because the plan asked them nothing."
+q = "Is there any point in answering when the window ended as unknown?"
+
+[[extra.article.sections]]
+body = """
+Tomáš notices the check-in on Thursday and tells himself he has 7 days to answer. He has not. The [window](/grand-finale/en/glossary/#window) opened on Monday, when the check-in went out, and by Thursday a good part of it is gone. The observer does not measure how long you have known about the check-in. It measures how long you could have answered.
+
+In the sample [plan](/grand-finale/en/glossary/#plan) the window closes on a Monday morning again. That is more treacherous than it looks. Anyone who puts weekend chores off to the start of the week sits down at the computer and finds that the deadline has just passed. Friday afternoon is the real end for everybody who does not look at messages over the weekend.
+
+The exact moment of the end no longer belongs to the window. An answer received just before it closes the window as confirmed, an answer received exactly at it is late. So the record describes a [closed window](/grand-finale/en/activity/window-closed/) with one of three words and adds the reason to each. If the result seems wrong to Tomáš, he does not look for a feeling, he looks for the line with the time of receipt."""
+id = "article-day"
+title = "The window opens even if you do not know"
+
+[[extra.article.sections]]
+body = """
+Against a false alarm you have two levers, and each helps with a different mishap. A longer window excuses you: you forgot, you were asleep, you were in a valley without signal. Stricter evidence about the ways excuses the world around you: the gateway crashed, the mail stood still. One does not replace the other. If you are often out of signal and improve the monitoring instead of the window, you will have a lovely record that the ways worked, and your [friends](/grand-finale/en/glossary/#friend) on the phone.
+
+Each lever has its price. However much you lengthen the window, the plan asks the people who could help you that much later. For stricter evidence you pay with more frequent stops. The [provider observer](/grand-finale/en/connectors/detection/provider-health-observer/) supplies the material for it, but how many ways have to check out is your decision.
+
+The window is also confused with the [agreement of independent nodes](/grand-finale/en/connectors/detection/distributed-node-agreement/). That has its turn much later, when a handover is at stake, and has no influence on the length of the window. So if the plan keeps waking your friends for nothing, do not add servers. Adjust the window and [sign a new version](/grand-finale/en/actions/revise-a-plan/)."""
+id = "article-choose"
+title = "What should excuse you: time or evidence?"
+
+[[extra.article.sections]]
+body = """
+The sample plan starts on a Monday at 9:00 universal time. In Prague that is ten o'clock in winter. Tomáš gets used to having until ten to answer, and all winter it works out. Then the clocks change, the plan goes on at its own pace, and the end of the window falls at eleven. Tomáš has gained some time and does not know it. In autumn it goes back, and anyone who has meanwhile got used to eleven answers late.
+
+Travelling makes it sharper. In New York the same window ends while it is still night, in Tokyo only in the evening. Your phone changes its clock by itself, and a note saying "until ten" in a calendar without a time zone turns into nonsense. The plan is indifferent to where you are, because it knows nothing about it.
+
+You find out beforehand by having the end of the window shown in the local time of your destination. If it falls in the middle of your sleep there, answer the day before. And if it still goes wrong, answer all the same: [up to the end of the hold](/grand-finale/en/rules/hold-and-stand-down/) that stops the [cycle](/grand-finale/en/glossary/#cycle). Longer journeys deserve more than quick fingers, though, and the page for those who [travel alone](/grand-finale/en/for/solo-travellers/) has advice."""
+id = "article-trouble"
+title = "A deadline that moves in spring"
+
+[[extra.article.sections]]
+body = """
+In the simulation the observer already does its whole job, only the ways it watches are simulated and send nothing to anybody. You learn most from it in the [answer that came late](/grand-finale/en/simulate/late-reply/). The window there ends after 7 days as missed, and 1 day later Klára gets in touch. Find both lines in the record and notice that the second did not correct the first. It only gave the whole cycle another ending.
+
+Then take a sheet of paper and draw a line from Monday to Monday. Mark on it when you usually open your mail, and cross out the hours when you tend to have no signal or sleep. Whatever is left of the marked places is your real window. If that is a single Sunday afternoon, you have set the plan up for somebody else. Then one visit or one trip is enough for you to answer late, although you forgot nothing.
+
+Make the same picture for the worst week of your year: holidays, moving house, a deadline. The lesson on [planning before you leave](/grand-finale/en/academy/plan-ahead/) takes you through what to do about it. And compare it with the [contact outage](/grand-finale/en/use-cases/contact-outage/), where there were just as few answers, but the window ended with the word "[unknown](/grand-finale/en/glossary/#unknown)" and nobody asked the friends."""
+id = "article-today"
+title = "Draw your own window"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -171,6 +266,10 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
 
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
 [[extra.related]]
 description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 family = "detection"
@@ -228,14 +327,9 @@ kind = "plan node"
 ref = "node.window"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/detection/#watch-systems-and-availability"
@@ -243,7 +337,7 @@ title = "Watch systems and availability"
 
 [extra.text]
 configure = ["Pick a window length you can meet even in a bad week.", "Decide which channels the challenge uses and who watches their health.", "Try a timely answer, a late answer and a channel outage in the simulation."]
-demo = "The late reply simulation shows an answer received a day after the window closed being labelled late and not confirming the cycle, although it is otherwise fine."
+demo = "The late reply simulation shows an answer received a day after the window closed. It does not confirm the cycle, but it stops it: friends had already been asked, and still nothing is handed over."
 failure = "When channel health reports are missing or show an outage, the window ends as unknown and the plan stops. It never turns that into a miss."
 inputs = ["the window opening and closing", "answers the host received", "channel health reports"]
 interacts = "It relies on the provider health observer. Its outcome decides whether the plan turns to your friends at all: only a miss leads on, unknown stops."
@@ -254,18 +348,18 @@ payload = []
 permissions = ["Access to health reports for the channels the challenge uses.", "No access to the content of your messages."]
 pipeline = ["Challenge and window", "Channels and their health", "Times of receipt", "Window outcome decision", "The plan's rule"]
 retention = "The host writes the opening, the closing, the window's outcome and its reason (which answer, which outage) to an append-only log."
-story = "Tomáš's window closes at midnight and he answers at 0:01, because he missed his train. The window observer records his answer as late: the signature fits, the challenge fits, only the time does not. The cycle is not confirmed and the plan asks Tomáš's friends. Jana signs first thing in the morning that she spoke with him, and the cycle closes."
+story = "Tomáš's window closes at midnight and he answers at 0:01, because he missed his train. The window observer had closed it at midnight as missed, and the plan turned to Tomáš's friends. The signature fits, the challenge fits, only the time does not. The window stays missed, but a valid answer stops the cycle, and the friends need not sign anything."
 story_title = "A minute past midnight"
-threats = "A sender can set the time in an answer, so only the time of receipt counts. Someone who wanted to hurry your silence along could block a channel; that is why silence on a channel without verified health is unknown, not a miss. A late answer is not a forgery, it just is not enough; the plan shows it, so it is clear you did get in touch."
+threats = "A sender can set the time in an answer, so only the time of receipt counts. Someone who wanted to hurry your silence along could block a channel; that is why silence on a channel without verified health is unknown, not a miss. A late answer is not a forgery: it does not confirm the window, but it stops the cycle."
 timing = "The window opens with the challenge and closes after the plan's timeout. The observer decides only after closing, from everything the host received by then."
-valid = "Only an answer the host received between opening and closing belongs to the window. A miss counts only when the health of every challenge channel was verified for the whole window. An answer received after closing is recorded as late and no longer confirms the window."
+valid = "Only an answer the host received between opening and closing belongs to the window. A miss counts only when the health of every challenge channel was verified for the whole window. An answer received after closing no longer confirms the window, but a valid one still stops the cycle until the hold ends."
 what = "Every challenge opens a window in which you can answer. The window observer watches when it opened and closed, what arrived in it, and whether the channels were provably healthy throughout. That gives one of three outcomes: confirmed, missed or unknown. Missed is only silence on channels that worked for the whole window; everything else is unknown, and the plan waits."
 who = "Anyone who does not want a mail or network outage to look like their silence. Especially people with unreliable connections: journalists on the road, people in conflict zones."
 
 [[extra.text.faq]]
-a = "Because the window is the one rule that cannot bend to circumstances. The plan does show the late answer, though, and friends who see it can close the cycle."
+a = "Because the window is the one rule that cannot bend to circumstances. A late answer is not wasted, though: a valid one stops the cycle until the hold ends."
 id = "q1"
-q = "Why does a late answer not count when it is clearly mine?"
+q = "Why does a late answer not confirm the window when it is clearly mine?"
 
 [[extra.text.faq]]
 a = "If the outage was recorded, the window ends as unknown and the plan waits. Your silence is not counted."

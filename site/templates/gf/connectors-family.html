@@ -3,15 +3,17 @@
     state lives in the URL. Every facet value is also a page of its own: its label links there,
     and the browse section lists them all without JavaScript. Facets and items come from the
     generated front matter. -#}
-{% extends "base.html" %}
-{% block content %}
-{% include "gf/parts/crumbs.html" %}
+{% extends "gf/skeleton.html" %}
+{% block hero %}
 <header class="mb-6">
   <p class="gf-kicker">{{ ex.nav_name }}</p>
   <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
   <p class="mt-3 max-w-3xl text-base text-body">{{ trans(key="c_" ~ ex.family ~ "_principle", lang=lang) }}</p>
 </header>
+{% endblock hero %}
+
+{% block body %}
 <script type="application/json" id="atlas-data">{{ ex.items | json_encode() | safe }}</script>
 <script src="{{ get_url(path='js/gf-atlas.js', cachebust=true) }}"></script>
 <div x-data="gfAtlas" data-atlas @popstate.window="restore()">
@@ -116,7 +118,10 @@
     </div>
   </div>
 </div>
-<nav class="mb-10" aria-labelledby="browse" data-browse>
+{% endblock body %}
+
+{% block links %}
+<nav class="mt-14 mb-10" aria-labelledby="browse" data-browse>
   <h2 id="browse" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="cf_browse", lang=lang) }}</h2>
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {%- for f in ex.facets %}
@@ -136,4 +141,4 @@
   <a href="{{ base }}data/connectors.json" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_inventory", lang=lang) }}</a>
   <a href="{{ base }}{{ trans(key="path_api", lang=lang) }}" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="nav_api", lang=lang) }}</a>
 </p>
-{% endblock content %}
+{% endblock links %}

@@ -38,6 +38,93 @@ view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[extra.article]
+characters = 4227
+checklist = ["Rozhodni u každého klíče, jestli má druhý číst starý obsah, nebo podepisovat nový.", "Zašifruj jeden obyčejný soubor pro vás oba a zeptej se, jestli se otevřel.", "Ulož odvolací certifikát na jiné místo než klíč.", "Ověř si, že máš kopii klíče, kterou jde opravdu otevřít, a že znáš její heslo.", "Smaž zprávy, které už nikdo nepotřebuje a které by mohly někomu ublížit."]
+minutes = 4
+outside = ["https://www.nkcr.cz/"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.article.links]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.article.links]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.article.links]]
+path = "funkce/sifrovany-balik/"
+title = "Předání šifrovaného balíku"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.questions]]
+a = "Ne. Seed ani klíč peněženky do balíčku nedávej a nikomu neposílej ani jejich část. Kdo je uvidí, může všechno převést a nikdo to nevrátí. Technicky pomáhají peněženky, které chtějí víc podpisů. Komu majetek připadne, řeší zákon, závěť a [notář](https://www.nkcr.cz/), ne plán."
+q = "Platí to i pro klíče ke kryptoměnám?"
+
+[[extra.article.questions]]
+a = "Ano, a má mít možnost odmítnout. Spolu s obsahem na ni přejde starost o lidi, kteří jsou v něm. Musí taky opatrovat [vlastní klíč](/grand-finale/akce/zaregistrovat-klic/), jinak si nic neotevře. Co role obnáší, si přečtěte na stránce o [příjemci](/grand-finale/lide/prijemce/)."
+q = "Má Jana vědět, že archiv jednou může dostat?"
+
+[[extra.article.sections]]
+body = """
+Marek ukládá zprávu od zdroje a program se zeptá, pro koho ji má zašifrovat. Dosud volil jen sebe. Když k tomu přidá klíč editorky Jany, jeho den se nijak nezmění. Jana nic nevidí, protože soubor leží u něj na disku. Jedno si ale pohlídej: OpenPGP do souboru běžně zapíše, pro které klíče je zamčený, takže kdo získá Markův disk, může poznat i Janu. Kdyby ho ale jednou dostala, otevře ho vlastním klíčem a ten Markův vůbec nepotřebuje. Takhle má fungovat i [šifrovaný archiv](/grand-finale/konektory/predani/sifrovany-archiv/).
+
+Zbývá to, co vzniklo dřív. Starou poštu zamkl Marek jen pro sebe. Může ji po kouskách otevřít a zamknout znovu pro oba. Přitom zjistí, že řadu zpráv nemá proč schovávat. Co smaže dnes, nemusí nikdo hlídat ani předávat.
+
+Na konci mu zůstane malý zbytek, který přešifrovat nestihl. Teprve kvůli němu má smysl uvažovat o předání samotného klíče. Je dobré vidět to v tomhle pořadí: nejdřív míň obsahu, potom dva zámky a klíč až nakonec."""
+id = "article-day"
+title = "Druhý zámek na každé nové zprávě"
+
+[[extra.article.sections]]
+body = """
+Zeptej se, co má ten druhý s klíčem dělat. Pokud má číst, co už existuje, stačí mu obsah zamčený i pro něj. Pokud má podepisovat nové věci, tvůj klíč mu nedávej nikdy. Ať podepisuje svým a ty předem oznam, že po tobě přijde on. Jinak by svět viděl tvůj podpis pod něčím, co jsi nikdy nečetl.
+
+Předat klíč dává smysl jen tam, kde nejde ani jedno. I tehdy dej co nejmíň. OpenPGP umí oddělit podklíč pro šifrování od podklíče pro podpisy. S tím prvním přečte Jana archiv, ale nepodepíše se jako Marek.
+
+Cena je v obou případech jiná. Dva zámky stojí trochu práce u každého souboru a Jana musí svůj klíč opravdu opatrovat. Předaný klíč nestojí skoro nic dnes a všechno potom, protože otevře i to, na co jsi zapomněl. Jestli k němu patří další věci, třeba přístup do archivu a návod, hodí se spíš [balíček pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/)."""
+id = "article-choose"
+title = "Číst minulost, nebo podepisovat budoucnost?"
+
+[[extra.article.sections]]
+body = """
+Jana balíček otevře, načte Markův klíč a program se zeptá na heslo. Marek ho psal každý den, a právě proto ho v návodu nezmínil. Bez něj je celý soubor k ničemu. Jindy žije klíč v hardwarovém tokenu, ze kterého ho ven nedostane ani majitel. V balíčku pak leží stará kopie, nebo nic.
+
+Odhalí to jen zkouška. Vytvoř cvičný klíč, který nic nechrání, zamkni ho pro Janu a ať s ním otevře jeden soubor. U toho pravého si totéž vyzkoušej sám na svém počítači.
+
+Lidé se mýlí i v tom, co dokáže [odvolání](/grand-finale/slovnik/#stand-down). Řekne ostatním, ať klíč dál nepoužívají. Staré zprávy ale nezamkne: kdo má kopii, čte je pořád. Přečtené jméno zdroje už nikdo nesmaže. Nejvíc tím riskují ti, kdo psali Markovi a o Janě nikdy neslyšeli. Dokud může, má se jich zeptat on. Co redakce zdrojům dluží, musí posoudit její právník, ne [plán](/grand-finale/slovnik/#plan). Víc o tom říká stránka pro [novináře](/grand-finale/pro-koho/novinari/)."""
+id = "article-trouble"
+title = "Klíč je na místě a chce heslo"
+
+[[extra.article.sections]]
+body = """
+Vezmi fotku, na které nezáleží, a zašifruj ji pro sebe i pro člověka, kterému věříš. Otisky klíčů si předtím přečtěte nahlas při setkání. Když se mu fotka otevře, máš dnes a s běžnými nástroji hotovou většinu toho, co má tenhle konektor jednou umět.
+
+Pak si vytvoř odvolací certifikát a ulož ho zvlášť. Nic s ním nejde přečíst, ale kdo ho najde, může tvůj klíč prohlásit za neplatný. Nenechávej ho proto v poštovní schránce.
+
+Do plánu žádný klíč nedávej. Tahle verze jen simuluje s vymyšleným dokumentem a [šifrování pro příjemce](/grand-finale/funkce/sifrovany-balik/) je zatím návrh. Přesto si pusť [Petřin návrat](/grand-finale/simulace/predani-duverneho-balicku/). [Přátelé](/grand-finale/slovnik/#friend) podepsali, servery se shodly a běžela lhůta 24 hodin. Petra se ozvala po 11 hodinách a její podpis všechno zastavil. U klíče je to opravdu poslední chvíle, kdy tvoje slovo něco změní. O tom, jak dlouhé čekání by stačilo tobě, rozhodni u nastavení [ochranné lhůty](/grand-finale/funkce/eskalace-a-ochranna-lhuta/)."""
+id = "article-today"
+title = "Jeden soubor, dva klíče"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -402,14 +489,14 @@ title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
 id = "stopping"
@@ -428,7 +515,7 @@ title = "Předat přístup nebo obnovu"
 [extra.text]
 configure = ["Zvaž, jestli nestačí zašifrovat potřebné archivy rovnou i pro příjemce; pak klíč předávat nemusíš.", "Připrav si odvolací certifikát a ulož ho odděleně.", "Zašifruj soukromý klíč na svém zařízení pro jmenovaného příjemce a do plánu ulož jen balíček.", "Nastav pravidlo přísněji než u zpráv: více potvrzení a delší ochrannou lhůtu."]
 demo = "Simulace důvěrného balíčku ukáže, jak tvé podepsané odvolání během ochranné lhůty předání zastaví dřív, než je nevratné. Dokument je syntetický, žádný skutečný klíč v něm není."
-failure = "Bez dostatečných důkazů nebo shody koordinátorů se balíček s klíčem nevydá. Selhané doručení se zkusí znovu se stejným balíčkem; deník zajistí, že se předání zapíše jen jednou."
+failure = "Bez dostatečných důkazů nebo shody koordinátorů se balíček s klíčem nevydá. Selhané doručení dnešní verze neopakuje; skutečný nosič by směl poslat jen tentýž balíček a deník by předání zapsal jednou."
 inputs = ["šifrovaný balíček se soukromým klíčem pro jmenovaného příjemce", "rozhodnutí plánu podle přísnějšího pravidla"]
 interacts = "Patří k balíčku pro obnovu, kam se dá svázat s dalšími tajemstvími. Podpisové klíče, kterými se ozýváš plánu, se nepředávají: příjemce by pak mohl odpovídat za tebe."
 name = "Předání kryptografických klíčů"

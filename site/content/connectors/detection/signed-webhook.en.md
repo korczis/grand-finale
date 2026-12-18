@@ -33,6 +33,97 @@ status_label = "proposed"
 title_tag = "Checking in with a signed webhook from your own tool"
 view = "reference"
 
+[extra.article]
+characters = 5161
+checklist = ["Write down what the tool should do when it gets no connection: try once more, or give up.", 'Give it a light or a message that tells "sent" from "accepted".', "Go through your own automations and find those that could trigger it without you.", "Keep the tool's key out of the backup and out of the repository with the code.", "Find somebody who could switch the tool off if it went haywire."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/feedback/confirmation-receipt/"
+title = "Confirmation receipt: your answer counts"
+
+[[extra.article.links]]
+path = "en/connectors/detection/passkey-check-in/"
+title = "Checking in with a passkey, no password"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.article.links]]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.article.links]]
+path = "en/activity/evidence-rejected/"
+title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.article.links]]
+path = "en/simulate/forged-replies/"
+title = "Simulation: Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.questions]]
+a = "It does no harm, but it does not help either. You cannot answer in advance, and a cycle already confirmed is not confirmed twice. The tool should tell you so instead of faking success with a click. Otherwise you get used to having answered and may well miss the next check-in."
+q = "Does it matter if I press the button between two check-ins?"
+
+[[extra.article.questions]]
+a = "Such a shortcut reacts to where the phone is, not to your decision. It runs even if somebody else brings the phone home. Let it remind you at most that a check-in is waiting. Sending the answer should be allowed only after you tap."
+q = "Can a shortcut on my phone answer when I come home?"
+
+[[extra.article.sections]]
+body = """
+Ondra presses his button in the morning while the kettle boils. After a few weeks he does it without looking. That is exactly why it matters what the button does next. If it only clicks, Ondra knows nothing: the answer may have gone out, or it may be stuck at the router. The click is equally soothing in both cases.
+
+So a good tool lights up according to what it has heard back. Green only once it has a [receipt saying that the answer counts](/grand-finale/en/feedback/confirmation-receipt/). Red when the [plan](/grand-finale/en/glossary/#plan) refused it. And not at all when there is nothing to answer, because between two check-ins that is the usual state. Only such a button tells the truth about the plan and not just about its own contact.
+
+The same goes for a shortcut on your phone and for a command in the terminal. Sending alone takes a minute of programming. The rest of the work lies in making the tool admit honestly that something went wrong. In the enthusiasm of a weekend build, that part is usually the one that gets left out."""
+id = "article-day"
+title = "A button that has to be able to turn red"
+
+[[extra.article.sections]]
+body = """
+A tool of your own has a single technician, and that is you. While things break in a quiet week, it is fun. It is worse when a certificate runs out or an update changes an address on the very days when you have no strength to sit down at a computer. The plan will see a working way and no answer. Besides, today's plan knows a single key of yours. If the tool held it, whoever stole the tool could not only answer for you but also stand the plan down or sign a new version of it.
+
+A [passkey](/grand-finale/en/connectors/detection/passkey-check-in/) offers similar comfort, a single touch, and the maker of your phone takes care of the repairs. An [e-mail check-in](/grand-finale/en/connectors/detection/email-check-in/) is less elegant, but you can answer from anything that has a screen. The webhook wins in one case only: when the usual ways do not suit your hands, your eyes or your habits. A big button on the desk may be the only way for somebody to answer without help. That is a far better reason than the joy of soldering.
+
+And if what tempts you is mainly that it would answer by itself, you are looking for something else. A [regular signal from a device](/grand-finale/en/connectors/detection/scheduled-heartbeat/) says that a machine is running, and does not pretend anything more."""
+id = "article-choose"
+title = "Who will repair it while you are in bed with a fever?"
+
+[[extra.article.sections]]
+body = """
+A decent program tries again after a failure. Ondra wrote his that way too. One morning he presses the button, but the home network is down. So he answers with a code from his phone and forgets about the button. The button, however, has not given up. It keeps trying, day after day, until the network finally responds. Meanwhile the next check-in has gone out, so the tool fetches that new one, duly signs it and sends it off.
+
+The plan received a flawless answer. It carries the right key, the right [cycle](/grand-finale/en/glossary/#cycle) and the right check-in. [Binding to the check-in](/grand-finale/en/rules/evidence-binding/) does not help here, because the tool met it to the letter. Only Ondra was not there. Nobody attacked him and nothing failed, all it took was one well-meant "try again".
+
+You can tell from the record: it holds an accepted answer from an hour when you were asleep. The cure lies in how the tool is built. A press should be good for one check-in only, the one that was due at the moment of pressing, and it should be signed at once. If the tool cannot fetch it, let it turn red and forget the press. All that may be repeated is sending the finished answer. If that comes late or twice, the plan can deal with it, and at worst it [refuses it and gives the reason](/grand-finale/en/activity/evidence-rejected/)."""
+id = "article-trouble"
+title = "One press, two answers"
+
+[[extra.article.sections]]
+body = """
+There is no address yet that a webhook could be sent to, and this way is missing even from what today's version simulates. You can still try out the whole tool. Let it write the date and time into a file after each press. You need nothing else.
+
+Then start being nasty to it. Pull out the cable and press it. Restart it in the middle of sending. Lend it to a child or a cat. After a while sit down with the file and try to recall for every line where you were standing. The lines you cannot recall are those from which a plan would one day conclude that you had answered.
+
+What the host lets through and what it does not is shown by the [forgeries sent in Petra's name](/grand-finale/en/simulate/forged-replies/). Ask yourself about each whether your tool could produce it by accident. For the old answer sent again, it probably could. The difference between a [trace](/grand-finale/en/glossary/#trace) and an answer is set out in full in the topic of [confirmation](/grand-finale/en/topics/confirmation/), and if you build more such things, see what trips up [people who run their own systems](/grand-finale/en/for/self-hosters/)."""
+id = "article-today"
+title = "Build it, but let it talk only to itself"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -91,6 +182,14 @@ title = "Cryptographic key handover"
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
 
 [[extra.related]]
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
@@ -161,11 +260,6 @@ id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
-[[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
 [extra.task]
 path = "en/connectors/detection/#confirm-with-a-signature"
 title = "Confirm with a signature"
@@ -173,7 +267,7 @@ title = "Confirm with a signature"
 [extra.text]
 configure = ["Give the tool its own key and register its public half.", "Set the tool to fetch the challenge and send the answer only when you trigger it by hand.", "Choose how often a challenge comes and how long you have to answer.", "Try one valid, one replayed and one unsigned answer."]
 demo = "No simulation covers this connector yet. How the host refuses forged and replayed answers is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
-failure = "When the plan's host does not accept requests or the observer records an outage, the window ends as unknown and the plan waits. A request received after the window closes is recorded as late. An unsigned, malformed or replayed request is refused with its reason."
+failure = "When the plan's host does not accept requests or the observer records an outage, the window ends as unknown and the plan waits. A request received after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. An unsigned, malformed or replayed request is refused with its reason."
 inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a signed request from your tool"]
 interacts = "A generic event webhook and a scheduled machine heartbeat are observations and never confirm anything; a signed webhook is a confirmation only because you trigger it and it answers the challenge."
 name = "Signed webhook"

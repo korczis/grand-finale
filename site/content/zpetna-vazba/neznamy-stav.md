@@ -116,6 +116,14 @@ title = "Cyklus uzavřen: jak skončil a co bude dál"
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

@@ -33,6 +33,97 @@ status_label = "proposed"
 title_tag = "Check in from a phone notification with one tap · Grand Finale"
 view = "reference"
 
+[extra.article]
+characters = 5230
+checklist = ["For one day make a mark for every notification you swipe away without reading it, and count them in the evening.", "Find out which apps may break through Do Not Disturb, and consider whether the plan should be one of them.", "Write down who besides you knows the passcode to your phone.", "Choose a second way that does not need the same device.", "In your notes for the next phone, put the keys first and the photographs after them."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/connectors/detection/passkey-check-in/"
+title = "Checking in with a passkey, no password"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.links]]
+path = "en/simulate/regular-check-in/"
+title = "Simulation: A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.article.links]]
+path = "en/people/trusted-friend/"
+title = "Trusted friend: signs whether they reached you"
+
+[[extra.article.questions]]
+a = "No. It is your own setting, and the notification service keeps running behind it. The way would count as working and so would the silence. That is why the [window](/grand-finale/en/glossary/#window) has to outlast a night, a weekend and a holiday with the sound off, or you will alarm your [friends](/grand-finale/en/glossary/#friend) for nothing."
+q = "Is Do Not Disturb an outage to the plan?"
+
+[[extra.article.questions]]
+a = "As a reminder yes, because you are more likely to notice. But it is not a second way. A watch usually just repeats what came to the phone, and when the phone is lost or flat, it goes quiet too. Count as a second way only something that works by itself."
+q = "Would it help to have the app on my phone and my watch?"
+
+[[extra.article.sections]]
+body = """
+At the tram stop Lea confirms the check-in before the tram pulls in. But imagine the rest of her week too. On Tuesday the notification shows up in the middle of a meeting, and she swipes it away together with a calendar invitation and an offer on shoes. By evening she has forgotten it. An e-mail would stay unread in her inbox, a text message in its list. A notification that was swiped away stays in sight nowhere.
+
+It helps if the check-in has a fixed place in the app itself. Then Lea opens it over breakfast on Thursday and signs in peace. The sample [plan](/grand-finale/en/glossary/#plan) gives 7 days to answer, so seconds do not matter here at all. Speed is pleasant, but what decides is whether you think of the check-in a second time.
+
+The other thing is habit. In a day you tap away a great many pop-ups and read few of them. An answer to the plan is meant to be a [deliberate step](/grand-finale/en/rules/deliberate-confirmation/), so the app should say what you are signing, and wait a moment. That extra half a breath is not a flaw in the design. It is the difference between "I am here" and "leave me alone"."""
+id = "article-day"
+title = "One tap among many others"
+
+[[extra.article.sections]]
+body = """
+The closest relative of a notification is a [passkey](/grand-finale/en/connectors/detection/passkey-check-in/). Both sign, and both want the device unlocked. The difference is who comes to whom. A notification speaks up by itself, while you have to go to the page that asks for a passkey. In return you can get there from a computer or a tablet too, and if the key is synchronised, it survives a new phone. A notification is more comfortable, a passkey more resilient.
+
+Against a [code from a text message](/grand-finale/en/connectors/detection/sms-check-in/) a signature has a clear advantage: it cannot be copied off a locked screen or coaxed out of you over the phone. The price is an app that someone has to maintain, and delivery through Apple or Google. On a phone without their services this way would lead nowhere.
+
+Ask yourself which is more likely. If you forget, a notification helps. If you change phones or lose them, it is wiser to start with [e-mail](/grand-finale/en/connectors/detection/email-check-in/) and add notifications to it. As the only way it does not suit even someone whose phone never leaves their hand. They are the very person who loses everything at one moment."""
+id = "article-choose"
+title = "A key in your pocket or a key on the web"
+
+[[extra.article.sections]]
+body = """
+You buy a new phone and in one evening you move your backup to it. The photographs are there, the plan's app is there, it even greets you by name. You wipe the old device and sell it. Only at the next check-in does it turn out that something is missing. The key stayed in the chip of the old phone, because it cannot be moved out of there. The plan would refuse a signature by the new key as a stranger's.
+
+The second half is worse. A new key is a change of the plan, and [you have to sign a change](/grand-finale/en/rules/authorized-revision/). If your only key lived in the phone you wiped, you have nothing to sign with. You could sign neither a new version nor a [stand-down](/grand-finale/en/glossary/#stand-down). Today's plan also knows just one key of its author, so a spare phone would first have to be added to the design.
+
+You notice in time if you turn the order round: first [register the new key](/grand-finale/en/actions/register-a-key/), sign the new version, answer once as a trial, and only then wipe. The passcode is a quiet trap of the same kind. On many phones it can stand in for a fingerprint, and if the app allowed that, anyone who knows it could answer. Your partner, for instance, who only wanted to put some music on."""
+id = "article-trouble"
+title = "The new phone looks the same, but is not"
+
+[[extra.article.sections]]
+body = """
+This connector does not exist yet, not even as a rehearsal. All of today's version only simulates, and what it simulates is e-mail, SMS and Git, not notifications. The closest example is an [ordinary check-in](/grand-finale/en/simulate/regular-check-in/). In it Klára answers with a signature after 2 days and the [cycle closes](/grand-finale/en/glossary/#complete). Picture a tap in place of the commit and you have the whole principle. Why she signs this one check-in and no other is covered by the topic of [evidence and signatures](/grand-finale/en/topics/evidence-and-signatures/).
+
+You can find out whether notifications would suit you even without a plan. Put a repeating reminder for Monday morning in your calendar, and after a while see how often you really did something about it. If you swipe it away every time, you will swipe a check-in away too. That is worth more than any review of an app.
+
+Then test the lock. Put your locked phone on the table and ask someone close to see how many of your notifications they can read or deal with without your face or finger. What they manage, a stranger manages too. And if that person knows you well and a plan might one day ask them, show them [what they would sign as a friend](/grand-finale/en/people/trusted-friend/)."""
+id = "article-today"
+title = "What you can try without the app"
+
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
@@ -232,9 +323,9 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.task]
 path = "en/connectors/detection/#answer-the-challenge"
@@ -243,7 +334,7 @@ title = "Answer the challenge"
 [extra.text]
 configure = ["Install the app and pair it with the plan.", "Let the app create a key and register its public half.", "Turn on notifications and try one answer.", "Add a fallback channel in case the phone is lost."]
 demo = "No simulation covers this channel yet. The same rule, a signed answer to a fresh challenge received within the window, is shown by the regular check-in simulation on simulated email and SMS."
-failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A tap on an old notification after the window closes is recorded as a late reply. A signature by another key is refused."
+failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A tap on an old notification after the window closes does not confirm the cycle, but a valid answer still stops it until the hold ends. A signature by another key is refused."
 inputs = ["a challenge with the plan fingerprint, cycle number and nonce, delivered as a notification", "a signature over the challenge by the phone's key"]
 interacts = "Pairs well with SMS or email in the same window. The key in the phone is of the same kind as a passkey, so both can share one device."
 name = "Phone notification"
@@ -255,7 +346,7 @@ pipeline = ["You and your phone", "Notification service", "Signature check", "Ch
 retention = "The append-only log keeps the phone key's fingerprint, the signature check result and the time of receipt. Nothing else about your phone is stored."
 story = "Lea is waiting for the morning tram when the plan's challenge pops up on her screen. She taps it, the phone recognises her face and the app sends a signed answer. It all takes less time than the tram needs to arrive. When she once leaves her phone at work, the notification stays unread and the plan waits for her answer by email."
 story_title = "A tap at the tram stop"
-threats = "Apple or Google deliver the notification; they see that something reached you and when, even if the content stays empty. An unlocked phone in someone else's hands could answer for you, so the app asks for biometrics on every answer. A lost phone is a lost key: register two phones or keep a second channel. Notification services sometimes delay or drop messages."
+threats = "Apple or Google deliver the notification; they see that something reached you and when, even if the content stays empty. An unlocked phone in someone else's hands could answer for you, so the app asks for biometrics on every answer. A lost phone is a lost key, and the plan knows only one key of yours: keep a second channel where you answer with a code. Notification services sometimes delay or drop messages."
 timing = "A notification usually arrives within seconds, but a phone in power saving may deliver it only once unlocked. The window counts the time the host received the signed answer."
 valid = "Only a signature by the registered phone's key over a challenge with the plan's fingerprint, the cycle number and a nonce, received by the host while the window was open. That the notification was delivered, displayed, or that you opened the app does not count: that is only activity. The phone's clock does not decide; the time of receipt does."
 what = "The plan sends a notification to an app on your phone. You tap it, unlock with your fingerprint or face, and the app signs the answer to this challenge with a key that never leaves the phone's secure chip. For you it takes seconds; for the plan it is signed evidence."

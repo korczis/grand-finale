@@ -38,6 +38,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[extra.article]
+characters = 4236
+checklist = ["Vypiš tokeny, na kterých stojí provoz: jméno, k čemu slouží, kde všude je vložený a kdy vyprší.", "U každého označ, jestli visí na tvém osobním účtu, nebo na účtu provozu.", "Pozvi nástupce do týmu služby už teď, s rolí, která mu dovolí jen dívat se.", "Vyměňte spolu jeden nedůležitý token a sepište, co vás překvapilo.", "Zeptej se právníka, kdo po tobě smí vidět data zákazníků."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-ssh-pristupu/"
+title = "SSH přístup k serverům pro nástupce bez sdílení klíče"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.article.links]]
+path = "lide/provozovatel/"
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+
+[[extra.article.links]]
+path = "simulace/nedosazena-shoda-uzlu/"
+title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
+
+[[extra.article.links]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.article.questions]]
+a = "Nestačí. Zůstane v historii a v každé kopii, kterou si někdo stáhl. Ber ho jako uniklý: zruš ho, vydej nový a podívej se, jestli ho mezitím někdo nepoužil. Teprve potom má smysl uklízet historii."
+q = "Našel jsem token ve starém commitu. Stačí ho smazat?"
+
+[[extra.article.questions]]
+a = "Ano, ale nesmí o tom vědět jen ty. Token, který tiše vyprší, zastaví provoz stejně spolehlivě jako výpadek. Zapiš datum do kalendáře, který vidí dva lidé, a k němu odkaz na postup výměny."
+q = "Má mít token konec platnosti, když tu jednou nemusím být?"
+
+[[extra.article.sections]]
+body = """
+Zákazník zaplatí, obchod mu pošle [potvrzení](/grand-finale/slovnik/#confirmation) a v noci se uloží záloha. Lea u toho nesedí. Pracují za ni tokeny: jeden zakládá platby, druhý ukládá zálohy, třetí pouští na web novou verzi. Vyrobila je kdysi během odpoledne a od té doby na ně nepomyslela.
+
+Tím se token liší od klíče od dílny. Ten aspoň visí na háčku. Token leží v nastavení serveru, v noční úloze a možná taky v notebooku, který už půl roku nikdo neotevřel. Tomáš, který má jednou převzít provoz, o něm neví. Poznal by ho až podle toho, co přestalo chodit.
+
+První otázka tedy nezní, jak token předat, ale co všechno se bez něj zastaví. Odpověď patří do [příručky k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/). Jméno tokenu, jeho účel a místo použití tam stát můžou, žádné dveře neotevřou. Tajná je jen jeho hodnota a ta do příručky nesmí."""
+id = "article-day"
+title = "Pracovník, kterého nikdo nevidí"
+
+[[extra.article.sections]]
+body = """
+Polož si to u každého zvlášť. Osobní token jsi vydal pod svým jménem a žije s tebou. U řady služeb přestane platit ve chvíli, kdy tě někdo odebere z týmu. Token vydaný pro stroj nebo pro projekt tvůj odchod přežije a předávat ho nemusíš nikomu.
+
+Nejlevnější předání je proto přestavba. Nahraď osobní tokeny provozními, dokud jsi u toho. Stojí to odpoledne a pár krátkých výpadků, které si sám načasuješ. Když to neuděláš, zaplatí stejnou cenu Tomáš, jen v nejhorší den a bez tebe. Na [plán](/grand-finale/slovnik/#plan) pak zbude malý úkol: dát nástupci roli, ve které si poradí.
+
+Token se ale nehodí všude. Na vlastní stroj se chodí [klíčem, který patří nástupci](/grand-finale/konektory/predani/predani-ssh-pristupu/). A když jde hlavně o zdrojový kód, začni [pozvánkou do repozitáře](/grand-finale/konektory/predani/pristup-spolupracovnika/). Ta je levnější, protože nikomu nedává právo sahat na peníze."""
+id = "article-choose"
+title = "Patří ten token tobě, nebo provozu?"
+
+[[extra.article.sections]]
+body = """
+Tomáš převezme provoz a udělá to, co by udělal každý opatrný člověk. Najde starý Lein token a zruší ho. Web běží, nikde nesvítí nic červeně. Teprve večer si všimne, že od rána neprošla jediná platba. Token byl vložený ještě na jednom místě, o kterém seznam mlčel. U záloh by to bylo horší: ta, která se neudělala, se sama neozve.
+
+Bezpečné pořadí je jiné. Vydat nový token, všude ho vyměnit, ověřit, že starý už nikdo nepoužívá, a až potom ho zrušit. Řada služeb ukazuje, kdy se token naposledy použil, a lepší kontrolu nenajdeš. Výjimkou je podezření, že unikl. Pak ho zruš okamžitě a výpadek přetrp.
+
+Na druhém konci jsou lidé, kteří o žádném plánu neslyšeli. Podle svých práv může platební token vracet peníze nebo číst jména a adresy zákazníků. Zrušením zastavíš další požadavky, ale stažený seznam ani odeslané peníze nevrátíš. Čitelnou hodnotu proto nemá vidět ani [ten, kdo plán provozuje](/grand-finale/lide/provozovatel/). A jestli k datům zákazníků smí nástupce, neurčí plán, nýbrž smlouvy a právo. S tím jdi za právníkem."""
+id = "article-trouble"
+title = "Úklid, po kterém se zastavily platby"
+
+[[extra.article.sections]]
+body = """
+Plán dnes žádný token nevydá ani neuloží, všechno je jen simulace. Nejblíž tomuhle konektoru je [Vítův pokus se dvěma vypnutými servery](/grand-finale/simulace/nedosazena-shoda-uzlu/). [Přátelé](/grand-finale/slovnik/#friend) podepsali, jeden server taky, jenže sám nestačí. Každé kolo trvá 1 den, po druhém se plán zastaví a [čeká na člověka](/grand-finale/zpetna-vazba/plan-pozastaven/).
+
+Pro obchod z toho plyne nepříjemná věc. Přístup, bez kterého neprojde platba, nesmí viset jen na plánu. Když se servery neshodnou, nedostane ho nikdo. Pozvi proto Tomáše do týmu platební služby už teď. Ať má roli, ve které všechno vidí a s penězi nehne. Rozšířit práva je pak práce na chvilku, ale musí ji smět udělat ještě někdo kromě tebe. Když druhého správce nemáš, jmenuj ho teď, jinak Tomáš zůstane jen divákem.
+
+Potom si vyberte nejméně důležitý token a vyměňte ho. Zjistíte, kde všude ležel, jak dlouho to trvá a co v seznamu chybí. Jak z takového pokusu udělat zvyk, ukazuje lekce o [zkoušce plánu](/grand-finale/akademie/zkouska-a-revize/). A kdo si provozuje celou techniku sám, najde víc na stránce pro [vlastní servery](/grand-finale/pro-koho/integratori/)."""
+id = "article-today"
+title = "Vyměňte spolu jeden token"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -251,19 +338,14 @@ id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
 [extra.task]
 path = "konektory/predani/#predat-pristup-nebo-obnovu"
 title = "Předat přístup nebo obnovu"
 
 [extra.text]
-configure = ["Sepiš, které služby a tokeny provoz drží, a u každé zjisti, jestli umí pozvat dalšího člověka.", "Kde to jde, připrav nástupci roli s co nejmenšími oprávněními, kterou plán jen aktivuje.", "Kde to nejde, zašifruj svůj token na svém zařízení pro nástupce a ulož jen balíček.", "Domluv s nástupcem, že tvůj token po převzetí odvolá a vydá si vlastní."]
+configure = ["Sepiš, které služby a tokeny provoz drží, a u každé zjisti, jestli umí pozvat dalšího člověka.", "Kde to jde, připrav nástupci roli s co nejmenšími oprávněními, kterou plán jen aktivuje.", "Kde to nejde, zašifruj svůj token na svém zařízení pro nástupce a ulož jen balíček.", "Domluv s nástupcem, že si po převzetí vydá vlastní token, vymění ho za tvůj a ten pak odvolá."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukáže, že bez shody se žádný přístup nevydá a plán zůstane stát."
-failure = "Bez shody koordinátorů nebo s neúplnými důkazy se nic nevydá a plán čeká. Když služba vydání odmítne, výsledek se zapíše jako neúspěšný a zkouší se znovu jen se stejným záznamem v deníku, aby nevznikl druhý token."
+failure = "Bez shody koordinátorů nebo s neúplnými důkazy se nic nevydá a plán čeká. Když služba vydání odmítne, výsledek se zapíše jako neúspěšný. Opakovat ho dnešní verze neumí; skutečný nosič by musel použít stejný záznam v deníku, aby nevznikl druhý token."
 inputs = ["seznam služeb a rolí pro nástupce", "případně šifrovaný balíček s tvým tokenem", "rozhodnutí plánu"]
 interacts = "Obvykle jde spolu s předáním SSH klíče a s provozním předáním, které nástupci řekne, co kde běží. Více tajemství najednou patří do balíčku pro obnovu."
 name = "Předání API tokenu"
@@ -276,7 +358,7 @@ retention = "Deník zapíše, kterou roli nebo kterému nástupci se přístup v
 story = "Lea sama provozuje malý e-shop a platby i zálohy jí běží přes tokeny. Do plánu nastaví, že kolega Tomáš dostane roli správce v týmu platební služby, ne její vlastní token. Když se Lea po operaci dva týdny neozývá, přátelé potvrdí, koordinátoři se shodnou a po ochranné lhůtě se Tomášova role aktivuje. Tomáš si vydá vlastní token a ten Lein odvolá."
 story_title = "Nový token místo starého"
 threats = "Token dává stroji tvá práva, často širší, než je potřeba. Proto má nástupce dostat nový token s omezeným rozsahem a s dobou platnosti. Tvůj vlastní token v čitelné podobě nesmí ležet v repozitáři, v plánu ani ve webovém formuláři; kdyby se přesto předával, šifruje se pro nástupce předem a po předání se odvolá a nahradí. Každé opakované vydání by vytvořilo další token, proto ho deník efektů zapisuje jen jednou."
-timing = "Nástupce se přihlásí svým účtem a převezme provoz. Pokud dostal tvůj token, hned ho odvolá a vydá si vlastní s užším rozsahem. Tvé staré tokeny se pak vypnou podle seznamu, který jsi připravil."
+timing = "Nástupce se přihlásí svým účtem a převezme provoz. Pokud dostal tvůj token, vydá si vlastní s užším rozsahem, nasadí ho, ověří provoz a teprve pak ten tvůj odvolá. Hned ho odvolá jen tehdy, když unikl. Tvé staré tokeny se pak vypnou podle seznamu, který jsi připravil."
 valid = "Spustí ho jen pravidlo tohoto efektu: prokázané ticho, potvrzení přátel nebo kolegů, souhlas koordinátorů a ochranná lhůta. Neznámý stav kanálů plán pozastaví a bez shody koordinátorů se nevydá nic."
 visibility_note = "Omezené na jmenovaného nástupce a služby, kterých se týká. Veřejně se nic nezveřejňuje a ukázka žádný token nedrží."
 what = "Automatizace, platby nebo nasazení často stojí na tokenech k API. Bezpečná cesta je, aby nástupce dostal vlastní token s co nejmenšími oprávněními, vydaný přes správu týmu nebo organizace dané služby. Jen kde to služba neumí, připravíš svůj token zašifrovaný na svém zařízení pro jmenovaného nástupce."
@@ -288,7 +370,7 @@ id = "q1"
 q = "Proč nepředat rovnou můj token?"
 
 [[extra.text.faq]]
-a = "Pak připravíš svůj token zašifrovaný pro nástupce na svém zařízení. Po převzetí ho nástupce odvolá a vydá si nový; plán ho v čitelné podobě nikdy nemá."
+a = "Pak připravíš svůj token zašifrovaný pro nástupce na svém zařízení. Nástupce si po převzetí vydá nový, vymění ho a tvůj pak odvolá; plán ho v čitelné podobě nikdy nemá."
 id = "q2"
 q = "Co když služba týmové účty nemá?"
 

@@ -1,8 +1,8 @@
-{#- The long text of an audience page or of their hub (`ex.article`, registry/articles/): what is on
-    it, its sections, a checklist and questions. Links are resolved by xtask/src/articles.rs. -#}
+{#- The long text of a page (`ex.article`, registry/articles/<family>/<page>.toml): what is on it,
+    its sections, a checklist and questions. Links are resolved by xtask/src/articles.rs. -#}
 {%- set a = ex.article %}
 <article class="mt-14 border-t border-default pt-10" aria-labelledby="article" data-article data-characters="{{ a.characters }}">
-  <h2 id="article" class="text-2xl font-bold text-heading md:text-3xl">{{ trans(key="article_title", lang=lang) }}</h2>
+  <h2 id="article" class="text-2xl font-bold text-heading md:text-3xl">{{ a.title }}</h2>
   <p class="mt-2 text-base text-body">{{ a.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</p>
   <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
   <nav class="rounded-base border border-default bg-neutral-primary p-5 lg:sticky lg:top-24 lg:order-last lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto" aria-label="{{ trans(key='article_contents', lang=lang) }}">

@@ -639,6 +639,30 @@ title = "A late reply stops the cycle"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
 
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/detection/telegram-bot-check-in/"
+title = "Check in through a Telegram bot"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.read_in]]
+path = "en/connectors/detection/passkey-check-in/"
+title = "Checking in with a passkey, no password"
+
+[[extra.read_in]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
+
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
 id = "evidence-binding"

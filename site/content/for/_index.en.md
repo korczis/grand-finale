@@ -23,6 +23,7 @@ characters = 9196
 checklist = ["Say in one sentence what you fear will happen once you go quiet.", "Open the page whose question is closest to that sentence, and read first what the plan will not do.", "Play its story in the simulation right to the end.", "Write down the people the plan might ask, and ring the first of them.", "Settle separately what a plan cannot replace: emergency help, a will, access to accounts."]
 minutes = 9
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546", "https://bitwarden.com/help/emergency-access/"]
+title = "How to find your page"
 
 [[extra.article.links]]
 path = "en/topics/silence-and-doubt/"

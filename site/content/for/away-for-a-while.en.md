@@ -42,6 +42,7 @@ characters = 9153
 checklist = ["Mark on your route the days a check-in goes out, and for every window at least one night in a place with signal.", "If that cannot be done, set a longer window and sign the new version of the plan while you are still at home.", "Ask three people who would each look for you in a different way, and tell them what to sign and what not to.", "Name one person who takes over when nobody has reached you and the plan stops.", "Leave an itinerary at home: where you sleep, the numbers of the huts and the date after which somebody should act.", "Install an app for calling help and learn how it works before you need it."]
 minutes = 9
 outside = ["https://www.zachrankaapp.cz/", "https://drozd.mzv.gov.cz/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/for/solo-travellers/"
@@ -283,6 +284,10 @@ title = "Walking home at night: a missed check-in tells your people"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/release/social-media-post/"
+title = "A prepared social media post, published by your plan"
 
 [[extra.related_audiences]]
 description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"

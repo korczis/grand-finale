@@ -118,6 +118,14 @@ title = "Trusted friend: signs whether they reached you"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
+[[extra.read_in]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"

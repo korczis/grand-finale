@@ -1,0 +1,111 @@
+# Emergency escalation: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyber člověka, který je u tebe do hodiny, ne toho, kdo tě má nejradši.",
+  "Dej mu náhradní klíč nebo číslo na někoho, kdo ho má.",
+  "Řekni mu, od které chvíle má volat 112 a přestat hledat sám.",
+  "Nastav si nouzový kontakt na zamčené obrazovce telefonu.",
+  "Po rozchodu, hádce nebo stěhování nejdřív uprav plán, potom všechno ostatní.",
+]
+en.checklist = [
+  "Choose the person who can be at your door within an hour, not the one who loves you most.",
+  "Give them a spare key, or the number of somebody who has one.",
+  "Tell them from which moment they should ring 112 and stop searching alone.",
+  "Set up an emergency contact on the locked screen of your phone.",
+  "After a break-up, a quarrel or a move, change the plan first and everything else afterwards.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Marek stojí u dveří a zvoní podruhé"
+en.title = "Marek is at the door, ringing for the second time"
+cs.body = """
+Zpráva je jen začátek. Pro Marka ten večer vypadá takhle: přečte si, že se Lea neozývá, obuje se a jde k jejím dveřím. Zazvoní. Nic. A teď teprve přijde otázka, na kterou v žádné zprávě není místo. Má klíč? Smí dovnitř? Komu volat, když uvnitř hraje rádio a nikdo neotvírá?
+
+Odpovědi musí mít dřív, než zazvoní telefon. Lea mu je může říct za pár minut u kávy. „Klíč je u domovnice. Když neotevřu, odemkni a zavolej na mě ode dveří. Když tam budu a nebude mi dobře, volej rovnou 112.“ Tím mu dala to nejcennější: svolení nerozpakovat se.
+
+Špatně vybraný kontakt to zjistí až ve chvíli, kdy zprávu čte. Dcera na druhém konci republiky by se bála stejně, jen by neměla co dělat. Může být v plánu taky, zpráva odejde všem najednou, ale aspoň jeden z vybraných lidí má mít blízko ke dveřím. Jak to vypadá u někoho, kdo si hlídá i svůj klid, líčí stránka pro ty, kdo [žijí sami](audience:living-alone).
+"""
+en.body = """
+The message is only the beginning. For Marek the evening looks like this: he reads that Lea is not answering, puts on his shoes and goes to her door. He rings. Nothing. And only now comes the question for which no message has room. Does he have a key? May he go in? Whom does he ring when a radio is playing inside and nobody opens?
+
+He must have the answers before his phone ever beeps. Lea can give them to him in a few minutes over coffee. "The caretaker has the key. If I do not open, unlock the door and call out to me from there. If I am in and not well, ring 112 at once." With that she has given him the most precious thing: leave not to hesitate.
+
+The wrong person for this role finds out only while reading the message. A daughter at the other end of the country would be just as afraid, only with nothing she could do. She can be in the plan too, since the message goes to everyone at once, but at least one of the people you choose should be close to the door. How to arrange this if you also like to be left in peace is described on the page for those who [live alone](audience:living-alone).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Má ti odpovědět, nebo jen vyběhnout?"
+en.title = "Should they answer, or just run?"
+cs.body = """
+Simulace zná dvě podoby téhle prosby a snadno se spletou. V první se plán ptá přátel. Ana má 3 dny na to, aby Janu sehnala, a její [podpis „zastihla jsem ji“](guide:attest-contact) cyklus zavře. Plán na ni čeká a něco s její odpovědí udělá. Cena je příprava: Ana potřebuje vlastní klíč a musí vědět, co podepisuje.
+
+Ve druhé podobě jde jen o upozornění. Mai se na cestě domů do 90 minut neozve a [sestra se spolubydlící dostanou zprávu](use_case:evening-walk). Nic nepodepisují a plán po nich nic nechce. Je to rychlé, ale jednosměrné. Nemá ani ochrannou lhůtu, protože ta patří k předání. Mai tu může na poslední chvíli odpovědět jen do doby, než se shodnou servery, a v jejím běhu to trvalo 2 minuty.
+
+Ptej se tedy, co má být potom. Když na odpovědi závisí další krok, třeba předání archivu, patří ten člověk mezi [přátele, kteří podepisují](connector:trusted-friend-attestation). Když má prostě zvednout telefon a jít, stačí upozornění. Text si u něj zatím nenapíšeš: simulované upozornění říká jen to, že se kontakt nepodařilo navázat a důvod není známý.
+"""
+en.body = """
+The simulation knows two forms of this request, and they are easy to mix up. In the first the plan asks the friends. Ana has 3 days to find Jana, and her [signature saying that she did](guide:attest-contact) closes the cycle. The plan waits for her and does something with her answer. The price is preparation: Ana needs a key of her own and must know what she is signing.
+
+The second form is only a notice. Mai does not answer within 90 minutes on her way home, and [her sister and her flatmate get a message](use_case:evening-walk). They sign nothing, and the plan wants nothing of them. It is quick, but one-way. Nor does it have a hold, because that belongs to a handover. Here Mai can still answer at the last moment only until the servers agree, and in her run that took 2 minutes.
+
+So ask what should come afterwards. If the next step depends on the answer, say the handover of an archive, the person belongs among the [friends who sign](connector:trusted-friend-attestation). If they should simply pick up the phone and go, a notice is enough. You cannot write its text yourself yet: the simulated notice says only that contact could not be made and that the reason is not known.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Kontakt, který už kontaktem být nemá"
+en.title = "A contact who should no longer be one"
+cs.body = """
+Před dvěma lety byl nouzovým kontaktem partner a dávalo to smysl. Dnes je to bývalý partner, který nechce slyšet ne. V plánu ale pořád stojí jeho jméno. Jednou večer se ti vybije telefon a on dostane zprávu, že se s tebou nedaří spojit. Někdo, komu se vyhýbáš, má najednou důvod stát u tvých dveří a pocit, že je to jeho povinnost. Tady nehrozí planý poplach. Hrozí skutečné setkání, a zpráva, která ho spustila, zpátky vzít nejde.
+
+Plán to nemůže poznat. Nic neví o rozchodech, hádkách ani o soudních zákazech. Poznáš to ty, a to v den, kdy se vztah změní. Jméno v plánu patří na stejný seznam jako výměna zámku. [Novou verzi podepiš](guide:revise-plan) ten samý den. A jestli se někoho bojíš, obrať se na [Bílý kruh bezpečí](out:white-circle-of-safety), který v Česku pomáhá obětem trestných činů, ne na plán.
+
+Mírnější varianta téhož se stává každé léto: Marek je u moře. Zprávu si přečte na pláži a může leda volat. U upozornění plán na jeho odpověď nečeká, náhradníka nehledá a po odeslání končí. Proto měj v plánu dva lidi, kteří nejezdí na dovolenou spolu.
+"""
+en.body = """
+Two years ago your partner was the emergency contact, and it made sense. Today he is a former partner who will not take no for an answer. But the plan still has his name in it. One evening your phone runs flat and he gets a message that contact with you could not be made. Somebody you have been avoiding suddenly has a reason to stand at your door, and a feeling that it is his duty. The risk here is not a false alarm. It is a real meeting, and the message that set it off cannot be taken back.
+
+The plan cannot tell. It knows nothing of break-ups, quarrels or court orders. You can, on the day the relationship changes. The name in the plan belongs on the same list as changing the lock. [Sign the new version](guide:revise-plan) that very day. And if you are afraid of somebody, turn to the [White Circle of Safety](out:white-circle-of-safety), which helps victims of crime in Czechia, not to the plan.
+
+A milder form of the same happens every summer: Marek is at the seaside. He reads the message on the beach, and all he can do is ring. With a notice, the plan does not wait for his answer, looks for no substitute, and ends once it has been sent. So have two people in the plan who do not go on holiday together.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Co funguje ještě dnes večer"
+en.title = "What works this very evening"
+cs.body = """
+Tahle verze nikomu nezavolá ani nenapíše, upozornění jen simuluje. Nejlepší náhradu máš v kapse. Většina telefonů umí ukázat nouzový kontakt na zamčené obrazovce, takže ho najde i cizí člověk, který tě potká, když ti nebude dobře. Nastavení zabere chvilku. Když jde o vážnou věc, volá se [tísňová linka 112](out:emergency-112) a na žádnou zprávu se nečeká.
+
+Pak zajdi za svým Markem s náhradním klíčem a vyzkoušejte si to naostro: zavolej mu, ať se přijde podívat. Zjistíte, že klíč jde ztuha, že nezná kód od domu nebo že zvonek už rok nefunguje. Nic z toho by nevyřešil sebelepší plán.
+
+Potom si vedle sebe pusť dva běhy. V prvním [Ana Janu zastihne](simulation:friend-confirmation) a stačí jeden podpis. Ve druhém spadne SMS brána, plán nemá dost ověřených cest a [nikoho neosloví](use_case:contact-outage). Právě ten druhý ukaž svému kontaktu. Ať ví, že když od plánu nic nepřišlo, [neznamená to, že je všechno v pořádku](rule:unknown-is-not-silence).
+"""
+en.body = """
+This version rings nobody and writes to nobody, it only simulates the notice. The best substitute is in your pocket. Most phones can show an emergency contact on the locked screen, so that even a stranger who meets you when you are unwell can find it. Setting it up takes a moment. When it is serious, ring the [emergency number 112](out:emergency-112) and wait for no message.
+
+Then go and see your own Marek with the spare key and try it for real: ring him and ask him to come and look. You will find that the key is stiff, that he does not know the code of the front door, or that the bell has not worked for a year. The best plan in the world would solve none of that.
+
+After that, play two runs side by side. In the first [Ana gets hold of Jana](simulation:friend-confirmation) and one signature is enough. In the second the SMS gateway goes down, the plan has too few verified ways and [turns to nobody](use_case:contact-outage). Show the second one to your contact. They should know that when nothing has come from the plan, [it does not mean that all is well](rule:unknown-is-not-silence).
+"""
+
+[[question]]
+cs.q = "Co když se kontakt ke mně nedostane a neví, jestli volat 112?"
+en.q = "What if my contact cannot get to me and does not know whether to ring 112?"
+cs.a = "Ať zavolá. Dispečer se zeptá na to podstatné a poradí, co dál. Kontakt nemusí nic dokazovat a nemá čekat na plán. Pomůže, když zná tvoji adresu, patro a ví, kdo má klíč."
+en.a = "They should ring. The operator will ask about what matters and advise what to do next. Your contact does not have to prove anything and should not wait for the plan. It helps if they know your address and floor, and who has the key."
+
+[[question]]
+cs.q = "Dá se poznat, že zprávu poslal plán, a ne podvodník?"
+en.q = "Can they tell that the message came from the plan and not from a fraudster?"
+cs.a = "Z textu samotného ne. Domluvte si, že kontakt nejdřív zavolá tobě na číslo, které už má, a potom zajde jen k tobě domů. Když ho zpráva posílá na jiné místo nebo chce peníze, pravá není."
+en.a = "Not from the text alone. Agree that your contact first rings you on the number they already have, and then goes only to your home. If a message sends them to some other place or asks for money, it is not genuine."
+
+[[question]]
+cs.q = "Mám kontaktu dát i přístup k poloze telefonu?"
+en.q = "Should I also give my contact access to my phone's location?"
+cs.a = "Plán polohu nezná a nepotřebuje. Jestli ji s někým sdílíš, je to dohoda mezi vámi dvěma. Měj na paměti, že sdílení běží pořád, kdežto upozornění odejde jen tehdy, když neodpovíš."
+en.a = "The plan does not know your location and does not need it. If you share it with somebody, that is an agreement between the two of you. Bear in mind that sharing runs all the time, while a notice goes out only when you do not answer."

@@ -2,10 +2,8 @@
     triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next,
     a way into the simulation, and its derived status. The engine references sit last, behind
     one "For engineers" disclosure. Every fact comes from registry/connectors/*.toml. -#}
-{% extends "base.html" %}
-{% block content %}
-{% set t = ex.text %}{% set fam = ex.family %}
-{% include "gf/parts/crumbs.html" %}
+{% extends "gf/skeleton.html" %}
+{% block hero %}
 <header class="mb-8">
   {#- Each badge leads to the page of its value: the other connectors that share it. -#}
   {%- set fl = ex.facet_links %}{% set chip = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-base focus:outline-none focus:ring-4 focus:ring-brand-medium" %}{% set tag = "rounded-base border border-default px-2 py-0.5 text-xs text-body hover:border-brand hover:text-fg-brand" %}
@@ -28,6 +26,10 @@
     {%- endif %}
   </div>
 </header>
+{% endblock hero %}
+
+{% block body %}
+{% set t = ex.text %}{% set fam = ex.family %}
 
 {#- I0084: a release connector answers "who gets what, when, and who sees it" at a glance; each
     cell is the same registry text the sections below carry, and links to its section. -#}
@@ -143,9 +145,13 @@
 </aside>
 </div>
 
+{% endblock body %}
+
+{% block links %}
+{% set fam = ex.family %}
 {% include "gf/parts/walks.html" %}
 {% set ltitle = trans(key="scenario_features", lang=lang) %}{% set litems = config.extra.atlas.connector_features[ex.id] %}{% set lkey = lang ~ "_features" %}{% set lindex = config.extra.atlas[lkey] %}{% set lid = "scenario-features" %}{% include "gf/parts/links.html" %}{% set lindex = false %}
 {% set ltitle = trans(key="c_other_family_" ~ fam, lang=lang) %}{% set litems = ex.other_family %}{% set lid = "other-family" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="c_related", lang=lang) %}{% set litems = ex.related %}{% set lid = "related" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="c_audiences", lang=lang) %}{% set litems = ex.audiences %}{% set lid = "audiences" %}{% include "gf/parts/links.html" %}
-{% endblock content %}
+{% endblock links %}

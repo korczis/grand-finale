@@ -1,0 +1,152 @@
+# No answer after a motorcycle ride: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Řekni si, kdy nejpozději chceš, aby o tobě někdo věděl, a odečti od toho čas na domluvu serverů.",
+  "Najdi v tabulce výjimek odpověď během domluvy serverů a řekni vlastními slovy, proč ještě platila.",
+  "Zvykni si po pozdním návratu udělat dvě věci: opsat kód a zavolat oběma lidem.",
+  "Přečti oběma větu z upozornění a zeptej se, co by z ní vyčetli.",
+  "Napiš si, kdo potvrdí, že SMS po celé okno fungovaly. Bez toho plán nikomu nic neřekne.",
+]
+en.checklist = [
+  "Decide by when at the latest somebody should know about you, and take off the time the nodes need to agree.",
+  "Find the answer that comes while the nodes are agreeing among the exceptions, and explain aloud why it still counted.",
+  "Make it a habit to do two things after a late return: copy the code and ring both people.",
+  "Read the sentence from the notice to both of them and ask what they would take from it.",
+  "Write down who will confirm that SMS worked for the whole window. Without that the plan tells nobody anything.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Sedm minut mezi dvěma podpisy"
+en.title = "Seven minutes between two signatures"
+cs.body = """
+Ve 13:05 podepsal první server, že vidí stejný záznam. A nestalo se nic. Jonasova partnerka nevěděla o ničem a kamarád také ne. Teprve ve 13:12 se přidal druhý a v tu chvíli bylo upozornění zapsané. Těch 7 minut mezi podpisy je nejdůležitější místo celého běhu.
+
+Až do druhého podpisu měl totiž poslední slovo Jonas. Stačilo opsat kód a všechno by se zrušilo, ačkoli jeho 3 hodiny už uběhly. O chvíli později by stejná odpověď nezměnila nic.
+
+Kdo si plán představuje jako budík nastavený na jednu, tohle přehlédne. [Konec okna](guide:window-closed) sám nikomu nic neohlašuje. Jen dovolí plánu, aby se začal ptát serverů. Rozhodnutí padá až tam, kde se sejde dost podpisů.
+"""
+en.body = """
+At 13:05 the first node signed that it saw the same record. And nothing happened. Jonas's partner knew of nothing, and neither did his friend. Only at 13:12 did a second node join in, and at that moment the notice was written down. Those 7 minutes between the signatures are the most important place in the whole run.
+
+For until the second signature, the last word was still Jonas's. Copying the code would have called everything off, even though his 3 hours were already over. A moment later the same answer would have changed nothing.
+
+Anyone who pictures the plan as an alarm clock set for one will miss this. The [end of the window](guide:window-closed) announces nothing to anybody. It only allows the plan to start asking its nodes. The decision falls where enough signatures come together.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Tři hodiny nicnedělání a dvě otázky potom"
+en.title = "Three hours of doing nothing, then two questions"
+cs.body = """
+Od deseti do jedné plán nepodnikl nic a bylo to správně. Věděl, že odešla [výzva s jednorázovým kódem](feature:regular-challenges), že na ni nikdo neodpověděl a že čas ještě běží. Nevěděl, jestli Jonas jede, obědvá, nebo vůbec nevyjel. Z toho se nedá nikomu nic říct, ani opatrně.
+
+V jednu přišla první otázka: mohl Jonas odpovědět? Hlášení o SMS pokrylo celé okno bez mezery, a tak šlo napsat „mlčí“ místo „nevíme“. Tenhle rozdíl hlídá pravidlo, podle kterého [neznámý stav není mlčení](rule:unknown-is-not-silence). Jonasův plán má jedinou cestu, takže tu nebyla žádná rezerva. Kdyby hlášení chybělo, neměl by se plán čeho chytit.
+
+Druhá otázka patřila serverům: vidíte všichni totéž? Na [shodu](rule:node-agreement) stačí dva ze tří serverů. Třetí se neozval vůbec a nevadilo to. Kdyby plán trval na všech, jediný vypnutý počítač by Jonasovu sobotu zastavil a nikdo by se nic nedozvěděl. Kdyby mu stačil jeden, mohl by rozhodnout zrovna ten, ke kterému Jonasova odpověď ještě nepronikla.
+
+Třetí otázka chybí. Plán nepožádal žádného přítele o podpis, protože na konci nestojí dokument, jen věta pro dva lidi. Takové rozdíly popisují [podmínky, které má mít každý účinek své](feature:separate-effect-conditions).
+"""
+en.body = """
+From ten to one the plan did nothing, and rightly so. It knew that a [question with a one-time code](feature:regular-challenges) had gone out, that nobody had answered it and that time was still running. It did not know whether Jonas was riding, having lunch or had never set off. There is nothing in that to tell anybody, not even cautiously.
+
+At one came the first question: could Jonas have answered? The report on SMS covered the whole window without a gap, so the plan could write "silent" instead of "we do not know". That difference is guarded by the rule that [unknown is not silence](rule:unknown-is-not-silence). Jonas's plan has a single way, so there was nothing in reserve. Had the report been missing, the plan would have had nothing to hold on to.
+
+The second question was for the nodes: do you all see the same? For [agreement](rule:node-agreement), two of the three nodes are enough. The third never spoke up, and it did not matter. If the plan insisted on all of them, a single computer switched off would have stopped Jonas's Saturday, and nobody would have heard a thing. If one were enough, the decision might fall to the very one that had not yet heard of Jonas's answer.
+
+A third question is missing. The plan asked no friend for a signature, because what stands at the end is not a document, only a sentence for two people. Differences like this are described under [conditions that each effect should have for itself](feature:separate-effect-conditions).
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Věta, ve které není ani slovo o motorce"
+en.title = "A sentence without a word about a motorcycle"
+cs.body = """
+V simulaci by partnerka i kamarád četli totéž: kontakt se nepodařilo navázat a příčina není známá. Ani jeden by se z toho nedozvěděl, že Jonas jel na motorce, kudy jel a kdy měl být zpátky. Není to opomenutí: trasu plán nezná a věta má říct jen to, co je jisté. Nepíše ani, že stejnou větu dostal ještě někdo. Pokud se ti dva neznají, bude každý z nich chvíli přesvědčený, že je na to sám.
+
+Jonas vidí ještě méně. Plán mu neohlásí, že čas uplynul, ani že se dva lidé začínají strachovat. Představ si, že přijede ve dvě, opíše kód a jde si dát sprchu v dobrém pocitu, že je to vyřízené. Jeho [vědomá odpověď](rule:deliberate-confirmation) je pravá, plán ji zapíše, ale upozornění už zpátky nevezme. Partnerka mezitím možná mluví s tísňovou linkou. Pomůže jedině telefon.
+
+Nejvíc prozradí záznam. Jsou v něm oba podpisy i jejich časy a také to, že třetí chybí. Proč server mlčel, se v něm nedočteš. A proč mlčel Jonas, už vůbec ne.
+
+Jednu věc si musí Jonas pohlídat sám. Tímhle upozorněním jeho plán skončil. Příští sobotu v deset už žádná výzva nepřijde, dokud plán znovu nepodepíše, a nikdo mu to nepřipomene. Kdyby na to zapomněl, vyjel by s pocitem, že se po něm bude někdo ptát. Než zase nastartuje, ať se proto podívá, jestli plán běží.
+"""
+en.body = """
+In the simulation his partner and his friend would read the same thing: contact could not be made and the cause is unknown. Neither would learn from it that Jonas was on a motorcycle, which way he went or when he was due back. That is no oversight: the plan does not know the route, and the sentence should say only what is certain. Nor does it say that somebody else got the same sentence. If the two do not know each other, each will believe for a while that they are alone with it.
+
+Jonas sees even less. The plan does not announce to him that the time is up, or that two people are starting to worry. Imagine he comes home at two, copies the code and goes for a shower, pleased to have it settled. His [deliberate answer](rule:deliberate-confirmation) is genuine and the plan writes it down, but it no longer takes the notice back. Meanwhile his partner may be talking to the emergency line. Only a phone call helps now.
+
+The record tells most. Both signatures are in it with their times, and so is the fact that a third is missing. Why that node was silent you will not read there. And why Jonas was silent, still less.
+
+One thing Jonas has to watch himself. With this notice his plan has ended. Next Saturday at ten no check-in will arrive until he signs the plan again, and nobody will remind him of it. If he forgot, he would ride off feeling that somebody will ask after him. So before he starts the engine again, let him look whether the plan is running.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Stejná sobota, jen s kódem ve 13:06"
+en.title = "The same Saturday, with a code at 13:06"
+cs.body = """
+Nech všechno, jak bylo, a přidej jedinou věc. Jonas se ve 13:06 vrátí do garáže a opíše kód. První podpis už existuje, druhý ještě ne. Plán chystané upozornění zruší a nikdo se nic nedozví. Tenhle konec najdeš mezi výjimkami na téhle stránce, v řádku, kde se Jonas ozve během domluvy serverů.
+
+Zároveň je vidět, jak úzká ta škvíra je. Když Klára sešla z hor a odpověděla pozdě, plán se teprve ptal jejích přátel a času zbývalo dost. [Její pozdní odpověď](use_case:late-reply) zastavila všechno v klidu. Jonas takový polštář nemá, protože upozornění má být rychlé.
+
+Jinak by to dopadlo i s podepsaným SOS. To by Jonas poslal sám, cestou, a plán by nečekal na konec okna ani na hlášení o SMS, jen na servery. Dva lidé by četli, že si o pomoc řekl. Zní to lákavě, jenže podpis potřebuje klíč, signál a ruku, která ho zvládne. A dostali by ho jen ti dva. V nouzi se proto volá nejdřív [112](out:emergency-112), SOS v plánu tísňovou linku nenahrazuje.
+
+A kdyby se k prvnímu serveru nepřidal žádný další, zkusil by to plán ve druhém kole a pak by zůstal stát. Tak to dopadlo, když [Vít dva servery vypnul](use_case:no-node-agreement).
+"""
+en.body = """
+Leave everything as it was and add just one thing. At 13:06 Jonas rolls into the garage and copies the code. One signature already exists, the other does not yet. The plan calls off the notice it was preparing and nobody hears a thing. You will find this ending among the exceptions on this page, in the row where Jonas answers while the nodes are still agreeing.
+
+It also shows how narrow the gap is. When Klára came down from the mountains and answered late, the plan was only just asking her friends and there was time to spare. [Her late reply](use_case:late-reply) stopped it all quite calmly. Jonas has no such cushion, because a notice is meant to be quick.
+
+A signed SOS would have ended it differently too. Jonas would have sent that himself, on the way, and the plan would have waited neither for the window to end nor for the report on SMS, only for the nodes. Two people would have read that he asked for help. It sounds tempting, but a signature needs a key, a signal and a hand that can manage it. And only those two would get it. So in an emergency the first call is to [112](out:emergency-112); an SOS in the plan does not replace the emergency line.
+
+And if no other node had joined the first, the plan would have tried a second round and then stood still. That is what happened when [Vít switched off two of his nodes](use_case:no-node-agreement).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Počítej pozpátku od chvíle, kdy to mají vědět"
+en.title = "Count back from the moment they should know"
+cs.body = """
+Konec okna není čas, kdy se to někdo dozví. Jonasovy servery se dohodly rychle. Mají na to ale 1 hodinu v každém ze dvou kol, takže by se upozornění mohlo protáhnout skoro do tří odpoledne. Vadilo by ti to? Pak zkrať okno, nebo se s lidmi domluv na čase, který na plánu vůbec nezávisí. Druhá možnost je lepší: funguje i ve dnech, kdy se plán zastaví a mlčí.
+
+Opačná chyba je okno tak těsné, že každé delší kafe skončí upozorněním. Jestli ti právě tohle vadí, přidej čas rovnou. Nespoléhej, že se vejdeš mezi dva podpisy. Ta mezera byla v simulaci náhoda, žádný slib. Do kdy jde co zrušit, shrnuje téma [kdy jde vše zastavit](topic:stopping).
+
+Zjisti také, [kdo bude hlídat, že SMS fungují](connector:provider-health-observer). U jediné cesty na tom stojí celý výsledek. Zatím je to jen simulované hlášení a ve skutečnosti se nic neposílá.
+
+Pak si obě soboty [přehraj v simulaci](simulation:ride-without-a-return), s odpovědí ve 13:06 i bez ní. [Simulátor](feature:simulator) ukáže každý podpis zvlášť. Co si máš domluvit mimo plán, s trasou a s lidmi doma, je na stránce [pro jezdce, kteří jezdí sami](audience:motorcycle-riders).
+"""
+en.body = """
+The end of the window is not the time when somebody finds out. Jonas's nodes agreed quickly. But they have 1 hour for it in each of two rounds, so the notice could have dragged on until nearly three in the afternoon. Would you mind that? Then shorten the window, or agree with your people on a time that does not depend on the plan at all. The second is better: it works even on days when the plan stops and says nothing.
+
+The opposite mistake is a window so tight that every longer coffee ends in a notice. If that is what bothers you, add time openly. Do not count on slipping in between two signatures. In the simulation that gap was chance, not a promise. What can be called off, and until when, is summed up under [when you can stop it](topic:stopping).
+
+Find out as well [who will watch that SMS works](connector:provider-health-observer). With a single way, the whole result rests on it. For now it is only a simulated report, and nothing is really sent.
+
+Then [play both Saturdays in the simulation](simulation:ride-without-a-return), with an answer at 13:06 and without. The [simulator](feature:simulator) shows each signature separately. What to arrange outside the plan, with a route and people at home, is on the page for [riders who go alone](audience:motorcycle-riders).
+"""
+
+[[question]]
+cs.q = "Proč se plán neozval už v poledne?"
+en.q = "Why did the plan not speak up at noon?"
+cs.a = "Protože v poledne nebylo co říct. Okno běželo a Jonas měl pořád čas odpovědět. Tenhle plán neposílá ani připomínku. Kdo chce vědět něco dřív, potřebuje kratší okno nebo domluvený telefonát z oběda, ne zprávu o tom, že se zatím nic neví."
+en.a = "Because at noon there was nothing to say. The window was open and Jonas still had time to answer. This plan does not even send a reminder. Anyone who wants to know sooner needs a shorter window or an agreed call from lunch, not a message saying that nothing is known yet."
+
+[[question]]
+cs.q = "Může upozornění vyvolat nebo umlčet někdo cizí?"
+en.q = "Can a stranger set off the notice, or silence it?"
+cs.a = "Vyvolat těžko: SOS podepsané cizím klíčem plán odmítne a zapíše. Umlčet snáz. Kdo drží Jonasův telefon a přečte si SMS, může kód opsat za něj a cyklus se zavře. Proto má partnerka věřit hlasu v telefonu, ne tomu, že žádná zpráva nepřišla."
+en.a = "Hardly set it off: an SOS signed with a stranger's key is refused and written down. Silencing it is easier. Whoever holds Jonas's phone and reads the text can copy the code for him, and the cycle closes. So his partner should trust a voice on the phone, not the fact that no message has come."
+
+[[question]]
+cs.q = "Co když se ukáže, že SMS přece jen nefungovaly?"
+en.q = "What if it turns out that SMS was not working after all?"
+cs.a = "Záleží na tom, kdy. Dokud se servery domlouvají, taková zpráva plán zastaví a upozornění nevznikne. Když přijde až po 13:12, jen se zapíše. Ti dva už ale svou větu mají a je dobře, že Jonasovi zavolají i tak."
+en.a = "It depends when. While the nodes are still agreeing, such a report stops the plan and no notice is raised. If it comes only after 13:12, it is merely written down. But by then the two have their sentence, and it is a good thing that they ring Jonas anyway."
+
+[[question]]
+cs.q = "Záleží na tom, které dva servery podepíšou?"
+en.q = "Does it matter which two nodes sign?"
+cs.a = "Nezáleží, počítají se kterékoli dva různé. Musí ale mluvit o stejném záznamu. Kdyby se některý ozval dřív s jiným stavem, celé kolo propadne a plán to zkusí znovu v dalším."
+en.a = "No, any two different ones count. But they have to speak of the same record. If one came forward first with a different state, the whole round would be lost and the plan would try again in the next."

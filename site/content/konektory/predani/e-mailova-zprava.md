@@ -43,6 +43,93 @@ label = "zaregistrovaný, nečinný"
 status = "inert"
 summary = "Real e-mail challenges and replies. Inert: needs carrier health attestation design."
 
+[extra.article]
+characters = 4254
+checklist = ["Napiš předmět a první větu tak, aby dávaly smysl na displeji telefonu.", "Vyškrtni všechno, co prozrazuje prázdný byt nebo cestu dovnitř.", "Zeptej se lidí, jejichž jména a čísla v textu uvádíš, jestli s tím souhlasí.", "Připiš na konec, komu má příjemce zavolat, protože na e-mail mu nikdo neodpoví.", "Pošli hned dnes tu část, která nemusí na nic čekat."]
+minutes = 4
+outside = ["https://support.google.com/accounts/answer/3036546"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.article.links]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.article.questions]]
+a = "Plán to nepozná. Ví jen, že se zpráva odeslala, ne kam ji pošta zařadila. Domluvte si proto jedno neobvyklé slovo do předmětu. Příjemce ho může hledat i ve spamu, až mu někdo řekne, že se neozýváš."
+q = "Co když zpráva skončí ve spamu?"
+
+[[extra.article.questions]]
+a = "Nemůžeš, protože to při psaní nevíš a plán to neví nikdy. Doložit umí jen to, že jsi neodpověděl a že tě přátelé nezastihli. Napiš to příjemci přesně takhle, ať si důvod nedomýšlí."
+q = "Můžu v e-mailu napsat, co se mi stalo?"
+
+[[extra.article.sections]]
+body = """
+Jana píše doma u stolu, s čajem a v klidu. Její sestra Eva by zprávu otevřela úplně jinde: v tramvaji, jednou rukou, cestou do práce. Uvidí předmět a první dva řádky a podle nich se rozhodne, jestli číst dál. „Důležité sdělení“ vypadá jako podvod. „Evo, píše Jana: tři věci, se kterými potřebuju pomoct“ otevře.
+
+Druhé překvapení je čas. V ukázkovém [plánu](/grand-finale/slovnik/#plan) běží nejdřív 7 dní na odpověď, potom 3 dny pro přátele, pak se shodují servery a nakonec trvá 24 hodin [ochranná lhůta](/grand-finale/slovnik/#hold). Text sám je možná ještě z jara. Věty jako „teď jsem na hřebeni“ nebo „zítra měl přijít instalatér“ proto Evu jen spletou. Piš tak, aby to platilo kterýkoli den, a nahoru dej datum, kdy jsi to psal.
+
+Taková zpráva také není lehčí verze předání. Simulovaný vzkaz s vlastním textem musí projít stejnými kroky jako [archiv pro Janina bratra](/grand-finale/scenare/predani-digitalniho-archivu/), i přes podpisy [přátel](/grand-finale/slovnik/#friend). Na rychlé „zavolej jí“ se tedy nehodí."""
+id = "article-day"
+title = "Eva ho otevře v tramvaji"
+
+[[extra.article.sections]]
+body = """
+E-mail vyhrává v jediné věci, zato důležité: dá se najít. Eva si ho může za měsíc vyhledat, vytisknout a odškrtávat v něm, co už zařídila. Komu zavolat kvůli nájmu, kdo se stará o kočku, u koho je pojistka. Jestli je tvoje zpráva seznam, se kterým bude někdo pracovat, jsi tu správně.
+
+Když má zpráva jen zazvonit a říct „něco na tebe čeká“, stačí [krátká SMS](/grand-finale/konektory/predani/sms-oznameni-o-vyzvednuti/). Té si člověk všimne dřív a nic v ní nehledá. Když jde naopak o věty, které se čtou jednou a o samotě, patří do [osobního dopisu](/grand-finale/konektory/predani/osobni-dopisy/). Mezi účtenkami by působily divně.
+
+Dohledatelnost má svou cenu. Co najde Eva, najde i ten, kdo se k její poště dostane za pět let. Zkus proto u každého řádku jednoduchou otázku: vadilo by mi, kdyby tohle leželo v cizí schránce ještě dlouho po tom, co přestalo platit? Pokud ano, dej to mezi [dokumenty předané stranou](/grand-finale/konektory/predani/predani-soukromych-dokumentu/), nebo to neposílej vůbec."""
+id = "article-choose"
+title = "Bude se k tomu někdo vracet?"
+
+[[extra.article.sections]]
+body = """
+„Klíče jsou pod květináčem.“ Jana to myslí dobře. Jenže ta věta říká i to, že je byt prázdný a jak se do něj dostat. Eva ji v dobré víře přepošle tetě, ať zajde zalít kytky, a teta strýci. Od té chvíle nikdo neví, kdo všechno ji četl. Poškodit to přitom může i lidi, kteří o žádném plánu neslyšeli: souseda s náhradními klíči nebo kamarádku, o jejíž nemoci se Jana zmínila. Přeposlanou kopii nevezme zpátky Jana ani Eva. Napiš raději „klíče má ten, na kom jsme se domluvily“.
+
+Druhá nečekaná chvíle přijde hned potom. Eva klepne na Odpovědět a napíše: „Jano, kde jsi?“ Její zpráva odejde na adresu plánu a Janě do schránky nepřijde. Plán si z ní navíc nic nevezme, protože [za odpověď se počítá jen tvoje](/grand-finale/pravidla/vedome-potvrzeni/). Eva čeká a má strach.
+
+A když se Jana za pár dní vrátí, druhý e-mail s omluvou sám neodejde. Předáním plán skončil. Uklidnit Evu musí Jana sama a zavolat jí dřív, než začne vybalovat."""
+id = "article-trouble"
+title = "Nejmilejší věta je návod pro zloděje"
+
+[[extra.article.sections]]
+body = """
+Tahle verze e-maily jen simuluje, takže Evě dnes nic neodejde. Přesto stojí za to zprávu napsat. Vezmi hotový text a u každé věty si řekni, proč by ji příjemce nemohl vědět už teď. Číslo na pojišťovnu, jméno veterináře, den, kdy se platí nájem: to všechno může Eva dostat dnes večer obyčejným e-mailem. Kdo má náhradní klíče, jí řekni radši po telefonu. Co zbude, je opravdová náplň plánu, a bývá toho překvapivě málo.
+
+Pokud máš účet Google, umí [správce neaktivního účtu](https://support.google.com/accounts/answer/3036546) poslat tvůj vzkaz vybraným lidem, když účet dlouho nikdo nepoužívá. To už funguje. Měj ale na paměti, že hlídá používání účtu, ne tebe. A [provoz na účtu není odpověď](/grand-finale/pravidla/aktivita-neni-potvrzeni/), třeba když se o tvoji poštu stará kolega.
+
+Nakonec si pusť [předání rodinného archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a u posledního kroku si místo archivu představ svůj text. Dával by v tu chvíli ještě smysl? Co všechno si má člověk před odesláním ujasnit, projde s tebou lekce [o příjemci a o tom, kdo má poslední slovo](/grand-finale/akademie/prijemce-a-kontrola/)."""
+id = "article-today"
+title = "Půlku té zprávy pošli rovnou"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -184,6 +271,22 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+
 [[extra.related]]
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
 family = "release"
@@ -205,7 +308,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.related]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -325,23 +428,23 @@ kind = "typ účinku"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [extra.task]
 path = "konektory/predani/#upozornit-cloveka-nebo-tym"
 title = "Upozornit člověka nebo tým"
 
 [extra.text]
-configure = ["Napiš zprávu pro každého příjemce zvlášť a ulož ji do plánu.", "Ověř adresy: pošli příjemcům předem zkušební zprávu a řekni jim, od koho a proč by jednou mohla přijít další.", "Rozhodni, jestli zpráva nese celý text, nebo jen oznámí, že něco čeká, a odkáže na bezpečné převzetí jinde.", "Projdi si v simulaci celou cestu včetně odvolání během ochranné lhůty."]
+configure = ["Napiš zprávu a ulož ji do plánu; kdo má dostat jinou, potřebuje vlastní plán.", "Ověř adresy: pošli příjemcům předem zkušební zprávu a řekni jim, od koho a proč by jednou mohla přijít další.", "Rozhodni, jestli zpráva nese celý text, nebo jen oznámí, že něco čeká, a odkáže na bezpečné převzetí jinde.", "Projdi si v simulaci celou cestu včetně odvolání během ochranné lhůty."]
 demo = "Simulace předání archivu projde celou cestu od ticha po účinek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu. Ukazuje ji na předání dokumentu; e-mailové oznámení je samostatný účinek, který prochází stejným řetězcem a zapíše se jednou."
-failure = "Když se doručení nepovede, třeba proto, že adresa zanikla nebo server zprávu odmítne, hostitel to zapíše k účinku a nezkouší to donekonečna. Plán může mít záložní konektor, například SMS s oznámením o vyzvednutí. Nedoručený e-mail se nepočítá jako doručený a doručený neznamená přečtený."
+failure = "Když se doručení nepovede, třeba proto, že adresa zanikla nebo server zprávu odmítne, hostitel to zapíše k účinku a nezkouší to donekonečna. Náhradní cestu plán nemá, proto adresy občas ověř. Nedoručený e-mail se nepočítá jako doručený a doručený neznamená přečtený."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a seznam příjemců"]
 interacts = "Často jde spolu s SMS nebo zprávou v messengeru, aby si ji příjemce všiml. Citlivý obsah nechává konektorům pro předání dokumentů a šifrovaný archiv; e-mail jen řekne, že něco čeká a kde."
 name = "E-mailová zpráva"
@@ -355,9 +458,9 @@ story = "Jana jezdí sama na hory a nechce, aby se její sestra Eva o všem dozv
 story_title = "E-mail, který nikdy neodešel"
 threats = "Běžný e-mail není šifrovaný od odesílatele k příjemci: obsah vidí poskytovatelé po cestě i u příjemce. Hesla a citlivé přílohy do něj proto nepatří; ty předávají jiné konektory. Nečekaná zpráva může příjemci připadat jako podvod, takže se s ním předem domluv, jak ji pozná. Stará adresa mezitím může patřit někomu jinému. Odeslaný e-mail už nejde vzít zpět."
 timing = "Po odeslání už zprávu nikdo nezmění. Hostitel zapíše, že účinek proběhl, a znovu ho nespustí ani při opakovaném vyhodnocení. Odvolání, které dorazí až po odeslání, se zapíše jako pozdní; historii nepřepíše."
-valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Bezpečnostní upozornění u večerní procházky je jiný účinek: má podmínky mírnější, ale pevně daný text. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
 visibility_note = "Zprávu čtou jen jmenovaní příjemci a jejich poskytovatelé e-mailu, protože běžný e-mail není šifrovaný od konce ke konci. Nic se nezveřejňuje."
-what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé servery a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Každý příjemce dostane svou zprávu jednou."
+what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé servery a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Příjemci jednoho plánu dostanou stejnou zprávu a jen jednou; zpráva pro někoho dalšího patří do vlastního plánu."
 who = "Dostanou ji lidé, které v plánu jmenuješ: partner, sestra, redaktor, právník. Každý dostane jen text určený jemu. Kdo v plánu není, nedostane nic, ani kopii. Příjemci uvidí obyčejný e-mail z adresy, kterou plán používá, ne z tvé schránky."
 
 [[extra.text.faq]]

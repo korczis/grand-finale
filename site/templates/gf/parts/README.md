@@ -13,7 +13,7 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 
 | File | What it is |
 |---|---|
-| [article.html](article.html) | The long text of an audience page or of their hub (`ex.article`, registry/articles/): what is on it, its sections, a checklist and questions. |
+| [article.html](article.html) | The long text of a page (`ex.article`, registry/articles/<family>/<page>.toml): what is on it, its sections, a checklist and questions. |
 | [cards.html](cards.html) | A grid of link cards from `items` (title, description, path, optional image, status, state, and for an audience its persona label, fiction mark and "this is you if" line). |
 | [crumbs.html](crumbs.html) | Visible breadcrumbs from the generated `ex.crumbs` and the page title. |
 | [facts.html](facts.html) | The technical facts of one engine run from `ex.sim`: state, scenario, digests, the moment it was evaluated at and the simulated intents. |

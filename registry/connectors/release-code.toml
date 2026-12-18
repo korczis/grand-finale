@@ -141,7 +141,7 @@ configure = [
   "Domluv se s nástupcem, že převod přijme, a jak dlouho na to podle forge má.",
   "Vyzkoušej v simulaci, co se stane, když se koordinátoři neshodnou.",
 ]
-failure = "Když forge převod odmítne (jméno je obsazené, nástupce nemá právo, organizace převod zakazuje), repozitář zůstane u tebe a plán zapíše odmítnutí s důvodem. Když nástupce převod v lhůtě forge nepřijme, žádost vyprší; plán ji sám neopakuje a upozorní lidi, které jsi pro tento případ určil."
+failure = "Když forge převod odmítne (jméno je obsazené, nástupce nemá právo, organizace převod zakazuje), repozitář zůstane u tebe a plán zapíše odmítnutí s důvodem. Když nástupce převod v lhůtě forge nepřijme, žádost vyprší; plán ji neopakuje a nikomu o tom sám nenapíše, proto se s nástupcem domluv, že bude žádost čekat."
 timing = "Po přijetí patří repozitář nástupci. Forge obvykle přesměruje staré adresy, ale jak dlouho, rozhoduje ona. Plán už s repozitářem nic nedělá: další kroky jsou na nástupci."
 retention = "Do neměnného deníku efektů se zapíše, který repozitář, komu, kdy, na základě kterých důkazů a co forge odpověděla. Každý efekt se zapíše jen jednou. Obsah repozitáře si hostitel neukládá."
 interacts = "Dobře se doplňuje s předáním archivu zdrojového kódu, které nástupci dá kopii i tehdy, když převod selže, a s přístupem spolupracovníka jako mírnějším prvním krokem. Zveřejnění repozitáře je samostatný efekt s vlastním pravidlem."
@@ -153,7 +153,7 @@ pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace převodu",
 payload = ["vlastnictví vybraných repozitářů včetně issues a nastavení", "žádost o převod, kterou nástupce přijme podle pravidel forge"]
 visibility_note = "Jen nástupce a ti, kdo k repozitáři měli přístup už předtím. Viditelnost repozitáře se nemění."
 story_title = "Server, který převezme Jana"
-story = "Tomáš píše nástroje pro malý spolek a všechny repozitáře má na svém osobním účtu. Do plánu zapíše Janu jako nástupkyni a nejdřív si s ní účet ověří přes videohovor. Jana mu řekne, že převod musí přijmout sama a že na to forge dává jen omezený čas. Tomáš proto nastaví, aby ji plán den před převodem upozornil zprávou."
+story = "Tomáš píše nástroje pro malý spolek a všechny repozitáře má na svém osobním účtu. Do plánu zapíše Janu jako nástupkyni a nejdřív si s ní účet ověří přes videohovor. Jana mu řekne, že převod musí přijmout sama a že na to forge dává jen omezený čas. Upozornění předem by potřebovalo druhý plán, a tak jí Tomáš rovnou ukáže, jak žádost o převod vypadá a kam přijde."
 
 [[connector.cs.faq]]
 q = "Může plán převést repozitář bez souhlasu nástupce?"
@@ -183,7 +183,7 @@ configure = [
   "Agree with the successor that they will accept, and how long the forge gives them to do so.",
   "Try in the simulation what happens when the coordinators do not agree.",
 ]
-failure = "When the forge refuses the transfer (the name is taken, the successor lacks the right, the organisation forbids transfers), the repository stays with you and the plan records the refusal with its reason. When the successor does not accept within the forge's deadline, the request expires; the plan does not repeat it on its own and alerts the people you named for this case."
+failure = "When the forge refuses the transfer (the name is taken, the successor lacks the right, the organisation forbids transfers), the repository stays with you and the plan records the refusal with its reason. When the successor does not accept within the forge's deadline, the request expires; the plan does not repeat it and writes to nobody about it, so agree with the successor that they will watch for the request."
 timing = "Once accepted, the repository belongs to the successor. The forge usually redirects old addresses, but for how long is its decision. The plan does nothing more with the repository: what comes next is up to the successor."
 retention = "The append-only effect log records which repository, to whom, when, on which evidence and what the forge answered. Each effect is recorded once. The host keeps no copy of the repository."
 interacts = "Pairs well with the source archive handover, which gives the successor a copy even if the transfer fails, and with collaborator access as a gentler first step. Making the repository public is a separate effect with its own rule."
@@ -195,7 +195,7 @@ pipeline = ["Authorized plan", "Evidence evaluation", "Transfer authorization", 
 payload = ["ownership of the chosen repositories, with their issues and settings", "a transfer request the successor accepts under the forge's rules"]
 visibility_note = "Only the successor and those who already had access to the repository. Its visibility does not change."
 story_title = "Jana takes over the tools"
-story = "Tomáš writes tools for a small association and keeps every repository on his personal account. He names Jana as his successor in the plan and first verifies her account with her on a video call. Jana tells him she has to accept the transfer herself and that the forge gives her only a limited time to do it. So Tomáš has the plan send her a message the day before the transfer."
+story = "Tomáš writes tools for a small association and keeps every repository on his personal account. He names Jana as his successor in the plan and first verifies her account with her on a video call. Jana tells him she has to accept the transfer herself and that the forge gives her only a limited time to do it. A warning beforehand would need a second plan, so Tomáš shows her right away what a transfer request looks like and where it arrives."
 
 [[connector.en.faq]]
 q = "Can the plan transfer a repository without the successor's consent?"
@@ -445,7 +445,7 @@ configure = [
   "Domluv si, jak často archiv obnovíš, aby nezastaral.",
   "Vyzkoušej v simulaci celé předání: ticho, přátelé, kvorum, zadržení, doručení.",
 ]
-failure = "Když doručení selže (nástupce je nedostupný, úložiště nefunguje), plán to zapíše a zkusí to znovu podle pravidel efektu; deník efektů zajistí, že se archiv nedoručí dvakrát. Když se koordinátoři neshodnou, nic se nedoručí a plán počká."
+failure = "Když doručení selže (nástupce je nedostupný, úložiště nefunguje), zapíše se to. Opakovat doručení dnešní verze neumí; skutečný nosič by podle deníku efektů poznal, že archiv nesmí doručit dvakrát. Když se koordinátoři neshodnou, nic se nedoručí a plán počká."
 timing = "Po doručení má nástupce archiv natrvalo. Plán zapíše výsledek a s archivem už nic nedělá; co s kódem bude dál, rozhoduje nástupce."
 retention = "Hostitel drží jen zašifrovaný archiv a jeho otisk. Do neměnného deníku efektů se zapíše, komu, kdy a na základě kterých důkazů se doručil. Každý efekt se zapíše jen jednou."
 interacts = "Je to pojistka k převodu repozitáře nástupci a dobrý protějšek provozní příručky infrastruktury. Na rozdíl od zveřejnění repozitáře je soukromý, takže může přijít dřív a s mírnějšími podmínkami."
@@ -487,7 +487,7 @@ configure = [
   "Decide how often you refresh the archive so it does not go stale.",
   "Run the whole handover in the simulation: silence, friends, quorum, hold, delivery.",
 ]
-failure = "When delivery fails (a successor is unreachable, the storage is down), the plan records it and retries under the effect's rules; the effect log makes sure the archive is not delivered twice. When the coordinators do not agree, nothing is delivered and the plan waits."
+failure = "When delivery fails (a successor is unreachable, the storage is down), it is recorded. Today's version cannot retry; a real carrier would tell from the effect log that the archive must not be delivered twice. When the coordinators do not agree, nothing is delivered and the plan waits."
 timing = "Once delivered, the successor keeps the archive for good. The plan records the outcome and does nothing more with it; what happens to the code next is the successor's call."
 retention = "The host keeps only the encrypted archive and its fingerprint. The append-only effect log records to whom, when and on which evidence it was delivered. Each effect is recorded once."
 interacts = "It is the safety net for a repository transfer and a natural companion of the infrastructure runbook. Unlike making a repository public it stays private, so it can come earlier and under milder conditions."
@@ -749,7 +749,7 @@ configure = [
   "Zaregistruj klíče příjemců a ověř je s nimi přímo.",
   "Dej si připomínku, abys příručku pravidelně kontroloval, a vyzkoušej předání v simulaci.",
 ]
-failure = "Když doručení selže, plán to zapíše a zkusí to znovu podle pravidel efektu; deník efektů zajistí, že příručka nedorazí dvakrát. Když je kanál k příjemci mimo provoz, výsledek je neznámo a plán počká."
+failure = "Když doručení selže, zapíše se to. Opakovat doručení dnešní verze neumí; skutečný nosič by podle deníku efektů poznal, že příručku nesmí doručit dvakrát. Když je kanál k příjemci mimo provoz, výsledek je neznámo a plán počká."
 timing = "Po doručení má příjemce příručku natrvalo. Plán zapíše výsledek a nic dalšího nedělá; samotné kroky na serverech provádí člověk podle příručky."
 retention = "Hostitel drží jen zašifrovanou příručku a její otisk. Do neměnného deníku efektů se zapíše, komu, kdy a na základě kterých důkazů se doručila. Každý efekt se zapíše jen jednou."
 interacts = "Jde spolu s přístupem spolupracovníka a s předáním domény a DNS: příručka říká co, přístup dává jak. Archiv zdrojového kódu k ní přidá kód služeb."
@@ -791,7 +791,7 @@ configure = [
   "Register the recipients' keys and verify them with them directly.",
   "Set a reminder to review the runbook regularly, and try the handover in the simulation.",
 ]
-failure = "When delivery fails, the plan records it and retries under the effect's rules; the effect log makes sure the runbook does not arrive twice. When the channel to a recipient is down, the outcome is unknown and the plan waits."
+failure = "When delivery fails, it is recorded. Today's version cannot retry; a real carrier would tell from the effect log that the runbook must not arrive twice. When the channel to a recipient is down, the outcome is unknown and the plan waits."
 timing = "Once delivered, the recipient keeps the runbook for good. The plan records the outcome and does nothing more; the steps on the servers are taken by a person following the runbook."
 retention = "The host keeps only the encrypted runbook and its fingerprint. The append-only effect log records to whom, when and on which evidence it was delivered. Each effect is recorded once."
 interacts = "Goes with collaborator access and the domain and DNS handover: the runbook says what, the access says how. The source code archive adds the services' code to it."

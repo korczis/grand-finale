@@ -43,6 +43,93 @@ id = "recipient-and-control"
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
+[extra.article]
+characters = 4409
+checklist = ["Vysyp papíry na stůl a odlož stranou všechno, co už neplatí.", "Ke každému zbylému připiš, kdo ho potřebuje, co s ním udělá a kde leží originál.", "U každého rozhodni, jestli stačí o něm vědět, nebo je potřeba plná moc.", "Přečti balíček očima příjemce a škrtni zmínky o částech, které nedostane.", "Nech partnera najít platnou pojistku bez tvé pomoci."]
+minutes = 4
+outside = ["https://www.nkcr.cz/"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
+[[extra.article.links]]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.article.links]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.article.questions]]
+a = "Kopie jí zůstanou a tvoje zpráva se zapíše jako pozdní. Do konce ochranné lhůty by stačilo podepsané [odvolání](/grand-finale/slovnik/#stand-down) nebo platná odpověď s kódem. Potom už zbývá jen domluva: co z toho smaže, co si nechá a o čem si teď musíte promluvit."
+q = "Co když Jana dokumenty dostane a já se pak ozvu?"
+
+[[extra.article.questions]]
+a = "Nejdřív se ho zeptej. Uznání dluhu, lékařská zpráva nebo nájemní smlouva říkají něco i o druhém člověku a ten s tvým plánem nesouhlasil. Když se ptát nechceš, je to dobrý důvod nechat dokument stranou."
+q = "Smím předat dokument, který mluví i o někom jiném?"
+
+[[extra.article.sections]]
+body = """
+Tomáš si v neděli večer vysype na stůl krabici s papíry. Leží v ní smlouva na dům, několik pojistek, z nichž platí jediná, vizitka notáře a list, na kterém jeho bratr potvrzuje, že si půjčil peníze. Jana by se v tom hrabala dlouho. A hlavně by nepoznala, co už dávno skončilo.
+
+Do [plánu](/grand-finale/slovnik/#plan) proto nepatří krabice, ale výběr. Tomáš nechá pár věcí a ke každé připíše větu: co to je, komu se s tím volá a kde je originál. Nejdéle se zdrží u pojišťovny, která se mezitím přejmenovala. Na smlouvě stojí jméno, které Jana na žádné pobočce nenajde. Takovou drobnost ví jen on.
+
+Pak vezme do ruky list od bratra. Jana o půjčce neví. Když ho Tomáš přidá, dočte se o ní ve chvíli, kdy se ho nemůže na nic zeptat. Když ho vynechá, bude o penězích vědět jen dlužník. Žádný plán to za něj nevyřeší. Tohle si mají doma říct dřív, než se z toho stane dokument [pro jmenovaného příjemce](/grand-finale/lide/prijemce/)."""
+id = "article-day"
+title = "Krabice papírů a jeden volný večer"
+
+[[extra.article.sections]]
+body = """
+U každého papíru si polož jedinou otázku: stačí, když ho druhý uvidí, nebo s ním má něco zařídit? Dokument předává znalost. Právo jednat nepředává. Z kopie smlouvy na elektřinu Jana zjistí, kam zavolat. Jestli s ní budou mluvit, když smlouva zní na Tomáše, je jiná věc.
+
+Kde jde o právo, pomůže něco, co vyřídíš hned a bez plánu: plná moc, druhý podpis u účtu, smlouva psaná na oba. Stojí tě to cestu na úřad a také to, že druhý tu možnost dostane okamžitě. Kde jde o přihlášení někam, slouží [nouzový přístup ke správci hesel](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/). Heslo opsané do dokumentu by viděl každý, kdo dokument uvidí.
+
+Na předání dokumentů zbude to ostatní: kde co leží, co platí a koho se ptát. Platí se za to časem. Ve vzorovém plánu má člověk na odpověď 7 dní, [přátelé](/grand-finale/slovnik/#friend) další 3 dny, pak se musí shodnout servery a nakonec běží [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin. [Zkratka k předání neexistuje](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/). A kdyby papír v cizích rukou mohl někoho ohrozit, nestačí ani tohle a čeká se na [archiv zamčený pro příjemce](/grand-finale/konektory/predani/sifrovany-archiv/)."""
+id = "article-choose"
+title = "Stačí to vědět, nebo je třeba smět jednat?"
+
+[[extra.article.sections]]
+body = """
+Tomáš chce dát Janě všechno a bratrovi jen část o firmě. Připraví dva balíčky a do bratrova napíše: „Zbytek má Jana, i ten papír o půjčce.“ Myslel to jako pomoc. Bratr z té věty ale pozná, že Jana o dluhu ví a že on sám nedostal všechno. Přečtené už nejde vzít zpět a spor zůstane na Janě, která ho nezačala.
+
+Všimneš si toho jen předem. Přečti každý balíček tak, jako bys byl ten, kdo ho dostane, a ptej se: co mi tu někdo neříká? Odkazy na cizí části vyškrtni. Podívej se i na názvy souborů a na seznam příloh, protože ty mluví také.
+
+Dnešní plán k tomu přidává vlastní překážku. Umí jediné předání a v něm jediný dokument, stejný pro všechny, které u něj jmenuješ. Kdyby byli Jana i bratr v jednom plánu, dostali by totéž. [Vlastní podmínky pro každou věc](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou zatím návrh. Dva různé balíčky tedy znamenají dva plány, dvojí [výzvy](/grand-finale/slovnik/#challenge) a dvojí odpovídání. A když se jeden z nich [zastaví a čeká na člověka](/grand-finale/zpetna-vazba/plan-pozastaven/), nikomu to neřekne."""
+id = "article-trouble"
+title = "Co prozradí ten menší balíček"
+
+[[extra.article.sections]]
+body = """
+Skutečnou smlouvu sem zatím nedávej. Tahle verze jen simuluje, nic bezpečně neukládá a nikomu nic nepošle. [Pusť si předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a všimni si, jak málo toho příjemce na konci má: jeden vymyšlený dokument a žádného člověka, kterého by se mohl zeptat. Přesně to má tvůj průvodní text napravit.
+
+To podstatné vyzkoušíš doma. Požádej partnera, ať sám najde platnou pojistku na dům a číslo, kam se hlásí škoda. Ty jen seď a mlč. Brzy uvidíš, které papíry chybějí, které mají matoucí název a co nosíš jen v hlavě. Z toho, na čem se zasekl, sepiš jeden list, připiš datum a dej ho na místo, které znáte oba. Na rozdíl od plánu bude fungovat hned dnes večer.
+
+U závěti se zeptej [svého notáře](https://www.nkcr.cz/), jak se po ní bude pátrat a co o ní má rodina vědět. Kopie ve složce na to neodpoví. Pokud se doma mluví i o firmě, kde na jednom podpisu visí výplaty, pokračuj stránkou o [rodinném podniku](/grand-finale/pro-koho/rodinna-firma/)."""
+id = "article-today"
+title = "Zkouška v kuchyni"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -223,6 +310,30 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/predani/osobni-nahravka/"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+
+[[extra.read_in]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+
+[[extra.read_in]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
+
 [[extra.related]]
 description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
 family = "release"
@@ -308,14 +419,14 @@ kind = "typ účinku"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/predani/#soukrome-dorucit-obsah"
@@ -334,13 +445,13 @@ payload = ["Kopie dokumentů určených konkrétnímu příjemci.", "Průvodní 
 permissions = ["Místo, kde dokumenty čekají šifrované a kam vidí jen hostitel plánu.", "Pro každého příjemce cesta převzetí a ideálně jeho vlastní klíč.", "Žádný dokument není nikde veřejně."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Předání dokumentů", "Záznam výsledku"]
 retention = "Deník účinků uchová identifikátor účinku, příjemce, seznam předaných dokumentů podle otisku a čas. Obsah dokumentů v deníku není."
-story = "Tomáš sepsal závěť u notáře, ale jeho žena Jana neví, u kterého, ani kde leží pojistky na dům. Nahrál do plánu kopie a krátký pokyn, komu zavolat jako prvnímu. Jana dostane všechno, jeho bratr jen část o firmě. Když Tomáš po operaci dva týdny neodpovídá, plán požádá jeho přítele Ondru, ať ho zkusí zastihnout, a Ondra podepíše, že s ním v nemocnici mluvil. Nic se nepředá a Tomáš po návratu domů jen pokračuje v odpovědích na výzvy."
+story = "Tomáš sepsal závěť u notáře, ale jeho žena Jana neví, u kterého, ani kde leží pojistky na dům. Nahrál do plánu kopie a krátký pokyn, komu zavolat jako prvnímu, všechno v jednom balíku pro Janu. Část o firmě pro bratra má ve vlastním, druhém plánu. Když Tomáš po operaci dva týdny neodpovídá, plán požádá jeho přítele Ondru, ať ho zkusí zastihnout, a Ondra podepíše, že s ním v nemocnici mluvil. Nic se nepředá a Tomáš po návratu domů jen pokračuje v odpovědích na výzvy."
 story_title = "Kde je závěť"
 threats = "Dokument předaný v nepravou chvíli nebo nepravému člověku nejde vrátit, proto mají dokumenty přísnější podmínky než prosté oznámení. Kopie závěti není závěť: právní platnost má originál podle práva tvé země. Zastaralá verze dokumentu může napáchat škodu, proto ji udržuj aktuální. Cizí osobní údaje v dokumentech (rodné číslo dítěte, údaje klientů) chraň stejně jako svoje."
 timing = "Po předání má příjemce svou kopii a tu mu nikdo nevezme. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní, historii nepřepíše."
 valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda nezávislých serverů a ochranná lhůta bez odvolání. Neshoda serverů znamená, že se nic nestane."
 visibility_note = "Dokumenty vidí jen jmenovaní příjemci, každý jen své. Nic se nezveřejňuje."
-what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Ke každému určíš příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou, každému jen to, co je pro něj."
+what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Určíš i příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou. Jeden plán dnes předá všem příjemcům totéž; kdo má dostat něco jiného, potřebuje vlastní plán."
 who = "Lidé, které v plánu jmenuješ u konkrétních dokumentů: partner, dospělé dítě, právník, redaktor. Dostanou soubory nebo přístup k nim podle toho, jak předání nastavíš, a nic, co patří někomu jinému."
 
 [[extra.text.faq]]

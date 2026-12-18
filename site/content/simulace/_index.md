@@ -132,7 +132,7 @@ state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.items]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva odejde podle plánu."
 path = "simulace/bezne-potvrzeni/"
 plan = "journalist"
 scenario = "timely-confirmation"

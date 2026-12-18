@@ -38,6 +38,97 @@ view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 
+[extra.article]
+characters = 4132
+checklist = ["Napiš nad koncept datum, kdy jsi naposledy ověřil každé tvrzení v něm.", "Zjisti, jestli tvůj blog při vydání sám nerozešle e-mail odběratelům.", "Podívej se, jestli jde obrázek z konceptu otevřít bez přihlášení.", "Domluv se s editorem, kdo odpoví lidem, o kterých článek mluví.", "Rozhodni, kdy text zestárne natolik, že už vyjít nemá."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.article.links]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.article.links]]
+path = "simulace/opatrna-politika/"
+title = "Simulace: Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.article.links]]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.article.questions]]
+a = "Můžeš, ale blog se neptá, jestli jsi v pořádku. Vydá ho, i když sedíš u oběda a jen jsi zapomněl posunout datum. Plánu tím navíc nic nedokážeš, protože [sama aktivita není tvoje odpověď](/grand-finale/pravidla/aktivita-neni-potvrzeni/)."
+q = "Můžu článek naplánovat přímo v blogu na určité datum?"
+
+[[extra.article.questions]]
+a = "Ber to vážně hned, po vydání už je pozdě. Zvaž, co se mu může stát a jestli článek jeho jméno opravdu potřebuje. Když ho vyškrtneš, podepiš novou verzi plánu a zeptej se editora, jestli ten člověk není poznat i bez jména."
+q = "Co když mě někdo požádá, abych ho z připraveného článku vynechal?"
+
+[[extra.article.sections]]
+body = """
+Leina reportáž o městských zakázkách je skoro hotová. Editor Marek ji četl, detail o zdroji je pryč. Zašifrovaný text vydrží čekat, jak dlouho bude potřeba. Jenže město čekat nebude. Úředník z třetího odstavce může změnit místo. Soud může rozhodnout jinak, než všichni čekali.
+
+V běžném týdnu by si toho Lea všimla a větu přepsala. U [plánu](/grand-finale/slovnik/#plan) to znamená víc než uložit soubor. Nový text má jiný otisk, starý podpis na něj neplatí a Lea musí [schválit novou verzi celého plánu](/grand-finale/pravidla/autorizovana-revize/). Je to otrava a zároveň užitečné varování. Koho to čeká každou chvíli, ten má v plánu článek, který tam nepatří.
+
+Lépe tam sedí text, který se nemění: poděkování čtenářům, vysvětlení, proč blog utichl, popis rozdělané práce. Živá reportáž patří k živému člověku, v Leině případě k Markovi."""
+id = "article-day"
+title = "Koncept stárne rychleji než plán"
+
+[[extra.article.sections]]
+body = """
+Článek něco tvrdí. Ten, o kom mluví, se může ohradit, a čtenář může najít chybu. Rozhodni se proto podle jediné věci: kdo jim toho dne odpoví. Když si nikoho takového nevybavíš, text o druhých lidech nevydávej, i kdyby byl sebelepší.
+
+Nejčastěji vyjde líp dát ho editorovi. [Soukromé předání podkladů](/grand-finale/konektory/predani/predani-soukromych-dokumentu/) mu nechá možnost doplnit, zkrátit, nebo nevydat vůbec. I vzorový [plán s důvěrným balíkem](/grand-finale/scenare/predani-duverneho-balicku/) má příjemce jen dva, redaktora a právníka. Blog mezi nimi není. Platíš tím, že poslední slovo má redakce.
+
+Vlastní blog dává smysl tam, kde mluvíš jen za sebe. Odběratelé se o článku dozvědí hned, kdežto [samostatnou stránku](/grand-finale/konektory/predani/zverejneni-webove-stranky/) by museli najít. To je výhoda, dokud je v textu všechno v pořádku. Jakmile není, otočí se proti tobě i proti tomu, o kom píšeš: chyba se rozešle všem, oprava skoro nikomu."""
+id = "article-choose"
+title = "Kdo zvedne telefon v den vydání?"
+
+[[extra.article.sections]]
+body = """
+Lea drží koncept mimo redakční systém. Řekněme ale, že si tam předem nahraje aspoň fotku smlouvy, ať je všechno připravené. V řadě systémů dostane takový soubor veřejnou adresu hned při nahrání, i když článek k němu nikdy nevyšel. Kdo adresu uhodne nebo dostane, vidí smlouvu. A pokud na jejím okraji zůstala rukou psaná poznámka, pozná možná i toho, kdo ji vynesl.
+
+Druhé překvapení přijde po vydání. Blog může být nastavený tak, že nový článek sám rozešle odběratelům a ohlásí ho na připojených účtech. Schválil jsi jeden text na jednom místě. Ve skutečnosti odejde kopie do každé schránky a odtud ji žádné mazání nevytáhne.
+
+Obojí poznáš předem na úplně nevinném článku. Nahraj k němu obrázek, odhlas se a ještě před vydáním ho zkus otevřít z cizího počítače. Pak článek vydej a sleduj, kam všude se zpráva o něm dostala. A zdroji nikdy neslibuj bezpečí jen proto, že jde zatím o koncept. Co je v sázce z jeho strany, ukazuje stránka pro lidi s [důvěrným balíkem dokumentů](/grand-finale/pro-koho/whistlebloweri/)."""
+id = "article-trouble"
+title = "Obrázek byl venku dřív než článek"
+
+[[extra.article.sections]]
+body = """
+Vydat článek na blogu tahle verze neumí, ani když jen simuluje. Za pozornost stojí běh, ve kterém má Tomáš [přísnější pravidlo pro stejné ticho](/grand-finale/simulace/opatrna-politika/). Po prvním zmeškaném [cyklu](/grand-finale/slovnik/#cycle) plán jen počká na další [výzvu](/grand-finale/slovnik/#challenge). Po druhém podepíšou dva [přátelé](/grand-finale/slovnik/#friend), třetí nic, a plán se zastaví. U článku, který může někomu zničit pověst, je to správný konec. Jen počítej s tím, že [pauzu plán nikomu neohlásí](/grand-finale/zpetna-vazba/plan-pozastaven/).
+
+Dnes ti víc poslouží dopis editorovi. Napiš mu, kde text leží, co je ověřené a co je teprve podezření. A pak to, co lidé vynechávají: co s textem rozhodně nedělat. Koho nejmenovat, koho se předem zeptat a po kterém datu nic nevydávat bez nové kontroly. Právě tahle část chrání ostatní.
+
+Dopis mu předej osobně a nech ho nahlas zopakovat, co z něj pochopil. Uvidíš, kde sis jen myslel, že je to jasné. Jak vypadá plán z pohledu člověka na cestách, popisuje stránka pro [novináře v terénu](/grand-finale/pro-koho/novinari/)."""
+id = "article-today"
+title = "Dopis editorovi místo hotového článku"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
@@ -262,9 +353,14 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [[extra.tags]]
 id = "own-rules"
@@ -288,7 +384,7 @@ payload = ["připravený článek s titulkem, textem a obrázky", "volitelně š
 permissions = ["Účet nebo klíč k blogu s právem publikovat jen nové články, ne mazat ani spravovat.", "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.", "Redakční systém musí publikování přes takový přístup povolovat."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Publikování článku", "Záznam výsledku"]
 retention = "Do neměnného deníku efektů se zapíše otisk článku, kde vyšel, čas, důkazy a odpověď systému. Každý efekt se zapíše jen jednou."
-story = "Lea dokončuje reportáž o zakázkách v jednom městě a bojí se, co by se stalo, kdyby ji někdo umlčel. Text si připraví a nechá ho přečíst editorovi Markovi, který v něm najde detail, podle kterého by šlo poznat jeden zdroj. Lea ho přepíše a koncept nechá zašifrovaný u plánu, ne v redakčním systému. Plán nastaví tak, aby článek vyšel nejdřív týden poté, co materiál dostane Marek."
+story = "Lea dokončuje reportáž o zakázkách v jednom městě a bojí se, co by se stalo, kdyby ji někdo umlčel. Text si připraví a nechá ho přečíst editorovi Markovi, který v něm najde detail, podle kterého by šlo poznat jeden zdroj. Lea ho přepíše a koncept nechá zašifrovaný u plánu, ne v redakčním systému. Materiál pro Marka má v jiném plánu s kratším oknem, aby ho dostal dřív, než by článek mohl vyjít."
 story_title = "Reportáž, která nesmí vyjít moc brzy"
 threats = "Zveřejnění je nevratné: čtečky a agregátory si článek stáhnou hned a pozdější smazání jejich kopie neodstraní. Koncept uložený v redakčním systému si může přečíst každý, kdo má k systému přístup, včetně provozovatele, ještě před zveřejněním; proto je bezpečnější držet ho zašifrovaný u plánu. Někdo tě může nutit, aby článek vyšel dřív; podepsané odvolání během zadržení vyhraje. Reportáž může ohrozit zdroje nebo další lidi, proto ji před schválením projdi s editorem. Opakované spuštění by vytvořilo druhý článek, proto deník efektů každý efekt zapíše a provede jen jednou."
 timing = "Článek je veřejný hned a čtečky si ho stáhnou během minut. Plán už nic dalšího nedělá; komentáře ani opravy nespravuje."

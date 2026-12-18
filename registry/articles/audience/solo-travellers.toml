@@ -82,7 +82,7 @@ Pak došla Klára na chatu a telefon se probral. Od shody serverů uběhlo 11 ho
 V [simulaci obou odvolání](simulation:planned-absence) si najdi ta dvě místa a porovnej je. Po tom prvním jde všechno dál úplně stejně, jako by ho nikdo neposlal. Po druhém se příběh zastaví uprostřed kroku.
 """
 en.body = """
-Klára answered the first check-in within 1 day. The day after, she signed a stand-down for the next cycle and went to pack. The new cycle began on schedule. By then she was on a ridge, and for 7 days she did not answer. The ways to her worked all the same.
+Klára answered the first check-in within 1 day. Then she called off the next cycle with a signed stand-down and went to pack. The new cycle began on schedule. By then she was on a ridge, and for 7 days she did not answer. The ways to her worked all the same.
 
 The plan asked her friends. Ana signed that she had not been able to contact Klára, and Ben signed the same 6 hours later. Two signatures were enough, but the plan still let the friends' window run to its end. Only then did the nodes speak up. When two of the three nodes agreed, a hold of 24 hours began.
 
