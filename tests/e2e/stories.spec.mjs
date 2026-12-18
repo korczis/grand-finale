@@ -39,9 +39,9 @@ for (const [lang, list] of Object.entries(LIST)) {
       expect(new URL(page.url()).searchParams.get('view')).toBe('a4');
       for (const part of PARTS) await expect(page.locator(`[data-sheet-part="${part}"] p`), c.id).toHaveText(t(part));
       // The rest of the sheet is the engine's: as many exceptions as the decision table has, and
-      // no moment the record does not show.
+      // no moment the timeline does not show.
       await expect(page.locator('[data-sheet-else] dt'), c.id).toHaveCount(await page.locator('#view-decisions [data-row]').count() - 1);
-      const times = await page.locator('#view-audit ol > li').allTextContents();
+      const times = await page.locator('#view-timeline [data-when] > a').allTextContents();
       for (const m of await page.locator('[data-sheet-moments] li > span:first-child').allTextContents()) {
         expect(times.some((x) => x.includes(m)), `${c.id} ${m}`).toBe(true);
       }

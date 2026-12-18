@@ -4,7 +4,7 @@
 //! to each node, the moments of the timeline, what the effect was allowed to do at every step and
 //! how the last cycle ended all come from the engine's trace.
 
-use super::{graph_src, offset, sim_summary, steps, Ctx, Sim};
+use super::{graph_src, offset, sim_summary, steps, Ctx, Registry, Sim};
 use gf_engine::eval::{Event, Trace};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -98,6 +98,9 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
     // An event on no node (a stand-down closing the cycle, a duplicate) happens while the plan
     // stands where the step before it left it, so the graph keeps that place.
     let (mut node, mut edge) = (String::new(), String::new());
+    let run = super::runs::of(ctx, scenario, &st, lang);
+    let (mut plan_nodes, mut plan_edges) = (Vec::new(), Vec::new());
+    let mut plan_names: Vec<String> = Vec::new();
     for (i, v) in st.iter_mut().enumerate() {
         if let Some(n) = &events[i].node {
             node = n.clone();
@@ -105,10 +108,14 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         }
         let kind = super::node_kind(&sim.plan, Some(&node)).unwrap_or("schedule");
         let gate = gate(sim, i);
-        v["node"] = json!(node);
+        plan_nodes.push(node.clone());
+        plan_edges.push(edge.clone());
+        v["node"] = json!(run.nodes[i]);
         v["node_kind"] = json!(kind);
-        v["node_name"] = json!(reg.ui(lang, &format!("nodename_{kind}")));
-        v["edge"] = json!(edge);
+        // A step names its place on the drawing it is shown on: the run's here, the plan's below.
+        v["node_name"] = json!(run.name(i));
+        plan_names.push(reg.ui(lang, &format!("nodename_{kind}")));
+        v["edge"] = json!(run.edges[i]);
         v["gate"] = json!(gate);
         let word = match gate {
             "released" if super::worded(sim, "effected") == "notified" => "notified",
@@ -125,8 +132,13 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         "end": end,
         "end_label": reg.ui(lang, &format!("case_end_{}", super::worded(sim, &end))),
         "data": summary["data"],
-        "graph": graph_src(sim, lang),
-        "path": path_taken(&sim.trace),
+        // The run's own flowchart; its steps name the nodes and edges of this one.
+        "graph": super::runs::src(scenario, lang),
+        // The same steps on the graph of the whole plan, for the page that explains the plan.
+        "plan": {
+            "graph": graph_src(sim, lang), "path": path_taken(&sim.trace),
+            "nodes": plan_nodes, "edges": plan_edges, "names": plan_names,
+        },
         "plan_digest": summary["plan_digest"],
         "trace_digest": summary["trace_digest"],
         "released": summary["released"],
@@ -159,11 +171,11 @@ fn decided(events: &[Event], end: &str) -> Option<usize> {
 }
 
 /// What the page itself carries of a case: enough to choose it, compare it and know which nodes
-/// it reaches, without its steps.
+/// of the plan it reaches, without its steps.
 pub fn summary(case: &Value, lang: &str) -> Value {
-    let steps = case["steps"].as_array().expect("project() wrote steps");
+    let on_plan = case["plan"]["nodes"].as_array();
     let mut nodes: Vec<&str> = Vec::new();
-    for n in steps.iter().filter_map(|s| s["node"].as_str()) {
+    for n in on_plan.into_iter().flatten().filter_map(Value::as_str) {
         if !n.is_empty() && !nodes.contains(&n) {
             nodes.push(n);
         }
@@ -205,7 +217,7 @@ fn gate(sim: &Sim, i: usize) -> &'static str {
     let seen = |f: &dyn Fn(&Event) -> bool| past.iter().any(|x| f(x));
     if seen(&|x| x.kind == "intent" && x.rule.starts_with("effect.")) {
         "released"
-    } else if seen(&|x| x.rule.starts_with("cycle.")) || super::paused(&sim.trace.events, &past) {
+    } else if seen(&|x| x.rule.starts_with("cycle.")) || super::paused(&past) {
         "stopped"
     } else if seen(&|x| x.rule == "coordination.agreed") {
         "holding"
@@ -257,6 +269,53 @@ fn moments(sim: &Sim, steps: &[Value]) -> Vec<Value> {
         last = at;
     }
     out
+}
+
+/// The record of a run as its moments (`parts/timeline.html`): when each was, how long nothing had
+/// happened before it, who could still step in, and the steps it holds. What did not change since
+/// the moment before is not said again (`intervene` is empty), so no reader reads a fact twice.
+pub fn by_moment(reg: &Registry, sim: &Sim, steps: &[Value], lang: &str) -> Vec<Value> {
+    let ui = |k: &str| reg.ui(lang, k);
+    let mut said = String::new();
+    let mut before = sim.opened;
+    moments(sim, steps)
+        .into_iter()
+        .map(|mut m| {
+            let [first, last] = ["first", "last"].map(|k| m[k].as_u64().unwrap_or(1) as usize);
+            let at = m["at"].as_str().unwrap_or_default().to_string();
+            let instant = gf_model::time::parse_instant(&at).unwrap_or(before);
+            let gap = gf_model::graph::lasting(instant - before, ui);
+            before = instant;
+            m["gap"] = json!(match gap.as_str() {
+                "" => String::new(),
+                span => ui("record_gap").replace("{span}", span),
+            });
+            m["date"] = json!(date(&at, lang));
+            let who = steps[last - 1]["intervene"].as_str().unwrap_or_default();
+            m["intervene"] = json!(if who == said { "" } else { who });
+            said = who.to_string();
+            m["steps"] = json!(&steps[first - 1..last]);
+            m
+        })
+        .collect()
+}
+
+/// An instant (`2027-01-04T09:00:00Z`) the way a calendar says it: `4. 1. 2027, 9:00`.
+fn date(at: &str, lang: &str) -> String {
+    let n = |r: std::ops::Range<usize>| at.get(r).and_then(|x| x.parse::<usize>().ok());
+    let (Some(y), Some(m), Some(d), Some(h), Some(min)) =
+        (n(0..4), n(5..7), n(8..10), n(11..13), n(14..16))
+    else {
+        return at.to_string();
+    };
+    const MONTHS: [&str; 12] = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ];
+    if lang == "cs" {
+        format!("{d}. {m}. {y}, {h}:{min:02}")
+    } else {
+        format!("{d} {} {y}, {h}:{min:02}", MONTHS[(m - 1) % 12])
+    }
 }
 
 #[cfg(test)]
@@ -386,6 +445,42 @@ mod tests {
         assert!(m.iter().any(|x| x["refused"] == json!(true)));
         assert_eq!(m[0]["waited"], "");
     }
+    /// The record holds every step once, says each gap, and never repeats who could step in.
+    #[test]
+    fn the_record_says_every_step_once_and_nothing_twice() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let reg = Registry::load(&root).unwrap();
+        for id in ["silent-release", "forged-and-replayed", "channel-outage"] {
+            let s = sim(id);
+            let steps: Vec<Value> = (0..s.trace.events.len())
+                .map(|i| json!({"n": i + 1, "label": "x", "intervene": super::super::who_can(&s, i)}))
+                .collect();
+            for lang in ["cs", "en"] {
+                let r = by_moment(&reg, &s, &steps, lang);
+                let held: Vec<u64> = r
+                    .iter()
+                    .flat_map(|m| m["steps"].as_array().unwrap())
+                    .map(|x| x["n"].as_u64().unwrap())
+                    .collect();
+                assert_eq!(held, (1..=steps.len() as u64).collect::<Vec<_>>(), "{id}");
+                assert_eq!(r[0]["gap"], "");
+                assert!(r[1..].iter().all(|m| m["gap"] != ""), "{id}: a gap is said");
+                let who: Vec<&str> = r
+                    .iter()
+                    .map(|m| m["intervene"].as_str().unwrap())
+                    .filter(|w| !w.is_empty())
+                    .collect();
+                assert!(
+                    !who.is_empty() && who.windows(2).all(|w| w[0] != w[1]),
+                    "{id}"
+                );
+            }
+        }
+        assert_eq!(date("2027-01-04T09:05:00Z", "cs"), "4. 1. 2027, 9:05");
+        assert_eq!(date("2027-12-04T19:00:00Z", "en"), "4 Dec 2027, 19:00");
+        assert_eq!(date("soon", "en"), "soon");
+    }
+
     #[test]
     fn a_moment_is_named_by_what_was_decided_in_it() {
         let s = sim("silent-release");

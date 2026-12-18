@@ -4,7 +4,7 @@
     "at": "2027-01-19T09:00:00Z",
     "cycle": 1,
     "detail": "deliberate response on ch.sms answers this cycle's challenge",
-    "edge": "challenge:issued",
+    "edge": "step-8:window.2",
     "engine_rule": "evidence.accepted.deliberate_confirmation",
     "gate": "stopped",
     "gate_label": "No, the cycle ended without it",
@@ -13,20 +13,21 @@
     "kind_label": "accepted",
     "label": "Deliberate confirmation accepted",
     "n": 8,
-    "node": "window",
+    "node": "step-8",
     "node_kind": "window",
-    "node_name": "Time to reply",
+    "node_name": "Accepted",
     "offset": "+15d",
     "rule": {
       "path": "en/rules/deliberate-confirmation/",
       "title": "A deliberate confirmation closes the cycle"
     },
+    "said": "Deliberate confirmation accepted",
     "then": "The window ends confirmed",
     "waiting": "Waiting for the next cycle or evidence"
   },
   "end": "confirmed",
   "end_label": "The cycle closes calmly",
-  "graph": "gen/graph/journalist.en.json",
+  "graph": "gen/graph/run-timely-confirmation.en.json",
   "id": "timely-confirmation",
   "moments": [
     {
@@ -66,49 +67,88 @@
       "waited": "1d"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "confirmed"
-          },
-          {
-            "node": "confirmed",
-            "outcome": "closed"
-          }
-        ]
-      },
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "confirmed"
-          },
-          {
-            "node": "confirmed",
-            "outcome": "closed"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "window:confirmed",
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "window:confirmed"
+    ],
+    "graph": "gen/graph/journalist.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Time to reply",
+      "End of the cycle",
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Time to reply",
+      "End of the cycle"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "confirmed",
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "confirmed"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "confirmed"
+            },
+            {
+              "node": "confirmed",
+              "outcome": "closed"
+            }
+          ]
+        },
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "confirmed"
+            },
+            {
+              "node": "confirmed",
+              "outcome": "closed"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -127,10 +167,11 @@
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Deliberate confirmation accepted (+2d)"
     },
@@ -138,7 +179,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -151,6 +192,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Deliberate confirmation accepted",
       "waiting": "Deliberate confirmation accepted (+2d)"
     },
@@ -158,7 +200,7 @@
       "at": "2027-01-06T09:00:00Z",
       "cycle": 0,
       "detail": "deliberate response on ch.git answers this cycle's challenge",
-      "edge": "challenge:issued",
+      "edge": "step-3:window",
       "engine_rule": "evidence.accepted.deliberate_confirmation",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -167,14 +209,15 @@
       "kind_label": "accepted",
       "label": "Deliberate confirmation accepted",
       "n": 3,
-      "node": "window",
+      "node": "step-3",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Accepted",
       "offset": "+2d",
       "rule": {
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "Deliberate confirmation accepted",
       "then": "The window ends confirmed",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -182,7 +225,7 @@
       "at": "2027-01-06T09:00:00Z",
       "cycle": 0,
       "detail": "1 valid confirmation(s), 1 required",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.confirmed",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -199,6 +242,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "The window ends confirmed",
       "then": "The cycle closes",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -219,6 +263,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+2d",
+      "said": "The cycle closes",
       "then": "A new cycle opens",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -226,7 +271,7 @@
       "at": "2027-01-18T09:00:00Z",
       "cycle": 1,
       "detail": "cycle 1 opened",
-      "edge": "",
+      "edge": "confirmed:challenge.2",
       "engine_rule": "schedule.due",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -235,10 +280,11 @@
       "kind_label": "cycle",
       "label": "A new cycle opens",
       "n": 6,
-      "node": "schedule",
+      "node": "challenge.2",
       "node_kind": "schedule",
-      "node_name": "The schedule",
+      "node_name": "A check-in request",
       "offset": "+14d",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Deliberate confirmation accepted (+15d)"
     },
@@ -246,7 +292,7 @@
       "at": "2027-01-18T09:00:00Z",
       "cycle": 1,
       "detail": "fresh nonce bound to plan, cycle 1 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "confirmed:challenge.2",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "No, its conditions are not met yet",
@@ -255,10 +301,11 @@
       "kind_label": "request",
       "label": "Challenge issued (simulated)",
       "n": 7,
-      "node": "challenge",
+      "node": "challenge.2",
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+14d",
+      "said": "Challenge issued (simulated)",
       "then": "Deliberate confirmation accepted",
       "waiting": "Deliberate confirmation accepted (+15d)"
     },
@@ -266,7 +313,7 @@
       "at": "2027-01-19T09:00:00Z",
       "cycle": 1,
       "detail": "deliberate response on ch.sms answers this cycle's challenge",
-      "edge": "challenge:issued",
+      "edge": "step-8:window.2",
       "engine_rule": "evidence.accepted.deliberate_confirmation",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -275,14 +322,15 @@
       "kind_label": "accepted",
       "label": "Deliberate confirmation accepted",
       "n": 8,
-      "node": "window",
+      "node": "step-8",
       "node_kind": "window",
-      "node_name": "Time to reply",
+      "node_name": "Accepted",
       "offset": "+15d",
       "rule": {
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "Deliberate confirmation accepted",
       "then": "The window ends confirmed",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -290,7 +338,7 @@
       "at": "2027-01-19T09:00:00Z",
       "cycle": 1,
       "detail": "1 valid confirmation(s), 1 required",
-      "edge": "challenge:issued",
+      "edge": "challenge.2:window.2",
       "engine_rule": "window.confirmed",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -299,7 +347,7 @@
       "kind_label": "outcome",
       "label": "The window ends confirmed",
       "n": 9,
-      "node": "window",
+      "node": "window.2",
       "node_kind": "window",
       "node_name": "Time to reply",
       "offset": "+15d",
@@ -307,6 +355,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "The window ends confirmed",
       "then": "The cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -314,7 +363,7 @@
       "at": "2027-01-19T09:00:00Z",
       "cycle": 1,
       "detail": "cycle 1 closed as confirmed",
-      "edge": "window:confirmed",
+      "edge": "window.2:confirmed.2",
       "engine_rule": "cycle.confirmed",
       "gate": "stopped",
       "gate_label": "No, the cycle ended without it",
@@ -323,10 +372,11 @@
       "kind_label": "outcome",
       "label": "The cycle closes",
       "n": 10,
-      "node": "confirmed",
+      "node": "confirmed.2",
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+15d",
+      "said": "The cycle closes",
       "then": "Waiting for the next cycle or evidence",
       "waiting": "Waiting for the next cycle or evidence"
     }

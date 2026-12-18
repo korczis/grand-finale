@@ -8,8 +8,8 @@ weight = 3
 [extra]
 alt = "temata/lide-kterym-veris/"
 alt_lang = "cs"
-count = 165
-graphs = ["gen/graph/away-for-a-while.en.json", "gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
+count = 167
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "trusted-people"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "People you trust · Grand Finale"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/away-for-a-while.en.json"
+graph = "gen/graph/run-trusted-person-reaches.en.json"
 id = "trusted-person-reaches"
 nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
 released = []
@@ -34,19 +34,20 @@ title = "A trusted person gets in touch"
 at = "2027-06-15T09:00:00Z"
 cycle = 0
 detail = "friend.lenka attests deliberate contact with the principal"
-edge = "window:elapsed"
+edge = "step-5:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
-node = "friends"
+node = "step-5"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -71,7 +72,7 @@ title = "Someone you trust gets in touch"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -82,7 +83,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -91,10 +92,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -103,9 +105,14 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "The friends' quorum is met"
@@ -138,7 +145,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -150,19 +157,20 @@ title = "A friend reaches you"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -341,6 +349,11 @@ title = "Simulation: Recovery after a lost connection"
 description = "Missing node agreement leads to a pause: 18 steps, outcome “paused”. The command line's engine, in your browser."
 path = "en/simulate/no-node-agreement/"
 title = "Simulation: Missing node agreement leads to a pause"
+
+[[extra.groups.items]]
+description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/late-reply/"
+title = "Simulation: A late reply stops the cycle"
 
 [[extra.groups.items]]
 description = "The same silence, a more cautious rule: 17 steps, outcome “paused”. The command line's engine, in your browser."
@@ -725,6 +738,11 @@ title = "Email check-in: answer the challenge, not just open it"
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 path = "en/connectors/detection/sms-check-in/"
 title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.groups.items]]
+description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
 
 [[extra.groups.items]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."

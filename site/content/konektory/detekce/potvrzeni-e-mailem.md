@@ -8,9 +8,10 @@ title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/email-check-in/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=email-check-in,sms-check-in,pgp-signed-challenge,provider-health-observer"
 family = "detection"
-graph = "gen/connector-email-check-in-cs.svg"
 graph_alt = "Cesta signálu: Ty a tvoje schránka → Poštovní servery → Ověření odesílatele a kódu → Kontrola výzvy a okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-email-check-in.cs.json"
 group = "channels"
 group_label = "Komunikační kanály"
 id = "email-check-in"
@@ -123,7 +124,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -143,7 +144,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -332,14 +333,14 @@ kind = "typ důkazu"
 ref = "evidence.response"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
-[[extra.tags]]
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "silence"
@@ -350,6 +351,10 @@ title = "Ticho a nejistota"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[extra.task]
+path = "konektory/detekce/#odpovedet-na-vyzvu"
+title = "Odpovědět na výzvu"
 
 [extra.text]
 configure = ["Zadej adresu a nech si poslat zkušební výzvu.", "Přidej odesílatele výzev mezi důvěryhodné kontakty, aby výzva neskončila ve spamu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Rozhodni, jestli plán bude chtít i podpis nebo druhý kanál, třeba SMS."]
@@ -421,4 +426,74 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "forged-replies"
+label = "Důkaz odmítnut"
+n = 11
+offset = "+17d"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+step = "simulace/podvrzene-odpovedi/?step=11#s11"
+title = "Podvržená a znovu použitá odpověď"
+watch = "Odpověď s cizím kódem výzvy je odmítnuta a nic neuzavře."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "activity-not-proof"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+offset = "+1d"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+step = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+title = "Aktivita není potvrzení"
+watch = "Pouhá aktivita se zaznamená, ale jako potvrzení neplatí."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "late-reply"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+offset = "+8d"
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+step = "simulace/pozdni-odpoved/?step=8#s8"
+title = "Pozdní odpověď cyklus zastaví"
+watch = "Pozdní, ale platná odpověď zastaví už zahájenou eskalaci."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
 +++

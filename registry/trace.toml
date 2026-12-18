@@ -1,6 +1,7 @@
 # Labels for the rule ids the engine writes into a decision trace. A simulation step shows the label
 # in the page's language and the engine's own detail verbatim. `match = "prefix"` covers ids the
-# engine builds at runtime (a rejection code, an effect kind, a policy function). The generator
+# engine builds at runtime (a rejection code, an effect kind, a policy function);
+# `match = "suffix"` covers what a policy was asked for, whatever the policy is called. The generator
 # refuses a fixture trace whose rule id has no label here.
 
 [[label]]
@@ -27,6 +28,16 @@ en = "Deliberate confirmation accepted"
 id = "evidence.accepted.late_confirmation"
 cs = "Pozdní platná odpověď: odvolání"
 en = "Valid late reply: stand-down"
+
+[[label]]
+id = "evidence.accepted.late_outage"
+cs = "Pozdní zpráva: kanál v okně nefungoval"
+en = "Late report: a channel was down in the window"
+
+[[label]]
+id = "evidence.late_outage.after_effect"
+cs = "Zpráva o výpadku po účinku: jen záznam"
+en = "Outage reported after the effect: recorded only"
 
 [[label]]
 id = "evidence.duplicate"
@@ -68,6 +79,24 @@ en = "Unknown: the observation is incomplete"
 id = "window.no_challenge"
 cs = "Okno bez výzvy"
 en = "A window without a challenge"
+
+[[label]]
+id = ".route"
+match = "suffix"
+cs = "Pravidlo vybralo další krok"
+en = "The policy chose the next step"
+
+[[label]]
+id = ".grace_hours"
+match = "suffix"
+cs = "Pravidlo určilo, jak dlouho čekat na přátele"
+en = "The policy set how long to wait for friends"
+
+[[label]]
+id = ".threshold"
+match = "suffix"
+cs = "Pravidlo určilo, kolik přátel se musí shodnout"
+en = "The policy set how many friends must agree"
 
 [[label]]
 id = "rhai."
@@ -158,7 +187,7 @@ en = "No node agreement: pause"
 [[label]]
 id = "cancel.stand_down"
 cs = "Tvoje odvolání: nic se nestane"
-en = "The principal stands down: nothing happens"
+en = "You stand down: nothing happens"
 
 [[label]]
 id = "cancel.after_effect"
@@ -176,6 +205,11 @@ id = "cycle."
 match = "prefix"
 cs = "Cyklus uzavřen"
 en = "The cycle closes"
+
+[[label]]
+id = "pause.silence_withdrawn"
+cs = "Mlčení už není ověřené: plán se pozastavil"
+en = "The silence is no longer verified: the plan pauses"
 
 [[label]]
 id = "pause."

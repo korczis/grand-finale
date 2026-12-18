@@ -4,7 +4,7 @@
     "at": "2027-01-05T09:00:00Z",
     "cycle": 0,
     "detail": "deliberate response on ch.email answers this cycle's challenge",
-    "edge": "challenge:issued",
+    "edge": "step-5:window",
     "engine_rule": "evidence.accepted.deliberate_confirmation",
     "gate": "stopped",
     "gate_label": "Ne, cyklus skončil bez předání",
@@ -13,20 +13,21 @@
     "kind_label": "přijato",
     "label": "Vědomé potvrzení přijato",
     "n": 5,
-    "node": "window",
+    "node": "step-5",
     "node_kind": "window",
-    "node_name": "Čas na odpověď",
+    "node_name": "Přijato",
     "offset": "+1d",
     "rule": {
       "path": "pravidla/vedome-potvrzeni/",
       "title": "Vědomé potvrzení uzavře cyklus"
     },
+    "said": "Vědomé potvrzení přijato",
     "then": "Okno skončilo potvrzením",
     "waiting": "Čeká na další cyklus nebo důkaz"
   },
   "end": "confirmed",
   "end_label": "Cyklus se v klidu uzavře",
-  "graph": "gen/graph/journalist.cs.json",
+  "graph": "gen/graph/run-malformed-and-duplicates.cs.json",
   "id": "malformed-and-duplicates",
   "moments": [
     {
@@ -57,29 +58,59 @@
       "waited": "23h"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "confirmed"
-          },
-          {
-            "node": "confirmed",
-            "outcome": "closed"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "challenge:issued",
+      "challenge:issued",
+      "challenge:issued",
+      "window:confirmed"
+    ],
+    "graph": "gen/graph/journalist.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Čas na odpověď",
+      "Čas na odpověď",
+      "Čas na odpověď",
+      "Konec cyklu"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "window",
+      "window",
+      "window",
+      "confirmed"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "confirmed"
+            },
+            {
+              "node": "confirmed",
+              "outcome": "closed"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2",
   "released": [],
@@ -98,10 +129,11 @@
       "kind_label": "cyklus",
       "label": "Začíná nový cyklus",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "Plán kontrol",
+      "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Důkaz odmítnut (+1h)"
     },
@@ -109,7 +141,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -122,6 +154,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Důkaz odmítnut",
       "waiting": "Důkaz odmítnut (+1h)"
     },
@@ -129,7 +162,7 @@
       "at": "2027-01-04T10:00:00Z",
       "cycle": 0,
       "detail": "malformed input: truncated MIME body",
-      "edge": "challenge:issued",
+      "edge": "step-3:window",
       "engine_rule": "evidence.rejected.malformed",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -138,10 +171,11 @@
       "kind_label": "odmítnuto",
       "label": "Důkaz odmítnut",
       "n": 3,
-      "node": "window",
+      "node": "step-3",
       "node_kind": "window",
-      "node_name": "Čas na odpověď",
+      "node_name": "Odmítnuto",
       "offset": "+1h",
+      "said": "Důkaz odmítnut",
       "then": "Duplicitní záznam započten jednou",
       "waiting": "Duplicitní záznam započten jednou (+1d)"
     },
@@ -149,7 +183,7 @@
       "at": "2027-01-05T09:00:00Z",
       "cycle": 0,
       "detail": "identical to an earlier entry (response): counted once",
-      "edge": "challenge:issued",
+      "edge": "step-4:window",
       "engine_rule": "evidence.duplicate",
       "gate": "stopped",
       "gate_label": "Ne, cyklus skončil bez předání",
@@ -158,14 +192,15 @@
       "kind_label": "ignorováno",
       "label": "Duplicitní záznam započten jednou",
       "n": 4,
-      "node": "window",
+      "node": "step-4",
       "node_kind": "window",
-      "node_name": "Čas na odpověď",
+      "node_name": "Nepočítá se",
       "offset": "+1d",
       "rule": {
         "path": "pravidla/vazba-dukazu/",
         "title": "Důkaz je vázaný na plán, cyklus, účel a výzvu"
       },
+      "said": "Duplicitní záznam započten jednou",
       "then": "Vědomé potvrzení přijato",
       "waiting": "Vědomé potvrzení přijato (+1d)"
     },
@@ -173,7 +208,7 @@
       "at": "2027-01-05T09:00:00Z",
       "cycle": 0,
       "detail": "deliberate response on ch.email answers this cycle's challenge",
-      "edge": "challenge:issued",
+      "edge": "step-5:window",
       "engine_rule": "evidence.accepted.deliberate_confirmation",
       "gate": "stopped",
       "gate_label": "Ne, cyklus skončil bez předání",
@@ -182,14 +217,15 @@
       "kind_label": "přijato",
       "label": "Vědomé potvrzení přijato",
       "n": 5,
-      "node": "window",
+      "node": "step-5",
       "node_kind": "window",
-      "node_name": "Čas na odpověď",
+      "node_name": "Přijato",
       "offset": "+1d",
       "rule": {
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Vědomé potvrzení přijato",
       "then": "Okno skončilo potvrzením",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -197,7 +233,7 @@
       "at": "2027-01-05T09:00:00Z",
       "cycle": 0,
       "detail": "1 valid confirmation(s), 1 required",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.confirmed",
       "gate": "stopped",
       "gate_label": "Ne, cyklus skončil bez předání",
@@ -214,6 +250,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Okno skončilo potvrzením",
       "then": "Cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -234,6 +271,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+1d",
+      "said": "Cyklus uzavřen",
       "then": "Čeká na další cyklus nebo důkaz",
       "waiting": "Čeká na další cyklus nebo důkaz"
     }

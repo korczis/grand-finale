@@ -8,9 +8,10 @@ title = "Check in through a Telegram bot"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/telegram-bot/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=telegram-bot,matrix-check-in,team-chat-check-in"
 family = "detection"
-graph = "gen/connector-telegram-bot-en.svg"
 graph_alt = "Signal path: You and your account → Telegram and the bot → Account and code check → Challenge and window check → The plan's rule"
+graph_src = "gen/graph/connector-telegram-bot.en.json"
 group = "channels"
 group_label = "Communication channels"
 id = "telegram-bot"
@@ -98,7 +99,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -118,7 +119,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -249,6 +250,10 @@ id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
+[extra.task]
+path = "en/connectors/detection/#answer-the-challenge"
+title = "Answer the challenge"
+
 [extra.text]
 configure = ["Open a chat with the plan's bot and pair it with the code from setup.", "Turn on a two-step verification password in Telegram.", "Choose how often a challenge comes and how long you have to answer.", "Add a second channel in case Telegram becomes unreachable."]
 demo = "No simulation covers this channel yet. That a copied old message fails is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
@@ -300,4 +305,46 @@ id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "forged-replies"
+label = "Evidence rejected"
+n = 11
+offset = "+17d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=11#s11"
+title = "Forged and replayed replies"
+watch = "A reply carrying another challenge's code is rejected and closes nothing."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
 +++

@@ -48,6 +48,30 @@ export function siteText(rel) {
   return execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8' });
 }
 
+// What the host answers in the live check, asked again in siteText's way: a 5xx that passes is the
+// host's moment, not a fault of the page (I0212). One that stays is returned, and so is a 404 at
+// once, for the test to refuse.
+async function untilAnswered(ask, { tries = 4, wait = 2000 } = {}) {
+  let answer = await ask();
+  for (let asked = 1; asked < tries && answer?.status() >= 500; asked += 1) {
+    await new Promise((done) => { setTimeout(done, wait); });
+    answer = await ask();
+  }
+  return answer;
+}
+
+export const hostAnswer = (request, url, patience) => untilAnswered(() => request.get(url), patience);
+
+/** Makes `page.goto` open a page again while the host answers it with a 5xx. What the refused load
+ * wrote to the console goes with it; every other error stays for the test to see. */
+export function openPatiently(page, errors, patience) {
+  const open = page.goto.bind(page);
+  page.goto = (...args) => {
+    const before = errors.length;
+    return untilAnswered(() => { errors.length = before; return open(...args); }, patience);
+  };
+}
+
 // Every page the sitemap lists.
 export function sitemapUrls() {
   return [...siteText('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -91,7 +115,10 @@ export const test = base.extend({
         page[name] = async (...args) => { await flush(true); return original(...args); };
       }
     }
+    // A click or a key that navigates drops the counts too: a test keeps them before it.
+    page.keepCoverage = () => (cover ? flush(true) : undefined);
     page.consoleErrors = errors;
+    if (LIVE) openPatiently(page, errors);
     await use(page);
     if (cover) {
       await flush(false);

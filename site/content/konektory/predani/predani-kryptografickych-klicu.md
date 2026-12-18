@@ -8,9 +8,10 @@ title = "Předání PGP a kryptografických klíčů nástupci"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/cryptographic-key-handover/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=crypto-key-handover,recovery-package,recovery-codes,credential-handover"
 family = "release"
-graph = "gen/connector-crypto-key-handover-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Povolení efektu → Doručení šifrovaného klíče → Záznam výsledku"
+graph_src = "gen/graph/connector-crypto-key-handover.cs.json"
 group = "secrets"
 group_label = "Klíče a přístupy"
 id = "crypto-key-handover"
@@ -398,24 +399,28 @@ title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
+
+[extra.task]
+path = "konektory/predani/#predat-pristup-nebo-obnovu"
+title = "Předat přístup nebo obnovu"
 
 [extra.text]
 configure = ["Zvaž, jestli nestačí zašifrovat potřebné archivy rovnou i pro příjemce; pak klíč předávat nemusíš.", "Připrav si odvolací certifikát a ulož ho odděleně.", "Zašifruj soukromý klíč na svém zařízení pro jmenovaného příjemce a do plánu ulož jen balíček.", "Nastav pravidlo přísněji než u zpráv: více potvrzení a delší ochrannou lhůtu."]
@@ -469,4 +474,46 @@ id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "forged-replies"
+label = "Důkaz odmítnut"
+n = 11
+offset = "+17d"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+step = "simulace/podvrzene-odpovedi/?step=11#s11"
+title = "Podvržená a znovu použitá odpověď"
+watch = "Odpověď s cizím kódem výzvy je odmítnuta a nic neuzavře."
 +++

@@ -9,7 +9,10 @@ weight = 8
 alt = "pravidla/ochranna-lhuta-a-odvolani/"
 alt_lang = "cs"
 engine_rules = ["cancel.stand_down", "cancel.after_effect", "evidence.accepted.late_confirmation"]
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "How it decides: The hold and the stand-down"
+graph_focus = ""
+graph_src = "gen/graph/rule-hold-and-stand-down.en.json"
+graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "hold-and-stand-down"
 kind = "rule"
 lang = "en"
@@ -39,7 +42,7 @@ sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.applied.steps]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 offset = "+10d12h"
 
@@ -63,7 +66,7 @@ sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
 offset = "+24d12h"
 
@@ -105,7 +108,7 @@ title = "Travelling solo: a stand-down sent ahead is not enough"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -117,19 +120,20 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -138,7 +142,7 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 offset = "+10d12h"
 
@@ -158,7 +162,7 @@ title = "A confidential bundle and a stand-down in the hold"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -170,7 +174,7 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -179,10 +183,11 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "Valid late reply: stand-down"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -211,7 +216,7 @@ title = "A late reply stops the cycle"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-early-stand-down.en.json"
 id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
@@ -223,19 +228,20 @@ title = "You send the stand-down early, then again in time"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-21:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
-node = "release"
+node = "step-21"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+24d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -244,7 +250,7 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
 offset = "+24d12h"
 

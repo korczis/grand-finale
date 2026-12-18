@@ -28,6 +28,198 @@ path = ""
 label = "Simulace"
 path = "simulace/"
 
+[[extra.moments]]
+at = "2027-06-12T10:00:00Z"
+date = "12. 6. 2027, 10:00"
+first = 1
+gap = ""
+intervene = "Ty (kódem nebo podpisem)"
+last = 2
+name = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.moments.steps]]
+at = "2027-06-12T10:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "Začíná nový cyklus"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+3h)"
+
+[[extra.moments.steps]]
+at = "2027-06-12T10:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose return"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+3h)"
+
+[[extra.moments]]
+at = "2027-06-12T13:00:00Z"
+date = "12. 6. 2027, 13:00"
+first = 3
+gap = "3 hodiny bez události"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+last = 4
+name = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+3h"
+refused = false
+waited = "3h"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+3h"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
+then = "Začíná kolo shody serverů"
+waiting = "Server plánu potvrzuje stejný stav (+3h5m)"
+
+[extra.moments.steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:00:00Z"
+cycle = 0
+detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-06-12T14:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Začíná kolo shody serverů"
+n = 4
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h"
+said = "Začíná kolo shody serverů"
+then = "Server plánu potvrzuje stejný stav (server A)"
+waiting = "Server plánu potvrzuje stejný stav (+3h5m)"
+
+[[extra.moments]]
+at = "2027-06-12T13:05:00Z"
+date = "12. 6. 2027, 13:05"
+first = 5
+gap = "5 minut bez události"
+intervene = ""
+last = 5
+name = "Server plánu potvrzuje stejný stav (server A)"
+offset = "+3h5m"
+refused = false
+waited = "5m"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:05:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
+kind = "accepted"
+kind_label = "přijato"
+label = "Server plánu potvrzuje stejný stav (server A)"
+n = 5
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h5m"
+said = "Server plánu potvrzuje stejný stav"
+then = "Server plánu potvrzuje stejný stav (server B)"
+waiting = "Server plánu potvrzuje stejný stav (+3h12m)"
+
+[[extra.moments]]
+at = "2027-06-12T13:12:00Z"
+date = "12. 6. 2027, 13:12"
+first = 6
+gap = "7 minut bez události"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+last = 8
+name = "Simulovaný účinek (nic se neodešle)"
+offset = "+3h12m"
+refused = false
+waited = "7m"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "coord.b acknowledges (2/2)"
+engine_rule = "coordination.ack"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "accepted"
+kind_label = "přijato"
+label = "Server plánu potvrzuje stejný stav (server B)"
+n = 6
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h12m"
+said = "Server plánu potvrzuje stejný stav"
+then = "Servery plánu se shodly, běží ochranná lhůta"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "coordinators agree; hold until 2027-06-12T13:12:00Z"
+engine_rule = "coordination.agreed"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h12m"
+said = "Servery plánu se shodly, běží ochranná lhůta"
+then = "Simulovaný účinek (nic se neodešle)"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.moments.steps.rule]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+engine_rule = "effect.simulated_safety_notice"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h12m"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
 [extra.next]
 path = "simulace/predani-digitalniho-archivu/"
 state = "effected"
@@ -35,27 +227,9 @@ state_label = "Předáno"
 title = "Předání digitálního archivu určenému příjemci"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed"]
-nodes = ["schedule", "challenge", "window", "notice-contact", "notice-contact", "notice-contact", "notice-contact", "notice-contact"]
+edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
+nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
 offsets = ["+0m", "+0m", "+3h", "+3h", "+3h5m", "+3h12m", "+3h12m", "+3h12m"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "notice-contact"
-outcome = "effected"
 
 [extra.prev]
 path = "simulace/ozve-se-ti-blizky-clovek/"
@@ -87,7 +261,7 @@ title = "Vědomé potvrzení uzavře cyklus"
 [extra.sim]
 cycles = 1
 data = "sim/ride-without-a-return.json"
-graph = "gen/graph/motorcycle-ride.cs.json"
+graph = "gen/graph/run-ride-without-a-return.cs.json"
 now = "2027-06-12T16:00:00Z"
 plan = "motorcycle-ride"
 plan_digest = "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41"
@@ -142,6 +316,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+3h)"
 
@@ -158,6 +333,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+3h)"
 
@@ -174,6 +350,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+3h"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+3h5m)"
 
@@ -194,7 +371,8 @@ n = 4
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h"
-then = "Server plánu potvrzuje stejný stav"
+said = "Začíná kolo shody serverů"
+then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+3h5m)"
 
 [[extra.steps]]
@@ -205,12 +383,13 @@ engine_rule = "coordination.ack"
 intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
 kind = "accepted"
 kind_label = "přijato"
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server A)"
 n = 5
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h5m"
-then = "Server plánu potvrzuje stejný stav"
+said = "Server plánu potvrzuje stejný stav"
+then = "Server plánu potvrzuje stejný stav (server B)"
 waiting = "Server plánu potvrzuje stejný stav (+3h12m)"
 
 [[extra.steps]]
@@ -221,11 +400,12 @@ engine_rule = "coordination.ack"
 intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
 kind = "accepted"
 kind_label = "přijato"
-label = "Server plánu potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav (server B)"
 n = 6
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h12m"
+said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -242,6 +422,7 @@ n = 7
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h12m"
+said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -262,6 +443,7 @@ n = 8
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h12m"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -285,16 +467,6 @@ title = "Ticho a nejistota"
 id = "server-agreement"
 path = "temata/shoda-serveru/"
 title = "Servery se musí shodnout"
-
-[[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
 
 [extra.use_case]
 description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."

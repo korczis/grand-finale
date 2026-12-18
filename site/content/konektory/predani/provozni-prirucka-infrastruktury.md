@@ -8,9 +8,10 @@ title = "Provozní příručka k serverům pro toho, kdo je převezme"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/infrastructure-runbook-handover/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=infrastructure-runbook,collaborator-access,domain-dns-handover,source-archive"
 family = "release"
-graph = "gen/connector-infrastructure-runbook-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Autorizace doručení → Doručení šifrované příručky → Záznam výsledku"
+graph_src = "gen/graph/connector-infrastructure-runbook.cs.json"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
 id = "infrastructure-runbook"
@@ -373,7 +374,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -393,7 +394,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání repozitáře nástupci"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -407,9 +408,9 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
 id = "silence"
@@ -417,9 +418,13 @@ path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[extra.task]
+path = "konektory/predani/#soukrome-dorucit-obsah"
+title = "Soukromě doručit obsah"
 
 [extra.text]
 configure = ["Sepiš služby, servery, domény, zálohy a účty, na kterých závisí.", "U každé napiš, jak ji bezpečně vypnout nebo předat a co se stane, když se nic neudělá.", "Hesla a klíče jen jmenuj; předej je zvlášť přes nouzový přístup nebo balíček obnovy.", "Zaregistruj klíče příjemců a ověř je s nimi přímo.", "Dej si připomínku, abys příručku pravidelně kontroloval, a vyzkoušej předání v simulaci."]
@@ -473,4 +478,67 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.use_cases]]
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "maintainer-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+13d1h"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+step = "simulace/predani-projektu-nastupci/?step=16#s16"
+title = "Předání projektu jmenovanému nástupci"
+watch = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
 +++

@@ -69,6 +69,7 @@ for (const journey of [
     };
     await openSidebar();
     await sidebar.locator('[data-sidebar-section="features"] > details > summary').click();
+    await sidebar.locator('[data-sidebar-group="features-set-up"] > details > summary').click();
     await sidebar.locator(`a[href="${BASE + feature}"]`).click();
     await expect(page).toHaveURL(BASE + feature);
     await openSidebar();
@@ -78,17 +79,18 @@ for (const journey of [
     await expect(current).toBeInViewport();
 
     if (width < 1024) await page.keyboard.press('Escape');
-    await page.locator(`#scenario-connectors + ul a[href="${BASE + connector}"]`).click();
+    await page.locator('#scenario-connectors ~ details > summary').click();
+    await page.locator(`#scenario-connectors ~ details a[href="${BASE + connector}"]`).click();
     await expect(page).toHaveURL(BASE + connector);
     await openSidebar();
     await expect(current).toHaveAttribute('href', BASE + connector);
     await expect(current).toBeInViewport();
-    await expect(sidebar.locator('[data-sidebar-section="connectors"] > details')).toHaveJSProperty('open', true);
+    await expect(sidebar.locator('[data-sidebar-section="connectors_detection"] > details')).toHaveJSProperty('open', true);
     if (width < 1024) await page.keyboard.press('Escape');
     await expect(page.locator(`#scenario-features + ul a[href="${BASE + feature}"]`)).toBeVisible();
 
     const cases = page.locator('#use-cases + ul');
-    await expect(cases.locator(`a[data-scenario-simulation][href="${BASE + simulation}"]`)).toBeVisible();
+    await expect(cases.locator(`a[data-scenario-simulation][href^="${BASE + simulation}?step="]`)).toBeVisible();
     await cases.locator(`a[href="${BASE + scenario}"]`).click();
     await expect(page).toHaveURL(BASE + scenario);
     await page.locator(`main header a[href="${BASE + simulation}"]`).click();
@@ -97,7 +99,8 @@ for (const journey of [
     await expect(page.locator('[data-match="true"]')).toBeVisible();
     await expect(page.locator(`#features + ul a[href="${BASE + feature}"]`)).toBeVisible();
     await expect(page.locator(`[data-use-case-link][href="${BASE + scenario}"]`)).toBeVisible();
-    await page.locator(`#scenario-connectors ~ ul a[href="${BASE + connector}"]`).click();
+    await page.locator('#scenario-connectors ~ details > summary').click();
+    await page.locator(`#scenario-connectors ~ details a[href="${BASE + connector}"]`).click();
     await expect(page).toHaveURL(BASE + connector);
     expect(page.consoleErrors).toEqual([]);
   });

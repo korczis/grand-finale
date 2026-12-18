@@ -11,7 +11,9 @@ catalog_key = "activity"
 consequences = ["A single valid reached closes the cycle with no further steps.", "Not reached attestations are counted, and only enough of them can lead further.", "A conflicting attestation is not counted and drives the friends' quorum to unknown."]
 example = "Petra stayed silent, and the plan asks Eva, Marek and Jana. Marek calls her, reaches her and signs that he did. The cycle closes, and the other attestations no longer matter."
 faq = []
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: A friend's attestation: did they reach you or not?"
+graph_src = "gen/graph/guide-activity-attestation-received.en.json"
+graphs = ["gen/graph/run-friend-confirms-contact.en.json"]
 id = "attestation-received"
 kind = "entry"
 kind_path = "en/activity/"
@@ -29,33 +31,39 @@ title_tag = "A friend's attestation: did they reach you or not? · Grand Finale"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
 src = "gen/cases/friend-confirms-contact.en.json"
-start = 6
+start = 5
 title = "A friend reaches you"
 
 [extra.cases.decided]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
 
 [[extra.cases.hits]]
 label = "Registered friends asked"
@@ -63,7 +71,7 @@ n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 offset = "+8d"
 
@@ -203,6 +211,10 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.trace]]
+id = ".grace_hours"
+label = "The policy set how long to wait for friends"
 
 [[extra.trace]]
 id = "attestation.collected"

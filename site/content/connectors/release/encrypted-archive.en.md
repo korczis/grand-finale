@@ -8,9 +8,10 @@ title = "An encrypted evidence archive for an editor or a lawyer"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/sifrovany-archiv/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=encrypted-archive,private-document-handover,secure-messenger-notice,object-storage-delivery"
 family = "release"
-graph = "gen/connector-encrypted-archive-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Key release → Outcome record"
+graph_src = "gen/graph/connector-encrypted-archive.en.json"
 group = "documents"
 group_label = "Documents and media"
 id = "encrypted-archive"
@@ -309,19 +310,23 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.tags]]
 id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[extra.task]
+path = "en/connectors/release/#deliver-content-privately"
+title = "Deliver content privately"
 
 [extra.text]
 configure = ["Ask the recipients to create their own keys and give you the public halves.", "Prepare the material and consider which metadata (file names, dates) to strip from it.", "Set the conditions and the hold more strictly than for ordinary documents.", "Walk through a stand-down during the hold in the simulation, so you know how to stop it."]
@@ -375,4 +380,46 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "no-node-agreement"
+label = "The round fails"
+n = 17
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=17#s17"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
 +++

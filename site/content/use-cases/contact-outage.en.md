@@ -22,7 +22,7 @@ path = "en/use-cases/contact-outage/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/contact-outage/"
 situation = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
-table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]], ["Exception", "The channels were healthy, but reports about them stop after three days", "Unknown, the plan pauses", ["The system stops and waits for a person"]]]
+table = [["Normal course", "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels.", "The observation is unknown and the plan pauses for human review. Friends are not asked; nothing is released.", ["The system stops and waits for a person"]], ["Exception", "The principal answers by e-mail", "Confirmed", ["The cycle closes calmly"]], ["Exception", "All channels healthy, no answer", "Verified silence, escalation", ["The cycle keeps running"]], ["Exception", "The channels were healthy, but reports about them stop after three days", "Unknown, the plan pauses", ["The system stops and waits for a person"]], ["Exception", "That two channels were down in the window is learned later, but before the handover", "The silence no longer counts, the plan pauses and nothing is handed over", ["The system stops and waits for a person"]], ["Exception", "That two channels were down in the window is learned after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Contact outage: unknown, not escalation · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
@@ -68,118 +68,8 @@ path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
 
 [[extra.connectors_detection]]
-description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "email-check-in"
-path = "en/connectors/detection/email-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Email check-in"
-use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
-
-[[extra.connectors_detection]]
-description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "sms-check-in"
-path = "en/connectors/detection/sms-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "SMS check-in"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
-
-[[extra.connectors_detection]]
-description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "mobile-push"
-path = "en/connectors/detection/mobile-push-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Phone notification"
-use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
-
-[[extra.connectors_detection]]
-description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "telegram-bot"
-path = "en/connectors/detection/telegram-bot-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Telegram bot"
-use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
-
-[[extra.connectors_detection]]
-description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "matrix-check-in"
-path = "en/connectors/detection/matrix-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Matrix check-in"
-use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
-
-[[extra.connectors_detection]]
-description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "team-chat-check-in"
-path = "en/connectors/detection/slack-discord-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Slack or Discord check-in"
-use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
-
-[[extra.connectors_detection]]
-description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
-family = "detection"
-group = "observation"
-group_label = "Technical observation"
-id = "event-webhook"
-path = "en/connectors/detection/generic-event-webhook/"
-role = "transport"
-role_label = "transport"
-sensitivity = "medium"
-sensitivity_label = "medium sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Generic event webhook"
-use_cases = ["activity-not-proof", "contact-outage"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
@@ -196,6 +86,8 @@ title = "Check-in window observer"
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
 family = "detection"
 group = "observation"
@@ -212,6 +104,134 @@ title = "Provider health observer"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "email-check-in"
+path = "en/connectors/detection/email-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Email check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "sms-check-in"
+path = "en/connectors/detection/sms-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "SMS check-in"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "mobile-push"
+path = "en/connectors/detection/mobile-push-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Phone notification"
+use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "telegram-bot"
+path = "en/connectors/detection/telegram-bot-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Telegram bot"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "matrix-check-in"
+path = "en/connectors/detection/matrix-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Matrix check-in"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "team-chat-check-in"
+path = "en/connectors/detection/slack-discord-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Slack or Discord check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "event-webhook"
+path = "en/connectors/detection/generic-event-webhook/"
+role = "transport"
+role_label = "transport"
+sensitivity = "medium"
+sensitivity_label = "medium sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Generic event webhook"
+use_cases = ["activity-not-proof", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
 family = "detection"
 group = "people"
@@ -228,6 +248,8 @@ title = "Trusted friend attestation"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
 family = "release"
 group = "code"
@@ -243,11 +265,13 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
 family = "release"
 group = "continuity"
@@ -263,11 +287,13 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 family = "release"
 group = "messages"
@@ -288,6 +314,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
 family = "release"
 group = "secrets"
@@ -382,28 +410,106 @@ id = "window-closed"
 path = "en/activity/window-closed/"
 title = "The window closes: confirmed, verified silence, or unknown"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
-nodes = ["schedule", "challenge", "window", "review"]
-offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
+[[extra.moments]]
+at = "2027-01-04T09:00:00Z"
+date = "4 Jan 2027, 9:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
 
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
 node = "schedule"
-outcome = "due"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
 node = "challenge"
-outcome = "issued"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Unknown: the observation is incomplete"
+waiting = "Unknown: the observation is incomplete (+7d1h)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments]]
+at = "2027-01-11T10:00:00Z"
+date = "11 Jan 2027, 10:00"
+first = 3
+gap = "7 days 1 hour with no event"
+intervene = "Only you, with a new authorized plan revision"
+last = 4
+name = "Unknown: the observation is incomplete"
+offset = "+7d1h"
+refused = false
+waited = "7d1h"
+
+[[extra.moments.steps]]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+engine_rule = "window.unknown_observation"
+intervene = "Only you, with a new authorized plan revision"
+kind = "outcome"
+kind_label = "outcome"
+label = "Unknown: the observation is incomplete"
+n = 3
 node = "window"
-outcome = "unknown"
+node_kind = "window"
+offset = "+7d1h"
+said = "Unknown: the observation is incomplete"
+then = "The plan pauses"
+waiting = "Paused: waiting for a person and a new authorized revision"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.moments.steps]]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Only you, with a new authorized plan revision"
+kind = "status"
+kind_label = "status"
+label = "The plan pauses"
+n = 4
 node = "review"
-outcome = "paused"
+node_kind = "pause"
+offset = "+7d1h"
+said = "The plan pauses"
+then = "Paused: waiting for a person and a new authorized revision"
+waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:review"]
+nodes = ["challenge", "challenge", "window", "review"]
+offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -429,6 +535,14 @@ when = "All channels healthy, no answer"
 [[extra.sheet.else]]
 then = "Unknown, the plan pauses"
 when = "The channels were healthy, but reports about them stop after three days"
+
+[[extra.sheet.else]]
+then = "The silence no longer counts, the plan pauses and nothing is handed over"
+when = "That two channels were down in the window is learned later, but before the handover"
+
+[[extra.sheet.else]]
+then = "Recorded as late; history is not rewritten"
+when = "That two channels were down in the window is learned after the handover"
 
 [[extra.sheet.moments]]
 label = "A new cycle opens"
@@ -477,7 +591,7 @@ scenario = "channel-outage"
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-channel-outage.en.json"
 now = "2027-01-12T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -513,6 +627,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Unknown: the observation is incomplete (+7d1h)"
 
@@ -529,6 +644,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Unknown: the observation is incomplete"
 waiting = "Unknown: the observation is incomplete (+7d1h)"
 
@@ -545,6 +661,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d1h"
+said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -565,6 +682,7 @@ n = 4
 node = "review"
 node_kind = "pause"
 offset = "+7d1h"
+said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

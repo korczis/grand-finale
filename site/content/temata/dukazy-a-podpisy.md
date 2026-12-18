@@ -8,8 +8,8 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 74
-graphs = ["gen/graph/journalist.cs.json"]
+count = 70
+graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
 lang = "cs"
@@ -22,7 +22,7 @@ title_tag = "Důkazy a podpisy · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-forged-and-replayed.cs.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -34,7 +34,7 @@ title = "Někdo podvrhne tvou odpověď"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -45,8 +45,9 @@ label = "Shoda přátel nesplněna"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+24d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -90,7 +91,7 @@ title = "Podvržená a znovu použitá odpověď"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-automated-activity.cs.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -102,7 +103,7 @@ title = "Běží jen automat"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -113,8 +114,9 @@ label = "Shoda přátel nesplněna"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Shoda přátel"
+node_name = "Potvrdil dost přátel?"
 offset = "+10d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -148,7 +150,7 @@ title = "Aktivita není potvrzení"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-timely-confirmation.cs.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -160,7 +162,7 @@ title = "Ozveš se včas"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -169,10 +171,11 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Čas na odpověď"
+node_name = "Přijato"
 offset = "+15d"
+said = "Vědomé potvrzení přijato"
 then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -236,35 +239,6 @@ path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.groups]]
-at = "simulace/"
-title = "Simulace"
-
-[[extra.groups.items]]
-description = "Po jízdě na motorce se neozval: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/po-jizde-se-neozval/"
-title = "Simulace: Po jízdě na motorce se neozval"
-
-[[extra.groups.items]]
-description = "Podvržená a znovu použitá odpověď: počet kroků 21, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/podvrzene-odpovedi/"
-title = "Simulace: Podvržená a znovu použitá odpověď"
-
-[[extra.groups.items]]
-description = "Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/aktivita-neni-potvrzeni/"
-title = "Simulace: Aktivita není potvrzení"
-
-[[extra.groups.items]]
-description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/bezne-potvrzeni/"
-title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
-
-[[extra.groups.items]]
-description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/planovana-nepritomnost/"
-title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
-
-[[extra.groups]]
 at = "scenare/"
 title = "Scénáře"
 
@@ -287,6 +261,30 @@ title = "Běžné potvrzení: odpovíš a nic se neděje"
 description = "Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře."
 path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups]]
+at = "simulace/"
+title = "Simulace"
+
+[[extra.groups.items]]
+description = "Podvržená a znovu použitá odpověď: počet kroků 21, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/podvrzene-odpovedi/"
+title = "Simulace: Podvržená a znovu použitá odpověď"
+
+[[extra.groups.items]]
+description = "Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/aktivita-neni-potvrzeni/"
+title = "Simulace: Aktivita není potvrzení"
+
+[[extra.groups.items]]
+description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/bezne-potvrzeni/"
+title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.items]]
+description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/planovana-nepritomnost/"
+title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups]]
 at = "funkce/"
@@ -403,11 +401,6 @@ path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 title = "Skupina: Kryptografické potvrzení · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory detekce."
-path = "konektory/detekce/co-dela/"
-title = "Co dělá · Konektory detekce"
-
-[[extra.groups.items]]
 description = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší. Konektory detekce s touto hodnotou: 7."
 path = "konektory/detekce/co-dela/prenos/"
 title = "Co dělá: přenos · Konektory detekce"
@@ -421,11 +414,6 @@ title = "Co dělá: ověření identity · Konektory detekce"
 description = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí. Konektory detekce s touto hodnotou: 3."
 path = "konektory/detekce/co-dela/vnejsi-dukaz/"
 title = "Co dělá: vnější důkaz · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav. Konektory detekce s touto hodnotou: 2."
-path = "konektory/detekce/co-dela/pozorovani/"
-title = "Co dělá: pozorování · Konektory detekce"
 
 [[extra.groups.items]]
 description = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy se neuvádí výš. Přehled pro konektory detekce."
@@ -466,6 +454,11 @@ title = "Citlivost: střední citlivost · Konektory detekce"
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 path = "konektory/detekce/potvrzeni-e-mailem/"
 title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.items]]
+description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
 
 [[extra.groups.items]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -521,16 +514,6 @@ title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 path = "konektory/detekce/pravidelny-heartbeat/"
 title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
-
-[[extra.groups.items]]
-description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
-path = "konektory/predani/oznameni-v-messengeru/"
-title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
-
-[[extra.groups.items]]
-description = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
-path = "konektory/predani/obsahove-adresovane-uloziste/"
-title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 
 [[extra.groups]]
 at = "o-projektu/"

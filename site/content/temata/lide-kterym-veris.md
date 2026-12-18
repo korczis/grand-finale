@@ -8,8 +8,8 @@ weight = 3
 [extra]
 alt = "en/topics/people-you-trust/"
 alt_lang = "en"
-count = 165
-graphs = ["gen/graph/away-for-a-while.cs.json", "gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
+count = 167
+graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-people"
 kind = "topic"
 lang = "cs"
@@ -22,7 +22,7 @@ title_tag = "Lidé, kterým věříš · Grand Finale"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/away-for-a-while.cs.json"
+graph = "gen/graph/run-trusted-person-reaches.cs.json"
 id = "trusted-person-reaches"
 nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
 released = []
@@ -34,19 +34,20 @@ title = "Blízký člověk se ti ozve"
 at = "2027-06-15T09:00:00Z"
 cycle = 0
 detail = "friend.lenka attests deliberate contact with the principal"
-edge = "window:elapsed"
+edge = "step-5:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Lenka)"
 n = 5
-node = "friends"
+node = "step-5"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -71,7 +72,7 @@ title = "Ozve se ti člověk, kterému věříš"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.cs.json"
@@ -82,7 +83,7 @@ title = "Archiv převezme určený příjemce"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -91,10 +92,11 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -103,9 +105,14 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "Shoda přátel splněna"
@@ -138,7 +145,7 @@ title = "Předání digitálního archivu určenému příjemci"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -150,19 +157,20 @@ title = "Přítel tě zastihne"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -341,6 +349,11 @@ title = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 description = "Nedosažená shoda serverů vede na pauzu: počet kroků 18, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 path = "simulace/nedosazena-shoda-uzlu/"
 title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.items]]
+description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
+path = "simulace/pozdni-odpoved/"
+title = "Simulace: Pozdní odpověď cyklus zastaví"
 
 [[extra.groups.items]]
 description = "Stejné mlčení, opatrnější pravidlo: počet kroků 17, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
@@ -725,6 +738,11 @@ title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
 path = "konektory/detekce/potvrzeni-sms/"
 title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.groups.items]]
+description = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
 
 [[extra.groups.items]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."

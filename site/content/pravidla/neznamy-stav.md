@@ -8,8 +8,11 @@ weight = 4
 [extra]
 alt = "en/rules/unknown-is-not-silence/"
 alt_lang = "en"
-engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
-graphs = ["gen/graph/away-for-a-while.cs.json", "gen/graph/motorcycle-ride.cs.json", "gen/graph/family-legacy.cs.json"]
+engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
+graph_alt = "Jak se rozhoduje: Neznámý stav není mlčení"
+graph_focus = ""
+graph_src = "gen/graph/rule-unknown-is-not-silence.cs.json"
+graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json"]
 id = "unknown-is-not-silence"
 kind = "rule"
 lang = "cs"
@@ -261,7 +264,7 @@ title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/away-for-a-while.cs.json"
+graph = "gen/graph/run-trusted-person-reaches.cs.json"
 id = "trusted-person-reaches"
 nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
 released = []
@@ -273,19 +276,20 @@ title = "Blízký člověk se ti ozve"
 at = "2027-06-15T09:00:00Z"
 cycle = 0
 detail = "friend.lenka attests deliberate contact with the principal"
-edge = "window:elapsed"
+edge = "step-5:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Lenka)"
 n = 5
-node = "friends"
+node = "step-5"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -310,7 +314,7 @@ title = "Ozve se ti člověk, kterému věříš"
 [[extra.cases]]
 end = "effected"
 end_label = "Vybraní lidé dostanou upozornění (simulace)"
-graph = "gen/graph/motorcycle-ride.cs.json"
+graph = "gen/graph/run-ride-without-a-return.cs.json"
 id = "ride-without-a-return"
 nodes = ["schedule", "challenge", "window", "notice-contact"]
 src = "gen/cases/ride-without-a-return.cs.json"
@@ -321,7 +325,7 @@ title = "Po jízdě na motorce se neozval"
 at = "2027-06-12T13:12:00Z"
 cycle = 0
 detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
-edge = "window:elapsed"
+edge = "notice-contact.2:notice-contact.3"
 engine_rule = "effect.simulated_safety_notice"
 gate = "released"
 gate_label = "Upozornění odešlo (jen v simulaci)"
@@ -330,10 +334,11 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 8
-node = "notice-contact"
+node = "notice-contact.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+3h12m"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -368,7 +373,7 @@ title = "Po jízdě na motorce se neozval"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.cs.json"
@@ -379,7 +384,7 @@ title = "Archiv převezme určený příjemce"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -388,10 +393,11 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -520,7 +526,7 @@ text = "Aspoň `min_healthy_channels` [kanálů](/grand-finale/slovnik/#channel)
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Monitory kanálů (v této verzi simulátor); hlášení doručené po konci okna se nepočítá."
+text = "Monitory kanálů (v této verzi simulátor). Na jejich hlášení čeká okno nejvýš hodinu po svém konci; výpadek nahlášený později ještě zastaví [účinek](/grand-finale/slovnik/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -535,7 +541,7 @@ text = "`elapsed` ([ověřené mlčení](/grand-finale/slovnik/#verified-silence
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje [účinek](/grand-finale/slovnik/#action)."
+text = "Výpadek poskytovatele sám o sobě nikdy neautorizuje účinek. Hlášení o výpadku, které přijde až po účinku, se jen zaznamená."
 
 [[extra.tags]]
 id = "silence"

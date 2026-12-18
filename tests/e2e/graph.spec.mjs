@@ -3,7 +3,7 @@
 // the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag,
 // buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
 // says; the engine's trace marks the path it took; a failure is said, never hidden.
-import { BASE, expect, test } from './fixtures.mjs';
+import { BASE, expect, siteText, test } from './fixtures.mjs';
 
 const ready = async (page) => {
   await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
@@ -40,6 +40,12 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
         expect(b.x1, 'inside the canvas').toBeGreaterThanOrEqual(-1);
         expect(b.x2).toBeLessThanOrEqual(m.canvas.w + 1);
       }
+      // The words under a node stand beside each other, never on each other.
+      const clash = await page.evaluate(() => {
+        const words = document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.port').map((n) => [n.data('text'), n.renderedBoundingBox({ includeNodes: false })]);
+        return words.flatMap(([a, p], i) => words.slice(i + 1).filter(([, q]) => p.x1 < q.x2 - 2 && q.x1 < p.x2 - 2 && p.y1 < q.y2 - 2 && q.y1 < p.y2 - 2).map(([b]) => `${a} / ${b}`));
+      });
+      expect(clash, 'outcome words overlap').toEqual([]);
       for (let i = 0; i < m.boxes.length; i++) {
         for (let j = i + 1; j < m.boxes.length; j++) {
           const [a, b] = [m.boxes[i], m.boxes[j]];
@@ -50,6 +56,48 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
     });
   }
 }
+
+test('left to right, no outcome\'s words run under a node: every feature and rule diagram', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const list of ['funkce/', 'pravidla/', 'en/features/', 'en/rules/']) {
+    await page.goto(BASE + list);
+    const urls = new Set(await page.locator(`main a[href^="${BASE + list}"]`).evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
+    urls.delete(BASE + list);
+    expect(urls.size, list).toBeGreaterThan(5);
+    for (const url of urls) {
+      await page.goto(url);
+      await ready(page);
+      const hidden = await page.evaluate(() => {
+        const { cy, dir } = document.querySelector('[data-graph-canvas]').__gf;
+        if (dir !== 'RIGHT') return [];
+        const nodes = cy.nodes('.node').map((n) => n.boundingBox({ includeLabels: false }));
+        return cy.nodes('.port').filter((p) => {
+          const l = p.boundingBox({ includeNodes: false, includeLabels: true });
+          // Its own node ends where the port stands; only the nodes after it can hide the words.
+          return nodes.some((n) => n.x1 > p.position('x') && l.x2 - 4 > n.x1 && l.x1 + 4 < n.x2 && l.y2 - 4 > n.y1 && l.y1 + 4 < n.y2);
+        }).map((p) => p.data('text'));
+      });
+      expect(hidden, url).toEqual([]);
+    }
+  }
+});
+
+test('a part of a kind the component has no colour for is drawn like the others', async ({ page, context }) => {
+  await context.route('**/gen/graph/feature-regular-challenges.en.json', async (r) => {
+    const g = JSON.parse(siteText('gen/graph/feature-regular-challenges.en.json'));
+    g.nodes[0].kind = 'novelty';
+    await r.fulfill({ contentType: 'application/json', body: JSON.stringify(g) });
+  });
+  await page.goto(`${BASE}en/features/regular-check-ins/`);
+  await ready(page);
+  const accents = await page.evaluate(() => {
+    const { cy } = document.querySelector('[data-graph-canvas]').__gf;
+    return cy.nodes('.node').map((n) => n.style('background-gradient-stop-colors').split(' ').length);
+  });
+  expect(new Set(accents)).toEqual(new Set([4]));
+  expect(page.consoleErrors).toEqual([]);
+});
 
 test('the page keeps its wheel; Ctrl + wheel, buttons, keys and a drag zoom and pan', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -74,9 +122,11 @@ test('the page keeps its wheel; Ctrl + wheel, buttons, keys and a drag zoom and 
   expect((await view(page)).zoom).toBeLessThan(fitted.zoom);
   const p0 = (await view(page)).pan;
   const now = await canvas.boundingBox();
-  await page.mouse.move(now.x + 40, now.y + 40);
+  // From the empty right edge: the tools stand in the left corner.
+  const from = now.x + now.width - 140;
+  await page.mouse.move(from, now.y + 40);
   await page.mouse.down();
-  await page.mouse.move(now.x + 140, now.y + 90, { steps: 4 });
+  await page.mouse.move(from + 100, now.y + 90, { steps: 4 });
   await page.mouse.up();
   const p1 = (await view(page)).pan;
   expect(Math.round(p1.x - p0.x), 'a mouse drag pans').toBe(100);
@@ -113,6 +163,7 @@ test('full screen frees every gesture, lays out for the screen and closes on Esc
   await page.locator('[data-graph-full]').click();
   await expect(page.locator('[data-graph]')).toHaveAttribute('data-dir', 'RIGHT');
   expect((await view(page)).full).toBe(true);
+  await expect(page.locator('[data-graph]')).toHaveAttribute('aria-label', await page.locator('[data-graph] figcaption').textContent());
   const box = await page.locator('[data-graph-canvas]').boundingBox();
   const z = (await view(page)).zoom;
   await page.locator('[data-graph-canvas]').dispatchEvent('wheel', { deltaY: 200, clientX: box.x + 100, clientY: box.y + 100 });
@@ -134,7 +185,7 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
   await expect(inspector.locator('h3')).toHaveText('7 days to answer');
   await expect(inspector.locator('[data-plan-label]')).toHaveText('7-day answer window');
   await expect(inspector).toContainText('evaluated by the engine');
-  await inspector.locator('button', { hasText: 'elapsed' }).click();
+  await inspector.locator('button', { hasText: 'silence' }).click();
   await expect(inspector.locator('h3')).toHaveText('a policy picks the route');
   await expect(inspector.locator('a[href$="how-it-works/#kind-branch"]')).toHaveCount(1);
   // A block body: an evaluate that returns the collection `emit` gives back serialises the
@@ -147,7 +198,7 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
   await expect(inspector).toBeHidden();
 });
 
-test('a feature page opens with its node selected', async ({ page }) => {
+test('a feature page opens with the part the engine decides selected', async ({ page }) => {
   await page.goto(`${BASE}en/features/`);
   const links = page.locator('main a[href*="/en/features/"]');
   for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
@@ -170,7 +221,7 @@ test('a feature page opens with its node selected', async ({ page }) => {
 
 test('the engine trace marks the path it took and survives a re-layout', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${BASE}simulace/predani-digitalniho-archivu/`);
+  await page.goto(`${BASE}jak-to-funguje/`);
   await ready(page);
   await page.locator('[data-run]').click();
   await expect(page.locator('[data-graph]')).toHaveAttribute('data-traced', /\d+/);

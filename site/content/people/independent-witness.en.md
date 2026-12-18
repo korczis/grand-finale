@@ -10,7 +10,9 @@ alt_lang = "cs"
 catalog_key = "people"
 consequences = ["A friends' quorum with at least one independent witness is harder to dispute.", 'When a witness signs "I reached them", the cycle closes just as it would for any friend.', "A witness receives no content: they see no letters, no archives, and not who they are for."]
 example = "Marek wants his manuscript to go to a publisher if he stays silent and his friends cannot reach him. His sister Lucie and his neighbour Adam will attest, and neither of them is a recipient. The publisher has no part in the friends' quorum, so nobody can claim it voted itself the outcome."
-graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: Independent witness: attests, but receives nothing"
+graph_src = "gen/graph/guide-people-independent-witness.en.json"
+graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
 id = "independent-witness"
 kind = "entry"
 kind_path = "en/people/"
@@ -30,7 +32,7 @@ trace = []
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -41,7 +43,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -50,10 +52,11 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -67,14 +70,24 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Registered friends asked"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "The friends' window ends"
@@ -117,7 +130,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -129,7 +142,7 @@ title = "Someone forges your reply"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -140,8 +153,9 @@ label = "The friends' quorum is not met"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+24d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -152,6 +166,11 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.cases.hits]]
 label = "Verified silence: channels healthy all window"
 n = 14
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 16
 offset = "+21d"
 
 [[extra.cases.hits]]
@@ -180,7 +199,7 @@ title = "Forged and replayed replies"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -192,19 +211,20 @@ title = "A friend reaches you"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -214,12 +234,17 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Registered friends asked"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 offset = "+8d"
 

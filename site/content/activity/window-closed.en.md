@@ -10,7 +10,9 @@ alt_lang = "cs"
 catalog_key = "activity"
 consequences = ["A confirmed window ends this cycle's concerns.", "Verified silence opens the next step, most often asking your friends.", "Unknown stops the plan safely and sets nothing off."]
 example = "Ondřej has seven days to answer. At midnight on the seventh day the simulation finds no answer and proof that his email worked the whole time. The trace records verified silence, and the plan asks two of Ondřej's friends to attest."
-graphs = ["gen/graph/journalist-cautious.en.json", "gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: The window closes: confirmed, verified silence, or unknown"
+graph_src = "gen/graph/guide-activity-window-closed.en.json"
+graphs = ["gen/graph/run-cautious-policy.en.json", "gen/graph/run-channel-outage.en.json"]
 id = "window-closed"
 kind = "entry"
 kind_path = "en/activity/"
@@ -28,7 +30,7 @@ title_tag = "The window closes: confirmed, verified silence, or unknown"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist-cautious.en.json"
+graph = "gen/graph/run-cautious-policy.en.json"
 id = "cautious-policy"
 nodes = ["schedule", "challenge", "window", "policy", "missed", "friends", "quorum", "review"]
 released = []
@@ -40,7 +42,7 @@ title = "A more cautious rule stops the plan"
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -51,8 +53,9 @@ label = "The friends' quorum is not met"
 n = 16
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+26d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -66,9 +69,19 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 10
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 15
+offset = "+26d"
 
 [[extra.cases.hits]]
 label = "The plan pauses"
@@ -91,7 +104,7 @@ title = "The same silence, a more cautious rule"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-channel-outage.en.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -103,7 +116,7 @@ title = "A provider goes down"
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -116,6 +129,7 @@ node = "window"
 node_kind = "window"
 node_name = "Time to reply"
 offset = "+7d1h"
+said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -291,6 +305,10 @@ title = "People you trust"
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.trace]]
+id = ".route"
+label = "The policy chose the next step"
 
 [[extra.trace]]
 id = "pause."

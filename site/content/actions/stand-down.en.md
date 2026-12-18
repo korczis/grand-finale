@@ -10,7 +10,9 @@ alt_lang = "cs"
 catalog_key = "actions"
 consequences = ["The cycle is cancelled and no effect happens, even if friends and coordinators have already agreed.", "A stand-down after the effect is recorded as late and undoes nothing.", "The plan keeps running unchanged; the next cycle comes on schedule."]
 example = "After a week in hospital, Tomáš checks on the plan: his friends have signed and the hold is running. He signs a stand-down an hour before it ends. The cycle is cancelled and no archive is handed over."
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: Stand down: your signature stops the cycle until the hold ends"
+graph_src = "gen/graph/guide-actions-stand-down.en.json"
+graphs = ["gen/graph/run-late-confirmation.en.json"]
 id = "stand-down"
 kind = "entry"
 kind_path = "en/actions/"
@@ -28,7 +30,7 @@ title_tag = "Stand down: your signature stops the cycle until the hold ends"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -40,7 +42,7 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -49,10 +51,11 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
+said = "Valid late reply: stand-down"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -213,7 +216,7 @@ label = "Stand-down after the effect: recorded only"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 
 [[extra.trace]]
 id = "evidence.accepted.late_confirmation"

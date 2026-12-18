@@ -10,7 +10,9 @@ alt_lang = "en"
 catalog_key = "people"
 consequences = ["Předání dokumentu potřebuje oba souhlasy zvlášť: shodu přátel i shodu koordinátorů. Jeden nenahradí druhý.", "Rozdílný pohled nebo hlas „počkat“ kolo shodí; bez shody ani v posledním kole se plán pozastaví.", "Po shodě koordinátorů ještě běží ochranná lhůta, ve které tvé odvolání všechno zastaví."]
 example = "Ondřej, Lucie a Adam provozují každý jednoho koordinátora a plán chce dva shodné souhlasy ze tří. V prvním kole je Lucin koordinátor nedostupný a Adamův vidí o jeden důkaz méně, takže kolo padne. Ve druhém kole už Adamův koordinátor dohnal zbytek, dva souhlasy se shodují a začne ochranná lhůta."
-graphs = ["gen/graph/journalist.cs.json"]
+graph_alt = "Co tomu předchází a co následuje: Koordinátor (server plánu): pojistka, že všichni vidí totéž"
+graph_src = "gen/graph/guide-people-coordinator.cs.json"
+graphs = ["gen/graph/run-no-agreement.cs.json"]
 id = "coordinator"
 kind = "entry"
 kind_path = "lide/"
@@ -29,19 +31,19 @@ title_tag = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.cs.json"
-start = 15
+start = 14
 title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -49,12 +51,13 @@ intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Kontrola"
 offset = "+12d"
-then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+said = "Kolo bez shody"
+then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.cases.decided.rule]
@@ -63,7 +66,7 @@ title = "Shoda serverů na stejném stavu"
 
 [[extra.cases.hits]]
 label = "Kolo bez shody"
-n = 15
+n = 14
 offset = "+11d"
 
 [extra.cases.story]

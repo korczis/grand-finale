@@ -65,28 +65,202 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed"]
-nodes = ["schedule", "challenge", "window", "notice-contact", "notice-contact", "notice-contact", "notice-contact", "notice-contact"]
-offsets = ["+0m", "+0m", "+3h", "+3h", "+3h5m", "+3h12m", "+3h12m", "+3h12m"]
+[[extra.moments]]
+at = "2027-06-12T10:00:00Z"
+date = "12 Jun 2027, 10:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
 
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-06-12T10:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
 node = "schedule"
-outcome = "due"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Verified silence: channels healthy all window (+3h)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-06-12T10:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose return"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
 node = "challenge"
-outcome = "issued"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+3h)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments]]
+at = "2027-06-12T13:00:00Z"
+date = "12 Jun 2027, 13:00"
+first = 3
+gap = "3 hours with no event"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+last = 4
+name = "Verified silence: channels healthy all window"
+offset = "+3h"
+refused = false
+waited = "3h"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
 node = "window"
-outcome = "elapsed"
+node_kind = "window"
+offset = "+3h"
+said = "Verified silence: channels healthy all window"
+then = "A node-agreement round opens"
+waiting = "A node acknowledges the same state (+3h5m)"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:00:00Z"
+cycle = 0
+detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-06-12T14:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "request"
+kind_label = "request"
+label = "A node-agreement round opens"
+n = 4
 node = "notice-contact"
-outcome = "effected"
+node_kind = "action"
+offset = "+3h"
+said = "A node-agreement round opens"
+then = "A node acknowledges the same state (server A)"
+waiting = "A node acknowledges the same state (+3h5m)"
+
+[[extra.moments]]
+at = "2027-06-12T13:05:00Z"
+date = "12 Jun 2027, 13:05"
+first = 5
+gap = "5 minutes with no event"
+intervene = ""
+last = 5
+name = "A node acknowledges the same state (server A)"
+offset = "+3h5m"
+refused = false
+waited = "5m"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:05:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 5
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h5m"
+said = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server B)"
+waiting = "A node acknowledges the same state (+3h12m)"
+
+[[extra.moments]]
+at = "2027-06-12T13:12:00Z"
+date = "12 Jun 2027, 13:12"
+first = 6
+gap = "7 minutes with no event"
+intervene = "Nobody: the effect ran and history is not rewritten"
+last = 8
+name = "Simulated effect (nothing is sent)"
+offset = "+3h12m"
+refused = false
+waited = "7m"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "coord.b acknowledges (2/2)"
+engine_rule = "coordination.ack"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 6
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h12m"
+said = "A node acknowledges the same state"
+then = "The plan's nodes agree; the hold runs"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "coordinators agree; hold until 2027-06-12T13:12:00Z"
+engine_rule = "coordination.agreed"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "outcome"
+kind_label = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 7
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h12m"
+said = "The plan's nodes agree; the hold runs"
+then = "Simulated effect (nothing is sent)"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.moments.steps.rule]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.moments.steps]]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+engine_rule = "effect.simulated_safety_notice"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+node = "notice-contact"
+node_kind = "action"
+offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
+nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
+offsets = ["+0m", "+0m", "+3h", "+3h", "+3h5m", "+3h12m", "+3h12m", "+3h12m"]
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -206,7 +380,7 @@ scenario = "ride-without-a-return"
 [extra.sim]
 cycles = 1
 data = "sim/ride-without-a-return.json"
-graph = "gen/graph/motorcycle-ride.en.json"
+graph = "gen/graph/run-ride-without-a-return.en.json"
 now = "2027-06-12T16:00:00Z"
 plan = "motorcycle-ride"
 plan_digest = "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41"
@@ -261,6 +435,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+3h)"
 
@@ -277,6 +452,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+3h)"
 
@@ -293,6 +469,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+3h"
+said = "Verified silence: channels healthy all window"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+3h5m)"
 
@@ -313,7 +490,8 @@ n = 4
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h"
-then = "A node acknowledges the same state"
+said = "A node-agreement round opens"
+then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+3h5m)"
 
 [[extra.steps]]
@@ -324,12 +502,13 @@ engine_rule = "coordination.ack"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 5
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h5m"
-then = "A node acknowledges the same state"
+said = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server B)"
 waiting = "A node acknowledges the same state (+3h12m)"
 
 [[extra.steps]]
@@ -340,11 +519,12 @@ engine_rule = "coordination.ack"
 intervene = "Nobody: the effect ran and history is not rewritten"
 kind = "accepted"
 kind_label = "accepted"
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server B)"
 n = 6
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h12m"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -361,6 +541,7 @@ n = 7
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h12m"
+said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -381,6 +562,7 @@ n = 8
 node = "notice-contact"
 node_kind = "action"
 offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -396,12 +578,12 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
-[[extra.tags]]
 id = "server-agreement"
 path = "en/topics/server-agreement/"
 title = "Servers must agree"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 +++

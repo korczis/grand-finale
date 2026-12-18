@@ -10,7 +10,9 @@ alt_lang = "en"
 catalog_key = "activity"
 consequences = ["Bez úplného pokrytí okna zdravými hlášeními skončí okno neznámým stavem a plán se zastaví.", "Jediné hlášení o výpadku nebo neúplném doručení během okna stačí, aby se kanál jako zdravý nepočítal.", "Když jsou v okamžiku výzvy všechny kanály mimo provoz, výzva se nevydá."]
 example = "Adamův poštovní server hlásí od středy do pátku neúplné doručování. Okno Adamovy výzvy končí v pátek bez odpovědi. Stopa zapíše neznámý stav, ne mlčení, a plán se zastaví, místo aby se ptal Adamových přátel."
-graphs = ["gen/graph/journalist.cs.json"]
+graph_alt = "Co tomu předchází a co následuje: Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+graph_src = "gen/graph/guide-activity-channel-health-recorded.cs.json"
+graphs = ["gen/graph/run-channel-outage.cs.json"]
 id = "channel-health-recorded"
 kind = "entry"
 kind_path = "udalosti/"
@@ -28,7 +30,7 @@ title_tag = "Hlášení o kanálu: dalo se tě vůbec zastihnout? · Grand Final
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-channel-outage.cs.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -40,7 +42,7 @@ title = "Vypadne poskytovatel spojení"
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -53,6 +55,7 @@ node = "window"
 node_kind = "window"
 node_name = "Čas na odpověď"
 offset = "+7d1h"
+said = "Neznámý stav: pozorování neúplné"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -192,6 +195,18 @@ id = "challenge.no_channel"
 label = "Výzvu nelze odeslat: žádný kanál"
 
 [[extra.trace]]
+id = "evidence.accepted.late_outage"
+label = "Pozdní zpráva: kanál v okně nefungoval"
+
+[[extra.trace]]
+id = "evidence.late_outage.after_effect"
+label = "Zpráva o výpadku po účinku: jen záznam"
+
+[[extra.trace]]
+id = "pause.silence_withdrawn"
+label = "Mlčení už není ověřené: plán se pozastavil"
+
+[[extra.trace]]
 id = "window.elapsed_healthy"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 
@@ -199,8 +214,10 @@ label = "Ověřené mlčení: kanály zdravé po celé okno"
 id = "window.unknown_observation"
 label = "Neznámý stav: pozorování neúplné"
 +++
-Hlášení říká o jednom kanálu a jednom časovém úseku, jestli fungoval a jestli doručoval všechno. V této verzi ho do deníku vkládá simulace. Plán bere v úvahu jen hlášení, která přijal před koncem okna.
+Hlášení říká o jednom kanálu a jednom časovém úseku, jestli fungoval a jestli doručoval všechno. V této verzi ho do deníku vkládá simulace. Plán je čte, dokud okno nerozhodne. Hlášení o výpadku v okně čte i potom, až do účinku.
 
-Samo hlášení nemá v rozhodovací stopě vlastní řádek. Uvidíš ho v závěru okna, kde stopa uvádí, kolik kanálů bylo po celé okno ověřeně zdravých a kolik jich plán potřeboval. Kanál se počítá jako zdravý, jen když hlášení pokrývají celé okno bez mezery a žádné z nich nehlásí výpadek ani neúplné doručení.
+Hlášení, že kanál fungoval, nemá v rozhodovací stopě vlastní řádek. Uvidíš ho v závěru okna, kde stopa uvádí, kolik kanálů bylo po celé okno ověřeně zdravých a kolik jich plán potřeboval. Kanál se počítá jako zdravý, jen když hlášení pokrývají celé okno bez mezery a žádné z nich nehlásí výpadek ani neúplné doručení.
 
 Hlášený výpadek má ještě jeden důsledek: když v okamžiku výzvy nefunguje žádný z jejích kanálů, výzva se vůbec nevydá a výsledek je neznámý stav.
+
+Když se o výpadku v okně dozví plán až později, zapíše to a kanál přestane počítat. Zbude-li jich méně, než plán potřebuje, mlčení už není ověřené a plán se pozastaví dřív, než se něco stane. Platí to i o cyklu, který už skončil jako zmeškaný a plán ho počítá. Tam se tě ale plán nejdřív zeptá znovu a zastaví se, až když neodpovíš. Po účinku se taková zpráva jen zaznamená.

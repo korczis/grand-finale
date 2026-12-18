@@ -106,11 +106,6 @@ id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
 [[extra.values]]
 count = 6
 explore = "en/connectors/release/?group=messages"

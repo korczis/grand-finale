@@ -49,6 +49,8 @@ path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
 family = "release"
 group = "code"
@@ -69,6 +71,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
 family = "release"
 group = "code"
@@ -84,11 +88,13 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Repository transfer to a successor"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
 family = "release"
 group = "code"
@@ -109,6 +115,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
 family = "release"
 group = "code"
@@ -129,6 +137,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
 family = "release"
 group = "code"
@@ -144,11 +154,13 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Source code archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
 family = "release"
 group = "code"
@@ -169,6 +181,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
 family = "release"
 group = "code"
@@ -184,11 +198,13 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
 family = "release"
 group = "continuity"
@@ -209,6 +225,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
 family = "release"
 group = "continuity"
@@ -229,6 +247,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 family = "release"
 group = "documents"
@@ -249,6 +269,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
 family = "release"
 group = "documents"
@@ -269,6 +291,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
 family = "release"
 group = "documents"
@@ -289,6 +313,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
 family = "release"
 group = "messages"
@@ -309,6 +335,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
 family = "release"
 group = "messages"
@@ -329,6 +357,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
 family = "release"
 group = "messages"
@@ -349,6 +379,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
 family = "release"
 group = "messages"
@@ -369,6 +401,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
 family = "release"
 group = "publication"
@@ -389,6 +423,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
 family = "release"
 group = "publication"
@@ -409,6 +445,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
 family = "release"
 group = "publication"
@@ -429,6 +467,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
 family = "release"
 group = "publication"
@@ -449,6 +489,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
 family = "release"
 group = "publication"
@@ -469,6 +511,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
 family = "release"
 group = "publication"
@@ -489,6 +533,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
 family = "release"
 group = "secrets"
@@ -509,6 +555,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
 family = "release"
 group = "secrets"
@@ -529,6 +577,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
 family = "release"
 group = "secrets"
@@ -549,6 +599,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
 family = "release"
 group = "secrets"
@@ -637,36 +689,419 @@ id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
+[[extra.moments]]
+at = "2027-01-04T09:00:00Z"
+date = "4 Jan 2027, 9:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
 
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
 node = "schedule"
-outcome = "due"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
 node = "challenge"
-outcome = "issued"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.player.path.cycles.path]]
+[[extra.moments]]
+at = "2027-01-11T09:00:00Z"
+date = "11 Jan 2027, 9:00"
+first = 3
+gap = "7 days with no event"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+last = 6
+name = "Verified silence: channels healthy all window"
+offset = "+7d"
+refused = false
+waited = "7d"
+
+[[extra.moments.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
 node = "window"
-outcome = "elapsed"
+node_kind = "window"
+offset = "+7d"
+said = "Verified silence: channels healthy all window"
+then = "The policy chose the next step"
+waiting = "A friend attests: no contact (+8d)"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.moments.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy chose the next step"
+n = 4
 node = "policy"
-outcome = "escalate"
+node_kind = "branch"
+offset = "+7d"
+said = "The policy chose the next step"
+then = "The policy set how long to wait for friends"
+waiting = "A friend attests: no contact (+8d)"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.moments.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
 node = "friends"
-outcome = "collected"
+node_kind = "attestation"
+offset = "+7d"
+said = "The policy set how long to wait for friends"
+then = "Registered friends asked"
+waiting = "A friend attests: no contact (+8d)"
 
-[[extra.player.path.cycles.path]]
+[extra.moments.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.moments.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "request"
+kind_label = "request"
+label = "Registered friends asked"
+n = 6
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Registered friends asked"
+then = "A friend attests: no contact (Ana)"
+waiting = "A friend attests: no contact (+8d)"
+
+[[extra.moments]]
+at = "2027-01-12T09:00:00Z"
+date = "12 Jan 2027, 9:00"
+first = 7
+gap = "1 day with no event"
+intervene = ""
+last = 7
+name = "A friend attests: no contact (Ana)"
+offset = "+8d"
+refused = false
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "A friend attests: no contact"
+then = "A friend attests: no contact (Ben)"
+waiting = "A friend attests: no contact (+8d6h)"
+
+[extra.moments.steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.moments]]
+at = "2027-01-12T15:00:00Z"
+date = "12 Jan 2027, 15:00"
+first = 8
+gap = "6 hours with no event"
+intervene = ""
+last = 8
+name = "A friend attests: no contact (Ben)"
+offset = "+8d6h"
+refused = false
+waited = "6h"
+
+[[extra.moments.steps]]
+at = "2027-01-12T15:00:00Z"
+cycle = 0
+detail = "friend.ben attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+node = "friends"
+node_kind = "attestation"
+offset = "+8d6h"
+said = "A friend attests: no contact"
+then = "The friends' window ends"
+waiting = "The friends' window ends (+10d)"
+
+[extra.moments.steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.moments]]
+at = "2027-01-14T09:00:00Z"
+date = "14 Jan 2027, 9:00"
+first = 9
+gap = "1 day 18 hours with no event"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+last = 12
+name = "The friends' quorum is met"
+offset = "+10d"
+refused = false
+waited = "1d18h"
+
+[[extra.moments.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' window ends"
+n = 9
+node = "friends"
+node_kind = "attestation"
+offset = "+10d"
+said = "The friends' window ends"
+then = "The policy set how many friends must agree"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[[extra.moments.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how many friends must agree"
+n = 10
 node = "quorum"
-outcome = "met"
+node_kind = "quorum"
+offset = "+10d"
+said = "The policy set how many friends must agree"
+then = "The friends' quorum is met"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[extra.moments.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.moments.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 distinct friends of 2 required attest no contact"
+engine_rule = "quorum.met"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is met"
+n = 11
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "The friends' quorum is met"
+then = "A node-agreement round opens"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[extra.moments.steps.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.moments.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "request"
+kind_label = "request"
+label = "A node-agreement round opens"
+n = 12
+node = "release"
+node_kind = "action"
+offset = "+10d"
+said = "A node-agreement round opens"
+then = "A node acknowledges the same state (server A)"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[[extra.moments]]
+at = "2027-01-14T10:00:00Z"
+date = "14 Jan 2027, 10:00"
+first = 13
+gap = "1 hour with no event"
+intervene = "You (late reply or stand-down until the hold ends)"
+last = 15
+name = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+refused = false
+waited = "1h"
+
+[[extra.moments.steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server B)"
+waiting = "You stand down: nothing happens (+10d12h)"
+
+[[extra.moments.steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.b acknowledges (2/2)"
+engine_rule = "coordination.ack"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 14
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "A node acknowledges the same state"
+then = "The plan's nodes agree; the hold runs"
+waiting = "You stand down: nothing happens (+10d12h)"
+
+[[extra.moments.steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
+engine_rule = "coordination.agreed"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "The plan's nodes agree; the hold runs"
+then = "You stand down: nothing happens"
+waiting = "You stand down: nothing happens (+10d12h)"
+
+[extra.moments.steps.rule]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.moments]]
+at = "2027-01-14T21:00:00Z"
+date = "14 Jan 2027, 21:00"
+first = 16
+gap = "11 hours with no event"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+last = 17
+name = "The cycle closes"
+offset = "+10d12h"
+refused = false
+waited = "11h"
+
+[[extra.moments.steps]]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+engine_rule = "cancel.stand_down"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "You stand down: nothing happens"
+n = 16
+node = "release"
+node_kind = "action"
+offset = "+10d12h"
+said = "You stand down: nothing happens"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.moments.steps.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.moments.steps]]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "cycle 0 stood down by the principal"
+engine_rule = "cycle.stood_down"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 17
+node = ""
+node_kind = "schedule"
+offset = "+10d12h"
+said = "The cycle closes"
+then = "Waiting for the next cycle or evidence"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "step-16:release.3", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -759,7 +1194,7 @@ offset = "+10d1h"
 times = 1
 
 [[extra.sheet.moments]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 offset = "+10d12h"
 times = 1
 
@@ -795,7 +1230,7 @@ scenario = "cancel-during-hold"
 [extra.sim]
 cycles = 1
 data = "sim/cancel-during-hold.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -841,6 +1276,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -857,6 +1293,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -873,7 +1310,8 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
-then = "The policy proposes, the host checked bounds"
+said = "Verified silence: channels healthy all window"
+then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -888,12 +1326,13 @@ engine_rule = "rhai.policy.escalate.route"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
-then = "The policy proposes, the host checked bounds"
+said = "The policy chose the next step"
+then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -908,11 +1347,12 @@ engine_rule = "rhai.policy.escalate.grace_hours"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -933,7 +1373,8 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
-then = "A friend attests: no contact"
+said = "Registered friends asked"
+then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+8d)"
 
 [[extra.steps]]
@@ -944,12 +1385,13 @@ engine_rule = "attestation.no_contact"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
-then = "A friend attests: no contact"
+said = "A friend attests: no contact"
+then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+8d6h)"
 
 [extra.steps.rule]
@@ -964,11 +1406,12 @@ engine_rule = "attestation.no_contact"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
@@ -989,7 +1432,8 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
-then = "The policy proposes, the host checked bounds"
+said = "The friends' window ends"
+then = "The policy set how many friends must agree"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.steps]]
@@ -1000,11 +1444,12 @@ engine_rule = "rhai.policy.escalate.threshold"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The policy set how many friends must agree"
 then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -1025,6 +1470,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The friends' quorum is met"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -1045,7 +1491,8 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
-then = "A node acknowledges the same state"
+said = "A node-agreement round opens"
+then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.steps]]
@@ -1056,13 +1503,14 @@ engine_rule = "coordination.ack"
 intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
-then = "A node acknowledges the same state"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+said = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server B)"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
@@ -1072,13 +1520,14 @@ engine_rule = "coordination.ack"
 intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server B)"
 n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
@@ -1093,8 +1542,9 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
-then = "The principal stands down: nothing happens"
-waiting = "The principal stands down: nothing happens (+10d12h)"
+said = "The plan's nodes agree; the hold runs"
+then = "You stand down: nothing happens"
+waiting = "You stand down: nothing happens (+10d12h)"
 
 [extra.steps.rule]
 path = "en/rules/node-agreement/"
@@ -1108,11 +1558,12 @@ engine_rule = "cancel.stand_down"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 node = "release"
 node_kind = "action"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -1133,6 +1584,7 @@ n = 17
 node = ""
 node_kind = "schedule"
 offset = "+10d12h"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -1156,9 +1608,4 @@ title = "People you trust"
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
 +++

@@ -4,7 +4,7 @@
     "at": "2027-06-12T13:12:00Z",
     "cycle": 0,
     "detail": "fx-e3c7436572c53ca6: simulated effect (inert)",
-    "edge": "window:elapsed",
+    "edge": "notice-contact.2:notice-contact.3",
     "engine_rule": "effect.simulated_safety_notice",
     "gate": "released",
     "gate_label": "Upozornění odešlo (jen v simulaci)",
@@ -13,16 +13,17 @@
     "kind_label": "záměr účinku",
     "label": "Simulovaný účinek (nic se neodešle)",
     "n": 8,
-    "node": "notice-contact",
+    "node": "notice-contact.3",
     "node_kind": "action",
-    "node_name": "Předem schválený účinek",
+    "node_name": "Účinek",
     "offset": "+3h12m",
+    "said": "Simulovaný účinek (nic se neodešle)",
     "then": "Simulovaný účinek proběhl, plán skončil",
     "waiting": "Simulovaný účinek proběhl, plán skončil"
   },
   "end": "effected",
   "end_label": "Vybraní lidé dostanou upozornění (simulace)",
-  "graph": "gen/graph/motorcycle-ride.cs.json",
+  "graph": "gen/graph/run-ride-without-a-return.cs.json",
   "id": "ride-without-a-return",
   "moments": [
     {
@@ -47,7 +48,7 @@
       "at": "2027-06-12T13:05:00Z",
       "first": 5,
       "last": 5,
-      "name": "Server plánu potvrzuje stejný stav",
+      "name": "Server plánu potvrzuje stejný stav (server A)",
       "offset": "+3h5m",
       "refused": false,
       "waited": "5m"
@@ -62,29 +63,62 @@
       "waited": "7m"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "elapsed"
-          },
-          {
-            "node": "notice-contact",
-            "outcome": "effected"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed"
+    ],
+    "graph": "gen/graph/motorcycle-ride.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "notice-contact",
+      "notice-contact",
+      "notice-contact",
+      "notice-contact",
+      "notice-contact"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "notice-contact",
+              "outcome": "effected"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41",
   "released": [
@@ -120,10 +154,11 @@
       "kind_label": "cyklus",
       "label": "Začíná nový cyklus",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "Plán kontrol",
+      "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+3h)"
     },
@@ -131,7 +166,7 @@
       "at": "2027-06-12T10:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose return",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -144,6 +179,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+3h)"
     },
@@ -151,7 +187,7 @@
       "at": "2027-06-12T13:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.elapsed_healthy",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -168,6 +204,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+3h5m)"
     },
@@ -175,7 +212,7 @@
       "at": "2027-06-12T13:00:00Z",
       "cycle": 0,
       "detail": "round 0: coordinators must acknowledge evidence position 1 by 2027-06-12T14:00:00Z",
-      "edge": "window:elapsed",
+      "edge": "window:notice-contact",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -186,48 +223,51 @@
       "n": 4,
       "node": "notice-contact",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Dotaz na servery",
       "offset": "+3h",
-      "then": "Server plánu potvrzuje stejný stav",
+      "said": "Začíná kolo shody serverů",
+      "then": "Server plánu potvrzuje stejný stav (server A)",
       "waiting": "Server plánu potvrzuje stejný stav (+3h5m)"
     },
     {
       "at": "2027-06-12T13:05:00Z",
       "cycle": 0,
       "detail": "coord.a acknowledges (1/2)",
-      "edge": "window:elapsed",
+      "edge": "step-5:notice-contact.2",
       "engine_rule": "coordination.ack",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
       "n": 5,
-      "node": "notice-contact",
+      "node": "step-5",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Přijato",
       "offset": "+3h5m",
-      "then": "Server plánu potvrzuje stejný stav",
+      "said": "Server plánu potvrzuje stejný stav",
+      "then": "Server plánu potvrzuje stejný stav (server B)",
       "waiting": "Server plánu potvrzuje stejný stav (+3h12m)"
     },
     {
       "at": "2027-06-12T13:12:00Z",
       "cycle": 0,
       "detail": "coord.b acknowledges (2/2)",
-      "edge": "window:elapsed",
+      "edge": "step-6:notice-contact.2",
       "engine_rule": "coordination.ack",
       "gate": "released",
       "gate_label": "Upozornění odešlo (jen v simulaci)",
       "intervene": "Nikdo: účinek proběhl a historie se nepřepisuje",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server B)",
       "n": 6,
-      "node": "notice-contact",
+      "node": "step-6",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Přijato",
       "offset": "+3h12m",
+      "said": "Server plánu potvrzuje stejný stav",
       "then": "Servery plánu se shodly, běží ochranná lhůta",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     },
@@ -235,7 +275,7 @@
       "at": "2027-06-12T13:12:00Z",
       "cycle": 0,
       "detail": "coordinators agree; hold until 2027-06-12T13:12:00Z",
-      "edge": "window:elapsed",
+      "edge": "notice-contact:notice-contact.2",
       "engine_rule": "coordination.agreed",
       "gate": "released",
       "gate_label": "Upozornění odešlo (jen v simulaci)",
@@ -244,14 +284,15 @@
       "kind_label": "výsledek",
       "label": "Servery plánu se shodly, běží ochranná lhůta",
       "n": 7,
-      "node": "notice-contact",
+      "node": "notice-contact.2",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Kontrola",
       "offset": "+3h12m",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
         "title": "Shoda serverů na stejném stavu"
       },
+      "said": "Servery plánu se shodly, běží ochranná lhůta",
       "then": "Simulovaný účinek (nic se neodešle)",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     },
@@ -259,7 +300,7 @@
       "at": "2027-06-12T13:12:00Z",
       "cycle": 0,
       "detail": "fx-e3c7436572c53ca6: simulated effect (inert)",
-      "edge": "window:elapsed",
+      "edge": "notice-contact.2:notice-contact.3",
       "engine_rule": "effect.simulated_safety_notice",
       "gate": "released",
       "gate_label": "Upozornění odešlo (jen v simulaci)",
@@ -268,10 +309,11 @@
       "kind_label": "záměr účinku",
       "label": "Simulovaný účinek (nic se neodešle)",
       "n": 8,
-      "node": "notice-contact",
+      "node": "notice-contact.3",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Účinek",
       "offset": "+3h12m",
+      "said": "Simulovaný účinek (nic se neodešle)",
       "then": "Simulovaný účinek proběhl, plán skončil",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     }

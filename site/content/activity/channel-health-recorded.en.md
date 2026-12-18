@@ -10,7 +10,9 @@ alt_lang = "cs"
 catalog_key = "activity"
 consequences = ["Without healthy reports covering the whole window, the window ends unknown and the plan stops.", "A single report of an outage or incomplete delivery in the window is enough for the channel not to count as healthy.", "If every channel is down at the moment of the challenge, the challenge is not issued."]
 example = "Adam's mail server reports incomplete delivery from Wednesday to Friday. The window of Adam's challenge ends on Friday with no answer. The trace records unknown, not silence, and the plan stops instead of asking Adam's friends."
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: Channel health recorded: could you be reached at all?"
+graph_src = "gen/graph/guide-activity-channel-health-recorded.en.json"
+graphs = ["gen/graph/run-channel-outage.en.json"]
 id = "channel-health-recorded"
 kind = "entry"
 kind_path = "en/activity/"
@@ -28,7 +30,7 @@ title_tag = "Channel health recorded: could you be reached at all?"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-channel-outage.en.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -40,7 +42,7 @@ title = "A provider goes down"
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -53,6 +55,7 @@ node = "window"
 node_kind = "window"
 node_name = "Time to reply"
 offset = "+7d1h"
+said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -192,6 +195,18 @@ id = "challenge.no_channel"
 label = "No channel to issue the challenge on"
 
 [[extra.trace]]
+id = "evidence.accepted.late_outage"
+label = "Late report: a channel was down in the window"
+
+[[extra.trace]]
+id = "evidence.late_outage.after_effect"
+label = "Outage reported after the effect: recorded only"
+
+[[extra.trace]]
+id = "pause.silence_withdrawn"
+label = "The silence is no longer verified: the plan pauses"
+
+[[extra.trace]]
 id = "window.elapsed_healthy"
 label = "Verified silence: channels healthy all window"
 
@@ -199,8 +214,10 @@ label = "Verified silence: channels healthy all window"
 id = "window.unknown_observation"
 label = "Unknown: the observation is incomplete"
 +++
-A report states, for one channel and one stretch of time, whether it worked and delivered everything. In this release the simulation places it in the log. The plan considers only reports it received before the window ends.
+A report states, for one channel and one stretch of time, whether it worked and delivered everything. In this release the simulation places it in the log. The plan reads them until it decides the window. A report of an outage in that window it reads even later, up to the effect.
 
-The report has no line of its own in the decision trace. You see it in the window's closing line, which says how many channels were verified healthy for the whole window and how many the plan needed. A channel counts as healthy only when reports cover the whole window without a gap and none of them reports an outage or incomplete delivery.
+A report that the channel worked has no line of its own in the decision trace. You see it in the window's closing line, which says how many channels were verified healthy for the whole window and how many the plan needed. A channel counts as healthy only when reports cover the whole window without a gap and none of them reports an outage or incomplete delivery.
 
 A reported outage has one more effect: if none of a challenge's channels works at the moment of the challenge, the challenge is not issued at all and the outcome is unknown.
+
+When the plan learns of an outage in the window only later, it writes that down and the channel stops counting. If fewer are left than the plan needs, the silence is no longer verified and the plan pauses before anything happens. The same holds for a cycle that already closed as missed and that the plan counts. There the plan asks you once more first, and stops only if you do not answer. After the effect such a report is only recorded.
