@@ -129,7 +129,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -140,7 +140,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Rhai politika rozhodne, zda a jak dlouho eskalovat; před každým účinkem běží ochranná lhůta, během níž můžeš vše zastavit."
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
@@ -166,11 +166,11 @@ title = "Shoda uzlů na stejném stavu"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "Odvolání principála: nic se nestane"
+label = "Tvoje odvolání: nic se nestane"
 
 [[extra.trace]]
 id = "coordination.agreed"
-label = "Uzly se shodly, běží ochranná lhůta"
+label = "Servery plánu se shodly, běží ochranná lhůta"
 
 [[extra.trace]]
 id = "evidence.accepted.late_confirmation"

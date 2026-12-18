@@ -104,7 +104,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -129,7 +129,7 @@ status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.related.items]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
@@ -151,7 +151,7 @@ description = "Každá cesta k akci projde ověřeným mlčením a shodou přát
 id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [[extra.trace]]
 id = "cancel.after_effect"

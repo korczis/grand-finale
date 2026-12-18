@@ -126,11 +126,11 @@ key = "audiences"
 title = "Pro koho"
 
 [[extra.related.items]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: Rust jádro, Rhai pravidla, WASM v prohlížeči a co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.related]]
 key = "features"
@@ -144,14 +144,14 @@ status = "proposed"
 title = "Předání šifrovaného balíku"
 
 [[extra.related.items]]
-description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
 id = "self-hosting"
 path = "funkce/samohostovani/"
 status = "proposed"
-title = "Samohostované nezávislé uzly"
+title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.related.items]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
@@ -162,14 +162,14 @@ key = "rules"
 title = "Pravidla"
 
 [[extra.related.items]]
-description = "Plán podepisuje principál přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
+description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 id = "authorized-revision"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
 [[extra.related.items]]
-description = "Rhai politika vybírá cestu, délku ochranné lhůty a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
+description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"
 path = "pravidla/politika-navrhuje/"
 status = "implemented"

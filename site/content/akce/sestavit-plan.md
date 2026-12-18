@@ -107,7 +107,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -132,7 +132,7 @@ status = "proposed"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.related.items]]
-description = "Uzly a hrany, formuláře polí, validace, uložení, export, import a simulace, vše nad stejným jádrem ve WASM."
+description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
 id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
@@ -143,7 +143,7 @@ key = "rules"
 title = "Pravidla"
 
 [[extra.related.items]]
-description = "Plán podepisuje principál přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
+description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 id = "authorized-revision"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
@@ -154,7 +154,7 @@ description = "Každá cesta k akci projde ověřeným mlčením a shodou přát
 id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [[extra.trace]]
 id = "plan.invalid"

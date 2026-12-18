@@ -116,7 +116,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "Swapping the Rhai policy changes behavior without recompiling Rust: escalation after the second missed cycle and every friend must agree."
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -134,14 +134,14 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Changeable rules (escalation, grace periods, thresholds) live in Rhai and change behavior without recompiling Rust; Rust keeps the invariants."
+description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
 id = "rhai-policies"
 path = "en/features/rhai-policies/"
 status = "implemented"
-title = "Rules in Rhai"
+title = "Your own plan rules"
 
 [[extra.related.items]]
-description = "Nodes and edges, field forms, validation, save, export, import and simulation, all over the same core in WASM."
+description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
 id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
@@ -159,7 +159,7 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [[extra.related.items]]
-description = "A Rhai policy picks a route and a grace period and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
+description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"

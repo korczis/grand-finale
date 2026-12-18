@@ -145,7 +145,7 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.related.items]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -156,7 +156,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Rhai politika rozhodne, zda a jak dlouho eskalovat; před každým účinkem běží ochranná lhůta, během níž můžeš vše zastavit."
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
@@ -179,7 +179,7 @@ label = "Odvolání po účinku: jen záznam"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "Odvolání principála: nic se nestane"
+label = "Tvoje odvolání: nic se nestane"
 +++
 I když se přátelé shodnou, že tě nezastihli, a koordinátoři potvrdí stejný stav, účinek neproběhne hned. Nejdřív začne ochranná lhůta, kterou sis pro daný účinek nastavil. Je to poslední pojistka pro případ, že ses jen zdržel.
 

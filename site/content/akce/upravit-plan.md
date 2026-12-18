@@ -116,32 +116,32 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Výměna Rhai politiky změní chování bez překladu Rustu: eskalace až po druhém zmeškaném cyklu a shoda všech přátel."
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.related.items]]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.related]]
 key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Měnitelná pravidla (eskalace, lhůty, prahy) jsou v Rhai a mění chování bez překladu Rustu; Rust drží invarianty."
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
 id = "rhai-policies"
 path = "funkce/rhai-politiky/"
 status = "implemented"
-title = "Pravidla v Rhai"
+title = "Vlastní pravidla plánu"
 
 [[extra.related.items]]
-description = "Uzly a hrany, formuláře polí, validace, uložení, export, import a simulace, vše nad stejným jádrem ve WASM."
+description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
 id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
@@ -152,14 +152,14 @@ key = "rules"
 title = "Pravidla"
 
 [[extra.related.items]]
-description = "Plán podepisuje principál přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
+description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 id = "authorized-revision"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
 [[extra.related.items]]
-description = "Rhai politika vybírá cestu, délku ochranné lhůty a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
+description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"
 path = "pravidla/politika-navrhuje/"
 status = "implemented"

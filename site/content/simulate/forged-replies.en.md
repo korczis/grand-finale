@@ -46,6 +46,7 @@ now = "2027-01-30T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
 reason = "Uncertain observation: wait for the principal or a new authorized revision"
+released = []
 scenario = "forged-and-replayed"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
@@ -56,24 +57,30 @@ trace_digest = "sha256:3e4538d52f467874e74d292760612a4a47ba3cb3476f4ca33a8a08838
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-18T09:00:00Z"
 effect_id = "fx-1ff5b9b12319052e"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+14d"
 reason = "fresh challenge for cycle 1 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-25T09:00:00Z"
 effect_id = "fx-a0795edfdb4f2e8e"
 kind = "simulated_escalation_notice"
+kind_label = "Friends are asked (simulated)"
 offset = "+21d"
 reason = "escalation to 3 registered friend(s) until 2027-01-28T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.steps]]

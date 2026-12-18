@@ -120,29 +120,29 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.related.items]]
-description = "Rozdělená síť: jeden uzel nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
+description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda uzlů a nové kolo"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.related]]
 key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
 id = "self-hosting"
 path = "funkce/samohostovani/"
 status = "proposed"
-title = "Samohostované nezávislé uzly"
+title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.related]]
 key = "rules"
@@ -160,27 +160,27 @@ description = "Každá cesta k akci projde ověřeným mlčením a shodou přát
 id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [[extra.trace]]
 id = "coordination.ack"
-label = "Uzel potvrzuje stejný stav"
+label = "Server plánu potvrzuje stejný stav"
 
 [[extra.trace]]
 id = "coordination.agreed"
-label = "Uzly se shodly, běží ochranná lhůta"
+label = "Servery plánu se shodly, běží ochranná lhůta"
 
 [[extra.trace]]
 id = "coordination.disagreement"
-label = "Uzel vidí jiný stav"
+label = "Server plánu vidí jiný stav"
 
 [[extra.trace]]
 id = "coordination.hold"
-label = "Ochranná lhůta"
+label = "Server plánu hlasuje pro odklad"
 
 [[extra.trace]]
 id = "coordination.pause"
-label = "Bez shody uzlů: pauza"
+label = "Servery se neshodly: pauza"
 
 [[extra.trace]]
 id = "coordination.round_failed"
@@ -188,7 +188,7 @@ label = "Kolo bez shody"
 
 [[extra.trace]]
 id = "coordination.round_opened"
-label = "Kolo shody uzlů otevřeno"
+label = "Začíná kolo shody serverů"
 
 [[extra.trace]]
 id = "invariant.r1"

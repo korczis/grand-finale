@@ -132,33 +132,33 @@ key = "audiences"
 title = "Pro koho"
 
 [[extra.related.items]]
-description = "Samohostovaný systém pravidelných kontrol a eskalací: Rust jádro, Rhai pravidla, WASM v prohlížeči a co se stane, když se uzly neshodnou."
+description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
-title = "Pro integrátory a samohostitele: jeden plán, stejné rozhodnutí"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.related]]
 key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.related]]
 key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
 id = "self-hosting"
 path = "funkce/samohostovani/"
 status = "proposed"
-title = "Samohostované nezávislé uzly"
+title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.related]]
 key = "rules"
@@ -176,11 +176,11 @@ description = "Každá cesta k akci projde ověřeným mlčením a shodou přát
 id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [[extra.trace]]
 id = "coordination.agreed"
-label = "Uzly se shodly, běží ochranná lhůta"
+label = "Servery plánu se shodly, běží ochranná lhůta"
 
 [[extra.trace]]
 id = "coordination.round_failed"

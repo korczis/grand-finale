@@ -110,7 +110,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -128,7 +128,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každý důkaz se ověří proti připnutému otisku plánu, cyklu, výzvě a klíči; aktivita a skenery nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

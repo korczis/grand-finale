@@ -18,7 +18,7 @@ og_image = "social/cs/architecture-plan-model.png"
 path = "architektura/model-planu/"
 question = "Kdo rozhoduje: formulář, graf, nebo runtime?"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Co deklaruješ, co se odvodí a co vynucuje běh · Grand Finale"
 
 [extra.adr]
@@ -31,7 +31,7 @@ label = "Domů"
 path = ""
 
 [[extra.crumbs]]
-label = "Architektura"
+label = "Mechanismy a principy"
 path = "architektura/"
 
 [[extra.sources]]

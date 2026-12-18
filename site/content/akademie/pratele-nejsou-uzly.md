@@ -145,32 +145,32 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že principála zastihla."
+description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.related.items]]
-description = "Dva ze tří uzlů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
+description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
-title = "Nedosažená shoda uzlů vede na pauzu"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.related]]
 key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Cílem jsou nezávislé samohostované uzly bez centrálního serveru. Dnes běží lokální CLI a simulované uzly; produkční protokol je návrh."
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
 id = "self-hosting"
 path = "funkce/samohostovani/"
 status = "proposed"
-title = "Samohostované nezávislé uzly"
+title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.related.items]]
-description = "Registrovaní přátelé atestují pod vlastním klíčem, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
 id = "trusted-contacts"
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
@@ -181,11 +181,11 @@ key = "rules"
 title = "Pravidla"
 
 [[extra.related.items]]
-description = "Přítel podepíše, zda principála zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
+description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"
 path = "pravidla/atestace-pritele/"
 status = "implemented"
-title = "Přítel atestuje pod vlastní identitou"
+title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.related.items]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
@@ -195,7 +195,7 @@ status = "simulated"
 title = "Shoda uzlů na stejném stavu"
 
 [[extra.related.items]]
-description = "Shoda je splněná, když aspoň k různých přátel s různými klíči atestuje, že principála nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"

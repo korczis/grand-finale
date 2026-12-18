@@ -140,7 +140,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "A Rhai policy decides whether and for how long to escalate; before any effect a hold runs during which you can stop everything."
+description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
 id = "escalation-grace"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
@@ -170,7 +170,7 @@ label = "The principal stands down: nothing happens"
 
 [[extra.trace]]
 id = "coordination.agreed"
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 
 [[extra.trace]]
 id = "evidence.accepted.late_confirmation"

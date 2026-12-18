@@ -124,7 +124,7 @@ status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.related.items]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
@@ -135,7 +135,7 @@ key = "rules"
 title = "Pravidla"
 
 [[extra.related.items]]
-description = "Plán podepisuje principál přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
+description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 id = "authorized-revision"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"

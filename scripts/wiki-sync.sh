@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Publish docs/wiki to the GitHub wiki: show each page's diff, apply only that diff, gate drift.
+# Publish docs/wiki and the README tree's folder pages to the GitHub wiki: show each page's diff,
+# apply only that diff, gate drift.
 #
 # Usage:
 #   scripts/wiki-sync.sh                    dry run: clone the wiki, print the diff of every page
@@ -13,9 +14,13 @@
 # Environment:
 #   GF_WIKI_URL       the wiki remote (default https://github.com/korczis/grand-finale.wiki.git);
 #                     tests point it at a local bare clone
+#   GF_WIKI_RENDER    an executable that writes the folder pages into the directory it is given
+#                     (default: node scripts/readme-index.mjs --wiki <dir>); tests stub it
 #
-# Every page of docs/wiki except README.md is managed; wiki pages that docs/wiki does not hold
-# are listed and left untouched. A page is "edited" when the wiki's copy differs from what the
+# Managed pages: every page of docs/wiki except README.md (Home, _Sidebar and the technical
+# pages), and every folder page `readme-index.mjs --wiki` renders from the README tree, which the
+# sidebar's derived "Repository tree" links. A rendered page may not share a name with a docs/wiki
+# page. Wiki pages that neither source holds are listed and left untouched. A page is "edited" when the wiki's copy differs from what the
 # last sync published (read from the wiki commit carrying the Wiki-Sync-Source trailer), or when
 # no sync ever published it; overwriting it needs the --apply of a dry run that showed its diff.
 # Exit codes: 0 ok (dry run, applied, no drift), 1 drift or refusal, 2 usage or environment.
@@ -71,15 +76,10 @@ while [ "$#" -gt 0 ]; do
 done
 
 [ -d "$SRC" ] || fail "no $SRC"
-pages=()
-while IFS= read -r -d '' f; do
-  pages+=("$(basename "$f")")
-done < <(find "$SRC" -maxdepth 1 -type f -name '*.md' ! -name 'README.md' -print0 | sort -z)
-[ "${#pages[@]}" -gt 0 ] || fail "no pages in $SRC"
 
-if [ "$mode" = 'apply' ] && [ -n "$(git -C "$ROOT" status --porcelain -- docs/wiki)" ]; then
-  refuse 'docs/wiki has uncommitted changes: commit them first,' \
-    'so the sync records the commit it publishes'
+if [ "$mode" = 'apply' ] && [ -n "$(git -C "$ROOT" status --porcelain)" ]; then
+  refuse 'the checkout has uncommitted changes: commit them first, so the sync records the' \
+    'commit it publishes (the folder pages are rendered from the whole README tree)'
 fi
 
 if [ -n "$workdir" ]; then
@@ -91,6 +91,28 @@ else
   trap 'rm -rf "$tmp"' EXIT
 fi
 wiki="$tmp/wiki"
+tree="$tmp/tree"
+mkdir -p "$tree"
+if [ -n "${GF_WIKI_RENDER:-}" ]; then
+  "$GF_WIKI_RENDER" "$tree" >/dev/null || fail "GF_WIKI_RENDER failed"
+else
+  node "$ROOT/scripts/readme-index.mjs" --wiki "$tree" >/dev/null || fail 'readme-index.mjs --wiki failed'
+fi
+
+# pages[i] is the wiki file name, srcs[i] the file it is published from.
+pages=()
+srcs=()
+while IFS= read -r -d '' f; do
+  pages+=("$(basename "$f")")
+  srcs+=("$f")
+done < <(find "$SRC" -maxdepth 1 -type f -name '*.md' ! -name 'README.md' -print0 | sort -z)
+[ "${#pages[@]}" -gt 0 ] || fail "no pages in $SRC"
+while IFS= read -r -d '' f; do
+  name="$(basename "$f")"
+  [ ! -f "$SRC/$name" ] || fail "folder page $name collides with docs/wiki/$name"
+  pages+=("$name")
+  srcs+=("$f")
+done < <(find "$tree" -maxdepth 1 -type f -name '*.md' -print0 | sort -z)
 
 if ! git clone --quiet "$WIKI_URL" "$wiki" 2>"$tmp/clone.err"; then
   cat "$tmp/clone.err" >&2
@@ -117,11 +139,13 @@ fi
 # Classify every managed page: same, new, update (the wiki still holds what the last sync
 # published) or edited (the wiki's copy differs from it, or no sync ever published the page).
 changed=()
+changed_src=()
 classes=()
 reasons=()
 plan="wiki $wiki_head"
-for p in "${pages[@]}"; do
-  src="$SRC/$p"
+for i in "${!pages[@]}"; do
+  p="${pages[$i]}"
+  src="${srcs[$i]}"
   dst="$wiki/$p"
   if [ ! -f "$dst" ]; then
     class='new'
@@ -142,6 +166,7 @@ for p in "${pages[@]}"; do
     reason="changed in the wiki since the last sync (${sync_commit:0:12})"
   fi
   changed+=("$p")
+  changed_src+=("$src")
   classes+=("$class")
   reasons+=("$reason")
   theirs='-'
@@ -167,7 +192,7 @@ done
 
 if [ "$mode" = 'check' ]; then
   if [ "${#changed[@]}" -eq 0 ]; then
-    echo "wiki-sync --check: the wiki matches docs/wiki (${#pages[@]} page(s))"
+    echo "wiki-sync --check: the wiki matches docs/wiki and the folder pages (${#pages[@]} page(s))"
     exit 0
   fi
   echo "wiki-sync --check: ${#changed[@]} of ${#pages[@]} page(s) differ" \
@@ -185,14 +210,14 @@ if [ "$mode" = 'dry' ]; then
     echo "=== $p: ${classes[$i]} (${reasons[$i]})"
     before="$wiki/$p"
     [ -f "$before" ] || before='/dev/null'
-    diff -u --label "wiki/$p" --label "docs/wiki/$p" "$before" "$SRC/$p" || true
+    diff -u --label "wiki/$p" --label "source/$p" "$before" "${changed_src[$i]}" || true
   done
   echo
   if [ "${#unmanaged[@]}" -gt 0 ]; then
-    echo "left untouched (in the wiki, not in docs/wiki): ${unmanaged[*]}"
+    echo "left untouched (in the wiki, in neither docs/wiki nor the README tree): ${unmanaged[*]}"
   fi
   if [ "${#changed[@]}" -eq 0 ]; then
-    echo "the wiki matches docs/wiki (${#pages[@]} page(s)); nothing to apply"
+    echo "the wiki matches docs/wiki and the folder pages (${#pages[@]} page(s)); nothing to apply"
     exit 0
   fi
   echo "plan: ${#changed[@]} of ${#pages[@]} page(s) would change," \
@@ -215,12 +240,12 @@ if [ "${#changed[@]}" -eq 0 ]; then
   exit 0
 fi
 source_sha="$(git -C "$ROOT" rev-parse HEAD)"
-for p in "${changed[@]}"; do
-  cp "$SRC/$p" "$wiki/$p"
+for i in "${!changed[@]}"; do
+  cp "${changed_src[$i]}" "$wiki/${changed[$i]}"
 done
 git -C "$wiki" add -- "${changed[@]}"
 {
-  echo "docs(wiki): sync ${#changed[@]} page(s) from docs/wiki at ${source_sha:0:12}"
+  echo "docs(wiki): sync ${#changed[@]} page(s) from docs/wiki and the README tree at ${source_sha:0:12}"
   echo
   for i in "${!changed[@]}"; do
     echo "- ${changed[$i]}: ${classes[$i]}"

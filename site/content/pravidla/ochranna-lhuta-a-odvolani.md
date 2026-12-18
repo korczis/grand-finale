@@ -16,7 +16,7 @@ og_alt = "Ochranná lhůta a odvolání"
 og_image = "social/cs/rule-hold-and-stand-down.png"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Ochranná lhůta a odvolání · Grand Finale"
 
 [extra.adr]
@@ -32,12 +32,12 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.applied.steps]]
-label = "Odvolání principála: nic se nestane"
+label = "Tvoje odvolání: nic se nestane"
 n = 16
 offset = "+10d12h"
 
 [[extra.applied]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -71,7 +71,7 @@ label = "Pravidla"
 path = "pravidla/"
 
 [[extra.features]]
-description = "Rhai politika rozhodne, zda a jak dlouho eskalovat; před každým účinkem běží ochranná lhůta, během níž můžeš vše zastavit."
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
@@ -164,12 +164,12 @@ text = "Shoda uzlů."
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Odvolání podepsané klíčem principála pro tento cyklus, nebo platná odpověď na výzvu tohoto cyklu."
+text = "Odvolání podepsané klíčem autora plánu pro tento cyklus, nebo platná odpověď na výzvu tohoto cyklu."
 
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Jen principál."
+text = "Jen autor plánu."
 
 [[extra.table]]
 key = "deadline"
@@ -199,7 +199,7 @@ path = "fixtures/scenarios/late-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
-description = "Celý průchod od výzvy po simulované předání archivu: ověřené mlčení, shoda přátel, shoda uzlů a ochranná lhůta."
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
@@ -213,7 +213,7 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"

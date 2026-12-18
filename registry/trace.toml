@@ -72,7 +72,7 @@ en = "A window without a challenge"
 [[label]]
 id = "rhai."
 match = "prefix"
-cs = "Politika navrhuje, hostitel ověřil meze"
+cs = "Pravidlo navrhuje, hostitel ověřil meze"
 en = "The policy proposes, the host checked bounds"
 
 [[label]]
@@ -82,12 +82,12 @@ en = "Registered friends asked"
 
 [[label]]
 id = "attestation.no_contact"
-cs = "Přítel atestuje: nezastihl/a"
+cs = "Přítel potvrzuje: nezastihl/a"
 en = "A friend attests: no contact"
 
 [[label]]
 id = "attestation.contact"
-cs = "Přítel atestuje: zastihl/a"
+cs = "Přítel potvrzuje: zastihl/a"
 en = "A friend attests: contact"
 
 [[label]]
@@ -97,7 +97,7 @@ en = "A friend confirmed contact; the cycle closes"
 
 [[label]]
 id = "attestation.conflicting"
-cs = "Rozporné atestace: zdržení"
+cs = "Rozporná potvrzení přítele: zdržení"
 en = "Conflicting attestations: abstention"
 
 [[label]]
@@ -122,17 +122,17 @@ en = "Conflict among friends"
 
 [[label]]
 id = "coordination.round_opened"
-cs = "Kolo shody uzlů otevřeno"
+cs = "Začíná kolo shody serverů"
 en = "A node-agreement round opens"
 
 [[label]]
 id = "coordination.ack"
-cs = "Uzel potvrzuje stejný stav"
+cs = "Server plánu potvrzuje stejný stav"
 en = "A node acknowledges the same state"
 
 [[label]]
 id = "coordination.disagreement"
-cs = "Uzel vidí jiný stav"
+cs = "Server plánu vidí jiný stav"
 en = "A node sees a different state"
 
 [[label]]
@@ -142,22 +142,22 @@ en = "The round fails"
 
 [[label]]
 id = "coordination.agreed"
-cs = "Uzly se shodly, běží ochranná lhůta"
-en = "Nodes agree; the hold runs"
+cs = "Servery plánu se shodly, běží ochranná lhůta"
+en = "The plan's servers agree; the hold runs"
 
 [[label]]
 id = "coordination.hold"
-cs = "Ochranná lhůta"
-en = "The hold"
+cs = "Server plánu hlasuje pro odklad"
+en = "A coordinator votes hold"
 
 [[label]]
 id = "coordination.pause"
-cs = "Bez shody uzlů: pauza"
+cs = "Servery se neshodly: pauza"
 en = "No node agreement: pause"
 
 [[label]]
 id = "cancel.stand_down"
-cs = "Odvolání principála: nic se nestane"
+cs = "Tvoje odvolání: nic se nestane"
 en = "The principal stands down: nothing happens"
 
 [[label]]

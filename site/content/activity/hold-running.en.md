@@ -148,7 +148,7 @@ description = "Every path to an action passes verified silence and a met friends
 id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [[extra.trace]]
 id = "cancel.stand_down"
@@ -156,7 +156,7 @@ label = "The principal stands down: nothing happens"
 
 [[extra.trace]]
 id = "coordination.agreed"
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 
 [[extra.trace]]
 id = "effect.simulated_"

@@ -16,7 +16,7 @@ og_alt = "Friends' quorum: k distinct friends with distinct keys"
 og_image = "social/en/rule-quorum-of-friends.png"
 path = "en/rules/friends-quorum/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Friends' quorum: k distinct friends with distinct keys"
 
 [extra.adr]
@@ -25,7 +25,7 @@ path = "docs/adr/0004-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md"
 
 [[extra.applied]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -97,7 +97,7 @@ n = 13
 offset = "+10d"
 
 [[extra.applied]]
-description = "Swapping the Rhai policy changes behavior without recompiling Rust: escalation after the second missed cycle and every friend must agree."
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -253,14 +253,14 @@ path = "fixtures/scenarios/cautious-policy.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
 
 [[extra.use_cases]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Swapping the Rhai policy changes behavior without recompiling Rust: escalation after the second missed cycle and every friend must agree."
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"

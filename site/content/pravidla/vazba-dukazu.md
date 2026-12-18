@@ -16,7 +16,7 @@ og_alt = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 og_image = "social/cs/rule-evidence-binding.png"
 path = "pravidla/vazba-dukazu/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Důkaz je vázaný na plán, cyklus, účel a výzvu · Grand Finale"
 
 [extra.adr]
@@ -84,14 +84,14 @@ status = "simulated"
 title = "Pravidelné výzvy"
 
 [[extra.features]]
-description = "Každý důkaz se ověří proti připnutému otisku plánu, cyklu, výzvě a klíči; aktivita a skenery nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
 [[extra.features]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
@@ -184,7 +184,7 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/evi
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Jakákoli odpověď, atestace, potvrzení uzlu nebo odvolání."
+text = "Jakákoli odpověď, potvrzení přítele, potvrzení uzlu nebo odvolání."
 
 [[extra.table]]
 key = "conditions"

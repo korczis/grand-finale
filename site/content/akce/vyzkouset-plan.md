@@ -113,14 +113,14 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, Git monitor mlčí a okno vyprší jako neznámé."
+description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
 id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.related.items]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -131,14 +131,14 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Scénář přehraje principála, přátele, monitory kanálů i uzly; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
 id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
 [[extra.related.items]]
-description = "Uzly a hrany, formuláře polí, validace, uložení, export, import a simulace, vše nad stejným jádrem ve WASM."
+description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
 id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
@@ -153,7 +153,7 @@ description = "Každá cesta k akci projde ověřeným mlčením a shodou přát
 id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [[extra.trace]]
 id = "cycle."

@@ -1,0 +1,27 @@
+id: I0020
+milestone: M005
+title: "Land the connector atlas and verify it on production"
+slug: connector-atlas
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "PR #7 (60 detection and release connectors, explorer, comparison, journeys 2 and 3) is merged, served and checked in a real browser."
+why: "Split out on the owner's answer of 2026-12-18: each remaining deliverable lands as its own small change."
+scope:
+  - "registry/connectors/"
+  - "xtask/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "PR #7 is merged into main"
+  - "revision.txt on production equals the merge commit"
+  - "GF_LIVE=1 Playwright passes on production"
+  - "Phone and desktop screenshots of a connector page are in the report"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

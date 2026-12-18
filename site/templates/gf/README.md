@@ -20,10 +20,13 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, the way into the simulation and the exact rules. |
 | [catalog.html](catalog.html) | A catalogue kind's index (xtask/src/catalog.rs): its lead, tabs to every other kind of the guide with their counts, and a card per entry. |
+| [connector.html](connector.html) | One connector, customer first: what it does for you, who it is for, what counts (or what triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next, a way into the simulation, and its derived status. |
+| [connectors-family.html](connectors-family.html) | One connector family: every connector as a card grouped by its group (complete without JavaScript), plus the explorer (search, facet filters, comparison) from js/gf-atlas.js, whose state lives in the URL. |
+| [connectors.html](connectors.html) | The connector atlas: the two families (detection, release), each with its groups and counts, derived from registry/connectors/*.toml by cargo xtask gen. |
 | [entry.html](entry.html) | One catalogue entry of any kind (registry/catalog/*.toml, xtask/src/catalog.rs): the lead, the explanation, why it matters and what follows, an example, steps, the decision-trace records it explains, questions, and every related page in both directions. |
 | [faq.html](faq.html) | FAQ: every question has its own anchor. |
-| [feature.html](feature.html) | A feature: its real status, what it does, the plan graph with its node highlighted, a configuration fragment read from the reference plan, its limits and where it is used. |
-| [home.html](home.html) | Home, cs at / and en at /en/: the question, two actions, a timeline derived from the reference simulation and the audiences. |
+| [feature.html](feature.html) | A feature: its real status, what it does, the plan graph with its node highlighted, its limits and where it is used; the configuration fragment read from the reference plan sits behind the "For engineers" disclosure. |
+| [home.html](home.html) | Home, cs at / and en at /en/: full-bleed bands, mobile first. |
 | [how.html](how.html) | How it works: one cycle from the node kinds, the reference plan's graph and its full simulation, all derived. |
 | [list.html](list.html) | A section's index: its items with status or simulated state, from the generated front matter. |
 | [rule.html](rule.html) | A rule: trigger, conditions, authority, time boundary, result and exceptions as a table; the engine's rule ids; source, tests and ADR; every simulation step where it decided. |

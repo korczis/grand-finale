@@ -19,7 +19,7 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 path = "en/use-cases/digital-archive-handover/"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
@@ -82,7 +82,7 @@ state_label = "Paused: waiting for a person and a new authorized revision"
 title = "Activity is not confirmation"
 
 [[extra.items]]
-description = "Swapping the Rhai policy changes behavior without recompiling Rust: escalation after the second missed cycle and every friend must agree."
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 path = "en/use-cases/cautious-policy/"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"

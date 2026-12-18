@@ -6,7 +6,7 @@
     {%- for it in litems %}
     <li><a href="{{ base }}{{ it.path }}" class="flex min-h-11 flex-col gap-1 p-4 hover:bg-neutral-secondary-soft">
       <span class="flex flex-wrap items-center gap-2 font-medium text-fg-brand">{{ it.title }}</span>
-      {%- if it.description %}<span class="text-sm text-body">{{ it.description }}</span>{% endif %}
+      {%- if it.description %}<span class="text-base sm:text-sm text-body">{{ it.description }}</span>{% endif %}
     </a></li>
     {%- endfor %}
   </ul>

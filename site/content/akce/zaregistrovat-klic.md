@@ -121,14 +121,14 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každý důkaz se ověří proti připnutému otisku plánu, cyklu, výzvě a klíči; aktivita a skenery nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
 [[extra.related.items]]
-description = "Registrovaní přátelé atestují pod vlastním klíčem, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
 id = "trusted-contacts"
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
@@ -139,7 +139,7 @@ key = "rules"
 title = "Pravidla"
 
 [[extra.related.items]]
-description = "Plán podepisuje principál přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
+description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 id = "authorized-revision"
 path = "pravidla/autorizovana-revize/"
 status = "implemented"

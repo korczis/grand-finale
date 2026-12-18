@@ -148,15 +148,15 @@ description = "Každá cesta k akci projde ověřeným mlčením a shodou přát
 id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
-title = "Bezpečná cesta k účinku (S1 a R1)"
+title = "Bezpečná cesta k účinku"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "Odvolání principála: nic se nestane"
+label = "Tvoje odvolání: nic se nestane"
 
 [[extra.trace]]
 id = "coordination.agreed"
-label = "Uzly se shodly, běží ochranná lhůta"
+label = "Servery plánu se shodly, běží ochranná lhůta"
 
 [[extra.trace]]
 id = "effect.simulated_"

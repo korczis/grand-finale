@@ -17,7 +17,7 @@ og_alt = "Only an authorized plan revision runs"
 og_image = "social/en/rule-authorized-revision.png"
 path = "en/rules/authorized-revision/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "Only an authorized plan revision runs · Grand Finale"
 
 [extra.adr]
@@ -48,7 +48,7 @@ status = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.features]]
-description = "Nodes and edges, field forms, validation, save, export, import and simulation, all over the same core in WASM."
+description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
 id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"

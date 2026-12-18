@@ -1,0 +1,22 @@
+id: I0026
+milestone: M005
+title: "List Grand Finale on korczis.github.io"
+slug: hub-entry
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The personal hub links the live site with a derived description and card."
+why: "Split out on the owner's answer of 2026-12-18: each remaining deliverable lands as its own small change."
+scope:
+  - "korczis.github.io (separate repository)"
+depends_on:
+  - "I0020"
+acceptance_criteria:
+  - "The hub page for Grand Finale is live and links to the production site"
+  - "The hub's own CI and production check pass"
+validation:
+  - "the hub repository's verify"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

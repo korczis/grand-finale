@@ -111,7 +111,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Výměna Rhai politiky změní chování bez překladu Rustu: eskalace až po druhém zmeškaném cyklu a shoda všech přátel."
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
@@ -122,14 +122,14 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Měnitelná pravidla (eskalace, lhůty, prahy) jsou v Rhai a mění chování bez překladu Rustu; Rust drží invarianty."
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
 id = "rhai-policies"
 path = "funkce/rhai-politiky/"
 status = "implemented"
-title = "Pravidla v Rhai"
+title = "Vlastní pravidla plánu"
 
 [[extra.related.items]]
-description = "Registrovaní přátelé atestují pod vlastním klíčem, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
 id = "trusted-contacts"
 path = "funkce/duveryhodne-kontakty/"
 status = "implemented"
@@ -140,14 +140,14 @@ key = "rules"
 title = "Pravidla"
 
 [[extra.related.items]]
-description = "Rhai politika vybírá cestu, délku ochranné lhůty a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
+description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
 id = "policy-proposes-host-enforces"
 path = "pravidla/politika-navrhuje/"
 status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
 [[extra.related.items]]
-description = "Shoda je splněná, když aspoň k různých přátel s různými klíči atestuje, že principála nezastihli. Politika smí práh jen zvýšit."
+description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
 id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
@@ -167,7 +167,7 @@ label = "Shoda přátel nesplněna"
 
 [[extra.trace]]
 id = "rhai."
-label = "Politika navrhuje, hostitel ověřil meze"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
 +++
 Plán počítá jen platná svědectví „nezastihl/a“ a každého přítele jednou. Dva přátelé, kteří by sdíleli stejný klíč, se počítají jako jeden. Výsledek má tři podoby: shoda splněna, shoda nesplněna, nebo rozpor, když někdo podepsal obojí.
 

@@ -63,6 +63,9 @@ test.describe('no JavaScript', () => {
     expect(await steps.count()).toBeGreaterThan(5);
     await expect(steps.last()).toBeVisible();
     await expect(page.locator('#result [data-expected-digest]')).toContainText('sha256:');
+    // The story and its simulation name the same recipient, in plain words.
+    await expect(page.locator('#result [data-received]')).toContainText('bratr');
+    await expect(page.locator('[data-follow]')).toBeVisible();
     await page.goto(BASE);
     await expect(page.locator('h1')).toHaveText('Když se neozveš, co se má stát?');
     await page.goto(`${BASE}en/`);
@@ -92,6 +95,32 @@ for (const [home, word, label] of [['', 'přítel', 'Hledat'], ['en/', 'quorum',
   });
 }
 
+test('how it works names each step in plain words; node ids wait behind the engineers door', async ({ page }) => {
+  for (const [url, first] of [['jak-to-funguje/', 'Plán kontrol'], ['en/how-it-works/', 'The schedule']]) {
+    await page.goto(`${BASE}${url}`);
+    const steps = page.locator('[data-steps] > li');
+    await expect(steps).toHaveCount(9);
+    await expect(steps.first()).toContainText(first);
+    await expect(steps.locator('code, .font-mono')).toHaveCount(0);
+    const door = page.locator('#kinds ~ details[data-engineers], section[aria-labelledby=kinds] details[data-engineers]').first();
+    await expect(door.locator('th[scope=row]').first()).toBeHidden();
+    await door.locator('summary').click();
+    await expect(door.locator('th[scope=row]').first()).toHaveText('schedule');
+  }
+  expect(page.consoleErrors).toEqual([]);
+});
+
+test('an audience at risk is told plainly that this release protects no one yet', async ({ page }) => {
+  await page.goto(`${BASE}pro-koho/novinari/`);
+  await expect(page.locator('[data-at-risk]')).toHaveCount(0);
+  for (const url of ['en/for/whistleblowers/', 'en/for/conflict-zones/']) {
+    const r = await page.goto(`${BASE}${url}`);
+    expect(r.status()).toBe(200);
+    await expect(page.locator('[data-at-risk]')).toContainText('protects no one yet');
+  }
+  await expect(page.locator('#story ~ p').first()).toContainText('Amira');
+});
+
 test('theme toggle switches html.dark and keeps it across a reload', async ({ page }) => {
   await page.goto(`${BASE}en/`);
   const html = page.locator('html');
@@ -118,6 +147,8 @@ const clipboard = (page, ok) =>
 test('a code window copies its code and says so', async ({ page }) => {
   await clipboard(page, true);
   await page.goto(`${BASE}funkce/pravidelne-vyzvy/`);
+  // The configuration sits behind the engineers' door; open it first.
+  await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
   const copy = page.locator('main figure button').first();
   await copy.click();
   await expect(copy).toHaveText('Copied');
@@ -129,6 +160,8 @@ test('a code window copies its code and says so', async ({ page }) => {
 test('a refused clipboard says so and selects the code', async ({ page }) => {
   await clipboard(page, false);
   await page.goto(`${BASE}funkce/pravidelne-vyzvy/`);
+  // The configuration sits behind the engineers' door; open it first.
+  await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
   const copy = page.locator('main figure button').first();
   await copy.click();
   await expect(copy).toHaveText('Copy failed: selected');

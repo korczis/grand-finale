@@ -25,14 +25,14 @@ path = "docs/adr/0004-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md"
 
 [[extra.applied]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.applied.steps]]
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 15
 offset = "+10d1h"
 
@@ -44,7 +44,7 @@ sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.applied.steps]]
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 15
 offset = "+10d1h"
 
@@ -66,7 +66,7 @@ n = 15
 offset = "+11d"
 
 [[extra.applied.steps]]
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 19
 offset = "+11d1h"
 
@@ -100,7 +100,7 @@ path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: a Rust core, Rhai policies, WASM in the browser, and what happens when nodes disagree."
+description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -246,7 +246,7 @@ path = "fixtures/scenarios/no-agreement.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/no-agreement.scenario.json"
 
 [[extra.use_cases]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"

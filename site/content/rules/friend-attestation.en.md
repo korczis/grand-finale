@@ -16,7 +16,7 @@ og_alt = "A friend attests under their own identity"
 og_image = "social/en/rule-friend-attestation.png"
 path = "en/rules/friend-attestation/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"
 
 [extra.adr]
@@ -25,7 +25,7 @@ path = "docs/adr/0003-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0003-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "The full path from challenge to a simulated archive handover: verified silence, the friends' quorum, node agreement and the hold."
+description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -117,7 +117,7 @@ n = 7
 offset = "+7d2h"
 
 [[extra.applied]]
-description = "Swapping the Rhai policy changes behavior without recompiling Rust: escalation after the second missed cycle and every friend must agree."
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -251,7 +251,7 @@ text = "Registered friends, each on their own."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the friends' window (the escalation grace period)."
+text = "The end of the friends' window."
 
 [[extra.table]]
 key = "result"

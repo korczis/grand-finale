@@ -17,7 +17,7 @@ og_alt = "Vědomé potvrzení uzavře cyklus"
 og_image = "social/cs/rule-deliberate-confirmation.png"
 path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
-status_label = "implementováno"
+status_label = "implementováno v simulovaném jádře"
 title_tag = "Vědomé potvrzení uzavře cyklus · Grand Finale"
 
 [extra.adr]
@@ -176,12 +176,12 @@ text = "Odpověď doručená kanálem během okna."
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Kanál byl ve výzvě; ověřovatel je principál; cyklus, výzva (nonce), účel a platnost souhlasí; kód nebo podpis Ed25519 sedí."
+text = "Kanál byl ve výzvě; ověřovatel je autor plánu; cyklus, výzva (nonce), účel a platnost souhlasí; kód nebo podpis Ed25519 sedí."
 
 [[extra.table]]
 key = "authority"
 label = "Oprávněný aktér"
-text = "Jen principál (jeho registrovaný klíč nebo kanál)."
+text = "Jen autor plánu (jeho registrovaný klíč nebo kanál)."
 
 [[extra.table]]
 key = "deadline"
@@ -207,7 +207,7 @@ path = "fixtures/scenarios/timely-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
 
 [[extra.use_cases]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"

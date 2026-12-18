@@ -132,7 +132,7 @@ key = "audiences"
 title = "Who it is for"
 
 [[extra.related.items]]
-description = "Self-hosted check-in and escalation workflows: a Rust core, Rhai policies, WASM in the browser, and what happens when nodes disagree."
+description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -176,11 +176,11 @@ description = "Every path to an action passes verified silence and a met friends
 id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [[extra.trace]]
 id = "coordination.agreed"
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 
 [[extra.trace]]
 id = "coordination.round_failed"

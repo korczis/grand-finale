@@ -118,7 +118,7 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.related.items]]
-description = "Principál zmešká okno, ale během eskalace na přátele odpoví na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
@@ -141,7 +141,7 @@ label = "Odvolání po účinku: jen záznam"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "Odvolání principála: nic se nestane"
+label = "Tvoje odvolání: nic se nestane"
 
 [[extra.trace]]
 id = "cycle."

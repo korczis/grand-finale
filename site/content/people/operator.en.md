@@ -126,7 +126,7 @@ key = "audiences"
 title = "Who it is for"
 
 [[extra.related.items]]
-description = "Self-hosted check-in and escalation workflows: a Rust core, Rhai policies, WASM in the browser, and what happens when nodes disagree."
+description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -169,7 +169,7 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [[extra.related.items]]
-description = "A Rhai policy picks a route and a grace period and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
+description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"

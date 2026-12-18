@@ -18,7 +18,7 @@ og_image = "social/en/architecture-plan-model.png"
 path = "en/architecture/plan-model/"
 question = "Who decides: the form, the graph or the runtime?"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "What you declare, what is inferred and what the runtime enforces"
 
 [extra.adr]
@@ -31,7 +31,7 @@ label = "Home"
 path = "en/"
 
 [[extra.crumbs]]
-label = "Architecture"
+label = "Mechanisms and principles"
 path = "en/architecture/"
 
 [[extra.sources]]

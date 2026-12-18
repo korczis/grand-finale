@@ -8,21 +8,26 @@ title = "Grand Finale: if you stop checking in, what should happen?"
 alt = ""
 alt_lang = "cs"
 audiences_title = "Who it is for"
+connectors_lead = "Detection connectors collect signals, release connectors deliver. Each comes with its story, its risks and an honest status."
+connectors_path = "en/connectors/"
+connectors_title = "How the plan learns you are fine, and what it may then deliver"
 crumbs = []
 h1 = "If you stop checking in, what should happen?"
 hero = "gen/hero.svg"
 hero_alt = "Illustration: a broken connection between a phone and three friends, joined by a pre-agreed path to a sealed archive."
 kind = "home"
 lang = "en"
-lead = "Decide who should check on you, how long they should wait, and when a message or archive may be released."
+lead = "You choose who checks on you, how long they wait, and which friends must agree before a message or archive is released. Silence alone never counts as proof."
 not_death = "A missed reply is a state of the scenario, not a conclusion about your life."
 og_alt = "Grand Finale page preview"
 og_image = "social/en/page-home.png"
 path = "en/"
+promises_title = "What every plan keeps"
 status_note = "The project is at the simulation stage: every channel and effect is simulated, all data is synthetic. Do not use it to protect people at risk."
 timeline_sim = "en/simulate/digital-archive-handover/"
 timeline_title = "From check-in to decision"
 title_tag = "Grand Finale: if you stop checking in, what should happen?"
+today = "Today a simulation: nothing is sent, all data is made up."
 
 [[extra.audiences]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
@@ -66,17 +71,31 @@ id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 path = "en/for/conflict-zones/"
-situation = "During an infrastructure outage nobody can verify what happened. One node is unreachable, another sees an older state. After recovery, delayed events arrive."
+situation = "Amira (synthetic) travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: a Rust core, Rhai policies, WASM in the browser, and what happens when nodes disagree."
+description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
 path = "en/for/self-hosters/"
 situation = "An operator wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.connector_families]]
+count = 21
+description = "How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What counts as proof and what never does."
+family = "detection"
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.connector_families]]
+count = 39
+description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover, a publication. Each effect under its own rule."
+family = "release"
+path = "en/connectors/release/"
+title = "Release connectors"
 
 [extra.cta_primary]
 label = "Find your scenario"
@@ -126,6 +145,22 @@ key = "activity"
 path = "en/activity/"
 title = "Activity"
 
+[[extra.promises]]
+text = "A missed reply is only a state. If the ways to reach you cannot be shown to have worked, the plan waits."
+title = "Silence is not death"
+
+[[extra.promises]]
+text = "A letter, an archive and an access grant each have their own conditions and their own recipients."
+title = "Each effect has its own rule"
+
+[[extra.promises]]
+text = "Before any effect a hold runs. Your signed stop during it always counts."
+title = "Your stop wins"
+
+[[extra.promises]]
+text = "Walk every decision in the simulation and see why, step by step."
+title = "Try everything first"
+
 [[extra.sections]]
 description = "One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and what the runtime guards."
 path = "en/how-it-works/"
@@ -137,24 +172,24 @@ path = "en/use-cases/"
 title = "Use cases"
 
 [[extra.sections]]
-description = "The feature catalog with its real state: design, simulation, implemented."
+description = "What Grand Finale can do and how far along each part is: from proposed through simulated to operationally verified."
 path = "en/features/"
 title = "Features"
 
 [[extra.sections]]
-description = "What the runtime enforces: trigger, conditions, authority, time boundary, result, and the evidence in code and tests."
+description = "The rules nobody can bypass: what starts them, who may step in, by when, what follows, and how each one is proven."
 path = "en/rules/"
 title = "Rules"
 
 [[extra.sections]]
-description = "Run the scenarios in the same core as the CLI (Rust in WASM), step by step, with the plan editor."
+description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
 path = "en/simulate/"
 title = "Simulation"
 
 [[extra.sections]]
-description = "The plan model, Rust/Rhai/WASM, distributed coordination, the threat model, the ecosystem and self-hosting."
+description = "For engineers: how evidence, windows, quorum, the hold and stand-down work, and what implements each. Links to the source."
 path = "en/architecture/"
-title = "Architecture"
+title = "Mechanisms and principles"
 
 [[extra.sections]]
 description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends and the operator."
@@ -233,7 +268,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 15
 node = "release"
 offset = "+10d1h"
@@ -259,5 +294,5 @@ waiting = "The simulated effect ran; the plan has ended"
 
 [extra.timeline.rule]
 path = "en/rules/safe-path-to-an-effect/"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 +++

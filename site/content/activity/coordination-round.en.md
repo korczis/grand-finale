@@ -160,7 +160,7 @@ description = "Every path to an action passes verified silence and a met friends
 id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [[extra.trace]]
 id = "coordination.ack"
@@ -168,7 +168,7 @@ label = "A node acknowledges the same state"
 
 [[extra.trace]]
 id = "coordination.agreed"
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 
 [[extra.trace]]
 id = "coordination.disagreement"
@@ -176,7 +176,7 @@ label = "A node sees a different state"
 
 [[extra.trace]]
 id = "coordination.hold"
-label = "The hold"
+label = "A coordinator votes hold"
 
 [[extra.trace]]
 id = "coordination.pause"

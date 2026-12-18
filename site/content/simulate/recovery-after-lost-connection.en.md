@@ -37,7 +37,7 @@ description = "Every path to an action passes verified silence and a met friends
 id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [extra.sim]
 cycles = 1
@@ -56,24 +56,40 @@ trace_digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Friends are asked (simulated)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.sim.intents]]
 at = "2027-01-16T10:00:00Z"
 effect_id = "fx-49137fa79de930ac"
 kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
 offset = "+12d1h"
 reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.sim.released]]
+at = "2027-01-16T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+12d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
 
 [[extra.steps]]
@@ -372,7 +388,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 19
 node = "release"
 offset = "+11d1h"
@@ -398,7 +414,7 @@ waiting = "The simulated effect ran; the plan has ended"
 
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [extra.use_case]
 description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."

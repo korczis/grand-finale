@@ -1,6 +1,6 @@
 ---
 title: "registry"
-description: "The site's registry: audiences, use cases, features, rules, architecture pages and site settings, one TOML file each; cargo xtask gen generates the bilingual pages from it."
+description: "The site's registry: audiences, use cases, features, rules, architecture pages, site settings and the connector atlas; cargo xtask gen generates the bilingual pages from it."
 ---
 
 # registry
@@ -14,6 +14,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | Folder | What it holds |
 |---|---|
 | [catalog/](catalog/README.md) | The guide: one TOML file per kind (people, actions, feedback, activity, academy), each entry rendered as its own bilingual page with motives, consequences and links shown both ways. |
+| [connectors/](connectors/README.md) | The connector atlas: detection connectors (how the plan learns you are there) and release connectors (what it may deliver), one TOML file per family and group; status derived from the engine. |
 
 | File | What it is |
 |---|---|

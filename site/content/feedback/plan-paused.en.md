@@ -150,7 +150,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "Swapping the Rhai policy changes behavior without recompiling Rust: escalation after the second missed cycle and every friend must agree."
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -175,11 +175,11 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Changeable rules (escalation, grace periods, thresholds) live in Rhai and change behavior without recompiling Rust; Rust keeps the invariants."
+description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
 id = "rhai-policies"
 path = "en/features/rhai-policies/"
 status = "implemented"
-title = "Rules in Rhai"
+title = "Your own plan rules"
 
 [[extra.related.items]]
 description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
@@ -204,7 +204,7 @@ description = "Every path to an action passes verified silence and a met friends
 id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [[extra.related.items]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

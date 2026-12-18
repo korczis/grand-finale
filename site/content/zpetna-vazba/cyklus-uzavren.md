@@ -153,7 +153,7 @@ key = "use_cases"
 title = "Scénáře"
 
 [[extra.related.items]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že principála zastihla."
+description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
@@ -178,11 +178,11 @@ status = "implemented"
 title = "Vědomé potvrzení uzavře cyklus"
 
 [[extra.related.items]]
-description = "Přítel podepíše, zda principála zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
+description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"
 path = "pravidla/atestace-pritele/"
 status = "implemented"
-title = "Přítel atestuje pod vlastní identitou"
+title = "Přítel potvrzuje pod vlastní identitou"
 
 [[extra.trace]]
 id = "attestation.contact_confirmed"
@@ -190,7 +190,7 @@ label = "Přítel potvrdil kontakt, cyklus uzavřen"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "Odvolání principála: nic se nestane"
+label = "Tvoje odvolání: nic se nestane"
 
 [[extra.trace]]
 id = "cycle."

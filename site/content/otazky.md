@@ -55,7 +55,7 @@ id = "operator"
 q = "Může provozovatel obejít pravidla?"
 
 [[extra.faq]]
-a = "Ano, běží stejné jádro v Rustu. Simulace v prohlížeči porovná otisk rozhodovací stopy s otiskem spočteným při sestavení webu."
+a = "Ano. V prohlížeči běží přesně totéž rozhodovací jádro jako při skutečném provozu a výsledek se porovná s výsledkem spočteným předem: musí se shodovat do posledního bitu."
 id = "same"
 q = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 +++

@@ -134,7 +134,7 @@ key = "use_cases"
 title = "Use cases"
 
 [[extra.related.items]]
-description = "Swapping the Rhai policy changes behavior without recompiling Rust: escalation after the second missed cycle and every friend must agree."
+description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -152,7 +152,7 @@ key = "rules"
 title = "Rules"
 
 [[extra.related.items]]
-description = "A Rhai policy picks a route and a grace period and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
+description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"
 path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"

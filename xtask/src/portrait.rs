@@ -13,6 +13,7 @@ macro_rules! w {
 }
 
 /// Who stands on an audience's card.
+#[derive(Clone, Copy)]
 pub struct Persona {
     pub skin: &'static str,
     pub hair: &'static str,

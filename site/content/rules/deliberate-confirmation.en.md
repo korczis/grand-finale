@@ -17,7 +17,7 @@ og_alt = "A deliberate confirmation closes the cycle"
 og_image = "social/en/rule-deliberate-confirmation.png"
 path = "en/rules/deliberate-confirmation/"
 status = "implemented"
-status_label = "implemented"
+status_label = "implemented in the simulated core"
 title_tag = "A deliberate confirmation closes the cycle · Grand Finale"
 
 [extra.adr]

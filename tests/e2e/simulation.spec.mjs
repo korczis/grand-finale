@@ -21,7 +21,7 @@ for (const url of simPages) {
     await page.locator('[data-run]').click();
     await expect(page.locator('[data-match=true]')).toBeVisible();
     expect(await page.evaluate(() => document.body.dataset.simDigest)).toBe(expected);
-    const scenario = await page.locator('header code').first().textContent();
+    const scenario = await page.locator('[data-scenario]').textContent();
     const fixture = JSON.parse(siteText(`sim/${scenario}.json`));
     expect(fixture.expect.trace_digest).toBe(expected);
     if (process.env.GF_CLI) {
@@ -49,7 +49,7 @@ test('the step follows the URL, the controls and the language switch', async ({ 
   await page.goto(`${BASE}en/simulate/friend-confirmation/?step=999`);
   const total = await page.locator('li[id^=s]').count();
   await expect(page.locator(`#s${total}`)).toHaveClass(/ring/);
-  await page.getByRole('button', { name: /Next step/ }).click({ force: true });
+  await expect(page.getByRole('button', { name: /Next step/ })).toBeDisabled();
   await expect(page.locator(`#s${total}`)).toHaveClass(/ring/);
 });
 
@@ -63,7 +63,7 @@ test('a failed engine load and a digest mismatch are shown, not hidden', async (
 
 test('a tampered expectation reads as a mismatch', async ({ page, context }) => {
   await page.goto(`${BASE}en/simulate/digital-archive-handover/`);
-  const scenario = await page.locator('header code').first().textContent();
+  const scenario = await page.locator('[data-scenario]').textContent();
   const fixture = JSON.parse(siteText(`sim/${scenario}.json`));
   fixture.expect.trace_digest = 'sha256:0';
   await context.route(`**/sim/${scenario}.json`, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));

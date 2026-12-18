@@ -138,7 +138,7 @@ status = "implemented"
 title = "Simulator with virtual time"
 
 [[extra.related.items]]
-description = "Nodes and edges, field forms, validation, save, export, import and simulation, all over the same core in WASM."
+description = "Build your plan as a diagram: who, when, under which conditions. Save it, export it and see right away what would happen."
 id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
@@ -153,7 +153,7 @@ description = "Every path to an action passes verified silence and a met friends
 id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [[extra.trace]]
 id = "cycle."

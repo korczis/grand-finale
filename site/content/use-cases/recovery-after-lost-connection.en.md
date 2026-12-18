@@ -31,6 +31,174 @@ image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
+[[extra.connectors_detection]]
+description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "matrix-check-in"
+path = "en/connectors/detection/matrix-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Matrix check-in"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "provider-health-observer"
+path = "en/connectors/detection/provider-health-observer/"
+role = "observer"
+role_label = "observation"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Provider health observer"
+use_cases = ["contact-outage", "recovery-after-outage"]
+
+[[extra.connectors_detection]]
+description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "distributed-node-observation"
+path = "en/connectors/detection/distributed-node-agreement/"
+role = "agreement"
+role_label = "node agreement"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Distributed node agreement"
+use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
+
+[[extra.connectors_release]]
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+family = "release"
+group = "continuity"
+group_label = "Continuity and operations"
+id = "recovery-procedure"
+path = "en/connectors/release/recovery-procedure-activation/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "state-change"
+role_label = "state change"
+sensitivity = "critical"
+sensitivity_label = "critical sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Recovery procedure activation"
+use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
+visibility = "restricted"
+visibility_label = "restricted"
+
+[[extra.connectors_release]]
+description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
+family = "release"
+group = "documents"
+group_label = "Documents and media"
+id = "private-document-handover"
+path = "en/connectors/release/private-document-handover/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "private-delivery"
+role_label = "private delivery"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Private document handover"
+use_cases = ["archive-handover", "recovery-after-outage", "no-node-agreement"]
+visibility = "recipients"
+visibility_label = "recipients only"
+
+[[extra.connectors_release]]
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+family = "release"
+group = "documents"
+group_label = "Documents and media"
+id = "photo-video-delivery"
+path = "en/connectors/release/photo-and-video-delivery/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "private-delivery"
+role_label = "private delivery"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Photo and video delivery"
+use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
+visibility = "recipients"
+visibility_label = "recipients only"
+
+[[extra.connectors_release]]
+description = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
+family = "release"
+group = "documents"
+group_label = "Documents and media"
+id = "personal-recording"
+path = "en/connectors/release/personal-recording/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "private-delivery"
+role_label = "private delivery"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Personal recording"
+use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+visibility = "recipients"
+visibility_label = "recipients only"
+
+[[extra.connectors_release]]
+description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
+family = "release"
+group = "documents"
+group_label = "Documents and media"
+id = "object-storage-delivery"
+path = "en/connectors/release/object-storage-delivery/"
+reversibility = "revocable"
+reversibility_label = "revocable"
+role = "controlled-access"
+role_label = "controlled access"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Object storage access"
+use_cases = ["archive-handover", "no-node-agreement", "recovery-after-outage"]
+visibility = "restricted"
+visibility_label = "restricted"
+
+[[extra.connectors_release]]
+description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+family = "release"
+group = "messages"
+group_label = "Messages and notices"
+id = "personal-letters"
+path = "en/connectors/release/personal-letters/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "private-delivery"
+role_label = "private delivery"
+sensitivity = "high"
+sensitivity_label = "high sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Personal letters"
+use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+visibility = "recipients"
+visibility_label = "recipients only"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -107,7 +275,7 @@ description = "Every path to an action passes verified silence and a met friends
 id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 
 [extra.sim]
 cycles = 1
@@ -126,24 +294,40 @@ trace_digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c
 at = "2027-01-04T09:00:00Z"
 effect_id = "fx-e00a321841971a7a"
 kind = "simulated_challenge"
+kind_label = "A challenge to check in (simulated)"
 offset = "+0m"
 reason = "fresh challenge for cycle 0 on ch.email, ch.sms, ch.git"
+recipient_labels = ["you"]
 recipients = ["key.principal"]
 
 [[extra.sim.intents]]
 at = "2027-01-11T09:00:00Z"
 effect_id = "fx-c969e0f60c327057"
 kind = "simulated_escalation_notice"
+kind_label = "Friends are asked (simulated)"
 offset = "+7d"
 reason = "escalation to 3 registered friend(s) until 2027-01-14T09:00:00Z"
+recipient_labels = ["Ana", "Ben", "Cyril"]
 recipients = ["friend.ana", "friend.ben", "friend.cyril"]
 
 [[extra.sim.intents]]
 at = "2027-01-16T10:00:00Z"
 effect_id = "fx-49137fa79de930ac"
 kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
 offset = "+12d1h"
 reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
+recipients = ["rcpt.editor", "rcpt.lawyer"]
+
+[[extra.sim.released]]
+at = "2027-01-16T10:00:00Z"
+effect_id = "fx-49137fa79de930ac"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+12d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the editor", "the lawyer"]
 recipients = ["rcpt.editor", "rcpt.lawyer"]
 
 [[extra.steps]]
@@ -442,7 +626,7 @@ engine_rule = "coordination.agreed"
 intervene = "The principal (stand-down until the hold ends) and the nodes (acknowledge or hold)"
 kind = "outcome"
 kind_label = "outcome"
-label = "Nodes agree; the hold runs"
+label = "The plan's servers agree; the hold runs"
 n = 19
 node = "release"
 offset = "+11d1h"
@@ -468,5 +652,5 @@ waiting = "The simulated effect ran; the plan has ended"
 
 [extra.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
-title = "A safe path to an effect (S1 and R1)"
+title = "A safe path to an effect"
 +++

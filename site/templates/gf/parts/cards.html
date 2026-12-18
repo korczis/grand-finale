@@ -8,7 +8,7 @@
         {%- if it.status %}<span>{% set st = it.status %}{% set stl = it.status_label %}{% include "gf/parts/status.html" %}</span>{% endif %}
         {%- if it.state %}<span>{% set sv = it.state %}{% set svl = it.state_label %}{% include "gf/parts/state.html" %}</span>{% endif %}
         <span class="text-lg font-semibold text-heading group-hover:text-fg-brand">{{ it.title }}</span>
-        <span class="text-sm text-body">{{ it.description }}</span>
+        <span class="text-base sm:text-sm text-body">{{ it.description }}</span>
       </span>
     </a>
   </li>
