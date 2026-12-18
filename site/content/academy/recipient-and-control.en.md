@@ -73,7 +73,7 @@ title = "The hold and the stand-down"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -121,7 +121,7 @@ title = "The hold and the stand-down"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]

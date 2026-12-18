@@ -27,11 +27,32 @@
     return loaded.get(src);
   }
 
-  let elk = null;
   async function libs() {
     await Promise.all([script(`${base()}vendor/cytoscape.min.js`), script(`${base()}vendor/elk-api.js`)]);
-    elk ??= new window.ELK({ workerUrl: `${base()}vendor/elk-worker.min.js` });
-    return { cytoscape: window.cytoscape, elk };
+    return { cytoscape: window.cytoscape };
+  }
+
+  // The layout runs in a worker. ELK does not listen for a worker that fails to load, so its
+  // answer would never come and the figure would say "drawing" for ever. Here the failure is the
+  // answer, and the next layout starts a new worker.
+  let elk = null;
+  function layouter() {
+    const url = `${base()}vendor/elk-worker.min.js`;
+    const worker = new Worker(url);
+    const failed = new Promise((_, reject) => {
+      worker.addEventListener('error', () => {
+        worker.terminate();
+        elk = null;
+        reject(new Error(`${url}: not loaded`));
+      }, { once: true });
+    });
+    failed.catch(() => {}); // Also when no layout waits for it.
+    const api = new window.ELK({ workerFactory: () => worker });
+    return (graph) => Promise.race([api.layout(graph), failed]);
+  }
+  function layOut(graph) {
+    elk ??= layouter();
+    return elk(graph);
   }
 
   // Node sizes (a compact set below 640 px of canvas) and the narrowest scale at which a
@@ -401,6 +422,13 @@
           this.error = String(e.message || e);
         }
       },
+      /** The reader asks for a drawing that failed once more. The button goes away with the error,
+       * so the focus moves to the drawing. */
+      async retry() {
+        this.state = 'loading';
+        this.$refs.canvas.focus({ preventScroll: true });
+        await (this.cy ? this.draw() : this.mount());
+      },
       /** Draw another projection: the plan in the editor after an edit. The path an earlier
        * simulation took belongs to the earlier plan, so it goes. */
       async show(g) {
@@ -438,11 +466,11 @@
         const width = (this.$refs.canvas.clientWidth || 320) - this.inset();
         let size = width < 640 ? SIZES.compact : SIZES.wide;
         let dir = 'RIGHT';
-        let laid = await elk.layout(elkGraph(this.graph, dir, size, width));
+        let laid = await layOut(elkGraph(this.graph, dir, size, width));
         if (width / laid.width < READABLE) {
           const column = max && size === SIZES.wide && this.graph.nodes.every((n) => n.outcomes.length < 2);
           if (column) size = COLUMN;
-          const down = await elk.layout(elkGraph(this.graph, 'DOWN', size, width));
+          const down = await layOut(elkGraph(this.graph, 'DOWN', size, width));
           if (width / down.width > width / laid.width) {
             dir = 'DOWN';
             laid = down;

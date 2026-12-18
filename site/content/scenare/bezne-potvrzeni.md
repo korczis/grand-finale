@@ -3,7 +3,7 @@
 description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
 template = "gf/use_case.html"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
-weight = 12
+weight = 13
 
 [extra]
 actors = ["Ty (vymyšlený autor plánu)"]
@@ -706,10 +706,10 @@ reason = "next cycle 2 opens"
 released = []
 scenario = "timely-confirmation"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Kontakt potvrzen, cyklus se uzavřel"
 timeline = "gen/timeline-timely-confirmation.svg"
 trace_digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
-worded = "awaiting"
+worded = "confirmed"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

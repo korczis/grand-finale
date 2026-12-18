@@ -3,7 +3,7 @@
 description = "The check-in after a walk home is missing. Two people chosen in advance get a simulated notice that contact is lost; no document moves."
 template = "gf/use_case.html"
 title = "An evening walk home: one notice and nothing more"
-weight = 15
+weight = 16
 
 [extra]
 actors = ["Mai (a made-up character)", "Nodes A, B, C (simulated)", "Her sister and her flatmate (made up)"]
@@ -401,7 +401,7 @@ plan_digest = "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd
 reason = "the simulated effect was produced; the plan ends"
 scenario = "evening-walk-missed"
 state = "effected"
-state_label = "The simulated effect ran; the plan has ended"
+state_label = "The simulated notice ran; the plan has ended"
 timeline = "gen/timeline-evening-walk-missed.svg"
 trace_digest = "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
 worded = "notified"

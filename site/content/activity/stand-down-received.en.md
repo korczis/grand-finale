@@ -79,7 +79,7 @@ offset = "+8d"
 [extra.cases.story]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
@@ -138,7 +138,7 @@ offset = "+10d12h"
 [extra.cases.story]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
@@ -202,7 +202,7 @@ offset = "+24d12h"
 [extra.cases.story]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.cases.use_case]

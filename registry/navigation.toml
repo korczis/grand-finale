@@ -440,6 +440,12 @@ cs = "Simulované upozornění dvěma předem vybraným lidem, že kontakt chyb�
 en = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
 
 [[moment]]
+scenario = "ride-without-a-return"
+rule = "effect.simulated_safety_notice"
+cs = "Jezdec se po návratu neozval a simulované upozornění dostanou dva blízcí lidé. Příčinu plán nehádá."
+en = "The rider did not answer after the ride, and two people close to him get the simulated notice. The plan does not guess the cause."
+
+[[moment]]
 scenario = "archive-handover"
 rule = "effect.simulated_release"
 cs = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."

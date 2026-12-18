@@ -1,0 +1,197 @@
+{
+  "edges": [
+    {
+      "from": "schedule",
+      "id": "schedule:due",
+      "outcome": "due",
+      "outcome_name": "je čas",
+      "to": "challenge",
+      "to_label": "Výzva k ozvání"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:issued",
+      "outcome": "issued",
+      "outcome_name": "odesláno",
+      "to": "window",
+      "to_label": "Čas na odpověď"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    },
+    {
+      "from": "window",
+      "id": "window:confirmed",
+      "outcome": "confirmed",
+      "outcome_name": "ozveš se",
+      "to": "confirmed",
+      "to_label": "Konec cyklu"
+    },
+    {
+      "from": "window",
+      "id": "window:elapsed",
+      "outcome": "elapsed",
+      "outcome_name": "mlčíš",
+      "to": "notice-contact",
+      "to_label": "Předem schválený účinek"
+    },
+    {
+      "from": "window",
+      "id": "window:sos",
+      "outcome": "sos",
+      "outcome_name": "SOS",
+      "to": "notice-sos",
+      "to_label": "Předem schválený účinek"
+    },
+    {
+      "from": "window",
+      "id": "window:unknown",
+      "outcome": "unknown",
+      "outcome_name": "nevíme",
+      "to": "review",
+      "to_label": "Pauza"
+    }
+  ],
+  "kinds": [
+    "schedule",
+    "challenge",
+    "window",
+    "branch",
+    "attestation",
+    "quorum",
+    "action",
+    "pause",
+    "complete"
+  ],
+  "nodes": [
+    {
+      "id": "schedule",
+      "kind": "schedule",
+      "kind_name": "Plán kontrol",
+      "kind_text": "Otevře každý cyklus podle deklarovaného opakování.",
+      "label": "Every Saturday at 10:00",
+      "outcome_names": [
+        "je čas"
+      ],
+      "outcomes": [
+        "due"
+      ],
+      "source": "fixtures/plans/motorcycle-ride.plan.json#/nodes/0",
+      "status": "implemented",
+      "sub": "jednou za 7 dní",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Are you back?",
+      "outcome_names": [
+        "odesláno",
+        "nevíme"
+      ],
+      "outcomes": [
+        "issued",
+        "unknown"
+      ],
+      "source": "fixtures/plans/motorcycle-ride.plan.json#/nodes/1",
+      "status": "implemented",
+      "sub": "na 1 kanál",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "The session's 3 hours",
+      "outcome_names": [
+        "ozveš se",
+        "mlčíš",
+        "nevíme",
+        "SOS"
+      ],
+      "outcomes": [
+        "confirmed",
+        "elapsed",
+        "unknown",
+        "sos"
+      ],
+      "source": "fixtures/plans/motorcycle-ride.plan.json#/nodes/2",
+      "status": "implemented",
+      "sub": "3 hodiny na odpověď",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-sos",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Tell the contacts about the SOS",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/motorcycle-ride.plan.json#/nodes/3",
+      "status": "simulated",
+      "sub": "lhůta 0 dní, 2 příjemci",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact",
+      "kind": "action",
+      "kind_name": "Předem schválený účinek",
+      "kind_text": "Předem schválený simulovaný účinek; proběhne až po shodě serverů a ochranné lhůtě.",
+      "label": "Tell the contacts that contact is lost",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/motorcycle-ride.plan.json#/nodes/4",
+      "status": "simulated",
+      "sub": "lhůta 0 dní, 2 příjemci",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pauza",
+      "kind_text": "Bezpečně zastaví plán do nové autorizované revize.",
+      "label": "Unknown: wait for a person",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/motorcycle-ride.plan.json#/nodes/5",
+      "status": "implemented",
+      "sub": "bezpečně čeká",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "Konec cyklu",
+      "kind_text": "Uzavře cyklus: potvrzený vynuluje počítadlo, zmeškaný ho zvýší.",
+      "label": "Back, confirmed",
+      "outcome_names": [],
+      "outcomes": [],
+      "source": "fixtures/plans/motorcycle-ride.plan.json#/nodes/6",
+      "status": "implemented",
+      "sub": "potvrzeno, cyklus končí",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "motorcycle-ride",
+  "plan_digest": "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41",
+  "revision": 1,
+  "schema": "grand-finale.graph/v1",
+  "source": "fixtures/plans/motorcycle-ride.plan.json",
+  "title": "Synthetic motorcycle ride: lost contact or an SOS raises only a safety notice"
+}

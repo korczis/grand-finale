@@ -1,0 +1,30 @@
+id: I0206
+title: "A rider's story, template and page run on the same registry, editor and engine"
+slug: a-rider-has-a-story
+milestone: M016
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The motorcycle ride has a scenario, a story in four lengths, an audience page and a template that opens in the editor, all from the registries the first person's story uses."
+why: "The owner's brief 'Grand Finale: sjednot produkt a dodej overeny pruchod' (2026-12-18, section 4) asks for a second scenario, a time-limited motorcycle ride, added through the same registry, editor and runtime. The plan and its session fixtures exist since I0115 and I0141, but only safety sessions ran the plan, so it had no page, no template and no story."
+scope:
+  - "registry/"
+  - "fixtures/scenarios/"
+  - "xtask/src/"
+  - "crates/gf-engine/tests/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: [I0115, I0119, I0201]
+acceptance_criteria:
+  - "From the home page a reader reaches the rider's page, his story and the editor with his plan, in Czech and English"
+  - "The story's run, its exceptions and the command line end the same way, and every notice is called simulated"
+  - "The page says that an open browser page watches over nobody and that no rescue service is called"
+  - "No existing plan or trace digest changes"
+validation:
+  - "cargo test --workspace"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

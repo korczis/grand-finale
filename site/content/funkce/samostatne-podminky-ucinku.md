@@ -45,7 +45,7 @@ graph = "gen/plan-release.svg"
 graph_alt = "Jak to funguje: Samostatné podmínky každého účinku"
 graph_focus = "quiet"
 graph_src = "gen/graph/feature-separate-effect-conditions.cs.json"
-graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-partition-recovery.cs.json"]
+graphs = ["gen/graph/run-ride-without-a-return.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
 id = "separate-effect-conditions"
 kind = "feature"
 lang = "cs"
@@ -54,7 +54,7 @@ og_alt = "Samostatné podmínky každého účinku – Karta Grand Finale s ilus
 og_image = "social/cs/feature-separate-effect-conditions.png"
 path = "funkce/samostatne-podminky-ucinku/"
 questions = []
-readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
+readers = ["motorcycle-riders", "digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Samostatné podmínky každého účinku · Grand Finale"
@@ -71,6 +71,13 @@ description = "Nauč se odlišit soukromé předání od zveřejnění a proč j
 id = "recipient-and-control"
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.audiences]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
@@ -99,6 +106,65 @@ id = "solo-travellers"
 image = "gen/audience-ridge.svg"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.cases]]
+end = "effected"
+end_label = "Vybraní lidé dostanou upozornění (simulace)"
+graph = "gen/graph/run-ride-without-a-return.cs.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.cs.json"
+start = 7
+title = "Po jízdě na motorce se neozval"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "Upozornění odešlo (jen v simulaci)"
+intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
+kind = "intent"
+kind_label = "záměr účinku"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Účinek"
+offset = "+3h12m"
+said = "Simulovaný účinek (nic se neodešle)"
+then = "Simulovaný účinek proběhl, plán skončil"
+waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[[extra.cases.hits]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+3h12m"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "Bezpečnostní upozornění (simulovaně)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "simulace/po-jizde-se-neozval/"
+state = "effected"
+state_label = "Upozorněno"
+title = "Po jízdě na motorce se neozval"
+
+[extra.cases.use_case]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.cases]]
 end = "effected"
@@ -212,7 +278,7 @@ offset = "+10d1h"
 [extra.cases.story]
 path = "simulace/predani-duverneho-balicku/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]
@@ -221,84 +287,6 @@ id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-
-[[extra.cases]]
-end = "effected"
-end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/run-partition-recovery.cs.json"
-id = "partition-recovery"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
-src = "gen/cases/partition-recovery.cs.json"
-start = 14
-title = "Síť se rozdělí a zase spojí"
-
-[extra.cases.decided]
-at = "2027-01-16T10:00:00Z"
-cycle = 0
-detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "release.4:release.5"
-engine_rule = "effect.simulated_release"
-gate = "released"
-gate_label = "Předání proběhlo (jen v simulaci)"
-intervene = "Nikdo: účinek proběhl a historie se nepřepisuje"
-kind = "intent"
-kind_label = "záměr účinku"
-label = "Simulovaný účinek (nic se neodešle)"
-n = 20
-node = "release.5"
-node_kind = "action"
-node_name = "Účinek"
-offset = "+12d1h"
-said = "Simulovaný účinek (nic se neodešle)"
-then = "Simulovaný účinek proběhl, plán skončil"
-waiting = "Simulovaný účinek proběhl, plán skončil"
-
-[extra.cases.decided.rule]
-path = "pravidla/bezpecna-cesta-k-ucinku/"
-title = "Bezpečná cesta k účinku"
-
-[[extra.cases.hits]]
-label = "Server plánu vidí jiný stav (server B)"
-n = 14
-offset = "+10d1h"
-
-[[extra.cases.hits]]
-label = "Kolo bez shody (server B)"
-n = 15
-offset = "+11d"
-
-[[extra.cases.hits]]
-label = "Servery plánu se shodly, běží ochranná lhůta"
-n = 19
-offset = "+11d1h"
-
-[[extra.cases.hits]]
-label = "Simulovaný účinek (nic se neodešle)"
-n = 20
-offset = "+12d1h"
-
-[[extra.cases.released]]
-at = "2027-01-16T10:00:00Z"
-effect_id = "fx-49137fa79de930ac"
-kind = "simulated_release"
-kind_label = "Předání obsahu (simulovaně)"
-offset = "+12d1h"
-reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
-recipient_labels = ["redaktor", "právník"]
-recipients = ["rcpt.editor", "rcpt.lawyer"]
-
-[extra.cases.story]
-path = "simulace/obnova-po-ztrate-spojeni/"
-state = "effected"
-state_label = "Předáno"
-title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
-
-[extra.cases.use_case]
-description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto nerozhodne a dá jim ještě jedno kolo."
-id = "recovery-after-outage"
-path = "scenare/obnova-po-ztrate-spojeni/"
-sim = "simulace/obnova-po-ztrate-spojeni/"
-title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -346,12 +334,12 @@ path = "zpetna-vazba/simulovany-ucinek/"
 title = "Simulovaný účinek: co by se stalo, ale nestalo"
 
 [[extra.presence]]
-count = 7
+count = 4
 href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 5
+count = 6
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -366,7 +354,7 @@ href = "funkce/samostatne-podminky-ucinku/#tests"
 surface = "tests"
 
 [[extra.presence]]
-count = 4
+count = 5
 href = "funkce/samostatne-podminky-ucinku/#audiences"
 surface = "audiences"
 
@@ -421,6 +409,13 @@ path = "fixtures/scenarios/partition-recovery.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
@@ -467,6 +462,20 @@ path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 step = "simulace/predani-duverneho-balicku/?step=15#s15"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "ride-without-a-return"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 7
+offset = "+3h12m"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+step = "simulace/po-jizde-se-neozval/?step=7#s7"
+title = "Po jízdě na motorce se neozval"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 
 [[extra.walks]]

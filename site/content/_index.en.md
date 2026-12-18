@@ -58,7 +58,7 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 image_alt = "Illustration: mountains, a phone with no signal and someone close who gets in touch after a while."
 path = "en/for/away-for-a-while/"
-portrait = "gen/persona-away.svg"
+portrait = "img/persona-away-for-a-while.webp"
 situation = "Klára, a made-up character, is crossing the mountains alone for a month. There is signal in the valleys but not on the ridges. She set up something simple: a challenge goes out every 14 days and she has 7 days to answer. Missing it should raise no alarm. Someone she trusts should just get in touch: her sister Lenka, her friend Ondra or her neighbour Hana."
 title = "Away for a while: someone you trust gets in touch"
 
@@ -67,6 +67,22 @@ label = "Story"
 path = "en/use-cases/a-trusted-person-gets-in-touch/?view=story"
 title = "Someone you trust gets in touch"
 view = "story"
+
+[[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+image_alt = "Illustration: a motorcycle on the road, the agreed time and two people close to the rider who learn that he did not check in."
+path = "en/for/motorcycle-riders/"
+portrait = "img/persona-motorcycle-riders.webp"
+situation = "Jonas, a made-up character, sets out alone on his motorcycle on Saturday morning. The challenge goes out at 10:00 and he has 3 hours to answer. Once he is back he copies the code from the message, and that is the end of it. If he is silent, that should not mean an accident at once. His battery may be empty, or he may have stayed to talk. But his partner and a friend should learn that it is time to call him."
+title = "Riding alone: people you chose learn you did not check in"
+
+[extra.audiences.opens]
+label = "Timeline"
+path = "en/use-cases/no-answer-after-a-ride/?view=timeline"
+title = "No answer after a motorcycle ride"
+view = "timeline"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."

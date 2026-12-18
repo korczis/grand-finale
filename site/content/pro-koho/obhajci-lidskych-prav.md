@@ -3,7 +3,7 @@
 description = "Někdo opakovaně odpovídá místo právničky. Podle čeho plán pozná podvrh, co o něm zapíše a proč se potom zastaví."
 template = "gf/audience.html"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
-weight = 12
+weight = 13
 
 [extra]
 alt = "en/for/human-rights-defenders/"

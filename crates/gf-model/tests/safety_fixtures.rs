@@ -4,6 +4,7 @@
 use gf_model::safety::alert::{check_alert, AlertEvent, Certainty};
 use gf_model::safety::evaluate::SafetyTrace;
 use gf_model::safety::lifecycle::Phase;
+use gf_model::safety::moments::{moments, raised_by};
 use gf_model::safety::scenario::{amended, run_scenario, signed_fixture, SafetyScenario};
 use gf_model::safety::session::SafetySession;
 use std::path::{Path, PathBuf};
@@ -98,6 +99,39 @@ fn the_walk_home_has_the_ten_cases() {
     );
 }
 
+/// I0181: every alert and every phase change of every recorded trace is in exactly one moment, in
+/// order, and the last moment is in the phase the trace ended in.
+#[test]
+fn the_moments_leave_out_only_routine() {
+    for p in files(&dir(), ".session.json") {
+        let name = p.file_name().unwrap().to_str().unwrap();
+        let name = name.strip_suffix(".session.json").unwrap();
+        for sc in scenarios(name) {
+            let at = format!("{name}/{}", sc.id);
+            let t = recorded(name, &sc.id);
+            let m = moments(&t);
+            let told: Vec<_> = m.iter().flat_map(|m| &m.told).collect();
+            assert_eq!(told.len(), t.alerts.len(), "{at}");
+            for (told, alert) in told.iter().zip(&t.alerts) {
+                assert_eq!(told.recipient, alert.recipient, "{at}");
+                assert_eq!(told.event, alert.event, "{at}");
+                assert_eq!(told.position.is_some(), alert.location.is_some(), "{at}");
+            }
+            for x in &t.transitions {
+                let same =
+                    |m: &&gf_model::safety::moments::Moment| m.at == x.at && m.rule == x.rule;
+                assert_eq!(m.iter().filter(same).count(), 1, "{at}: {}", x.rule);
+            }
+            assert!(m.windows(2).all(|w| w[0].at <= w[1].at), "{at}");
+            assert_eq!(m.last().unwrap().phase, t.phase, "{at}");
+            let heard = m.iter().filter(|m| m.rule == "heartbeat.accepted").count();
+            assert_eq!(heard, 0, "{at}");
+        }
+    }
+    let rules: std::collections::BTreeSet<_> = AlertEvent::ALL.map(raised_by).into();
+    assert_eq!(rules.len(), AlertEvent::ALL.len());
+}
+
 /// The moment each phase began, `HH:MM`.
 fn timeline(t: &SafetyTrace) -> Vec<(String, Phase)> {
     t.transitions
@@ -158,7 +192,7 @@ fn an_uncertain_state_is_never_shown_as_arrival_or_danger() {
 }
 
 #[test]
-fn the_motorcycle_ride_has_the_seven_outcomes() {
+fn the_motorcycle_ride_has_its_nine_outcomes() {
     let all = scenarios("motorcycle-ride");
     let ids: Vec<&str> = all.iter().map(|s| s.id.as_str()).collect();
     assert_eq!(
@@ -167,8 +201,10 @@ fn the_motorcycle_ride_has_the_seven_outcomes() {
             "false-positive-cancellation",
             "late-return",
             "lost-connectivity",
+            "missed-check-in",
             "no-observer-available",
             "normal-completion",
+            "position-unavailable",
             "possible-incident",
             "route-deviation",
         ]

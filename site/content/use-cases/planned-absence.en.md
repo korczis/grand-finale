@@ -3,7 +3,7 @@
 description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
 template = "gf/use_case.html"
 title = "A planned absence: a stand-down ahead is not enough"
-weight = 14
+weight = 15
 
 [extra]
 actors = ["Klára (a made-up character)", "Her friends Ana and Ben", "Nodes A, B, C (simulated)"]
@@ -831,10 +831,10 @@ reason = "next cycle 2 opens"
 released = []
 scenario = "early-stand-down"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Stopped in time; the cycle has closed"
 timeline = "gen/timeline-early-stand-down.svg"
 trace_digest = "sha256:8376250d3b8576273c605cf79e58bdf95894168c3ac06787540b6477520d25df"
-worded = "awaiting"
+worded = "cancelled"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

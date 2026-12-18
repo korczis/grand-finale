@@ -36,7 +36,7 @@ limits = "Real e-mail, SMS and Git channels are inert."
 og_alt = "Regular check-ins – A Grand Finale card illustrating the made-up people the page is for: Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a…"
 og_image = "social/en/feature-regular-challenges.png"
 path = "en/features/regular-check-ins/"
-readers = ["away-for-a-while", "journalists", "living-alone", "researchers", "solo-travellers", "walking-home"]
+readers = ["away-for-a-while", "motorcycle-riders", "journalists", "living-alone", "researchers", "solo-travellers", "walking-home"]
 status = "simulated"
 status_label = "simulated"
 title_tag = "Regular check-ins · Grand Finale"
@@ -54,6 +54,13 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -208,7 +215,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -267,7 +274,7 @@ offset = "+1d"
 [extra.cases.story]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.cases.use_case]
@@ -344,7 +351,7 @@ href = "en/features/regular-check-ins/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 7
+count = 8
 href = "en/features/regular-check-ins/#use-cases"
 surface = "situations"
 
@@ -359,7 +366,7 @@ href = "en/features/regular-check-ins/#tests"
 surface = "tests"
 
 [[extra.presence]]
-count = 6
+count = 7
 href = "en/features/regular-check-ins/#audiences"
 surface = "audiences"
 
@@ -423,6 +430,13 @@ id = "trusted-person-reaches"
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 sim = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.use_cases]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
@@ -493,6 +507,20 @@ sim = "en/simulate/a-trusted-person-gets-in-touch/"
 step = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
 title = "Someone you trust gets in touch"
 watch = "Your sister gets through to you and confirms it under her own identity. The cycle ends and the plan hands nothing over."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "ride-without-a-return"
+label = "Simulated effect (nothing is sent)"
+n = 8
+offset = "+3h12m"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+step = "en/simulate/no-answer-after-a-ride/?step=8#s8"
+title = "No answer after a motorcycle ride"
+watch = "The rider did not answer after the ride, and two people close to him get the simulated notice. The plan does not guess the cause."
 
 [[extra.walks]]
 coverage = "explains"

@@ -3,7 +3,7 @@
 description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
 template = "gf/use_case.html"
 title = "Handing a project to a named successor"
-weight = 13
+weight = 14
 
 [extra]
 actors = ["Marek, the sole maintainer (a made-up character)", "Trusted contacts: Eva (co-maintainer), Filip (contributor), Gita (friend)", "Three independent servers (simulated)", "Recipient: the named successor"]

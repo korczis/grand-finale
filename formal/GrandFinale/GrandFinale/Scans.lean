@@ -137,9 +137,8 @@ theorem runRounds_agreed {cfg : Cfg} {k : Nat} {node : Ident} {coord : Coordinat
       obtain ⟨rfl, rfl⟩ := h
       exact ⟨Nat.le_refl _, by omega, ha⟩
     · simp at h
-    · obtain ⟨h1, h2, h3⟩ := ih (r0 + 1) at_ r h
-      exact ⟨by omega, by omega, h3⟩
-    · split at h
+    all_goals
+      split at h
       · simp at h
       · obtain ⟨h1, h2, h3⟩ := ih (r0 + 1) at_ r h
         exact ⟨by omega, by omega, h3⟩

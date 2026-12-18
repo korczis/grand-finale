@@ -3,7 +3,7 @@
 description = "The same silence, a more cautious rule: 17 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: The same silence, a more cautious rule"
-weight = 11
+weight = 12
 
 [extra]
 alt = "simulace/opatrna-politika/"
@@ -448,7 +448,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 [extra.next]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.player]

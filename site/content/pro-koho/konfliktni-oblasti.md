@@ -3,7 +3,7 @@
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 template = "gf/audience.html"
 title = "Když vypadne infrastruktura a pak se obnoví"
-weight = 6
+weight = 7
 
 [extra]
 alt = "en/for/conflict-zones/"
@@ -347,11 +347,11 @@ path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.related_audiences]]
-description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Nezávislé servery, které si provozuješ sám"
-id = "maintainers-founders"
-image = "gen/audience-successor.svg"
-path = "pro-koho/spravci-a-zakladatele/"
-title = "Projekt, který nezůstane bez správce"
+description = "Sdílí: Neznámý stav není mlčení · Shoda serverů na stejném stavu"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

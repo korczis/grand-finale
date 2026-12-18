@@ -1,0 +1,176 @@
+{
+  "edges": [
+    {
+      "from": "challenge",
+      "from_label": "A motorcycle ride: Challenge issued (simulated)",
+      "id": "challenge:window",
+      "outcome": "+3h",
+      "to": "window",
+      "to_label": "Verified silence: channels healthy all window"
+    },
+    {
+      "from": "window",
+      "from_label": "Verified silence: channels healthy all window",
+      "id": "window:notice-contact",
+      "outcome": "+3h",
+      "to": "notice-contact",
+      "to_label": "A node-agreement round opens"
+    },
+    {
+      "from": "step-5",
+      "from_label": "Server A: A node acknowledges the same state",
+      "id": "step-5:notice-contact.2",
+      "outcome": "+3h5m",
+      "to": "notice-contact.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "step-6",
+      "from_label": "Server B: A node acknowledges the same state",
+      "id": "step-6:notice-contact.2",
+      "outcome": "+3h12m",
+      "to": "notice-contact.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "notice-contact",
+      "from_label": "A node-agreement round opens",
+      "id": "notice-contact:notice-contact.2",
+      "outcome": "+3h12m",
+      "to": "notice-contact.2",
+      "to_label": "The plan's nodes agree; the hold runs"
+    },
+    {
+      "from": "notice-contact.2",
+      "from_label": "The plan's nodes agree; the hold runs",
+      "id": "notice-contact.2:notice-contact.3",
+      "outcome": "+3h12m",
+      "to": "notice-contact.3",
+      "to_label": "A safety notice (simulated): partner, friend"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A motorcycle ride: Challenge issued (simulated)",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A motorcycle ride: Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Verified silence: channels healthy all window",
+      "outcomes": [
+        "+3h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Verified silence: channels healthy all window",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact",
+      "kind": "component",
+      "kind_name": "Servers are asked",
+      "kind_text": "The plan's servers confirm whether they see the same state. Without their agreement nothing happens.",
+      "label": "A node-agreement round opens",
+      "outcomes": [
+        "+3h12m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A node-agreement round opens",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-contact",
+      "id": "step-5",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server A: A node acknowledges the same state",
+      "outcomes": [
+        "+3h5m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server A: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-contact",
+      "id": "step-6",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Server B: A node acknowledges the same state",
+      "outcomes": [
+        "+3h12m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Server B: A node acknowledges the same state",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact.2",
+      "kind": "branch",
+      "kind_name": "Check",
+      "kind_text": "A question the plan answers before it goes on.",
+      "label": "The plan's nodes agree; the hold runs",
+      "outcomes": [
+        "+3h12m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan's nodes agree; the hold runs",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact.3",
+      "kind": "effect",
+      "kind_name": "Effect",
+      "kind_text": "What the plan would cause. Only simulated in this release.",
+      "label": "A safety notice (simulated): partner, friend",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulated",
+      "sub": "A safety notice (simulated): partner, friend",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-ride-without-a-return",
+  "schema": "grand-finale.graph/v1"
+}
