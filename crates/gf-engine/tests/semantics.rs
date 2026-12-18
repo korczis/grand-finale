@@ -530,7 +530,8 @@ fn a_miss_that_was_an_outage_never_counts_towards_a_release() {
         }
         let said = t.events.iter().filter(|e| e.rule == LATE_OUTAGE);
         let said: Vec<&str> = said.map(|e| e.at.as_str()).collect();
-        assert_eq!(said, [format_instant(first(&p) + h * HOUR); 2], "+{h} h");
+        let received = format_instant(first(&p) + h * HOUR);
+        assert_eq!(said, [received.as_str(); 2], "+{h} h");
         // The principal is asked once more: the plan stops when that window ends, or at the report.
         let stop = t.events.iter().find(|e| e.rule == WITHDRAWN).unwrap();
         assert_eq!(stop.at, format_instant(first(&p) + h.max(asked) * HOUR));
