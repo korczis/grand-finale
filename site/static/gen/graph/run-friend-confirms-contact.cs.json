@@ -26,7 +26,7 @@
     },
     {
       "from": "step-7",
-      "from_label": "Ana: Přítel potvrzuje: zastihl/a (Ana)",
+      "from_label": "Ana: Přítel potvrzuje: zastihl/a",
       "id": "step-7:friends.2",
       "outcome": "+8d",
       "to": "friends.2",
@@ -125,7 +125,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Ana: Přítel potvrzuje: zastihl/a (Ana)",
+      "label": "Ana: Přítel potvrzuje: zastihl/a",
       "outcomes": [
         "+8d"
       ],
@@ -133,7 +133,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Ana: Přítel potvrzuje: zastihl/a (Ana)",
+      "sub": "Ana: Přítel potvrzuje: zastihl/a",
       "terminal": false,
       "unwired": []
     },

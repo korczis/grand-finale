@@ -26,7 +26,7 @@
     },
     {
       "from": "step-7",
-      "from_label": "Ana: A friend attests: no contact (Ana)",
+      "from_label": "Ana: A friend attests: no contact",
       "id": "step-7:friends.2",
       "outcome": "+8d",
       "to": "friends.2",
@@ -34,7 +34,7 @@
     },
     {
       "from": "step-8",
-      "from_label": "Ben: A friend attests: no contact (Ben)",
+      "from_label": "Ben: A friend attests: no contact",
       "id": "step-8:friends.2",
       "outcome": "+8d6h",
       "to": "friends.2",
@@ -66,7 +66,7 @@
     },
     {
       "from": "step-13",
-      "from_label": "Server A: A node acknowledges the same state (server A)",
+      "from_label": "Server A: A node acknowledges the same state",
       "id": "step-13:release.2",
       "outcome": "+10d1h",
       "to": "release.2",
@@ -74,7 +74,7 @@
     },
     {
       "from": "step-14",
-      "from_label": "Server B: A node acknowledges the same state (server B)",
+      "from_label": "Server B: A node acknowledges the same state",
       "id": "step-14:release.2",
       "outcome": "+10d1h",
       "to": "release.2",
@@ -189,7 +189,7 @@
       "kind": "complete",
       "kind_name": "Accepted",
       "kind_text": "Evidence that passed its checks when it came.",
-      "label": "Ana: A friend attests: no contact (Ana)",
+      "label": "Ana: A friend attests: no contact",
       "outcomes": [
         "+8d"
       ],
@@ -197,7 +197,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "Ana: A friend attests: no contact (Ana)",
+      "sub": "Ana: A friend attests: no contact",
       "terminal": false,
       "unwired": []
     },
@@ -207,7 +207,7 @@
       "kind": "complete",
       "kind_name": "Accepted",
       "kind_text": "Evidence that passed its checks when it came.",
-      "label": "Ben: A friend attests: no contact (Ben)",
+      "label": "Ben: A friend attests: no contact",
       "outcomes": [
         "+8d6h"
       ],
@@ -215,7 +215,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "Ben: A friend attests: no contact (Ben)",
+      "sub": "Ben: A friend attests: no contact",
       "terminal": false,
       "unwired": []
     },
@@ -276,7 +276,7 @@
       "kind": "complete",
       "kind_name": "Accepted",
       "kind_text": "Evidence that passed its checks when it came.",
-      "label": "Server A: A node acknowledges the same state (server A)",
+      "label": "Server A: A node acknowledges the same state",
       "outcomes": [
         "+10d1h"
       ],
@@ -284,7 +284,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "Server A: A node acknowledges the same state (server A)",
+      "sub": "Server A: A node acknowledges the same state",
       "terminal": false,
       "unwired": []
     },
@@ -294,7 +294,7 @@
       "kind": "complete",
       "kind_name": "Accepted",
       "kind_text": "Evidence that passed its checks when it came.",
-      "label": "Server B: A node acknowledges the same state (server B)",
+      "label": "Server B: A node acknowledges the same state",
       "outcomes": [
         "+10d1h"
       ],
@@ -302,7 +302,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "Server B: A node acknowledges the same state (server B)",
+      "sub": "Server B: A node acknowledges the same state",
       "terminal": false,
       "unwired": []
     },

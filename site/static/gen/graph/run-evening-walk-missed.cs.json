@@ -18,7 +18,7 @@
     },
     {
       "from": "step-5",
-      "from_label": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "from_label": "Server A: Server plánu potvrzuje stejný stav",
       "id": "step-5:notice-contact.2",
       "outcome": "+1h31m",
       "to": "notice-contact.2",
@@ -26,7 +26,7 @@
     },
     {
       "from": "step-6",
-      "from_label": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "from_label": "Server B: Server plánu potvrzuje stejný stav",
       "id": "step-6:notice-contact.2",
       "outcome": "+1h32m",
       "to": "notice-contact.2",
@@ -108,7 +108,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "label": "Server A: Server plánu potvrzuje stejný stav",
       "outcomes": [
         "+1h31m"
       ],
@@ -116,7 +116,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "sub": "Server A: Server plánu potvrzuje stejný stav",
       "terminal": false,
       "unwired": []
     },
@@ -126,7 +126,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "label": "Server B: Server plánu potvrzuje stejný stav",
       "outcomes": [
         "+1h32m"
       ],
@@ -134,7 +134,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "sub": "Server B: Server plánu potvrzuje stejný stav",
       "terminal": false,
       "unwired": []
     },

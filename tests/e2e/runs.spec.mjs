@@ -50,6 +50,8 @@ test('no two simulations draw the same flowchart', () => {
     const html = siteText(`${url.slice(BASE.length)}index.html`);
     const src = html.slice(html.indexOf('id="player"')).match(/gfGraph\('([^']+)'/)[1];
     const g = json(src);
+    // A card says who spoke once: before the words, not after them again.
+    for (const n of g.nodes) expect(n.sub, src).not.toMatch(/^([^:]+): .*\(\1\)$/i);
     srcs.add(src);
     pictures.add(JSON.stringify([g.nodes.map((n) => [n.kind, n.sub]), g.edges.map((e) => [e.from_label, e.outcome, e.to_label])]));
   }

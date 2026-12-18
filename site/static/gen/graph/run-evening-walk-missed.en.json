@@ -18,7 +18,7 @@
     },
     {
       "from": "step-5",
-      "from_label": "Server A: A node acknowledges the same state (server A)",
+      "from_label": "Server A: A node acknowledges the same state",
       "id": "step-5:notice-contact.2",
       "outcome": "+1h31m",
       "to": "notice-contact.2",
@@ -26,7 +26,7 @@
     },
     {
       "from": "step-6",
-      "from_label": "Server B: A node acknowledges the same state (server B)",
+      "from_label": "Server B: A node acknowledges the same state",
       "id": "step-6:notice-contact.2",
       "outcome": "+1h32m",
       "to": "notice-contact.2",
@@ -108,7 +108,7 @@
       "kind": "complete",
       "kind_name": "Accepted",
       "kind_text": "Evidence that passed its checks when it came.",
-      "label": "Server A: A node acknowledges the same state (server A)",
+      "label": "Server A: A node acknowledges the same state",
       "outcomes": [
         "+1h31m"
       ],
@@ -116,7 +116,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "Server A: A node acknowledges the same state (server A)",
+      "sub": "Server A: A node acknowledges the same state",
       "terminal": false,
       "unwired": []
     },
@@ -126,7 +126,7 @@
       "kind": "complete",
       "kind_name": "Accepted",
       "kind_text": "Evidence that passed its checks when it came.",
-      "label": "Server B: A node acknowledges the same state (server B)",
+      "label": "Server B: A node acknowledges the same state",
       "outcomes": [
         "+1h32m"
       ],
@@ -134,7 +134,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "Server B: A node acknowledges the same state (server B)",
+      "sub": "Server B: A node acknowledges the same state",
       "terminal": false,
       "unwired": []
     },

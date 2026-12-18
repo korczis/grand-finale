@@ -26,7 +26,7 @@
     },
     {
       "from": "step-7",
-      "from_label": "Ana: A friend attests: no contact (Ana)",
+      "from_label": "Ana: A friend attests: no contact",
       "id": "step-7:friends.2",
       "outcome": "+8d",
       "to": "friends.2",
@@ -157,7 +157,7 @@
       "kind": "complete",
       "kind_name": "Accepted",
       "kind_text": "Evidence that passed its checks when it came.",
-      "label": "Ana: A friend attests: no contact (Ana)",
+      "label": "Ana: A friend attests: no contact",
       "outcomes": [
         "+8d"
       ],
@@ -165,7 +165,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implemented in the simulated core",
-      "sub": "Ana: A friend attests: no contact (Ana)",
+      "sub": "Ana: A friend attests: no contact",
       "terminal": false,
       "unwired": []
     },

@@ -58,7 +58,7 @@
     },
     {
       "from": "step-12",
-      "from_label": "Ana: Přítel potvrzuje: nezastihl/a (Ana)",
+      "from_label": "Ana: Přítel potvrzuje: nezastihl/a",
       "id": "step-12:friends.2",
       "outcome": "+22d",
       "to": "friends.2",
@@ -66,7 +66,7 @@
     },
     {
       "from": "step-13",
-      "from_label": "Ben: Přítel potvrzuje: nezastihl/a (Ben)",
+      "from_label": "Ben: Přítel potvrzuje: nezastihl/a",
       "id": "step-13:friends.2",
       "outcome": "+22d6h",
       "to": "friends.2",
@@ -241,7 +241,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Ana: Přítel potvrzuje: nezastihl/a (Ana)",
+      "label": "Ana: Přítel potvrzuje: nezastihl/a",
       "outcomes": [
         "+22d"
       ],
@@ -249,7 +249,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Ana: Přítel potvrzuje: nezastihl/a (Ana)",
+      "sub": "Ana: Přítel potvrzuje: nezastihl/a",
       "terminal": false,
       "unwired": []
     },
@@ -259,7 +259,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Ben: Přítel potvrzuje: nezastihl/a (Ben)",
+      "label": "Ben: Přítel potvrzuje: nezastihl/a",
       "outcomes": [
         "+22d6h"
       ],
@@ -267,7 +267,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Ben: Přítel potvrzuje: nezastihl/a (Ben)",
+      "sub": "Ben: Přítel potvrzuje: nezastihl/a",
       "terminal": false,
       "unwired": []
     },

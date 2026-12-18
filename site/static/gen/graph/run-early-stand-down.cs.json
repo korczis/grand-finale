@@ -58,7 +58,7 @@
     },
     {
       "from": "step-12",
-      "from_label": "Ana: Přítel potvrzuje: nezastihl/a (Ana)",
+      "from_label": "Ana: Přítel potvrzuje: nezastihl/a",
       "id": "step-12:friends.2",
       "outcome": "+22d",
       "to": "friends.2",
@@ -66,7 +66,7 @@
     },
     {
       "from": "step-13",
-      "from_label": "Ben: Přítel potvrzuje: nezastihl/a (Ben)",
+      "from_label": "Ben: Přítel potvrzuje: nezastihl/a",
       "id": "step-13:friends.2",
       "outcome": "+22d6h",
       "to": "friends.2",
@@ -98,7 +98,7 @@
     },
     {
       "from": "step-18",
-      "from_label": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "from_label": "Server A: Server plánu potvrzuje stejný stav",
       "id": "step-18:release.2",
       "outcome": "+24d1h",
       "to": "release.2",
@@ -106,7 +106,7 @@
     },
     {
       "from": "step-19",
-      "from_label": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "from_label": "Server B: Server plánu potvrzuje stejný stav",
       "id": "step-19:release.2",
       "outcome": "+24d1h",
       "to": "release.2",
@@ -282,7 +282,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Ana: Přítel potvrzuje: nezastihl/a (Ana)",
+      "label": "Ana: Přítel potvrzuje: nezastihl/a",
       "outcomes": [
         "+22d"
       ],
@@ -290,7 +290,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Ana: Přítel potvrzuje: nezastihl/a (Ana)",
+      "sub": "Ana: Přítel potvrzuje: nezastihl/a",
       "terminal": false,
       "unwired": []
     },
@@ -300,7 +300,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Ben: Přítel potvrzuje: nezastihl/a (Ben)",
+      "label": "Ben: Přítel potvrzuje: nezastihl/a",
       "outcomes": [
         "+22d6h"
       ],
@@ -308,7 +308,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Ben: Přítel potvrzuje: nezastihl/a (Ben)",
+      "sub": "Ben: Přítel potvrzuje: nezastihl/a",
       "terminal": false,
       "unwired": []
     },
@@ -369,7 +369,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "label": "Server A: Server plánu potvrzuje stejný stav",
       "outcomes": [
         "+24d1h"
       ],
@@ -377,7 +377,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "sub": "Server A: Server plánu potvrzuje stejný stav",
       "terminal": false,
       "unwired": []
     },
@@ -387,7 +387,7 @@
       "kind": "complete",
       "kind_name": "Přijato",
       "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
-      "label": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "label": "Server B: Server plánu potvrzuje stejný stav",
       "outcomes": [
         "+24d1h"
       ],
@@ -395,7 +395,7 @@
       "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
       "status": "implemented",
       "status_label": "implementováno v simulovaném jádře",
-      "sub": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "sub": "Server B: Server plánu potvrzuje stejný stav",
       "terminal": false,
       "unwired": []
     },
