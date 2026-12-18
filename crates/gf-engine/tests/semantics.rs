@@ -212,8 +212,9 @@ fn a_shorter_window_is_still_vouched_for_by_the_simulated_monitors() {
         let mut short = p.clone();
         for n in &mut short.nodes {
             if let NodeSpec::Window { duration, .. } = &mut n.spec {
-                let hours = parse_span(duration).unwrap() / HOUR;
-                *duration = format!("{}h", hours * 5 / 7);
+                // An hour is the shortest window a plan may have.
+                let minutes = parse_span(duration).unwrap() / MINUTE * 5 / 7;
+                *duration = format!("{}m", minutes.max(60));
             }
         }
         let short = authorize(short, &test_signing_key(&p.principal.verifier));
