@@ -38,6 +38,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [journey.spec.mjs](journey.spec.mjs) | The reader's path in each language: home -> audience -> its use case -> a rule it rests on -> the simulation step where that rule decided. |
 | [journeys.spec.mjs](journeys.spec.mjs) | The release journeys of the connector atlas, clicked from the home page as a reader would. |
 | [landing-premium.spec.mjs](landing-premium.spec.mjs) | A user-facing landing must remain a genuine entry point, not just a set of pretty cards. |
+| [llms.spec.mjs](llms.spec.mjs) | llms-full.txt on the built site (issue I0021): it has every page of the sitemap once, under the title the page shows, in the part of its language, and llms.txt leads to it. |
 | [nav.spec.mjs](nav.spec.mjs) | Finding things (issue I0198, registry/navigation.toml, xtask/src/nav.rs): the sidebar's areas and task groups, the finder, the catalogue tree, its filters and comparison, the links from a feature or a connector to the simulation step that shows it, and the way back. |
 | [own-keys.spec.mjs](own-keys.spec.mjs) | One path with keys the browser makes (I0097): every signature is made by WebCrypto and verified by the Rust engine; a forged one is refused; the command line reaches the same trace from the downloaded files; and nothing leaves the page. |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
