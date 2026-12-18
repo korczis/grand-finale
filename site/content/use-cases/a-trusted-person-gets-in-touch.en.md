@@ -208,6 +208,7 @@ state = "awaiting"
 state_label = "Waiting for the next cycle or evidence"
 timeline = "gen/timeline-trusted-person-reaches.svg"
 trace_digest = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-06-07T09:00:00Z"
@@ -354,4 +355,14 @@ name = "Klára"
 paragraph = "The challenge went out by e-mail and SMS and Klára did not answer within 7 days. The ways to reach her worked, so this was not an outage. The plan asked her sister Lenka, her friend Ondra and her neighbour Hana to get in touch, and gave them 3 days. Lenka called the next day, got through and signed that she had reached her. The cycle closed at once. Nobody received anything, and the next challenge goes out on schedule. All of this was only simulated."
 perex = "Klára is in the mountains and did not answer the challenge in time. The plan draws no conclusion, it only asks three people close to her to get in touch. Her sister Lenka gets through and closes the cycle with one signature."
 sentence = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 +++

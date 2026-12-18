@@ -893,7 +893,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.related]]
 description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
@@ -918,6 +918,21 @@ ref = "coordination.simulated"
 [[extra.simulated_by]]
 kind = "evidence type"
 ref = "evidence.ack"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.text]
 configure = ["Pick coordinators with different people, different providers and, if possible, in different countries.", "Register their keys.", "Set how many of them must agree.", "Try in the simulation what happens when they do not agree."]

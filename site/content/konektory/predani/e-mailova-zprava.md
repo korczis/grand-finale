@@ -130,7 +130,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
@@ -312,13 +312,33 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.simulated_by]]
 kind = "typ účinku"
 ref = "effect.simulated_notify"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [extra.text]
 configure = ["Napiš zprávu pro každého příjemce zvlášť a ulož ji do plánu.", "Ověř adresy: pošli příjemcům předem zkušební zprávu a řekni jim, od koho a proč by jednou mohla přijít další.", "Rozhodni, jestli zpráva nese celý text, nebo jen oznámí, že něco čeká, a odkáže na bezpečné převzetí jinde.", "Projdi si v simulaci celou cestu včetně odvolání během ochranné lhůty."]

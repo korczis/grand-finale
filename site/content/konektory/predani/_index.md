@@ -233,6 +233,12 @@ value = "recovery-after-outage"
 
 [[extra.facets.values]]
 count = 1
+label = "Večerní cesta domů: jedno upozornění a nic víc"
+path = "scenare/vecerni-cesta-domu/"
+value = "evening-walk"
+
+[[extra.facets.values]]
+count = 1
 label = "Podvržená a znovu použitá odpověď"
 path = "scenare/podvrzene-odpovedi/"
 value = "forged-replies"
@@ -837,8 +843,8 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Výpadek kontaktu: neznámý stav místo eskalace", "Stejné mlčení, opatrnější pravidlo"]
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Výpadek kontaktu: neznámý stav místo eskalace", "Stejné mlčení, opatrnější pravidlo", "Večerní cesta domů: jedno upozornění a nic víc"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Dřív než se cokoli předá, plán napíše člověku, kterého jsi určil jako nouzový kontakt: neozýváš se, zkus ho zastihnout. Je to prosba o pomoc, ne oznámení, že se ti něco stalo. Mlčení neznamená nedosažitelnost a nedosažitelnost neznamená neštěstí."
@@ -1206,4 +1212,24 @@ what = "Hesla bez nouzového přístupu, kódy pro obnovu, klíče a návod k ni
 [extra.other_family]
 path = "konektory/detekce/"
 title = "Konektory detekce"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++

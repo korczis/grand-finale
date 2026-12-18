@@ -74,7 +74,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -106,7 +106,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
@@ -328,7 +328,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Nouzová eskalace"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -534,6 +534,13 @@ text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní z
 title = "Eskalace a ochranná lhůta"
 
 [[extra.related_audiences]]
+description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Eskalace a ochranná lhůta"
+id = "solo-travellers"
+image = "gen/audience-ridge.svg"
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.related_audiences]]
 description = "Sdílí: Ochranná lhůta a odvolání · Předání šifrovaného balíku · Samostatné podmínky každého účinku"
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
@@ -541,18 +548,11 @@ path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.related_audiences]]
-description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku"
-id = "maintainers-founders"
-image = "gen/audience-successor.svg"
-path = "pro-koho/spravci-a-zakladatele/"
-title = "Projekt, který nezůstane bez správce"
-
-[[extra.related_audiences]]
-description = "Sdílí: Eskalace a ochranná lhůta"
-id = "away-for-a-while"
-image = "gen/audience-away.svg"
-path = "pro-koho/na-cas-mimo-kontakt/"
-title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Eskalace a ochranná lhůta"
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -680,6 +680,16 @@ name = "Jana"
 paragraph = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
 perex = "Jana roky třídí rodinný archiv a ví, kdo ho má jednou dostat. Nechce ale, aby se něco pohnulo jen proto, že je chvíli ticho. Plán se nejdřív zeptá jí, pak přátel a do konce ochranné lhůty má poslední slovo ona."
 sentence = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.templates]]
 editor = "simulace/?template=family-archive-handover#editor"

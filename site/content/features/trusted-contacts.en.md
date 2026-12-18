@@ -39,6 +39,7 @@ graph = "gen/plan-friends.svg"
 graph_alt = "Graph of the reference plan: Trusted contacts"
 graph_focus = "friends"
 graph_src = "gen/graph/journalist.en.json"
+graphs = ["gen/graph/away-for-a-while.en.json", "gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "trusted-contacts"
 kind = "feature"
 lang = "en"
@@ -76,6 +77,192 @@ id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
+
+[[extra.audiences]]
+description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.audiences]]
+description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
+id = "family-business"
+image = "gen/audience-workshop.svg"
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/away-for-a-while.en.json"
+id = "trusted-person-reaches"
+nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
+released = []
+src = "gen/cases/trusted-person-reaches.en.json"
+start = 6
+title = "A trusted person gets in touch"
+
+[extra.cases.decided]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "friend.lenka attests deliberate contact with the principal"
+edge = "window:elapsed"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: contact"
+n = 5
+node = "friends"
+node_kind = "attestation"
+node_name = "Friends are asked"
+offset = "+8d"
+then = "A friend confirmed contact; the cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[[extra.cases.hits]]
+label = "A friend confirmed contact; the cycle closes"
+n = 6
+offset = "+8d"
+
+[extra.cases.story]
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+state = "awaiting"
+state_label = "Waiting"
+title = "Someone you trust gets in touch"
+
+[extra.cases.use_case]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The handover happens (simulated)"
+graph = "gen/graph/family-legacy.en.json"
+id = "family-archive-handover"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
+src = "gen/cases/family-archive-handover.en.json"
+start = 7
+title = "The designated recipient gets the archive"
+
+[extra.cases.decided]
+at = "2027-01-15T10:00:00Z"
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+edge = "quorum:met"
+engine_rule = "effect.simulated_release"
+gate = "released"
+gate_label = "It went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 16
+node = "release"
+node_kind = "action"
+node_name = "A pre-approved effect"
+offset = "+11d1h"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[extra.cases.decided.rule]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact"
+n = 7
+offset = "+8d"
+
+[[extra.cases.hits]]
+label = "The friends' quorum is met"
+n = 11
+offset = "+10d"
+
+[[extra.cases.released]]
+at = "2027-01-15T10:00:00Z"
+effect_id = "fx-d90dde66cdd789a9"
+kind = "simulated_release"
+kind_label = "Content handed over (simulated)"
+offset = "+11d1h"
+reason = "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without stand-down"
+recipient_labels = ["the brother"]
+recipients = ["rcpt.brother"]
+
+[extra.cases.story]
+path = "en/simulate/digital-archive-handover/"
+state = "effected"
+state_label = "Handed over"
+title = "Passing a digital archive to a designated recipient"
+
+[extra.cases.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+graph = "gen/graph/journalist.en.json"
+id = "friend-confirms-contact"
+nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
+released = []
+src = "gen/cases/friend-confirms-contact.en.json"
+start = 8
+title = "A friend reaches you"
+
+[extra.cases.decided]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests deliberate contact with the principal"
+edge = "policy:escalate"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: contact"
+n = 7
+node = "friends"
+node_kind = "attestation"
+node_name = "Friends are asked"
+offset = "+8d"
+then = "A friend confirmed contact; the cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[[extra.cases.hits]]
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+
+[extra.cases.story]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
+[extra.cases.use_case]
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
+id = "friend-confirmation"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
 
 [[extra.crumbs]]
 label = "Home"
@@ -145,6 +332,41 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.presence]]
+count = 4
+href = "en/features/trusted-contacts/#moments"
+surface = "moments"
+
+[[extra.presence]]
+count = 3
+href = "en/features/trusted-contacts/#use-cases"
+surface = "situations"
+
+[[extra.presence]]
+count = 2
+href = "en/features/trusted-contacts/#rules"
+surface = "rules"
+
+[[extra.presence]]
+count = 5
+href = "en/features/trusted-contacts/#tests"
+surface = "tests"
+
+[[extra.presence]]
+count = 6
+href = "en/features/trusted-contacts/#audiences"
+surface = "audiences"
+
+[[extra.presence]]
+count = 1
+href = "api/v1/en/features/trusted-contacts.json"
+surface = "data"
+
+[[extra.presence]]
+count = 1
+href = "https://github.com/korczis/grand-finale/wiki/Features#trusted-contacts"
+surface = "docs"
+
 [[extra.questions]]
 path = "en/faq/#friends"
 title = "What do friends see and confirm?"
@@ -162,6 +384,31 @@ id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tests]]
+path = "fixtures/scenarios/cautious-policy.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cautious-policy.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/conflicting-attestations.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conflicting-attestations.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/forged-attestations.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/friend-confirms-contact.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
+
+[[extra.tests]]
+path = "fixtures/scenarios/silent-release.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.use_cases]]
 description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."

@@ -171,6 +171,26 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/si
 [[extra.sources]]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 +++
 [Potvrzení](/grand-finale/slovnik/#confirmation) uzlu je podepsané prohlášení s revizí [plánu](/grand-finale/slovnik/#plan) (otiskem), [cyklem](/grand-finale/slovnik/#cycle), akcí, kolem, pozicí důkazů a termínem. Pozici počítá hostitel jako počet záznamů logu přijatých do otevření kola. Uzel s jiným pohledem kolo shodí; po posledním neúspěšném kole nastává [pauza](/grand-finale/slovnik/#pause). [Odvolání](/grand-finale/slovnik/#stand-down) během kol akci zruší.
 

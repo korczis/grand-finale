@@ -180,6 +180,18 @@ path = "scenare/vypadek-kontaktu/"
 value = "contact-outage"
 
 [[extra.facets.values]]
+count = 1
+label = "Večerní cesta domů: jedno upozornění a nic víc"
+path = "scenare/vecerni-cesta-domu/"
+value = "evening-walk"
+
+[[extra.facets.values]]
+count = 2
+label = "Plánovaná nepřítomnost: odvolání předem nestačí"
+path = "scenare/planovana-nepritomnost/"
+value = "planned-absence"
+
+[[extra.facets.values]]
 count = 3
 label = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 path = "scenare/obnova-po-ztrate-spojeni/"
@@ -265,8 +277,8 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení přes SMS"
-use_case_titles = ["Výpadek kontaktu: neznámý stav místo eskalace", "Běžné potvrzení: odpovíš a nic se neděje", "Pozdní odpověď cyklus zastaví", "Podvržená a znovu použitá odpověď"]
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_case_titles = ["Výpadek kontaktu: neznámý stav místo eskalace", "Běžné potvrzení: odpovíš a nic se neděje", "Pozdní odpověď cyklus zastaví", "Podvržená a znovu použitá odpověď", "Večerní cesta domů: jedno upozornění a nic víc", "Plánovaná nepřítomnost: odvolání předem nestačí"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 what = "Na začátku cyklu ti přijde krátká SMS s jednorázovým kódem. Odpovíš na ni zprávou s tímto kódem. Kód patří jen k této výzvě, takže plán pozná, že reaguješ teď, a ne zopakovanou starou zprávou."
 
 [[extra.items]]
@@ -565,8 +577,8 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Předání digitálního archivu určenému příjemci", "Výpadek kontaktu: neznámý stav místo eskalace"]
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Předání digitálního archivu určenému příjemci", "Výpadek kontaktu: neznámý stav místo eskalace", "Plánovaná nepřítomnost: odvolání předem nestačí"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 what = "Když se v okně neozveš, plán se zeptá přátel, které sis do něj sám zapsal. Každý z nich podepíše jednoduchou odpověď: zastihl jsem ho, nebo jsem ho nezastihl. Jedno potvrzení, že jsi v pořádku, cyklus uzavře. Aby plán pokračoval dál, musí se na tom, že tě nikdo nezastihl, shodnout předem stanovený počet přátel."
 
 [[extra.items]]
@@ -652,4 +664,24 @@ what = "Pro to nejvážnější, co plán může udělat, třeba zveřejnění n
 [extra.other_family]
 path = "konektory/predani/"
 title = "Konektory předání"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 +++

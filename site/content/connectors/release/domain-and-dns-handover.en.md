@@ -111,7 +111,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
@@ -276,6 +276,21 @@ title = "Collaborator access"
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 
 [extra.text]
 configure = ["List your domains, where they are registered and where their DNS is hosted.", "Find out what the registrar offers: adding a user, a contact change, a registrant change, and their deadlines.", "Pay for the domain well ahead and turn on auto-renewal.", "Verify the successor's registrar account with them directly.", "Give this effect strict conditions and check in the simulation that nothing happens without coordinator agreement."]

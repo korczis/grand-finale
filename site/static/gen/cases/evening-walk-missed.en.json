@@ -1,0 +1,287 @@
+{
+  "data": "sim/evening-walk-missed.json",
+  "decided": {
+    "at": "2027-03-06T00:02:00Z",
+    "cycle": 0,
+    "detail": "fx-3789076d2ba42d13: simulated effect (inert)",
+    "edge": "window:elapsed",
+    "engine_rule": "effect.simulated_safety_notice",
+    "gate": "released",
+    "gate_label": "The notice went out (in the simulation only)",
+    "intervene": "Nobody: the effect ran and history is not rewritten",
+    "kind": "intent",
+    "kind_label": "effect intent",
+    "label": "Simulated effect (nothing is sent)",
+    "n": 8,
+    "node": "notice-contact",
+    "node_kind": "action",
+    "node_name": "A pre-approved effect",
+    "offset": "+1h32m",
+    "then": "The simulated effect ran; the plan has ended",
+    "waiting": "The simulated effect ran; the plan has ended"
+  },
+  "end": "effected",
+  "end_label": "The chosen people get a notice (simulated)",
+  "graph": "gen/graph/evening-walk.en.json",
+  "id": "evening-walk-missed",
+  "moments": [
+    {
+      "at": "2027-03-05T22:30:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Challenge issued (simulated)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-03-06T00:00:00Z",
+      "first": 3,
+      "last": 4,
+      "name": "Verified silence: channels healthy all window",
+      "offset": "+1h30m",
+      "refused": false,
+      "waited": "1h30m"
+    },
+    {
+      "at": "2027-03-06T00:01:00Z",
+      "first": 5,
+      "last": 5,
+      "name": "A node acknowledges the same state",
+      "offset": "+1h31m",
+      "refused": false,
+      "waited": "1m"
+    },
+    {
+      "at": "2027-03-06T00:02:00Z",
+      "first": 6,
+      "last": 8,
+      "name": "Simulated effect (nothing is sent)",
+      "offset": "+1h32m",
+      "refused": false,
+      "waited": "1m"
+    }
+  ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "elapsed"
+          },
+          {
+            "node": "notice-contact",
+            "outcome": "effected"
+          }
+        ]
+      }
+    ]
+  },
+  "plan_digest": "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd6077f0",
+  "released": [
+    {
+      "at": "2027-03-06T00:02:00Z",
+      "effect_id": "fx-3789076d2ba42d13",
+      "kind": "simulated_safety_notice",
+      "kind_label": "A safety notice (simulated)",
+      "offset": "+1h32m",
+      "reason": "SIMULATED safety notice: unable to establish contact. The cause is unknown.",
+      "recipient_labels": [
+        "the sister",
+        "the flatmate"
+      ],
+      "recipients": [
+        "rcpt.sister",
+        "rcpt.flatmate"
+      ]
+    }
+  ],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-03-05T22:30:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 1,
+      "node": "schedule",
+      "node_kind": "schedule",
+      "node_name": "The schedule",
+      "offset": "+0m",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Verified silence: channels healthy all window (+1h30m)"
+    },
+    {
+      "at": "2027-03-05T22:30:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose arrival",
+      "edge": "schedule:due",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "then": "Verified silence: channels healthy all window",
+      "waiting": "Verified silence: channels healthy all window (+1h30m)"
+    },
+    {
+      "at": "2027-03-06T00:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0",
+      "edge": "challenge:issued",
+      "engine_rule": "window.elapsed_healthy",
+      "gate": "waiting",
+      "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
+      "intervene": "You (late reply or stand-down) and the servers (acknowledge or hold)",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Verified silence: channels healthy all window",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+1h30m",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "then": "A node-agreement round opens",
+      "waiting": "A node acknowledges the same state (+1h31m)"
+    },
+    {
+      "at": "2027-03-06T00:00:00Z",
+      "cycle": 0,
+      "detail": "round 0: coordinators must acknowledge evidence position 1 by 2027-03-06T01:00:00Z",
+      "edge": "window:elapsed",
+      "engine_rule": "coordination.round_opened",
+      "gate": "waiting",
+      "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
+      "intervene": "You (late reply or stand-down) and the servers (acknowledge or hold)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "A node-agreement round opens",
+      "n": 4,
+      "node": "notice-contact",
+      "node_kind": "action",
+      "node_name": "A pre-approved effect",
+      "offset": "+1h30m",
+      "then": "A node acknowledges the same state",
+      "waiting": "A node acknowledges the same state (+1h31m)"
+    },
+    {
+      "at": "2027-03-06T00:01:00Z",
+      "cycle": 0,
+      "detail": "coord.a acknowledges (1/2)",
+      "edge": "window:elapsed",
+      "engine_rule": "coordination.ack",
+      "gate": "waiting",
+      "gate_label": "Not yet: it waits for the servers to agree, then the hold runs",
+      "intervene": "You (late reply or stand-down) and the servers (acknowledge or hold)",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "A node acknowledges the same state",
+      "n": 5,
+      "node": "notice-contact",
+      "node_kind": "action",
+      "node_name": "A pre-approved effect",
+      "offset": "+1h31m",
+      "then": "A node acknowledges the same state",
+      "waiting": "A node acknowledges the same state (+1h32m)"
+    },
+    {
+      "at": "2027-03-06T00:02:00Z",
+      "cycle": 0,
+      "detail": "coord.b acknowledges (2/2)",
+      "edge": "window:elapsed",
+      "engine_rule": "coordination.ack",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "A node acknowledges the same state",
+      "n": 6,
+      "node": "notice-contact",
+      "node_kind": "action",
+      "node_name": "A pre-approved effect",
+      "offset": "+1h32m",
+      "then": "The plan's nodes agree; the hold runs",
+      "waiting": "The simulated effect ran; the plan has ended"
+    },
+    {
+      "at": "2027-03-06T00:02:00Z",
+      "cycle": 0,
+      "detail": "coordinators agree; hold until 2027-03-06T00:02:00Z",
+      "edge": "window:elapsed",
+      "engine_rule": "coordination.agreed",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The plan's nodes agree; the hold runs",
+      "n": 7,
+      "node": "notice-contact",
+      "node_kind": "action",
+      "node_name": "A pre-approved effect",
+      "offset": "+1h32m",
+      "rule": {
+        "path": "en/rules/node-agreement/",
+        "title": "Node agreement on the same state"
+      },
+      "then": "Simulated effect (nothing is sent)",
+      "waiting": "The simulated effect ran; the plan has ended"
+    },
+    {
+      "at": "2027-03-06T00:02:00Z",
+      "cycle": 0,
+      "detail": "fx-3789076d2ba42d13: simulated effect (inert)",
+      "edge": "window:elapsed",
+      "engine_rule": "effect.simulated_safety_notice",
+      "gate": "released",
+      "gate_label": "The notice went out (in the simulation only)",
+      "intervene": "Nobody: the effect ran and history is not rewritten",
+      "kind": "intent",
+      "kind_label": "effect intent",
+      "label": "Simulated effect (nothing is sent)",
+      "n": 8,
+      "node": "notice-contact",
+      "node_kind": "action",
+      "node_name": "A pre-approved effect",
+      "offset": "+1h32m",
+      "then": "The simulated effect ran; the plan has ended",
+      "waiting": "The simulated effect ran; the plan has ended"
+    }
+  ],
+  "story": {
+    "path": "en/simulate/evening-walk-home/",
+    "state": "effected",
+    "state_label": "People told",
+    "title": "An evening walk home: one notice and nothing more"
+  },
+  "title": "You do not check in after a walk home, and your people get a notice",
+  "trace_digest": "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
+}
