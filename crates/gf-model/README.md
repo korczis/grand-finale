@@ -14,7 +14,7 @@ Grand Finale contracts: versioned plan, evidence and decision types, canonical J
 | Folder | What it holds |
 |---|---|
 | [src/](src/README.md) | Grand Finale contracts. |
-| [tests/](tests/README.md) | Safety Sessions tests of gf-model, one file per slice; this one: the engine's own trigonometry and haversine distance (I0125). |
+| [tests/](tests/README.md) | Integration tests of gf-model: the Safety Sessions geometry and contracts, one file per slice, with shared fixtures in support/. |
 
 | File | What it is |
 |---|---|
