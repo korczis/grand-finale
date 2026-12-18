@@ -225,7 +225,7 @@ title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 
 [[extra.items]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -241,7 +241,7 @@ title = "Check-in window observer"
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.items]]
-description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
+description = "It checks whether email, SMS or a messenger really delivers. When a provider is down, your silence does not count: the outcome is unknown and the plan waits."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"
@@ -321,7 +321,7 @@ title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 
 [extra.other_family]
-count = 15
+count = 9
 path = "en/connectors/release/status/simulated/"
 title = "Release connectors"
 

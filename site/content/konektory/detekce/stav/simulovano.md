@@ -321,7 +321,7 @@ title = "Nezávislý svědek"
 use_cases = ["archive-handover", "cautious-policy"]
 
 [extra.other_family]
-count = 15
+count = 9
 path = "konektory/predani/stav/simulovano/"
 title = "Konektory předání"
 

@@ -199,7 +199,7 @@ title = "Konektory detekce"
 
 [[extra.connector_families]]
 count = 39
-description = "Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. Každý účinek s vlastním pravidlem."
+description = "Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. U každého vidíš, co je simulované a co jen popsané."
 family = "release"
 path = "konektory/predani/"
 title = "Konektory předání"
@@ -226,8 +226,9 @@ title = "Neznámý stav není mlčení"
 
 [[extra.promises]]
 id = "each-effect-has-its-rule"
-text = "Dopis, archiv i přístup mají vlastní podmínky a vlastní příjemce."
-title = "Každý účinek má své pravidlo"
+status_label = "navrženo"
+text = "Každá akce v plánu má vlastní shodu serverů a ochrannou lhůtu. Víc účinků s různými podmínkami v jednom předání je zatím návrh."
+title = "Každý účinek má svou lhůtu"
 
 [extra.promises.link]
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
@@ -250,6 +251,7 @@ title = "Ochranná lhůta a odvolání"
 
 [[extra.promises]]
 id = "try-everything-first"
+status_label = "implementováno v simulovaném jádře"
 text = "Každé rozhodnutí si projdeš v simulaci a uvidíš proč, krok po kroku."
 title = "Všechno jde předem vyzkoušet"
 
@@ -281,7 +283,7 @@ path = "funkce/"
 title = "Funkce"
 
 [[extra.sections]]
-description = "Pravidla, která nikdo neobejde: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a čím je to doloženo."
+description = "Pravidla, která engine vynucuje v simulaci: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a které testy to ukazují."
 path = "pravidla/"
 title = "Pravidla"
 

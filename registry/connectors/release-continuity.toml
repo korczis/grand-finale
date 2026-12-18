@@ -275,7 +275,7 @@ a = "Nemá k tomu oprávnění. Dostane přístup jen na jeden popsaný krok a k
 [connector.en]
 name = "Authorized workflow execution"
 title = "Running one pre-authorized automated workflow"
-description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
+description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 what = "Some things should be done by a machine, not a person: shutting a service down safely, freezing deployments, archiving a project, starting a procedure in your own system. The plan starts such a workflow once, only in the form you authorized, with the inputs you wrote down in advance. The workflow decides nothing: it takes exactly one authorized step."
 who = "Nobody receives anything; the state of your system changes. Whoever has access to the system sees the result, and your successor receives a record of what happened."
 valid = "This effect's rule must be stricter than for a message or a handover: proven silence, attestations from more independent friends, the coordinators' agreement at a higher threshold and a longer hold. An unknown outcome pauses the plan and the workflow does not start."
@@ -380,7 +380,7 @@ a = "Protože druhé spuštění by mohlo napáchat víc škody než první, tř
 [connector.en]
 name = "Recovery procedure activation"
 title = "Starting a recovery procedure when the administrator is gone"
-description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
 what = "When an administrator disappears, a system can be at risk: their access stays valid and nobody watches the backups. A recovery procedure you prepare in advance might revoke your sessions and keys, switch operations to a standby, or lock sensitive data. The plan starts it only under a strict rule and only in the form you authorized."
 who = "Nobody receives anything; the state of your systems changes. Your successor and team receive a record of what the procedure did."
 valid = "A rule stricter than for messages and handovers: proven silence, attestations from more independent friends, the coordinators' agreement at a higher threshold and a longer hold. An unknown outcome pauses the plan."
@@ -486,7 +486,7 @@ a = "Ano. Citlivější část můžeš dát pod přísnější pravidlo, třeba
 [connector.en]
 name = "Multi-recipient package"
 title = "An encrypted package with a separate part for each recipient"
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
+description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
 what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once, but each person sees only their own part; nobody reads anyone else's."
 who = "Several named people, each with their own key: family, a business partner, a lawyer, an editor. Each gets only what is meant for them."
 valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. Parts with more sensitive content can go under a stricter rule of their own."

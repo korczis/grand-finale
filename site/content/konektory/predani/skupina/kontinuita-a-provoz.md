@@ -64,7 +64,13 @@ path = "konektory/predani/stav/navrzeno/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 2
+count = 1
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 1
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"
 value = "simulated"
@@ -215,8 +221,8 @@ role = "notification"
 role_label = "upozornění"
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Upozornění týmu"
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
 visibility = "restricted"

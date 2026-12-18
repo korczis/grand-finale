@@ -45,7 +45,7 @@ title = "A family business: a late reply breaks nothing"
 [[extra.connectors_release]]
 coverage = "direct"
 coverage_label = "The run really uses it"
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"

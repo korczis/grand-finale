@@ -4,7 +4,7 @@
 // of links (`data-link-index`): its heading titles the list, and every card in it must be a link.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, openPatiently, test } from './fixtures.mjs';
+import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, openPatiently, siteText, test } from './fixtures.mjs';
 
 // The promises of the registry, counted rather than typed.
 const PROMISES = fs.readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8').match(/^\[\[promise\]\]$/gm).length;
@@ -50,6 +50,20 @@ test('a page the host refuses once is opened again, and one it keeps refusing is
   expect(page.consoleErrors.join(), 'the last refusal does').toContain('503');
 });
 
+// The rules bind the engine; who runs it is another matter, and the index says so (I0053).
+for (const [rules, faq, never] of [['pravidla/', 'otazky/', /nikdo neobejde/i], ['en/rules/', 'en/faq/', /nobody can bypass|proven/i]]) {
+  test(`the rules index at ${rules} claims the simulation and links its limit`, async ({ page }) => {
+    await page.goto(BASE + rules);
+    await expect(page.locator('main')).not.toContainText(never);
+    const limit = page.locator('section[aria-labelledby="more"] a');
+    await expect(limit).toHaveCount(1);
+    await limit.click();
+    await expect(page).toHaveURL(new RegExp(`/${faq}#operator$`));
+    await expect(page.locator('#operator')).toBeVisible();
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
 for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
   test(`every heading and card on the ${locale} home page leads to its page`, async ({ page }) => {
     expect((await page.goto(BASE + home)).status()).toBe(200);
@@ -85,6 +99,13 @@ for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
     for (const p of await promises.all()) {
       expect(await p.getAttribute('href')).toMatch(new RegExp(`^${BASE}${home}(pravidla|funkce|rules|features)/[a-z0-9-]+/$`));
     }
+    // One that rests on a feature says how far that feature is, as the feature's own page does (I0052).
+    for (const p of await promises.filter({ has: page.locator('[data-promise-status]') }).all()) {
+      const html = siteText(`${(await p.getAttribute('href')).slice(BASE.length)}index.html`);
+      const status = await p.locator('[data-status]').getAttribute('data-status');
+      expect(html.match(/data-status="([a-z-]+)"/)[1]).toBe(status);
+    }
+    await expect(page.locator('[data-promise="each-effect-has-its-rule"] [data-status="proposed"]')).toHaveCount(1);
     // Each step of the timeline leads to the rule that decides it or, when no rule of the registry
     // decides it, to the same step of the simulation it is taken from.
     for (const step of await page.locator('[data-step]').all()) {

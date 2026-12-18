@@ -189,7 +189,7 @@ path = "en/connectors/release/group/"
 title = "Group"
 
 [[extra.items]]
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -229,7 +229,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -289,7 +289,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.items]]
-description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
+description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -309,7 +309,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
+description = "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -329,7 +329,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"

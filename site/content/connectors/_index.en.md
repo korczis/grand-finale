@@ -51,7 +51,7 @@ path = "en/connectors/detection/group/observation/"
 
 [[extra.families]]
 count = 39
-description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover, a publication. Each effect under its own rule."
+description = "What may happen once your conditions hold: a letter, an archive, access, a repository handover. Each says whether it is simulated or only described."
 family = "release"
 path = "en/connectors/release/"
 title = "Release connectors"

@@ -225,7 +225,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.items]]
-description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
+description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto je přísné."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -245,7 +245,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
+description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití služba vydá nové a staré přestanou platit."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"
@@ -285,7 +285,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.items]]
-description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno pravidlo, jedno předání, pak změna všech tajemství."
+description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
 family = "release"
 group = "secrets"
 group_label = "Klíče a přístupy"

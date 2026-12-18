@@ -335,7 +335,7 @@ a = "Ano, blockchain je veřejný a uvidí se, kdy zpráva vznikla. Proto použi
 [connector.en]
 name = "Signed blockchain message"
 title = "Checking in with a message signed by your wallet key"
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 what = "You answer the challenge with a message signed by your crypto wallet's key and carrying the challenge's code. A blockchain can carry the message, so it depends on no single operator. From the signature the plan learns that the holder of the registered key sent it and that it answers this challenge."
 who = "People who manage a wallet and its keys routinely and want a channel nobody can simply switch off. Anyone who does not work with crypto gains nothing here and chooses a passkey or email."
 valid = "Only a message signed by the key of an address you registered in the plan beforehand, carrying the plan's fingerprint, the cycle number and a nonce, and received by the host while the window was open. An ordinary transaction, an incoming payment or any movement on the account does not count: that is only activity, and automation can do it. Block time is set by the network, not the host, so the time the plan's host received the message decides."

@@ -64,7 +64,7 @@ a = "Soukromé předání jde lidem, které sis vybral, zveřejnění jde všem.
 [connector.en]
 name = "Repository visibility change"
 title = "Making a private repository public if you go silent"
-description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
+description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
 what = "The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the repository first passes a review you prepared in advance and meets stricter, independent conditions than a private delivery. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it."
 who = "Anyone. Once the repository is public, the whole world can read, clone and copy it, with its entire commit history. Typically the community, the people who use your code and whoever maintains it next."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publishing stricter conditions than a private delivery, such as more friends and a longer hold. Silence on a channel whose health is not known is unknown, and the plan waits."
@@ -267,7 +267,7 @@ a = "Nejmenší, která stačí na údržbu: zápis do repozitáře, ne správu.
 [connector.en]
 name = "Collaborator access"
 title = "Repository access for a trusted collaborator"
-description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
+description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 what = "The plan invites a chosen person as a collaborator on selected repositories or into a team in your organisation, with the smallest role that is enough for maintenance. Ownership stays with you, so when you come back you simply remove the access. It is a gentler step than a transfer and makes a good first one."
 who = "One or a few people you named in advance: a co-author, a newsroom colleague, an administrator who knows your servers. Nobody else gets access, and the repositories' visibility does not change."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Since access can be taken back, you may give it milder conditions than a transfer or a publication."
@@ -529,7 +529,7 @@ slug_en = "github-pages-publication"
 [connector.cs]
 name = "Zveřejnění na GitHub Pages"
 title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
-description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
+description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
 what = "Předem si připravíš stránku, třeba oznámení o stavu projektu, kdo ho převzal a kam se obrátit, a uložíš ji do repozitáře tak, aby zatím nebyla zveřejněná. Když plán rozhodne, požádá forge o zveřejnění přes GitHub Pages. Zveřejní se přesně ta verze, kterou jsi schválil."
 who = "Kdokoli. Stránka na GitHub Pages je veřejná pro celý internet, vyhledávače ji zaindexují a archivy si ji mohou uložit."
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé předání."
@@ -571,7 +571,7 @@ a = "Přestane se zobrazovat na původní adrese, ale kopie ve vyhledávačích,
 [connector.en]
 name = "GitHub Pages publication"
 title = "A project page on GitHub Pages, published by your plan"
-description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
+description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 what = "You prepare a page in advance, such as a notice on the project's status, who took it over and whom to contact, and keep it in the repository so that it is not published yet. When the plan decides, it asks the forge to publish it through GitHub Pages. Exactly the version you approved goes out."
 who = "Anyone. A GitHub Pages site is public to the whole internet; search engines index it and archives may store it."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
@@ -672,7 +672,7 @@ a = "Ne. Převod i změna držitele se řídí pravidly registrátora, včetně 
 [connector.en]
 name = "Domain and DNS handover"
 title = "Handing a domain and its DNS to a successor, registrar's way"
-description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
+description = "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
 what = "A domain is the address of your website, email and services, and if it expires or nobody manages it, everything on it stops. Following the registrar's rules, the plan hands management to a successor: preferably through the registrar's own tools (adding a contact or a user with a role), and for a change of registrant through its process. The registrar decides; the plan promises nothing its rules do not allow."
 who = "One successor you named, with a verified account at the registrar or the DNS provider. Nobody else gets management rights; the domain keeps working for everyone who uses it."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Whoever controls the domain controls its email and the password resets for everything else, so give this effect strict conditions."
@@ -774,7 +774,7 @@ a = "Ne. Doručí jen dokument. Co se na serverech stane, rozhoduje a dělá čl
 [connector.en]
 name = "Infrastructure runbook"
 title = "A server runbook for whoever takes your infrastructure over"
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
 what = "You write down what runs where, what it depends on, how to shut it down or hand it over safely, what to renew and when, and who pays the bills. The runbook is encrypted for the people you named and, when the plan decides, delivered to them only. It holds no passwords or keys: it names them, and they travel separately, through a password manager's emergency access or an encrypted recovery package."
 who = "Only the people you named: a fellow administrator, a technically minded relative, a successor in the organisation. Each opens it with their own key; the plan's host cannot see its content."
 valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A signed stand-down during the hold wins. It is a private delivery, so its conditions may be milder than a publication's."

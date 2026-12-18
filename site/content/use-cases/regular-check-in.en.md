@@ -213,7 +213,7 @@ use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 [[extra.connectors_detection]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
 group_label = "Cryptographic proof"
@@ -267,7 +267,7 @@ use_cases = ["activity-not-proof", "regular-check-in"]
 [[extra.connectors_detection]]
 coverage = "explains"
 coverage_label = "The run shows the same rule"
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
 group_label = "Technical observation"

@@ -116,6 +116,11 @@ status_label = "popsáno"
 title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
+[extra.other_family]
+count = 6
+path = "konektory/predani/stav/popsano/"
+title = "Konektory předání"
+
 [[extra.siblings]]
 count = 10
 label = "navrženo"

@@ -311,9 +311,10 @@ fn type_tags(schema: schemars::Schema) -> BTreeSet<String> {
     out
 }
 
-/// What the fixture corpus runs (I0054): `channel.<kind>.simulated` for every channel kind a plan
-/// under `fixtures/plans/` declares. A simulated carrier no plan uses has never run, so it confers
-/// no more than `documented`.
+/// What the fixture corpus runs: `channel.<kind>.simulated` for every channel kind a plan under
+/// `fixtures/plans/` declares (I0054), and `effect.<type>` for every effect a scenario under
+/// `fixtures/scenarios/` expects to be given (I0058). A carrier or an effect no run uses has never
+/// run, so it confers no more than `documented`.
 pub fn exercised(root: &Path) -> Result<BTreeSet<String>, String> {
     let dir = root.join("fixtures/plans");
     let mut out = BTreeSet::new();
@@ -332,16 +333,42 @@ pub fn exercised(root: &Path) -> Result<BTreeSet<String>, String> {
             }
         }
     }
+    let effects = type_tags(schemars::schema_for!(gf_model::plan::Effect));
+    let dir = root.join("fixtures/scenarios");
+    let entries = std::fs::read_dir(&dir).map_err(|e| format!("fixtures/scenarios: {e}"))?;
+    for e in entries.flatten() {
+        let name = e.file_name().to_string_lossy().into_owned();
+        if !name.ends_with(".scenario.json") {
+            continue;
+        }
+        let rel = format!("fixtures/scenarios/{name}");
+        let text = std::fs::read_to_string(e.path()).map_err(|e| format!("{rel}: {e}"))?;
+        let scenario: Value = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
+        for (intent, count) in scenario["expect"]["intents"]
+            .as_object()
+            .into_iter()
+            .flatten()
+        {
+            // A safety notice is expected as `simulated_safety_notice`.
+            let given = |t: &&String| intent == *t || intent.strip_prefix("simulated_") == Some(t);
+            if count.as_u64().unwrap_or(0) > 0 {
+                out.extend(effects.iter().filter(given).map(|t| format!("effect.{t}")));
+            }
+        }
+    }
     Ok(out)
 }
 
-/// The engine index as the fixtures prove it: a simulated channel capability no fixture plan
-/// runs confers `documented`, never `simulated` (I0054).
+/// The engine index as the fixtures prove it: a simulated channel no fixture plan runs, or an
+/// effect no fixture scenario gives, confers `documented`, never `simulated` (I0054, I0058).
 pub fn proven_index(reg: &Registry) -> BTreeMap<String, (&'static str, &'static str)> {
     let mut m = engine_index();
     for (k, v) in m.iter_mut() {
         let channel = k.starts_with("channel.") && k.ends_with(".simulated");
-        if channel && v.1 == "simulated" && !reg.exercised.contains(k.as_str()) {
+        if (channel || k.starts_with("effect."))
+            && v.1 == "simulated"
+            && !reg.exercised.contains(k.as_str())
+        {
             v.1 = "documented";
         }
     }
@@ -704,6 +731,19 @@ pub fn statuses(reg: &Registry) -> BTreeMap<&str, &'static str> {
         .collect()
 }
 
+/// What search engines and language models read about a connector: its status, then its
+/// description (I0055). The page itself shows the status as a badge.
+fn described(reg: &Registry, c: &Connector, status: &str, lang: &str) -> String {
+    let label = reg.ui(lang, &format!("status_{status}"));
+    let mut letters = label.chars();
+    let first: String = letters
+        .next()
+        .into_iter()
+        .flat_map(char::to_uppercase)
+        .collect();
+    format!("{first}{}. {}", letters.as_str(), c.get(lang).description)
+}
+
 // ---------------------------------------------------------------------------------------------
 // Checks
 
@@ -824,10 +864,10 @@ pub fn check(ctx: &mut Ctx) {
             if !paths.insert(p.clone()) {
                 probs.push(format!("{at}: route {p} is taken"));
             }
-            let n = chars(&t.description);
+            let n = chars(&described(reg, c, derive(c, &idx).status, lang));
             if !(DESC_MIN..=DESC_MAX).contains(&n) {
                 probs.push(format!(
-                    "{at} ({lang}): description is {n} characters, want {DESC_MIN}..{DESC_MAX}"
+                    "{at} ({lang}): description with its status is {n} characters, want {DESC_MIN}..{DESC_MAX}"
                 ));
             }
             if chars(&t.title) > TITLE_MAX {
@@ -1398,6 +1438,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 "adapters_source".into(),
                 json!(ctx.gh("crates/gf-engine/src/adapters.rs")),
             );
+            extra.insert("lead".into(), json!(t.description));
             extra.insert("sensitivity".into(), json!(c.sensitivity));
             extra.insert(
                 "sensitivity_label".into(),
@@ -1492,7 +1533,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
                 path: c.path(lang),
                 alt: c.path(other(lang)),
                 title: t.title.clone(),
-                description: t.description.clone(),
+                description: described(reg, c, d.status, lang),
                 template: "gf/connector.html",
                 weight: None,
                 crumbs: vec![home.clone(), root_crumb.clone(), fam_crumb],
@@ -1902,6 +1943,72 @@ mod tests {
         assert!(listed("documented") && !listed("simulated"));
         reg.exercised.insert("channel.chain.simulated".into());
         assert_eq!(derive(&chain, &proven_index(&reg)).status, "simulated");
+    }
+
+    /// The engine can publish and notify, but no example ever does, so what depends on it alone is
+    /// described and not simulated.
+    #[test]
+    fn an_effect_is_simulated_only_when_a_fixture_scenario_gives_it() {
+        let mut reg = Registry::load(&root()).unwrap();
+        for given in ["effect.simulated_release", "effect.safety_notice"] {
+            assert!(reg.exercised.contains(given), "{given}");
+        }
+        let status = |reg: &Registry, id: &str, by: &str| {
+            let mut c = reg.connectors.iter().find(|c| c.id == id).unwrap().clone();
+            c.simulated_by = vec![by.into()];
+            derive(&c, &proven_index(reg)).status
+        };
+        for (id, by) in [
+            ("email-message", "effect.simulated_notify"),
+            ("static-website", "effect.simulated_publish"),
+        ] {
+            assert!(!reg.exercised.contains(by), "{by}");
+            assert_eq!(status(&reg, id, by), "documented", "{id}");
+            reg.exercised.insert(by.into());
+            assert_eq!(status(&reg, id, by), "simulated", "{id}");
+        }
+    }
+
+    /// Nothing goes public and no key is handed over in any example (I0058).
+    #[test]
+    fn no_public_or_key_connector_reads_as_simulated() {
+        let reg = Registry::load(&root()).unwrap();
+        let status = statuses(&reg);
+        let unsafe_ones: Vec<&Connector> = reg
+            .connectors
+            .iter()
+            .filter(|c| {
+                c.visibility.as_deref() == Some("public")
+                    || (c.group == "secrets" && c.id != "recovery-package")
+            })
+            .collect();
+        assert_eq!(unsafe_ones.len(), 15);
+        for c in unsafe_ones {
+            assert!(
+                rank(status[c.id.as_str()]) <= rank("documented"),
+                "{}",
+                c.id
+            );
+        }
+    }
+
+    #[test]
+    fn every_connector_description_starts_with_its_status() {
+        let reg = Registry::load(&root()).unwrap();
+        let status = statuses(&reg);
+        let pages = pages_of(&reg);
+        let mut seen = 0;
+        for p in pages.iter().filter(|p| p.template == "gf/connector.html") {
+            let label = reg.ui(
+                &p.lang,
+                &format!("status_{}", status[p.extra["id"].as_str().unwrap()]),
+            );
+            let said = p.description.split(". ").next().unwrap();
+            assert_eq!(said.to_lowercase(), label, "{}", p.path);
+            assert!(p.description.ends_with(p.extra["lead"].as_str().unwrap()));
+            seen += 1;
+        }
+        assert_eq!(seen, reg.connectors.len() * LANGS.len());
     }
 
     #[test]

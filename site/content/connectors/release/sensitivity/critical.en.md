@@ -207,7 +207,7 @@ path = "en/connectors/release/sensitivity/"
 title = "Sensitivity"
 
 [[extra.items]]
-description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
+description = "The plan prepares and starts handing a domain or its DNS management to a successor. The registrar decides, by its own rules and its own process."
 family = "release"
 group = "code"
 group_label = "Code, repositories and infrastructure"
@@ -227,7 +227,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
+description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so its conditions are stricter."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -247,7 +247,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
 family = "release"
 group = "continuity"
 group_label = "Continuity and operations"
@@ -307,7 +307,7 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.items]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
+description = "The plan publishes prepared content to storage addressed by the content itself, such as IPFS. It is the most lasting publication: it cannot be deleted."
 family = "release"
 group = "publication"
 group_label = "Publication"
@@ -387,7 +387,7 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.items]]
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"

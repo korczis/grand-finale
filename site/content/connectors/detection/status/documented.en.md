@@ -101,7 +101,7 @@ path = "en/connectors/detection/status/"
 title = "Status"
 
 [[extra.items]]
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
 group_label = "Cryptographic proof"
@@ -115,6 +115,11 @@ status = "documented"
 status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
+
+[extra.other_family]
+count = 6
+path = "en/connectors/release/status/documented/"
+title = "Release connectors"
 
 [[extra.siblings]]
 count = 10
