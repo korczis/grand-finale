@@ -110,11 +110,13 @@
               <template x-for="l in s.lines" :key="l.node + l.text"><li class="text-base text-body" :class="changed(l.text) && 'border-s-4 border-brand ps-3'" :data-words-node="l.node">
                 <span class="font-medium text-fg-brand" x-show="changed(l.text)" data-words-changed>{{ trans(key="say_changed", lang=lang) }}: </span><span x-text="l.text" data-words-text></span>
                 <button type="button" x-show="l.node" @click="goTo(l.node)" :aria-label="`{{ trans(key='say_to_step', lang=lang) }}: ${l.node}`" class="inline-flex min-h-11 items-center px-1 text-base font-medium text-fg-brand hover:underline sm:min-h-0 sm:text-sm" data-words-step>{{ trans(key="say_to_step", lang=lang) }}</button>
+                <button type="button" x-show="l.path" @click="show(l.path)" class="inline-flex min-h-11 items-center px-1 text-base font-medium text-fg-brand hover:underline sm:min-h-0 sm:text-sm" data-words-path>{{ trans(key="say_show_path", lang=lang) }}</button>
               </li></template>
             </ul>
           </div>
         </template>
       </div>
+      <p class="mt-5 text-base text-body sm:text-sm" x-show="report && report.inferred.soonest.length" data-words-kernel>{{ trans(key="say_kernel", lang=lang) }} <a class="font-medium text-fg-brand underline" href="https://korczis.github.io/algoglyph/#/p/dijkstra">{{ trans(key="say_kernel_link", lang=lang) }}</a></p>
       <p class="mt-5 text-base text-body sm:text-sm">{{ trans(key="say_cli", lang=lang) }}</p>
       <pre class="mt-1 overflow-x-auto rounded-base bg-neutral-secondary-medium p-3 text-sm text-heading" tabindex="0"><code x-text="plan && `grand-finale describe ${plan.id}.plan.json --lang {{ lang }}`" data-editor="words-cli"></code></pre>
     </section>

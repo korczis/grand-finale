@@ -1,0 +1,31 @@
+id: I0225
+milestone: M015
+title: "The plan says how soon it can act, found by AlgoGlyph's Dijkstra kernel"
+slug: the-soonest-effect
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The validator derives the least time from a due check-in to each effect with the kernel that is already pinned; the editor and the command line say it in one sentence, and the graph shows the route."
+why: "The owner, 2026-12-18 22:01: 'integruj si ruznymi zpusoby algoglyph (optional, various channels, tech demo, ale udrzitelne a pokud se osvedci tak rozsirovane a siroce pouzivane, porad se s peers, vymyslete, s ais/llms, vymysleto t)'. Four peer sessions and Codex reviewed the proposal; the conditions for every further use are in ADR 0010."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/tests/"
+  - "registry/"
+  - "site/"
+  - "tests/e2e/words.spec.mjs"
+  - "docs/wiki/"
+  - ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+depends_on: [I0223]
+acceptance_criteria:
+  - "No effect of any recorded scenario, nor of random evidence, comes sooner than the bound"
+  - "The kernel's result equals a walk over every route of every fixture plan"
+  - "The editor and the command line print the same sentence, and the graph shows the route it adds up"
+  - "The site asks AlgoGlyph for nothing at run time, and the plan's digest does not change"
+validation:
+  - "cargo test -p gf-model -p gf-engine"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

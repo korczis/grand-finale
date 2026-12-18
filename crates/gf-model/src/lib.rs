@@ -17,6 +17,7 @@ pub mod evidence;
 pub mod graph;
 pub mod plan;
 pub mod safety;
+pub mod soonest;
 pub mod time;
 pub mod validate;
 
