@@ -10,7 +10,9 @@
 //! - a corridor is a `LineString` along its path, with `half_width_m` in the properties.
 //!
 //! Every other field travels in `properties` under its contract name, and an unknown property is
-//! refused, as in the contract itself. Coordinates are `[longitude, latitude]`.
+//! refused, as in the contract itself. So is a size field of another kind (`radius_m` on a polygon
+//! or a corridor, `half_width_m` on a circle or a polygon), and a circle or a corridor without its
+//! own. Coordinates are `[longitude, latitude]`.
 //!
 //! The round trip is exact. A coordinate is exported as the double nearest to `e7 / 10^7`, and
 //! serde_json writes the shortest decimal that parses back to the same double. On import it is
@@ -110,7 +112,31 @@ fn points(v: &Value, path: &str) -> Result<Vec<Point>, Problem> {
         .collect()
 }
 
-/// One GeoJSON `Feature` back to a fence. The geometry must match `properties.kind`; the shape
+/// The size field a kind carries in `properties`, and the kind it belongs to: a circle has its
+/// `radius_m`, a corridor its `half_width_m`, and a polygon none (its size is its rings).
+const SIZE_FIELDS: [(&str, &str); 2] = [("radius_m", "circle"), ("half_width_m", "corridor")];
+
+/// A Feature's properties carry the size field of its own kind and of no other. `radius_m` on a
+/// polygon or `half_width_m` on a circle is refused here, at import, where the map editor can still
+/// name the Feature, and so is a circle or a corridor without its own size.
+fn check_size_fields(kind: &str, props: &Map<String, Value>, path: &str) -> Result<(), Problem> {
+    for (field, owner) in SIZE_FIELDS {
+        let message = match (props.contains_key(field), owner == kind) {
+            (true, false) => format!("{field} belongs to a '{owner}' fence, not to a '{kind}' one"),
+            (false, true) => format!("a '{kind}' fence carries its {field} in properties"),
+            _ => continue,
+        };
+        return Err(problem(
+            "geojson_kind_fields",
+            &format!("{path}.properties.{field}"),
+            message,
+        ));
+    }
+    Ok(())
+}
+
+/// One GeoJSON `Feature` back to a fence. The geometry must match `properties.kind`, and the
+/// properties carry the size field of that kind and of no other ([`check_size_fields`]); the shape
 /// itself is checked by the fence validation ([`super::fence::check_fences`]).
 pub fn from_geojson(feature: &Value, path: &str) -> Result<Geofence, Problem> {
     if feature.get("type").and_then(Value::as_str) != Some("Feature") {
@@ -166,6 +192,7 @@ pub fn from_geojson(feature: &Value, path: &str) -> Result<Geofence, Problem> {
             ))
         }
     };
+    check_size_fields(kind, &props, path)?;
     props.insert(shape.0.into(), shape.1);
     serde_json::from_value(Value::Object(props)).map_err(|e| {
         problem(
