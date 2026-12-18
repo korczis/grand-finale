@@ -288,6 +288,27 @@ impl Audience {
 /// The fewest words an audience's `limit` may have in each language.
 const LIMIT_MIN_WORDS: usize = 8;
 
+/// An audience's story long enough to hold a situation and the moment that decides it (I0147).
+fn story_problems(a: &Audience) -> Vec<String> {
+    let mut probs = Vec::new();
+    for l in LANGS {
+        let t = a.get(l);
+        if t.situation.split_whitespace().count() < 25 {
+            probs.push(format!(
+                "audience '{}' ({l}): the story's situation is under 25 words",
+                a.id
+            ));
+        }
+        if t.decision.split_whitespace().count() < 12 {
+            probs.push(format!(
+                "audience '{}' ({l}): the deciding moment is under 12 words",
+                a.id
+            ));
+        }
+    }
+    probs
+}
+
 /// An audience whose page would not say what Grand Finale does not do for its person: a `limit`
 /// missing, or under `LIMIT_MIN_WORDS` words, in either language.
 fn limit_problems(a: &Audience) -> Vec<String> {
@@ -3320,21 +3341,7 @@ fn check_registry(ctx: &mut Ctx) {
                 a.id
             ));
         }
-        for l in LANGS {
-            let t = a.get(l);
-            if t.situation.split_whitespace().count() < 25 {
-                probs.push(format!(
-                    "audience '{}' ({l}): the story's situation is under 25 words",
-                    a.id
-                ));
-            }
-            if t.decision.split_whitespace().count() < 12 {
-                probs.push(format!(
-                    "audience '{}' ({l}): the deciding moment is under 12 words",
-                    a.id
-                ));
-            }
-        }
+        probs.extend(story_problems(a));
         probs.extend(limit_problems(a));
         for u in std::iter::once(&a.use_case).chain(&a.also) {
             if !has("use_case", u) {
@@ -4648,6 +4655,44 @@ mod tests {
         a.en.on_effect = "After one of three friends signs, the brother gets it.".into();
         let p = stories::problems(&a.told("en"), &truth).join("\n");
         assert!(p.contains("says 'one of three friends'"), "{p}");
+    }
+
+    #[test]
+    fn a_story_too_short_to_hold_a_situation_is_refused() {
+        let mut a = audiences(&audiences_toml()).remove(0);
+        assert_eq!(story_problems(&a), Vec::<String>::new());
+        a.en.situation = "She is in the hills.".into();
+        a.cs.decision = "Rozhodne kvorum.".into();
+        let found = story_problems(&a).join("\n");
+        assert!(found.contains("(en): the story's situation is under 25 words"));
+        assert!(found.contains("(cs): the deciding moment is under 12 words"));
+        assert_eq!(found.lines().count(), 2, "{found}");
+    }
+
+    /// The story says the letter goes to nobody, because its plan's one effect is the archive
+    /// (I0150): a plan that released the letter too would make the page untrue.
+    #[test]
+    fn the_family_plan_hands_over_the_archive_and_never_the_letter() {
+        let raw = std::fs::read_to_string(root().join("fixtures/plans/family-legacy.plan.json"));
+        let plan: Plan = serde_json::from_str(&raw.unwrap()).unwrap();
+        assert!(plan.documents.iter().any(|d| d.id == "doc.letter"));
+        let effects: Vec<Value> = plan
+            .nodes
+            .iter()
+            .filter_map(|n| {
+                serde_json::to_value(&n.spec)
+                    .unwrap()
+                    .get("effect")
+                    .cloned()
+            })
+            .collect();
+        assert_eq!(effects.len(), 1, "{effects:?}");
+        assert_eq!(effects[0]["document"], "doc.archive");
+        assert!(!effects[0].to_string().contains("doc.letter"));
+        let all = audiences(&audiences_toml());
+        let story = all.iter().find(|a| a.id == "digital-legacy").unwrap();
+        assert!(story.en.on_effect.contains("hands the letter to nobody"));
+        assert!(story.cs.on_effect.contains("nepředá nikomu"));
     }
 
     #[test]
