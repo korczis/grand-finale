@@ -838,6 +838,53 @@ fn status_label(reg: &Registry, lang: &str, status: &str) -> String {
     reg.ui(lang, &format!("status_{status}"))
 }
 
+/// Who can still change the outcome once everything at step `i`'s instant has happened, as the key
+/// of its `intervene_*` text. It is read from where the cycle then stands, never from the step's
+/// own node: steps that share an instant share the answer, and after an effect, a closed cycle or a
+/// safe pause nobody is offered something that can no longer work.
+fn who_can(sim: &Sim, i: usize) -> String {
+    let events = &sim.trace.events;
+    let here = &events[i];
+    let past: Vec<&Event> = events
+        .iter()
+        .enumerate()
+        .filter(|(j, x)| x.cycle == here.cycle && (*j <= i || x.at == here.at))
+        .map(|(_, x)| x)
+        .collect();
+    let seen = |f: &dyn Fn(&Event) -> bool| past.iter().any(|x| f(x));
+    if seen(&|x| x.rule == "effect.simulated_release" || x.rule == "effect.simulated_notify") {
+        return "after_effected".into();
+    }
+    if paused(events, &past) {
+        return "after_paused".into();
+    }
+    if seen(&|x| x.rule.starts_with("cycle.")) {
+        return "complete".into();
+    }
+    if seen(&|x| x.rule == "coordination.agreed") {
+        return "hold".into();
+    }
+    past.iter()
+        .rev()
+        .find_map(|x| node_kind(&sim.plan, x.node.as_deref()))
+        .unwrap_or("schedule")
+        .into()
+}
+
+/// Whether the cycle of `past` has safely paused by then. The engine names the pause of an action
+/// without agreement at the action's start, before the rounds it speaks of, so that one counts
+/// only once no later step of the rounds is left.
+pub fn paused(events: &[Event], past: &[&Event]) -> bool {
+    let Some(last) = past.last() else {
+        return false;
+    };
+    past.iter().any(|x| x.rule.starts_with("pause."))
+        || (past.iter().any(|x| x.rule == "coordination.pause")
+            && !events.iter().any(|x| {
+                x.cycle == last.cycle && x.at > last.at && x.rule.starts_with("coordination.")
+            }))
+}
+
 /// Steps of a simulation as shown on its page: label, offset, kind, node, rule link, who can
 /// intervene and what comes next, all derived from the trace.
 fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
@@ -873,16 +920,7 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
             ),
             None => reg.ui(lang, &format!("state_{}", sim.trace.status.state)),
         };
-        let terminal = next.is_none()
-            && matches!(
-                sim.trace.status.state.as_str(),
-                "effected" | "paused" | "invalid"
-            );
-        let intervene = if terminal {
-            reg.ui(lang, &format!("intervene_after_{}", sim.trace.status.state))
-        } else {
-            reg.ui(lang, &format!("intervene_{kind}"))
-        };
+        let intervene = reg.ui(lang, &format!("intervene_{}", who_can(sim, i)));
         let mut v = json!({
             "n": i + 1,
             "at": e.at,

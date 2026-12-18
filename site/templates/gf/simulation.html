@@ -39,7 +39,7 @@
 <section id="player" class="mt-10" aria-labelledby="player-h" x-ref="player">
   <h2 id="player-h" class="text-2xl font-bold text-heading">{{ trans(key="story_steps_h", lang=lang) }}</h2>
   <div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
-    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 560 %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}</div>
+    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 560 %}{% set g_player = true %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}</div>
     <aside class="self-start rounded-base border border-default bg-neutral-primary p-4 lg:sticky lg:top-20" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" data-narration>
       {%- for s in ex.steps %}
       <div {% if not loop.first %}x-cloak {% endif %}x-show="step === {{ s.n }}" data-narrate="{{ s.n }}">
@@ -57,6 +57,7 @@
   </div>
 
   <div class="sticky bottom-0 z-30 mt-3 rounded-base border border-default bg-neutral-primary/95 p-2 backdrop-blur lg:static" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
+    <p class="truncate px-1 pb-2 text-base text-heading lg:hidden" aria-hidden="true" data-bar-now><span class="font-mono text-sm" x-text="offsets[step - 1]"></span> <strong x-text="labels[step - 1]"></strong></p>
     <div class="flex items-center gap-2">
       <button type="button" @click="go(step - 1)" :disabled="step <= 1" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_prev', lang=lang) }}">←</button>
       <button type="button" @click="play()" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base bg-brand text-white hover:bg-brand-strong" :aria-label="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'" aria-label="{{ trans(key='story_play', lang=lang) }}" data-play-small><span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span></button>

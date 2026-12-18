@@ -117,8 +117,8 @@ en = "The friends' quorum is not met"
 
 [[label]]
 id = "quorum.conflict"
-cs = "Rozpor mezi přáteli"
-en = "Conflict among friends"
+cs = "Potvrzení si odporují, shodu nelze určit"
+en = "The attestations conflict; the quorum cannot be decided"
 
 [[label]]
 id = "coordination.round_opened"

@@ -106,7 +106,10 @@ test('keys, the slider and the record move the step; typing and the graph keep t
   await page.locator('[data-run]').focus();
   await page.keyboard.press('ArrowRight');
   await page.evaluate(() => document.querySelector('[data-run]').dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })));
-  expect(await state(page)).toMatchObject({ step: 4, playing: false });
+  expect(await state(page), 'a player out of sight keeps still').toMatchObject({ step: 3, playing: false });
+  await page.locator('h1').click();
+  await page.keyboard.press('ArrowRight');
+  expect((await state(page)).step).toBe(4);
   await page.locator('[data-graph-canvas]').focus();
   await page.keyboard.press('ArrowRight');
   await page.locator('[data-scrub]').focus();

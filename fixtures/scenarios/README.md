@@ -23,6 +23,7 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [forged-and-replayed.scenario.json](forged-and-replayed.scenario.json) | Forged and replayed responses |
 | [forged-attestations.scenario.json](forged-attestations.scenario.json) | Forged attestations |
 | [friend-confirms-contact.scenario.json](friend-confirms-contact.scenario.json) | A friend confirms contact |
+| [friends-disagree.scenario.json](friends-disagree.scenario.json) | Friends disagree |
 | [late-confirmation.scenario.json](late-confirmation.scenario.json) | A late confirmation stands the cycle down |
 | [maintainer-handover.scenario.json](maintainer-handover.scenario.json) | A handover runbook reaches the named successor after verified silence |
 | [malformed-and-duplicates.scenario.json](malformed-and-duplicates.scenario.json) | Malformed input and duplicates |
