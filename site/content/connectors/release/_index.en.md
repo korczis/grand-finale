@@ -233,6 +233,12 @@ value = "recovery-after-outage"
 
 [[extra.facets.values]]
 count = 1
+label = "An evening walk home: one notice and nothing more"
+path = "en/use-cases/evening-walk-home/"
+value = "evening-walk"
+
+[[extra.facets.values]]
+count = 1
 label = "Forged and replayed replies"
 path = "en/use-cases/forged-replies/"
 value = "forged-replies"
@@ -837,8 +843,8 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_case_titles = ["A friend's confirmation closes the cycle", "Contact outage: unknown, not escalation", "The same silence, a more cautious rule"]
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_case_titles = ["A friend's confirmation closes the cycle", "Contact outage: unknown, not escalation", "The same silence, a more cautious rule", "An evening walk home: one notice and nothing more"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Before anything is handed over, the plan writes to the person you chose as your emergency contact: you are not answering, please try to reach them. It is a request for help, not an announcement that something happened. Silence is not unreachability, and unreachability is not tragedy."
@@ -1206,4 +1212,24 @@ what = "Passwords with no emergency access, recovery codes, keys and the instruc
 [extra.other_family]
 path = "en/connectors/detection/"
 title = "Detection connectors"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++

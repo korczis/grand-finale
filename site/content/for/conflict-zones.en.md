@@ -60,7 +60,7 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "SMS check-in"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
@@ -140,7 +140,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_release]]
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
@@ -258,7 +258,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -332,18 +332,18 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.related_audiences]]
+description = "Shares: Unknown is not silence · Node agreement on the same state · Simulator with virtual time"
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Self-hosted independent nodes"
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
-
-[[extra.related_audiences]]
-description = "Shares: A late reply stops the cycle"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -491,6 +491,16 @@ name = "Amira"
 paragraph = "Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 perex = "Amira has not been in touch and her friends could not reach her. Then her plan's nodes lose each other and see different things. The plan gives them one more round. If two of three nodes agree in it, the plan goes on. If not, it stops."
 sentence = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
 
 [extra.use_case]
 description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."

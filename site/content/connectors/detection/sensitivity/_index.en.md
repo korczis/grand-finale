@@ -71,6 +71,26 @@ path = "en/connectors/detection/sensitivity/high/"
 label = "critical sensitivity"
 path = "en/connectors/detection/sensitivity/critical/"
 
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [[extra.values]]
 count = 9
 explore = "en/connectors/detection/?sensitivity=low"

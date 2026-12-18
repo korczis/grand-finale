@@ -50,6 +50,13 @@ image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
+[[extra.audiences]]
+description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -201,6 +208,16 @@ status = "proposed"
 status_label = "proposed"
 title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [extra.text]
 configure = ["Register your key's fingerprint and prove it by signing a test challenge.", "Pick the channel you will send signatures on, such as email or the plan's page.", "Choose how often a challenge comes and how long you have to answer.", "Note when your key expires and renew it in time."]

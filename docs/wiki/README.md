@@ -28,6 +28,7 @@ overwritten. Pages in the wiki that this folder does not hold are left untouched
 | File | What it is |
 |---|---|
 | [ADR-Index.md](ADR-Index.md) | ADR Index: the architecture and product decisions, where they live, and their status |
+| [API-and-Tools.md](API-and-Tools.md) | API and Tools: the static JSON API, WebMCP in the browser and the stdio MCP server |
 | [Actions-and-Recovery.md](Actions-and-Recovery.md) | Actions and Recovery: R1, node agreement, the hold, the stand-down, effect ids and replay recovery |
 | [Adapter-Authoring.md](Adapter-Authoring.md) | Adapter Authoring: the Clock, Store and ActionSink traits, the registry, and why real adapters stay inert |
 | [Build-and-Verify.md](Build-and-Verify.md) | Build and Verify: toolchain, the CI commands, the grand-finale CLI and a first simulated run |
@@ -36,6 +37,7 @@ overwritten. Pages in the wiki that this folder does not hold are left untouched
 | [Derivation-Map.md](Derivation-Map.md) | Derivation Map: what a reader sees, where it comes from, and what keeps it true |
 | [Ecosystem-Dependencies.md](Ecosystem-Dependencies.md) | Ecosystem Dependencies: AlgoGlyph in the build, Majordomus in the development process, Prismatic not used |
 | [Evidence-and-Trust.md](Evidence-and-Trust.md) | Evidence and Trust: log ingestion, statement binding, signatures, and what is refused |
+| [Features.md](Features.md) | Features: what each one does, and every place that shows it |
 | [Glossary.md](Glossary.md) | Glossary: the terms of the plan, the engine and the trace, with their source |
 | [Home.md](Home.md) | Grand Finale technical wiki: the engine, its contracts and how to verify them |
 | [Plan-Schema.md](Plan-Schema.md) | Plan Schema: the fields of grand-finale.plan/v1, their bounds and the validator's codes |

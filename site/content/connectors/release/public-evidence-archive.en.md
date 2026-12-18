@@ -118,7 +118,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
@@ -227,6 +227,26 @@ title = "Blog post"
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "public"
 visibility_label = "public"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.text]
 configure = ["Keep only what the matter needs, and compute a fingerprint for every file.", "Strip metadata, blur faces and remove names and details that would identify sources.", "Set up a private handover to a lawyer or a newsroom first.", "Require an independent confirmation from the recipient of the private copy before publication.", "Check in the simulation that nothing happens without coordinator agreement."]

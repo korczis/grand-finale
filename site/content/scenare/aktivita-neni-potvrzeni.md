@@ -41,6 +41,13 @@ image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.connectors_detection]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 family = "detection"
@@ -343,6 +350,7 @@ state = "paused"
 state_label = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 timeline = "gen/timeline-automated-activity.svg"
 trace_digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -629,4 +637,19 @@ name = "Tomáš"
 paragraph = "Po 3 hodinách otevřel odkaz v e-mailu automatický skener. Pak přibyl commit, vyšel předem připravený příspěvek a proběhla transakce na blockchainu. Tomáš sám ale neodpověděl. Plán aktivitu zapsal a nepočítal ji ani pro něj, ani proti němu. Po 7 dnech se zeptal přátel, žádný podpis během 3 dnů nepřišel a plán se zastavil. Nic se nepředalo."
 perex = "V repozitáři přibývají commity a na síti vyšel příspěvek. Vypadá to, že je Tomáš v pořádku. Jenže to všechno umí běžet i bez něj, a plán proto čeká na vědomou odpověď."
 sentence = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

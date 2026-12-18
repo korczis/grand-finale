@@ -9,6 +9,7 @@ const PAGES = {
 
 for (const [lang, slugs] of Object.entries(PAGES)) {
   test(`each ${lang} architecture page has its own connected graph`, async ({ page }) => {
+    test.slow(); // walks a whole section of the site
     test.setTimeout(90000);
     const seen = new Map();
     for (const s of slugs) {

@@ -111,7 +111,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
@@ -220,6 +220,26 @@ title = "Authorized workflow execution"
 use_cases = ["cautious-policy", "no-node-agreement", "confidential-bundle"]
 visibility = "restricted"
 visibility_label = "restricted"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [extra.text]
 configure = ["Agree with the receiving system's operator what the event triggers and who approves it.", "Give them the plan's public key and check that they really verify the signature and the one-time number.", "Make sure the event carries nothing beyond the plan fingerprint, cycle, effect and one-time number.", "Decide what should happen when the receiver does not answer or refuses the event.", "Check in the simulation that nothing is sent without coordinator agreement."]

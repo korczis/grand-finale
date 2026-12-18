@@ -1,0 +1,115 @@
+{#- The API page: the three ways to the public data, what the API holds and a form for every tool,
+    all from registry/tools.toml (xtask/src/api.rs). The forms call the same code an assistant
+    does (js/gf-console.js); without JavaScript they still describe the tools and the files. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+{%- set w = ex.words %}
+{%- set button = "inline-flex min-h-11 items-center justify-center gap-2 rounded-base border border-default px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft" %}
+{%- set card = "rounded-base border border-default bg-neutral-primary p-5" %}
+{%- set code = "mt-2 max-h-96 overflow-auto rounded-base bg-neutral-secondary-medium p-3 text-sm text-heading" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebAPI","name":{{ ctx.title | json_encode() | safe }},"description":{{ ctx.description | json_encode() | safe }},"inLanguage":"{{ lang }}","url":{{ here | json_encode() | safe }},"documentation":"{{ base }}{{ ex.files.openapi }}","license":"https://opensource.org/license/mit"}</script>
+<header class="mb-8">
+  <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
+  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.lead }}</p>
+  <div role="note" class="mt-5 max-w-3xl rounded-base border border-brand bg-brand-softer p-4"><p class="font-semibold text-heading">{{ w.promise }}</p><p class="mt-1 text-base text-body">{{ ex.limit }}</p></div>
+</header>
+
+<section aria-labelledby="ways">
+  <h2 id="ways" class="mb-4 text-2xl font-bold text-heading">{{ w.ways }}</h2>
+  <ol class="grid gap-4 lg:grid-cols-3">
+    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_files }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_files_text }}</p>
+      <p class="mt-4 flex flex-wrap gap-2"><a href="{{ base }}{{ ex.files.openapi }}" class="{{ button }}" data-file="openapi">{{ w.openapi }}</a><a href="{{ base }}{{ ex.files.index }}" class="{{ button }}" data-file="index">{{ w.index }}</a></p></li>
+    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_browser }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_browser_text }}</p>
+      <p class="mt-4 flex flex-wrap gap-2"><a href="#console" class="{{ button }}">{{ w.console }}</a><a href="{{ base }}{{ ex.files.tools }}" class="{{ button }}" data-file="tools">{{ w.tools_file }}</a></p></li>
+    <li class="{{ card }} flex flex-col"><h3 class="text-lg font-semibold text-heading">{{ w.way_server }}</h3><p class="mt-2 flex-1 text-base text-body">{{ w.way_server_text }}</p>
+      <p class="mt-4"><a href="#server" class="{{ button }}">{{ w.server_how }}</a></p></li>
+  </ol>
+</section>
+
+<section class="mt-12" aria-labelledby="endpoints">
+  <h2 id="endpoints" class="text-2xl font-bold text-heading">{{ w.endpoints }}</h2>
+  <p class="mb-4 mt-2 max-w-3xl text-base text-body">{{ w.endpoints_text }}</p>
+  <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-kinds>
+    {%- for k in ex.kinds %}
+    <li class="{{ card }} flex flex-col" data-kind="{{ k.id }}">
+      <h3 class="flex items-baseline justify-between gap-3 text-lg font-semibold"><a href="{{ base }}{{ k.path }}" class="inline-flex min-h-11 items-center text-fg-brand hover:underline">{{ k.name }}</a><span class="text-base font-medium text-body"><span class="sr-only">{{ w.entries }}: </span><span data-count>{{ k.count }}</span></span></h3>
+      <p class="mt-1 flex-1 text-base text-body">{{ k.text }}</p>
+      <p class="mt-3 flex flex-wrap gap-x-4"><a href="{{ base }}{{ k.index }}" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand underline hover:no-underline">{{ w.list }}<span class="sr-only">: {{ k.name }}</span></a><a href="{{ base }}{{ k.example.file }}" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand underline hover:no-underline">{{ w.example }}<span class="sr-only">: {{ k.example.title }}</span></a></p>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="mt-12" aria-labelledby="console">
+  <h2 id="console" class="scroll-mt-20 text-2xl font-bold text-heading">{{ w.console }}</h2>
+  <p class="mt-2 max-w-3xl text-base text-body">{{ w.console_text }}</p>
+  <noscript><p class="mt-3 text-base text-body">{{ w.no_script }}</p></noscript>
+  <p class="mt-4 rounded-base border border-default bg-neutral-primary-soft p-4 text-base text-heading" role="status" x-data="gfOffer" :data-webmcp="state" data-webmcp="webmcp_off">
+    <span x-show="state === 'webmcp_off'">{{ w.webmcp_off }}</span>
+    <span x-cloak x-show="state === 'webmcp_on'">{{ w.webmcp_on }}</span>
+    <span x-cloak x-show="state === 'webmcp_failed'">{{ w.webmcp_failed }}</span>
+    <span x-text="detail" data-webmcp-detail></span>
+  </p>
+  <div class="mt-6 grid gap-6">
+    {%- for t in ex.tools %}
+    <article id="tool-{{ t.name }}" class="{{ card }} scroll-mt-20" aria-labelledby="tool-{{ t.name }}-h" data-tool="{{ t.name }}" x-data="gfTool('{{ t.name }}', {{ t.types | json_encode() }}, {{ t.example | json_encode() }})">
+      <h3 id="tool-{{ t.name }}-h" class="flex flex-wrap items-baseline gap-x-3 text-xl font-semibold text-heading">{{ t.title }} <code class="text-sm font-normal text-body-subtle">{{ t.name }}</code></h3>
+      <p class="mt-2 max-w-3xl text-base text-body">{{ t.description }}</p>
+      <form class="mt-4 grid gap-4 md:grid-cols-2" @submit.prevent="run()">
+        {%- for p in t.params %}
+        {%- set fid = t.name ~ "-" ~ p.name %}
+        {%- set field = "mt-1 block min-h-11 w-full rounded-base border border-default-medium bg-neutral-secondary-medium px-3 text-base text-heading focus:border-brand focus:ring-brand" %}
+        <div{% if p.type == "plan" %} class="md:col-span-2"{% endif %}>
+          <label for="{{ fid }}" class="text-base font-medium text-heading">{{ p.label }}{% if not p.required %} <span class="font-normal text-body">({{ w.optional }})</span>{% endif %}</label>
+          {%- if p.options | length > 0 %}
+          <select id="{{ fid }}" name="{{ p.name }}" class="{{ field }}" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help"{% if p.required %} required{% endif %}>
+            {%- if not p.required %}<option value="">{{ w.any }}</option>{% endif %}
+            {%- for o in p.options %}<option value="{{ o.value }}"{% if p.value is defined and p.value == o.value %} selected{% endif %}>{{ o.label }}</option>{% endfor %}
+          </select>
+          {%- elif p.type == "plan" %}
+          <textarea id="{{ fid }}" name="{{ p.name }}" rows="8" class="{{ field }} py-2 font-mono" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help" spellcheck="false" required>{{ p.value }}</textarea>
+          {%- else %}
+          <input id="{{ fid }}" name="{{ p.name }}" type="{% if p.type == 'integer' %}number{% else %}text{% endif %}" class="{{ field }}" x-model="values.{{ p.name }}" aria-describedby="{{ fid }}-help" autocomplete="off"{% if p.required %} required{% endif %}{% if p.min is defined %} min="{{ p.min }}"{% endif %}{% if p.max is defined %} max="{{ p.max }}"{% endif %}{% if p.value is defined %} value="{{ p.value }}"{% endif %}>
+          {%- endif %}
+          <p id="{{ fid }}-help" class="mt-1 text-base text-body">{{ p.help }}</p>
+        </div>
+        {%- endfor %}
+        <p class="flex flex-wrap gap-2 md:col-span-2"><button type="submit" :disabled="busy" data-run class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong disabled:opacity-50"><span x-text="busy ? '{{ w.running }}' : '{{ w.run }}'">{{ w.run }}</span><span class="sr-only">: {{ t.title }}</span></button>
+          {%- for p in t.params %}{% if p.type == "plan" %}<button type="button" :disabled="busy" @click="insertSample()" data-sample class="{{ button }}">{{ w.sample }}</button>{% endif %}{% endfor %}</p>
+      </form>
+      <details class="mt-4"><summary class="inline-flex min-h-11 cursor-pointer items-center text-base font-medium text-fg-brand">{{ w.call }}</summary><pre tabindex="0" aria-label="{{ w.call }}: {{ t.title }}" class="{{ code }}"><code x-text="call" data-call></code></pre></details>
+      <div aria-live="polite">
+        <p x-cloak x-show="error" class="mt-4 rounded-base border border-danger-subtle bg-danger-soft p-4 text-base text-heading" data-error><span class="font-semibold">{{ w.failed }}</span> <span x-text="error"></span></p>
+        <div x-cloak x-show="result" class="mt-4 border-t border-default pt-4" data-result>
+          <h4 class="text-lg font-semibold text-heading">{{ w.result }}</h4>
+          {%- if t.name == "validate_plan" %}
+          <p class="mt-2 text-base text-heading" data-verdict x-text="result?.ok ? '✓ {{ w.valid }}' : '✕ {{ w.invalid }}'"></p>
+          <ul class="mt-2 space-y-2"><template x-for="(i, n) in issues" :key="n"><li class="rounded-base border border-default p-3 text-base text-body" data-issue><code class="font-semibold text-heading" x-text="i.code"></code> <span x-text="i.path"></span>: <span x-text="i.message"></span></li></template></ul>
+          {%- elif t.name == "simulate_scenario" %}
+          <p class="mt-2 text-base text-heading"><span class="font-semibold" x-text="{{ ex.states | json_encode() }}[result?.state]" data-state></span></p>
+          <p class="mt-2 text-base text-body" :data-digest="digest"><span x-show="digest === 'same'">✓ {{ w.same }}</span><span x-show="digest === 'partial'">{{ w.partial }}</span><span x-show="digest === 'differs'">✕ {{ w.differs }}</span> <code class="break-all" x-text="result?.trace_digest" data-trace-digest></code></p>
+          {%- elif t.name == "explain_run" %}
+          <p class="mt-2 text-base font-semibold text-heading"><a :href="result?.url" class="inline-flex min-h-11 items-center text-fg-brand underline hover:no-underline"><span x-text="result?.title"></span></a>: <span x-text="result?.end"></span></p>
+          <ol class="mt-2 space-y-2"><template x-for="s in result?.steps ?? []" :key="s.n"><li class="rounded-base border p-3 text-base" :class="s.n === result.decided.n ? 'border-brand bg-brand-softer' : 'border-default'" data-step><span class="font-mono text-body" x-text="s.offset"></span> <span class="font-medium text-heading" x-text="s.what"></span><template x-if="s.rule"><a :href="s.rule.url" class="flex min-h-11 items-center text-fg-brand underline hover:no-underline" x-text="s.rule.title"></a></template></li></template></ol>
+          {%- else %}
+          <p x-show="!items.length" class="mt-2 text-base text-body" data-none>{{ w.none }}</p>
+          <ul class="mt-2 grid max-h-[32rem] gap-2 overflow-auto md:grid-cols-2" tabindex="0" aria-label="{{ w.result }}: {{ t.title }}"><template x-for="i in items" :key="i.key"><li class="rounded-base border border-default p-3"><a :href="i.url" class="flex min-h-11 items-center font-medium text-fg-brand hover:underline" x-text="i.title"></a><span class="block text-base text-body" x-text="i.text"></span></li></template></ul>
+          {%- endif %}
+          <details class="mt-3"><summary class="inline-flex min-h-11 cursor-pointer items-center text-base font-medium text-fg-brand">{{ w.raw }}</summary><pre tabindex="0" aria-label="{{ w.raw }}: {{ t.title }}" class="{{ code }}"><code x-text="JSON.stringify(result, null, 2)" data-raw></code></pre></details>
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="mt-12" aria-labelledby="server">
+  <h2 id="server" class="scroll-mt-20 text-2xl font-bold text-heading">{{ w.server_how }}</h2>
+  <p class="mt-2 max-w-3xl text-base text-body">{{ w.server_how_text }}</p>
+  <pre tabindex="0" aria-label="{{ w.server_how }}" class="{{ code }} mt-4"><code data-config>{{ ex.config }}</code></pre>
+  <p class="mt-3"><a href="{{ config.extra.repo_url }}/blob/main/scripts/mcp-server.mjs" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand underline hover:no-underline"><code>scripts/mcp-server.mjs</code></a></p>
+</section>
+{% set ltitle = w.rests %}{% set litems = ex.rests %}{% set lid = "api-rests" %}{% include "gf/parts/links.html" %}
+{% set ltitle = w.more %}{% set litems = ex.more %}{% set lid = "api-more" %}{% include "gf/parts/links.html" %}
+{% endblock content %}

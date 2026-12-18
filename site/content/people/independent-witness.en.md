@@ -385,6 +385,11 @@ id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 +++
 To the plan, an independent witness is an ordinary registered friend: they have their own key and sign "I reached them" or "I did not" under the same rules. What makes them independent is your choice: they are not among the recipients of any effect, so they neither gain nor lose anything by how the cycle ends.
 
