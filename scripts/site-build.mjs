@@ -69,6 +69,7 @@ for (const lang of fs.readdirSync(path.join(SITE, 'static/social'))) {
 run('node', ['scripts/readme-index.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
 const baseUrl = opt('--base-url');
+run('cargo', ['xtask', 'api', ...(baseUrl ? [baseUrl] : [])]);
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
 const commit = process.env.GITHUB_SHA || (head.status === 0 ? head.stdout.trim() : '0000000000000000000000000000000000000000');
 const build = {
@@ -106,5 +107,7 @@ const site = baseUrl ? `${baseUrl.replace(/\/$/, '')}/` : JSON.parse(fs.readFile
 run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/link-graph.json']);
 fs.mkdirSync(path.join(ROOT, 'target'), { recursive: true });
 run('node', ['scripts/page-inventory.mjs', OUT, '--site', site, '--json', 'target/page-inventory.json', '--md', 'target/page-inventory.md']);
+run('node', ['scripts/api-gate.mjs', OUT, '--site', site]);
+run('node', ['--test', '--test-reporter=dot', 'scripts/tools.test.mjs', 'scripts/mcp-server.test.mjs']);
 run('node', ['scripts/language-parity.mjs', OUT, '--site', site, '--policy', 'site/language-parity.json']);
 console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);

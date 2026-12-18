@@ -45,6 +45,9 @@
         <li><a href="{{ config.extra.repo_url }}/wiki" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="engineers_wiki", lang=lang) }}</a></li>
         <li><a href="{{ config.extra.repo_url }}/tree/main/.ai/repo/adrs" class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="engineers_adr", lang=lang) }}</a></li>
       </ul>
+      {%- if ex.id is defined and ex.kind in config.extra.api %}
+      <p class="mt-3 text-base"><a href="{{ base }}api/v1/{{ lang }}/{{ config.extra.api[ex.kind] }}/{{ ex.id }}.json" data-page-as-data class="inline-flex min-h-11 min-w-11 items-center text-body hover:text-fg-brand hover:underline">{{ trans(key="page_as_data", lang=lang) }}</a></p>
+      {%- endif %}
       {%- if build and build.commit %}
       <p class="mt-3 text-xs text-body-subtle">{{ trans(key="build", lang=lang) }} <a class="font-mono text-fg-brand hover:underline" href="{{ config.extra.repo_url }}/commit/{{ build.commit }}">{{ build.commit | truncate(length=7, end='') }}</a> · {{ build.built_at }}</p>
       {%- endif %}

@@ -11,6 +11,8 @@
 
 #[path = "about.rs"]
 mod about;
+#[path = "api.rs"]
+mod api;
 #[path = "cases.rs"]
 mod cases;
 #[path = "catalog.rs"]
@@ -580,6 +582,8 @@ struct Registry {
     /// The engine capabilities the fixture corpus runs (I0054): a connector is `simulated` only
     /// when one of these runs what it names.
     exercised: std::collections::BTreeSet<String>,
+    /// The public tools, the kinds the API publishes and the page about them.
+    tools: api::ToolsFile,
     /// One plan template per fixture plan (`registry/templates.toml`), steps keyed by node id.
     pub templates: Vec<templates::Template>,
 }
@@ -608,6 +612,7 @@ impl Registry {
             catalog: catalog::Catalog::load(root)?,
             exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
+            tools: api::load(root)?,
         })
     }
 
@@ -704,6 +709,8 @@ pub enum Kind {
     /// The project at five lengths, and its longest one, the paper, below it.
     About,
     Paper,
+    /// The JSON API and the tools, explained and tried.
+    Api,
     /// A list and an entry of the guide: their routes come from registry/catalog/.
     Catalog,
     CatalogEntry,
@@ -787,6 +794,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "o-projektu/clanek/"
             } else {
                 "en/about/paper/"
+            }
+        }
+        Kind::Api => {
+            if cs {
+                "api/"
+            } else {
+                "en/api/"
             }
         }
         Kind::Faq => {
@@ -3437,6 +3451,12 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
         esc(&reg.site.repo),
         esc(SITE_NAME)
     ));
+    // The kind of API document a page of each kind has.
+    s.push_str("[extra.api]\n");
+    for (page, kind) in api::page_kinds(reg, pages).expect("checked by api::fill") {
+        s.push_str(&format!("{page} = {}\n", esc(&kind)));
+    }
+    s.push('\n');
     for lang in LANGS {
         s.push_str(&format!("[extra.sidebar.{lang}]\n"));
         let entries = toml::Value::try_from(sidebar(pages, lang)).expect("sidebar is TOML");
@@ -3470,6 +3490,7 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             v.push((k.to_string(), sec.get(k).cloned().unwrap_or_default()));
         }
         v.push(("about".into(), reg.about.about.get(lang).title.clone()));
+        v.push(("api".into(), reg.tools.page.get(lang).nav.clone()));
         v
     };
     let paths = |lang: &str| -> Vec<(String, String)> {
@@ -3489,6 +3510,7 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
             ("faq", Kind::Faq),
             ("about", Kind::About),
             ("glossary", Kind::Glossary),
+            ("api", Kind::Api),
         ]
         .iter()
         .map(|(k, kind)| (format!("path_{k}"), route(*kind, lang, None)))
@@ -3533,7 +3555,7 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
         all.insert("guide_order".into(), keys.join(" "));
         all.insert(
             "nav_order".into(),
-            "how audiences use_cases academy features connectors rules simulate architecture faq about"
+            "how audiences use_cases academy features connectors rules simulate architecture api faq about"
                 .into(),
         );
         for (k, v) in &all {
@@ -3549,8 +3571,8 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
 // ---------------------------------------------------------------------------------------------
 // Entry points
 
-pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
-    let reg = Registry::load(root)?;
+/// The checked registry's runs and every page, before anything is written.
+fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>), String> {
     // Every fixture scenario is simulated: the use cases show some, the rule checks read all.
     let mut scenarios: BTreeSet<String> = BTreeSet::new();
     let dir = root.join("fixtures/scenarios");
@@ -3568,7 +3590,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         sims.insert(s.clone(), simulate(root, s)?);
     }
     let mut ctx = Ctx {
-        reg: &reg,
+        reg,
         root,
         sims,
         problems: Vec::new(),
@@ -3612,6 +3634,27 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         }
     }
     link_terms(&mut ctx, &mut pages);
+    api::pages(&mut ctx, &mut pages)?;
+    // Last: the kinds and the tools are derived from every page above.
+    api::fill(&mut ctx, &mut pages)?;
+    Ok((ctx, pages))
+}
+
+/// The static JSON API (`site/static/api/`, ignored), from the pages the site is rendered from.
+/// `base_url` is where the site will be served from, when that is not the registry's address.
+pub fn api(root: &Path, base_url: Option<&str>) -> Result<usize, String> {
+    let mut reg = Registry::load(root)?;
+    if let Some(url) = base_url {
+        reg.site.base_url = url.to_string();
+    }
+    let (mut ctx, pages) = assemble(root, &reg)?;
+    let docs = api::documents(&mut ctx, &pages)?;
+    api::write(root, &docs)
+}
+
+pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
+    let reg = Registry::load(root)?;
+    let (mut ctx, pages) = assemble(root, &reg)?;
     let mut rendered = BTreeMap::new();
     for p in &pages {
         let file = content_file(p.kind, &p.path, &p.lang);
@@ -3864,9 +3907,11 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             &[],
         )?;
         let (about, paper) = (reg.about.about.get(lang), reg.about.paper.get(lang));
+        let api = reg.tools.page.get(lang);
         let project = [
             ("page-about", &about.title, &about.description),
             ("page-paper", &paper.title, &paper.description),
+            ("page-api", &api.title, &api.description),
         ];
         for (name, title, sub) in project {
             write(lang, name, SITE_NAME, title, sub, &[])?;

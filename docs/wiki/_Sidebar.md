@@ -17,6 +17,7 @@ Every effect is simulated. Product story:
 
 **Interfaces**
 - [[WASM and Browser Editor]]
+- [[API and Tools]]
 - [[Adapter Authoring]]
 
 **Security**
