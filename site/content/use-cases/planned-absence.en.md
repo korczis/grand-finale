@@ -20,12 +20,14 @@ og_alt = "A planned absence: a stand-down ahead is not enough – A Grand Finale
 og_image = "social/en/use-case-planned-absence.png"
 outcome = "The [plan](/grand-finale/en/glossary/#plan) did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over."
 path = "en/use-cases/planned-absence/"
+readers = ["solo-travellers"]
 recipients = "Nobody receives anything: the second stand-down came in time."
 sim_path = "en/simulate/planned-absence/"
 situation = "Klára answers the first challenge and signs a stand-down for the next cycle in advance. That cycle has not begun. In the mountains she then does not answer, her friends cannot contact her and the nodes agree."
 table = [["Normal course", "Klára answers the first challenge and signs a stand-down for the next cycle in advance. That cycle has not begun. In the mountains she then does not answer, her friends cannot contact her and the nodes agree.", "The plan did not count the stand-down sent ahead. Only the second one, which came during the hold, stopped it, and nothing was handed over.", ["Stopped in time, nothing goes out"]], ["Exception", "The stand-down comes only ahead and never again", "It stops nothing: a simulated handover follows the hold", ["The handover happens (simulated)"]], ["Exception", "A late answer to the challenge comes instead of a stand-down", "It counts the same, the cycle closes", ["Stopped in time, nothing goes out"]], ["Exception", "The stand-down comes right after the cycle begins", "It stops the cycle before the plan asks anyone", ["Stopped in time, nothing goes out"]]]
 timeline_alt = "Timeline (derived from the simulation): A planned absence: a stand-down ahead is not enough"
 title_tag = "A planned absence: a stand-down ahead is not enough"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]

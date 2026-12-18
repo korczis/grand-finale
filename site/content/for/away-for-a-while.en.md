@@ -23,8 +23,10 @@ og_alt = "Away for a while: someone you trust gets in touch – A Grand Finale c
 og_image = "social/en/audience-away-for-a-while.png"
 path = "en/for/away-for-a-while/"
 portrait = "gen/persona-away.svg"
+readers = ["away-for-a-while"]
 steps = ["Every 14 days a challenge goes out by e-mail and SMS (only simulated today).", "Klára does not answer within 7 days, although the ways to reach her worked.", "The plan asks Lenka, Ondra and Hana to get in touch. They have 3 days.", "Lenka calls her and signs that she reached her. The cycle closes."]
 title_tag = "Away for a while: someone you trust gets in touch · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -96,6 +98,12 @@ title = "Trusted contacts"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[extra.opens]
+label = "Story"
+path = "en/use-cases/a-trusted-person-gets-in-touch/?view=story"
+title = "Someone you trust gets in touch"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Shares: A friend attests under their own identity · Trusted contacts · Escalation and grace periods"

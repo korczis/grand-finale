@@ -22,6 +22,7 @@ lead = "A prewritten message reaches the people you name on Matrix or Telegram o
 og_alt = "A Matrix or Telegram message if you go silent – A Grand Finale card illustrating the made-up people the page is for: Documented. A prewritten message reaches the people you name on Matrix or Telegram…"
 og_image = "social/en/connector-secure-messenger-notice.png"
 path = "en/connectors/release/secure-messenger-notice/"
+readers = ["journalists", "conflict-zones", "whistleblowers", "human-rights-defenders"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "medium sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "A Matrix or Telegram message if you go silent · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

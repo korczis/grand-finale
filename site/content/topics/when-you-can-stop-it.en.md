@@ -17,7 +17,9 @@ lead = "Before the plan does anything, a hold runs. Until it ends, you stop ever
 og_alt = "When you can stop it – A Grand Finale card illustrating the made-up people the page is for: The hold, a signed stand-down and a late reply: until when the last word is yours."
 og_image = "social/en/topic-stopping.png"
 path = "en/topics/when-you-can-stop-it/"
+readers = ["everyone"]
 title_tag = "When you can stop it · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "cancelled"

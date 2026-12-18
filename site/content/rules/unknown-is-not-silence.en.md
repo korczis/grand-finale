@@ -19,9 +19,11 @@ lang = "en"
 og_alt = "Unknown is not silence – A Grand Finale card illustrating the made-up people the page is for: An elapsed window is verified silence only if the channels were verifiably healthy for the whole window…"
 og_image = "social/en/rule-unknown-is-not-silence.png"
 path = "en/rules/unknown-is-not-silence/"
+readers = ["away-for-a-while", "journalists", "conflict-zones", "living-alone", "walking-home"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Unknown is not silence · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."

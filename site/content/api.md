@@ -28,7 +28,9 @@ limit = "Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klí�
 og_alt = "API a nástroje pro umělou inteligenci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si…"
 og_image = "social/cs/page-api.png"
 path = "api/"
+readers = ["maintainers-founders"]
 title_tag = "API a nástroje pro umělou inteligenci · Grand Finale"
+view = "developer"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -17,7 +17,9 @@ lead = "The plan asks regularly and the answer must be deliberate: the code from
 og_alt = "Deliberate confirmation – A Grand Finale card illustrating the made-up people the page is for: What counts as your answer that you are well, and why a login or an opened link is not enough."
 og_image = "social/en/topic-confirmation.png"
 path = "en/topics/confirmation/"
+readers = ["everyone"]
 title_tag = "Deliberate confirmation · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"

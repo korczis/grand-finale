@@ -21,6 +21,7 @@ lead = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím k�
 og_alt = "Potvrzení přes Slack nebo Discord – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená…"
 og_image = "social/cs/connector-team-chat-check-in.png"
 path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+readers = ["self-hosters", "family-friends"]
 role = "transport"
 role_label = "přenos"
 role_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení přes Slack nebo Discord · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."

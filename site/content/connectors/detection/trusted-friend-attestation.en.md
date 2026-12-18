@@ -21,6 +21,7 @@ lead = "Friends you chose in advance sign what they know: we talked, or we canno
 og_alt = "Friends you trust confirm whether they reached you – A Grand Finale card illustrating the made-up people the page is for: Simulated. Friends you chose in advance sign what they know: we talked, or we…"
 og_image = "social/en/connector-trusted-friend-attestation.png"
 path = "en/connectors/detection/trusted-friend-attestation/"
+readers = ["family-friends", "digital-legacy", "journalists", "conflict-zones", "maintainers-founders", "living-alone", "family-business", "solo-travellers", "human-rights-defenders"]
 role = "attestation"
 role_label = "a person's attestation"
 role_text = "Someone you trust signs what they know: that they reached you, or that they did not. It is testimony, not a decision."
@@ -29,6 +30,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "Friends you trust confirm whether they reached you · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."

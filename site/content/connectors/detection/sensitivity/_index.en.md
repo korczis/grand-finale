@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How much harm it would do if the signal or content reached the wrong hands. The higher it is…"
 og_image = "social/en/facet-detection-sensitivity.png"
 path = "en/connectors/detection/sensitivity/"
+readers = ["everyone"]
 title_tag = "Sensitivity · Detection connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

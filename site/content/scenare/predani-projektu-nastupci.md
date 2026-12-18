@@ -20,12 +20,14 @@ og_alt = "Předání projektu jmenovanému nástupci – Karta Grand Finale s il
 og_image = "social/cs/use-case-maintainer-handover.png"
 outcome = "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento [plán](/grand-finale/slovnik/#plan) nepředává."
 path = "scenare/predani-projektu-nastupci/"
+readers = ["maintainers-founders", "family-business"]
 recipients = "Předávací postup dostane jen jmenovaný nástupce (v simulaci). Repozitář, registr balíčků ani nasazení se nemění: převod podle pravidel forge je samostatný krok, který dnes nic neprovede."
 sim_path = "simulace/predani-projektu-nastupci/"
 situation = "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval."
 table = [["Běžný průběh", "Marek neodpoví na výzvu. Všechny tři cesty, kterými ho plán zkoušel zastihnout, po celou dobu prokazatelně fungovaly. Eva a Filip potvrdí, že se jim neozval.", "Předávací postup (vymyšlený) dostane jen jmenovaný nástupce, a to právě jednou. Archiv zdrojového kódu tento plán nepředává.", ["Dojde k předání (simulace)"]], ["Výjimka", "Marek se ozve kdykoli před koncem ochranné lhůty", "Cyklus se uzavře, nic se nepředá", ["Cyklus se v klidu uzavře", "Zastaveno včas, nic neodejde"]], ["Výjimka", "Někdo pošle podvrženou odpověď nebo potvrzení", "Odmítnuto, nic se nezapočítá", ["Dojde k předání (simulace)", "Systém se zastaví a čeká na člověka"]], ["Výjimka", "Potvrdí jen jeden strážce", "Kvórum nevzniklo, plán počká", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání projektu jmenovanému nástupci"
 title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]

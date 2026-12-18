@@ -17,7 +17,9 @@ lead = "Než plán cokoli udělá, běží ochranná lhůta. Dokud neskončí, z
 og_alt = "Kdy jde vše zastavit – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ochranná lhůta, podepsané odvolání a pozdní odpověď: do kdy máš poslední slovo ty."
 og_image = "social/cs/topic-stopping.png"
 path = "temata/kdy-jde-vse-zastavit/"
+readers = ["everyone"]
 title_tag = "Kdy jde vše zastavit · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "cancelled"

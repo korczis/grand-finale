@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: transport · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Carries the challenge out and the reply back. It proves nothing by itself; it…"
 og_image = "social/en/facet-detection-role-transport.png"
 path = "en/connectors/detection/role/transport/"
+readers = ["everyone"]
 title_tag = "What it does: transport · Detection connectors · Grand Finale"
 value = "transport"
 value_label = "transport"
 value_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

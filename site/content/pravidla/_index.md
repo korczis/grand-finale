@@ -13,7 +13,9 @@ more_title = "Kde pravidla končí"
 og_alt = "Pravidla – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pravidla, která engine vynucuje v simulaci: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a které testy…"
 og_image = "social/cs/page-rules.png"
 path = "pravidla/"
+readers = ["everyone"]
 title_tag = "Pravidla · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

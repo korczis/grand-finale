@@ -17,9 +17,11 @@ og_alt = "Distribuovaná koordinace: co je simulované a co je návrh – Karta 
 og_image = "social/cs/architecture-distributed-coordination.png"
 path = "architektura/distribuovana-koordinace/"
 question = "Co když se uzly neshodnou?"
+readers = ["maintainers-founders"]
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Distribuovaná koordinace: co je simulované a co je návrh"
+view = "developer"
 
 [extra.adr]
 id = "0008"

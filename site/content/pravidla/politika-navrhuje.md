@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Politika navrhuje, hostitel rozhoduje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť…"
 og_image = "social/cs/rule-policy-proposes-host-enforces.png"
 path = "pravidla/politika-navrhuje/"
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Politika navrhuje, hostitel rozhoduje · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."

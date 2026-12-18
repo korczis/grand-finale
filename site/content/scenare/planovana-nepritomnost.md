@@ -20,12 +20,14 @@ og_alt = "Plánovaná nepřítomnost: odvolání předem nestačí – Karta Gra
 og_image = "social/cs/use-case-planned-absence.png"
 outcome = "Odvolání poslané předem [plán](/grand-finale/slovnik/#plan) nepočítal. Zastavilo ho až druhé, které přišlo během ochranné lhůty, a nic se nepředalo."
 path = "scenare/planovana-nepritomnost/"
+readers = ["solo-travellers"]
 recipients = "Nikdo nic nedostane: druhé odvolání přišlo včas."
 sim_path = "simulace/planovana-nepritomnost/"
 situation = "Klára odpoví na první výzvu a dopředu podepíše odvolání pro příští cyklus. Ten ještě nezačal. V horách pak neodpoví, přátelé ji nezastihnou a servery se shodnou."
 table = [["Běžný průběh", "Klára odpoví na první výzvu a dopředu podepíše odvolání pro příští cyklus. Ten ještě nezačal. V horách pak neodpoví, přátelé ji nezastihnou a servery se shodnou.", "Odvolání poslané předem plán nepočítal. Zastavilo ho až druhé, které přišlo během ochranné lhůty, a nic se nepředalo.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání přijde jen předem a podruhé už ne", "Nezastaví nic: po ochranné lhůtě proběhne simulované předání", ["Dojde k předání (simulace)"]], ["Výjimka", "Místo odvolání přijde pozdní odpověď na výzvu", "Platí stejně, cyklus se zavře", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odvolání přijde hned po začátku cyklu", "Zastaví ho dřív, než se plán kohokoli zeptá", ["Zastaveno včas, nic neodejde"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Plánovaná nepřítomnost: odvolání předem nestačí"
 title_tag = "Plánovaná nepřítomnost: odvolání předem nestačí · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]

@@ -36,9 +36,11 @@ limits = "Skutečné e-mailové, SMS a Git kanály jsou neaktivní."
 og_alt = "Pravidelné výzvy – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git…"
 og_image = "social/cs/feature-regular-challenges.png"
 path = "funkce/pravidelne-vyzvy/"
+readers = ["away-for-a-while", "journalists", "living-alone", "researchers", "solo-travellers", "walking-home"]
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Pravidelné výzvy · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

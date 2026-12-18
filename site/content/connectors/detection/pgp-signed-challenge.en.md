@@ -21,6 +21,7 @@ lead = "Sign the challenge text with your OpenPGP key and send the signature on 
 og_alt = "Signing the challenge with your PGP key – A Grand Finale card illustrating the made-up people the page is for: Proposed. Sign the challenge text with your OpenPGP key and send the signature on any…"
 og_image = "social/en/connector-pgp-signed-challenge.png"
 path = "en/connectors/detection/pgp-signed-challenge/"
+readers = ["journalists", "whistleblowers", "self-hosters", "human-rights-defenders"]
 role = "authenticator"
 role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Signing the challenge with your PGP key · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."

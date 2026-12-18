@@ -17,8 +17,10 @@ lang = "en"
 og_alt = "Passing a digital archive to a designated recipient – A Grand Finale card illustrating the made-up people the page is for: Passing a digital archive to a designated recipient: 16 steps, outcome…"
 og_image = "social/en/simulation-archive-handover.png"
 path = "en/simulate/digital-archive-handover/"
+readers = ["digital-legacy"]
 timeline_alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
 title_tag = "Simulation: Passing a digital archive to a designated recipient"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."

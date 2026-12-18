@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: delegování · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předá oprávnění jednat: přístup do účtu, role v týmu, správu domény. Konektory předání…"
 og_image = "social/cs/facet-release-role-delegation.png"
 path = "konektory/predani/co-dela/delegovani/"
+readers = ["everyone"]
 title_tag = "Co dělá: delegování · Konektory předání · Grand Finale"
 value = "delegation"
 value_label = "delegování"
 value_text = "Předá oprávnění jednat: přístup do účtu, role v týmu, správu domény."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

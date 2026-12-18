@@ -21,12 +21,14 @@ og_alt = "Ozve se ti člověk, kterému věříš – Karta Grand Finale s ilust
 og_image = "social/cs/use-case-trusted-person-reaches.png"
 outcome = "[Plán](/grand-finale/slovnik/#plan) požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a [cyklus](/grand-finale/slovnik/#cycle) se zavře."
 path = "scenare/ozve-se-ti-blizky-clovek/"
+readers = ["away-for-a-while"]
 recipients = "Nikdo nic nedostane: plán nemá dokument, příjemce ani žádný účinek."
 sim_path = "simulace/ozve-se-ti-blizky-clovek/"
 situation = "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly."
 table = [["Běžný průběh", "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly.", "Plán požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a cyklus se zavře.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Klára odpoví v okně 7 dnů", "Cyklus se uzavře, nikdo další se nedozví nic", ["Cyklus se v klidu uzavře"]], ["Výjimka", "U žádné z cest nejde ověřit, že fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Za 3 dny ji nezastihne nikdo", "Plán se zastaví a další krok je na lidech", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Podepíše se klíčem, který v plánu není jejich", "Podpis se odmítne a cyklus nezavře", ["Systém se zastaví a čeká na člověka"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Ozve se ti člověk, kterému věříš"
 title_tag = "Ozve se ti člověk, kterému věříš · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]

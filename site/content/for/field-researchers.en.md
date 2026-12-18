@@ -21,9 +21,11 @@ og_alt = "A field scientist: the station sends, but not your answer – A Grand 
 og_image = "social/en/audience-researchers.png"
 path = "en/for/field-researchers/"
 portrait = "img/persona-researchers.webp"
+readers = ["researchers"]
 steps = ["After 3 hours a mail scanner opens the link from the e-mail. The plan sees that it is a machine and refuses it.", "The station uploads data, a post written in advance goes up and an automatic payment runs. The plan records all of it only as activity.", "In 7 days Arjun himself has not answered, so the plan asks his friends. None of them signs anything within 3 days.", "Without the friends agreeing it cannot go on. The plan stops and nothing is handed over."]
 templates = []
 title_tag = "A field scientist: the station sends, but not your answer"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -171,6 +173,12 @@ title = "Evidence verification"
 path = "en/features/regular-check-ins/"
 text = "Real e-mail, SMS and Git channels are inert."
 title = "Regular check-ins"
+
+[extra.opens]
+label = "Record"
+path = "en/use-cases/activity-is-not-proof/?view=audit"
+title = "Activity is not confirmation"
+view = "audit"
 
 [[extra.related_audiences]]
 description = "Shares: Contact outage: unknown, not escalation · Activity is not confirmation · Neither activity nor a link fetch is a confirmation · Regular check-ins · Evidence verification"

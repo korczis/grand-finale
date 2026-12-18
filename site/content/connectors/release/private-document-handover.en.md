@@ -22,6 +22,7 @@ lead = "The plan hands instructions, contracts or a copy of your will only to pe
 og_alt = "Handing your will, contracts and instructions to named people – A Grand Finale card illustrating the made-up people the page is for: Simulated. The plan hands instructions, contracts or a copy of…"
 og_image = "social/en/connector-private-document-handover.png"
 path = "en/connectors/release/private-document-handover/"
+readers = ["digital-legacy", "family-friends", "journalists", "family-business"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "Handing your will, contracts and instructions to named people"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

@@ -17,7 +17,9 @@ lead = "Než plánu cokoli svěříš, přehraj si ho. Simulace běží na stejn
 og_alt = "Zkouška nanečisto – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 og_image = "social/cs/topic-rehearsal.png"
 path = "temata/zkouska-nanecisto/"
+readers = ["everyone"]
 title_tag = "Zkouška nanečisto · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"

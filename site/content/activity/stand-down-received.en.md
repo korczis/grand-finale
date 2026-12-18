@@ -25,8 +25,10 @@ og_alt = "Stand-down received: your signature stops the cycle – A Grand Finale
 og_image = "social/en/activity-stand-down-received.png"
 path = "en/activity/stand-down-received/"
 position = [11, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Stand-down received: your signature stops the cycle"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"

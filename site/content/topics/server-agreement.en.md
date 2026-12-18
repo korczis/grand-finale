@@ -17,7 +17,9 @@ lead = "The plan runs on several servers and an effect needs a majority's signat
 og_alt = "Servers must agree – A Grand Finale card illustrating the made-up people the page is for: Why one server alone decides nothing, what happens in an outage, and how the plan recovers once connected."
 og_image = "social/en/topic-server-agreement.png"
 path = "en/topics/server-agreement/"
+readers = ["everyone"]
 title_tag = "Servers must agree · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"

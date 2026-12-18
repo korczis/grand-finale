@@ -21,9 +21,11 @@ og_alt = "When infrastructure fails and then comes back – A Grand Finale card 
 og_image = "social/en/audience-conflict-zones.png"
 path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
+readers = ["conflict-zones"]
 steps = ["Node C is unreachable; node B acknowledges an older state of the evidence.", "The first round fails at its deadline because the nodes each see something different.", "The network recovers; in the second round two of three nodes see the same state and agree.", "The 24-hour hold passes with no stand-down, and the simulated effect runs."]
 templates = []
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -323,6 +325,12 @@ title = "Self-hosted independent nodes"
 path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
+
+[extra.opens]
+label = "Story"
+path = "en/use-cases/recovery-after-lost-connection/?view=story"
+title = "Recovery after a lost connection"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"

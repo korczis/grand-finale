@@ -22,6 +22,7 @@ lead = "The plan publishes a prepared page on GitHub Pages: the project's status
 og_alt = "A project page on GitHub Pages, published by your plan – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan publishes a prepared page on GitHub Pages: the…"
 og_image = "social/en/connector-pages-publication.png"
 path = "en/connectors/release/github-pages-publication/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A project page on GitHub Pages, published by your plan"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

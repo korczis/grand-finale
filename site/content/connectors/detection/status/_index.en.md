@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Status · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How far the connector really is. Never estimated: derived from what the engine really has, and…"
 og_image = "social/en/facet-detection-status.png"
 path = "en/connectors/detection/status/"
+readers = ["everyone"]
 title_tag = "Status · Detection connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

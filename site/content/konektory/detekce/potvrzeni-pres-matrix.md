@@ -21,6 +21,7 @@ lead = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ově
 og_alt = "Potvrzení přes Matrix v šifrované místnosti – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného…"
 og_image = "social/cs/connector-matrix-check-in.png"
 path = "konektory/detekce/potvrzeni-pres-matrix/"
+readers = ["self-hosters", "journalists"]
 role = "transport"
 role_label = "přenos"
 role_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení přes Matrix v šifrované místnosti · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."

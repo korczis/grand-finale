@@ -17,8 +17,10 @@ lang = "en"
 og_alt = "An evening walk home: one notice and nothing more – A Grand Finale card illustrating the made-up people the page is for: An evening walk home: one notice and nothing more: 8 steps, outcome “simulated…"
 og_image = "social/en/simulation-evening-walk.png"
 path = "en/simulate/evening-walk-home/"
+readers = ["walking-home"]
 timeline_alt = "Timeline (derived from the simulation): An evening walk home: one notice and nothing more"
 title_tag = "Simulation: An evening walk home: one notice and nothing more"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Home"

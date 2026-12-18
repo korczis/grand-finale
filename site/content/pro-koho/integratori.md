@@ -21,9 +21,11 @@ og_alt = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí – Kart
 og_image = "social/cs/audience-self-hosters.png"
 path = "pro-koho/integratori/"
 portrait = "img/persona-self-hosters.webp"
+readers = ["self-hosters"]
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
 templates = []
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -653,6 +655,12 @@ title = "Editor plánu"
 path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
+
+[extra.opens]
+label = "Rozhodnutí"
+path = "scenare/nedosazena-shoda-uzlu/?view=decisions"
+title = "Nedosažená shoda serverů vede na pauzu"
+view = "decisions"
 
 [[extra.related_audiences]]
 description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda serverů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"

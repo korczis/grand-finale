@@ -21,6 +21,7 @@ lead = "The challenge appears as a notification on your phone and you confirm it
 og_alt = "Check in from a phone notification with one tap – A Grand Finale card illustrating the made-up people the page is for: Proposed. The challenge appears as a notification on your phone and you confirm…"
 og_image = "social/en/connector-mobile-push.png"
 path = "en/connectors/detection/mobile-push-check-in/"
+readers = ["family-friends", "digital-legacy", "walking-home", "solo-travellers"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Check in from a phone notification with one tap · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."

@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: observation · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Watches whether the channels and the watching itself worked. Without it…"
 og_image = "social/en/facet-detection-role-observer.png"
 path = "en/connectors/detection/role/observer/"
+readers = ["everyone"]
 title_tag = "What it does: observation · Detection connectors · Grand Finale"
 value = "observer"
 value_label = "observation"
 value_text = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

@@ -46,9 +46,11 @@ limits = "Watching the health of real [channels](/grand-finale/en/glossary/#chan
 og_alt = "Evidence verification – A Grand Finale card illustrating the made-up people the page is for: Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account…"
 og_image = "social/en/feature-evidence-verification.png"
 path = "en/features/evidence-verification/"
+readers = ["journalists", "whistleblowers", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Evidence verification · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

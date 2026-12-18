@@ -21,6 +21,7 @@ lead = "A Slack or Discord bot sends you a challenge and you reply with its code
 og_alt = "Check in from Slack or Discord – A Grand Finale card illustrating the made-up people the page is for: Proposed. A Slack or Discord bot sends you a challenge and you reply with its code. A green dot…"
 og_image = "social/en/connector-team-chat-check-in.png"
 path = "en/connectors/detection/slack-discord-check-in/"
+readers = ["self-hosters", "family-friends"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Check in from Slack or Discord · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."

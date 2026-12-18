@@ -14,7 +14,9 @@ nav_name = "Input connectors"
 og_alt = "Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What…"
 og_image = "social/en/page-connectors_detection.png"
 path = "en/connectors/detection/"
+readers = ["everyone"]
 title_tag = "Detection connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

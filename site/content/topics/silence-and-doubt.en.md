@@ -17,7 +17,9 @@ lead = "Silence means something only when the ways to reach you verifiably worke
 og_alt = "Silence and doubt – A Grand Finale card illustrating the made-up people the page is for: When silence counts, when the state is unknown, and why the plan would rather stop when in doubt."
 og_image = "social/en/topic-silence.png"
 path = "en/topics/silence-and-doubt/"
+readers = ["everyone"]
 title_tag = "Silence and doubt · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "confirmed"

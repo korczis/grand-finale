@@ -22,6 +22,7 @@ lead = "Named people receive signed links to chosen files in S3-compatible stora
 og_alt = "Time-limited links to files in S3-compatible storage – A Grand Finale card illustrating the made-up people the page is for: Proposed. Named people receive signed links to chosen files in…"
 og_image = "social/en/connector-object-storage-delivery.png"
 path = "en/connectors/release/object-storage-delivery/"
+readers = ["journalists", "digital-legacy", "researchers"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "controlled-access"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Time-limited links to files in S3-compatible storage"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

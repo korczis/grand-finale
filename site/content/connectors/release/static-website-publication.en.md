@@ -22,6 +22,7 @@ lead = "A prepared page or small site, such as a memorial or a statement, goes l
 og_alt = "A web page that goes live only when your plan allows it – A Grand Finale card illustrating the made-up people the page is for: Proposed. A prepared page or small site, such as a memorial or a…"
 og_image = "social/en/connector-static-website.png"
 path = "en/connectors/release/static-website-publication/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A web page that goes live only when your plan allows it"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

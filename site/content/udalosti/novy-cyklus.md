@@ -24,8 +24,10 @@ og_alt = "Začíná nový cyklus: plán se ozve podle rozvrhu – Karta Grand Fi
 og_image = "social/cs/activity-cycle-opened.png"
 path = "udalosti/novy-cyklus/"
 position = [1, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Začíná nový cyklus: plán se ozve podle rozvrhu · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

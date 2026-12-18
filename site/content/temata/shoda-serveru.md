@@ -17,7 +17,9 @@ lead = "Plán běží na několika serverech a účinek chce podpis většiny. O
 og_alt = "Servery se musí shodnout – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Proč jeden server sám nerozhodne, co se stane při výpadku a jak se plán po spojení vrátí."
 og_image = "social/cs/topic-server-agreement.png"
 path = "temata/shoda-serveru/"
+readers = ["everyone"]
 title_tag = "Servery se musí shodnout · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"

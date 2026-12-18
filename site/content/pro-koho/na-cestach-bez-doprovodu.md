@@ -21,9 +21,11 @@ og_alt = "Sólo na cestách: odvolání poslané předem nestačí – Karta Gra
 og_image = "social/cs/audience-solo-travellers.png"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 portrait = "img/persona-solo-travellers.webp"
+readers = ["solo-travellers"]
 steps = ["Na první výzvu Klára odpoví za 1 den. Pak podepíše odvolání pro příští cyklus, který ještě nezačal.", "Nový cyklus se otevře 14 dní po prvním, jako by žádné odvolání nebylo. Klára je na hřebeni a 7 dní neodpoví.", "Ana a Ben podepíšou, že ji nezastihli. Dva ze tří serverů se shodnou a běží 24hodinová ochranná lhůta.", "Za 11 hodin dojde Klára na chatu se signálem a odvolání pošle znovu. Teď platí: cyklus se zavře a nic se nepředá."]
 templates = []
 title_tag = "Sólo na cestách: odvolání poslané předem nestačí · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -179,6 +181,12 @@ title = "Pravidelné výzvy"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
+
+[extra.opens]
+label = "Časová osa"
+path = "scenare/planovana-nepritomnost/?view=timeline"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+view = "timeline"
 
 [[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Eskalace a ochranná lhůta"

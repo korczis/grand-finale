@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: přenos · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší. Konektory detekce s touto…"
 og_image = "social/cs/facet-detection-role-transport.png"
 path = "konektory/detekce/co-dela/prenos/"
+readers = ["everyone"]
 title_tag = "Co dělá: přenos · Konektory detekce · Grand Finale"
 value = "transport"
 value_label = "přenos"
 value_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

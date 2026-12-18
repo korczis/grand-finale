@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Continuity and operations · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Who takes over operations, who is alerted, and what starts again without…"
 og_image = "social/en/facet-release-group-continuity.png"
 path = "en/connectors/release/group/continuity/"
+readers = ["everyone"]
 title_tag = "Group: Continuity and operations · Release connectors"
 value = "continuity"
 value_label = "Continuity and operations"
 value_text = "Who takes over operations, who is alerted, and what starts again without you."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

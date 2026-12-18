@@ -22,6 +22,7 @@ lead = "Plán pošle podepsanou, minimální událost do systému, který jsi ur
 og_alt = "Podepsaná událost, která spustí cizí systém nebo workflow – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán pošle podepsanou, minimální událost do systému, který…"
 og_image = "social/cs/connector-external-workflow-webhook.png"
 path = "konektory/predani/webhook-externiho-workflow/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "notification"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Podepsaná událost, která spustí cizí systém nebo workflow"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

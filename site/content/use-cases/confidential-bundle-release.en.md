@@ -20,12 +20,14 @@ og_alt = "A confidential bundle and a stand-down in the hold – A Grand Finale 
 og_image = "social/en/use-case-confidential-bundle.png"
 outcome = "The stand-down wins; the [cycle closes](/grand-finale/en/glossary/#complete) with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
 path = "en/use-cases/confidential-bundle-release/"
+readers = ["whistleblowers", "human-rights-defenders"]
 recipients = "The recipients receive nothing."
 sim_path = "en/simulate/confidential-bundle-release/"
 situation = "Every condition holds and a 24-hour hold is running. The principal signs a stand-down."
 table = [["Normal course", "Every condition holds and a 24-hour hold is running. The principal signs a stand-down.", "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated.", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down signed with another key", "Rejected, the handover continues", ["The handover happens (simulated)"]], ["Exception", "A stand-down after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
 title_tag = "A confidential bundle and a stand-down in the hold · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

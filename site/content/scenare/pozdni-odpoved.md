@@ -20,12 +20,14 @@ og_alt = "Pozdní odpověď cyklus zastaví – Karta Grand Finale s ilustrací 
 og_image = "social/cs/use-case-late-reply.png"
 outcome = "Cyklus je odvolaný, předání se nespustí."
 path = "scenare/pozdni-odpoved/"
+readers = ["digital-legacy", "conflict-zones", "family-business", "solo-travellers"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/pozdni-odpoved/"
 situation = "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď."
 table = [["Běžný průběh", "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď.", "Cyklus je odvolaný, předání se nespustí.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odpověď vystavená pro jiný cyklus", "Nepočítá se", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odpověď až po účinku", "Zaznamenána jako pozdní", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Pozdní odpověď cyklus zastaví"
 title_tag = "Pozdní odpověď cyklus zastaví · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

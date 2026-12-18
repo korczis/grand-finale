@@ -22,6 +22,7 @@ lead = "The plan starts a recovery procedure you prepared: it revokes your acces
 og_alt = "Starting a recovery procedure when the administrator is gone – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan starts a recovery procedure you prepared: it…"
 og_image = "social/en/connector-recovery-procedure.png"
 path = "en/connectors/release/recovery-procedure-activation/"
+readers = ["self-hosters", "conflict-zones"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Starting a recovery procedure when the administrator is gone"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

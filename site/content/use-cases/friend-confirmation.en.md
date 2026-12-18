@@ -19,12 +19,14 @@ og_alt = "A friend's confirmation closes the cycle – A Grand Finale card illus
 og_image = "social/en/use-case-friend-confirmation.png"
 outcome = "The [cycle closes](/grand-finale/en/glossary/#complete) as confirmed; no [effect](/grand-finale/en/glossary/#action); the next challenge on [schedule](/grand-finale/en/glossary/#schedule)."
 path = "en/use-cases/friend-confirmation/"
+readers = ["family-friends", "living-alone"]
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/friend-confirmation/"
 situation = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
 table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule.", ["The cycle closes calmly"]], ["Exception", "Attestation for another plan revision", "Rejected", ["The system stops and waits for a person"]], ["Exception", "Attestation after the friends' window", "Not counted", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "not reached" and then "reached"', "Abstention and a flag, pause", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "reached" and then "not reached"', "The cycle is confirmed at once, the second signature changes nothing", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

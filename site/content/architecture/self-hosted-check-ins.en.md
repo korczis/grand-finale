@@ -17,9 +17,11 @@ og_alt = "Self-hosted check-in and escalation workflows – A Grand Finale card 
 og_image = "social/en/architecture-self-hosted-workflows.png"
 path = "en/architecture/self-hosted-check-ins/"
 question = "How do I run it myself?"
+readers = ["maintainers-founders"]
 status = "simulated"
 status_label = "simulated"
 title_tag = "Self-hosted check-in and escalation workflows · Grand Finale"
+view = "developer"
 
 [extra.adr]
 id = "0008"

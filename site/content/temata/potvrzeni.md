@@ -17,7 +17,9 @@ lead = "Plán se pravidelně ptá a odpověď musí být vědomá: kód z výzvy
 og_alt = "Vědomé potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."
 og_image = "social/cs/topic-confirmation.png"
 path = "temata/potvrzeni/"
+readers = ["everyone"]
 title_tag = "Vědomé potvrzení · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"

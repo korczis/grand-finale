@@ -24,8 +24,10 @@ og_alt = "Attest no contact: a friend signs that they could not reach – A Gran
 og_image = "social/en/actions-attest-no-contact.png"
 path = "en/actions/attest-no-contact/"
 position = [2, 10]
+readers = ["everyone"]
 steps = ["Read the request: which plan and cycle it belongs to and until when it is valid.", "Really try to reach the plan's author in the ways you know.", 'If you could not, sign "no contact" with your key; keep your description to yourself.', 'If you reach them before you sign, sign "contact". If they turn up only after your "no contact", ask them to stand down or answer the challenge themselves; a second, opposite signature from you would only count as a conflict.']
 title_tag = "Attest no contact: a friend signs that they could not reach"
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

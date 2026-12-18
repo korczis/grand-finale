@@ -22,6 +22,7 @@ lead = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku ne
 og_alt = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku…"
 og_image = "social/cs/connector-team-notification.png"
 path = "konektory/predani/oznameni-tymu/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "střední citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

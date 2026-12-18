@@ -21,9 +21,11 @@ og_alt = "Living alone: answer now and then, and keep your peace – A Grand Fin
 og_image = "social/en/audience-living-alone.png"
 path = "en/for/living-alone/"
 portrait = "img/persona-living-alone.webp"
+readers = ["living-alone"]
 steps = ["Every 14 days a challenge goes out to Karel by e-mail, SMS and in a Git repository (only simulated today).", "He answers the first one after 2 days with a signature. His granddaughter set up the key and the repository.", "For the second, copying the code from the SMS within 1 day is enough.", "Each cycle closes as confirmed. Nobody asked his friends and nothing was sent."]
 templates = []
 title_tag = "Living alone: answer now and then, and keep your peace"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -178,6 +180,12 @@ title = "Regular check-ins"
 path = "en/features/trusted-contacts/"
 text = "Rotating friends' keys mid-cycle is a design."
 title = "Trusted contacts"
+
+[extra.opens]
+label = "Timeline"
+path = "en/use-cases/regular-check-in/?view=timeline"
+title = "A regular check-in: you answer and nothing happens"
+view = "timeline"
 
 [[extra.related_audiences]]
 description = "Shares: Unknown is not silence · Regular check-ins · Trusted contacts"

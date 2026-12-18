@@ -54,9 +54,11 @@ og_alt = "Separate conditions per effect – A Grand Finale card illustrating th
 og_image = "social/en/feature-separate-effect-conditions.png"
 path = "en/features/separate-effect-conditions/"
 questions = []
+readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
 status = "proposed"
 status_label = "proposed"
 title_tag = "Separate conditions per effect · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."

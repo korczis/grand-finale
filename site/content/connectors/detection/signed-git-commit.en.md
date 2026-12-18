@@ -21,6 +21,7 @@ lead = "Check in the way you already work: a signed commit that answers one spec
 og_alt = "Checking in with a signed Git commit – A Grand Finale card illustrating the made-up people the page is for: Simulated. Check in the way you already work: a signed commit that answers one specific…"
 og_image = "social/en/connector-git-signed-commit.png"
 path = "en/connectors/detection/signed-git-commit/"
+readers = ["self-hosters", "journalists", "maintainers-founders"]
 role = "authenticator"
 role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
@@ -29,6 +30,7 @@ sensitivity_label = "medium sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "Checking in with a signed Git commit · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

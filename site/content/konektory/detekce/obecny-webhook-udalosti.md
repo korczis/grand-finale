@@ -21,6 +21,7 @@ lead = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu
 og_alt = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Tvé systémy můžou plánu posílat události: přihlášení…"
 og_image = "social/cs/connector-event-webhook.png"
 path = "konektory/detekce/obecny-webhook-udalosti/"
+readers = ["self-hosters", "researchers"]
 role = "transport"
 role_label = "přenos"
 role_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."

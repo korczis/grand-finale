@@ -21,8 +21,10 @@ og_alt = "Digitální pozůstalost, kterou máš pod kontrolou – Karta Grand F
 og_image = "social/cs/audience-digital-legacy.png"
 path = "pro-koho/digitalni-pozustalost/"
 portrait = "img/persona-digital-legacy.webp"
+readers = ["digital-legacy"]
 steps = ["Každých 14 dní Janě přijde výzva e-mailem, SMS a do Git repozitáře (dnes jen v simulaci).", "Jana sedm dní neodpoví, ačkoli všechny tři cesty k ní prokazatelně fungovaly.", "Plán se zeptá tří jejích přátel; dva ze tří potvrdí, že ji nezastihli.", "Shodnou se dva ze tří serverů, uplyne 24hodinová ochranná lhůta a archiv dostane bratr (zatím jen v simulaci)."]
 title_tag = "Digitální pozůstalost, kterou máš pod kontrolou · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -532,6 +534,12 @@ title = "Předání šifrovaného balíku"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/predani-digitalniho-archivu/?view=story"
+title = "Předání digitálního archivu určenému příjemci"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Eskalace a ochranná lhůta"

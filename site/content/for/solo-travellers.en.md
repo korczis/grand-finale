@@ -21,9 +21,11 @@ og_alt = "Travelling solo: a stand-down sent ahead is not enough – A Grand Fin
 og_image = "social/en/audience-solo-travellers.png"
 path = "en/for/solo-travellers/"
 portrait = "img/persona-solo-travellers.webp"
+readers = ["solo-travellers"]
 steps = ["Klára answers the first challenge within 1 day. Then she signs a stand-down for the next cycle, which has not begun.", "The new cycle opens 14 days after the first, as if there were no stand-down. Klára is on a ridge and does not answer for 7 days.", "Ana and Ben sign that they could not contact her. Two of three nodes agree and a 24-hour hold is running.", "After 11 hours Klára gets to a hut with signal and sends the stand-down again. Now it counts: the cycle closes and nothing is handed over."]
 templates = []
 title_tag = "Travelling solo: a stand-down sent ahead is not enough"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -179,6 +181,12 @@ title = "Regular check-ins"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[extra.opens]
+label = "Timeline"
+path = "en/use-cases/planned-absence/?view=timeline"
+title = "A planned absence: a stand-down ahead is not enough"
+view = "timeline"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Separate conditions per effect · Escalation and grace periods"

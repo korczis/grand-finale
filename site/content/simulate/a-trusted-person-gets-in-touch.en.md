@@ -17,8 +17,10 @@ lang = "en"
 og_alt = "Someone you trust gets in touch – A Grand Finale card illustrating the made-up people the page is for: Someone you trust gets in touch: 7 steps, outcome “waiting”. The command line's engine, in your…"
 og_image = "social/en/simulation-trusted-person-reaches.png"
 path = "en/simulate/a-trusted-person-gets-in-touch/"
+readers = ["away-for-a-while"]
 timeline_alt = "Timeline (derived from the simulation): Someone you trust gets in touch"
 title_tag = "Simulation: Someone you trust gets in touch · Grand Finale"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Home"

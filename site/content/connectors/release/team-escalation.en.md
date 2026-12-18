@@ -22,6 +22,7 @@ lead = "When you fall silent, your team gets a short alert you wrote in advance 
 og_alt = "Alerting your team when a member stops checking in – A Grand Finale card illustrating the made-up people the page is for: Documented. When you fall silent, your team gets a short alert you wrote in…"
 og_image = "social/en/connector-team-escalation.png"
 path = "en/connectors/release/team-escalation/"
+readers = ["conflict-zones", "self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "medium sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "Alerting your team when a member stops checking in · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

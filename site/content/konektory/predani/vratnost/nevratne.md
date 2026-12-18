@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Vratnost: nevratné · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jakmile se stane, nejde vzít zpět: zpráva odešla, obsah je venku. Proto přísné podmínky…"
 og_image = "social/cs/facet-release-reversibility-irreversible.png"
 path = "konektory/predani/vratnost/nevratne/"
+readers = ["everyone"]
 title_tag = "Vratnost: nevratné · Konektory předání · Grand Finale"
 value = "irreversible"
 value_label = "nevratné"
 value_text = "Jakmile se stane, nejde vzít zpět: zpráva odešla, obsah je venku. Proto přísné podmínky a ochranná lhůta."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

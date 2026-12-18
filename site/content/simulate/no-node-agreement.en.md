@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "Missing node agreement leads to a pause – A Grand Finale card illustrating the made-up people the page is for: Missing node agreement leads to a pause: 18 steps, outcome “paused”. The command line's…"
 og_image = "social/en/simulation-no-node-agreement.png"
 path = "en/simulate/no-node-agreement/"
+readers = ["conflict-zones"]
 timeline_alt = "Timeline (derived from the simulation): Missing node agreement leads to a pause"
 title_tag = "Simulation: Missing node agreement leads to a pause"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."

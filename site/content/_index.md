@@ -23,11 +23,13 @@ og_alt = "Když se neozveš, co se má stát? – Karta Grand Finale s ilustrac�
 og_image = "social/cs/page-home.png"
 path = ""
 promises_title = "Co platí v každém plánu"
+readers = ["everyone"]
 status_note = "Projekt je ve fázi simulace: všechny kanály a účinky jsou simulované, data syntetická. Nepoužívej ho k ochraně ohrožených lidí."
 timeline_sim = "simulace/predani-digitalniho-archivu/"
 timeline_title = "Od výzvy k rozhodnutí"
 title_tag = "Grand Finale: když se neozveš, co se má stát?"
 today = "Dnes je to simulace: nic se neposílá a všechna data jsou vymyšlená."
+view = "story"
 
 [[extra.academy_lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -60,6 +62,12 @@ portrait = "gen/persona-away.svg"
 situation = "Klára, vymyšlená postava, jde na měsíc sama přes hory. V údolích signál je, nahoře ne. Nastavila si jednoduchou věc: jednou za 14 dní odejde výzva a ona má 7 dní na odpověď. Když ji zmešká, nemá z toho být poplach. Má se jí jen ozvat někdo, komu věří: sestra Lenka, kamarád Ondra nebo sousedka Hana."
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
+[extra.audiences.opens]
+label = "Příběh"
+path = "scenare/ozve-se-ti-blizky-clovek/?view=story"
+title = "Ozve se ti člověk, kterému věříš"
+view = "story"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -69,6 +77,12 @@ path = "pro-koho/digitalni-pozustalost/"
 portrait = "img/persona-digital-legacy.webp"
 situation = "Jana, vymyšlená postava, třídí rodinné fotografie a píše osobní dopis pro dceru. Archiv má jednou dostat její bratr a nikdo jiný, dopis jen dcera. Nechce, aby se cokoli pohnulo jen proto, že chvíli mlčí: samotné ticho nic nedokazuje. Kdo a kdy, určí ona."
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[extra.audiences.opens]
+label = "Příběh"
+path = "scenare/predani-digitalniho-archivu/?view=story"
+title = "Předání digitálního archivu určenému příjemci"
+view = "story"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
@@ -80,6 +94,12 @@ portrait = "img/persona-family-friends.webp"
 situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana jí zavolá a zastihne ji. Ví, co potvrzuje, o kom to je a že její podpis platí jen pro tento cyklus."
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
+[extra.audiences.opens]
+label = "Příběh"
+path = "scenare/potvrzeni-pritelem/?view=story"
+title = "Potvrzení přítelem uzavře cyklus"
+view = "story"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
@@ -89,6 +109,12 @@ path = "pro-koho/novinari/"
 portrait = "img/persona-journalists.webp"
 situation = "Tomáš, vymyšlená postava, je na reportáži daleko od redakce. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešný poplach by pro něj znamenal, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, a to jen kvůli rozbité bráně."
 title = "Novinář v terénu: výpadek brány není mlčení"
+
+[extra.audiences.opens]
+label = "Průběh"
+path = "scenare/vypadek-kontaktu/?view=flow"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+view = "flow"
 
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
@@ -100,6 +126,12 @@ portrait = "img/persona-whistleblowers.webp"
 situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka. Oba si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
 title = "Důvěrný balík s vlastními podmínkami předání"
 
+[extra.audiences.opens]
+label = "Příběh"
+path = "scenare/predani-duverneho-balicku/?view=story"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+view = "story"
+
 [[extra.audiences]]
 description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
@@ -109,6 +141,12 @@ path = "pro-koho/konfliktni-oblasti/"
 portrait = "img/persona-conflict-zones.webp"
 situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Cesty k ní po celé okno prokazatelně fungovaly, ona ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
 title = "Když vypadne infrastruktura a pak se obnoví"
+
+[extra.audiences.opens]
+label = "Příběh"
+path = "scenare/obnova-po-ztrate-spojeni/?view=story"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+view = "story"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -120,6 +158,12 @@ portrait = "img/persona-self-hosters.webp"
 situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce jednou provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
+[extra.audiences.opens]
+label = "Rozhodnutí"
+path = "scenare/nedosazena-shoda-uzlu/?view=decisions"
+title = "Nedosažená shoda serverů vede na pauzu"
+view = "decisions"
+
 [[extra.audiences]]
 description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
@@ -129,6 +173,12 @@ path = "pro-koho/spravci-a-zakladatele/"
 portrait = "img/persona-maintainers-founders.webp"
 situation = "Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní desítky dalších projektů. Práva k forge, registru balíčků i nasazení má jen on. Když se odmlčí, nová verze nevyjde. A kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
 title = "Projekt, který nezůstane bez správce"
+
+[extra.audiences.opens]
+label = "Pro vývojáře"
+path = "scenare/predani-projektu-nastupci/?view=developer"
+title = "Předání projektu jmenovanému nástupci"
+view = "developer"
 
 [[extra.audiences]]
 description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
@@ -140,6 +190,12 @@ portrait = "img/persona-living-alone.webp"
 situation = "Karel, vymyšlená postava, žije sám, pěstuje kytky a čaj si vaří v konvici po babičce. Děti by mu rády volaly každé ráno, jenže jemu to připadá jako dozor. Zároveň ví, že kdyby se dlouho neozval, hned by si toho nikdo nevšiml. Hledal něco mezi tím: krátkou otázku, na kterou odpoví, až bude mít chvíli."
 title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
+[extra.audiences.opens]
+label = "Časová osa"
+path = "scenare/bezne-potvrzeni/?view=timeline"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+view = "timeline"
+
 [[extra.audiences]]
 description = "Ester má před trhy plné ruce práce, na výzvu odpoví pozdě a její podpis přesto všechno zastaví."
 id = "family-business"
@@ -149,6 +205,12 @@ path = "pro-koho/rodinna-firma/"
 portrait = "img/persona-family-business.webp"
 situation = "Ester, vymyšlená postava, vede knihařskou dílnu, kterou převzala od rodičů. Rozdělané zakázky, ceny papíru i přístup k účtům má v hlavě jen ona. Kdyby se dlouho neozvala, měl by někdo vědět, co dál. Jenže před trhy pracuje od rána do noci a telefon leží pod hromadou papíru. Nechce, aby zmeškaný termín vypadal, jako by dílnu zavírala."
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[extra.audiences.opens]
+label = "Příběh"
+path = "scenare/pozdni-odpoved/?view=story"
+title = "Pozdní odpověď cyklus zastaví"
+view = "story"
 
 [[extra.audiences]]
 description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
@@ -160,6 +222,12 @@ portrait = "img/persona-researchers.webp"
 situation = "Arjun, vymyšlená postava, měří vodu v jezeře daleko od města. Stanice nahrává hodnoty sama, příspěvky o projektu má napsané dopředu a platby za úložiště odcházejí automaticky. Kolegové doma proto vidí čilý provoz, i když je Arjun sám už několik dní nedostupný. Chce, aby plán rozlišil, co udělal přístroj a co on."
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
+[extra.audiences.opens]
+label = "Záznam"
+path = "scenare/aktivita-neni-potvrzeni/?view=audit"
+title = "Aktivita není potvrzení"
+view = "audit"
+
 [[extra.audiences]]
 description = "Na Lucíinu výzvu se snaží odpovědět někdo cizí a plán každý jeho pokus odmítne i s důvodem."
 id = "human-rights-defenders"
@@ -169,6 +237,12 @@ path = "pro-koho/obhajci-lidskych-prav/"
 portrait = "img/persona-human-rights-defenders.webp"
 situation = "Lucía, vymyšlená postava, má malou advokátní kancelář a pomáhá lidem, kterým nikdo jiný pomoct nechce. Ví, že někomu by se hodilo, kdyby její ticho nebudilo otázky. Stačilo by poslat za ni pár slov. Chce proto plán, který se nenechá uklidnit zprávou od někoho jiného, a kterému může kdokoli z kanceláře zkontrolovat záznam."
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[extra.audiences.opens]
+label = "Příběh"
+path = "scenare/podvrzene-odpovedi/?view=story"
+title = "Podvržená a znovu použitá odpověď"
+view = "story"
 
 [[extra.audiences]]
 description = "Klára před túrou plán odvolá dopředu, jenže zastaví ho až odvolání, které pošle z chaty."
@@ -180,6 +254,12 @@ portrait = "img/persona-solo-travellers.webp"
 situation = "Klára, vymyšlená postava, chodí po horách sama a má to tak ráda. Před delší túrou chtěla mít klid, a tak plánu dopředu podepsala, že příští cyklus nemá nic dělat. Zdálo se jí to samozřejmé, jako když doma řekne, kdy se vrátí. Plán ale na sliby dopředu nehraje: odvolání platí jen pro cyklus, který právě běží."
 title = "Sólo na cestách: odvolání poslané předem nestačí"
 
+[extra.audiences.opens]
+label = "Časová osa"
+path = "scenare/planovana-nepritomnost/?view=timeline"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+view = "timeline"
+
 [[extra.audiences]]
 description = "Mai se po páteční směně neozve a dva její blízcí dostanou jediné, soukromé upozornění."
 id = "walking-home"
@@ -189,6 +269,12 @@ path = "pro-koho/cesta-domu-v-noci/"
 portrait = "img/persona-walking-home.webp"
 situation = "Mai, vymyšlená postava, končí v pátek pozdě a domů to má kousek pěšky. Cestu zná a chodí ji ráda. Přesto se s blízkými domluvila, že by chtěli vědět, kdyby se neozvala. Nechce sdílet polohu ani psát každému zvlášť. Dnes potvrzení chybí. Proč, to plán neví a nikomu to netvrdí."
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[extra.audiences.opens]
+label = "Časová osa"
+path = "scenare/vecerni-cesta-domu/?view=timeline"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+view = "timeline"
 
 [[extra.connector_families]]
 count = 21

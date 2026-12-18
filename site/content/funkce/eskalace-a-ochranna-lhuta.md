@@ -43,9 +43,11 @@ limits = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní
 og_alt = "Eskalace a ochranná lhůta – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta…"
 og_image = "social/cs/feature-escalation-grace.png"
 path = "funkce/eskalace-a-ochranna-lhuta/"
+readers = ["away-for-a-while", "digital-legacy", "family-friends", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Eskalace a ochranná lhůta · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."

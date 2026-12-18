@@ -19,12 +19,14 @@ og_alt = "An evening walk home: one notice and nothing more – A Grand Finale c
 og_image = "social/en/use-case-evening-walk.png"
 outcome = "Her sister and her flatmate get one simulated notice that contact is lost. The [plan](/grand-finale/en/glossary/#plan) asks no [friends](/grand-finale/en/glossary/#friend), because it hands nothing over."
 path = "en/use-cases/evening-walk-home/"
+readers = ["walking-home"]
 recipients = "Only Mai's sister and her flatmate, and only one notice with no position and no document (simulated)."
 sim_path = "en/simulate/evening-walk-home/"
 situation = "Mai walks home from work on a Friday. She does not confirm within 90 minutes that she is home, and the way by SMS verifiably worked the whole time."
 table = [["Normal course", "Mai walks home from work on a Friday. She does not confirm within 90 minutes that she is home, and the way by SMS verifiably worked the whole time.", "Her sister and her flatmate get one simulated notice that contact is lost. The plan asks no friends, because it hands nothing over.", ["The chosen people get a notice (simulated)"]], ["Exception", "Mai answers with the code on the way", "The cycle closes and nobody hears a thing", ["The cycle closes calmly"]], ["Exception", "It cannot be shown that SMS worked", "The plan stops and tells nobody", ["The system stops and waits for a person"]], ["Exception", "Mai sends a call for help herself", "The notice goes out at once, without waiting for the window to end", ["The chosen people get a notice (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): An evening walk home: one notice and nothing more"
 title_tag = "An evening walk home: one notice and nothing more · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]

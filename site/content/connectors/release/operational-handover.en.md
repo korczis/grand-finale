@@ -22,6 +22,7 @@ lead = "When you stop checking in, your successor receives a map of what runs an
 og_alt = "Operational handover: who takes over your servers and services – A Grand Finale card illustrating the made-up people the page is for: Proposed. When you stop checking in, your successor receives a…"
 og_image = "social/en/connector-operational-handover.png"
 path = "en/connectors/release/operational-handover/"
+readers = ["self-hosters", "maintainers-founders", "family-business"]
 reversibility = "revocable"
 reversibility_label = "revocable"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Operational handover: who takes over your servers and services"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

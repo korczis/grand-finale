@@ -15,7 +15,9 @@ lang = "cs"
 og_alt = "Ticho není důkaz: návrh a ověření Grand Finale – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda…"
 og_image = "social/cs/page-paper.png"
 path = "o-projektu/clanek/"
+readers = ["everyone"]
 title_tag = "Ticho není důkaz: návrh a ověření Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Domů"

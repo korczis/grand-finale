@@ -105,9 +105,11 @@ limits = "The editor is a per-node form: you cannot draw the plan or add a node 
 og_alt = "Plan editor – A Grand Finale card illustrating the made-up people the page is for: Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a…"
 og_image = "social/en/feature-visual-editor.png"
 path = "en/features/visual-editor/"
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Plan editor · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."

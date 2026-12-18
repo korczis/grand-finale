@@ -21,6 +21,7 @@ lead = "A family member you named as emergency contact can sign what they know: 
 og_alt = "An emergency contact in your family reports what they know – A Grand Finale card illustrating the made-up people the page is for: Documented. A family member you named as emergency contact can sign…"
 og_image = "social/en/connector-emergency-contact.png"
 path = "en/connectors/detection/emergency-contact/"
+readers = ["family-friends", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
 role = "attestation"
 role_label = "a person's attestation"
 role_text = "Someone you trust signs what they know: that they reached you, or that they did not. It is testimony, not a decision."
@@ -29,6 +30,7 @@ sensitivity_label = "high sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "An emergency contact in your family reports what they know"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."

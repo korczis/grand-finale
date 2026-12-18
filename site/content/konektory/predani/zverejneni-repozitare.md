@@ -22,6 +22,7 @@ lead = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozi
 og_alt = "Zveřejnění soukromého repozitáře, když se neozveš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí a…"
 og_image = "social/cs/connector-repository-visibility.png"
 path = "konektory/predani/zverejneni-repozitare/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Zveřejnění soukromého repozitáře, když se neozveš · Grand Finale"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

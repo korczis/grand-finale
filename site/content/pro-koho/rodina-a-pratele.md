@@ -21,9 +21,11 @@ og_alt = "Co uvidí přítel, když ho požádáš o potvrzení – Karta Grand 
 og_image = "social/cs/audience-family-friends.png"
 path = "pro-koho/rodina-a-pratele/"
 portrait = "img/persona-family-friends.webp"
+readers = ["family-friends"]
 steps = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
 templates = []
 title_tag = "Co uvidí přítel, když ho požádáš o potvrzení · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -496,6 +498,12 @@ title = "Důvěryhodné kontakty"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
 title = "Eskalace a ochranná lhůta"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/potvrzeni-pritelem/?view=story"
+title = "Potvrzení přítelem uzavře cyklus"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Sdílí: Přítel potvrzuje pod vlastní identitou · Důvěryhodné kontakty · Eskalace a ochranná lhůta"

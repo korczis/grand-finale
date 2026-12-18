@@ -31,9 +31,11 @@ og_alt = "Encrypted bundle handover – A Grand Finale card illustrating the mad
 og_image = "social/en/feature-encrypted-bundle.png"
 path = "en/features/encrypted-bundle/"
 questions = []
+readers = ["digital-legacy", "whistleblowers"]
 status = "proposed"
 status_label = "proposed"
 title_tag = "Encrypted bundle handover · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."

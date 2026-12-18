@@ -22,6 +22,7 @@ lead = "When the plan can no longer reach you, it tells your team on Slack or Di
 og_alt = "A Slack or Discord notice to your team when you drop out – A Grand Finale card illustrating the made-up people the page is for: Documented. When the plan can no longer reach you, it tells your team…"
 og_image = "social/en/connector-team-notification.png"
 path = "en/connectors/release/team-notification/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "medium sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "A Slack or Discord notice to your team when you drop out"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

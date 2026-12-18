@@ -21,9 +21,11 @@ og_alt = "Důvěrný balík s vlastními podmínkami předání – Karta Grand 
 og_image = "social/cs/audience-whistleblowers.png"
 path = "pro-koho/whistlebloweri/"
 portrait = "img/persona-whistleblowers.webp"
+readers = ["whistleblowers"]
 steps = ["Plán nese podpis Petřiným klíčem. Každá změna chce nový podpis.", "Okno vyprší, dva ze tří přátel potvrdí, že ji nezastihli, a servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta; do jejího konce může Petra vše zastavit.", "Petra podepíše odvolání svým klíčem: nic se nepředá a cyklus se uzavře."]
 templates = []
 title_tag = "Důvěrný balík s vlastními podmínkami předání · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -314,6 +316,12 @@ title = "Samostatné podmínky každého účinku"
 path = "funkce/overeni-dukazu/"
 text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/predani-duverneho-balicku/?view=story"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Sdílí: Podvržená a znovu použitá odpověď · Ochranná lhůta a odvolání · Běží jen autorizovaná revize plánu · Samostatné podmínky každého účinku"

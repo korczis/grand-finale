@@ -21,6 +21,7 @@ lead = "A bot sends you a challenge on Telegram and you reply with its code. Rea
 og_alt = "Check in through a Telegram bot – A Grand Finale card illustrating the made-up people the page is for: Proposed. A bot sends you a challenge on Telegram and you reply with its code. Read ticks or…"
 og_image = "social/en/connector-telegram-bot.png"
 path = "en/connectors/detection/telegram-bot-check-in/"
+readers = ["family-friends", "conflict-zones", "journalists"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Check in through a Telegram bot · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."

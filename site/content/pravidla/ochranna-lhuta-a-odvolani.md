@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Ochranná lhůta a odvolání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího…"
 og_image = "social/cs/rule-hold-and-stand-down.png"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
+readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Ochranná lhůta a odvolání · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."

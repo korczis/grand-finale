@@ -21,8 +21,10 @@ og_alt = "Cesta domů v noci: když se neozveš, blízcí se to dozví – Karta
 og_image = "social/cs/audience-walking-home.png"
 path = "pro-koho/cesta-domu-v-noci/"
 portrait = "img/persona-walking-home.webp"
+readers = ["walking-home"]
 steps = ["V pátek ve 22:30 odejde Mai výzva přes SMS (dnes jen v simulaci).", "Za 90 minut na ni neodpoví, i když cesta přes SMS po celou dobu prokazatelně fungovala.", "Do 2 minut se dva ze tří serverů shodnou, že vidí totéž.", "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí."]
 title_tag = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -170,6 +172,12 @@ title = "Pravidelné výzvy"
 path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
+
+[extra.opens]
+label = "Časová osa"
+path = "scenare/vecerni-cesta-domu/?view=timeline"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+view = "timeline"
 
 [[extra.related_audiences]]
 description = "Sdílí: Shoda serverů na stejném stavu · Neznámý stav není mlčení · Simulátor s virtuálním časem"

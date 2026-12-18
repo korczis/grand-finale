@@ -64,6 +64,8 @@ const SCENARIO_VIEWS: [&str; 8] = [
     "legal",
     "developer",
 ];
+/// What a page for no audience in particular declares.
+const EVERYONE: &str = "everyone";
 const DESC_MIN: usize = 50;
 const DESC_MAX: usize = 170;
 const TITLE_MAX: usize = 65;
@@ -217,6 +219,9 @@ struct Audience {
     slug_cs: String,
     slug_en: String,
     use_case: String,
+    /// The view of that use case this audience starts with; `view_problems` refuses one the
+    /// scenario page does not have.
+    default_view: String,
     /// The connector groups this audience's situation uses; the atlas refuses a connector tagged
     /// with the audience outside them.
     connector_groups: Vec<String>,
@@ -301,6 +306,18 @@ fn limit_problems(a: &Audience) -> Vec<String> {
             )
         })
         .collect()
+}
+
+fn view_problems(a: &Audience) -> Vec<String> {
+    if SCENARIO_VIEWS.contains(&a.default_view.as_str()) {
+        return Vec::new();
+    }
+    vec![format!(
+        "audience '{}': default_view '{}' is no view of a scenario ({})",
+        a.id,
+        a.default_view,
+        SCENARIO_VIEWS.join(", ")
+    )]
 }
 
 #[derive(Deserialize)]
@@ -1203,6 +1220,17 @@ impl Ctx<'_> {
     }
 }
 
+impl Ctx<'_> {
+    /// The scenario of an audience, opened in the view that audience starts with.
+    fn opens(&self, a: &Audience, lang: &str) -> Value {
+        let scenario = self.link_use_case(&a.use_case, lang);
+        let path = scenario["path"].as_str().expect("a use case has a page");
+        json!({"view": a.default_view, "title": scenario["title"],
+               "label": self.reg.ui(lang, &format!("view_{}", a.default_view)),
+               "path": format!("{path}?view={}", a.default_view)})
+    }
+}
+
 /// The FAQ entries whose answer cites an entity, as links to their anchors on the FAQ page: the
 /// inverse of `Faq::rules` and `Faq::features`.
 fn faq_citing(reg: &Registry, lang: &str, cites: impl Fn(&Faq) -> bool) -> Vec<Value> {
@@ -1373,6 +1401,82 @@ struct Page {
 }
 
 impl Page {
+    /// The view this page is, in the words of the scenario views. A page that is no scenario can
+    /// also be an `overview`, a list that leads further, or a `reference` to look things up in. A
+    /// new kind of page has to decide here.
+    fn view(&self) -> &'static str {
+        match self.kind {
+            Kind::Home
+            | Kind::Academy
+            | Kind::AcademyLesson
+            | Kind::Audience
+            | Kind::UseCase
+            | Kind::About => "story",
+            Kind::How | Kind::Simulation | Kind::OwnKeys => "flow",
+            Kind::Rule => "decisions",
+            Kind::Architecture | Kind::ArchPage | Kind::Api => "developer",
+            Kind::Feature
+            | Kind::Faq
+            | Kind::Glossary
+            | Kind::Paper
+            | Kind::DetectionConnector
+            | Kind::ReleaseConnector
+            | Kind::CatalogEntry => "reference",
+            Kind::Audiences
+            | Kind::UseCases
+            | Kind::Features
+            | Kind::Rules
+            | Kind::Simulate
+            | Kind::Connectors
+            | Kind::DetectionConnectors
+            | Kind::DetectionFacet
+            | Kind::DetectionFacetValue
+            | Kind::ReleaseConnectors
+            | Kind::ReleaseFacet
+            | Kind::ReleaseFacetValue
+            | Kind::Topics
+            | Kind::Topic
+            | Kind::Catalog => "overview",
+        }
+    }
+
+    /// Whom this page is for (`readers`): the audience it tells about, else the audiences it is linked with,
+    /// else those who start with the view it is, else everyone. The home page lists them all and is
+    /// for everyone.
+    fn audience(&self, reg: &Registry) -> Vec<String> {
+        let id = |v: &Value| v["id"].as_str().map(String::from);
+        let named: Vec<String> = match self.kind {
+            Kind::Home => vec![],
+            Kind::Audience => self.extra["id"]
+                .as_str()
+                .map(String::from)
+                .into_iter()
+                .collect(),
+            Kind::Simulation => id(&self.extra["story"]["audience"]).into_iter().collect(),
+            _ => self
+                .extra
+                .get("audiences")
+                .and_then(Value::as_array)
+                .map(|all| all.iter().filter_map(id).collect())
+                .unwrap_or_default(),
+        };
+        if !named.is_empty() {
+            return named;
+        }
+        let start = |a: &&Audience| a.default_view == self.view() && a.default_view != "story";
+        let start: Vec<String> = reg
+            .audiences
+            .iter()
+            .filter(start)
+            .map(|a| a.id.clone())
+            .collect();
+        if start.is_empty() {
+            vec![EVERYONE.into()]
+        } else {
+            start
+        }
+    }
+
     /// The overview a detail page belongs to.
     fn kind_overview(&self) -> Kind {
         match self.kind {
@@ -1407,6 +1511,8 @@ impl Page {
         let mut extra = self.extra.clone();
         extra.insert("lang".into(), json!(self.lang));
         extra.insert("path".into(), json!(self.path));
+        extra.insert("readers".into(), json!(self.audience(reg)));
+        extra.insert("view".into(), json!(self.view()));
         extra.insert("alt".into(), json!(self.alt));
         extra.insert("alt_lang".into(), json!(other(&self.lang)));
         let tag = if chars(&self.title) + chars(SITE_NAME) + 3 <= TITLE_MAX
@@ -1854,6 +1960,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 l["situation"] = json!(a.get(lang).situation);
                 l["image_alt"] = json!(ui(&format!("alt_{}", a.motif)));
                 l["portrait"] = json!(portrait(ctx, a));
+                l["opens"] = ctx.opens(a, lang);
                 l
             })
             .collect();
@@ -2094,6 +2201,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "path": route(Kind::Simulation, lang, Some(slug(lang, &uc.slug_cs, &uc.slug_en)))}),
             );
             extra.insert("use_case".into(), ctx.link_use_case(&a.use_case, lang));
+            extra.insert("opens".into(), ctx.opens(a, lang));
             extra.insert(
                 "also".into(),
                 json!(a
@@ -3336,6 +3444,7 @@ fn check_registry(ctx: &mut Ctx) {
             }
         }
         probs.extend(limit_problems(a));
+        probs.extend(view_problems(a));
         for u in std::iter::once(&a.use_case).chain(&a.also) {
             if !has("use_case", u) {
                 probs.push(format!("audience '{}': unknown use case '{u}'", a.id));
@@ -4648,6 +4757,21 @@ mod tests {
         a.en.on_effect = "After one of three friends signs, the brother gets it.".into();
         let p = stories::problems(&a.told("en"), &truth).join("\n");
         assert!(p.contains("says 'one of three friends'"), "{p}");
+    }
+
+    #[test]
+    fn an_audience_starting_with_a_view_no_scenario_has_is_refused() {
+        let reg = Registry::load(&crate::root()).expect("the registry parses");
+        for mut a in reg.audiences {
+            assert_eq!(view_problems(&a), Vec::<String>::new(), "{}", a.id);
+            a.default_view = "overview".into();
+            let problems = view_problems(&a);
+            assert_eq!(problems.len(), 1);
+            assert!(
+                problems[0].contains(&a.id) && problems[0].contains("'overview'"),
+                "{problems:?}"
+            );
+        }
     }
 
     #[test]

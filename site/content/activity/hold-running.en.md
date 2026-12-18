@@ -24,8 +24,10 @@ og_alt = "The hold is running: the last moment to stop everything – A Grand Fi
 og_image = "social/en/activity-hold-running.png"
 path = "en/activity/hold-running/"
 position = [10, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "The hold is running: the last moment to stop everything"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"

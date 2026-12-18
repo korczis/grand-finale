@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Shoda serverů na stejném stavu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín…"
 og_image = "social/cs/rule-node-agreement.png"
 path = "pravidla/shoda-uzlu/"
+readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Shoda serverů na stejném stavu · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."

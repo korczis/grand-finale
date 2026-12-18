@@ -22,6 +22,7 @@ lead = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to sl
 og_alt = "Přístup k API pro nástupce: nový token místo tvého – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to…"
 og_image = "social/cs/connector-api-token-handover.png"
 path = "konektory/predani/predani-api-tokenu/"
+readers = ["self-hosters"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "controlled-access"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Přístup k API pro nástupce: nový token místo tvého · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

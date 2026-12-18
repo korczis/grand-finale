@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: ověření identity · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto…"
 og_image = "social/cs/facet-detection-role-authenticator.png"
 path = "konektory/detekce/co-dela/overeni-identity/"
+readers = ["everyone"]
 title_tag = "Co dělá: ověření identity · Konektory detekce · Grand Finale"
 value = "authenticator"
 value_label = "ověření identity"
 value_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

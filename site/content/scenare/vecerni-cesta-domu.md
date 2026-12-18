@@ -19,12 +19,14 @@ og_alt = "Večerní cesta domů: jedno upozornění a nic víc – Karta Grand F
 og_image = "social/cs/use-case-evening-walk.png"
 outcome = "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. [Přátel](/grand-finale/slovnik/#friend) se [plán](/grand-finale/slovnik/#plan) neptá, protože nic nepředává."
 path = "scenare/vecerni-cesta-domu/"
+readers = ["walking-home"]
 recipients = "Jen Maina sestra a spolubydlící, a to jedno upozornění bez polohy a bez dokumentu (simulace)."
 sim_path = "simulace/vecerni-cesta-domu/"
 situation = "Mai se v pátek vrací z práce pěšky. Do 90 minut nepotvrdí, že je doma, a cesta přes SMS po celou dobu prokazatelně fungovala."
 table = [["Běžný průběh", "Mai se v pátek vrací z práce pěšky. Do 90 minut nepotvrdí, že je doma, a cesta přes SMS po celou dobu prokazatelně fungovala.", "Sestra a spolubydlící dostanou jedno simulované upozornění, že kontakt chybí. Přátel se plán neptá, protože nic nepředává.", ["Vybraní lidé dostanou upozornění (simulace)"]], ["Výjimka", "Mai odpoví kódem během cesty", "Cyklus se zavře a nikdo se nic nedozví", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Nejde ověřit, že SMS fungovaly", "Plán se zastaví a neupozorní nikoho", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Mai sama pošle tísňové volání", "Upozornění odejde hned, na konec okna se nečeká", ["Vybraní lidé dostanou upozornění (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Večerní cesta domů: jedno upozornění a nic víc"
 title_tag = "Večerní cesta domů: jedno upozornění a nic víc · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]

@@ -25,8 +25,10 @@ og_alt = "Cycle closed: how it ended and what comes next – A Grand Finale card
 og_image = "social/en/feedback-cycle-closed.png"
 path = "en/feedback/cycle-closed/"
 position = [3, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Cycle closed: how it ended and what comes next · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

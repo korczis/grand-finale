@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Status: simulated · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Driven by the Grand Finale engine on made-up data. No real effect is possible…"
 og_image = "social/en/facet-detection-status-simulated.png"
 path = "en/connectors/detection/status/simulated/"
+readers = ["everyone"]
 title_tag = "Status: simulated · Detection connectors · Grand Finale"
 value = "simulated"
 value_label = "simulated"
 value_text = "Driven by the Grand Finale engine on made-up data. No real effect is possible."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

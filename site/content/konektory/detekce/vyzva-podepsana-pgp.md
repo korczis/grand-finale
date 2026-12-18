@@ -21,6 +21,7 @@ lead = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis který
 og_alt = "Potvrzení výzvy podpisem PGP klíčem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem…"
 og_image = "social/cs/connector-pgp-signed-challenge.png"
 path = "konektory/detekce/vyzva-podepsana-pgp/"
+readers = ["journalists", "whistleblowers", "self-hosters", "human-rights-defenders"]
 role = "authenticator"
 role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení výzvy podpisem PGP klíčem · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."

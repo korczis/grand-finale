@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Stav: popsáno · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne…"
 og_image = "social/cs/facet-detection-status-documented.png"
 path = "konektory/detekce/stav/popsano/"
+readers = ["everyone"]
 title_tag = "Stav: popsáno · Konektory detekce · Grand Finale"
 value = "documented"
 value_label = "popsáno"
 value_text = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

@@ -29,9 +29,11 @@ limits = "Test keys are public and valid for no service."
 og_alt = "Simulator with virtual time – A Grand Finale card illustrating the made-up people the page is for: A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI…"
 og_image = "social/en/feature-simulator.png"
 path = "en/features/simulator/"
+readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Simulator with virtual time · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."

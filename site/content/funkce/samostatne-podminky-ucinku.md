@@ -54,9 +54,11 @@ og_alt = "Samostatné podmínky každého účinku – Karta Grand Finale s ilus
 og_image = "social/cs/feature-separate-effect-conditions.png"
 path = "funkce/samostatne-podminky-ucinku/"
 questions = []
+readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "solo-travellers"]
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Samostatné podmínky každého účinku · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."

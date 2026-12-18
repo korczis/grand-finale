@@ -21,6 +21,7 @@ lead = "A death certificate can be a condition for effects that cannot be undone
 og_alt = "Death record evidence: a careful condition for final effects – A Grand Finale card illustrating the made-up people the page is for: Proposed. A death certificate can be a condition for effects that…"
 og_image = "social/en/connector-death-record-evidence.png"
 path = "en/connectors/detection/death-record-evidence/"
+readers = ["digital-legacy", "family-friends"]
 role = "evidence"
 role_label = "external evidence"
 role_text = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Death record evidence: a careful condition for final effects"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."

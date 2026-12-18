@@ -21,6 +21,7 @@ lead = "The challenge arrives in an encrypted Matrix room and you answer from a 
 og_alt = "Check in over Matrix in an encrypted room – A Grand Finale card illustrating the made-up people the page is for: Proposed. The challenge arrives in an encrypted Matrix room and you answer from a…"
 og_image = "social/en/connector-matrix-check-in.png"
 path = "en/connectors/detection/matrix-check-in/"
+readers = ["self-hosters", "journalists"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Check in over Matrix in an encrypted room · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."

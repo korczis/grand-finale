@@ -17,8 +17,10 @@ lang = "en"
 og_alt = "The same silence, a more cautious rule – A Grand Finale card illustrating the made-up people the page is for: The same silence, a more cautious rule: 17 steps, outcome “paused”. The command line's…"
 og_image = "social/en/simulation-cautious-policy.png"
 path = "en/simulate/cautious-policy/"
+readers = ["self-hosters"]
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "Simulation: The same silence, a more cautious rule · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."

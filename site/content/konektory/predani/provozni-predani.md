@@ -22,6 +22,7 @@ lead = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běž�
 og_alt = "Provozní předání: kdo převezme servery a služby – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a…"
 og_image = "social/cs/connector-operational-handover.png"
 path = "konektory/predani/provozni-predani/"
+readers = ["self-hosters", "maintainers-founders", "family-business"]
 reversibility = "revocable"
 reversibility_label = "odvolatelné"
 role = "delegation"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Provozní předání: kdo převezme servery a služby · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

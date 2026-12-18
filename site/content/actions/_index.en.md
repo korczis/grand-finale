@@ -14,7 +14,9 @@ lead = "For each action: who may take it, until when, what it causes, and what i
 og_alt = "Actions – A Grand Finale card illustrating the made-up people the page is for: What each person can do in a plan: confirm they are well, sign an attestation, stand down, register a key or revise the…"
 og_image = "social/en/page-actions.png"
 path = "en/actions/"
+readers = ["everyone"]
 title_tag = "Actions · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

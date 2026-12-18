@@ -24,8 +24,10 @@ og_alt = "Potvrdit výzvu: vědomě říct, že jsi v pořádku – Karta Grand 
 og_image = "social/cs/actions-confirm-check-in.png"
 path = "akce/potvrdit-vyzvu/"
 position = [1, 10]
+readers = ["everyone"]
 steps = ["Přečti si výzvu: říká, ke kterému plánu a cyklu patří a do kdy platí.", "Odpověz na kanálu, kterým přišla, svým podpisem nebo kódem z výzvy.", "Zkontroluj potvrzení o přijetí; od té chvíle je cyklus uzavřený."]
 title_tag = "Potvrdit výzvu: vědomě říct, že jsi v pořádku · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

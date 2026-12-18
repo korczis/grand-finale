@@ -13,7 +13,9 @@ lang = "cs"
 og_alt = "O projektu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném…"
 og_image = "social/cs/page-about.png"
 path = "o-projektu/"
+readers = ["everyone"]
 title_tag = "O projektu · Grand Finale"
+view = "story"
 
 [[extra.crumbs]]
 label = "Domů"

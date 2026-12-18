@@ -15,9 +15,11 @@ lang = "en"
 og_alt = "Walk a handover with your own keys – A Grand Finale card illustrating the made-up people the page is for: Your browser makes real signing keys. You sign the check-in, the friends’ answers and the…"
 og_image = "social/en/page-own-keys.png"
 path = "en/simulate/own-keys/"
+readers = ["journalists"]
 run = "sim/maintainer-handover.json"
 silence = "Stay silent for all 7 days"
 title_tag = "Walk a handover with your own keys · Grand Finale"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Home"

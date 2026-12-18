@@ -17,7 +17,9 @@ lang = "cs"
 og_alt = "Stav · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy…"
 og_image = "social/cs/facet-release-status.png"
 path = "konektory/predani/stav/"
+readers = ["everyone"]
 title_tag = "Stav · Konektory předání · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

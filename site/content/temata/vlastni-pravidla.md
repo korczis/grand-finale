@@ -17,7 +17,9 @@ lead = "Plán si sestavíš a napíšeš k němu vlastní pravidlo. Pravidlo jen
 og_alt = "Tvoje pravidla a meze – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak si plán upravíš, co smí tvoje pravidlo navrhnout a co nikdy nepřekročí ani po změně."
 og_image = "social/cs/topic-own-rules.png"
 path = "temata/vlastni-pravidla/"
+readers = ["everyone"]
 title_tag = "Tvoje pravidla a meze · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "effected"

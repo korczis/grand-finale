@@ -19,9 +19,11 @@ lang = "en"
 og_alt = "Friends' quorum: at least as many friends as the plan asks – A Grand Finale card illustrating the made-up people the page is for: The quorum is met when at least as many distinct friends with…"
 og_image = "social/en/rule-quorum-of-friends.png"
 path = "en/rules/friends-quorum/"
+readers = ["family-friends", "maintainers-founders", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Friends' quorum: at least as many friends as the plan asks"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."

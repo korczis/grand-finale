@@ -22,6 +22,7 @@ lead = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Teleg
 og_alt = "Zpráva přes Matrix nebo Telegram, když se neozveš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo…"
 og_image = "social/cs/connector-secure-messenger-notice.png"
 path = "konektory/predani/oznameni-v-messengeru/"
+readers = ["journalists", "conflict-zones", "whistleblowers", "human-rights-defenders"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "střední citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Zpráva přes Matrix nebo Telegram, když se neozveš · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

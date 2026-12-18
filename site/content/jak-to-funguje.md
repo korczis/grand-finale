@@ -18,9 +18,11 @@ model_path = "architektura/model-planu/"
 og_alt = "Jak to funguje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ…"
 og_image = "social/cs/page-how.png"
 path = "jak-to-funguje/"
+readers = ["journalists"]
 reference = "silent-release"
 rules_path = "pravidla/"
 title_tag = "Jak to funguje · Grand Finale"
+view = "flow"
 
 [[extra.cases]]
 end = "confirmed"

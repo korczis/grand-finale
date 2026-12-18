@@ -25,8 +25,10 @@ og_image = "social/cs/people-operator.png"
 path = "lide/provozovatel/"
 portrait = "gen/person-operator.svg"
 position = [6, 7]
+readers = ["everyone"]
 steps = []
 title_tag = "Provozovatel: plán hostuje, ale nerozhoduje · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

@@ -13,7 +13,9 @@ lang = "en"
 og_alt = "FAQ – A Grand Finale card illustrating the made-up people the page is for: Short answers to common questions about Grand Finale: death, late replies, outages, friends and the operator."
 og_image = "social/en/page-faq.png"
 path = "en/faq/"
+readers = ["everyone"]
 title_tag = "FAQ · Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Home"

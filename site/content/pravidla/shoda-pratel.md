@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Shoda přátel: aspoň tolik přátel, kolik plán žádá – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Shoda je splněná, když aspoň tolik různých přátel s různými klíči, kolik…"
 og_image = "social/cs/rule-quorum-of-friends.png"
 path = "pravidla/shoda-pratel/"
+readers = ["family-friends", "maintainers-founders", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Shoda přátel: aspoň tolik přátel, kolik plán žádá · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."

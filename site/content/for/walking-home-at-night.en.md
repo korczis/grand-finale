@@ -21,8 +21,10 @@ og_alt = "Walking home at night: a missed check-in tells your people – A Grand
 og_image = "social/en/audience-walking-home.png"
 path = "en/for/walking-home-at-night/"
 portrait = "img/persona-walking-home.webp"
+readers = ["walking-home"]
 steps = ["On Friday at 22:30 a challenge goes out to Mai by SMS (only simulated today).", "She does not answer it for 90 minutes, although the way by SMS verifiably worked the whole time.", "Within 2 minutes two of three nodes agree that they see the same thing.", "Her sister and her flatmate get one simulated notice that contact is missing."]
 title_tag = "Walking home at night: a missed check-in tells your people"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -170,6 +172,12 @@ title = "Regular check-ins"
 path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
+
+[extra.opens]
+label = "Timeline"
+path = "en/use-cases/evening-walk-home/?view=timeline"
+title = "An evening walk home: one notice and nothing more"
+view = "timeline"
 
 [[extra.related_audiences]]
 description = "Shares: Node agreement on the same state · Unknown is not silence · Simulator with virtual time"

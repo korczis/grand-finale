@@ -25,8 +25,10 @@ og_alt = "Friends asked: try to reach them and sign the result – A Grand Final
 og_image = "social/en/feedback-friends-asked.png"
 path = "en/feedback/friends-asked/"
 position = [5, 10]
+readers = ["everyone"]
 steps = ["Read what the plan knows and when it needs your answer.", "Try to reach the person your own way: by phone, in person or any other route you know.", "Sign “reached” only if you really spoke with them; otherwise sign “not reached”."]
 title_tag = "Friends asked: try to reach them and sign the result"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

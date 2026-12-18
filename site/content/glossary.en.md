@@ -13,7 +13,9 @@ lang = "en"
 og_alt = "Glossary – A Grand Finale card illustrating the made-up people the page is for: What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the…"
 og_image = "social/en/page-glossary.png"
 path = "en/glossary/"
+readers = ["everyone"]
 title_tag = "Glossary · Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Home"

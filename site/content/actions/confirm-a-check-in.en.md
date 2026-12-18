@@ -24,8 +24,10 @@ og_alt = "Confirm a check-in: say deliberately that you are fine – A Grand Fin
 og_image = "social/en/actions-confirm-check-in.png"
 path = "en/actions/confirm-a-check-in/"
 position = [1, 10]
+readers = ["everyone"]
 steps = ["Read the challenge: it says which plan and cycle it belongs to and until when it is valid.", "Answer on the channel it came by, with your signature or the code from the challenge.", "Check the receipt; from that moment the cycle is closed."]
 title_tag = "Confirm a check-in: say deliberately that you are fine"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

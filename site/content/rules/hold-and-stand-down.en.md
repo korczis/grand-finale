@@ -19,9 +19,11 @@ lang = "en"
 og_alt = "The hold and the stand-down – A Grand Finale card illustrating the made-up people the page is for: A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and…"
 og_image = "social/en/rule-hold-and-stand-down.png"
 path = "en/rules/hold-and-stand-down/"
+readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The hold and the stand-down · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."

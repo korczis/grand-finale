@@ -21,6 +21,7 @@ lead = "Answer the challenge with a message signed by your wallet's key. An ordi
 og_alt = "Checking in with a message signed by your wallet key – A Grand Finale card illustrating the made-up people the page is for: Documented. Answer the challenge with a message signed by your wallet's…"
 og_image = "social/en/connector-blockchain-signed-message.png"
 path = "en/connectors/detection/blockchain-signed-message/"
+readers = ["self-hosters"]
 role = "authenticator"
 role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
@@ -29,6 +30,7 @@ sensitivity_label = "medium sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "Checking in with a message signed by your wallet key"
+view = "reference"
 
 [extra.adapter]
 id = "channel.chain"
