@@ -112,10 +112,24 @@ test('a page that plays runs never draws the graph of the whole plan', () => {
 
 test('the walk with the reader\'s own keys stands among the simulations and is found', async ({ page }) => {
   await page.goto(`${BASE}en/simulate/own-keys/`);
-  const here = page.locator('nav [aria-current=page]:visible');
+  const here = page.locator('#sidebar [aria-current=page]');
   await expect(here).toHaveAttribute('href', `${BASE}en/simulate/own-keys/`);
   for (const [lang, at] of [['cs', 'simulace/vlastni-klice/'], ['en', 'en/simulate/own-keys/']]) {
     const { entries } = json(`gen/nav/search.${lang}.json`);
     expect(entries.filter((e) => e.path === at).map((e) => e.t), lang).toEqual(['simulation']);
+  }
+});
+
+test('the plan walked with the reader\'s own keys is drawn whole on a desktop', async ({ page }) => {
+  for (const width of [1440, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${BASE}en/simulate/own-keys/`);
+    await page.locator('[data-own-keys] [data-graph]').scrollIntoViewIfNeeded();
+    await expect.poll(() => page.evaluate(() => {
+      const { cy } = document.querySelector('[data-graph-canvas]').__gf || {};
+      if (!cy || cy.nodes('.node').empty()) return 'not drawn';
+      const b = cy.nodes('.node').renderedBoundingBox();
+      return b.x1 >= -1 && b.y1 >= -1 && b.x2 <= cy.width() + 1 && b.y2 <= cy.height() + 1;
+    }), `${width} px`).toBe(true);
   }
 });
