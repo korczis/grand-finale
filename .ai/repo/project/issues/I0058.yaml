@@ -19,4 +19,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:07:29Z
+started_at: 2026-12-18T21:07:09Z
+started_event: sha256:d77baf3f299d470e1b4bf8b137460c56eaa49e8daf5044e4d7dcf50b6d7fba3e
+verified_at: 2026-12-18T21:07:16Z
+verified_event: sha256:e048661aa18b0b5f0606f5c0a7677ac6deb7ab61ff09981980db0ba22c3dc62d
+completed_at: 2026-12-18T21:07:29Z
+completed_event: sha256:c929da8d99c5bde5d89034dc3e83212ead331c2cabc1406cfda7e59d2e3652cc
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50369666665) on 81ed578e: atlas.spec.mjs:53 a connector is simulated only when an example runs what is its own. ci run 50369666665: site::connectors::tests::no_public_or_key_connector_reads_as_simulated"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50369666665"
+    commit: 81ed578e8df46516c01d52dcfbc3bd5f62a99211
+    recorded_at: 2026-12-18T21:07:23Z

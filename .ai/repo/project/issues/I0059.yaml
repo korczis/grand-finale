@@ -18,4 +18,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:07:57Z
+started_at: 2026-12-18T21:07:36Z
+started_event: sha256:033c3d5557b0110a69e2b8cc3fcb4446f01ca0d2bd30da32dcd0cbd745a9c295
+verified_at: 2026-12-18T21:07:45Z
+verified_event: sha256:0f5041fdf72ce17ab095fe89c0e2a47a21a25bd0f08b0345d60861ebee9405ba
+completed_at: 2026-12-18T21:07:57Z
+completed_event: sha256:dc5938022f208761be14aab595a1f80a48cca2427f39095b63282804b963c66e
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "site job: a deploy waits for the site and for every workflow that judges a change. A red gate held a deploy back for real: in attempt 1 of run 50369666665 on main the site job failed on a network error, deploy and verify were skipped and production stayed on a6a5814e; attempt 2 was green and deployed 81ed578e. It happened on main, not on a test branch"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50369666665"
+    commit: 81ed578e8df46516c01d52dcfbc3bd5f62a99211
+    recorded_at: 2026-12-18T21:07:52Z
