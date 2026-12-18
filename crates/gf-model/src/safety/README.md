@@ -14,6 +14,7 @@ Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence,
 | File | What it is |
 |---|---|
 | [fence.rs](fence.rs) | Geofences: circle, polygon with holes and route corridor, in integers (ADR 0015 decision 8). |
+| [grant.rs](grant.rs) | The guardian grant `grand-finale.guardian-grant/v1` and material changes (ADR 0015 decision 2). |
 | [mod.rs](mod.rs) | Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence, decided in Rust only. |
 | [observe.rs](observe.rs) | Geo observations `grand-finale.geo-evidence/v1` (ADR 0015 decision 8), bound to one session. |
 | [point.rs](point.rs) | Integer positions and spherical distance. |
