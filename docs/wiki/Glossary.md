@@ -3,8 +3,7 @@
 Each term below is used with exactly this meaning in the code, the trace and the wiki. Where a
 term names a field or a type, the source is given. Every effect in this release is simulated.
 
-> **Landing note.** The types named here live in `crates/gf-model` and `crates/gf-engine`,
-> which land with PR #1 (`feat/engine-simulator`).
+> **Source.** The types named here live in `crates/gf-model` and `crates/gf-engine`.
 > The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
 
 ## The six states a plan keeps apart
@@ -125,8 +124,7 @@ and the trace digest.
 **Trace digest.** SHA-256 over GF-CJ1 of the trace. Equal digests mean identical decisions.
 
 **Rule id.** The name of the rule that produced a trace event, such as `window.elapsed_healthy`
-or `evidence.rejected.wrong_nonce`. The site labels every rule id in `registry/trace.toml`
-(PR #2).
+or `evidence.rejected.wrong_nonce`. The site labels every rule id in `registry/trace.toml`.
 
 **S1.** The static safety invariant the validator checks: every path from the schedule to an
 `action` passes a `window` by `elapsed` and a `quorum` by `met`, and takes no `unknown` edge.

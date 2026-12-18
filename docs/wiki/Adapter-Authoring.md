@@ -5,9 +5,8 @@ storage, coordination, actions, policy and crypto. The engine itself never touch
 adapter does. **In this release only synthetic adapters run.** Real carriers are registered as
 inert: they declare what they would need and refuse to be constructed.
 
-> **Landing note.** Written from `crates/gf-engine/src/adapters.rs` (PR #1,
-> `feat/engine-simulator`). That file's registry is the list every generated inventory derives
-> from; the table below is a copy of it at PR #1's head and is not generated. If the two differ,
+> **Source.** `crates/gf-engine/src/adapters.rs`. That file's registry is the list every generated
+> inventory derives from; the table below is a copy of it and is not generated. If the two differ,
 > the source wins.
 > The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 

@@ -5,19 +5,18 @@ runs the same validator, simulator and evaluator as the CLI. The site's plan edi
 component over it: it edits node fields, validates, re-signs with the test key, saves, exports,
 imports and simulates. All decisions come from the module.
 
-> **Landing note.** `crates/gf-wasm` lands with PR #1 (`feat/engine-simulator`); the editor
-> (`site/static/js/gf-sim.js`, template `site/templates/gf/simulate.html`) and its Playwright
-> tests land with PR #2 (`feat/bilingual-site`), which contains PR #1. On the site the editor is
-> the `#editor` section of <https://korczis.github.io/grand-finale/en/simulate/>. The reader's
-> version of the engine boundary: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
+> **Source.** `crates/gf-wasm`; the editor is `site/static/js/gf-sim.js` with the template
+> `site/templates/gf/simulate.html`. On the site it is the `#editor` section of
+> <https://korczis.github.io/grand-finale/en/simulate/>. The reader's version of the engine boundary:
+> [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/)
 > in Mechanisms and principles.
 
 ## Status
 
 | Part | Status |
 |---|---|
-| `gf_call` ABI v1 (`version`, `validate`, `sign_test`, `simulate`, `registry`, `test_public_key`) | implemented (PR #1) |
-| Field editing, validation report, re-sign with the test key, save, reload, export, import | implemented (PR #2) |
+| `gf_call` ABI v1 (`version`, `validate`, `sign_test`, `simulate`, `registry`, `test_public_key`) | implemented |
+| Field editing, validation report, re-sign with the test key, save, reload, export, import | implemented |
 | Simulating the edited plan with a fixture scenario | simulated |
 | Drawing the graph, adding or removing nodes and edges in the browser | proposed |
 | Signing with a real key in the browser | proposed (no real key handling exists) |
@@ -122,7 +121,7 @@ nothing. The runtime decides.
 
 ## Tests
 
-`tests/e2e/editor.spec.mjs` (PR #2) drives the editor in a real browser: save, reload, edit
+`tests/e2e/editor.spec.mjs` drives the editor in a real browser: save, reload, edit
 (the signature goes stale), re-sign, simulate, list fields, export, import, invalid input, a
 plan id that does not match the scenario, and the engine failing to load (HTTP 500).
 

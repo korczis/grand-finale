@@ -1,0 +1,23 @@
+id: I0203
+milestone: M001
+title: "One guide takes a plan from the site to the command line, and the docs stop calling merged work unmerged"
+slug: one-plan-guide
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A reader follows one page from the first person's story through the editor to the same trace digest on their own machine. No page of the wiki or the Czech quick start sends a reader to a branch that was merged."
+why: "The owner's brief of 2026-12-18 asks for one reproducible guide to try the same plan in the browser and the CLI. While writing it, 13 wiki pages and the Czech quick start still said that the engine waits for pull requests merged on 2026-12-17."
+scope:
+  - "docs/"
+  - "tests/e2e/first-person.spec.mjs"
+depends_on: [I0200, I0201]
+acceptance_criteria:
+  - "The guide's plan and trace digests are the ones the browser and the command line give, and a test compares them"
+  - "No page under docs/ says that pull request 1 or 2 is open"
+validation:
+  - "npm run test:e2e -- tests/e2e/first-person.spec.mjs"
+  - "bash scripts/wiki-sync.test.sh"
+evidence_required:
+  - "the page on the published wiki"
+created_at: 2026-12-18
+updated_at: 2026-12-18

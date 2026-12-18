@@ -4,10 +4,12 @@
 // the file in a clean browser and replays it on the command line. The plan has no effect at all,
 // so no trace on the way may hold one. Ids and texts come from the generated files.
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, ROOT, expect, serveBuild, siteText, test } from './fixtures.mjs';
 
 const TEMPLATE = JSON.parse(siteText('sim/templates.json')).templates.find((t) => t.id === 'away-for-a-while');
+const GUIDE = fs.readFileSync(path.join(ROOT, 'docs/wiki/One-Plan-in-Browser-and-CLI.md'), 'utf8');
 const SCENARIO = TEMPLATE.fixture.replace(/^sim\/|\.json$/g, '');
 const editor = (page) => page.evaluate(() => {
   const d = window.Alpine.$data(document.getElementById('editor'));
@@ -65,6 +67,9 @@ for (const [lang, home] of [['cs', ''], ['en', 'en/']]) {
     await expect(page.locator('[data-editor=state]')).toHaveText('awaiting');
     const edited = await editor(page);
     expect(edited.digest).not.toBe(before.digest);
+    // The wiki page that walks a reader through these steps prints both digests.
+    for (const digest of [edited.digest, edited.trace.trace_digest]) expect(GUIDE).toContain(digest);
+    await expect(page.locator('[data-editor=digest]')).toHaveText(edited.trace.trace_digest);
     expect(edited.trace.cycles[0].result).toBe('confirmed');
     expect(effects(edited.trace)).toEqual([]);
 

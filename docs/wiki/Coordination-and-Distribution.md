@@ -5,11 +5,10 @@ coordinator runs on a network:** the simulator plays them inside one process, an
 between self-hosted nodes is a design (proposed). This page separates what the evaluator
 implements from what is open.
 
-> **Landing note.** The simulated coordination is in `crates/gf-engine/src/eval.rs` and
-> `crates/gf-engine/src/sim.rs` (PR #1, `feat/engine-simulator`). The decision is
-> [ADR 0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md),
-> landing with PR #2; its status is "accepted for the simulation; the production protocol is a
-> design".
+> **Source.** The simulated coordination is in `crates/gf-engine/src/eval.rs` and
+> `crates/gf-engine/src/sim.rs`. The decision is
+> [ADR 0008](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md);
+> its status is "accepted for the simulation; the production protocol is a design".
 > The reader's version: [Distributed coordination](https://korczis.github.io/grand-finale/en/architecture/distributed-coordination/) in Mechanisms and principles.
 
 ## Status

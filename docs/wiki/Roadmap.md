@@ -58,13 +58,9 @@ An arrow points from an issue to the one that depends on it.
 
 ## Work in flight
 
-| Change | Delivers toward | State |
-|---|---|---|
-| PR #1 `feat/engine-simulator`: deterministic engine, simulator, CLI, WASM build, Rust CI | M001 (the engine both sides run) | open pull request |
-| PR #2 `feat/bilingual-site`: bilingual site derived from the registry and the engine, the editor, browser tests | M001 (editor, browser simulation), M002 (registry, routes) | open pull request; contains PR #1 |
-
-Neither has landed on `main`; the landing order is PR #1, then PR #2. An issue is done only when
-its change is on `main`, served on production and checked in a real browser there.
+Open changes are the [open pull requests](https://github.com/korczis/grand-finale/pulls) of the
+repository; this page does not repeat them. An issue is done only when its change is on `main`,
+served on production and checked in a real browser there.
 
 ## Designed, not yet on the plan
 
