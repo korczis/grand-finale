@@ -110,7 +110,7 @@
       <pre class="mt-1 overflow-x-auto rounded-base bg-neutral-secondary-medium p-3 text-sm text-heading" tabindex="0"><code x-text="plan && `grand-finale describe ${plan.id}.plan.json --lang {{ lang }}`" data-editor="words-cli"></code></pre>
     </section>
     <div class="mt-6 flex flex-wrap items-end gap-3">
-      <label class="text-base sm:text-sm text-body">{{ trans(key="choose_scenario", lang=lang) }}
+      <label class="max-w-full text-base sm:text-sm text-body">{{ trans(key="choose_scenario", lang=lang) }}
         <select x-model="scenario" @change="forget()" data-editor="scenario" class="mt-1 block min-h-11 max-w-full rounded-base border border-default-medium bg-neutral-secondary-medium py-2.5 pe-10 ps-2.5 text-base text-heading">
           <template x-for="b in branches" :key="b.scenario"><option :value="b.scenario" x-text="b.title"></option></template>
         </select>

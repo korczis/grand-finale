@@ -3,7 +3,7 @@
 // exactly one A4 page.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { BASE, expect, ROOT, test } from './fixtures.mjs';
+import { BASE, expect, ROOT, test, widerFont } from './fixtures.mjs';
 
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
 const text = (block, key) => block.match(new RegExp(`^${key} = "(.*)"$`, 'm'))[1].replaceAll('\\"', '"');
@@ -78,15 +78,18 @@ for (const [lang, list] of Object.entries(LIST)) {
     expect(page.consoleErrors).toEqual([]);
   });
 
-  test(`every story prints on exactly one A4 page (${lang})`, async ({ page }) => {
-    for (const [c, at] of [...cases.map((x) => [x, list]), ...people.map((x) => [x, HUB[lang]])]) {
+  for (const [c, at] of [...cases.map((x) => [x, list]), ...people.map((x) => [x, HUB[lang]])]) {
+    test(`prints on exactly one A4 page, in a wider font too: ${at}${c[lang]}`, async ({ page }) => {
       await page.goto(`${BASE}${at}${c[lang]}/`);
-      const pdf = await page.pdf({ preferCSSPageSize: true });
-      expect(pdfPages(pdf), c.id).toBe(1);
-      const [, w, h] = pdf.toString('latin1').match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/);
-      expect([Math.round(w), Math.round(h)], c.id).toEqual([595, 842]);
-    }
-  });
+      for (const font of ['its own font', 'a wider font']) {
+        if (font === 'a wider font') await widerFont(page);
+        const pdf = await page.pdf({ preferCSSPageSize: true });
+        expect(pdfPages(pdf), font).toBe(1);
+        const [, w, h] = pdf.toString('latin1').match(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)/);
+        expect([Math.round(w), Math.round(h)], font).toEqual([595, 842]);
+      }
+    });
+  }
 }
 
 test('printing shows the sheet alone, black on white, from any view and in the dark theme', async ({ page }) => {
