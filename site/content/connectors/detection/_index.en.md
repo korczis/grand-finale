@@ -80,6 +80,10 @@ label = "proposed"
 value = "proposed"
 
 [[extra.facets.values]]
+label = "documented"
+value = "documented"
+
+[[extra.facets.values]]
 label = "simulated"
 value = "simulated"
 
@@ -356,8 +360,8 @@ role = "authenticator"
 role_label = "authentication"
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Signed blockchain message"
 use_case_titles = ["Activity is not confirmation", "Forged and replayed replies", "A regular check-in: you answer and nothing happens"]
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]

@@ -24,8 +24,8 @@ role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
 sensitivity = "medium"
 sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title_tag = "Potvrzení zprávou podepsanou klíčem peněženky · Grand Finale"
 
 [extra.adapter]

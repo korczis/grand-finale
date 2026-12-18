@@ -413,7 +413,7 @@
       "simulated_by": [
         "channel.chain.simulated"
       ],
-      "status": "simulated",
+      "status": "documented",
       "summary": {
         "cs": "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy.",
         "en": "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."

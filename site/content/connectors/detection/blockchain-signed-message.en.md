@@ -24,8 +24,8 @@ role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
 sensitivity = "medium"
 sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title_tag = "Checking in with a message signed by your wallet key"
 
 [extra.adapter]
