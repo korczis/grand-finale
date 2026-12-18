@@ -88,7 +88,8 @@ struct Qa {
     a: String,
 }
 
-/// Help and tools outside this site an article may send a reader to, cited as `out:<id>`.
+/// Help, tools and laws outside this site an article or an answer of the FAQ may send a reader to,
+/// cited as `out:<id>`.
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct OutFile {
@@ -564,8 +565,12 @@ pub fn judge(ctx: &mut Ctx, pages: &[Page]) {
         }
         let cited = format!("(out:{})", o.id);
         let used = |a: &Article| a.texts("cs").iter().any(|(_, t)| t.contains(&cited));
-        if !all.all.iter().any(used) {
-            problems.push(format!("{DIR}/outside.toml: no article cites '{}'", o.id));
+        let answers = |q: &super::Faq| q.cs.a.contains(&cited) || q.en.a.contains(&cited);
+        if !all.all.iter().any(used) && !reg.site.faq.iter().any(answers) {
+            problems.push(format!(
+                "{DIR}/outside.toml: no article or answer cites '{}'",
+                o.id
+            ));
         }
     }
     for k in &all.skeletons {
@@ -767,6 +772,25 @@ fn repeated(all: &Articles, pages: &[Page]) -> Vec<String> {
         }
     }
     out
+}
+
+/// An answer with its sources outside this site in place, and the ones nobody declared.
+pub fn sourced(all: &Articles, answer: &str) -> (String, usize, Vec<String>) {
+    let (mut found, mut unknown) = (0, Vec::new());
+    let text = links(answer, |l| {
+        let id = l.to.strip_prefix("out:").unwrap_or_default();
+        match all.outside.iter().find(|o| o.id == id) {
+            Some(o) => {
+                found += 1;
+                format!("[{}]({})", l.text, o.url)
+            }
+            None => {
+                unknown.push(l.to);
+                l.text
+            }
+        }
+    });
+    (text, found, unknown)
 }
 
 impl Article {

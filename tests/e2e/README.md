@@ -26,6 +26,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
 | [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
+| [faq.spec.mjs](faq.spec.mjs) | What the FAQ says about the law (I0092, ADR 0013): the answers stand on the page in both languages, each links the text of the law or the authority it speaks of, and none shows an unresolved source. |
 | [findings.spec.mjs](findings.spec.mjs) | A finding in the editor says where it is, what follows from it and how to repair it (I0211). |
 | [first-person.spec.mjs](first-person.spec.mjs) | Two people, one path (I0201, I0206): someone who will be out of contact for a while, and a rider who is expected back after a Saturday ride. |
 | [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, and per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs). |

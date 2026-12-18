@@ -142,7 +142,7 @@ struct HowText {
     intro: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct Faq {
     id: String,
@@ -152,6 +152,9 @@ struct Faq {
     rules: Vec<String>,
     #[serde(default)]
     features: Vec<String>,
+    /// An answer about the law: it links its source in each language.
+    #[serde(default)]
+    legal: bool,
     cs: Qa,
     en: Qa,
 }
@@ -1272,6 +1275,37 @@ impl Ctx<'_> {
                "label": self.reg.ui(lang, &format!("view_{}", a.default_view)),
                "path": format!("{path}?view={}", a.default_view)})
     }
+}
+
+/// The words by which a text says that Grand Finale or a plan is a will or takes a will's place.
+/// Neither is ever true (ADR 0013). A denial ("není závěť", "is not a will"), a question and a plain
+/// "where the will is" are no such claim.
+fn claims_a_will(text: &str) -> Option<String> {
+    const SUBJECTS: [&str; 3] = ["grand finale", "plán", "plan"];
+    const CLAIMS: [&str; 12] = [
+        "je závěť",
+        "je závětí",
+        "je tvoje závěť",
+        "je digitální závěť",
+        "nahrazuje závěť",
+        "nahradí závěť",
+        "is a will",
+        "is your will",
+        "is a digital will",
+        "replaces a will",
+        "replaces your will",
+        "is a legal instrument",
+    ];
+    let low = text.to_lowercase();
+    SUBJECTS
+        .iter()
+        .flat_map(|who| CLAIMS.iter().map(move |claim| format!("{who} {claim}")))
+        .find(|said| {
+            low.match_indices(said).any(|(at, _)| {
+                let after = low[at + said.len()..].chars().next();
+                !after.is_some_and(char::is_alphabetic)
+            })
+        })
 }
 
 /// The FAQ entries whose answer cites an entity, as links to their anchors on the FAQ page: the
@@ -3117,7 +3151,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .map(|r| ctx.link_rule(r, lang))
                     .chain(f.features.iter().map(|x| ctx.link_feature(x, lang)))
                     .collect();
-                json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a, "links": links})
+                json!({"id": f.id, "q": f.get(lang).q, "a": articles::sourced(&reg.articles, &f.get(lang).a).0,
+                       "links": links})
             })
             .collect();
         let mut extra = Map::new();
@@ -3294,6 +3329,24 @@ fn list_page(
 // ---------------------------------------------------------------------------------------------
 // Checks
 
+/// What is wrong with the sources of an answer: an answer about the law that links none, and a link
+/// `registry/articles/outside.toml` does not declare.
+fn source_problems(q: &Faq, all: &articles::Articles) -> Vec<String> {
+    let mut out = Vec::new();
+    for lang in LANGS {
+        let (_, found, unknown) = articles::sourced(all, &q.get(lang).a);
+        if q.legal && found == 0 {
+            out.push(format!(
+                "faq '{}' ({lang}): speaks of the law and links no source",
+                q.id
+            ));
+        }
+        let wrong = |to| format!("faq '{}' ({lang}): links unknown '{to}'", q.id);
+        out.extend(unknown.into_iter().map(wrong));
+    }
+    out
+}
+
 fn check_registry(ctx: &mut Ctx) {
     let reg = ctx.reg;
     let mut probs = Vec::new();
@@ -3456,6 +3509,9 @@ fn check_registry(ctx: &mut Ctx) {
                 probs.push(format!("faq '{}': unknown feature '{f}'", q.id));
             }
         }
+    }
+    for q in &reg.site.faq {
+        probs.extend(source_problems(q, &reg.articles));
     }
     for a in &reg.audiences {
         let shares = |b: &Audience| {
@@ -4117,6 +4173,15 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     link_terms(&mut ctx, &mut pages);
     articles::place(&ctx, &mut pages);
     articles::judge(&mut ctx, &pages);
+    for p in &pages {
+        let said = json!([p.title, p.description, p.body, p.extra]).to_string();
+        if let Some(claim) = claims_a_will(&said) {
+            ctx.problem(format!(
+                "{}: '{claim}': Grand Finale is no will and replaces none (ADR 0013)",
+                p.path
+            ));
+        }
+    }
     api::pages(&mut ctx, &mut pages)?;
     topics::pages(&mut ctx, &mut pages);
     articles::backlinks(&mut pages);
@@ -4923,6 +4988,50 @@ mod tests {
                 problems[0].contains(&a.id) && problems[0].contains("'overview'"),
                 "{problems:?}"
             );
+        }
+    }
+
+    #[test]
+    fn an_answer_about_the_law_links_a_declared_source_in_each_language() {
+        let reg = Registry::load(&root()).expect("registry");
+        let legal: Vec<&Faq> = reg.site.faq.iter().filter(|q| q.legal).collect();
+        assert!(legal.len() >= 3);
+        let mut q = legal[0].clone();
+        assert_eq!(source_problems(&q, &reg.articles), Vec::<String>::new());
+        let (text, found, _) = articles::sourced(&reg.articles, &q.cs.a);
+        assert!(found > 0 && text.contains("](https://") && !text.contains("out:"));
+        q.cs.a = "Ne.".into();
+        q.en.a += " [More](out:nowhere).";
+        assert_eq!(
+            source_problems(&q, &reg.articles),
+            [
+                "faq 'will' (cs): speaks of the law and links no source",
+                "faq 'will' (en): links unknown 'out:nowhere'"
+            ]
+        );
+        q.legal = false;
+        assert_eq!(source_problems(&q, &reg.articles).len(), 1);
+    }
+
+    #[test]
+    fn no_text_may_call_a_plan_a_will() {
+        for wrong in [
+            "Grand Finale je závěť.",
+            "Podepsaný plán nahrazuje závěť",
+            "Grand Finale is a digital will for you.",
+            "This plan replaces your will.",
+        ] {
+            assert!(claims_a_will(wrong).is_some(), "{wrong}");
+        }
+        for right in [
+            "Je Grand Finale závěť? Ne.",
+            "Grand Finale není závěť.",
+            "Plán připomene, kde je závěť uložená.",
+            "Plán nenahrazuje závěť.",
+            "Is Grand Finale a will? The plan is a willing helper.",
+            "Grand Finale is not a will.",
+        ] {
+            assert_eq!(claims_a_will(right), None, "{right}");
         }
     }
 
