@@ -511,7 +511,7 @@
       },
       /** A validator finding in the reader's words, with the value and the range it names, and the
        * step and field its path leads to: `nodes[<n>].spec.<field>`, `nodes.<id>` or `edges[<n>]`. */
-      explain(e) {
+      explain(e, grave) {
         const at = /^(nodes|edges)\[(\d+)\](?:\.spec\.([\w.]+))?/.exec(e.path);
         const item = at ? this.plan[at[1]][Number(at[2])] : {};
         const cause = (e.code === 'schema' && this.cause) || {};
@@ -522,9 +522,12 @@
         const key = cause.field || (on ? `on:${on}` : at && at[3]);
         const field = n && (on || this.fields(n).includes(key)) ? key : '';
         const range = (/(\w+)\.\.=(\w+)/.exec(e.message) || []).slice(1).join('–');
-        const text = this.word(`issue_${e.code}`, e.message).replace('{value}', () => value).replace('{range}', range);
+        const say = (t) => t.replace('{value}', () => value).replace('{range}', range);
+        const text = say(this.word(`issue_${e.code}`, e.message));
+        const harm = say(this.word(`harm_${e.code}`, grave ? this.word('harm_error', '') : ''));
+        const fix = say(this.word(`fix_${e.code}`, ''));
         const where = n ? `${this.word(`nodename_${n.spec.type}`, n.spec.type)} (${n.id})${field ? `, ${this.label(n, field)}` : ''}` : '';
-        return { ...e, text, where, node: n ? n.id : '', field };
+        return { ...e, text, harm, fix, where, node: n ? n.id : '', field };
       },
       /** The id of the message that explains what is wrong with a field, or nothing. */
       wrong(node, field) {
@@ -574,8 +577,8 @@
         // Without the site's words the plan is still checked, in the engine's own.
         if (!this.words.issue_bad_span) this.words = await fetchJson(`${siteBase}gen/words.${document.documentElement.lang}.json`).catch(() => ({}));
         this.report = call({ op: 'validate', plan: this.plan });
-        this.issues = this.report.errors.map((e) => this.explain(e));
-        this.warnings = this.report.warnings.map((e) => this.explain(e));
+        this.issues = this.report.errors.map((e) => this.explain(e, true));
+        this.warnings = this.report.warnings.map((e) => this.explain(e, false));
         this.errors = this.issues.map((e) => `${e.where ? `${e.where}: ` : ''}${e.text} (${e.code})`).join(' ');
         const a = this.report.authorization;
         this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state;

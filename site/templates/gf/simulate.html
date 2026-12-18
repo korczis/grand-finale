@@ -41,7 +41,11 @@
       <h3 id="editor-{{ found }}-h" class="font-semibold text-heading">{{ trans(key="editor_" ~ found, lang=lang) }}</h3>
       <ul class="mt-2 space-y-2">
         <template x-for="(e, k) in {{ found }}" :key="k"><li class="text-base text-heading" :data-issue="e.code">
-          <p :id="`editor-{{ found }}-${k}`"><span class="font-medium" x-show="e.where" x-text="`${e.where}: `"></span><span x-text="e.text"></span></p>
+          <div :id="`editor-{{ found }}-${k}`">
+            <p><span class="font-medium" x-show="e.where" x-text="`${e.where}: `"></span><span x-text="e.text"></span></p>
+            <p class="text-body" x-show="e.harm" data-issue-harm><span class="font-medium">{{ trans(key="editor_harm", lang=lang) }}:</span> <span x-text="e.harm"></span></p>
+            <p class="text-body" x-show="e.fix" data-issue-repair><span class="font-medium">{{ trans(key="editor_repair", lang=lang) }}:</span> <span x-text="e.fix"></span></p>
+          </div>
           <p class="flex flex-wrap items-center gap-x-3 text-sm text-body"><button type="button" x-show="e.node" @click="goTo(e.node, e.field)" class="inline-flex min-h-11 items-center font-medium text-heading underline hover:no-underline" data-issue-go><span x-text="e.field ? '{{ trans(key='editor_fix', lang=lang) }}' : '{{ trans(key='editor_fix_step', lang=lang) }}'"></span>&nbsp;→</button><span>{{ trans(key="editor_code", lang=lang) }}: <code x-text="e.code"></code></span></p>
         </li></template>
       </ul>
