@@ -241,7 +241,7 @@ href = "https://github.com/korczis/grand-finale/wiki/Features#escalation-grace"
 surface = "docs"
 
 [[extra.groups.items]]
-description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
+description = "When to escalate, how long to wait, how many friends must agree: you set it. A rule stays within the limits the plan gives it; in the simulation the engine checks them."
 path = "en/features/rhai-policies/"
 status = "implemented"
 status_label = "implemented in the simulated core"
@@ -755,7 +755,7 @@ href = "https://github.com/korczis/grand-finale/wiki/Features#simulator"
 surface = "docs"
 
 [[extra.items]]
-description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
+description = "When to escalate, how long to wait, how many friends must agree: you set it. A rule stays within the limits the plan gives it; in the simulation the engine checks them."
 path = "en/features/rhai-policies/"
 status = "implemented"
 status_label = "implemented in the simulated core"

@@ -19,6 +19,8 @@ use std::path::Path;
 const FILE: &str = "registry/about.toml";
 /// Where the paper's figure goes: the template puts the plan's graph at this marker.
 const FIGURE: &str = "<!-- figure -->";
+/// Where the fifteen theorems stand that the paper calls proven.
+const THEOREMS: &str = "formal/GrandFinale/GrandFinale/Invariants.lean";
 /// Words a reader takes in per minute, for the reading time beside each length.
 const WORDS_PER_MINUTE: usize = 200;
 /// The plan the paper draws and tabulates.
@@ -281,16 +283,20 @@ impl Writer<'_, '_> {
                 table(&head, rows.collect())
             }
             "invariants" => {
+                let lean = std::fs::read_to_string(self.ctx.root.join(THEOREMS))
+                    .map_err(|e| format!("{THEOREMS}: {e}"))?;
                 let rows = self.facts.invariants.iter().map(|i| {
                     let status = i["status"].as_str().unwrap_or_default();
-                    vec![
+                    let line = theorem_line(&lean, i["theorem"].as_str().unwrap_or_default())?;
+                    let proof = format!("{}/blob/main/{THEOREMS}#L{line}", reg.site.repo);
+                    Ok(vec![
                         i["id"].as_str().unwrap_or_default().to_string(),
-                        word(i, "title"),
+                        format!("[{}]({proof})", word(i, "title")),
                         status_label(reg, lang, status),
-                    ]
+                    ])
                 });
                 let head = ["tab_id", "tab_invariant", "tab_status"].map(ui);
-                table(&head, rows.collect())
+                table(&head, rows.collect::<Result<_, String>>()?)
             }
             "gaps" => {
                 let open = self.facts.invariants.iter();
@@ -410,6 +416,16 @@ fn page_link(kind: Kind, lang: &str, slug: Option<&str>) -> String {
 fn case_url(reg: &Registry, lang: &str, id: &str) -> String {
     let base = reg.site.base_url.trim_end_matches('/');
     format!("{base}/{}?case={id}", route(Kind::How, lang, None))
+}
+
+/// The line where the theorem `GrandFinale.<name>` stands in `lean`: what is called proven links it.
+fn theorem_line(lean: &str, theorem: &str) -> Result<usize, String> {
+    let name = theorem.rsplit('.').next().unwrap_or_default();
+    let here = |l: &str| l.split_whitespace().take(2).eq(["theorem", name]);
+    lean.lines()
+        .position(here)
+        .map(|at| at + 1)
+        .ok_or(format!("{THEOREMS} has no theorem '{theorem}'"))
 }
 
 fn table(head: &[String], rows: Vec<Vec<String>>) -> String {
@@ -674,6 +690,16 @@ mod tests {
             let inv = inv["invariant"].as_array().unwrap();
             let gaps = inv.iter().filter(|i| i.get("gap").is_some()).count();
             assert_eq!(rows("| INV-"), inv.len() + gaps);
+            let lean = std::fs::read_to_string(format!("{ROOT}/{THEOREMS}")).unwrap();
+            for i in inv {
+                let (id, name) = (i["id"].as_str().unwrap(), i["theorem"].as_str().unwrap());
+                let row = |l: &&str| l.starts_with(&format!("| {id} | [")) && l.contains("#L");
+                let row = p.body.lines().find(row).unwrap();
+                let at = row.split("#L").nth(1).unwrap().split(')').next().unwrap();
+                let line = lean.lines().nth(at.parse::<usize>().unwrap() - 1).unwrap();
+                let stated = format!("theorem {}", name.trim_start_matches("GrandFinale."));
+                assert!(line.starts_with(&stated), "{id}: line {at} is '{line}'");
+            }
             assert!(
                 rows("| [") >= 10,
                 "the situations link to where they are played"
@@ -711,6 +737,8 @@ mod tests {
         let mut a = file();
         a.reference[0].url = "http://example.org/".into();
         assert!(check(&a).unwrap_err().contains("https"));
+        let gone = theorem_line("theorem one : x\n-- theorem two", "GrandFinale.two");
+        assert!(gone.unwrap_err().contains("no theorem 'GrandFinale.two'"));
         let cell = table(&["a".into()], vec![vec!["x|y".into()]]);
         assert_eq!(cell, "| a |\n|---|\n| x\\|y |");
     }

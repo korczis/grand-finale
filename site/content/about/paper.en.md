@@ -376,21 +376,21 @@ Besides tests, the project has a model of the engine in Lean 4 <a href="#ref-lea
 
 | Id | Invariant | Status |
 |---|---|---|
-| INV-001 | No effect without authorization (runtime invariant R1) | simulated |
-| INV-002 | A missed check-in never yields a death assertion | simulated |
-| INV-003 | Unknown completeness never satisfies verified completeness; unknown pauses | simulated |
-| INV-004 | Replay isolation by nonce, cycle and plan digest | simulated |
-| INV-005 | Identity binding of responses, attestations and acknowledgments | simulated |
-| INV-006 | An invalid or revoked proof is never accepted | documented |
-| INV-007 | Friend attestation is not node agreement | simulated |
-| INV-008 | An active cycle keeps its pinned plan version | documented |
-| INV-009 | Recipient authorization | documented |
-| INV-010 | Private-delivery authorization never implies public | documented |
-| INV-011 | Cancel before the end of the hold wins (inclusive tie) | simulated |
-| INV-012 | Insufficient evidence never authorizes an irreversible effect | simulated |
-| INV-013 | Idempotent effect intent | simulated |
-| INV-014 | Well-formed state is preserved | simulated |
-| INV-015 | A secret is never released through a public connector without declassification | documented |
+| INV-001 | [No effect without authorization (runtime invariant R1)](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L29) | simulated |
+| INV-002 | [A missed check-in never yields a death assertion](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L72) | simulated |
+| INV-003 | [Unknown completeness never satisfies verified completeness; unknown pauses](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L98) | simulated |
+| INV-004 | [Replay isolation by nonce, cycle and plan digest](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L139) | simulated |
+| INV-005 | [Identity binding of responses, attestations and acknowledgments](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L202) | simulated |
+| INV-006 | [An invalid or revoked proof is never accepted](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L244) | documented |
+| INV-007 | [Friend attestation is not node agreement](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L304) | simulated |
+| INV-008 | [An active cycle keeps its pinned plan version](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L323) | documented |
+| INV-009 | [Recipient authorization](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L352) | documented |
+| INV-010 | [Private-delivery authorization never implies public](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L378) | documented |
+| INV-011 | [Cancel before the end of the hold wins (inclusive tie)](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L406) | simulated |
+| INV-012 | [Insufficient evidence never authorizes an irreversible effect](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L458) | simulated |
+| INV-013 | [Idempotent effect intent](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L476) | simulated |
+| INV-014 | [Well-formed state is preserved](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L494) | simulated |
+| INV-015 | [A secret is never released through a public connector without declassification](https://github.com/korczis/grand-finale/blob/main/formal/GrandFinale/GrandFinale/Invariants.lean#L515) | documented |
 
 **A proof is about the model, not about the program.** It shows that the rules hold for every plan and log the model admits. It does not show that the Rust code matches the model exactly. The tests and scenarios mapped to each invariant narrow that gap; they do not close it. Cryptography is an assumption in the model: theorems that need an unforgeable signature state it as a condition.
 

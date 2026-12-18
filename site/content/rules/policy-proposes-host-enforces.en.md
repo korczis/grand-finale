@@ -617,7 +617,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.features]]
-description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
+description = "When to escalate, how long to wait, how many friends must agree: you set it. A rule stays within the limits the plan gives it; in the simulation the engine checks them."
 id = "rhai-policies"
 path = "en/features/rhai-policies/"
 status = "implemented"

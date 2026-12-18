@@ -372,7 +372,7 @@ at = "funkce/"
 title = "Funkce"
 
 [[extra.groups.items]]
-description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Pravidlo se přitom drží v mezích, které mu dá plán; v simulaci je hlídá jádro."
 path = "funkce/rhai-politiky/"
 title = "Vlastní pravidla plánu"
 

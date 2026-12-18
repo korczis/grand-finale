@@ -123,7 +123,7 @@ A scenario plays the principal, friends, channel monitors and nodes; the same da
 
 ## <a id="rhai-policies"></a>Your own plan rules
 
-When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach.
+When to escalate, how long to wait, how many friends must agree: you set it. A rule stays within the limits the plan gives it; in the simulation the engine checks them.
 
 - Status: `implemented`
 - Limits: A rule has no way out, by design.
