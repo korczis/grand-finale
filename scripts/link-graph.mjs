@@ -4,7 +4,7 @@
 // pages, counting only links inside <main> (never the navigation, sidebar or footer, which link
 // everything and so prove nothing). The floors and the exceptions live in one policy file; an
 // exception carries its reason, and an exception that now passes fails the gate, so the list
-// only shrinks.
+// only shrinks. A page without <main> is refused by name, never read as a page with no links.
 //
 //   node scripts/link-graph.mjs <public dir> --site <base url> --policy <json> [--report <json>]
 
@@ -55,6 +55,11 @@ export function judge(pages, site, policy) {
     const key = u.slice(site.length - 1);
     const nIn = ins.get(u).size;
     const nOut = outs.get(u).size;
+    if (!mainOf(pages.get(u))) {
+      rows.push({ page: key, in: nIn, out: nOut, ok: false });
+      failures.push(`${key}: no <main>, so its links cannot be counted`);
+      continue;
+    }
     const short = [];
     if (nIn < policy.min_in) short.push(`${nIn} inbound < ${policy.min_in}`);
     if (nOut < policy.min_out) short.push(`${nOut} outbound < ${policy.min_out}`);

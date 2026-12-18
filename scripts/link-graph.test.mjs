@@ -35,6 +35,13 @@ test('a page nobody links and that links too little is refused', () => {
   assert.equal(rows.find((r) => r.page === '/lonely/').ok, false);
 });
 
+test('a page without <main> is refused by name, exempt or not', () => {
+  const pages = ring(5);
+  pages.set(`${SITE}bare/`, '<p><a href="/s/p0/">x</a></p>');
+  const { failures } = judge(pages, SITE, { ...policy, exempt: { '/bare/': 'no' } });
+  assert.deepEqual(failures, ['/bare/: no <main>, so its links cannot be counted']);
+});
+
 test('an exception needs a reason, a listed page, and must still be needed', () => {
   const pages = ring(5);
   pages.set(`${SITE}lonely/`, page(['/s/p0/']));
