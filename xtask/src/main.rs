@@ -10,6 +10,7 @@
 mod fixtures;
 mod portrait;
 mod presence;
+mod scene;
 mod site;
 mod svg;
 mod util;

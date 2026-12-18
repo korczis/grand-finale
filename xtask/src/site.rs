@@ -4549,7 +4549,10 @@ mod tests {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
         let sim = simulate(root, "family-archive-handover").unwrap();
         let truth = stories::Truth::of(&sim.plan, &sim.scenario_json, &sim.trace.events);
-        let mut a = audiences(&audiences_toml()).remove(0);
+        let mut a = audiences(&audiences_toml())
+            .into_iter()
+            .find(|a| a.id == "digital-legacy")
+            .unwrap();
         for l in LANGS {
             assert_eq!(stories::problems(&a.told(l), &truth), Vec::<String>::new());
         }

@@ -3,7 +3,7 @@
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
 template = "gf/audience.html"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
-weight = 1
+weight = 2
 
 [extra]
 alt = "en/for/digital-legacy/"

@@ -3,7 +3,7 @@
 description = "What an ordinary cycle looks like for someone living alone: one deliberate answer is enough, friends hear nothing and nothing is sent."
 template = "gf/audience.html"
 title = "Living alone: answer now and then, and keep your peace"
-weight = 8
+weight = 9
 
 [extra]
 alt = "pro-koho/ziju-sam/"
@@ -180,6 +180,13 @@ text = "Rotating friends' keys mid-cycle is a design."
 title = "Trusted contacts"
 
 [[extra.related_audiences]]
+description = "Shares: Unknown is not silence · Regular check-ins · Trusted contacts"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.related_audiences]]
 description = "Shares: A regular check-in: you answer and nothing happens · Unknown is not silence · Regular check-ins"
 id = "walking-home"
 image = "gen/audience-lamplight.svg"
@@ -192,13 +199,6 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
-
-[[extra.related_audiences]]
-description = "Shares: Unknown is not silence · Regular check-ins"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

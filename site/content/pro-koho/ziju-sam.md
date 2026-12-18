@@ -3,7 +3,7 @@
 description = "Jak vypadá běžný cyklus pro člověka, který žije sám: jedna vědomá odpověď stačí, přátelé se nic nedozví a nic se neodešle."
 template = "gf/audience.html"
 title = "Žiješ sám: občas odpovíš a máš svůj klid"
-weight = 8
+weight = 9
 
 [extra]
 alt = "en/for/living-alone/"
@@ -180,6 +180,13 @@ text = "Rotace klíčů přátel uprostřed cyklu je návrh."
 title = "Důvěryhodné kontakty"
 
 [[extra.related_audiences]]
+description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy · Důvěryhodné kontakty"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.related_audiences]]
 description = "Sdílí: Běžné potvrzení: odpovíš a nic se neděje · Neznámý stav není mlčení · Pravidelné výzvy"
 id = "walking-home"
 image = "gen/audience-lamplight.svg"
@@ -192,13 +199,6 @@ id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
-
-[[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

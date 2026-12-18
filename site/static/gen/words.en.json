@@ -159,6 +159,7 @@
   "say_then_attestation": "the plan asks your friends",
   "say_then_branch": "your rule decides",
   "say_then_challenge": "a new challenge goes out",
+  "say_then_closed": "the cycle closes calmly",
   "say_then_confirmed": "the cycle ends with no handover",
   "say_then_missed": "the cycle ends as missed and a new challenge comes at the next date",
   "say_then_notice_contact": "the notice of lost contact is prepared",

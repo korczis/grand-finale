@@ -25,6 +25,8 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [arch-self-hosted-workflows.en.json](arch-self-hosted-workflows.en.json) | — |
 | [arch-threat-model.cs.json](arch-threat-model.cs.json) | — |
 | [arch-threat-model.en.json](arch-threat-model.en.json) | — |
+| [away-for-a-while.cs.json](away-for-a-while.cs.json) | Synthetic traveller: someone she trusts gets in touch after a missed check-in |
+| [away-for-a-while.en.json](away-for-a-while.en.json) | Synthetic traveller: someone she trusts gets in touch after a missed check-in |
 | [connector-api-token-handover.cs.json](connector-api-token-handover.cs.json) | — |
 | [connector-api-token-handover.en.json](connector-api-token-handover.en.json) | — |
 | [connector-authorized-workflow.cs.json](connector-authorized-workflow.cs.json) | — |
@@ -315,5 +317,7 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [run-silent-release.en.json](run-silent-release.en.json) | — |
 | [run-timely-confirmation.cs.json](run-timely-confirmation.cs.json) | — |
 | [run-timely-confirmation.en.json](run-timely-confirmation.en.json) | — |
+| [run-trusted-person-reaches.cs.json](run-trusted-person-reaches.cs.json) | — |
+| [run-trusted-person-reaches.en.json](run-trusted-person-reaches.en.json) | — |
 
 <!-- readme-index:end -->

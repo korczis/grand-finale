@@ -39,7 +39,7 @@ graph = "gen/plan-friends.svg"
 graph_alt = "Jak to funguje: Důvěryhodné kontakty"
 graph_focus = "asked"
 graph_src = "gen/graph/feature-trusted-contacts.cs.json"
-graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-cancel-during-hold.cs.json"]
+graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json"]
 id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
@@ -56,6 +56,13 @@ description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectv�
 id = "trusted-people"
 path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
+
+[[extra.audiences]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
@@ -91,6 +98,55 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.cases]]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+graph = "gen/graph/run-trusted-person-reaches.cs.json"
+id = "trusted-person-reaches"
+nodes = ["schedule", "challenge", "window", "friends", "confirmed"]
+released = []
+src = "gen/cases/trusted-person-reaches.cs.json"
+start = 6
+title = "Blízký člověk se ti ozve"
+
+[extra.cases.decided]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "friend.lenka attests deliberate contact with the principal"
+edge = "step-5:friends.2"
+engine_rule = "attestation.contact"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a"
+n = 5
+node = "step-5"
+node_kind = "attestation"
+node_name = "Přijato"
+offset = "+8d"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.cases.hits]]
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 6
+offset = "+8d"
+
+[extra.cases.story]
+path = "simulace/ozve-se-ti-blizky-clovek/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Ozve se ti člověk, kterému věříš"
+
+[extra.cases.use_case]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.cases]]
 end = "effected"
@@ -208,64 +264,6 @@ path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
-[[extra.cases]]
-end = "cancelled"
-end_label = "Zastaveno tebou"
-graph = "gen/graph/run-cancel-during-hold.cs.json"
-id = "cancel-during-hold"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
-released = []
-src = "gen/cases/cancel-during-hold.cs.json"
-start = 7
-title = "Zastavíš to v ochranné lhůtě"
-
-[extra.cases.decided]
-at = "2027-01-14T21:00:00Z"
-cycle = 0
-detail = "the principal's signed stand-down for this cycle"
-edge = "step-16:release.3"
-engine_rule = "cancel.stand_down"
-gate = "stopped"
-gate_label = "Ne, cyklus skončil bez předání"
-intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
-kind = "accepted"
-kind_label = "přijato"
-label = "Tvoje odvolání: nic se nestane"
-n = 16
-node = "step-16"
-node_kind = "action"
-node_name = "Přijato"
-offset = "+10d12h"
-then = "Cyklus uzavřen"
-waiting = "Čeká na další cyklus nebo důkaz"
-
-[extra.cases.decided.rule]
-path = "pravidla/ochranna-lhuta-a-odvolani/"
-title = "Ochranná lhůta a odvolání"
-
-[[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a"
-n = 7
-offset = "+8d"
-
-[[extra.cases.hits]]
-label = "Shoda přátel splněna"
-n = 11
-offset = "+10d"
-
-[extra.cases.story]
-path = "simulace/predani-duverneho-balicku/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-
-[extra.cases.use_case]
-description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
-id = "confidential-bundle"
-path = "scenare/predani-duverneho-balicku/"
-sim = "simulace/predani-duverneho-balicku/"
-title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -335,12 +333,12 @@ path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
 [[extra.presence]]
-count = 5
+count = 4
 href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 2
+count = 3
 href = "funkce/duveryhodne-kontakty/#use-cases"
 surface = "situations"
 
@@ -355,7 +353,7 @@ href = "funkce/duveryhodne-kontakty/#tests"
 surface = "tests"
 
 [[extra.presence]]
-count = 5
+count = 6
 href = "funkce/duveryhodne-kontakty/#audiences"
 surface = "audiences"
 
@@ -417,6 +415,13 @@ path = "fixtures/scenarios/silent-release.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/silent-release.scenario.json"
 
 [[extra.use_cases]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.use_cases]]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
@@ -443,6 +448,20 @@ sim = "simulace/potvrzeni-pritelem/"
 step = "simulace/potvrzeni-pritelem/?step=8#s8"
 title = "Potvrzení přítelem uzavře cyklus"
 watch = "Přítel pod vlastní identitou potvrdí, že tě zastihl, a cyklus končí."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "trusted-person-reaches"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 6
+offset = "+8d"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+step = "simulace/ozve-se-ti-blizky-clovek/?step=6#s6"
+title = "Ozve se ti člověk, kterému věříš"
+watch = "Sestra se ti dovolá a pod vlastní identitou to potvrdí. Cyklus končí a plán nic nepředává."
 
 [[extra.walks]]
 coverage = "direct"

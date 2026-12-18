@@ -3,7 +3,7 @@
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
 template = "gf/audience.html"
 title = "When infrastructure fails and then comes back"
-weight = 5
+weight = 6
 
 [extra]
 alt = "pro-koho/konfliktni-oblasti/"

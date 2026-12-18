@@ -4,11 +4,15 @@ import path from 'node:path';
 import { BASE, ROOT, expect, test } from './fixtures.mjs';
 
 // One persona per audience of the registry, counted rather than typed.
-const AUDIENCES = fs.readFileSync(path.join(ROOT, 'registry/audiences.toml'), 'utf8').match(/^\[\[audience\]\]$/gm).length;
+const REGISTRY = fs.readFileSync(path.join(ROOT, 'registry/audiences.toml'), 'utf8').split(/^\[\[audience\]\]$/m).slice(1);
+const AUDIENCES = REGISTRY.length;
+// The large card belongs to the registry's first audience.
+const field = (key) => new RegExp(`^${key}\\s*=\\s*"([^"]+)"`, 'm').exec(REGISTRY[0])[1];
+const FEATURED = field('id');
 
 for (const [locale, home, audience, academy] of [
-  ['cs', '', 'pro-koho/digitalni-pozustalost/', 'akademie/'],
-  ['en', 'en/', 'en/for/digital-legacy/', 'en/academy/'],
+  ['cs', '', `pro-koho/${field('slug_cs')}/`, 'akademie/'],
+  ['en', 'en/', `en/for/${field('slug_en')}/`, 'en/academy/'],
 ]) {
   for (const width of [320, 390, 768, 1440]) {
     test(`premium landing ${locale} ${width}px`, async ({ page }) => {
@@ -23,7 +27,7 @@ for (const [locale, home, audience, academy] of [
       expect(source).toContain(width < 640 ? 'continuity-hero-mobile.webp' : width < 1024 ? 'continuity-hero-medium.webp' : 'continuity-hero.webp');
       await expect(page.locator('[data-hero-actions] a')).toHaveCount(2);
       await expect(page.locator('.gf-hero-note')).toBeVisible();
-      const first = page.locator('[data-persona="digital-legacy"]');
+      const first = page.locator(`[data-persona="${FEATURED}"]`);
       const portrait = first.locator('img');
       await first.scrollIntoViewIfNeeded();
       await expect.poll(() => portrait.evaluate(e => e.complete && e.naturalWidth > 0)).toBe(true);
@@ -40,10 +44,11 @@ for (const [locale, home, audience, academy] of [
       expect(page.consoleErrors).toEqual([]);
       const landingAcademy = page.locator('[data-home-academy]');
       await expect(landingAcademy).toHaveAttribute('href', BASE + academy);
+      const face = await portrait.getAttribute('src');
       await first.locator('a').last().click();
       await expect(page).toHaveURL(BASE + audience);
       await expect(page.locator('#story')).toBeVisible();
-      await expect(page.locator('header img[src*="persona-digital-legacy"]')).toBeVisible();
+      await expect(page.locator(`header img[src="${face}"]`), 'the story shows the person of the card').toBeVisible();
     });
   }
   test(`premium landing ${locale} dark mode and language switch`, async ({ page }) => {

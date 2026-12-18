@@ -3,7 +3,7 @@
 description = "Turistka pošle odvolání ještě před túrou a myslí si, že má klid. Proč ho plán nepočítá a co ho nakonec doopravdy zastaví."
 template = "gf/audience.html"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
-weight = 12
+weight = 13
 
 [extra]
 alt = "en/for/solo-travellers/"

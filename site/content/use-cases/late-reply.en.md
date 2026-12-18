@@ -3,7 +3,7 @@
 description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
 template = "gf/use_case.html"
 title = "A late reply stops the cycle"
-weight = 7
+weight = 8
 
 [extra]
 actors = ["Principal", "Friends"]

@@ -19,6 +19,13 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+state = "awaiting"
+state_label = "Waiting for the next cycle or evidence"
+title = "Someone you trust gets in touch"
+
+[[extra.items]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 path = "en/use-cases/digital-archive-handover/"
 state = "effected"

@@ -40,7 +40,7 @@ openapi = "api/v1/openapi.json"
 tools = "api/v1/en/tools.json"
 
 [[extra.kinds]]
-count = 13
+count = 14
 id = "audiences"
 index = "api/v1/en/audiences/index.json"
 name = "Audiences"
@@ -48,11 +48,11 @@ path = "en/for/"
 text = "The people a plan is for, with their story."
 
 [extra.kinds.example]
-file = "api/v1/en/audiences/digital-legacy.json"
-title = "A digital legacy you stay in control of"
+file = "api/v1/en/audiences/away-for-a-while.json"
+title = "Away for a while: someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 14
+count = 15
 id = "use-cases"
 index = "api/v1/en/use-cases/index.json"
 name = "Use cases"
@@ -60,11 +60,11 @@ path = "en/use-cases/"
 text = "Situations from life and how the plan decides in them."
 
 [extra.kinds.example]
-file = "api/v1/en/use-cases/archive-handover.json"
-title = "Passing a digital archive to a designated recipient"
+file = "api/v1/en/use-cases/trusted-person-reaches.json"
+title = "Someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 14
+count = 15
 id = "simulations"
 index = "api/v1/en/simulations/index.json"
 name = "Simulations"
@@ -72,11 +72,11 @@ path = "en/simulate/"
 text = "The run of every use case, step by step."
 
 [extra.kinds.example]
-file = "api/v1/en/simulations/archive-handover.json"
-title = "Simulation: Passing a digital archive to a designated recipient"
+file = "api/v1/en/simulations/trusted-person-reaches.json"
+title = "Simulation: Someone you trust gets in touch"
 
 [[extra.kinds]]
-count = 20
+count = 21
 id = "scenarios"
 index = "api/v1/en/scenarios/index.json"
 name = "Sample scenarios"
@@ -644,6 +644,10 @@ value = "silent-release"
 label = "You reply in time"
 value = "timely-confirmation"
 
+[[extra.tools.params.options]]
+label = "A trusted person gets in touch"
+value = "trusted-person-reaches"
+
 [[extra.tools.params]]
 help = "Time since the first challenge, such as 9d or 1d12h; runs to the end when left out."
 label = "Stop after"
@@ -752,6 +756,10 @@ value = "silent-release"
 [[extra.tools.params.options]]
 label = "You reply in time"
 value = "timely-confirmation"
+
+[[extra.tools.params.options]]
+label = "A trusted person gets in touch"
+value = "trusted-person-reaches"
 
 [[extra.tools.params]]
 help = "The language of the texts; the page's own when left out."

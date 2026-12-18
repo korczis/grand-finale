@@ -3,7 +3,7 @@
 description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
 template = "gf/audience.html"
 title = "What a friend sees when asked to confirm"
-weight = 2
+weight = 3
 
 [extra]
 alt = "pro-koho/rodina-a-pratele/"
@@ -498,6 +498,13 @@ text = "A rule sees no clock and nothing outside the plan, so nobody can sway it
 title = "Escalation and grace periods"
 
 [[extra.related_audiences]]
+description = "Shares: A friend attests under their own identity · Trusted contacts · Escalation and grace periods"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.related_audiences]]
 description = "Shares: Forged and replayed replies · Friends' quorum: at least as many friends as the plan asks · Trusted contacts"
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
@@ -510,13 +517,6 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "en/for/human-rights-defenders/"
 title = "Human rights defenders: a forged answer does not pass"
-
-[[extra.related_audiences]]
-description = "Shares: A friend's confirmation closes the cycle · Trusted contacts"
-id = "living-alone"
-image = "gen/audience-steady.svg"
-path = "en/for/living-alone/"
-title = "Living alone: answer now and then, and keep your peace"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

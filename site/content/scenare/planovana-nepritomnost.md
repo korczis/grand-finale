@@ -3,7 +3,7 @@
 description = "Odvolání podepsané před začátkem cyklu nic nezastaví. Totéž odvolání poslané znovu během ochranné lhůty cyklus uzavře."
 template = "gf/use_case.html"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
-weight = 13
+weight = 14
 
 [extra]
 actors = ["Klára (vymyšlená postava)", "Přátelé Ana a Ben", "Servery A, B, C (simulované)"]

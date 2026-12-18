@@ -78,7 +78,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 6
+count = 7
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -93,7 +93,7 @@ href = "funkce/pravidelne-vyzvy/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "funkce/pravidelne-vyzvy/#audiences"
 surface = "audiences"
 
@@ -115,12 +115,12 @@ status_label = "implementováno v simulovaném jádře"
 title = "Důvěryhodné kontakty"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 4
 href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 2
+count = 3
 href = "funkce/duveryhodne-kontakty/#use-cases"
 surface = "situations"
 
@@ -135,7 +135,7 @@ href = "funkce/duveryhodne-kontakty/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "funkce/duveryhodne-kontakty/#audiences"
 surface = "audiences"
 
@@ -209,7 +209,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 5
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 surface = "situations"
 
@@ -224,7 +224,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 5
 href = "funkce/eskalace-a-ochranna-lhuta/#audiences"
 surface = "audiences"
 
@@ -387,7 +387,7 @@ href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -471,7 +471,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 6
+count = 7
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -486,7 +486,7 @@ href = "funkce/pravidelne-vyzvy/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "funkce/pravidelne-vyzvy/#audiences"
 surface = "audiences"
 
@@ -508,12 +508,12 @@ status_label = "implementováno v simulovaném jádře"
 title = "Důvěryhodné kontakty"
 
 [[extra.items.presence]]
-count = 5
+count = 4
 href = "funkce/duveryhodne-kontakty/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 2
+count = 3
 href = "funkce/duveryhodne-kontakty/#use-cases"
 surface = "situations"
 
@@ -528,7 +528,7 @@ href = "funkce/duveryhodne-kontakty/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "funkce/duveryhodne-kontakty/#audiences"
 surface = "audiences"
 
@@ -555,7 +555,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 surface = "situations"
 
@@ -570,7 +570,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "funkce/eskalace-a-ochranna-lhuta/#audiences"
 surface = "audiences"
 
@@ -723,7 +723,7 @@ href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 

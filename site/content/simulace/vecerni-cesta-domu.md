@@ -3,7 +3,7 @@
 description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
-weight = 14
+weight = 15
 
 [extra]
 alt = "en/simulate/evening-walk-home/"
@@ -29,10 +29,10 @@ label = "Simulace"
 path = "simulace/"
 
 [extra.next]
-path = "simulace/predani-digitalniho-archivu/"
-state = "effected"
-state_label = "Předáno"
-title = "Předání digitálního archivu určenému příjemci"
+path = "simulace/ozve-se-ti-blizky-clovek/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Ozve se ti člověk, kterému věříš"
 
 [extra.player]
 edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]

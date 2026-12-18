@@ -19,6 +19,13 @@ label = "Domů"
 path = ""
 
 [[extra.items]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+path = "scenare/ozve-se-ti-blizky-clovek/"
+state = "awaiting"
+state_label = "Čeká na další cyklus nebo důkaz"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.items]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 path = "scenare/predani-digitalniho-archivu/"
 state = "effected"

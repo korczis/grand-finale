@@ -3,7 +3,7 @@
 description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
-weight = 13
+weight = 14
 
 [extra]
 alt = "en/simulate/planned-absence/"

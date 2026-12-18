@@ -367,6 +367,12 @@ cs = "Platná odpověď na výzvu je přijata a uzavře cyklus."
 en = "A valid answer to the challenge is accepted and closes the cycle."
 
 [[moment]]
+scenario = "trusted-person-reaches"
+rule = "attestation.contact_confirmed"
+cs = "Sestra se ti dovolá a pod vlastní identitou to potvrdí. Cyklus končí a plán nic nepředává."
+en = "Your sister gets through to you and confirms it under her own identity. The cycle ends and the plan hands nothing over."
+
+[[moment]]
 scenario = "friend-confirmation"
 rule = "attestation.contact_confirmed"
 cs = "Přítel pod vlastní identitou potvrdí, že tě zastihl, a cyklus končí."

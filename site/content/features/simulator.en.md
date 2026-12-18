@@ -308,7 +308,7 @@ href = "en/features/simulator/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 5
+count = 6
 href = "en/features/simulator/#use-cases"
 surface = "situations"
 
@@ -385,6 +385,13 @@ path = "fixtures/scenarios/partition-recovery.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/partition-recovery.scenario.json"
 
 [[extra.use_cases]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
@@ -432,6 +439,20 @@ sim = "en/simulate/recovery-after-lost-connection/"
 step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
 title = "Recovery after a lost connection"
 watch = "After a disagreement a new round runs and the servers agree."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "trusted-person-reaches"
+label = "A friend confirmed contact; the cycle closes"
+n = 6
+offset = "+8d"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+step = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+title = "Someone you trust gets in touch"
+watch = "Your sister gets through to you and confirms it under her own identity. The cycle ends and the plan hands nothing over."
 
 [[extra.walks]]
 coverage = "direct"

@@ -3,7 +3,7 @@
 description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 template = "gf/use_case.html"
 title = "The same silence, a more cautious rule"
-weight = 10
+weight = 11
 
 [extra]
 actors = ["Principal", "Friends", "The plan's rule"]

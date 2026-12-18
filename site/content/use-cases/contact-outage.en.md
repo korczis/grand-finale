@@ -3,7 +3,7 @@
 description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
 template = "gf/use_case.html"
 title = "Contact outage: unknown, not escalation"
-weight = 3
+weight = 4
 
 [extra]
 actors = ["Principal (synthetic)", "Channel monitors (simulated)"]
@@ -38,6 +38,13 @@ description = "Test normal confirmation, forgery, outages, late replies and your
 id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
+
+[[extra.audiences]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."

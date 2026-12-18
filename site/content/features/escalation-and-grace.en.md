@@ -60,6 +60,13 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
@@ -313,7 +320,7 @@ href = "en/features/escalation-and-grace/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 4
+count = 5
 href = "en/features/escalation-and-grace/#use-cases"
 surface = "situations"
 
@@ -328,7 +335,7 @@ href = "en/features/escalation-and-grace/#tests"
 surface = "tests"
 
 [[extra.presence]]
-count = 4
+count = 5
 href = "en/features/escalation-and-grace/#audiences"
 surface = "audiences"
 
@@ -404,6 +411,13 @@ path = "fixtures/scenarios/late-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
@@ -444,6 +458,20 @@ sim = "en/simulate/late-reply/"
 step = "en/simulate/late-reply/?step=8#s8"
 title = "A late reply stops the cycle"
 watch = "A late but valid answer stops the escalation already under way."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "trusted-person-reaches"
+label = "A friend confirmed contact; the cycle closes"
+n = 6
+offset = "+8d"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+step = "en/simulate/a-trusted-person-gets-in-touch/?step=6#s6"
+title = "Someone you trust gets in touch"
+watch = "Your sister gets through to you and confirms it under her own identity. The cycle ends and the plan hands nothing over."
 
 [[extra.walks]]
 coverage = "direct"

@@ -3,7 +3,7 @@
 description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
 template = "gf/audience.html"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
-weight = 2
+weight = 3
 
 [extra]
 alt = "en/for/family-and-friends/"
@@ -498,6 +498,13 @@ text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní z
 title = "Eskalace a ochranná lhůta"
 
 [[extra.related_audiences]]
+description = "Sdílí: Přítel potvrzuje pod vlastní identitou · Důvěryhodné kontakty · Eskalace a ochranná lhůta"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.related_audiences]]
 description = "Sdílí: Podvržená a znovu použitá odpověď · Shoda přátel: aspoň tolik přátel, kolik plán žádá · Důvěryhodné kontakty"
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
@@ -510,13 +517,6 @@ id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
-
-[[extra.related_audiences]]
-description = "Sdílí: Potvrzení přítelem uzavře cyklus · Důvěryhodné kontakty"
-id = "living-alone"
-image = "gen/audience-steady.svg"
-path = "pro-koho/ziju-sam/"
-title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

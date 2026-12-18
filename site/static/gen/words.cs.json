@@ -159,6 +159,7 @@
   "say_then_attestation": "plán se zeptá tvých přátel",
   "say_then_branch": "rozhodne tvé pravidlo",
   "say_then_challenge": "odejde nová výzva",
+  "say_then_closed": "cyklus se v klidu uzavře",
   "say_then_confirmed": "cyklus skončí bez předání",
   "say_then_missed": "cyklus skončí jako zmeškaný a v dalším termínu přijde nová výzva",
   "say_then_notice_contact": "začne se chystat upozornění na ztracené spojení",

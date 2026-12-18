@@ -21,6 +21,15 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+fiction = "made-up character"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+persona = "Traveller · Klára"
+title = "Away for a while: someone you trust gets in touch"
+you_if = "This is you if you will be out of contact for a while and want someone you trust to get in touch when you miss a check-in."
+
+[[extra.items]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 fiction = "made-up character"
 image = "gen/audience-archive.svg"

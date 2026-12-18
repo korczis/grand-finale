@@ -3,7 +3,7 @@
 description = "Recovery after a lost connection: 20 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Recovery after a lost connection"
-weight = 5
+weight = 6
 
 [extra]
 alt = "simulace/obnova-po-ztrate-spojeni/"

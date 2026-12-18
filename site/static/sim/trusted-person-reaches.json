@@ -1,0 +1,269 @@
+{
+  "expect": {
+    "state": "awaiting",
+    "trace_digest": "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+  },
+  "plan": {
+    "authorization": {
+      "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+      "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200",
+      "verifier": "key.principal"
+    },
+    "channels": [
+      {
+        "carrier": "simulated",
+        "id": "ch.email",
+        "kind": "email",
+        "label": "E-mail reply with code",
+        "proof": "code"
+      },
+      {
+        "carrier": "simulated",
+        "id": "ch.sms",
+        "kind": "sms",
+        "label": "SMS reply with code",
+        "proof": "code"
+      }
+    ],
+    "documents": [],
+    "edges": [
+      {
+        "from": "schedule",
+        "on": "due",
+        "to": "challenge"
+      },
+      {
+        "from": "challenge",
+        "on": "issued",
+        "to": "window"
+      },
+      {
+        "from": "challenge",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "window",
+        "on": "confirmed",
+        "to": "confirmed"
+      },
+      {
+        "from": "window",
+        "on": "elapsed",
+        "to": "friends"
+      },
+      {
+        "from": "window",
+        "on": "unknown",
+        "to": "review"
+      },
+      {
+        "from": "friends",
+        "on": "contact",
+        "to": "confirmed"
+      },
+      {
+        "from": "friends",
+        "on": "collected",
+        "to": "people"
+      },
+      {
+        "from": "friends",
+        "on": "unknown",
+        "to": "review"
+      }
+    ],
+    "id": "away-for-a-while",
+    "nodes": [
+      {
+        "id": "schedule",
+        "label": "Every 14 days",
+        "spec": {
+          "every": "14d",
+          "first": "2027-06-07T09:00:00Z",
+          "type": "schedule"
+        },
+        "ui": {
+          "x": 40,
+          "y": 200
+        }
+      },
+      {
+        "id": "challenge",
+        "label": "Fresh check-in challenge",
+        "spec": {
+          "channels": [
+            "ch.email",
+            "ch.sms"
+          ],
+          "purpose": "liveness",
+          "type": "challenge"
+        },
+        "ui": {
+          "x": 220,
+          "y": 200
+        }
+      },
+      {
+        "id": "window",
+        "label": "7 days to answer",
+        "spec": {
+          "challenge": "challenge",
+          "duration": "7d",
+          "min_healthy_channels": 1,
+          "required_confirmations": 1,
+          "type": "window"
+        },
+        "ui": {
+          "x": 400,
+          "y": 200
+        }
+      },
+      {
+        "id": "friends",
+        "label": "People she trusts get in touch",
+        "spec": {
+          "contact_threshold": 1,
+          "duration": "3d",
+          "friends": [
+            "friend.lenka",
+            "friend.ondra",
+            "friend.hana"
+          ],
+          "max_grace": "7d",
+          "min_grace": "1d",
+          "type": "attestation"
+        },
+        "ui": {
+          "x": 580,
+          "y": 200
+        }
+      },
+      {
+        "id": "people",
+        "label": "Nobody reached her: people decide",
+        "spec": {
+          "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's",
+          "type": "pause"
+        },
+        "ui": {
+          "x": 760,
+          "y": 300
+        }
+      },
+      {
+        "id": "review",
+        "label": "Unknown: pause for human review",
+        "spec": {
+          "reason": "Uncertain observation: wait for the principal or a new authorized revision",
+          "type": "pause"
+        },
+        "ui": {
+          "x": 580,
+          "y": 400
+        }
+      },
+      {
+        "id": "confirmed",
+        "label": "In touch: the cycle closes",
+        "spec": {
+          "result": "confirmed",
+          "type": "complete"
+        },
+        "ui": {
+          "x": 760,
+          "y": 80
+        }
+      }
+    ],
+    "policies": [],
+    "principal": {
+      "label": "Synthetic principal (away for a while)",
+      "verifier": "key.principal"
+    },
+    "recipients": [],
+    "revision": 1,
+    "schema": "grand-finale.plan/v1",
+    "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
+    "verifiers": [
+      {
+        "algorithm": "ed25519",
+        "id": "key.principal",
+        "label": "Principal's signing key",
+        "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da",
+        "role": "principal"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.lenka",
+        "label": "Lenka (synthetic sister)",
+        "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.ondra",
+        "label": "Ondra (synthetic friend)",
+        "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14",
+        "role": "friend"
+      },
+      {
+        "algorithm": "ed25519",
+        "id": "friend.hana",
+        "label": "Hana (synthetic neighbour)",
+        "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba",
+        "role": "friend"
+      }
+    ]
+  },
+  "scenario": {
+    "events": [
+      {
+        "after": "0h",
+        "channel": "ch.email",
+        "complete": true,
+        "cycle": 0,
+        "do": "health",
+        "span": "7d",
+        "status": "healthy"
+      },
+      {
+        "after": "0h",
+        "channel": "ch.sms",
+        "complete": true,
+        "cycle": 0,
+        "do": "health",
+        "span": "7d",
+        "status": "healthy"
+      },
+      {
+        "after": "8d",
+        "cycle": 0,
+        "do": "attest",
+        "friend": "friend.lenka",
+        "observation": "contact"
+      }
+    ],
+    "expect": {
+      "cycles": [
+        "confirmed"
+      ],
+      "intents": {
+        "simulated_escalation_notice": 1
+      },
+      "rules": [
+        "window.elapsed_healthy",
+        "attestation.contact",
+        "attestation.contact_confirmed"
+      ],
+      "state": "awaiting"
+    },
+    "id": "trusted-person-reaches",
+    "plan": "away-for-a-while",
+    "schema": "grand-finale.scenario/v1",
+    "summary": "The window elapses with verified channel health; the people the principal chose are asked to get in touch; her sister attests she reached her, which closes the cycle. The plan has no effect at all.",
+    "title": "A trusted person gets in touch",
+    "until": "13d"
+  },
+  "schema": "grand-finale.site-sim/v1"
+}

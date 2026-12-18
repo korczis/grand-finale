@@ -3,7 +3,7 @@
 description = "A hiker sends a stand-down before her trip and thinks the matter is settled. Why the plan does not count it, and what really stops it."
 template = "gf/audience.html"
 title = "Travelling solo: a stand-down sent ahead is not enough"
-weight = 12
+weight = 13
 
 [extra]
 alt = "pro-koho/na-cestach-bez-doprovodu/"
