@@ -38,7 +38,7 @@ graph = "gen/plan.svg"
 graph_alt = "How it works: Evidence verification"
 graph_focus = "yes"
 graph_src = "gen/graph/feature-evidence-verification.en.json"
-graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json"]
+graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json"]
 id = "evidence-verification"
 kind = "feature"
 lang = "en"
@@ -132,7 +132,7 @@ offset = "+7d"
 [extra.cases.story]
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "Someone you trust gets in touch"
 
 [extra.cases.use_case]
@@ -141,6 +141,65 @@ id = "trusted-person-reaches"
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 sim = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.cases]]
+end = "effected"
+end_label = "The chosen people get a notice (simulated)"
+graph = "gen/graph/run-ride-without-a-return.en.json"
+id = "ride-without-a-return"
+nodes = ["schedule", "challenge", "window", "notice-contact"]
+src = "gen/cases/ride-without-a-return.en.json"
+start = 3
+title = "No answer after a motorcycle ride"
+
+[extra.cases.decided]
+at = "2027-06-12T13:12:00Z"
+cycle = 0
+detail = "fx-e3c7436572c53ca6: simulated effect (inert)"
+edge = "notice-contact.2:notice-contact.3"
+engine_rule = "effect.simulated_safety_notice"
+gate = "released"
+gate_label = "The notice went out (in the simulation only)"
+intervene = "Nobody: the effect ran and history is not rewritten"
+kind = "intent"
+kind_label = "effect intent"
+label = "Simulated effect (nothing is sent)"
+n = 8
+node = "notice-contact.3"
+node_kind = "action"
+node_name = "Effect"
+offset = "+3h12m"
+said = "Simulated effect (nothing is sent)"
+then = "The simulated effect ran; the plan has ended"
+waiting = "The simulated effect ran; the plan has ended"
+
+[[extra.cases.hits]]
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+3h"
+
+[[extra.cases.released]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[extra.cases.story]
+path = "en/simulate/no-answer-after-a-ride/"
+state = "effected"
+state_label = "People told"
+title = "No answer after a motorcycle ride"
+
+[extra.cases.use_case]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.cases]]
 end = "effected"
@@ -204,56 +263,6 @@ id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
-
-[[extra.cases]]
-end = "confirmed"
-end_label = "The cycle closes calmly"
-graph = "gen/graph/run-friend-confirms-contact.en.json"
-id = "friend-confirms-contact"
-nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
-released = []
-src = "gen/cases/friend-confirms-contact.en.json"
-start = 3
-title = "A friend reaches you"
-
-[extra.cases.decided]
-at = "2027-01-12T09:00:00Z"
-cycle = 0
-detail = "friend.ana attests deliberate contact with the principal"
-edge = "step-7:friends.2"
-engine_rule = "attestation.contact"
-gate = "stopped"
-gate_label = "No, the cycle ended without it"
-intervene = "Nobody: the cycle is closed; the next comes on schedule"
-kind = "accepted"
-kind_label = "accepted"
-label = "A friend attests: contact (Ana)"
-n = 7
-node = "step-7"
-node_kind = "attestation"
-node_name = "Accepted"
-offset = "+8d"
-said = "A friend attests: contact"
-then = "A friend confirmed contact; the cycle closes"
-waiting = "Waiting for the next cycle or evidence"
-
-[[extra.cases.hits]]
-label = "Verified silence: channels healthy all window"
-n = 3
-offset = "+7d"
-
-[extra.cases.story]
-path = "en/simulate/friend-confirmation/"
-state = "awaiting"
-state_label = "Waiting"
-title = "A friend's confirmation closes the cycle"
-
-[extra.cases.use_case]
-description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
-id = "friend-confirmation"
-path = "en/use-cases/friend-confirmation/"
-sim = "en/simulate/friend-confirmation/"
-title = "A friend's confirmation closes the cycle"
 
 [[extra.crumbs]]
 label = "Home"

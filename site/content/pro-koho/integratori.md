@@ -3,7 +3,7 @@
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 template = "gf/audience.html"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
-weight = 7
+weight = 8
 
 [extra]
 alt = "en/for/self-hosters/"
@@ -823,7 +823,7 @@ text = ["Grand Finale za tebe nic neprovozuje: žádná hostovaná služba, žá
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+digest = "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127"
 scenario = "no-agreement"
 
 [extra.story]

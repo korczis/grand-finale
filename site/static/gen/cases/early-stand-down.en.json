@@ -790,7 +790,7 @@
   "story": {
     "path": "en/simulate/planned-absence/",
     "state": "awaiting",
-    "state_label": "Waiting",
+    "state_label": "Stopped in time",
     "title": "A planned absence: a stand-down ahead is not enough"
   },
   "title": "You send the stand-down early, then again in time",

@@ -3,7 +3,7 @@
 description = "Majitelka dílny zmešká termín a odpoví až během dotazu na přátele. Proč platná pozdní odpověď cyklus zavře a nic se nepředá."
 template = "gf/audience.html"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
-weight = 10
+weight = 11
 
 [extra]
 alt = "en/for/family-business/"

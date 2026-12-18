@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 40
+count = 41
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -239,6 +239,11 @@ title = "Jak to funguje"
 [[extra.groups]]
 at = "pro-koho/"
 title = "Pro koho"
+
+[[extra.groups.items]]
+description = "Jedeš sám a nechceš za jízdy psát? Když se po návratu včas neozveš, plán v simulaci připraví upozornění pro lidi, které vybereš. Příčinu nehádá."
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.groups.items]]
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."

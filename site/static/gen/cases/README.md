@@ -49,6 +49,8 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [no-agreement.en.json](no-agreement.en.json) | Too few servers answer |
 | [partition-recovery.cs.json](partition-recovery.cs.json) | Síť se rozdělí a zase spojí |
 | [partition-recovery.en.json](partition-recovery.en.json) | The network splits and heals |
+| [ride-without-a-return.cs.json](ride-without-a-return.cs.json) | Po jízdě na motorce se neozval |
+| [ride-without-a-return.en.json](ride-without-a-return.en.json) | No answer after a motorcycle ride |
 | [silent-release.cs.json](silent-release.cs.json) | Dva přátelé tě nezastihnou |
 | [silent-release.en.json](silent-release.en.json) | Two friends cannot reach you |
 | [timely-confirmation.cs.json](timely-confirmation.cs.json) | Ozveš se včas |

@@ -3,7 +3,7 @@
 description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
 template = "gf/audience.html"
 title = "Důvěrný balík s vlastními podmínkami předání"
-weight = 5
+weight = 6
 
 [extra]
 alt = "en/for/whistleblowers/"

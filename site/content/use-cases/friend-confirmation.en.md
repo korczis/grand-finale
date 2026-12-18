@@ -3,7 +3,7 @@
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
 template = "gf/use_case.html"
 title = "A friend's confirmation closes the cycle"
-weight = 3
+weight = 4
 
 [extra]
 actors = ["Principal (synthetic)", "Friend Ana"]
@@ -564,10 +564,10 @@ reason = "next cycle 1 opens"
 released = []
 scenario = "friend-confirms-contact"
 state = "awaiting"
-state_label = "Waiting for the next cycle or evidence"
+state_label = "Contact confirmed; the cycle has closed"
 timeline = "gen/timeline-friend-confirms-contact.svg"
 trace_digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
-worded = "awaiting"
+worded = "confirmed"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

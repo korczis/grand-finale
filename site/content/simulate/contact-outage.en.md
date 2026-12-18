@@ -3,7 +3,7 @@
 description = "Contact outage: unknown, not escalation: 4 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Contact outage: unknown, not escalation"
-weight = 4
+weight = 5
 
 [extra]
 alt = "simulace/vypadek-kontaktu/"
@@ -36,13 +36,13 @@ title = "Rehearse your plan before you trust it"
 [[extra.counter]]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.counter]]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.counter]]
@@ -54,19 +54,19 @@ title = "Recovery after a lost connection"
 [[extra.counter]]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.counter]]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.counter]]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.crumbs]]
@@ -176,7 +176,7 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 [extra.next]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.player]
@@ -187,7 +187,7 @@ offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 [extra.prev]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.rules]]

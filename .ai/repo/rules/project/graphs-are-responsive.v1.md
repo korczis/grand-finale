@@ -50,4 +50,5 @@ on other pages the same SVG shrank to unreadable labels.
    (`outcome_<id>` in `registry/site.toml`, carried by the projection); a route the principal
    named keeps its name. A finished plan draws only the outcomes that lead somewhere.
 8. **Load on use.** Cytoscape.js and ELK are self-hosted and load when the figure nears the
-   viewport; a failure is said and the text version stays.
+   viewport; a failure is said, the layout worker's too, the text version stays and the reader
+   can ask for the drawing again.

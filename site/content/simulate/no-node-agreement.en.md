@@ -3,7 +3,7 @@
 description = "Missing node agreement leads to a pause: 18 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Missing node agreement leads to a pause"
-weight = 7
+weight = 8
 
 [extra]
 alt = "simulace/nedosazena-shoda-uzlu/"
@@ -30,13 +30,13 @@ title = "What the people you trust can confirm"
 [[extra.counter]]
 path = "en/simulate/friend-confirmation/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.counter]]
 path = "en/simulate/confidential-bundle-release/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.counter]]
@@ -48,19 +48,19 @@ title = "Recovery after a lost connection"
 [[extra.counter]]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [[extra.counter]]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.counter]]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.crumbs]]
@@ -528,7 +528,7 @@ title = "Node agreement on the same state"
 [extra.next]
 path = "en/simulate/late-reply/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A late reply stops the cycle"
 
 [extra.player]
@@ -562,7 +562,7 @@ scenario = "no-agreement"
 state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-no-agreement.svg"
-trace_digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+trace_digest = "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127"
 worded = "paused"
 
 [[extra.sim.intents]]

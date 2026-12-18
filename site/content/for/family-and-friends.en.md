@@ -3,7 +3,7 @@
 description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
 template = "gf/audience.html"
 title = "What a friend sees when asked to confirm"
-weight = 3
+weight = 4
 
 [extra]
 alt = "pro-koho/rodina-a-pratele/"

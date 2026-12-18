@@ -21,7 +21,7 @@ og_alt = "A deliberate confirmation closes the cycle – A Grand Finale card ill
 og_image = "social/en/rule-deliberate-confirmation.png"
 path = "en/rules/deliberate-confirmation/"
 proposed = false
-readers = ["living-alone", "family-business", "researchers", "human-rights-defenders"]
+readers = ["motorcycle-riders", "living-alone", "family-business", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A deliberate confirmation closes the cycle · Grand Finale"
@@ -98,6 +98,13 @@ offset = "+1d"
 label = "The window ends confirmed"
 n = 4
 offset = "+1d"
+
+[[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.audiences]]
 description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
@@ -235,7 +242,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -294,7 +301,7 @@ offset = "+1d"
 [extra.cases.story]
 path = "en/simulate/planned-absence/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Stopped in time"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [extra.cases.use_case]
@@ -319,10 +326,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
 
 [extra.enforced.test]
-line = 1629
+line = 1756
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1756"
 
 [[extra.examples]]
 changes = []
@@ -555,6 +562,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 path = "fixtures/scenarios/timely-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.use_cases]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.use_cases]]
 description = "Klára answers a day after the deadline, and her signature still stops everything."

@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 52
+count = 54
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -188,7 +188,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "en/simulate/regular-check-in/"
 state = "awaiting"
-state_label = "Waiting"
+state_label = "Closed"
 title = "A regular check-in: you answer and nothing happens"
 
 [extra.cases.use_case]
@@ -209,6 +209,11 @@ path = "en/topics/"
 [[extra.groups]]
 at = "en/for/"
 title = "Who it is for"
+
+[[extra.groups.items]]
+description = "Riding alone and not writing on the way? If you do not check in on time, the plan prepares a simulated notice for people you chose. It never guesses the cause."
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.groups.items]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
@@ -240,6 +245,11 @@ at = "en/use-cases/"
 title = "Use cases"
 
 [[extra.groups.items]]
+description = "If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose."
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.groups.items]]
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
 path = "en/use-cases/activity-is-not-proof/"
 title = "Activity is not confirmation"
@@ -259,7 +269,7 @@ path = "en/simulate/activity-is-not-proof/"
 title = "Simulation: Activity is not confirmation"
 
 [[extra.groups.items]]
-description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “waiting”. The command line's engine, in your browser."
+description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “closed”. The command line's engine, in your browser."
 path = "en/simulate/regular-check-in/"
 title = "Simulation: A regular check-in: you answer and nothing happens"
 

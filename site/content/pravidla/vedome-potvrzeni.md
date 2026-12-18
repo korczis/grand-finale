@@ -21,7 +21,7 @@ og_alt = "Vědomé potvrzení uzavře cyklus – Karta Grand Finale s ilustrací
 og_image = "social/cs/rule-deliberate-confirmation.png"
 path = "pravidla/vedome-potvrzeni/"
 proposed = false
-readers = ["living-alone", "family-business", "researchers", "human-rights-defenders"]
+readers = ["motorcycle-riders", "living-alone", "family-business", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Vědomé potvrzení uzavře cyklus · Grand Finale"
@@ -98,6 +98,13 @@ offset = "+1d"
 label = "Okno skončilo potvrzením"
 n = 4
 offset = "+1d"
+
+[[extra.audiences]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.audiences]]
 description = "Karel má rád svůj klid, a tak místo denního telefonátu jednou za čas odpoví na krátkou výzvu."
@@ -235,7 +242,7 @@ offset = "+2d"
 [extra.cases.story]
 path = "simulace/bezne-potvrzeni/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Uzavřeno"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
@@ -294,7 +301,7 @@ offset = "+1d"
 [extra.cases.story]
 path = "simulace/planovana-nepritomnost/"
 state = "awaiting"
-state_label = "Čeká"
+state_label = "Zastaveno včas"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [extra.cases.use_case]
@@ -319,10 +326,10 @@ path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L615"
 
 [extra.enforced.test]
-line = 1629
+line = 1756
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1629"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1756"
 
 [[extra.examples]]
 changes = []
@@ -555,6 +562,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 path = "fixtures/scenarios/timely-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.use_cases]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.use_cases]]
 description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."

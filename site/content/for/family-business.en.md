@@ -3,7 +3,7 @@
 description = "A workshop owner misses the deadline and answers while her friends are being asked. Why a valid late reply closes the cycle and nothing moves."
 template = "gf/audience.html"
 title = "A family business: a late reply breaks nothing"
-weight = 10
+weight = 11
 
 [extra]
 alt = "pro-koho/rodinna-firma/"

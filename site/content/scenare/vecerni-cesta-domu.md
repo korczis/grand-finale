@@ -3,7 +3,7 @@
 description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá."
 template = "gf/use_case.html"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
-weight = 15
+weight = 16
 
 [extra]
 actors = ["Mai (vymyšlená postava)", "Servery A, B, C (simulované)", "Sestra a spolubydlící (vymyšlené)"]
@@ -401,7 +401,7 @@ plan_digest = "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd
 reason = "the simulated effect was produced; the plan ends"
 scenario = "evening-walk-missed"
 state = "effected"
-state_label = "Simulovaný účinek proběhl, plán skončil"
+state_label = "Simulované upozornění proběhlo, plán skončil"
 timeline = "gen/timeline-evening-walk-missed.svg"
 trace_digest = "sha256:9ba1823ef14cd798c92ab2f4a3de0dc0c815d65b95bda7b3e28f0a77b299e18f"
 worded = "notified"

@@ -3,7 +3,7 @@
 description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 template = "gf/use_case.html"
 title = "Pozdní odpověď cyklus zastaví"
-weight = 8
+weight = 9
 
 [extra]
 actors = ["Ty (autor plánu)", "Přátelé"]
@@ -560,10 +560,10 @@ reason = "next cycle 1 opens"
 released = []
 scenario = "late-confirmation"
 state = "awaiting"
-state_label = "Čeká na další cyklus nebo důkaz"
+state_label = "Zastaveno včas, cyklus se uzavřel"
 timeline = "gen/timeline-late-confirmation.svg"
 trace_digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
-worded = "awaiting"
+worded = "cancelled"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"

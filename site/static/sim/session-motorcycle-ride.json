@@ -1,0 +1,1511 @@
+{
+  "cases": [
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "deadline.open",
+            "geo.deviation"
+          ],
+          "alerts": {},
+          "phase": "resolved",
+          "rules": [
+            "heartbeat.accepted",
+            "completion.accepted"
+          ]
+        },
+        "id": "normal-completion",
+        "now": "12:30",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "10:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "10:50"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5800000,
+                "lon_e7": 1300000
+              }
+            },
+            "at": "11:00"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "11:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "11:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:50"
+          },
+          {
+            "act": "completion",
+            "at": "11:58"
+          }
+        ],
+        "summary": "Jonas rides the agreed route, his phone reports every 15 minutes, and he ends the session at 11:58. Nobody is alerted.",
+        "title": "Normal completion"
+      },
+      "trace_digest": "sha256:371a955558217e09de117ae2dfeafa443c79c891928d0bc7da6015463f049340"
+    },
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "deadline.open"
+          ],
+          "alerts": {
+            "deviation": 2
+          },
+          "located": true,
+          "phase": "resolved",
+          "rules": [
+            "geo.deviation",
+            "geo.return",
+            "completion.accepted"
+          ]
+        },
+        "id": "route-deviation",
+        "now": "12:30",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "10:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "10:50"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5800000,
+                "lon_e7": 1300000
+              }
+            },
+            "at": "11:00"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1650000
+              }
+            },
+            "at": "11:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "11:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:50"
+          },
+          {
+            "act": "completion",
+            "at": "11:58"
+          }
+        ],
+        "summary": "At 11:10 the position is about 5 km off the agreed route. The contacts are told, unconfirmed and with an unknown cause. At 11:20 Jonas is back on the route, and he finishes the ride.",
+        "title": "Route deviation"
+      },
+      "trace_digest": "sha256:df6b04a2c251916f7dd3324d7f651ef2d139defc83797b80c00a882da30cf40f"
+    },
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "geo.deviation",
+            "contact.lost",
+            "deadline.escalation"
+          ],
+          "alerts": {},
+          "phase": "resolved",
+          "rules": [
+            "geo.unavailable",
+            "completion.accepted"
+          ]
+        },
+        "id": "position-unavailable",
+        "now": "12:30",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "10:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:45"
+          },
+          {
+            "act": "unavailable",
+            "at": "10:50"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:00"
+          },
+          {
+            "act": "unavailable",
+            "at": "11:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "11:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "11:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:50"
+          },
+          {
+            "act": "completion",
+            "at": "11:58"
+          }
+        ],
+        "summary": "From 10:50 the phone reports on time but does not know its position. Where Jonas is becomes unknown, so nobody claims that he left the route and nobody is alerted. At 11:10 the position is back and he finishes the ride.",
+        "title": "Position unavailable"
+      },
+      "trace_digest": "sha256:0ec9722bfe1628f5cfe9456ba7b68119c0c7b5ea3fba6bdd2e40274bced27e58"
+    },
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "candidate.raised"
+          ],
+          "alerts": {
+            "contact_lost": 2
+          },
+          "located": true,
+          "phase": "resolved",
+          "rules": [
+            "contact.unknown",
+            "contact.lost",
+            "contact.restored",
+            "completion.accepted"
+          ]
+        },
+        "id": "lost-connectivity",
+        "now": "12:30",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "10:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "11:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:50"
+          },
+          {
+            "act": "completion",
+            "at": "11:58"
+          }
+        ],
+        "summary": "After 10:45 nothing arrives. The state is unknown, and at 11:10 the contacts read that contact could not be established and the cause is unknown. At 11:20 the phone reports again and Jonas finishes the ride.",
+        "title": "Lost connectivity"
+      },
+      "trace_digest": "sha256:f31bbdd2ae30727c66cba1f17ce02fcea8840da235a495efd2efe6fef751d3b8"
+    },
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "deadline.escalation"
+          ],
+          "alerts": {
+            "reminder": 1
+          },
+          "phase": "resolved",
+          "rules": [
+            "completion.accepted"
+          ]
+        },
+        "id": "late-return",
+        "now": "12:30",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "10:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "10:50"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5800000,
+                "lon_e7": 1300000
+              }
+            },
+            "at": "11:00"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "11:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "11:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:50"
+          },
+          {
+            "act": "heartbeat",
+            "at": "12:00"
+          },
+          {
+            "act": "completion",
+            "at": "12:08"
+          }
+        ],
+        "summary": "Jonas is back at 12:08, within the 10 minute tolerance. Only he was reminded; his contacts hear nothing.",
+        "title": "Late return"
+      },
+      "trace_digest": "sha256:55525ad68d7c3949ef273f4459472e76279e777d9828ce3d5a8a0100c64394e5"
+    },
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "contact.lost",
+            "geo.deviation",
+            "completion.accepted"
+          ],
+          "alerts": {
+            "overdue": 2,
+            "reminder": 1
+          },
+          "phase": "escalating",
+          "rules": [
+            "deadline.open",
+            "deadline.reminder",
+            "deadline.escalation"
+          ]
+        },
+        "id": "missed-check-in",
+        "now": "12:20",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "10:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "10:50"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5800000,
+                "lon_e7": 1300000
+              }
+            },
+            "at": "11:00"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "11:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "11:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:50"
+          },
+          {
+            "act": "heartbeat",
+            "at": "12:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "12:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "12:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "12:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "12:20"
+          }
+        ],
+        "summary": "Jonas is home at 12:00 and his phone keeps reporting, but he does not end the session. At 12:05 only he is reminded; at 12:10 his contacts read that he has not confirmed and that the cause is unknown.",
+        "title": "Missed check-in"
+      },
+      "trace_digest": "sha256:a636f305d4429581cfdc74cf744a6f7f07a8616862603861ddff2a787887d378"
+    },
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "sos.verified",
+            "candidate.dismissed"
+          ],
+          "alerts": {
+            "incident_candidate": 2
+          },
+          "located": true,
+          "phase": "escalating",
+          "rules": [
+            "candidate.raised",
+            "candidate.escalated"
+          ]
+        },
+        "id": "possible-incident",
+        "now": "11:00",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "10:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "10:50"
+          },
+          {
+            "act": {
+              "candidate": {
+                "detector": "impact_detector"
+              }
+            },
+            "at": "10:52"
+          }
+        ],
+        "summary": "At 10:52 the phone's detector reports an impact. Jonas does not dismiss it within a minute, so his contacts are told of an unconfirmed incident candidate.",
+        "title": "Possible incident"
+      },
+      "trace_digest": "sha256:fa1805f7cd3d2b8a962b8e5ea5940312ef9066f48b05e96bd4cdd3611d36f695"
+    },
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "candidate.escalated"
+          ],
+          "alerts": {},
+          "phase": "resolved",
+          "rules": [
+            "candidate.raised",
+            "candidate.dismissed"
+          ]
+        },
+        "id": "false-positive-cancellation",
+        "now": "12:30",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1000000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "10:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "10:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "10:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "10:50"
+          },
+          {
+            "act": {
+              "candidate": {
+                "detector": "impact_detector"
+              }
+            },
+            "at": "10:52"
+          },
+          {
+            "act": {
+              "dismiss": {
+                "by": "rider",
+                "candidate": 9
+              }
+            },
+            "at": "10:52:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5800000,
+                "lon_e7": 1300000
+              }
+            },
+            "at": "11:00"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:00"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 5000000,
+                "lon_e7": 1200000
+              }
+            },
+            "at": "11:10"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:15"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 4200000,
+                "lon_e7": 1100000
+              }
+            },
+            "at": "11:20"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 3400000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:30"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:30"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 2600000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:40"
+          },
+          {
+            "act": "heartbeat",
+            "at": "11:45"
+          },
+          {
+            "act": {
+              "fix": {
+                "accuracy_m": 10,
+                "lat_e7": 1800000,
+                "lon_e7": 1000000
+              }
+            },
+            "at": "11:50"
+          },
+          {
+            "act": "completion",
+            "at": "11:58"
+          }
+        ],
+        "summary": "The same report at 10:52, but Jonas dismisses it 30 seconds later: he only dropped the phone. Nobody is alerted and the ride goes on.",
+        "title": "False positive cancelled"
+      },
+      "trace_digest": "sha256:8abf46219be06adc91d85552789f5bad1809076c6d7f17494f587e405b927542"
+    },
+    {
+      "scenario": {
+        "expect": {
+          "absent_rules": [
+            "heartbeat.accepted",
+            "geo.fix"
+          ],
+          "alerts": {
+            "contact_lost": 2
+          },
+          "located": false,
+          "phase": "escalating",
+          "rules": [
+            "contact.unknown",
+            "contact.lost"
+          ]
+        },
+        "id": "no-observer-available",
+        "now": "10:30",
+        "schema": "grand-finale.safety-scenario/v1",
+        "session": "motorcycle-ride-2027-06-12",
+        "steps": [],
+        "summary": "The phone never reports. Nothing is known, so nothing is claimed: the state is unknown, and at 10:25 the contacts read that contact could not be established, with no position.",
+        "title": "No observer available"
+      },
+      "trace_digest": "sha256:b24f955985eb2bada176d61502f40c0651461d548a7a214efd65f29380c07ab2"
+    }
+  ],
+  "schema": "grand-finale.session-cases/v1",
+  "session": {
+    "authorization": [
+      {
+        "by": "rider",
+        "digest": "sha256:127d5fab16062a64a5a7cdfa3678a8f189b4b1dd9dd3422af03cd92d8f005041",
+        "signature": "354ac5121b4f2c1b69fc2d8f9b5374202c46d7e096c05cb20941e64ffc9cc95a40891740b5a3d48407a5ed66f6b787fdb8f2cf49faa8e5e87872b2d38c716100"
+      }
+    ],
+    "authorizing": [
+      "rider"
+    ],
+    "checkin": {
+      "accepted": [
+        "safe_completion"
+      ],
+      "cadence_s": 7200,
+      "heartbeat_s": 900
+    },
+    "deadlines": {
+      "escalate_after_s": 600,
+      "reminder_after_s": 300
+    },
+    "expected_at": "2027-06-12T12:00:00Z",
+    "expiry": "2027-06-12T13:00:00Z",
+    "geofences": [
+      {
+        "half_width_m": 1000,
+        "hysteresis_m": 50,
+        "id": "route",
+        "kind": "corridor",
+        "label": "Agreed route",
+        "min_dwell_s": 0,
+        "path": [
+          {
+            "lat_e7": 1000000,
+            "lon_e7": 1000000
+          },
+          {
+            "lat_e7": 3400000,
+            "lon_e7": 1000000
+          },
+          {
+            "lat_e7": 5800000,
+            "lon_e7": 1300000
+          }
+        ],
+        "role": "route"
+      }
+    ],
+    "id": "motorcycle-ride-2027-06-12",
+    "location": {
+      "max_fix_age_s": 660,
+      "max_speed_mps": 50,
+      "smoothing": {
+        "beta_micro": 100,
+        "d_cutoff_mhz": 50,
+        "min_cutoff_mhz": 5
+      }
+    },
+    "max_duration_s": 10800,
+    "observers": [
+      "phone"
+    ],
+    "organizer": "rider",
+    "parties": [
+      {
+        "id": "rider",
+        "label": "Jonas",
+        "public_key": "3721d7f4005d9f4271c446207e543319b7793c9ab4d4f68ae6672a5ae5021b61"
+      },
+      {
+        "id": "partner",
+        "label": "Partner",
+        "public_key": "103ff6ff5386ba1312f47f0806013ee9f7930692e4a1b2862423f8df45a77293"
+      },
+      {
+        "id": "friend",
+        "label": "Friend, second contact",
+        "public_key": "c237b292da5e0e5d46eb16454a85b47d3a6fa6cf9d26baafbfccc1fb155c1a78"
+      },
+      {
+        "id": "phone",
+        "label": "Jonas's phone",
+        "public_key": "e845fb29b922f6bf4fb6024d451269dcde9d2d8f2f01d0cdf1d4bf0ba4e2998c"
+      }
+    ],
+    "plan": {
+      "digest": "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41",
+      "id": "motorcycle-ride",
+      "revision": 1
+    },
+    "recipients": [
+      {
+        "party": "partner",
+        "precision": "exact"
+      },
+      {
+        "party": "friend",
+        "precision": "none"
+      }
+    ],
+    "retention_s": 604800,
+    "schema": "grand-finale.safety-session/v1",
+    "start": "2027-06-12T10:00:00Z",
+    "stop": {
+      "cancel_by": [
+        "rider"
+      ],
+      "cancel_grace_s": 60,
+      "emergency_stop_by": [
+        "rider"
+      ]
+    },
+    "subject": "rider"
+  }
+}

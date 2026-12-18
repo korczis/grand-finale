@@ -53,50 +53,6 @@ fn is_evidence(e: &Event) -> bool {
     )
 }
 
-/// Put the pause after failed rounds where it happened. The engine records it before the rounds it
-/// speaks of, with the time they began; a reader would see the plan pause and then go on asking.
-/// It stands behind the last record of its cycle, at that record's time. Every page reads the run
-/// after this, so no two of them tell it in a different order. The answer is the engine's own
-/// record, for the view that promises it: for each entry the step it became and its time.
-pub fn settle(events: &mut Vec<Event>) -> Vec<(usize, String)> {
-    let mut record: Vec<(usize, String)> = events
-        .iter()
-        .enumerate()
-        .map(|(i, e)| (i, e.at.clone()))
-        .collect();
-    let Some(at) = events.iter().position(|e| e.rule == "coordination.pause") else {
-        return record;
-    };
-    let mut pause = events.remove(at);
-    match events.iter().rposition(|e| e.cycle == pause.cycle) {
-        Some(last) if last >= at => {
-            pause.at = events[last].at.clone();
-            events.insert(last + 1, pause);
-            record[at].0 = last + 1;
-            for r in &mut record[at + 1..=last + 1] {
-                r.0 -= 1;
-            }
-        }
-        _ => events.insert(at, pause),
-    }
-    record
-}
-
-/// The steps as the engine recorded them, when a page tells them in another order; none when the
-/// two are the same.
-pub fn record(sim: &Sim, steps: &[Value]) -> Option<Vec<Value>> {
-    if sim.record.iter().enumerate().all(|(i, (n, _))| i == *n) {
-        return None;
-    }
-    let entry = |(n, at): &(usize, String)| {
-        let mut s = steps[*n].clone();
-        s["at"] = json!(at);
-        s["offset"] = json!(offset(sim, at));
-        s
-    };
-    Some(sim.record.iter().map(entry).collect())
-}
-
 /// The decisions of a run in order and, for each piece of evidence, the decision it entered; none
 /// when it came after the last one.
 fn beats(sim: &Sim) -> (Vec<Beat>, Vec<(usize, Option<usize>)>) {
@@ -667,33 +623,23 @@ mod tests {
         assert!(last.starts_with("step-"), "{last}");
     }
 
+    /// The engine itself dates the pause by the last failed round (I0210), so a page tells a run in
+    /// the order and at the times of its record.
     #[test]
     fn the_pause_stands_behind_the_last_failed_round() {
         let sim = super::super::simulate(&root(), "no-agreement").unwrap();
-        let events = &sim.trace.events;
-        let at = |r: &str| events.iter().rposition(|e| e.rule == r).unwrap();
-        let (pause, failed) = (at("coordination.pause"), at("coordination.round_failed"));
-        assert_eq!(pause, failed + 1);
-        assert_eq!(events[pause].at, events[failed].at);
-        // The record keeps the engine's order and time: the pause first, every step exactly once.
-        let recorded = sim.record.iter().position(|(n, _)| *n == pause).unwrap();
-        assert!(recorded < failed && sim.record[recorded].1 < events[pause].at);
-        let mut all: Vec<usize> = sim.record.iter().map(|(n, _)| *n).collect();
-        all.sort_unstable();
-        assert_eq!(all, (0..events.len()).collect::<Vec<_>>());
-        let steps: Vec<Value> = (0..events.len()).map(|n| json!({"n": n + 1})).collect();
-        let told = record(&sim, &steps).unwrap();
-        assert_eq!(told[recorded]["n"], pause + 1);
-        assert_eq!(told[recorded]["offset"], "+10d");
-        let plain = super::super::simulate(&root(), "silent-release").unwrap();
-        assert!(record(&plain, &steps).is_none());
-        // A pause with nothing behind it, and a run without one, stay as the engine wrote them.
-        let mut alone = vec![events[pause].clone()];
-        settle(&mut alone);
-        assert_eq!(alone.len(), 1);
-        alone[0].rule = "pause.declared".into();
-        settle(&mut alone);
-        assert_eq!(alone[0].rule, "pause.declared");
+        let last: Vec<(&str, &str)> = sim
+            .trace
+            .events
+            .iter()
+            .rev()
+            .take(2)
+            .map(|e| (e.rule.as_str(), e.at.as_str()))
+            .collect();
+        assert_eq!(last[0].0, "coordination.pause");
+        assert_eq!(last[1].0, "coordination.round_failed");
+        assert_eq!(last[0].1, last[1].1);
+        assert_eq!(offset(&sim, last[0].1), "+12d");
     }
 
     #[test]

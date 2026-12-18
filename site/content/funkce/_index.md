@@ -80,7 +80,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 7
+count = 8
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -95,7 +95,7 @@ href = "funkce/pravidelne-vyzvy/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 6
+count = 7
 href = "funkce/pravidelne-vyzvy/#audiences"
 surface = "audiences"
 
@@ -295,12 +295,12 @@ status_label = "navrženo"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.groups.items.presence]]
-count = 7
+count = 4
 href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -315,7 +315,7 @@ href = "funkce/samostatne-podminky-ucinku/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 5
 href = "funkce/samostatne-podminky-ucinku/#audiences"
 surface = "audiences"
 
@@ -384,12 +384,12 @@ status_label = "implementováno v simulovaném jádře"
 title = "Simulátor s virtuálním časem"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 3
 href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 6
+count = 7
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -426,7 +426,7 @@ status_label = "navrženo"
 title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 3
 href = "funkce/samohostovani/#moments"
 surface = "moments"
 
@@ -473,7 +473,7 @@ href = "funkce/pravidelne-vyzvy/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 7
+count = 8
 href = "funkce/pravidelne-vyzvy/#use-cases"
 surface = "situations"
 
@@ -488,7 +488,7 @@ href = "funkce/pravidelne-vyzvy/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 6
+count = 7
 href = "funkce/pravidelne-vyzvy/#audiences"
 surface = "audiences"
 
@@ -636,12 +636,12 @@ status_label = "navrženo"
 title = "Samostatné podmínky každého účinku"
 
 [[extra.items.presence]]
-count = 7
+count = 4
 href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -656,7 +656,7 @@ href = "funkce/samostatne-podminky-ucinku/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "funkce/samostatne-podminky-ucinku/#audiences"
 surface = "audiences"
 
@@ -720,12 +720,12 @@ status_label = "implementováno v simulovaném jádře"
 title = "Simulátor s virtuálním časem"
 
 [[extra.items.presence]]
-count = 5
+count = 3
 href = "funkce/simulator/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 6
+count = 7
 href = "funkce/simulator/#use-cases"
 surface = "situations"
 
@@ -846,7 +846,7 @@ status_label = "navrženo"
 title = "Nezávislé servery, které si provozuješ sám"
 
 [[extra.items.presence]]
-count = 5
+count = 3
 href = "funkce/samohostovani/#moments"
 surface = "moments"
 
