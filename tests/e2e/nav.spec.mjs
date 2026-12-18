@@ -467,7 +467,7 @@ for (const [from, to, coverage] of [
   ['feature:evidence-verification', 'activity-not-proof', 'direct'], ['connector:provider-health-observer', 'contact-outage', 'direct'],
   ['connector:distributed-node-observation', 'no-node-agreement', 'direct'], ['connector:distributed-node-observation', 'recovery-after-outage', 'direct'],
   ['feature:separate-effect-conditions', 'confidential-bundle', 'intended'], ['feature:separate-effect-conditions', 'cautious-policy', 'intended'],
-  ['connector:private-document-handover', 'archive-handover', 'direct'], ['connector:encrypted-archive', 'archive-handover', 'explains'],
+  ['connector:private-document-handover', 'archive-handover', 'direct'], ['connector:encrypted-archive', 'archive-handover', 'intended'],
   ['connector:trusted-friend-attestation', 'friend-confirmation', 'direct'], ['connector:infrastructure-runbook', 'maintainer-handover', 'direct'],
   ['connector:repository-succession', 'maintainer-handover', 'intended'], ['connector:email-check-in', 'regular-check-in', 'explains'],
 ]) {

@@ -1897,15 +1897,18 @@ mod tests {
             of("private-document-handover", "archive-handover"),
             (Coverage::Direct, 16)
         );
-        // The run hands one document over, so only a connector that stands for it is used: the
-        // encryption is not built, the letter has a plan of its own, the runbook another run.
+        // The run hands one document over, so only a connector that stands for it is used. The
+        // runbook is handed over by another run; what no run hands over is not built yet.
+        assert_eq!(
+            of("infrastructure-runbook", "archive-handover"),
+            (Coverage::Explains, 16)
+        );
         for (id, scenario) in [
             ("encrypted-archive", "archive-handover"),
             ("personal-letters", "archive-handover"),
-            ("infrastructure-runbook", "archive-handover"),
             ("source-archive", "maintainer-handover"),
         ] {
-            assert_eq!(of(id, scenario), (Coverage::Explains, 16), "{id}");
+            assert_eq!(of(id, scenario), (Coverage::Intended, 16), "{id}");
         }
         assert_eq!(
             of("infrastructure-runbook", "maintainer-handover"),
@@ -1918,11 +1921,11 @@ mod tests {
         );
         assert_eq!(
             of("emergency-contact", "friend-confirmation").0,
-            Coverage::Explains
+            Coverage::Intended
         );
         assert_eq!(
             of("encrypted-archive", "confidential-bundle").0,
-            Coverage::Explains
+            Coverage::Intended
         );
         assert_eq!(
             of("passkey-webauthn", "forged-replies").0,
@@ -1934,7 +1937,7 @@ mod tests {
         );
         assert_eq!(
             of("scheduled-heartbeat", "activity-not-proof"),
-            (Coverage::Explains, 4)
+            (Coverage::Intended, 4)
         );
         assert_eq!(
             of("trusted-friend-attestation", "archive-handover"),
