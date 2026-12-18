@@ -320,13 +320,13 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 615
+line = 628
 name = "check_response"
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L628"
 
 [extra.enforced.test]
-line = 1756
+line = 1817
 name = "no_release_without_the_full_path"
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1817"

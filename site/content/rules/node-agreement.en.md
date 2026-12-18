@@ -373,7 +373,7 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 1638
+line = 1664
 name = "action"
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L1664"

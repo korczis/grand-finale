@@ -446,7 +446,7 @@ label = "Pravidla"
 path = "pravidla/"
 
 [extra.enforced.function]
-line = 685
+line = 698
 name = "settled"
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L698"
