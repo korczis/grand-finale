@@ -1,0 +1,22 @@
+id: I0112
+milestone: M014
+title: "A missed check-in or a lost fix is unknown, never an incident"
+slug: session-unknowns
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Missed check-ins, stale or missing position fixes and unhealthy channels evaluate to unknown and pause, with scenarios proving each."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "crates/gf-engine/"
+  - "fixtures/scenarios/"
+depends_on: ["I0111"]
+acceptance_criteria:
+  - "Scenarios for a missed check-in, a GPS loss and a stale fix each end paused, never in an incident"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

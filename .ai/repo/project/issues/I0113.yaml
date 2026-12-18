@@ -1,0 +1,23 @@
+id: I0113
+milestone: M014
+title: "Geofences as plan data, evaluated on synthetic tracks"
+slug: geofence-model
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Circle and polygon geofences in the plan; an exit is evidence only from a fresh, accurate fix; no fix means unknown."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "fixtures/"
+depends_on: ["I0112"]
+acceptance_criteria:
+  - "A synthetic track that loses its fix at the boundary yields unknown, one that leaves with fresh fixes yields an exit"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

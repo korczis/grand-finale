@@ -1,0 +1,24 @@
+id: I0117
+milestone: M014
+title: "MapLibre for geofence editing, self-hosted, by ADR"
+slug: maplibre-adoption
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Accept ADR 0015's map choice, amend visual-stack, and serve MapLibre and tiles without a third-party CDN; synthetic tracks only on the public demo."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - ".ai/repo/rules/project/"
+  - ".ai/repo/adrs/"
+  - "site/"
+  - "package.json"
+depends_on: ["I0113"]
+acceptance_criteria:
+  - "The geofence editor loads no asset from another host and shows no real location"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

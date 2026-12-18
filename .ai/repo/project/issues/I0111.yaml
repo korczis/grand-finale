@@ -1,0 +1,24 @@
+id: I0111
+milestone: M014
+title: "A safety session is a plan with a start and an expiry"
+slug: session-contract
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The plan contract gains a session window (start, expiry, check-in cadence) validated like every other field; evaluation after expiry does nothing."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "crates/gf-model/"
+  - "crates/gf-engine/"
+  - "xtask/"
+  - "fixtures/"
+depends_on: []
+acceptance_criteria:
+  - "A fixture session evaluates to no effect after its expiry, and a test refuses a session without one"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

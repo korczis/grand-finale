@@ -1,0 +1,23 @@
+id: I0118
+milestone: M014
+title: "Safety Sessions pages in both languages with honest status"
+slug: safety-pages
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Bilingual pages, a simulation per session scenario and status badges derived from evidence, linked from the landing's audiences."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "registry/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: ["I0115", "I0117"]
+acceptance_criteria:
+  - "Every Safety Sessions page shows a derived status and links its simulation; cs and en match"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

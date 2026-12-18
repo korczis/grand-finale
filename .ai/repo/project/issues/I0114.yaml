@@ -1,0 +1,23 @@
+id: I0114
+milestone: M014
+title: "An incident candidate is labelled a candidate everywhere"
+slug: incident-candidate
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "Only evidence a policy names raises an incident candidate; traces, pages and alerts call it a candidate, never a confirmed incident."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "crates/gf-engine/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: ["I0112"]
+acceptance_criteria:
+  - "A check refuses the words confirmed crash, accident or death next to a candidate in any view"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

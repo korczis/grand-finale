@@ -1,0 +1,23 @@
+id: I0115
+milestone: M014
+title: "Privacy-scoped alerts that say what is known and unknown"
+slug: scoped-alerts
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "An alert is its own effect and policy; its text is derived from evidence with known and unknown stated; location precision is limited per recipient; carriers simulated."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+scope:
+  - "crates/gf-engine/"
+  - "crates/gf-model/"
+  - "fixtures/"
+depends_on: ["I0114"]
+acceptance_criteria:
+  - "Each alert in the fixtures states its unknowns and carries at most the precision its recipient is allowed"
+validation:
+  - "cargo test"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
