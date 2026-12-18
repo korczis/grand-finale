@@ -125,7 +125,7 @@
        * timeline or the record instead; null where no view on the page shows a step. */
       place() {
         const line = document.querySelector('[data-timeline] [aria-current=step]');
-        return [this.$refs.player, line, document.getElementById(`s${this.step}`)]
+        return [document.getElementById('player'), line, document.getElementById(`s${this.step}`)]
           .find((x) => x && x.getClientRects().length > 0) ?? null;
       },
       /** Keep the player in view: stepping moves the page only when the player is off screen;
@@ -167,7 +167,7 @@
        * that scrolls by these keys, or while the player is out of sight. */
       key(ev) {
         const t = ev.target;
-        if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || t.isContentEditable) return;
+        if (!this.ready || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || t.isContentEditable) return;
         if (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest('[data-graph], [role=region][tabindex]')) return;
         const box = this.place()?.getBoundingClientRect();
         if (!box || box.bottom < 0 || box.top > innerHeight) return;
@@ -208,16 +208,21 @@
     Alpine.data('gfSim', (data, total, nodes, offsets) => ({
       ...player(data, total, nodes, offsets),
       init() {
-        const q = new URLSearchParams(location.search).get('step');
-        const h = /^#s(\d+)$/.exec(location.hash);
+        const asked = () => new URLSearchParams(location.search).get('step') ?? (/^#s(\d+)$/.exec(location.hash) || [])[1] ?? null;
         this.labels = [...document.querySelectorAll('[data-step-label]')].map((x) => x.textContent);
-        this.ask(q || (h && h[1]));
+        this.ask(asked());
         this.hear();
+        // Back and forward bring the step of that address, not only its view.
+        window.addEventListener('popstate', () => {
+          this.pause();
+          this.ask(asked());
+          this.mark();
+        });
         // Both ways: a node chosen in the graph moves to the next step on it.
         window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
         this.$nextTick(() => {
           this.mark();
-          if (q || h) this.focus(false);
+          if (asked()) this.focus(false);
         });
       },
     }));
@@ -236,10 +241,16 @@
         if (new URLSearchParams(location.search).has('step')) this.$nextTick(() => this.focus(false));
       },
       restore() {
-        const asked = new URLSearchParams(location.search).get('view');
+        const url = new URL(location.href);
+        const asked = url.searchParams.get('view');
+        // A step with no view is shown where steps are played; a view nobody knows leaves the address.
+        const start = url.searchParams.has('step') ? 'flow' : views[0];
         const at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
         const holder = at && at.closest('[data-view]');
-        this.view = views.includes(asked) ? asked : holder ? holder.dataset.view : views[0];
+        this.view = views.includes(asked) ? asked : holder && start !== 'flow' ? holder.dataset.view : start;
+        if (asked === null || views.includes(asked)) return;
+        url.searchParams.delete('view');
+        history.replaceState(null, '', url);
       },
       /** A reader chose a view: it gets its own entry in the browser's history. */
       look(id) {
@@ -259,7 +270,7 @@
       tab(ev) {
         const i = views.indexOf(this.view);
         const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: views.length - 1 }[ev.key];
-        if (n === undefined) return;
+        if (n === undefined || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
         ev.preventDefault();
         ev.stopPropagation();
         this.look(views[(n + views.length) % views.length]);

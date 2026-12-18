@@ -228,7 +228,8 @@ struct UseCaseText {
     outcome: String,
     actors: Vec<String>,
     inputs: Vec<String>,
-    exceptions: Vec<[String; 2]>,
+    /// The rows of the decision table: an id shared by both languages, the condition, the result.
+    exceptions: Vec<[String; 3]>,
     recipients: String,
 }
 
@@ -1322,7 +1323,13 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         ctx.problem(p);
     }
     for u in &reg.use_cases {
-        if u.cs.exceptions.len() != u.en.exceptions.len() {
+        let ids = |t: &UseCaseText| {
+            t.exceptions
+                .iter()
+                .map(|e| e[0].clone())
+                .collect::<Vec<_>>()
+        };
+        if ids(&u.cs) != ids(&u.en) {
             ctx.problem(format!("{}: the languages list different exceptions", u.id));
         }
     }
@@ -1688,10 +1695,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 t.outcome,
                 [end(&normal)]
             ])];
-            for (ex, en) in t.exceptions.iter().zip(&u.en.exceptions) {
-                let reached = ends.get(&(u.id.clone(), en[0].clone()));
+            for ex in &t.exceptions {
+                let reached = ends.get(&(u.id.clone(), ex[0].clone()));
                 let reached: Vec<String> = reached.into_iter().flatten().map(|e| end(e)).collect();
-                table.push(json!([ui("exception"), ex[0], ex[1], reached]));
+                table.push(json!([ui("exception"), ex[1], ex[2], reached]));
             }
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("use_case"));
