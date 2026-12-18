@@ -192,6 +192,15 @@ const SECTIONS: [(&str, Kind, Option<Kind>); 14] = [
 /// simulations page, the guide is the set of kinds in registry/catalog/.
 const SPECIAL: [&str; 2] = ["editor", "guide"];
 
+/// The sidebar item a page of its own kind stands under: the handover walked with the reader's own
+/// keys is found among the simulations.
+fn beside(kind: Kind) -> &'static str {
+    match kind {
+        Kind::OwnKeys => "simulate",
+        _ => "",
+    }
+}
+
 /// The task sections and the sidebar item each belongs to.
 const TASK_SECTIONS: [(&str, &str); 3] = [
     ("features", "features"),
@@ -207,7 +216,7 @@ fn search_kind(kind: Kind) -> &'static str {
         Kind::Feature => "feature",
         Kind::Rule => "rule",
         Kind::UseCase => "scenario",
-        Kind::Simulation => "simulation",
+        Kind::Simulation | Kind::OwnKeys => "simulation",
         Kind::Audience => "audience",
         Kind::AcademyLesson => "lesson",
         Kind::ArchPage => "mechanism",
@@ -1167,7 +1176,7 @@ fn sidebar(reg: &Registry, pages: &[Page], lang: &str) -> Value {
         let mut v = json!({"key": key, "title": title(key), "path": route(overview, lang, None)});
         let of: Vec<&Page> = pages
             .iter()
-            .filter(|p| p.lang == lang && Some(p.kind) == below)
+            .filter(|p| p.lang == lang && (Some(p.kind) == below || key == beside(p.kind)))
             .collect();
         if let Some((section, _)) = TASK_SECTIONS.iter().find(|t| t.1 == key) {
             v["all"] = json!(reg.nav.all(key, lang));

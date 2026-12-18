@@ -34,6 +34,10 @@ state = "awaiting"
 state_label = "Čeká"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
+[extra.own]
+path = "simulace/vlastni-klice/"
+title = "Projdi si předání s vlastními klíči"
+
 [extra.player]
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]

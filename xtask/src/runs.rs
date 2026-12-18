@@ -442,9 +442,14 @@ pub fn problems(graphs: &[(String, Value)]) -> Vec<String> {
     out
 }
 
-/// The pages whose subject is a plan: only they may draw its graph, which many runs share.
+/// The pages whose subject is a plan: only they may draw its graph, which many runs share. On the
+/// page walked with the reader's own keys no run exists before the reader signs: its drawing is the
+/// plan with the place the reader has reached, and `repeated` leaves that plan to it alone.
 fn about_a_plan(kind: Kind) -> bool {
-    matches!(kind, Kind::How | Kind::Simulate | Kind::Paper)
+    matches!(
+        kind,
+        Kind::How | Kind::Simulate | Kind::Paper | Kind::OwnKeys
+    )
 }
 
 /// What a page draws: its own diagram, its simulation's flowchart and those it lets play.
@@ -466,8 +471,21 @@ pub fn repeated(pages: &[Page], plans: &BTreeSet<String>) -> Vec<String> {
     let mut out = Vec::new();
     let mut owner: BTreeMap<String, &Page> = BTreeMap::new();
     let mut sets: BTreeMap<(&str, BTreeSet<String>), &Page> = BTreeMap::new();
+    let walked: BTreeMap<String, &Page> = pages
+        .iter()
+        .filter(|p| p.kind == Kind::OwnKeys)
+        .filter_map(|p| Some((drawings(p).0?, p)))
+        .collect();
     for p in pages {
         let (own, played) = drawings(p);
+        if let Some(w) = own.as_ref().and_then(|g| walked.get(g)) {
+            if w.path != p.path && about_a_plan(p.kind) {
+                out.push(format!(
+                    "{} draws the plan the reader walks on {}",
+                    p.path, w.path
+                ));
+            }
+        }
         if !about_a_plan(p.kind) {
             for g in own.iter().chain(&played).filter(|g| plans.contains(*g)) {
                 out.push(format!(
@@ -764,7 +782,7 @@ mod tests {
             extra: extra.as_object().unwrap().clone(),
             body: String::new(),
         };
-        let plans = BTreeSet::from(["plan".to_string()]);
+        let plans = BTreeSet::from(["plan".to_string(), "plan-walked".to_string()]);
         let sim = |g: &str| json!({"sim": {"graph": g}});
         let fine = [
             page(
@@ -780,6 +798,7 @@ mod tests {
                 json!({"graph_src": "f", "graphs": ["run-a"]}),
             ),
             page(Kind::AcademyLesson, "one", json!({"graphs": ["run-a"]})),
+            page(Kind::OwnKeys, "own", json!({"graph_src": "plan-walked"})),
         ];
         assert_eq!(repeated(&fine, &plans), Vec::<String>::new());
         let broken = |last: Page| {
@@ -794,6 +813,8 @@ mod tests {
         assert!(plan.contains("x: draws the plan graph plan"), "{plan}");
         let played = broken(page(Kind::CatalogEntry, "x", json!({"graphs": ["plan"]})));
         assert!(played.contains("x: draws the plan graph"), "{played}");
+        let walked = broken(page(Kind::Paper, "x", json!({"graph_src": "plan-walked"})));
+        assert_eq!(walked, "x draws the plan the reader walks on own");
         let twice = broken(page(Kind::Simulation, "x", sim("run-a")));
         assert!(twice.contains("sim and x draw the same run-a"), "{twice}");
         let same = broken(page(Kind::Rule, "x", json!({"graph_src": "f"})));

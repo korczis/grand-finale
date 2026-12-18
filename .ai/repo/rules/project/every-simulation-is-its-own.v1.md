@@ -36,6 +36,9 @@ passed on twelve copies of one picture.
    the time it was reached, and the panel names a step by the node it stands on. A record that
    contradicts another is drawn as a contradiction, never as a refusal that changes nothing.
 2. **The plan where the plan is the subject**: how it works, the editor and the paper.
+   The page walked with the reader's own keys draws its plan too: no run exists before the reader
+   signs, and the drawing marks the place the reader has reached. No other page draws that plan as
+   its own diagram.
 3. **One owner per diagram.** A scenario and its simulation are two views of one run and share its
    flowchart; a lesson or a guide page may play several runs. Any other repetition is refused, and
    two lessons may not play the same set of runs.

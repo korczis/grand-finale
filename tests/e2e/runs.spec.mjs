@@ -3,9 +3,9 @@
 // the runs from the generated files, so a new scenario is walked without a change here.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { BASE, expect, ROOT, sitemapUrls, siteText, test } from './fixtures.mjs';
+import { BASE, expect, ROOT, simulationUrls, sitemapUrls, siteText, test } from './fixtures.mjs';
 
-const SIMULATIONS = sitemapUrls().filter((u) => /^(simulace|en\/simulate)\/[^/]+\/$/.test(u.slice(BASE.length)));
+const SIMULATIONS = simulationUrls();
 const name = (u) => u.slice(BASE.length);
 const json = (f) => JSON.parse(readFileSync(path.join(ROOT, 'site/static', f), 'utf8'));
 const drawn = (page) => page.evaluate(() => {
@@ -106,5 +106,16 @@ test('on a phone the step asked for is on the screen, above the controls', async
 test('a page that plays runs never draws the graph of the whole plan', () => {
   const whole = sitemapUrls().filter((url) => [...siteText(`${name(url)}index.html`).matchAll(/gfGraph\('([^']+)'/g)].some(([, src]) => json(src).plan_digest)).map(name);
   expect(whole, 'the page about the plan does').toContain('jak-to-funguje/');
-  expect(whole.filter((u) => /^(simulace|scenare|akademie|en\/(simulate|scenarios|academy))\/[^/]+\/$/.test(u))).toEqual([]);
+  // No run exists before the reader signs, so the walk with the reader's own keys draws its plan.
+  expect(whole.filter((u) => /^(simulace|scenare|akademie|en\/(simulate|scenarios|academy))\/[^/]+\/$/.test(u)).sort()).toEqual(['en/simulate/own-keys/', 'simulace/vlastni-klice/']);
+});
+
+test('the walk with the reader\'s own keys stands among the simulations and is found', async ({ page }) => {
+  await page.goto(`${BASE}en/simulate/own-keys/`);
+  const here = page.locator('nav [aria-current=page]:visible');
+  await expect(here).toHaveAttribute('href', `${BASE}en/simulate/own-keys/`);
+  for (const [lang, at] of [['cs', 'simulace/vlastni-klice/'], ['en', 'en/simulate/own-keys/']]) {
+    const { entries } = json(`gen/nav/search.${lang}.json`);
+    expect(entries.filter((e) => e.path === at).map((e) => e.t), lang).toEqual(['simulation']);
+  }
 });
