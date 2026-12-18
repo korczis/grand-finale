@@ -252,6 +252,10 @@ path = "funkce/rhai-politiky/"
 status = "implemented"
 title = "Vlastní pravidla plánu"
 
+[[extra.questions]]
+path = "otazky/#operator"
+title = "Může provozovatel obejít pravidla?"
+
 [extra.source]
 path = "crates/gf-engine/src/policy.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs"

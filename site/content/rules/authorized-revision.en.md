@@ -60,6 +60,10 @@ path = "en/features/visual-editor/"
 status = "implemented"
 title = "Plan editor"
 
+[[extra.questions]]
+path = "en/faq/#operator"
+title = "Can the operator bypass the rules?"
+
 [extra.source]
 path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"

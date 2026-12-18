@@ -75,7 +75,7 @@ image = "gen/audience-outage.svg"
 image_alt = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 path = "en/for/journalists/"
 situation = "Tomáš is on assignment. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A trusted person needs to know whether Tomáš is silent or simply cannot be verified."
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
@@ -101,7 +101,7 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Illustration: two nodes acknowledge the same state, a third holds a pause, beside a terminal checking the scenarios."
 path = "en/for/self-hosters/"
-situation = "An operator wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+situation = "Vít runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.connector_families]]

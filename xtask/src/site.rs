@@ -94,6 +94,12 @@ struct HowText {
 #[serde(deny_unknown_fields)]
 struct Faq {
     id: String,
+    /// The rules and features that answer the question: the answer links them, and their pages
+    /// link the question back.
+    #[serde(default)]
+    rules: Vec<String>,
+    #[serde(default)]
+    features: Vec<String>,
     cs: Qa,
     en: Qa,
 }
@@ -118,6 +124,9 @@ struct Audience {
     slug_cs: String,
     slug_en: String,
     use_case: String,
+    /// The connector groups this audience's situation uses; the atlas refuses a connector tagged
+    /// with the audience outside them.
+    connector_groups: Vec<String>,
     also: Vec<String>,
     rules: Vec<String>,
     features: Vec<String>,
@@ -745,6 +754,91 @@ impl Ctx<'_> {
     }
 }
 
+/// The FAQ entries whose answer cites an entity, as links to their anchors on the FAQ page: the
+/// inverse of `Faq::rules` and `Faq::features`.
+fn faq_citing(reg: &Registry, lang: &str, cites: impl Fn(&Faq) -> bool) -> Vec<Value> {
+    reg.site.faq
+        .iter()
+        .filter(|q| cites(q))
+        .map(|q| json!({"title": q.get(lang).q, "path": format!("{}#{}", route(Kind::Faq, lang, None), q.id)}))
+        .collect()
+}
+
+/// What an architecture page explains, derived from the registry: the rules whose source file it
+/// lists or whose ADR it shares, and the features built on those rules (registry order both).
+fn arch_relations(reg: &Registry, a: &Arch) -> (Vec<String>, Vec<String>) {
+    let rules: Vec<String> = reg
+        .rules
+        .iter()
+        .filter(|r| a.sources.contains(&r.source) || r.adr == a.adr)
+        .map(|r| r.id.clone())
+        .collect();
+    let features = reg
+        .features
+        .iter()
+        .filter(|f| f.rules.iter().any(|r| rules.contains(r)))
+        .map(|f| f.id.clone())
+        .collect();
+    (rules, features)
+}
+
+/// The audiences most like `a`, derived from what they share (use cases, rules, features), each
+/// with the shared items named: at most three, most shared first, registry order on ties. The
+/// registry check refuses an audience that shares nothing with any other, so none is a dead end.
+fn related_audiences(ctx: &Ctx, reg: &Registry, a: &Audience, lang: &str) -> Vec<Value> {
+    let mut ranked: Vec<(usize, usize, Vec<String>, &Audience)> = Vec::new();
+    for (i, b) in reg.audiences.iter().enumerate() {
+        if b.id == a.id {
+            continue;
+        }
+        let mut shared = Vec::new();
+        let ucs_a: Vec<&String> = std::iter::once(&a.use_case).chain(&a.also).collect();
+        for u in std::iter::once(&b.use_case).chain(&b.also) {
+            if ucs_a.contains(&u) {
+                shared.push(
+                    ctx.link_use_case(u, lang)["title"]
+                        .as_str()
+                        .unwrap_or_default()
+                        .to_string(),
+                );
+            }
+        }
+        for r in b.rules.iter().filter(|r| a.rules.contains(r)) {
+            shared.push(
+                ctx.link_rule(r, lang)["title"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string(),
+            );
+        }
+        for f in b.features.iter().filter(|f| a.features.contains(f)) {
+            shared.push(
+                ctx.link_feature(f, lang)["title"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string(),
+            );
+        }
+        if !shared.is_empty() {
+            ranked.push((shared.len(), i, shared, b));
+        }
+    }
+    ranked.sort_by(|x, y| y.0.cmp(&x.0).then(x.1.cmp(&y.1)));
+    ranked
+        .into_iter()
+        .take(3)
+        .map(|(_, _, shared, b)| {
+            let mut link = ctx.link_audience(&b.id, lang);
+            link["description"] = json!(format!(
+                "{}: {}",
+                reg.ui(lang, "shares"),
+                shared.join(" · ")
+            ));
+            link
+        })
+        .collect()
+}
+
 trait Texts {
     type T;
     fn get(&self, lang: &str) -> &Self::T;
@@ -1332,6 +1426,20 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert(
+                "limits".into(),
+                json!(a
+                    .features
+                    .iter()
+                    .filter_map(|id| ctx.feature(id))
+                    .map(|f| json!({"title": f.get(lang).title, "text": f.get(lang).limits,
+                                    "path": route(Kind::Feature, lang, Some(slug(lang, &f.slug_cs, &f.slug_en)))}))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "related_audiences".into(),
+                json!(related_audiences(ctx, reg, a, lang)),
+            );
+            extra.insert(
                 "image".into(),
                 json!(format!("gen/audience-{}.svg", a.motif)),
             );
@@ -1545,6 +1653,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("feature"));
             extra.insert("id".into(), json!(f.id));
+            extra.insert(
+                "questions".into(),
+                json!(faq_citing(reg, lang, |q| q.features.contains(&f.id))),
+            );
             extra.insert("status".into(), json!(f.status));
             extra.insert(
                 "status_label".into(),
@@ -1659,6 +1771,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("rule"));
             extra.insert("id".into(), json!(r.id));
+            extra.insert(
+                "questions".into(),
+                json!(faq_citing(reg, lang, |q| q.rules.contains(&r.id))),
+            );
             extra.insert("status".into(), json!(r.status));
             extra.insert(
                 "status_label".into(),
@@ -1769,6 +1885,31 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("adr".into(), json!({"id": a.adr, "path": adr.clone().unwrap_or_default(), "url": adr.map(|x| ctx.gh(&x)).unwrap_or_default()}));
+            let (arch_rules, arch_features) = arch_relations(reg, a);
+            extra.insert(
+                "arch_rules".into(),
+                json!(arch_rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "arch_features".into(),
+                json!(arch_features
+                    .iter()
+                    .map(|f| ctx.link_feature(f, lang))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "arch_more".into(),
+                json!(reg
+                    .arch
+                    .iter()
+                    .filter(|b| b.id != a.id)
+                    .map(|b| json!({"title": b.get(lang).question, "description": b.get(lang).title,
+                                    "path": route(Kind::ArchPage, lang, Some(slug(lang, &b.slug_cs, &b.slug_en)))}))
+                    .collect::<Vec<_>>()),
+            );
             extra.insert("graph".into(), json!("gen/plan.svg"));
             extra.insert(
                 "graph_src".into(),
@@ -1916,7 +2057,15 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             .site
             .faq
             .iter()
-            .map(|f| json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a}))
+            .map(|f| {
+                let links: Vec<Value> = f
+                    .rules
+                    .iter()
+                    .map(|r| ctx.link_rule(r, lang))
+                    .chain(f.features.iter().map(|x| ctx.link_feature(x, lang)))
+                    .collect();
+                json!({"id": f.id, "q": f.get(lang).q, "a": f.get(lang).a, "links": links})
+            })
             .collect();
         let mut extra = Map::new();
         extra.insert("kind".into(), json!("faq"));
@@ -2098,7 +2247,60 @@ fn check_registry(ctx: &mut Ctx) {
             }
         }
     }
+    for q in &reg.site.faq {
+        if q.rules.is_empty() && q.features.is_empty() {
+            probs.push(format!(
+                "faq '{}': cites no rule or feature, so its answer leads nowhere",
+                q.id
+            ));
+        }
+        for r in &q.rules {
+            if !has("rule", r) {
+                probs.push(format!("faq '{}': unknown rule '{r}'", q.id));
+            }
+        }
+        for f in &q.features {
+            if !has("feature", f) {
+                probs.push(format!("faq '{}': unknown feature '{f}'", q.id));
+            }
+        }
+    }
     for a in &reg.audiences {
+        let shares = |b: &Audience| {
+            let ucs: Vec<&String> = std::iter::once(&a.use_case).chain(&a.also).collect();
+            std::iter::once(&b.use_case)
+                .chain(&b.also)
+                .any(|u| ucs.contains(&u))
+                || b.rules.iter().any(|r| a.rules.contains(r))
+                || b.features.iter().any(|f| a.features.contains(f))
+        };
+        if !reg.audiences.iter().any(|b| b.id != a.id && shares(b)) {
+            probs.push(format!(
+                "audience '{}': shares no use case, rule or feature with any other audience, so its page links to no similar situation",
+                a.id
+            ));
+        }
+        if a.rules.len() < 2 || a.features.is_empty() {
+            probs.push(format!(
+                "audience '{}': wants at least 2 rules and 1 feature",
+                a.id
+            ));
+        }
+        for l in LANGS {
+            let t = a.get(l);
+            if t.situation.split_whitespace().count() < 25 {
+                probs.push(format!(
+                    "audience '{}' ({l}): the story's situation is under 25 words",
+                    a.id
+                ));
+            }
+            if t.decision.split_whitespace().count() < 12 {
+                probs.push(format!(
+                    "audience '{}' ({l}): the deciding moment is under 12 words",
+                    a.id
+                ));
+            }
+        }
         for u in std::iter::once(&a.use_case).chain(&a.also) {
             if !has("use_case", u) {
                 probs.push(format!("audience '{}': unknown use case '{u}'", a.id));

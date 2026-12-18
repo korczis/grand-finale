@@ -41,20 +41,6 @@ image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
-[[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
-
-[[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
-id = "whistleblowers"
-image = "gen/audience-bundle.svg"
-path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own release conditions"
-
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

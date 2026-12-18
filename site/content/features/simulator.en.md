@@ -60,6 +60,14 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.questions]]
+path = "en/faq/#ready"
+title = "Can I use it today to protect someone at risk?"
+
+[[extra.questions]]
+path = "en/faq/#same"
+title = "Does the browser give the same result as the command line?"
+
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
 id = "evidence-binding"

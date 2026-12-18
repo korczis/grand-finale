@@ -46,14 +46,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
-
-[[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "pro-koho/konfliktni-oblasti/"
-title = "Když vypadne infrastruktura a pak se obnoví"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"

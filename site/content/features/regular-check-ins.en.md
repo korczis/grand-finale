@@ -50,7 +50,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -59,6 +59,10 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.questions]]
+path = "en/faq/#activity"
+title = "Why doesn't my commit today count?"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

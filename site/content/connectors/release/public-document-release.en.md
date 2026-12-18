@@ -45,7 +45,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.audiences]]
 description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."
@@ -53,13 +53,6 @@ id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own release conditions"
-
-[[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "en/for/conflict-zones/"
-title = "When infrastructure fails and then comes back"
 
 [[extra.crumbs]]
 label = "Home"

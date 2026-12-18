@@ -24,38 +24,192 @@ a = "No. A missed reply is a workflow state. The system evaluates only evidence 
 id = "death"
 q = "Does Grand Finale decide that someone died?"
 
+[[extra.faq.links]]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
+[[extra.faq.links]]
+description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
+id = "escalation-grace"
+path = "en/features/escalation-and-grace/"
+status = "implemented"
+title = "Escalation and grace periods"
+
 [[extra.faq]]
 a = "No. It is a simulation foundation: every channel and effect is simulated and all data is synthetic. Production key custody, channels and a distributed protocol are designs."
 id = "ready"
 q = "Can I use it today to protect someone at risk?"
+
+[[extra.faq.links]]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
+
+[[extra.faq.links]]
+description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
+id = "self-hosting"
+path = "en/features/self-hosting/"
+status = "proposed"
+title = "Self-hosted independent nodes"
 
 [[extra.faq]]
 a = "Activity can be automated. Only a deliberate reply bound to a fresh challenge counts: the code from the challenge or a signature with your key."
 id = "activity"
 q = "Why doesn't my commit today count?"
 
+[[extra.faq.links]]
+description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
+id = "activity-is-not-confirmation"
+path = "en/rules/activity-is-not-confirmation/"
+status = "implemented"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.faq.links]]
+description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
+id = "deliberate-confirmation"
+path = "en/rules/deliberate-confirmation/"
+status = "implemented"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.faq.links]]
+description = "Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a Git repository."
+id = "regular-challenges"
+path = "en/features/regular-check-ins/"
+status = "simulated"
+title = "Regular check-ins"
+
 [[extra.faq]]
 a = "A valid reply to this cycle's challenge stands the cycle down any time until the hold ends. After the effect it is only recorded."
 id = "late"
 q = "What if I answer late?"
+
+[[extra.faq.links]]
+description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
+id = "deliberate-confirmation"
+path = "en/rules/deliberate-confirmation/"
+status = "implemented"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.faq.links]]
+description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
+id = "hold-and-stand-down"
+path = "en/rules/hold-and-stand-down/"
+status = "implemented"
+title = "The hold and the stand-down"
+
+[[extra.faq.links]]
+description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
+id = "escalation-grace"
+path = "en/features/escalation-and-grace/"
+status = "implemented"
+title = "Escalation and grace periods"
 
 [[extra.faq]]
 a = "Then silence does not count: if the channels cannot be shown to have worked for the whole window, the state is unknown and the plan pauses."
 id = "outage"
 q = "What if the SMS gateway or e-mail goes down?"
 
+[[extra.faq.links]]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
+[[extra.faq.links]]
+description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+id = "evidence-verification"
+path = "en/features/evidence-verification/"
+status = "implemented"
+title = "Evidence verification"
+
 [[extra.faq]]
 a = "A request with its validity, whom they confirm for and what their answer does. They sign under their own identity; their basis stays with them, only a digest is stored."
 id = "friends"
 q = "What do friends see and confirm?"
+
+[[extra.faq.links]]
+description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
+id = "friend-attestation"
+path = "en/rules/friend-attestation/"
+status = "implemented"
+title = "A friend attests under their own identity"
+
+[[extra.faq.links]]
+description = "The quorum is met when at least k distinct friends with distinct keys attest no contact. A policy may only raise the threshold."
+id = "quorum-of-friends"
+path = "en/rules/friends-quorum/"
+status = "implemented"
+title = "Friends' quorum: k distinct friends with distinct keys"
+
+[[extra.faq.links]]
+description = "Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
+id = "trusted-contacts"
+path = "en/features/trusted-contacts/"
+status = "implemented"
+title = "Trusted contacts"
 
 [[extra.faq]]
 a = "An operator holding plaintext and a publishing credential can, which is why per-recipient encryption and threshold key release are the design (ADR 0009)."
 id = "operator"
 q = "Can the operator bypass the rules?"
 
+[[extra.faq.links]]
+description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
+id = "policy-proposes-host-enforces"
+path = "en/rules/policy-proposes-host-enforces/"
+status = "implemented"
+title = "The policy proposes, the host enforces"
+
+[[extra.faq.links]]
+description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."
+id = "authorized-revision"
+path = "en/rules/authorized-revision/"
+status = "implemented"
+title = "Only an authorized plan revision runs"
+
+[[extra.faq.links]]
+description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
+id = "node-agreement"
+path = "en/rules/node-agreement/"
+status = "simulated"
+title = "Node agreement on the same state"
+
+[[extra.faq.links]]
+description = "When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out of any rule's reach."
+id = "rhai-policies"
+path = "en/features/rhai-policies/"
+status = "implemented"
+title = "Your own plan rules"
+
+[[extra.faq.links]]
+description = "The goal is independent self-hosted nodes with no central server. Today a local CLI and simulated nodes run; the production protocol is a design."
+id = "self-hosting"
+path = "en/features/self-hosting/"
+status = "proposed"
+title = "Self-hosted independent nodes"
+
 [[extra.faq]]
 a = "Yes. Your browser runs exactly the same decision engine as real operation, and the result is compared with one computed in advance: they must match bit for bit."
 id = "same"
 q = "Does the browser give the same result as the command line?"
+
+[[extra.faq.links]]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
+
+[[extra.faq.links]]
+description = "Edit your plan step by step in a form, save and export it, and see right away what would happen. Drawing it as a diagram does not exist yet."
+id = "visual-editor"
+path = "en/features/visual-editor/"
+status = "implemented"
+title = "Plan editor"
 +++

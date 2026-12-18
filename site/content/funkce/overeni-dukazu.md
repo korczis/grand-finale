@@ -66,7 +66,7 @@ description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém r
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: zmeškaná výzva není výpadek"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
 description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
@@ -82,6 +82,10 @@ path = ""
 [[extra.crumbs]]
 label = "Funkce"
 path = "funkce/"
+
+[[extra.questions]]
+path = "otazky/#outage"
+title = "Co když vypadne SMS brána nebo e-mail?"
 
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."

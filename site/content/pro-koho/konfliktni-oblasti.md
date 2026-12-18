@@ -259,66 +259,6 @@ use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
-[[extra.connectors_release]]
-description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "public-document"
-path = "konektory/predani/zverejneni-dokumentu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Zveřejnění dokumentu"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "public-evidence-archive"
-path = "konektory/predani/verejny-archiv-dukazu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "critical"
-sensitivity_label = "kritická citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Veřejný archiv důkazů"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "external-workflow-webhook"
-path = "konektory/predani/webhook-externiho-workflow/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "notification"
-role_label = "upozornění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Webhook pro externí workflow"
-use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
-visibility = "restricted"
-visibility_label = "omezený okruh"
-
 [[extra.consequences]]
 key = "confirm"
 label = "Po platném potvrzení"
@@ -359,6 +299,37 @@ id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[[extra.limits]]
+path = "funkce/samohostovani/"
+text = "Žádný síťový provoz mezi servery."
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.limits]]
+path = "funkce/simulator/"
+text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
+title = "Simulátor s virtuálním časem"
+
+[[extra.related_audiences]]
+description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda uzlů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
+id = "self-hosters"
+image = "gen/audience-nodes.svg"
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.related_audiences]]
+description = "Sdílí: Pozdní odpověď cyklus zastaví"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.related_audiences]]
+description = "Sdílí: Neznámý stav není mlčení"
+id = "journalists"
+image = "gen/audience-outage.svg"
+path = "pro-koho/novinari/"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.rules]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

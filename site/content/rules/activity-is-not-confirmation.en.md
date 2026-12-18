@@ -62,7 +62,7 @@ description = "What happens when check-in status is unknown: how the system tell
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: a missed check-in is not an outage"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -78,6 +78,10 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[[extra.questions]]
+path = "en/faq/#activity"
+title = "Why doesn't my commit today count?"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

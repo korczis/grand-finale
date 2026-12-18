@@ -37,22 +37,6 @@ sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.connectors_detection]]
-description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "matrix-check-in"
-path = "konektory/detekce/potvrzeni-pres-matrix/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Potvrzení přes Matrix"
-use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
-
-[[extra.connectors_detection]]
 description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
 family = "detection"
 group = "crypto"
@@ -99,26 +83,6 @@ status = "simulated"
 status_label = "simulováno"
 title = "Nezávislý svědek"
 use_cases = ["archive-handover", "cautious-policy"]
-
-[[extra.connectors_release]]
-description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
-family = "release"
-group = "code"
-group_label = "Kód, repozitáře a infrastruktura"
-id = "repository-visibility"
-path = "konektory/predani/zverejneni-repozitare/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "state-change"
-role_label = "změna stavu"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Zveřejnění repozitáře"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
 
 [[extra.connectors_release]]
 description = "Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
@@ -260,26 +224,6 @@ use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
 visibility = "public"
 visibility_label = "veřejné"
 
-[[extra.connectors_release]]
-description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
-family = "release"
-group = "secrets"
-group_label = "Klíče a přístupy"
-id = "crypto-key-handover"
-path = "konektory/predani/predani-kryptografickych-klicu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "private-delivery"
-role_label = "soukromé doručení"
-sensitivity = "critical"
-sensitivity_label = "kritická citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Předání kryptografických klíčů"
-use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
-visibility = "recipients"
-visibility_label = "jen příjemci"
-
 [[extra.consequences]]
 key = "confirm"
 label = "Po platném potvrzení"
@@ -327,6 +271,42 @@ id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
+
+[[extra.limits]]
+path = "funkce/sifrovany-balik/"
+text = "Neimplementováno; simulace předává syntetický dokument."
+title = "Předání šifrovaného balíku"
+
+[[extra.limits]]
+path = "funkce/samostatne-podminky-ucinku/"
+text = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
+title = "Samostatné podmínky každého účinku"
+
+[[extra.limits]]
+path = "funkce/overeni-dukazu/"
+text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
+title = "Ověření důkazů"
+
+[[extra.related_audiences]]
+description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Předání šifrovaného balíku"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.related_audiences]]
+description = "Sdílí: Ověření důkazů"
+id = "journalists"
+image = "gen/audience-outage.svg"
+path = "pro-koho/novinari/"
+title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

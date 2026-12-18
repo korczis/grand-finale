@@ -1,0 +1,41 @@
+---
+id: project.audience-pages-meet-the-bar
+version: 1
+kind: rule
+title: "Every \"who it is for\" page meets one measured bar: story, links, QA"
+description: "Each audience page tells a fictional story with a named character, a deciding moment and three consequences, leads into its simulation, links similar situations derived from what the audiences share, and passes one browser walk in both languages."
+statement: "An audience is published only when its registry entry holds the story's parts (a situation of at least 25 words, 3 to 4 steps, a deciding moment of at least 12 words, the three consequences) in Czech and English, at least two rules and one feature, and shares a use case, rule or feature with another audience; its page links its simulation and up to three similar situations, each with the shared items named, and every link inside the page leads to a page the sitemap lists."
+status: active
+class: blocking
+depends_on: [project.bilingual-parity@1, project.stories-are-fictional-and-dignified@1, project.honest-status@2]
+tags: [product, atlas, quality]
+
+x-majordomus:
+  reviewed_because: "enforced by the registry check in xtask/src/site.rs (cargo xtask gen --check) and by tests/e2e/audiences.spec.mjs over every audience page of the sitemap"
+---
+
+# Rationale
+
+The owner, 2026-12-18: "každá https://korczis.github.io/grand-finale/pro-koho/** musí být
+kodifikovaná a splňovat lepší kvality, lepší příběhy, lepší prolinky, lepší QA". Measured on
+production e62af61 the same day: the hub had 170 words, no audience page linked another
+audience, and the self-hosters story had no character.
+
+What is measured, and where:
+
+- **Story.** The registry check refuses a situation under 25 words, a deciding moment under 12
+  words, steps outside 3 to 4, and a missing language.
+- **Links.** The similar situations are derived, not typed. They are the audiences sharing the
+  most use cases, rules and features, each shown with what it shares. The registry check refuses
+  an audience that shares nothing with any other, because its page would be a dead end. The page
+  also links its simulation, its rules, its features and the connectors.
+- **QA.** `tests/e2e/audiences.spec.mjs` walks every audience page the sitemap lists, in both
+  languages. It checks the story's sections and the three consequences, that the call to action
+  opens a listed simulation, that each similar situation carries its reason, the rules and
+  features, that every internal link is listed in the sitemap, the language twin, the hub's link
+  to every audience, and that a phone at 390 px never scrolls sideways.
+
+# Source
+
+The owner's message of 2026-12-18 in session 0c79eb9d-1937-449e-be67-a377694e6c2f, quoted
+above.

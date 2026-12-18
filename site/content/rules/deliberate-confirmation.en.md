@@ -90,6 +90,14 @@ path = "en/features/regular-check-ins/"
 status = "simulated"
 title = "Regular check-ins"
 
+[[extra.questions]]
+path = "en/faq/#activity"
+title = "Why doesn't my commit today count?"
+
+[[extra.questions]]
+path = "en/faq/#late"
+title = "What if I answer late?"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

@@ -15,6 +15,7 @@ lang = "en"
 og_alt = "Evidence is bound to plan, cycle, purpose and challenge: Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
 og_image = "social/en/rule-evidence-binding.png"
 path = "en/rules/evidence-binding/"
+questions = []
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Evidence is bound to plan, cycle, purpose and challenge"

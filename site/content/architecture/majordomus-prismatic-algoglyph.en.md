@@ -8,6 +8,8 @@ weight = 5
 [extra]
 alt = "architektura/majordomus-prismatic-algoglyph/"
 alt_lang = "cs"
+arch_features = []
+arch_rules = []
 graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 graph_src = "gen/graph/journalist.en.json"
@@ -26,6 +28,31 @@ title_tag = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated"
 id = "0010"
 path = ".ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0010-majordomus-prismatic-algoglyph.md"
+
+[[extra.arch_more]]
+description = "What you declare, what is inferred and what the runtime enforces"
+path = "en/architecture/plan-model/"
+title = "Who decides: the form, the graph or the runtime?"
+
+[[extra.arch_more]]
+description = "Rust, Rhai and WASM: what runs where, and why"
+path = "en/architecture/rust-rhai-wasm/"
+title = "Why does the same plan give the same decision in the CLI and the browser?"
+
+[[extra.arch_more]]
+description = "Distributed coordination: what is simulated and what is a design"
+path = "en/architecture/distributed-coordination/"
+title = "What if the nodes disagree?"
+
+[[extra.arch_more]]
+description = "Threat model and privacy"
+path = "en/architecture/threat-model/"
+title = "What does Grand Finale protect against, and what not?"
+
+[[extra.arch_more]]
+description = "Self-hosted check-in and escalation workflows"
+path = "en/architecture/self-hosted-check-ins/"
+title = "How do I run it myself?"
 
 [[extra.crumbs]]
 label = "Home"

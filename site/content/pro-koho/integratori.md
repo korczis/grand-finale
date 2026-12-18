@@ -19,7 +19,7 @@ lang = "cs"
 og_alt = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí: Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 og_image = "social/cs/audience-self-hosters.png"
 path = "pro-koho/integratori/"
-situation = "Provozovatel chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+situation = "Vít spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
@@ -459,126 +459,6 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
-description = "Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh."
-family = "release"
-group = "documents"
-group_label = "Dokumenty a média"
-id = "cloud-drive-delegation"
-path = "konektory/predani/delegace-cloudoveho-disku/"
-reversibility = "revocable"
-reversibility_label = "odvolatelné"
-role = "delegation"
-role_label = "delegování"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Delegace cloudového disku"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
-visibility = "restricted"
-visibility_label = "omezený okruh"
-
-[[extra.connectors_release]]
-description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
-family = "release"
-group = "documents"
-group_label = "Dokumenty a média"
-id = "object-storage-delivery"
-path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
-reversibility = "revocable"
-reversibility_label = "odvolatelné"
-role = "controlled-access"
-role_label = "řízený přístup"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Přístup k objektovému úložišti"
-use_cases = ["archive-handover", "no-node-agreement", "recovery-after-outage"]
-visibility = "restricted"
-visibility_label = "omezený okruh"
-
-[[extra.connectors_release]]
-description = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
-family = "release"
-group = "messages"
-group_label = "Zprávy a upozornění"
-id = "team-notification"
-path = "konektory/predani/oznameni-tymu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "notification"
-role_label = "upozornění"
-sensitivity = "medium"
-sensitivity_label = "střední citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Oznámení týmu"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
-visibility = "restricted"
-visibility_label = "omezený okruh"
-
-[[extra.connectors_release]]
-description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "static-website"
-path = "konektory/predani/zverejneni-webove-stranky/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Zveřejnění webové stránky"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "content-addressed-storage"
-path = "konektory/predani/obsahove-adresovane-uloziste/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "critical"
-sensitivity_label = "kritická citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Obsahově adresované úložiště"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "external-workflow-webhook"
-path = "konektory/predani/webhook-externiho-workflow/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "notification"
-role_label = "upozornění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Webhook pro externí workflow"
-use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
-visibility = "restricted"
-visibility_label = "omezený okruh"
-
-[[extra.connectors_release]]
 description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
 family = "release"
 group = "secrets"
@@ -732,6 +612,40 @@ id = "simulator"
 path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
+
+[[extra.limits]]
+path = "funkce/samohostovani/"
+text = "Žádný síťový provoz mezi servery."
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.limits]]
+path = "funkce/rhai-politiky/"
+text = "Pravidlo záměrně nemá přístup ven."
+title = "Vlastní pravidla plánu"
+
+[[extra.limits]]
+path = "funkce/vizualni-editor/"
+text = "Editor je formulář po uzlech: plán v něm nenakreslíš a nepřidáš do něj uzel ani hranu. Podepisování skutečným klíčem v prohlížeči není."
+title = "Editor plánu"
+
+[[extra.limits]]
+path = "funkce/simulator/"
+text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
+title = "Simulátor s virtuálním časem"
+
+[[extra.related_audiences]]
+description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda uzlů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.related_audiences]]
+description = "Sdílí: Bezpečná cesta k účinku"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.rules]]
 description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

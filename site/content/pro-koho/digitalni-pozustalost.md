@@ -91,54 +91,6 @@ title = "Oznámení v telefonu"
 use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
 
 [[extra.connectors_detection]]
-description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
-family = "detection"
-group = "crypto"
-group_label = "Kryptografické potvrzení"
-id = "passkey-webauthn"
-path = "konektory/detekce/pristupovy-klic/"
-role = "authenticator"
-role_label = "ověření identity"
-sensitivity = "medium"
-sensitivity_label = "střední citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Přístupový klíč (passkey)"
-use_cases = ["regular-check-in", "forged-replies", "late-reply"]
-
-[[extra.connectors_detection]]
-description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
-family = "detection"
-group = "crypto"
-group_label = "Kryptografické potvrzení"
-id = "blockchain-signed-message"
-path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
-role = "authenticator"
-role_label = "ověření identity"
-sensitivity = "medium"
-sensitivity_label = "střední citlivost"
-status = "documented"
-status_label = "popsáno"
-title = "Podepsaná zpráva na blockchainu"
-use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
-
-[[extra.connectors_detection]]
-description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
-family = "detection"
-group = "observation"
-group_label = "Technické pozorování"
-id = "scheduled-heartbeat"
-path = "konektory/detekce/pravidelny-heartbeat/"
-role = "evidence"
-role_label = "vnější důkaz"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Pravidelný heartbeat"
-use_cases = ["activity-not-proof", "regular-check-in"]
-
-[[extra.connectors_detection]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 family = "detection"
 group = "people"
@@ -217,126 +169,6 @@ status = "proposed"
 status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
-
-[[extra.connectors_release]]
-description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
-family = "release"
-group = "code"
-group_label = "Kód, repozitáře a infrastruktura"
-id = "repository-succession"
-path = "konektory/predani/predani-repozitare-nastupci/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "state-change"
-role_label = "změna stavu"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Předání repozitáře nástupci"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "restricted"
-visibility_label = "omezený okruh"
-
-[[extra.connectors_release]]
-description = "Plán zveřejní vydání, které sis připravil a zkontroloval: poslední verzi, poznámky a informaci, kdo projekt převzal. Jakmile je venku, kopie zůstanou."
-family = "release"
-group = "code"
-group_label = "Kód, repozitáře a infrastruktura"
-id = "github-release"
-path = "konektory/predani/vydani-na-githubu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Vydání na GitHubu"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
-family = "release"
-group = "code"
-group_label = "Kód, repozitáře a infrastruktura"
-id = "source-archive"
-path = "konektory/predani/archiv-zdrojoveho-kodu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "private-delivery"
-role_label = "soukromé doručení"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "recipients"
-visibility_label = "jen příjemci"
-
-[[extra.connectors_release]]
-description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
-family = "release"
-group = "code"
-group_label = "Kód, repozitáře a infrastruktura"
-id = "pages-publication"
-path = "konektory/predani/zverejneni-github-pages/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Zveřejnění na GitHub Pages"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Plán připraví a zahájí předání domény nebo správy DNS nástupci podle pravidel registrátora. Rozhoduje registrátor; nic se nepředává mimo jeho postup."
-family = "release"
-group = "code"
-group_label = "Kód, repozitáře a infrastruktura"
-id = "domain-dns-handover"
-path = "konektory/predani/predani-domeny-a-dns/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "delegation"
-role_label = "delegování"
-sensitivity = "critical"
-sensitivity_label = "kritická citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Předání domény a DNS"
-use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
-visibility = "restricted"
-visibility_label = "omezený okruh"
-
-[[extra.connectors_release]]
-description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
-family = "release"
-group = "continuity"
-group_label = "Kontinuita a provoz"
-id = "multi-recipient-package"
-path = "konektory/predani/balicek-pro-vice-prijemcu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "private-delivery"
-role_label = "soukromé doručení"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Balíček pro více příjemců"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "recipients"
-visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
@@ -519,66 +351,6 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "static-website"
-path = "konektory/predani/zverejneni-webove-stranky/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Zveřejnění webové stránky"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Plán zveřejní článek, který sis předem připravil a schválil, na tvém blogu nebo v redakčním systému. Čtečky a agregátory si ho stáhnou okamžitě."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "blog-post"
-path = "konektory/predani/clanek-na-blogu/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Článek na blogu"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
-description = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
-family = "release"
-group = "publication"
-group_label = "Zveřejnění"
-id = "social-post"
-path = "konektory/predani/prispevek-na-socialni-siti/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "public-disclosure"
-role_label = "zveřejnění"
-sensitivity = "high"
-sensitivity_label = "vysoká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Příspěvek na sociální síti"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "veřejné"
-
-[[extra.connectors_release]]
 description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
 family = "release"
 group = "secrets"
@@ -725,6 +497,42 @@ id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
+
+[[extra.limits]]
+path = "funkce/samostatne-podminky-ucinku/"
+text = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
+title = "Samostatné podmínky každého účinku"
+
+[[extra.limits]]
+path = "funkce/sifrovany-balik/"
+text = "Neimplementováno; simulace předává syntetický dokument."
+title = "Předání šifrovaného balíku"
+
+[[extra.limits]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
+title = "Eskalace a ochranná lhůta"
+
+[[extra.related_audiences]]
+description = "Sdílí: Ochranná lhůta a odvolání · Předání šifrovaného balíku · Samostatné podmínky každého účinku"
+id = "whistleblowers"
+image = "gen/audience-bundle.svg"
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.related_audiences]]
+description = "Sdílí: Eskalace a ochranná lhůta"
+id = "family-friends"
+image = "gen/audience-friend.svg"
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.related_audiences]]
+description = "Sdílí: Pozdní odpověď cyklus zastaví"
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

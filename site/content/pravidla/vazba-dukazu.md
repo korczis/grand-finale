@@ -15,6 +15,7 @@ lang = "cs"
 og_alt = "Důkaz je vázaný na plán, cyklus, účel a výzvu: Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
 og_image = "social/cs/rule-evidence-binding.png"
 path = "pravidla/vazba-dukazu/"
+questions = []
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Důkaz je vázaný na plán, cyklus, účel a výzvu · Grand Finale"

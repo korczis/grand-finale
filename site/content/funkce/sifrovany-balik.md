@@ -29,6 +29,7 @@ limits = "Neimplementováno; simulace předává syntetický dokument."
 og_alt = "Předání šifrovaného balíku: Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
 og_image = "social/cs/feature-encrypted-bundle.png"
 path = "funkce/sifrovany-balik/"
+questions = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Předání šifrovaného balíku · Grand Finale"

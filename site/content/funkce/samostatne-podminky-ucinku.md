@@ -52,6 +52,7 @@ limits = "Jedna akce na cestu; veřejné zveřejnění se nemodeluje."
 og_alt = "Samostatné podmínky každého účinku: Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 og_image = "social/cs/feature-separate-effect-conditions.png"
 path = "funkce/samostatne-podminky-ucinku/"
+questions = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Samostatné podmínky každého účinku · Grand Finale"

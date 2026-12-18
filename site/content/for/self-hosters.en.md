@@ -19,7 +19,7 @@ lang = "en"
 og_alt = "For integrators and self-hosters: one plan, one decision: Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 og_image = "social/en/audience-self-hosters.png"
 path = "en/for/self-hosters/"
-situation = "An operator wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
+situation = "Vít runs the servers and repositories of a small company and wants to run the plan on his own machines. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 steps = ["The plan is one signed document; any change voids the signature.", "Your own rules only propose; the plan keeps the bounds.", "Nodes B and C are unreachable in both rounds.", "One acknowledgment is not enough: the plan pauses."]
 title_tag = "For integrators and self-hosters: one plan, one decision"
 
@@ -459,126 +459,6 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
-description = "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
-family = "release"
-group = "documents"
-group_label = "Documents and media"
-id = "cloud-drive-delegation"
-path = "en/connectors/release/cloud-drive-delegation/"
-reversibility = "revocable"
-reversibility_label = "revocable"
-role = "delegation"
-role_label = "delegation"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Cloud drive delegation"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
-visibility = "restricted"
-visibility_label = "restricted"
-
-[[extra.connectors_release]]
-description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
-family = "release"
-group = "documents"
-group_label = "Documents and media"
-id = "object-storage-delivery"
-path = "en/connectors/release/object-storage-delivery/"
-reversibility = "revocable"
-reversibility_label = "revocable"
-role = "controlled-access"
-role_label = "controlled access"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Object storage access"
-use_cases = ["archive-handover", "no-node-agreement", "recovery-after-outage"]
-visibility = "restricted"
-visibility_label = "restricted"
-
-[[extra.connectors_release]]
-description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
-family = "release"
-group = "messages"
-group_label = "Messages and notices"
-id = "team-notification"
-path = "en/connectors/release/team-notification/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "notification"
-role_label = "notification"
-sensitivity = "medium"
-sensitivity_label = "medium sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Team notification"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
-visibility = "restricted"
-visibility_label = "restricted"
-
-[[extra.connectors_release]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "static-website"
-path = "en/connectors/release/static-website-publication/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Static website publication"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "content-addressed-storage"
-path = "en/connectors/release/content-addressed-storage/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "critical"
-sensitivity_label = "critical sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Content-addressed storage"
-use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "external-workflow-webhook"
-path = "en/connectors/release/external-workflow-webhook/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "notification"
-role_label = "notification"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "External workflow webhook"
-use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
-visibility = "restricted"
-visibility_label = "restricted"
-
-[[extra.connectors_release]]
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
 family = "release"
 group = "secrets"
@@ -732,6 +612,40 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[[extra.limits]]
+path = "en/features/self-hosting/"
+text = "No network traffic between nodes."
+title = "Self-hosted independent nodes"
+
+[[extra.limits]]
+path = "en/features/rhai-policies/"
+text = "A rule has no way out, by design."
+title = "Your own plan rules"
+
+[[extra.limits]]
+path = "en/features/visual-editor/"
+text = "The editor is a per-node form: you cannot draw the plan or add a node or an edge in it. No signing with a real key in the browser."
+title = "Plan editor"
+
+[[extra.limits]]
+path = "en/features/simulator/"
+text = "Test keys are public and valid for no service."
+title = "Simulator with virtual time"
+
+[[extra.related_audiences]]
+description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"
+id = "conflict-zones"
+image = "gen/audience-partition.svg"
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.related_audiences]]
+description = "Shares: A safe path to an effect"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

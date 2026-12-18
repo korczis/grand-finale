@@ -80,6 +80,14 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.questions]]
+path = "en/faq/#death"
+title = "Does Grand Finale decide that someone died?"
+
+[[extra.questions]]
+path = "en/faq/#late"
+title = "What if I answer late?"
+
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"

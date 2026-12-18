@@ -179,8 +179,7 @@
       "adapter": null,
       "audiences": [
         "self-hosters",
-        "journalists",
-        "whistleblowers"
+        "journalists"
       ],
       "family": "detection",
       "group": "channels",
@@ -306,8 +305,6 @@
     {
       "adapter": null,
       "audiences": [
-        "digital-legacy",
-        "family-friends",
         "journalists"
       ],
       "family": "detection",
@@ -391,8 +388,7 @@
         "status": "inert"
       },
       "audiences": [
-        "self-hosters",
-        "digital-legacy"
+        "self-hosters"
       ],
       "family": "detection",
       "group": "crypto",
@@ -508,8 +504,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "digital-legacy"
+        "self-hosters"
       ],
       "family": "detection",
       "group": "observation",
@@ -878,9 +873,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "whistleblowers",
-        "journalists"
+        "self-hosters"
       ],
       "family": "release",
       "group": "code",
@@ -919,8 +912,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "digital-legacy"
+        "self-hosters"
       ],
       "family": "release",
       "group": "code",
@@ -959,8 +951,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "journalists"
+        "self-hosters"
       ],
       "family": "release",
       "group": "code",
@@ -999,8 +990,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "digital-legacy"
+        "self-hosters"
       ],
       "family": "release",
       "group": "code",
@@ -1042,9 +1032,7 @@
         "status": "planned"
       },
       "audiences": [
-        "self-hosters",
-        "digital-legacy",
-        "journalists"
+        "self-hosters"
       ],
       "family": "release",
       "group": "code",
@@ -1085,8 +1073,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "digital-legacy"
+        "self-hosters"
       ],
       "family": "release",
       "group": "code",
@@ -1125,8 +1112,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "digital-legacy"
+        "self-hosters"
       ],
       "family": "release",
       "group": "code",
@@ -1168,8 +1154,7 @@
         "status": "planned"
       },
       "audiences": [
-        "self-hosters",
-        "journalists"
+        "self-hosters"
       ],
       "family": "release",
       "group": "code",
@@ -1210,8 +1195,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "journalists"
+        "self-hosters"
       ],
       "family": "release",
       "group": "continuity",
@@ -1250,7 +1234,6 @@
     {
       "adapter": null,
       "audiences": [
-        "journalists",
         "conflict-zones",
         "self-hosters"
       ],
@@ -1373,9 +1356,6 @@
         "status": "planned"
       },
       "audiences": [
-        "digital-legacy",
-        "family-friends",
-        "journalists",
         "whistleblowers"
       ],
       "family": "release",
@@ -1586,8 +1566,7 @@
       "adapter": null,
       "audiences": [
         "digital-legacy",
-        "family-friends",
-        "self-hosters"
+        "family-friends"
       ],
       "family": "release",
       "group": "documents",
@@ -1625,7 +1604,6 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
         "journalists",
         "digital-legacy"
       ],
@@ -1797,7 +1775,6 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
         "journalists"
       ],
       "family": "release",
@@ -1921,9 +1898,7 @@
     {
       "adapter": null,
       "audiences": [
-        "digital-legacy",
-        "family-friends",
-        "self-hosters"
+        "journalists"
       ],
       "family": "release",
       "group": "publication",
@@ -1962,8 +1937,7 @@
     {
       "adapter": null,
       "audiences": [
-        "journalists",
-        "digital-legacy"
+        "journalists"
       ],
       "family": "release",
       "group": "publication",
@@ -2001,8 +1975,6 @@
     {
       "adapter": null,
       "audiences": [
-        "family-friends",
-        "digital-legacy",
         "journalists"
       ],
       "family": "release",
@@ -2042,8 +2014,7 @@
       "adapter": null,
       "audiences": [
         "journalists",
-        "whistleblowers",
-        "conflict-zones"
+        "whistleblowers"
       ],
       "family": "release",
       "group": "publication",
@@ -2083,8 +2054,7 @@
       "adapter": null,
       "audiences": [
         "whistleblowers",
-        "journalists",
-        "conflict-zones"
+        "journalists"
       ],
       "family": "release",
       "group": "publication",
@@ -2123,8 +2093,7 @@
       "adapter": null,
       "audiences": [
         "whistleblowers",
-        "journalists",
-        "self-hosters"
+        "journalists"
       ],
       "family": "release",
       "group": "publication",
@@ -2162,8 +2131,6 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "conflict-zones",
         "journalists"
       ],
       "family": "release",
@@ -2279,8 +2246,7 @@
     {
       "adapter": null,
       "audiences": [
-        "self-hosters",
-        "journalists"
+        "self-hosters"
       ],
       "family": "release",
       "group": "secrets",
@@ -2318,9 +2284,7 @@
     {
       "adapter": null,
       "audiences": [
-        "digital-legacy",
-        "journalists",
-        "whistleblowers"
+        "digital-legacy"
       ],
       "family": "release",
       "group": "secrets",
@@ -2442,8 +2406,7 @@
       "audiences": [
         "digital-legacy",
         "family-friends",
-        "self-hosters",
-        "journalists"
+        "self-hosters"
       ],
       "family": "release",
       "group": "secrets",

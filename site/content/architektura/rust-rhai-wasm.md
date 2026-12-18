@@ -27,6 +27,150 @@ id = "0005"
 path = ".ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0005-rhai-policies-no-native-libraries.md"
 
+[[extra.arch_features]]
+description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
+id = "regular-challenges"
+path = "funkce/pravidelne-vyzvy/"
+status = "simulated"
+title = "Pravidelné výzvy"
+
+[[extra.arch_features]]
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+id = "trusted-contacts"
+path = "funkce/duveryhodne-kontakty/"
+status = "implemented"
+title = "Důvěryhodné kontakty"
+
+[[extra.arch_features]]
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
+id = "escalation-grace"
+path = "funkce/eskalace-a-ochranna-lhuta/"
+status = "implemented"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.arch_features]]
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+id = "evidence-verification"
+path = "funkce/overeni-dukazu/"
+status = "implemented"
+title = "Ověření důkazů"
+
+[[extra.arch_features]]
+description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
+id = "separate-effect-conditions"
+path = "funkce/samostatne-podminky-ucinku/"
+status = "proposed"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.arch_features]]
+description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
+id = "encrypted-bundle"
+path = "funkce/sifrovany-balik/"
+status = "proposed"
+title = "Předání šifrovaného balíku"
+
+[[extra.arch_features]]
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+id = "simulator"
+path = "funkce/simulator/"
+status = "implemented"
+title = "Simulátor s virtuálním časem"
+
+[[extra.arch_features]]
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
+id = "rhai-policies"
+path = "funkce/rhai-politiky/"
+status = "implemented"
+title = "Vlastní pravidla plánu"
+
+[[extra.arch_features]]
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
+id = "self-hosting"
+path = "funkce/samohostovani/"
+status = "proposed"
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.arch_more]]
+description = "Co deklaruješ, co se odvodí a co vynucuje běh"
+path = "architektura/model-planu/"
+title = "Kdo rozhoduje: formulář, graf, nebo runtime?"
+
+[[extra.arch_more]]
+description = "Distribuovaná koordinace: co je simulované a co je návrh"
+path = "architektura/distribuovana-koordinace/"
+title = "Co když se uzly neshodnou?"
+
+[[extra.arch_more]]
+description = "Model hrozeb a soukromí"
+path = "architektura/model-hrozeb/"
+title = "Proti čemu Grand Finale chrání a proti čemu ne?"
+
+[[extra.arch_more]]
+description = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
+path = "architektura/majordomus-prismatic-algoglyph/"
+title = "Co z ekosystému Grand Finale skutečně používá?"
+
+[[extra.arch_more]]
+description = "Pravidelné kontroly a eskalace na vlastním počítači"
+path = "architektura/samohostovane-kontroly/"
+title = "Jak to provozovat u sebe?"
+
+[[extra.arch_rules]]
+description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
+id = "deliberate-confirmation"
+path = "pravidla/vedome-potvrzeni/"
+status = "implemented"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.arch_rules]]
+description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
+id = "activity-is-not-confirmation"
+path = "pravidla/aktivita-neni-potvrzeni/"
+status = "implemented"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.arch_rules]]
+description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
+id = "unknown-is-not-silence"
+path = "pravidla/neznamy-stav/"
+status = "implemented"
+title = "Neznámý stav není mlčení"
+
+[[extra.arch_rules]]
+description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
+id = "friend-attestation"
+path = "pravidla/atestace-pritele/"
+status = "implemented"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.arch_rules]]
+description = "Shoda je splněná, když aspoň k různých přátel s různými klíči potvrdí, že autora plánu nezastihli. Politika smí práh jen zvýšit."
+id = "quorum-of-friends"
+path = "pravidla/shoda-pratel/"
+status = "implemented"
+title = "Shoda přátel: k různých přátel s různými klíči"
+
+[[extra.arch_rules]]
+description = "Nezávislé uzly potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
+id = "node-agreement"
+path = "pravidla/shoda-uzlu/"
+status = "simulated"
+title = "Shoda uzlů na stejném stavu"
+
+[[extra.arch_rules]]
+description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
+id = "hold-and-stand-down"
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+status = "implemented"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.arch_rules]]
+description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."
+id = "policy-proposes-host-enforces"
+path = "pravidla/politika-navrhuje/"
+status = "implemented"
+title = "Politika navrhuje, hostitel rozhoduje"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

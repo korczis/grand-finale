@@ -259,66 +259,6 @@ use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
-[[extra.connectors_release]]
-description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "public-document"
-path = "en/connectors/release/public-document-release/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Public document release"
-use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "public-evidence-archive"
-path = "en/connectors/release/public-evidence-archive/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "public-disclosure"
-role_label = "public disclosure"
-sensitivity = "critical"
-sensitivity_label = "critical sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Public evidence archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-visibility = "public"
-visibility_label = "public"
-
-[[extra.connectors_release]]
-description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
-family = "release"
-group = "publication"
-group_label = "Publication"
-id = "external-workflow-webhook"
-path = "en/connectors/release/external-workflow-webhook/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "notification"
-role_label = "notification"
-sensitivity = "high"
-sensitivity_label = "high sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "External workflow webhook"
-use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
-visibility = "restricted"
-visibility_label = "restricted"
-
 [[extra.consequences]]
 key = "confirm"
 label = "After a valid confirmation"
@@ -359,6 +299,37 @@ id = "simulator"
 path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
+
+[[extra.limits]]
+path = "en/features/self-hosting/"
+text = "No network traffic between nodes."
+title = "Self-hosted independent nodes"
+
+[[extra.limits]]
+path = "en/features/simulator/"
+text = "Test keys are public and valid for no service."
+title = "Simulator with virtual time"
+
+[[extra.related_audiences]]
+description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"
+id = "self-hosters"
+image = "gen/audience-nodes.svg"
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.related_audiences]]
+description = "Shares: A late reply stops the cycle"
+id = "digital-legacy"
+image = "gen/audience-archive.svg"
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.related_audiences]]
+description = "Shares: Unknown is not silence"
+id = "journalists"
+image = "gen/audience-outage.svg"
+path = "en/for/journalists/"
+title = "A journalist off the grid: an outage is not silence"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
