@@ -783,8 +783,11 @@ pub fn check(ctx: &mut Ctx) {
         if c.use_cases.is_empty() {
             probs.push(format!("{at}: names no use case"));
         }
-        if !use_cases.contains(c.demo.as_str()) {
-            probs.push(format!("{at}: demo '{}' is not a use case", c.demo));
+        if !c.use_cases.contains(&c.demo) {
+            probs.push(format!(
+                "{at}: demo '{}' is not among its use cases",
+                c.demo
+            ));
         }
         if c.audiences.is_empty() {
             probs.push(format!("{at}: names no audience"));
@@ -1494,8 +1497,7 @@ pub fn pages(ctx: &mut Ctx, out: &mut Vec<Page>) {
             });
         }
     }
-    // Inverse links: every use case and audience page lists the connectors that name it; the
-    // home page shows both families with their derived counts.
+    // The scenario and audience pages list the connectors that name them.
     for p in out.iter_mut() {
         let lang = p.lang.clone();
         if p.kind == Kind::Home {
