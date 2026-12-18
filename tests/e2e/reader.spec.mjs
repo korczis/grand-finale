@@ -176,19 +176,54 @@ test('search opens on its button and closes on Escape', async ({ page }) => {
   await expect(page.locator('#site-search')).toBeHidden();
 });
 
-test('desktop landing: full-bleed, the sidebar a drawer behind the menu button', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  for (const home of ['', 'en/']) {
-    await page.goto(`${BASE}${home}`);
-    const sidebar = page.locator('#sidebar');
-    await expect(sidebar).toHaveJSProperty('inert', true);
-    expect((await page.locator('#main-content').boundingBox()).x).toBe(0);
-    const toggle = page.locator('nav[aria-label=Main] [data-drawer-toggle=sidebar]');
-    await expect(toggle).toBeVisible();
-    await toggle.click();
-    await expect(sidebar).toHaveJSProperty('inert', false);
-    await expect(sidebar.locator('a').first()).toBeInViewport();
+// One shell on every page (owner decision 2026-12-18): the landing had a top menu, a menu button
+// and a narrow search while inner pages had a sidebar, so the logo, menu and search jumped.
+const SHELL_PAGES = ['', 'jak-to-funguje/', 'pro-koho/', 'konektory/', 'en/', 'en/how-it-works/', 'en/simulate/'];
+const shellOf = (page) => page.evaluate(() => {
+  const box = (e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(' '); };
+  const nav = document.querySelector('nav[aria-label=Main]');
+  const shown = (e) => e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0;
+  return {
+    nav: box(nav), logo: box(nav.querySelector('a[href]')),
+    search: box(nav.querySelector('[x-data=search] > button')),
+    toggle: shown(nav.querySelector('[data-drawer-toggle=sidebar]')),
+    navLinks: [...nav.querySelectorAll('a')].filter(shown).length,
+    sidebar: box(document.getElementById('sidebar')), content: Math.round(document.getElementById('main-content').getBoundingClientRect().x),
+  };
+});
+
+for (const width of [1024, 1440]) {
+  test(`one shell at ${width}px: every page has the same navbar, sidebar and content edge`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    let first;
+    for (const p of SHELL_PAGES) {
+      await page.goto(`${BASE}${p}`);
+      const s = await shellOf(page);
+      expect(s.toggle, `${p} menu button`).toBe(false);
+      expect(s.content, `${p} content edge`).toBe(256);
+      await expect(page.locator('#sidebar')).toHaveJSProperty('inert', false);
+      first ??= s;
+      expect(s, `${p} against ${SHELL_PAGES[0] || '/'}`).toEqual(first);
+    }
+  });
+}
+
+test('one shell on a phone: every page opens the same drawer from the same button', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let first;
+  for (const p of SHELL_PAGES) {
+    await page.goto(`${BASE}${p}`);
+    const s = await shellOf(page);
+    expect(s.toggle, `${p} menu button`).toBe(true);
+    expect(s.content).toBe(0);
+    first ??= s;
+    expect({ ...s, sidebar: null }, p).toEqual({ ...first, sidebar: null });
   }
+  const sidebar = page.locator('#sidebar');
+  await expect(sidebar).toHaveJSProperty('inert', true);
+  await page.locator('nav[aria-label=Main] [data-drawer-toggle=sidebar]').click();
+  await expect(sidebar).toHaveJSProperty('inert', false);
+  await expect(sidebar.locator('a').first()).toBeInViewport();
 });
 
 test('the plan editor is described as the form it is, never as a diagram builder (I0051)', async ({ page }) => {

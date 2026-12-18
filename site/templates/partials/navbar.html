@@ -5,7 +5,7 @@
 <nav class="fixed start-0 top-0 z-30 w-full border-b border-default bg-neutral-primary" aria-label="Main">
   <div class="flex h-16 items-center justify-between gap-2 px-3 lg:px-5">
     <div class="flex min-w-0 items-center gap-1">
-    <button type="button" data-drawer-target="sidebar" data-drawer-toggle="sidebar" aria-controls="sidebar" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft focus:ring-2 focus:ring-neutral-tertiary{% if not landing %} lg:hidden{% endif %}" aria-label="{{ trans(key='menu', lang=lang) }}">
+    <button type="button" data-drawer-target="sidebar" data-drawer-toggle="sidebar" aria-controls="sidebar" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base text-body hover:bg-neutral-secondary-soft focus:ring-2 focus:ring-neutral-tertiary lg:hidden" aria-label="{{ trans(key='menu', lang=lang) }}">
       <svg class="h-6 w-6" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10"/></svg>
     </button>
     <a href="{{ base }}{{ trans(key='path_home', lang=lang) }}" class="flex min-h-11 min-w-11 items-center gap-2">
@@ -13,17 +13,10 @@
       <span class="hidden text-base font-semibold whitespace-nowrap text-heading min-[360px]:inline sm:text-xl">{{ config.title }}</span>
     </a>
     </div>
-    {% if landing %}
-    <div class="hidden min-w-0 items-center gap-1 xl:flex" aria-label="{{ trans(key='sections', lang=lang) }}">
-      {% for k in ['how', 'audiences', 'features', 'academy', 'simulate'] %}
-      <a href="{{ base }}{{ trans(key='path_' ~ k, lang=lang) }}" class="inline-flex min-h-11 min-w-11 items-center whitespace-nowrap rounded-base px-3 text-sm font-medium text-heading hover:bg-neutral-secondary-soft hover:text-fg-brand focus:ring-2 focus:ring-brand-medium">{{ trans(key='nav_' ~ k, lang=lang) }}</a>
-      {% endfor %}
-    </div>
-    {% endif %}
     <div class="flex items-center gap-1" x-data="search" @keydown.window.prevent.slash="open()">
-      <button type="button" @click="open()" class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-base border border-default bg-neutral-secondary-medium px-2 text-base text-body hover:bg-neutral-secondary-soft {% if landing %}2xl:w-40{% else %}lg:w-80{% endif %} lg:px-3" aria-label="{{ trans(key='search', lang=lang) }}">
+      <button type="button" @click="open()" class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-base border border-default bg-neutral-secondary-medium px-2 text-base text-body hover:bg-neutral-secondary-soft lg:w-80 lg:px-3" aria-label="{{ trans(key='search', lang=lang) }}">
         <svg class="h-5 w-5 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
-        <span class="hidden flex-1 text-start {% if landing %}2xl:inline{% else %}lg:inline{% endif %}">{{ trans(key="search", lang=lang) }}</span><kbd class="hidden rounded border border-default px-1.5 text-xs {% if landing %}2xl:inline{% else %}lg:inline{% endif %}">/</kbd>
+        <span class="hidden flex-1 text-start lg:inline">{{ trans(key="search", lang=lang) }}</span><kbd class="hidden rounded border border-default px-1.5 text-xs lg:inline">/</kbd>
       </button>
       <div x-cloak x-show="shown" x-transition.opacity class="fixed inset-0 z-50 flex items-start justify-center bg-neutral-primary-strong/60 p-4 pt-20" @keydown.escape.window="close()" @click.self="close()">
         <div class="w-full max-w-2xl rounded-base border border-default bg-neutral-primary p-4 shadow-xl" role="dialog" aria-modal="true" aria-label="{{ trans(key='search', lang=lang) }}">

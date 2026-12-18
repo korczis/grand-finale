@@ -72,11 +72,11 @@
 </head>
 <body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ base }}" data-lang="{{ lang }}">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-neutral-primary focus:px-4 focus:py-2 focus:text-heading focus:shadow">{{ trans(key="skip", lang=lang) }}</a>
-{#- The landing (kind "home") is full-bleed: its sidebar is a drawer at every width. -#}
-{%- set_global landing = ex.kind is defined and ex.kind == "home" -%}
+{#- One shell on every page, the landing included (owner decision 2026-12-18, D-one-shell): the
+    same navbar, the sidebar persistent from lg, the content beside it. -#}
 {% include "partials/navbar.html" %}
 {% include "partials/sidebar.html" %}
-<div id="main-content" class="relative min-h-screen pt-16{% if not landing %} lg:ms-64{% endif %}">
+<div id="main-content" class="relative min-h-screen pt-16 lg:ms-64">
 {% block layout %}
 <main id="main" tabindex="-1" class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-6">
   {% block content %}{% endblock content %}
