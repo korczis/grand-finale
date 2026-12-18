@@ -596,6 +596,19 @@ pub struct Sim {
     pub opened: i64,
 }
 
+/// The graph projection (grand-finale.graph/v1) of a simulation's plan in one language.
+fn graph_src(sim: &Sim, lang: &str) -> String {
+    format!("gen/graph/{}.{lang}.json", graph_stem(sim))
+}
+
+/// The fixture plan a simulation replays, by file stem: the name of its graph projection.
+fn graph_stem(sim: &Sim) -> String {
+    sim.scenario_json["plan"]
+        .as_str()
+        .unwrap_or(&sim.plan.id)
+        .to_string()
+}
+
 fn simulate(root: &Path, scenario: &str) -> Result<Sim, String> {
     let file = format!("fixtures/scenarios/{scenario}.scenario.json");
     let text = std::fs::read_to_string(root.join(&file)).map_err(|e| format!("{file}: {e}"))?;
@@ -1020,6 +1033,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "plan_digest": sim.trace.plan_digest,
         "plan": sim.plan.id,
         "data": format!("sim/{}.json", sim.scenario),
+        "graph": graph_src(sim, lang),
         "timeline": format!("gen/timeline-{}.svg", sim.scenario),
         "released": intents.iter().filter(|i| i["kind"] == "simulated_release").cloned().collect::<Vec<_>>(),
         "intents": intents,
@@ -1268,6 +1282,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("node_kinds".into(), json!(nodes));
         extra.insert("plan_nodes".into(), json!(order));
         extra.insert("graph".into(), json!("gen/plan.svg"));
+        extra.insert(
+            "graph_src".into(),
+            json!(graph_src(&ctx.sims[reference], lang)),
+        );
         extra.insert("timeline".into(), json!(timeline));
         extra.insert("sim".into(), sim_summary(ctx, reference, lang));
         extra.insert(
@@ -1582,6 +1600,14 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(config.map(|c| json_pretty(&c)).unwrap_or_default()),
             );
             extra.insert(
+                "graph_src".into(),
+                json!(graph_src(&ctx.sims[reference], lang)),
+            );
+            extra.insert(
+                "graph_focus".into(),
+                json!(highlight.clone().unwrap_or_default()),
+            );
+            extra.insert(
                 "graph".into(),
                 json!(match &highlight {
                     Some(n) => format!("gen/plan-{n}.svg"),
@@ -1816,6 +1842,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("graph".into(), json!("gen/plan.svg"));
+            extra.insert(
+                "graph_src".into(),
+                json!(graph_src(&ctx.sims["silent-release"], lang)),
+            );
             extra.insert(
                 "graph_alt".into(),
                 json!(format!("{}: {}", ui("graph_alt"), t.title)),
@@ -2630,6 +2660,30 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
             &format!("site/static/gen/timeline-{}.svg", sim.scenario),
             &svg::timeline(sim),
         )?;
+    }
+    // One graph projection per plan and language, for the graph component (gfGraph).
+    let mut projected: BTreeSet<String> = BTreeSet::new();
+    for sim in ctx.sims.values() {
+        let stem = graph_stem(sim);
+        if !projected.insert(stem.clone()) {
+            continue;
+        }
+        let source = format!("fixtures/plans/{stem}.plan.json");
+        let digest = gf_model::validate::plan_digest(&sim.plan);
+        for lang in ["cs", "en"] {
+            let g = crate::graph::project(
+                &sim.plan,
+                &digest,
+                &source,
+                |k| reg.ui(lang, &format!("nodename_{k}")),
+                |k| reg.ui(lang, &format!("node_{k}")),
+            );
+            out.write(
+                root,
+                &format!("site/static/gen/graph/{stem}.{lang}.json"),
+                &json_pretty(&g),
+            )?;
+        }
     }
     out.write(
         root,

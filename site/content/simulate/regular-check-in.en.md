@@ -48,6 +48,7 @@ title = "Evidence is bound to plan, cycle, purpose and challenge"
 [extra.sim]
 cycles = 2
 data = "sim/timely-confirmation.json"
+graph = "gen/graph/journalist.en.json"
 now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

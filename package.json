@@ -19,7 +19,9 @@
     "@playwright/test": "1.66.0",
     "@tailwindcss/cli": "4.3.5",
     "alpinejs": "3.17.6",
+    "cytoscape": "3.35.1",
     "echarts": "6.1.0",
+    "elkjs": "0.12.2",
     "flowbite": "4.0.2",
     "flowbite-typography": "1.0.5",
     "tailwindcss": "4.3.5"

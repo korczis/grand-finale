@@ -9,7 +9,7 @@
 </header>
 <article class="format format-blue dark:format-invert max-w-3xl">{{ ctx.content | safe }}</article>
 {%- if ex.id == "plan-model" or ex.id == "distributed-coordination" %}
-<figure class="mt-8"><img src="{{ base }}{{ ex.graph }}" alt="{{ ex.graph_alt }}" loading="lazy" class="w-full rounded-base border border-default"></figure>
+<div class="mt-8">{% set g_src = ex.graph_src %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}</div>
 {%- endif %}
 <section class="mt-8" aria-labelledby="src">
   <h2 id="src" class="mb-2 text-xl font-bold text-heading">{{ trans(key="evidence", lang=lang) }}</h2>

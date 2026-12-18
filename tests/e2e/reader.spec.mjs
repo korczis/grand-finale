@@ -116,7 +116,8 @@ test('how it works: pictures follow the theme at real size, markers never overla
   for (const url of ['jak-to-funguje/', 'en/how-it-works/']) {
     await page.goto(`${BASE}${url}`);
     await page.evaluate(() => { document.documentElement.classList.add('dark'); });
-    for (const sel of ['[data-how-graph]', '[data-how-timeline]']) {
+    // The plan graph is the graph component (graph.spec.mjs); the timeline is inlined SVG.
+    for (const sel of ['[data-how-timeline]']) {
       const fig = page.locator(sel);
       await expect(fig.locator('svg')).toHaveCount(1);
       const look = await fig.evaluate((f) => {
@@ -202,7 +203,7 @@ test('a code window copies its code and says so', async ({ page }) => {
   await page.goto(`${BASE}funkce/pravidelne-vyzvy/`);
   // The configuration sits behind the engineers' door; open it first.
   await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
-  const copy = page.locator('main figure button').first();
+  const copy = page.locator('main figure:not([data-graph]) button').first();
   await copy.click();
   await expect(copy).toHaveText('Copied');
   const code = await page.locator('main figure pre').first().innerText();
@@ -215,7 +216,7 @@ test('a refused clipboard says so and selects the code', async ({ page }) => {
   await page.goto(`${BASE}funkce/pravidelne-vyzvy/`);
   // The configuration sits behind the engineers' door; open it first.
   await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
-  const copy = page.locator('main figure button').first();
+  const copy = page.locator('main figure:not([data-graph]) button').first();
   await copy.click();
   await expect(copy).toHaveText('Copy failed: selected');
   const code = await page.locator('main figure pre').first().innerText();

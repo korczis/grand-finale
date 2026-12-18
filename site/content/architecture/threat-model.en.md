@@ -12,6 +12,7 @@ arch_features = []
 arch_rules = []
 graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Threat model and privacy"
+graph_src = "gen/graph/journalist.en.json"
 id = "threat-model"
 kind = "architecture"
 lang = "en"

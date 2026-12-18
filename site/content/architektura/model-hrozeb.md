@@ -12,6 +12,7 @@ arch_features = []
 arch_rules = []
 graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Model hrozeb a soukromí"
+graph_src = "gen/graph/journalist.cs.json"
 id = "threat-model"
 kind = "architecture"
 lang = "cs"

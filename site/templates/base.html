@@ -68,6 +68,9 @@
 {%- if ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate") %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 {%- endif %}
+{%- if ex.graph_src is defined or (ex.kind is defined and ex.kind == "simulation") %}
+<script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
+{%- endif %}
 <script defer src="{{ base }}vendor/alpine.min.js"></script>
 </head>
 <body class="bg-neutral-primary-soft text-body antialiased" data-base="{{ base }}" data-lang="{{ lang }}">
