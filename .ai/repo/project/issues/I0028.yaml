@@ -1,0 +1,30 @@
+id: I0028
+milestone: M005
+title: "Write the final report in Czech"
+slug: final-report-cs
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The owner receives one Czech report of what is live, what is simulated, what is proven and what remains, with production screenshots."
+why: "Split out on the owner's answer of 2026-12-18: each remaining deliverable lands as its own small change."
+scope:
+  - "docs/"
+depends_on:
+  - "I0020"
+  - "I0021"
+  - "I0022"
+  - "I0023"
+  - "I0024"
+  - "I0025"
+  - "I0026"
+  - "I0027"
+acceptance_criteria:
+  - "Every claim cites its evidence (commit, URL, test, run)"
+  - "Nothing is called implemented that only the simulation does"
+  - "Phone and desktop screenshots of production are included"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

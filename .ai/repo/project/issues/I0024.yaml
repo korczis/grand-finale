@@ -1,0 +1,24 @@
+id: I0024
+milestone: M005
+title: "Move the ADRs under .ai/repo/adrs and record decisions 0005-0010"
+slug: adrs-in-ai
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Architecture decisions live in the Majordomus layer, numbered and linked from docs/ and the site."
+why: "Split out on the owner's answer of 2026-12-18: each remaining deliverable lands as its own small change."
+scope:
+  - "docs/"
+  - ".ai/repo/adrs/"
+depends_on: []
+acceptance_criteria:
+  - "Every ADR is under .ai/repo/adrs with a stable id"
+  - "docs/ links to them and no link breaks"
+  - "majordomus doctor passes"
+validation:
+  - "majordomus doctor"
+  - "node scripts/readme-index.mjs --check"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

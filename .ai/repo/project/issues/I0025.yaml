@@ -1,0 +1,23 @@
+id: I0025
+milestone: M005
+title: "Mirror the .ai plan into the public GitHub Project, milestones and issues"
+slug: github-project-mirror
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The public GitHub Project 'Grand Finale' shows the same milestones and issues as .ai/repo/project, without duplicates on retry."
+why: "Split out on the owner's answer of 2026-12-18: each remaining deliverable lands as its own small change."
+scope:
+  - ".ai/repo/project/"
+  - "scripts/"
+depends_on: []
+acceptance_criteria:
+  - "Each milestone and issue appears once on GitHub, keyed by its id"
+  - "A rerun creates nothing new"
+  - "Closed issues close on GitHub when stamped done"
+validation:
+  - "majordomus plan validate"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
