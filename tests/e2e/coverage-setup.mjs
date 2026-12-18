@@ -1,7 +1,9 @@
-// Clears the previous run's coverage so the gate judges this run only.
+// Clears the previous run's coverage, so the gate judges this run only, and its copy of the live
+// site. In the live check it then reads every page once, for all the tests that walk the site.
 import fs from 'node:fs';
-import { COVERAGE_DIR } from './fixtures.mjs';
+import { BASE, COVERAGE_DIR, LIVE, LIVE_DIR, readAhead, sitemapUrls } from './fixtures.mjs';
 
-export default function setup() {
-  fs.rmSync(COVERAGE_DIR, { recursive: true, force: true });
+export default async function setup() {
+  for (const dir of [COVERAGE_DIR, LIVE_DIR]) fs.rmSync(dir, { recursive: true, force: true });
+  if (LIVE) await readAhead(sitemapUrls().map((url) => `${url.slice(BASE.length)}index.html`));
 }
