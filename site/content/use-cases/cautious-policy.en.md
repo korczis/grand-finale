@@ -612,6 +612,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -626,6 +627,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -640,6 +642,7 @@ kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "A new cycle opens (+14d)"
 
@@ -658,6 +661,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 4
 node = "policy"
+node_kind = "branch"
 offset = "+7d"
 waiting = "A new cycle opens (+14d)"
 
@@ -676,6 +680,7 @@ kind_label = "outcome"
 label = "The cycle closes"
 n = 5
 node = "missed"
+node_kind = "complete"
 offset = "+7d"
 waiting = "A new cycle opens (+14d)"
 
@@ -690,6 +695,7 @@ kind_label = "cycle"
 label = "A new cycle opens"
 n = 6
 node = "schedule"
+node_kind = "schedule"
 offset = "+14d"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
@@ -704,6 +710,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 7
 node = "challenge"
+node_kind = "challenge"
 offset = "+14d"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
@@ -718,6 +725,7 @@ kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
 n = 8
 node = "window"
+node_kind = "window"
 offset = "+21d"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -736,6 +744,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 9
 node = "policy"
+node_kind = "branch"
 offset = "+21d"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -754,6 +763,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 10
 node = "friends"
+node_kind = "attestation"
 offset = "+21d"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -772,6 +782,7 @@ kind_label = "request"
 label = "Registered friends asked"
 n = 11
 node = "friends"
+node_kind = "attestation"
 offset = "+21d"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -786,6 +797,7 @@ kind_label = "accepted"
 label = "A friend attests: no contact"
 n = 12
 node = "friends"
+node_kind = "attestation"
 offset = "+22d"
 waiting = "A friend attests: no contact (+22d6h)"
 
@@ -804,6 +816,7 @@ kind_label = "accepted"
 label = "A friend attests: no contact"
 n = 13
 node = "friends"
+node_kind = "attestation"
 offset = "+22d6h"
 waiting = "The friends' window ends (+26d)"
 
@@ -822,6 +835,7 @@ kind_label = "outcome"
 label = "The friends' window ends"
 n = 14
 node = "friends"
+node_kind = "attestation"
 offset = "+26d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -836,6 +850,7 @@ kind_label = "policy"
 label = "The policy proposes, the host checked bounds"
 n = 15
 node = "quorum"
+node_kind = "quorum"
 offset = "+26d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -854,6 +869,7 @@ kind_label = "outcome"
 label = "The friends' quorum is not met"
 n = 16
 node = "quorum"
+node_kind = "quorum"
 offset = "+26d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -872,6 +888,7 @@ kind_label = "status"
 label = "The plan pauses"
 n = 17
 node = "review"
+node_kind = "pause"
 offset = "+26d"
 waiting = "Paused: waiting for a person and a new authorized revision"
 +++

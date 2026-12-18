@@ -109,6 +109,60 @@ test('how it works names each step in plain words; node ids wait behind the engi
   expect(page.consoleErrors).toEqual([]);
 });
 
+// The owner's verdict on /jak-to-funguje/ (2026-12-18): a light box on the dark theme with tiny
+// labels, timeline markers printed over each other, step cards and headings nobody can link to.
+test('how it works: pictures follow the theme at real size, markers never overlap, everything links', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const url of ['jak-to-funguje/', 'en/how-it-works/']) {
+    await page.goto(`${BASE}${url}`);
+    await page.evaluate(() => { document.documentElement.classList.add('dark'); });
+    for (const sel of ['[data-how-graph]', '[data-how-timeline]']) {
+      const fig = page.locator(sel);
+      await expect(fig.locator('svg')).toHaveCount(1);
+      const look = await fig.evaluate((f) => {
+        const svg = f.querySelector('svg');
+        const bg = getComputedStyle(svg.querySelector('rect')).fill;
+        const sizes = [...svg.querySelectorAll('text')].map((t) => t.getBoundingClientRect().height);
+        return { bg, page: getComputedStyle(document.body).backgroundColor, min: Math.min(...sizes) };
+      });
+      // In dark the backdrop is a dark token, not the light paper; labels render at >= 12 px.
+      const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).reduce((a, v) => a + Number(v), 0) / 3;
+      expect(lum(look.bg), `${url} ${sel} backdrop`).toBeLessThan(90);
+      expect(look.min, `${url} ${sel} smallest label`).toBeGreaterThanOrEqual(12);
+    }
+    const marks = await page.locator('[data-how-timeline] svg text[font-weight="700"]').evaluateAll((ts) =>
+      ts.map((t) => t.parentNode.querySelector(':scope > *') && t.getBoundingClientRect()).map((r) => [r.x, r.y, r.width, r.height]));
+    for (let i = 0; i < marks.length; i++) {
+      for (let j = i + 1; j < marks.length; j++) {
+        const [a, b] = [marks[i], marks[j]];
+        const apart = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        expect(apart, `markers ${i + 1} and ${j + 1}`).toBeGreaterThanOrEqual(20);
+      }
+    }
+    const cards = page.locator('[data-steps] > li');
+    const n = await cards.count();
+    for (let i = 0; i < n; i++) {
+      const id = await cards.nth(i).getAttribute('id');
+      expect(id).toMatch(/^kind-/);
+      await expect(cards.nth(i).locator(`h3 a[href="#${id}"]`)).toHaveCount(1);
+    }
+    for (const h of await page.locator('main h2[id]').all()) {
+      const id = await h.getAttribute('id');
+      await expect(h.locator(`a[href="#${id}"]`)).toHaveCount(1);
+    }
+    const chip = page.locator('[data-kind-steps] a').first();
+    const target = await chip.getAttribute('href');
+    await chip.click();
+    await expect(page).toHaveURL(new RegExp(`${target}$`));
+    await expect(page.locator(target)).toBeInViewport();
+    const door = page.locator('section[aria-labelledby=kinds] details[data-engineers]');
+    await door.locator('summary').click();
+    await door.locator('th[scope=row] a').first().click();
+    await expect(page).toHaveURL(/#kind-schedule$/);
+  }
+  expect(page.consoleErrors).toEqual([]);
+});
+
 test('an audience at risk is told plainly that this release protects no one yet', async ({ page }) => {
   await page.goto(`${BASE}pro-koho/novinari/`);
   await expect(page.locator('[data-at-risk]')).toHaveCount(0);
