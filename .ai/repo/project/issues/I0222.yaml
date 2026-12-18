@@ -1,0 +1,24 @@
+id: I0222
+title: "A graph whose layout worker does not arrive says so and can be asked for again"
+slug: graph-says-when-layout-fails
+milestone: M011
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "A reader whose connection loses the layout worker sees that the graph could not be drawn, and draws it again with one button."
+why: "The production check of 78f724e6 (run 50350783214, 2026-12-18) needed a second try for a graph that was not drawn within 15 seconds. Its cause is not proven, because the run keeps no trace. Reading the component for it showed a real fault: ELK does not listen for a worker that fails to load, so its answer never came. Reproduced the same day on the live page en/features/regular-check-ins/ with the worker answered by a 503 and by an aborted request: after 20 seconds the figure still said that it was drawing, with no error. The rule project.graphs-are-responsive asks for a failure to be said."
+scope:
+  - "site/static/js/gf-graph.js"
+  - "site/templates/gf/parts/graph.html"
+  - "registry/site.toml"
+  - "tests/e2e/graph.spec.mjs"
+depends_on: []
+acceptance_criteria:
+  - "When the layout worker is refused with a 5xx or its request fails, the figure names the file and the text version stays"
+  - "A button in the figure draws it again after any failure, also when the second try fails too, and leaves the focus on the drawing"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
