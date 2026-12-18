@@ -14,8 +14,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "detection"
 kind = "connector-facet"
 lang = "en"
-og_alt = "Group · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A group says where a signal comes from or what is handed over. Connectors in one group meet the…"
-og_image = "social/en/facet-detection-group.png"
+og_alt = "Group · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A group says where a signal comes from or what is handed over. Connectors in one group meet the same…"
+og_image = "social/en/facet-detection-group.jpg"
 path = "en/connectors/detection/group/"
 readers = ["everyone"]
 title_tag = "Group · Detection connectors · Grand Finale"
@@ -74,9 +74,9 @@ label = "Technical observation"
 path = "en/connectors/detection/group/observation/"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
 id = "silence"
@@ -84,14 +84,14 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [[extra.values]]
 count = 6

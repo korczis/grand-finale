@@ -13,8 +13,8 @@ id = "trusted-people"
 kind = "academy-lesson"
 lang = "cs"
 minutes = 5
-og_alt = "Co mohou potvrdit lidé, kterým věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč…"
-og_image = "social/cs/lesson-trusted-people.png"
+og_alt = "Co mohou potvrdit lidé, kterým věříš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí…"
+og_image = "social/cs/lesson-trusted-people.jpg"
 path = "akademie/duveryhodni-lide/"
 prompt = "Dva servery se shodují, ale žádný přítel nepotvrdil kontakt. Je strojová shoda svědectvím?"
 readers = ["family-friends", "journalists"]
@@ -310,6 +310,30 @@ offset = "+10d"
 path = "simulace/aktivita-neni-potvrzeni/?step=13#s13"
 timeline = "gen/timeline-automated-activity.svg"
 title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.read_in]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

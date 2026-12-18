@@ -21,8 +21,8 @@ kind_singular = "Event"
 lang = "en"
 lead = "The stand-down is your brake. It works at every step of the cycle, up to and including the end of the hold."
 motives = ["You want to be sure your one signature has the last word over the whole plan.", "Binding it to the cycle number stops anyone from reusing an old stand-down of yours to halt a later cycle."]
-og_alt = "Stand-down received: your signature stops the cycle – A Grand Finale card illustrating the made-up people the page is for: Your signed stand-down, or a valid late reply, stops the cycle at any point…"
-og_image = "social/en/activity-stand-down-received.png"
+og_alt = "Stand-down received: your signature stops the cycle – A Grand Finale card picturing the made-up people the page is for: Your signed stand-down, or a valid late reply, stops the cycle at any point up…"
+og_image = "social/en/activity-stand-down-received.jpg"
 path = "en/activity/stand-down-received/"
 position = [11, 12]
 readers = ["everyone"]
@@ -231,6 +231,14 @@ description = "After the coordinators agree, a hold set in advance runs. Up to a
 id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
 
 [[extra.related]]
 key = "people"

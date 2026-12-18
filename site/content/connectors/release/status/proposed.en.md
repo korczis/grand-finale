@@ -15,8 +15,8 @@ facet_text = "How far the connector really is. Never estimated: derived from wha
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Status: proposed · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Designed in words, nothing built yet. It describes what the connector would do, not what…"
-og_image = "social/en/facet-release-status-proposed.png"
+og_alt = "Status: proposed · Release connectors – A Grand Finale card picturing the made-up people the page is for: Designed in words, nothing built yet. It describes what the connector would do, not what it…"
+og_image = "social/en/facet-release-status-proposed.jpg"
 path = "en/connectors/release/status/proposed/"
 readers = ["everyone"]
 title_tag = "Status: proposed · Release connectors · Grand Finale"
@@ -712,14 +712,19 @@ path = "en/connectors/release/status/simulated/"
 value = "simulated"
 
 [[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "silence"

@@ -8,14 +8,14 @@ weight = 5
 [extra]
 alt = "en/topics/when-you-can-stop-it/"
 alt_lang = "en"
-count = 35
+count = 93
 graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stopping"
 kind = "topic"
 lang = "cs"
 lead = "Než plán cokoli udělá, běží ochranná lhůta. Dokud neskončí, zastavíš vše podepsaným odvoláním nebo platnou odpovědí, i pozdní. Po účinku už ne."
-og_alt = "Kdy jde vše zastavit – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ochranná lhůta, podepsané odvolání a pozdní odpověď: do kdy máš poslední slovo ty."
-og_image = "social/cs/topic-stopping.png"
+og_alt = "Kdy jde vše zastavit – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ochranná lhůta, podepsané odvolání a pozdní odpověď: do kdy máš poslední slovo ty."
+og_image = "social/cs/topic-stopping.jpg"
 path = "temata/kdy-jde-vse-zastavit/"
 readers = ["everyone"]
 title_tag = "Kdy jde vše zastavit · Grand Finale"
@@ -249,6 +249,11 @@ at = "scenare/"
 title = "Scénáře"
 
 [[extra.groups.items]]
+description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.groups.items]]
 description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
@@ -319,24 +324,314 @@ at = "konektory/"
 title = "Konektory"
 
 [[extra.groups.items]]
+description = "Čím Grand Finale zjistí, že se ozýváš, a čím pak doručí, co jsi připravil. Každý konektor s vlastním příběhem a stavem."
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.items]]
+description = "Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. U každého vidíš, co je simulované a co jen popsané."
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.groups.items]]
+description = "Co o tobě mohou říct lidé, které sis vybral, a dokumenty zvenčí. Podmínky zpřísní, samy ale nic nespustí. Konektory detekce s touto hodnotou: 5."
+path = "konektory/detekce/skupina/lide-a-dukazy/"
+title = "Skupina: Lidé a důkazy · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí. Konektory detekce s touto hodnotou: 3."
+path = "konektory/detekce/co-dela/vnejsi-dukaz/"
+title = "Co dělá: vnější důkaz · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav. Konektory detekce s touto hodnotou: 2."
+path = "konektory/detekce/co-dela/pozorovani/"
+title = "Co dělá: pozorování · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory detekce s touto hodnotou: 7."
+path = "konektory/detekce/stav/simulovano/"
+title = "Stav: simulováno · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší citlivost, tím přísnější podmínky. Přehled pro konektory detekce."
+path = "konektory/detekce/citlivost/"
+title = "Citlivost · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Kdyby se signál dostal do cizích rukou, škoda by byla malá: neprozradí obsah ani žádné tvé tajemství. Konektory detekce s touto hodnotou: 9."
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+title = "Citlivost: nízká citlivost · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto nejpřísnější podmínky a nejužší okruh. Konektory detekce s touto hodnotou: 2."
+path = "konektory/detekce/citlivost/kriticka-citlivost/"
+title = "Citlivost: kritická citlivost · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou potřebu různými cestami. Přehled pro konektory předání."
+path = "konektory/predani/skupina/"
+title = "Skupina · Konektory předání"
+
+[[extra.groups.items]]
+description = "Co dá jmenovanému člověku vědět, že se něco stalo: e-mail, SMS, zpráva v messengeru nebo upozornění týmu. Konektory předání s touto hodnotou: 6."
+path = "konektory/predani/skupina/zpravy-a-upozorneni/"
+title = "Skupina: Zprávy a upozornění · Konektory předání"
+
+[[extra.groups.items]]
+description = "Co předá soubory, archivy, fotky nebo nahrávky jmenovaným lidem, nebo jim k nim otevře přístup. Konektory předání s touto hodnotou: 6."
+path = "konektory/predani/skupina/dokumenty-a-media/"
+title = "Skupina: Dokumenty a média · Konektory předání"
+
+[[extra.groups.items]]
+description = "Přístupy, které tě přežijí: hesla, klíče, tokeny a kódy pro obnovu. Tajemství nikdy neleží v čitelné podobě ani veřejně. Konektory předání s touto hodnotou: 7."
+path = "konektory/predani/skupina/klice-a-pristupy/"
+title = "Skupina: Klíče a přístupy · Konektory předání"
+
+[[extra.groups.items]]
+description = "Repozitáře, vydání, webové stránky, domény a provozní příručky: kdo převezme projekt a co se smí zveřejnit. Konektory předání s touto hodnotou: 8."
+path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
+title = "Skupina: Kód, repozitáře a infrastruktura · Konektory předání"
+
+[[extra.groups.items]]
+description = "Weby, příspěvky, dokumenty a archivy pro kohokoli. Zveřejnění nejde vzít zpět, proto má nejpřísnější podmínky. Konektory předání s touto hodnotou: 7."
+path = "konektory/predani/skupina/zverejneni/"
+title = "Skupina: Zveřejnění · Konektory předání"
+
+[[extra.groups.items]]
+description = "Kdo převezme provoz, kdo dostane upozornění a co se bez tebe znovu rozběhne. Konektory předání s touto hodnotou: 5."
+path = "konektory/predani/skupina/kontinuita-a-provoz/"
+title = "Skupina: Kontinuita a provoz · Konektory předání"
+
+[[extra.groups.items]]
+description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory předání."
+path = "konektory/predani/co-dela/"
+title = "Co dělá · Konektory předání"
+
+[[extra.groups.items]]
+description = "Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto hodnotou: 7."
+path = "konektory/predani/co-dela/upozorneni/"
+title = "Co dělá: upozornění · Konektory předání"
+
+[[extra.groups.items]]
+description = "Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 12."
+path = "konektory/predani/co-dela/soukrome-doruceni/"
+title = "Co dělá: soukromé doručení · Konektory předání"
+
+[[extra.groups.items]]
+description = "Změní něco ve světě: převod repozitáře, spuštění procesu. Často nevratné. Konektory předání s touto hodnotou: 4."
+path = "konektory/predani/co-dela/zmena-stavu/"
+title = "Co dělá: změna stavu · Konektory předání"
+
+[[extra.groups.items]]
+description = "Zpřístupní obsah komukoli. Zveřejnění nejde vzít zpět. Konektory předání s touto hodnotou: 8."
+path = "konektory/predani/co-dela/zverejneni/"
+title = "Co dělá: zveřejnění · Konektory předání"
+
+[[extra.groups.items]]
+description = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy se neuvádí výš. Přehled pro konektory předání."
+path = "konektory/predani/stav/"
+title = "Stav · Konektory předání"
+
+[[extra.groups.items]]
+description = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí. Konektory předání s touto hodnotou: 24."
+path = "konektory/predani/stav/navrzeno/"
+title = "Stav: navrženo · Konektory předání"
+
+[[extra.groups.items]]
+description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory předání s touto hodnotou: 12."
+path = "konektory/predani/stav/popsano/"
+title = "Stav: popsáno · Konektory předání"
+
+[[extra.groups.items]]
+description = "Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory předání s touto hodnotou: 3."
+path = "konektory/predani/stav/simulovano/"
+title = "Stav: simulováno · Konektory předání"
+
+[[extra.groups.items]]
+description = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší citlivost, tím přísnější podmínky. Přehled pro konektory předání."
+path = "konektory/predani/citlivost/"
+title = "Citlivost · Konektory předání"
+
+[[extra.groups.items]]
+description = "Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který chráníš. Konektory předání s touto hodnotou: 5."
+path = "konektory/predani/citlivost/stredni-citlivost/"
+title = "Citlivost: střední citlivost · Konektory předání"
+
+[[extra.groups.items]]
+description = "Únik by ublížil tobě nebo lidem kolem tebe. Proto šifrování, co nejmenší okruh a přísné podmínky. Konektory předání s touto hodnotou: 21."
+path = "konektory/predani/citlivost/vysoka-citlivost/"
+title = "Citlivost: vysoká citlivost · Konektory předání"
+
+[[extra.groups.items]]
+description = "Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto nejpřísnější podmínky a nejužší okruh. Konektory předání s touto hodnotou: 13."
+path = "konektory/predani/citlivost/kriticka-citlivost/"
+title = "Citlivost: kritická citlivost · Konektory předání"
+
+[[extra.groups.items]]
+description = "Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezený okruh lidí, nebo kdokoli. Přehled pro konektory předání."
+path = "konektory/predani/kdo-uvidi/"
+title = "Kdo uvidí · Konektory předání"
+
+[[extra.groups.items]]
+description = "Výsledek uvidí jen lidé, které jsi jmenovitě určil. Šifrování pro ně je zatím návrh. Konektory předání s touto hodnotou: 16."
+path = "konektory/predani/kdo-uvidi/jen-prijemci/"
+title = "Kdo uvidí: jen příjemci · Konektory předání"
+
+[[extra.groups.items]]
+description = "Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy veřejnost. Konektory předání s touto hodnotou: 14."
+path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
+title = "Kdo uvidí: omezený okruh · Konektory předání"
+
+[[extra.groups.items]]
+description = "Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká tajemství. Konektory předání s touto hodnotou: 9."
+path = "konektory/predani/kdo-uvidi/verejne/"
+title = "Kdo uvidí: veřejné · Konektory předání"
+
+[[extra.groups.items]]
+description = "Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje silnější důkazy a delší ochrannou lhůtu. Přehled pro konektory předání."
+path = "konektory/predani/vratnost/"
+title = "Vratnost · Konektory předání"
+
+[[extra.groups.items]]
+description = "Jakmile se stane, nejde vzít zpět: zpráva odešla, obsah je venku. Proto přísné podmínky a ochranná lhůta. Konektory předání s touto hodnotou: 30."
+path = "konektory/predani/vratnost/nevratne/"
+title = "Vratnost: nevratné · Konektory předání"
+
+[[extra.groups.items]]
+description = "Simulováno. Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.items]]
 description = "Simulováno. Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
 path = "konektory/detekce/potvrzeni-sms/"
 title = "Potvrzení přes SMS: odpověz kódem z výzvy"
 
 [[extra.groups.items]]
-description = "Popsáno. Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
-path = "konektory/predani/sifrovany-archiv/"
-title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+description = "Simulováno. Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
 
 [[extra.groups.items]]
-description = "Navrženo. Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
-path = "konektory/predani/zverejneni-dokumentu/"
-title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+description = "Popsáno. Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.groups.items]]
+description = "Navrženo. Plná moc, rozhodnutí soudu nebo opatrovnictví mohou podmínky plánu zpřísnit nebo být u některých účinků vyžadovány. Samy nikdy nic nepovolí."
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
+[[extra.groups.items]]
+description = "Navrženo. Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
+path = "konektory/predani/zverejneni-repozitare/"
+title = "Zveřejnění soukromého repozitáře, když se neozveš"
+
+[[extra.groups.items]]
+description = "Navrženo. Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.groups.items]]
+description = "Navrženo. Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+
+[[extra.groups.items]]
+description = "Simulováno. Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.groups.items]]
+description = "Popsáno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.groups.items]]
+description = "Navrženo. Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.groups.items]]
+description = "Popsáno. Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.groups.items]]
+description = "Simulováno. Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.groups.items]]
+description = "Simulováno. Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
+path = "konektory/predani/predani-fotek-a-videi/"
+title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
+
+[[extra.groups.items]]
+description = "Popsáno. Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
+path = "konektory/predani/osobni-nahravka/"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+
+[[extra.groups.items]]
+description = "Navrženo. Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh."
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.groups.items]]
+description = "Navrženo. Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.groups.items]]
+description = "Popsáno. Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.groups.items]]
+description = "Popsáno. Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
+[[extra.groups.items]]
+description = "Popsáno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.groups.items]]
+description = "Popsáno. Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.groups.items]]
+description = "Navrženo. Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.groups.items]]
+description = "Navrženo. Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.groups.items]]
+description = "Navrženo. Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
 
 [[extra.groups.items]]
 description = "Navrženo. Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto je přísné."
 path = "konektory/predani/predani-kryptografickych-klicu/"
 title = "Předání PGP a kryptografických klíčů nástupci"
+
+[[extra.groups.items]]
+description = "Navrženo. Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití služba vydá nové a staré přestanou platit."
+path = "konektory/predani/kody-pro-obnovu/"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+
+[[extra.groups.items]]
+description = "Popsáno. Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno předání, pak změna všech tajemství."
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
 
 [[extra.groups]]
 at = "lide/"
@@ -414,15 +709,6 @@ description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastav�
 path = "udalosti/odvolani-prijato/"
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 
-[[extra.groups]]
-at = "otazky/"
-title = "Otázky"
-
-[[extra.groups.items]]
-description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
-path = "slovnik/"
-title = "Slovník pojmů"
-
 [[extra.others]]
 description = "Co se počítá jako odpověď, že jsi v pořádku, a proč přihlášení nebo otevřený odkaz nestačí."
 path = "temata/potvrzeni/"
@@ -462,6 +748,46 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.read_in]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.read_in]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.read_in]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.read_in]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.read_in]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 
 [[extra.tags]]
 id = "stopping"

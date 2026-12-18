@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-family-
 id = "friend-attestation"
 kind = "rule"
 lang = "cs"
-og_alt = "Přítel potvrzuje pod vlastní identitou – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům…"
-og_image = "social/cs/rule-friend-attestation.png"
+og_alt = "Přítel potvrzuje pod vlastní identitou – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům…"
+og_image = "social/cs/rule-friend-attestation.jpg"
 path = "pravidla/atestace-pritele/"
 proposed = false
 readers = ["away-for-a-while", "family-friends"]
@@ -544,6 +544,18 @@ title = "Svědectví přítele: zastihl tě, nebo nezastihl?"
 [[extra.questions]]
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.read_in]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

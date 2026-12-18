@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: Publication · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Websites, posts, documents and archives for anyone. A publication cannot be taken back…"
-og_image = "social/en/facet-release-group-publication.png"
+og_alt = "Group: Publication · Release connectors – A Grand Finale card picturing the made-up people the page is for: Websites, posts, documents and archives for anyone. A publication cannot be taken back, so…"
+og_image = "social/en/facet-release-group-publication.jpg"
 path = "en/connectors/release/group/publication/"
 readers = ["everyone"]
 title_tag = "Group: Publication · Release connectors · Grand Finale"
@@ -328,6 +328,16 @@ value = "continuity"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.tags]]
 id = "own-rules"

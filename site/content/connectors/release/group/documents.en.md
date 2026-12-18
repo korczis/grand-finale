@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: Documents and media · Release connectors – A Grand Finale card illustrating the made-up people the page is for: What hands files, archives, photos or recordings to named people, or opens…"
-og_image = "social/en/facet-release-group-documents.png"
+og_alt = "Group: Documents and media · Release connectors – A Grand Finale card picturing the made-up people the page is for: What hands files, archives, photos or recordings to named people, or opens access…"
+og_image = "social/en/facet-release-group-documents.jpg"
 path = "en/connectors/release/group/documents/"
 readers = ["everyone"]
 title_tag = "Group: Documents and media · Release connectors · Grand Finale"
@@ -219,7 +219,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.items]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -332,6 +332,16 @@ value = "continuity"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.tags]]
 id = "own-rules"

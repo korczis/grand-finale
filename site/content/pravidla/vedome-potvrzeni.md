@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-timely-con
 id = "deliberate-confirmation"
 kind = "rule"
 lang = "cs"
-og_alt = "Vědomé potvrzení uzavře cyklus – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód…"
-og_image = "social/cs/rule-deliberate-confirmation.png"
+og_alt = "Vědomé potvrzení uzavře cyklus – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo…"
+og_image = "social/cs/rule-deliberate-confirmation.jpg"
 path = "pravidla/vedome-potvrzeni/"
 proposed = false
 readers = ["motorcycle-riders", "living-alone", "family-business", "researchers", "human-rights-defenders"]
@@ -510,6 +510,30 @@ title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
 [[extra.questions]]
 path = "otazky/#late"
 title = "Co když odpovím pozdě?"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.read_in]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

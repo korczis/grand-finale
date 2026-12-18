@@ -20,8 +20,8 @@ kind_singular = "Akce"
 lang = "cs"
 lead = "Nejběžnější akce celého plánu: dostaneš výzvu, odpovíš na ni a cyklus se v klidu uzavře."
 motives = ["Chceš, aby plán věděl, že je všechno v pořádku, a nikoho zbytečně nezneklidňoval.", "Pravidelná odpověď je nejlevnější pojistka: pár vteřin práce a celý cyklus je uzavřený."]
-og_alt = "Potvrdit výzvu: vědomě říct, že jsi v pořádku – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto…"
-og_image = "social/cs/actions-confirm-check-in.png"
+og_alt = "Potvrdit výzvu: vědomě říct, že jsi v pořádku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto…"
+og_image = "social/cs/actions-confirm-check-in.jpg"
 path = "akce/potvrdit-vyzvu/"
 position = [1, 10]
 readers = ["everyone"]
@@ -230,7 +230,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
-og_alt = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní připravený obsah do úložiště, kde adresa…"
-og_image = "social/cs/connector-content-addressed-storage.png"
+og_alt = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní připravený obsah do úložiště, kde adresa vzniká…"
+og_image = "social/cs/connector-content-addressed-storage.jpg"
 path = "konektory/predani/obsahove-adresovane-uloziste/"
 readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
+
+[extra.article]
+characters = 4426
+checklist = ["Napiš jméno toho, kdo by chtěl obsah vypnout. Když žádné nenajdeš, tuhle síť nepotřebuješ.", "Nenahrávej předem nic opravdového, ani v zašifrované podobě.", "Zapiš si, kdo bude kopii držet dlouhodobě a kdo to zaplatí.", "Zkoušej síť jen s obrázkem, který by klidně mohl viset na nástěnce.", "Představ si člověka z textu, jak tě jednou prosí o smazání, a zkus mu odpovědět."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.article.links]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.article.links]]
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.article.links]]
+path = "simulace/nedosazena-shoda-uzlu/"
+title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.article.links]]
+path = "funkce/sifrovany-balik/"
+title = "Předání šifrovaného balíku"
+
+[[extra.article.links]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.article.questions]]
+a = "Může. Počítač, který obsah hledá, se na něj ptá ostatních, a ti si to mohou zapsat. Pro čtenáře v kraji, kde se nepohodlné weby vypínají, je to skutečné riziko. Nabídni jim proto i jinou cestu, třeba přes redakci v zahraničí."
+q = "Může někdo vidět, kdo si zprávu stahuje?"
+
+[[extra.article.questions]]
+a = "Není to zámek. V otevřené síti lze sledovat, jaký obsah se v ní nabízí, takže adresu může najít i někdo, komu jsi ji nedal. Mlčení o ní vydání jen zdrží. Co nemá být veřejné, tam nepatří vůbec."
+q = "Stačí adresu po nahrání nikomu neříct?"
+
+[[extra.article.sections]]
+body = """
+Obyčejný odkaz říká, kde věc leží. Adresa v síti, jako je IPFS, říká, co je zač. Lea pošle kolegyni řetězec znaků a je jedno, od koho soubor přijde. Buď obsah k adrese sedí a je to její zpráva, nebo nesedí a program, který to kontroluje, ho odmítne. Kdo ale soubor otevře v prohlížeči přes cizí bránu, musí věřit té bráně. Vypnutý web redakce na tom nic nemění, dokud kopii drží aspoň někdo.
+
+V běžném týdnu to má i rub. Řekněme, že Lea najde v hotové zprávě překlep v názvu vesnice. Na webu by ho opravila za chvíli. Tady opravou vznikne jiný obsah, a tedy jiná adresa. Stará verze zůstane všude, kam se dostala. Se zkomoleným názvem se dá žít. S omylem ponechaným jménem svědka už hůř, hlavně tomu svědkovi.
+
+Měřítko je z toho prosté. Patří sem text, který bys nechal vytesat do kamene před domem každého, o kom mluví. Zpráva o porušování práv jím málokdy projde celá. Souhrn často ano, výpovědi ne. Co z citlivého materiálu může ven na obyčejné místo, rozebírá [veřejný archiv důkazů](/grand-finale/konektory/predani/verejny-archiv-dukazu/)."""
+id = "article-day"
+title = "Překlep, který zůstane navždy"
+
+[[extra.article.sections]]
+body = """
+Soubory mizí ze dvou důvodů. Buď se o ně nikdo nestará, nebo je někdo chce pryč. Na to první je tahle síť zbytečně tvrdá. Stačí dvě udržované kopie u dvou různých lidí, nebo [úložiště s odkazy, které vyprší](/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/). Tam přístup skončí, když má.
+
+Teprve když umíš jmenovat toho, kdo by nechal web vypnout, začne mít adresa podle obsahu smysl. Dostaneš nezávislost na jednom hostingu. Zaplatíš možností cokoli stáhnout, a nejen svou. I lidé ve tvém textu přijdou o to, aby požádali o výmaz někoho, kdo ho opravdu umí udělat. Zeptal ses jich?
+
+Chceš-li obsah ochránit, a ne rozšířit, hledáš pravý opak: [šifrovaný archiv pro jmenované příjemce](/grand-finale/konektory/predani/sifrovany-archiv/). A kdo váhá, ať zůstane u soukromé cesty. Od ní se dá kdykoli přejít k veřejné, obráceně nikdy."""
+id = "article-choose"
+title = "Bojíš se zapomnění, nebo vypínače?"
+
+[[extra.article.sections]]
+body = """
+Nejchytřejší nápad bývá tady ten nejhorší. Lea ví, že otevřenou zprávu předem nahrát nesmí. Co ale nahrát ji zašifrovanou a klíč vydat až později? Síť by byla připravená a nikdo by nic nepřečetl.
+
+Jenže i zašifrovaný soubor je venku. Kdokoli si ho může uložit a čekat. Jednou unikne klíč, najde se chyba v programu nebo se ukáže, že heslo bylo slabé. Ten den se zpráva otevře bez [plánu](/grand-finale/slovnik/#plan), bez [přátel](/grand-finale/slovnik/#friend) a bez [možnosti všechno zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/). Nejjistější ochrana nevydaného souboru je stále ta, že ho cizí člověk vůbec nemá.
+
+Opačné překvapení čeká ty, kdo spoléhají na věčnost. Nahrát neznamená uchovat. Někdo musí kopii držet, v řeči IPFS „připnout“. Když ji drží jediná placená služba a karta vyprší, může se stát, že soubor už nikdo nenabídne, ačkoli adresa platí dál. V nejhorším případě zůstane jen těm, proti kterým byl napsaný. Poznáš to, jen když si ho občas stáhneš odjinud, než kde ho sám držíš."""
+id = "article-trouble"
+title = "Zašifrované, takže to přece nevadí"
+
+[[extra.article.sections]]
+body = """
+Do žádné takové sítě plán dnes nic nenahraje a v simulaci ten krok chybí. Předvede ti však [zastavení, když se servery neshodnou](/grand-finale/simulace/nedosazena-shoda-uzlu/). Všimni si, že stroj, který zůstal sám, rozhodnout nesmí. Právě [souhlas několika nezávislých serverů](/grand-finale/pravidla/shoda-uzlu/) bys před nevratným krokem chtěl. Jen pozor: kdyby provozovatel držel čitelný obsah i právo nahrávat, celou tuhle pojistku obejde sám. Bránit tomu má až [předání šifrovaného balíku](/grand-finale/funkce/sifrovany-balik/), a to je zatím návrh.
+
+Se sítí se seznamuj na něčem, na čem nezáleží. Vezmi obrázek bez lidí a bez údajů o poloze, nahraj ho, vypni svůj počítač a popros kamaráda, ať ho stáhne. Uvidíš, jestli kopii držel ještě někdo. Pak v obrázku něco drobného změň a nahraj ho znovu. Máš dvě adresy a ani jednu nevezmeš zpět.
+
+Skutečnou zprávu zatím nech mimo síť. Spočítej její otisk, předej ho právníkovi a ať si k němu zapíše datum. Později tím můžeš podpořit, že text v té podobě už existoval, a nikomu jsi ho neukázal. Co plán zvládne a nezvládne v krajích, kde je síť nejistá, popisuje stránka o [místech, kde vypadává spojení](/grand-finale/pro-koho/konfliktni-oblasti/)."""
+id = "article-today"
+title = "Pohlednice místo důkazů"
 
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
@@ -188,6 +275,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
 [[extra.related]]
 description = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
 family = "release"
@@ -249,14 +340,14 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#zverejnit-pripraveny-obsah"

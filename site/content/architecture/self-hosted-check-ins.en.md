@@ -13,8 +13,8 @@ graph_src = "gen/graph/arch-self-hosted-workflows.en.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "en"
-og_alt = "Self-hosted check-in and escalation workflows – A Grand Finale card illustrating the made-up people the page is for: How to run a plan locally today: the CLI, a state directory, a restart that…"
-og_image = "social/en/architecture-self-hosted-workflows.png"
+og_alt = "Self-hosted check-in and escalation workflows – A Grand Finale card picturing the made-up people the page is for: How to run a plan locally today: the CLI, a state directory, a restart that replays…"
+og_image = "social/en/architecture-self-hosted-workflows.jpg"
 path = "en/architecture/self-hosted-check-ins/"
 question = "How do I run it myself?"
 readers = ["self-hosters", "maintainers-founders"]
@@ -36,7 +36,7 @@ status = "implemented"
 title = "Trusted contacts"
 
 [[extra.arch_features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -116,6 +116,14 @@ path = "en/"
 [[extra.crumbs]]
 label = "Mechanisms and principles"
 path = "en/architecture/"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
 
 [[extra.sources]]
 path = "crates/gf-cli/src/main.rs"

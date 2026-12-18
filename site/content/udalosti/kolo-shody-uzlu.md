@@ -20,8 +20,8 @@ kind_singular = "Událost"
 lang = "cs"
 lead = "Shoda přátel říká, že tě nikdo nezastihl. Shoda koordinátorů říká, že všichni čtou stejný deník. Jsou to dvě oddělené pojistky."
 motives = ["Jeden koordinátor může mít zpožděný nebo poškozený deník; shoda několika nezávislých koordinátorů takovou chybu zachytí.", "Každý koordinátor může říct „počkejme“ a dokud není shoda hotová, postup v daném kole tím zastaví."]
-og_alt = "Kolo shody koordinátorů: všichni musí vidět totéž – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným…"
-og_image = "social/cs/activity-coordination-round.png"
+og_alt = "Kolo shody koordinátorů: všichni musí vidět totéž – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Než se účinek vůbec přiblíží, nezávislí koordinátoři musí v kole s pevným…"
+og_image = "social/cs/activity-coordination-round.jpg"
 path = "udalosti/kolo-shody-uzlu/"
 position = [9, 12]
 readers = ["everyone"]
@@ -209,6 +209,18 @@ description = "Po okně přátel plán spočítá, kolik různých přátel s r�
 id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
+
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.read_in]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
 
 [[extra.related]]
 key = "people"

@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-trusted-person-reaches.en.json", "gen/graph/run-ride-wi
 id = "unknown-is-not-silence"
 kind = "rule"
 lang = "en"
-og_alt = "Unknown is not silence – A Grand Finale card illustrating the made-up people the page is for: An elapsed window is verified silence only if the channels were verifiably healthy for the whole window…"
-og_image = "social/en/rule-unknown-is-not-silence.png"
+og_alt = "Unknown is not silence – A Grand Finale card picturing the made-up people the page is for: An elapsed window is verified silence only if the channels were verifiably healthy for the whole window…"
+og_image = "social/en/rule-unknown-is-not-silence.jpg"
 path = "en/rules/unknown-is-not-silence/"
 proposed = false
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "conflict-zones", "living-alone", "walking-home"]
@@ -534,7 +534,7 @@ sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -600,6 +600,34 @@ title = "Does Grand Finale decide that someone died?"
 [[extra.questions]]
 path = "en/faq/#outage"
 title = "What if the SMS gateway or e-mail goes down?"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/matrix-check-in/"
+title = "Check in over Matrix in an encrypted room"
+
+[[extra.read_in]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-procedure-activation/"
+title = "Starting a recovery procedure when the administrator is gone"
+
+[[extra.read_in]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.read_in]]
+path = "en/connectors/release/social-media-post/"
+title = "A prepared social media post, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

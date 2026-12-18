@@ -15,8 +15,8 @@ facet_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Stav: popsáno · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne…"
-og_image = "social/cs/facet-detection-status-documented.png"
+og_alt = "Stav: popsáno · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne…"
+og_image = "social/cs/facet-detection-status-documented.jpg"
 path = "konektory/detekce/stav/popsano/"
 readers = ["everyone"]
 title_tag = "Stav: popsáno · Konektory detekce · Grand Finale"
@@ -220,16 +220,6 @@ path = "konektory/detekce/stav/simulovano/"
 value = "simulated"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
@@ -238,6 +228,16 @@ title = "Důkazy a podpisy"
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [[extra.use_cases]]
 description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."

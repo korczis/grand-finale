@@ -1,0 +1,160 @@
+# Forged and replayed replies: the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Určete, kdo občas otevře záznam plánu. Odmítnuté pokusy nikomu samy nezavolají.",
+  "Zabezpeč e-mail dvoufázovým přihlášením, dokud v něm čteš kódy k plánu.",
+  "Rozhodni se, jestli chceš odpovídat kódem, nebo jen podpisem, a co uděláš, když klíč ztratíš.",
+  "Zkus si výměnu klíče a nový podpis plánu nanečisto dřív, než půjde do tuhého.",
+  "Projdi v simulaci všech šest pokusů a u každého si řekni, co útočníkovi chybělo.",
+]
+en.checklist = [
+  "Settle who opens the plan's record now and then. Refused attempts do not ring anybody by themselves.",
+  "Protect your e-mail with two-step login for as long as you read the plan's codes there.",
+  "Decide whether you want to answer with a code or only with a signature, and what you will do if you lose the key.",
+  "Practise changing your key and signing the plan again before you need to do it in earnest.",
+  "Go through all six attempts in the simulation and say for each what the forger was missing.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Pravý podpis, který už nic neotevře"
+en.title = "A genuine signature that no longer opens anything"
+cs.body = """
+První z šesti pokusů je nejlepší. Den po začátku druhého cyklu někdo pošle Petřinu vlastní odpověď, tu, kterou sama podepsala v cyklu předchozím. Není na ní nic padělaného. Klíč je její, podpis sedí, slova jsou její. Kdyby šlo o heslo, útočník by byl uvnitř.
+
+Plán ale nehlídá, jestli Petra někdy odpověděla. Chce vědět, jestli odpověděla teď. Stará odpověď patří k jiné otázce, a navíc už v záznamu leží, takže ji plán jen označí za druhé doručení téže věci. Tady se běh rozhoduje. Kdyby tenhle jediný pokus vyšel, žádný další by nebyl potřeba.
+
+Vyplatí se to vědět i kvůli něčemu docela obyčejnému. Staré odpovědi nemusíš schovávat ani mazat. Kdo si je přečte v repozitáři nebo v archivu pošty, zjistí nanejvýš, kdy ses ozval. Na další cyklus je nepoužije. Co se stane se záznamem, který plán nezapočítá, popisuje stránka o [odmítnutém důkazu](guide:evidence-rejected).
+"""
+en.body = """
+The first of the six attempts is the best one. A day after the second cycle begins, someone sends Petra's own answer, the one she signed herself in the cycle before. Nothing about it is forged. The key is hers, the signature fits, the words are hers. If this were a password, the attacker would be in.
+
+But the plan does not check whether Petra has ever answered. It wants to know whether she has answered now. The old answer belongs to another question, and besides, it is already in the record, so the plan just marks it as the same thing delivered twice. This is where the run is decided. Had this one attempt worked, no other would have been needed.
+
+It is worth knowing for a quite ordinary reason too. You need neither hide nor delete old answers. Whoever reads them in a repository or a mail archive learns at most when you answered. They cannot use them for the next cycle. What happens to an entry the plan does not count is described on the page about [rejected evidence](guide:evidence-rejected).
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co prozrazuje důvod odmítnutí"
+en.title = "What the reason for a refusal gives away"
+cs.body = """
+Pět dalších pokusů plán odmítl a důvody se dají číst skoro jako stopy:
+
+- **Podpis nesedí.** Pisatel ví, jak má odpověď vypadat, ale nemá Petřin klíč.
+- **Špatný kód.** Esemesku s kódem nejspíš nečetl a hádá.
+- **Jiná výzva nebo jiný cyklus.** Má v ruce něco, co patří jinam.
+
+Jenže stejné důvody vyrobí i Petra sama. Překlepne se v kódu, odpoví na starou zprávu nebo použije výzvu z doby, než plán upravila. U cizího klíče i u jiné verze plánu stojí v záznamu totéž: podpis nesedí. [Ověření důkazů](feature:evidence-verification) říká, proč se něco nepočítá, ne kdo to poslal a s jakým úmyslem.
+
+Proto plán z podvrhů nic nevyvozuje. Na konci okna sečetl platné odpovědi, vyšla nula, a cesty k Petře přitom fungovaly. Je to totéž ticho, jako kdyby nepřišlo vůbec nic. Zeptal se tedy přátel, a když za 3 dny nikdo nepodepsal, zastavil se.
+
+Pět odmítnutých pokusů by mohlo být důvodem zastavit rovnou. [Vlastní pravidlo](feature:rhai-policies) jejich počet vidí a umí to tak zařídit. Rozmysli si to ale. Dáš tím vypínač každému, kdo ti dokáže poslat pár nesmyslů. Vzorový plán se proto podvrhy nenechá ani uklidnit, ani zastavit.
+"""
+en.body = """
+The plan refused the five other attempts, and the reasons can be read almost like tracks:
+
+- **The signature does not fit.** The writer knows what an answer should look like but lacks Petra's key.
+- **A wrong code.** They have probably not read the text message with the code, and are guessing.
+- **Another check-in or another cycle.** They hold something that belongs elsewhere.
+
+Yet Petra herself can produce the same reasons. She mistypes the code, answers an old message, or uses a check-in from before she changed the plan. For a stranger's key and for another version of the plan the record says the same thing: the signature does not fit. [Evidence verification](feature:evidence-verification) tells you why something does not count, not who sent it or what they meant by it.
+
+That is why the plan concludes nothing from forgeries. At the end of the window it added up the valid answers and got zero, while the ways to Petra had worked. It is the same silence as if nothing at all had come. So it asked the friends, and when nobody had signed in 3 days, it stopped.
+
+Five refused attempts might seem reason enough to stop right away. A [rule of your own](feature:rhai-policies) sees their number and can arrange that. But think it over. You would be giving an off switch to anyone able to send you a bit of nonsense. So the sample plan lets forgeries neither calm it nor stop it.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Přátelé o podvrzích nevěděli"
+en.title = "The friends did not know about the forgeries"
+cs.body = """
+Ana, Ben a Cyril dostali stejnou žádost jako po každém jiném zmeškaném okně: Petra neodpověděla, zkuste ji zastihnout. Že se za ni šestkrát někdo vydával, v ní nestálo. Přitom právě jim by se to hodilo nejvíc. Kdo neuspěl u plánu, může zkusit zavolat Aně a tvrdit, že je Petra a že je všechno v pořádku. Jak se na to s lidmi připravit, rozebírá stránka pro [obránce lidských práv](audience:human-rights-defenders), která tentýž běh vypráví z druhé strany.
+
+Petra by o pokusech věděla, jen kdyby si otevřela záznam. Plán ji nevaroval. Proč sama neodpověděla, se z běhu nedozvíš a plán to netvrdí.
+
+A útočník? Z celého pokusu nemá nic. Nedokázal ani jednu věc, kterou by u běžného účtu dokázal snadno: zamknout ho. Plán po pěti špatných pokusech nic neblokuje. Petřina správná odpověď by do konce okna platila stejně dobře jako první den.
+
+Vyhráno přesto nemá nikdo. Útočník chtěl klid a nedostal ho. Petra chtěla plán, který běží dál, a má plán, který stojí. K pauze ale nevedly podvrhy, nýbrž tři prázdná místa po přátelích. Kdo by soudil jen podle konce, přičetl by útočníkovi úspěch, který není jeho.
+"""
+en.body = """
+Ana, Ben and Cyril got the same request as after any other missed window: Petra has not answered, try to get hold of her. That someone had posed as her six times was not in it. Yet they are the people who could use that most. Whoever fails with the plan may try ringing Ana, claiming to be Petra and saying that all is well. How to prepare people for that is covered on the page for [human rights defenders](audience:human-rights-defenders), which tells the same run from the other side.
+
+Petra would have known of the attempts only if she had opened the record. The plan gave her no warning. Why she did not answer herself, the run does not say and the plan does not claim.
+
+And the attacker? They have nothing to show for it. They failed even at something that would be easy with an ordinary account: locking it. The plan blocks nothing after five bad attempts. Petra's correct answer would have counted until the end of the window just as well as on the first day.
+
+Still, nobody has won here. The attacker wanted quiet and did not get it. Petra wanted a plan that runs on, and has one that stands still. But it was not the forgeries that led to the pause, it was three empty spaces left by the friends. Anyone judging by the ending alone would credit the attacker with a success that is not theirs.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby ten kód byl správně"
+en.title = "If the code had been right"
+cs.body = """
+Jediná změna, která by všechno obrátila, je nepříjemně malá. Stačilo, aby ten, kdo hádal, kód nehádal, ale přečetl si ho v Petřině telefonu. Plán by cyklus zavřel jako potvrzený, přátel by se nezeptal a v záznamu by po tom nezůstalo nic podezřelého. Vypadalo by to přesně jako [běžné potvrzení](use_case:regular-check-in), kde Klára odpoví kódem ze zprávy. V tom je hranice celé téhle ochrany: pozná špatný klíč a špatný kód, nepozná špatného člověka se správným kódem.
+
+A netýká se to jen okna. Správný kód k téže výzvě zastaví plán i později, když už se ptá přátel nebo když běží ochranná lhůta. Kdo Petře čte zprávy, mohl by tak držet plán v klidu cyklus za cyklem. Ona by na to přišla jedině tak, že by v záznamu našla odpovědi, které neposílala. I proto má smysl číst nejen odmítnuté řádky, ale i ty přijaté.
+
+Dobrá změna je stejně malá. Jeden pravý podpis od Petry kdykoli během okna, a podvrhy kolem by nikoho nezajímaly.
+
+Třetí cesta vede přes přátele. Kdyby dva ze tří podepsali, že Petru nezastihli, plán by pokračoval k serverům a do ochranné lhůty. Šest podvrhů by ho nezdrželo ani o chvíli. Jak vypadá tahle část a jak se dá ještě zastavit, ukazuje její druhý příběh o [důvěrném balíku](use_case:confidential-bundle).
+"""
+en.body = """
+The one change that would turn everything round is uncomfortably small. The person guessing the code would only have had to read it on Petra's phone instead. The plan would have closed the cycle as confirmed, would not have asked the friends, and nothing suspicious would have been left in the record. It would have looked exactly like a [regular check-in](use_case:regular-check-in), where Klára answers with the code from a message. That is the limit of all this protection: it spots a wrong key and a wrong code, it does not spot the wrong person with the right code.
+
+Nor is this only about the window. The right code for the same check-in stops the plan later too, when it is already asking the friends or while the hold is running. Someone who reads Petra's messages could keep the plan quiet in this way, cycle after cycle. She would find out only by coming across answers in the record that she never sent. That is one more reason to read not just the refused lines but the accepted ones as well.
+
+The good change is just as small. One genuine signature from Petra at any time during the window, and nobody would have cared about the forgeries around it.
+
+The third way leads through the friends. Had two of the three signed that they could not get hold of Petra, the nodes would have been asked next, and then the hold would have begun. Six forgeries would not have held it up for a moment. What that part looks like, and how it can still be stopped, is shown by her other story, about a [confidential bundle](use_case:confidential-bundle).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Kód, nebo podpis: kterému zámku věříš"
+en.title = "Code or signature: which lock do you trust"
+cs.body = """
+Obojí platí jako [vědomá odpověď](rule:deliberate-confirmation), ale každé stojí na něčem jiném. Kód stojí na tom, že ti nikdo nečte zprávy. Podpis stojí na tom, že ti nikdo nevzal klíč. Jestli se bojíš spíš toho prvního, například protože do pošty vidí kolega nebo bývalý partner, dej přednost [podepsanému commitu](connector:git-signed-commit) a cesty s kódem z plánu vyřaď. Dokud v něm zůstanou, správný kód platí dál. Zaplatíš za to pohodlím. Ve vzorovém plánu ti navíc zbude jediná cesta, a protože chce ověřené dvě, musíš mu snížit i tenhle požadavek. Když si necháš jen cesty s podpisem a klíč ztratíš, neozveš se ani pozdě a plán už sám nezastavíš.
+
+Ať zvolíš cokoli, [vazba odpovědi na jednu výzvu](rule:evidence-binding) platí pro obojí a nedá se vypnout.
+
+Když máš podezření, neupravuj plán po kouskách. [Zaregistruj nový klíč](guide:register-key) a podepiš novou verzi. Odpovědi ke staré verzi tím přestanou sedět všechny naráz, i ty tvoje, takže potom neodpovídej na starou zprávu.
+
+Tahle verze jen simuluje a žádnému skutečnému útočníkovi zatím nečelila. O to klidněji si můžeš [projít všechny podvrhy](simulation:forged-replies) a zkusit najít sedmý, na který tu nikdo nemyslel. Co plán proti komu zmůže a co ne, shrnuje [model hrozeb](architecture:threat-model).
+"""
+en.body = """
+Both count as a [deliberate answer](rule:deliberate-confirmation), but each rests on something else. A code rests on nobody reading your messages. A signature rests on nobody having taken your key. If you fear the first more, say because a colleague or a former partner can see into your mail, prefer a [signed commit](connector:git-signed-commit) and take the ways with a code out of the plan. As long as they stay in, the right code still counts. You pay in comfort, and the sample plan's demand for two verified ways must drop too. If you keep only the ways that need a signature and then lose the key, you cannot answer even late, and you can no longer stop the plan yourself.
+
+Whichever you choose, [tying an answer to one check-in](rule:evidence-binding) applies to both and cannot be switched off.
+
+If you suspect something, do not tinker with the plan bit by bit. [Register a new key](guide:register-key) and sign a new version. Answers to the old version then stop fitting all at once, your own included, so do not reply to an old message afterwards.
+
+This version only simulates and has not faced any real attacker yet. All the more calmly you can [go through every forgery](simulation:forged-replies) and try to find a seventh that nobody here thought of. What the plan can do against whom, and what it cannot, is summed up in the [threat model](architecture:threat-model).
+"""
+
+[[question]]
+cs.q = "Může podvržená odpověď spustit předání dřív?"
+en.q = "Can a forged answer bring a handover forward?"
+cs.a = "Ne. Odpověď umí cyklus jen uklidnit, nikdy popohnat. K předání je potřeba ověřené ticho, podpisy přátel jejich vlastními klíči, shoda serverů a uplynulá lhůta. O co se může pokoušet ten, komu jde právě o tohle, popisuje stránka o [protivníkovi](guide:adversary)."
+en.a = "No. An answer can only calm a cycle, never hurry it. A handover needs verified silence, friends' signatures with their own keys, the agreement of the nodes and a hold that has run out. What someone after exactly that might try is described on the page about the [adversary](guide:adversary)."
+
+[[question]]
+cs.q = "Jak poznám, že výzva je opravdu od mého plánu?"
+en.q = "How do I know that a check-in really comes from my plan?"
+cs.a = "Ne podle vzhledu a ne podle toho, že chce kód. O kód si řekne i podvodník. Ani správný den není důkaz. Když váháš, neklikej na nic v té zprávě a ověř si v záznamu plánu, jestli opravdu běží cyklus. Kód z banky nebo jiné služby, heslo ani peníze neposílej nikdy."
+en.a = "Not by how it looks, and not by the fact that it wants a code. A fraudster asks for a code too. Nor is the right day any proof. If in doubt, click nothing in the message and check in the plan's record whether a cycle is really running. Never send a code from your bank or another service, a password or money."
+
+[[question]]
+cs.q = "Co když se moje pravá odpověď doručí dvakrát?"
+en.q = "What if my genuine answer is delivered twice?"
+cs.a = "Nic se nestane. První platí, druhá se zapíše jako opakování. Je to stejná poznámka, jakou dostal první podvrh, a právě proto z ní samotné nepoznáš, jestli za ní stál útočník, nebo jen horlivý poštovní server."
+en.a = "Nothing happens. The first one counts, the second is noted as a repeat. It is the same note that the first forgery got, and for that very reason you cannot tell from it alone whether an attacker was behind it or just an eager mail server."
+
+[[question]]
+cs.q = "V záznamu je odmítnutý pokus. Co teď?"
+en.q = "There is a refused attempt in the record. What now?"
+cs.a = "Nejdřív se zeptej sám sebe, jestli nebyl tvůj: překlep v kódu a odpověď na starou zprávu jsou běžné. [Vysvětlené odmítnutí](guide:refusal-explained) ti řekne, co nesedělo. Dokud okno běží, odpověz znovu a správně. Když víš jistě, že jsi nic neposlal, a podpis nesedí opakovaně, vyměň klíč a prověř, kdo se dostane k tvé poště."
+en.a = "First ask yourself whether it was yours: a mistyped code and an answer to an old message are common. The [explanation of the refusal](guide:refusal-explained) tells you what did not fit. While the window is open, answer again, correctly. If you are certain that you sent nothing, and the signature keeps failing, change the key and check who can get into your mail."

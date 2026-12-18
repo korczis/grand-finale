@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: Keys and credentials · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Access that outlives you: passwords, keys, tokens and recovery codes. A secret…"
-og_image = "social/en/facet-release-group-secrets.png"
+og_alt = "Group: Keys and credentials · Release connectors – A Grand Finale card picturing the made-up people the page is for: Access that outlives you: passwords, keys, tokens and recovery codes. A secret is…"
+og_image = "social/en/facet-release-group-secrets.jpg"
 path = "en/connectors/release/group/secrets/"
 readers = ["everyone"]
 title_tag = "Group: Keys and credentials · Release connectors · Grand Finale"
@@ -350,6 +350,11 @@ title = "Your rules and their limits"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

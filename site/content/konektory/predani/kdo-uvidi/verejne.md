@@ -15,8 +15,8 @@ facet_text = "Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezen
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Kdo uvidí: veřejné · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká…"
-og_image = "social/cs/facet-release-visibility-public.png"
+og_alt = "Kdo uvidí: veřejné · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Výsledek uvidí kdokoli. Proto vyžaduje nejpřísnější ověření a nikdy se netýká tajemství…"
+og_image = "social/cs/facet-release-visibility-public.jpg"
 path = "konektory/predani/kdo-uvidi/verejne/"
 readers = ["everyone"]
 title_tag = "Kdo uvidí: veřejné · Konektory předání · Grand Finale"
@@ -352,9 +352,19 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

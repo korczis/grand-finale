@@ -14,8 +14,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "detection"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Skupina · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou…"
-og_image = "social/cs/facet-detection-group.png"
+og_alt = "Skupina · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou…"
+og_image = "social/cs/facet-detection-group.jpg"
 path = "konektory/detekce/skupina/"
 readers = ["everyone"]
 title_tag = "Skupina · Konektory detekce · Grand Finale"
@@ -74,9 +74,9 @@ label = "Technické pozorování"
 path = "konektory/detekce/skupina/technicke-pozorovani/"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "silence"
@@ -84,14 +84,14 @@ path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 
 [[extra.values]]
 count = 6

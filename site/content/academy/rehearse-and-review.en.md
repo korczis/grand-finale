@@ -13,8 +13,8 @@ id = "rehearse-then-review"
 kind = "academy-lesson"
 lang = "en"
 minutes = 6
-og_alt = "Rehearse your plan before you trust it – A Grand Finale card illustrating the made-up people the page is for: Test normal confirmation, forgery, outages, late replies and your own expectations…"
-og_image = "social/en/lesson-rehearse-then-review.png"
+og_alt = "Rehearse your plan before you trust it – A Grand Finale card picturing the made-up people the page is for: Test normal confirmation, forgery, outages, late replies and your own expectations…"
+og_image = "social/en/lesson-rehearse-then-review.jpg"
 path = "en/academy/rehearse-and-review/"
 prompt = "One scenario passed. Does that establish that production channels and encrypted delivery are secure?"
 readers = ["self-hosters", "family-friends"]
@@ -308,6 +308,34 @@ offset = "+12d1h"
 path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
 timeline = "gen/timeline-partition-recovery.svg"
 title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
+
+[[extra.read_in]]
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
 
 [[extra.rules]]
 description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."

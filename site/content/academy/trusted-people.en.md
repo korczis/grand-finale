@@ -13,8 +13,8 @@ id = "trusted-people"
 kind = "academy-lesson"
 lang = "en"
 minutes = 5
-og_alt = "What the people you trust can confirm – A Grand Finale card illustrating the made-up people the page is for: Understand the role of trusted people, the distinction between their attestations and node…"
-og_image = "social/en/lesson-trusted-people.png"
+og_alt = "What the people you trust can confirm – A Grand Finale card picturing the made-up people the page is for: Understand the role of trusted people, the distinction between their attestations and node…"
+og_image = "social/en/lesson-trusted-people.jpg"
 path = "en/academy/trusted-people/"
 prompt = "Two servers agree, but no friend has attested to contact. Does machine agreement count as human testimony?"
 readers = ["family-friends", "journalists"]
@@ -310,6 +310,30 @@ offset = "+10d"
 path = "en/simulate/activity-is-not-proof/?step=13#s13"
 timeline = "gen/timeline-automated-activity.svg"
 title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.read_in]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

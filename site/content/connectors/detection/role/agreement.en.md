@@ -15,8 +15,8 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "What it does: node agreement · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Several independent nodes must reach the same conclusion. Machines agreeing…"
-og_image = "social/en/facet-detection-role-agreement.png"
+og_alt = "What it does: node agreement · Detection connectors – A Grand Finale card picturing the made-up people the page is for: Several independent nodes must reach the same conclusion. Machines agreeing is…"
+og_image = "social/en/facet-detection-role-agreement.jpg"
 path = "en/connectors/detection/role/agreement/"
 readers = ["everyone"]
 title_tag = "What it does: node agreement · Detection connectors"
@@ -154,14 +154,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
 id = "server-agreement"
 path = "en/topics/server-agreement/"
 title = "Servers must agree"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.use_cases]]
 description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."

@@ -26,8 +26,8 @@ id = "rhai-policies"
 kind = "feature"
 lang = "cs"
 limits = "Pravidlo záměrně nemá přístup ven."
-og_alt = "Vlastní pravidla plánu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale…"
-og_image = "social/cs/feature-rhai-policies.png"
+og_alt = "Vlastní pravidla plánu – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale…"
+og_image = "social/cs/feature-rhai-policies.jpg"
 path = "funkce/rhai-politiky/"
 readers = ["self-hosters"]
 status = "implemented"
@@ -310,6 +310,22 @@ surface = "docs"
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.read_in]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."

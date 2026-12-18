@@ -15,8 +15,8 @@ facet_text = "How far the connector really is. Never estimated: derived from wha
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Status: documented · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: The engine knows it, but nothing runs it: either no example uses it, or the engine…"
-og_image = "social/en/facet-detection-status-documented.png"
+og_alt = "Status: documented · Detection connectors – A Grand Finale card picturing the made-up people the page is for: The engine knows it, but nothing runs it: either no example uses it, or the engine…"
+og_image = "social/en/facet-detection-status-documented.jpg"
 path = "en/connectors/detection/status/documented/"
 readers = ["everyone"]
 title_tag = "Status: documented · Detection connectors · Grand Finale"
@@ -220,16 +220,6 @@ path = "en/connectors/detection/status/simulated/"
 value = "simulated"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
@@ -238,6 +228,16 @@ title = "Evidence and signatures"
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [[extra.use_cases]]
 description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."

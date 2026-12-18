@@ -16,8 +16,8 @@ id = "confidential-bundle"
 inputs = ["[Verified silence](/grand-finale/en/glossary/#verified-silence) and the [friends' quorum](/grand-finale/en/glossary/#quorum)", "[Node agreement](/grand-finale/en/glossary/#node-agreement)", "A signed [stand-down](/grand-finale/en/glossary/#stand-down) during the [hold](/grand-finale/en/glossary/#hold)"]
 kind = "use_case"
 lang = "en"
-og_alt = "A confidential bundle and a stand-down in the hold – A Grand Finale card illustrating the made-up people the page is for: Who may decide the handover of a confidential bundle, and how a signed…"
-og_image = "social/en/use-case-confidential-bundle.png"
+og_alt = "A confidential bundle and a stand-down in the hold – A Grand Finale card picturing the made-up people the page is for: Who may decide the handover of a confidential bundle, and how a signed…"
+og_image = "social/en/use-case-confidential-bundle.jpg"
 outcome = "The stand-down wins; the [cycle closes](/grand-finale/en/glossary/#complete) with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."
 path = "en/use-cases/confidential-bundle-release/"
 readers = ["whistleblowers", "human-rights-defenders"]
@@ -35,6 +35,137 @@ description = "Learn to distinguish private handover from publication and why a 
 id = "recipient-and-control"
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
+
+[extra.article]
+characters = 7617
+checklist = ["Find out how long it would take you to get to your key without your phone. The hold must be longer.", "Keep the key where it will not vanish together with your mobile, and test that you can really use it.", "Write down everyone who can read your e-mail and SMS. All of them can stop the cycle.", "Learn one sentence for your friends: I am back, I have stopped the plan, stop looking.", "After every stand-down go back to the plan and ask whether it should end differently next time."]
+minutes = 8
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.links]]
+path = "en/features/encrypted-bundle/"
+title = "Encrypted bundle handover"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.questions]]
+a = "No, the cycle is closed and does not open again. In practice that does no harm. If Petra decides that the editor should have the material after all, she does not need a plan for it. She is back and can hand it over herself, and explain it too."
+q = "Can a stand-down be taken back?"
+
+[[extra.article.questions]]
+a = "The time it came in. The plan pays no attention to a date that senders write themselves, or else anyone could sign for yesterday. Signing just before the end on a weak signal is therefore a gamble. All the moments when you still have a say are covered by the topic of [when you can stop it](/grand-finale/en/topics/when-you-can-stop-it/)."
+q = "What counts, the time Petra signed or the time the signature came in?"
+
+[[extra.article.questions]]
+a = "Not at all. She could have stood it down at any time since the cycle began. Had she managed it within her own [window](/grand-finale/en/glossary/#window), the plan would not even have asked the friends, and nobody would have worried. The hold at the end is the last chance, not the best one."
+q = "Did Petra have to wait for the hold?"
+
+[[extra.article.questions]]
+a = "The hold is not aimed at them. It protects you from your own plan, which was made in other circumstances and does not know what has changed since. Even the most honest editor starts working with what they were given, and you would then have to beg them to leave it alone."
+q = "What is the hold for, if I trust both the editor and the lawyer?"
+
+[[extra.article.sections]]
+body = """
+The silence was verified. The [friends](/grand-finale/en/glossary/#friend) had signed. The nodes agreed. Why should one signature of Petra's sweep away the work of so many who did nothing wrong?
+
+Because none of those conditions said "hand it over". All of them together said only this: it seems that nobody can get through to her right now. It was a decision made on her behalf. Once Petra is back and can decide for herself, there is nobody to stand in for. So the stand-down did not outvote anyone. It took the question back to the person it belongs to.
+
+That is why the part of the run that matters most is the 11 hours before the stand-down came. From outside, nothing happened in them. Inside, it was the only time when everything was ready and everything could still be stopped. The rule about [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/) goes further still: had Petra's signature come at the exact moment the hold ended, it would have won as well."""
+id = "article-point"
+title = "Conditions met are not an order"
+
+[[extra.article.sections]]
+body = """
+Add up what each side needed. A handover took 7 days of proven silence, the signatures of two of the three friends, the consent of two of the three nodes, and then more waiting. Stopping took one signature. The [plan](/grand-finale/en/glossary/#plan) did not ask why, called for no witnesses and did not wait to see whether Petra would change her mind. A needless stop costs one [cycle](/grand-finale/en/glossary/#cycle), whereas a needless handover can never be taken back.
+
+Nor did the plan know anything about the hospital. It had written down silence, proof about the ways and two signatures, but no explanation. That is why it asked Petra for no excuse either. If it wanted a reason, it would have to judge which one is good enough, and that is a power nobody wants to give it.
+
+There is a reason, too, why the hold began only after [the nodes agreed](/grand-finale/en/rules/node-agreement/). It gives the hold one clear beginning. If every node counted it in its own way, they would end up arguing whether Petra was still inside her 24-hour hold.
+
+Cheap stopping does not mean that anybody can do it. A stand-down signed with someone else's key is refused, and the handover runs on as if nothing had come. Being strict makes sense here: otherwise it would be enough to flood the plan with forgeries and it would never finish. The [scenario](/grand-finale/en/glossary/#scenario) of [forged replies](/grand-finale/en/use-cases/forged-replies/) is about such attempts."""
+id = "article-reasons"
+title = "Stopping should be cheap, starting costly"
+
+[[extra.article.sections]]
+body = """
+Not Ana and Ben. They had signed that they could not reach her, and in this run nobody wrote to them again. Petra may well be back at home while they go on worrying. The plan will not make that phone call for her, and yet it is the first thing to do after a stand-down.
+
+The one who did notice is somebody easily forgotten: the person on whose computer the plan runs. The [operator](/grand-finale/en/people/operator/) sees the time of every signature in the record. The stand-down does not say where Petra was, but it does say that from a certain hour she is acting again. Anyone preparing confidential material should know that even the word "stop" leaves a [trace](/grand-finale/en/glossary/#trace), and choose the operator with that in mind.
+
+Petra herself will see in the record who signed that they could not reach her, and when the nodes agreed. That is useful for something other than blame: how much time she really had left at the end, and whether she would like more of it next time.
+
+One thing was missing, though. In this run nobody told her that the hold had begun. She could stand the cycle down only because she looked for herself. So anybody who returns after a long time away should not start with unread mail. The first look belongs to the plan, because at that moment it is the only thing that cannot wait until tomorrow."""
+id = "article-seen"
+title = "Who noticed that Petra was back"
+
+[[extra.article.sections]]
+body = """
+Change a single number: the time. Petra gets to her key not halfway through the hold but shortly after it has ended. The signature is the same, so is the reason, so is the key. The plan accepts it, writes it down as late and leaves the handover as it is. If you want to see a run in which nobody stepped in until the end, look at [Jana and the family archive](/grand-finale/en/use-cases/digital-archive-handover/).
+
+You can also miss on the other side. A stand-down signed before its cycle begins stops nothing, because the cycle it speaks of does not exist yet. [Klára, before she left for the mountains](/grand-finale/en/use-cases/planned-absence/), was caught out by that and had to do the same thing again.
+
+The key is not the only option, though. Even during the hold it was possible to answer this cycle's check-in, for instance with the code from an e-mail, and a [late reply](/grand-finale/en/use-cases/late-reply/) would have stopped everything in just the same way. For someone without their own phone that is often the easier road. Just bear in mind that whoever reads Petra's mail can use the code to stop the handover in her place.
+
+And what if Ana finds Petra in the hospital? While the 3 days for friends were running, her signature saying "I reached her" would have been enough. Once they were over, Ana can stop nothing, even if she sits at the bedside all afternoon. The only way she can help is to bring Petra her key, or to lend her a computer so that she can get to her mail."""
+id = "article-otherwise"
+title = "An hour later it would only have been a note"
+
+[[extra.article.sections]]
+body = """
+Petra stopped one cycle, not her plan. It still names the same editor and the same lawyer, and the next check-in goes out at its usual time. Ana's and Ben's signatures do not carry over; counting starts from nothing again. If she realised in hospital that they should not have the bundle, she needs a second step: change the recipients and [sign a new version of the plan](/grand-finale/en/rules/authorized-revision/). In that order. First stop what is running, then rewrite in peace.
+
+Next comes the length of the hold. Do not measure it by your trust in friends, but by the road to your key. A hospital, a strange town, a lost bag: how soon could you sign? A day is too little for somebody who keeps the key only in a drawer at home and travels a lot. A longer hold does no harm as long as the contents of the bundle are not urgent. The editor simply gets that much later something they were not expecting anyway.
+
+And be careful with the word "confidential". The [encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is not finished, nor are [separate conditions for the editor and the lawyer](/grand-finale/en/features/separate-effect-conditions/). The run that you [can go through step by step](/grand-finale/en/simulate/confidential-bundle-release/) works with a made-up document and only simulates. In it you can practise a move that is worth knowing by heart: find the key and stop it. How and when that is possible is summed up in the guide to [standing a cycle down](/grand-finale/en/actions/stand-down/)."""
+id = "article-yours"
+title = "The stand-down did not fix anything"
 
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
@@ -273,7 +404,7 @@ visibility_label = "recipients only"
 [[extra.connectors_release]]
 coverage = "explains"
 coverage_label = "The run shows the same rule"
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -383,7 +514,7 @@ visibility_label = "recipients only"
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -1105,6 +1236,30 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
 
+[[extra.read_in]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.read_in]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"
@@ -1610,4 +1765,9 @@ title = "People you trust"
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"
 title = "When you can stop it"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 +++

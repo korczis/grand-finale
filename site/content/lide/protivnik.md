@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "cs"
 lead = "Plán počítá s tím, že ho někdo bude chtít zneužít. U každého pokusu říká, co ho zastaví, a otevřeně i to, co ne."
 motives = ["Někdo může chtít obsah dřív, než mu ho chceš dát: z chamtivosti, ze zvědavosti, nebo aby tě umlčel.", "Jiný může chtít, aby se tvůj archiv nikdy nedostal ven, třeba proto, že ho usvědčuje.", "A někdy protivník vůbec není člověk: je to výpadek sítě, který vypadá přesně jako mlčení."]
-og_alt = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený…"
-og_image = "social/cs/people-adversary.png"
+og_alt = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený…"
+og_image = "social/cs/people-adversary.jpg"
 path = "lide/protivnik/"
 portrait = "gen/person-adversary.svg"
 position = [7, 7]
@@ -168,6 +168,26 @@ image = "gen/person-operator.svg"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.read_in]]
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
+[[extra.read_in]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
 [[extra.related]]
 key = "actions"
 title = "Akce"
@@ -289,7 +309,7 @@ status = "proposed"
 title = "Předání šifrovaného balíku"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

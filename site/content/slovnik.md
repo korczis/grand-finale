@@ -10,12 +10,159 @@ alt = "en/glossary/"
 alt_lang = "en"
 kind = "glossary"
 lang = "cs"
-og_alt = "Slovník pojmů – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách…"
-og_image = "social/cs/page-glossary.png"
+og_alt = "Slovník pojmů – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách…"
+og_image = "social/cs/page-glossary.jpg"
 path = "slovnik/"
 readers = ["everyone"]
 title_tag = "Slovník pojmů · Grand Finale"
 view = "reference"
+
+[extra.article]
+characters = 5967
+checklist = ["Přečti si nejdřív pět slov z konce téhle stránky, ostatní nech být.", "Najdi v jednom scénáři místo, kde plán řekl „nevím“, a ne „mlčí“.", "Vysvětli příteli rozdíl mezi jeho podpisem a tvou odpovědí.", "Projdi vlastní poznámky k plánu a škrtni slova, která tvrdí víc, než kdo ví.", "Když narazíš na neznámé slovo jinde na webu, vrať se sem a hledej ho ve své skupině."]
+minutes = 6
+outside = []
+title = "Jak ta slova číst"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
+[[extra.article.links]]
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.article.links]]
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "architektura/model-hrozeb/"
+title = "Model hrozeb a soukromí"
+
+[[extra.article.links]]
+path = "simulace/bezne-potvrzeni/"
+title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.article.links]]
+path = "zpetna-vazba/zadost-pratelum/"
+title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+
+[[extra.article.links]]
+path = "udalosti/stav-kanalu/"
+title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.article.links]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "lide/koordinator/"
+title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
+
+[[extra.article.links]]
+path = "funkce/simulator/"
+title = "Simulátor s virtuálním časem"
+
+[[extra.article.questions]]
+a = "Je to totéž z různé blízkosti. Příběhy říkají server, protože si ho každý umí představit. Koordinátor je jeho role v plánu: potvrzuje, že vidí stejný stav jako ostatní. Víc o ní najdeš v [návodu pro koordinátora](/grand-finale/lide/koordinator/)."
+q = "Proč se jednou píše server a jindy koordinátor?"
+
+[[extra.article.questions]]
+a = "Nemusíš. Mluv o otázce, odpovědi a podpisu. Jediné, na čem trvej, je rozdíl mezi „neodpověděl“ a „nevíme, protože cesta k němu nefungovala“. Bez něj by se mohli bát úplně zbytečně."
+q = "Musím ta slova používat před rodinou?"
+
+[[extra.article.questions]]
+a = "Pak je to chyba a budeme rádi, když ji nahlásíš. Definice je krátká a drží jádro, stránka přidává souvislosti. Pokud jde o to, co plán opravdu udělá, rozhoduje [spuštěná simulace](/grand-finale/funkce/simulator/), ne věta v textu."
+q = "Co když slovník a jiná stránka říkají něco jiného?"
+
+[[extra.article.sections]]
+body = """
+Tomášův plán jednou skončil větou „cesty k němu nejde ověřit“. Kdyby v ní stálo „Tomáš neodpovídá“, znělo by to skoro stejně. Jenže přátelé by začali obvolávat známé, i když se jen porouchala brána pro SMS. [Celý ten běh](/grand-finale/scenare/vypadek-kontaktu/) stojí na rozdílu mezi dvěma slovy.
+
+Proto slovník nepopisuje synonyma. Každé slovo tu má jednu práci a určuje, co plán udělá dál. Řekneš-li [neznámý stav](/grand-finale/akademie/ticho-a-nejistota/), plán se zastaví. Řekneš-li mlčení, může se zeptat přátel. V běžné řeči si takovou nepřesnost odpustíme. U něčeho, co má jednou předávat tvoje dokumenty jiným lidem, se vyplatí být pedant.
+
+Definice čti ve skupinách a ne podle abecedy. Lidé, plán, cyklus, stavy a běh na sebe navazují. Kdo potřebuje slovníček jen pro svého přítele, vystačí s první a třetí skupinou. Slova z té poslední, třeba stopa nebo adaptér, jsou hlavně pro zvědavé. A jedno upozornění ke všem: co se tu nazývá účinkem, je dnes pouze simulovaný zápis. Opravdu se nikam nic neposílá."""
+id = "article-why"
+title = "Jedno slovo navíc a přátelé jedou naprázdno"
+
+[[extra.article.sections]]
+body = """
+Každá z těchhle dvojic svádí k jinému omylu. Přečti si aspoň tu poslední, než někoho do plánu zapíšeš.
+
+- **Potvrzení a atestace.** Potvrzuješ ty, a to jen sám za sebe. [Přítel atestuje](/grand-finale/akce/atestovat-kontakt/), tedy podepisuje, co sám zažil. Přítel za tebe potvrdit nemůže, ale jeho podpis, že tě zastihl, cyklus také zavře.
+- **Potvrzení a autorizace.** Autorizuješ plán jednou, při podpisu jeho znění. Potvrzuješ pořád dokola. Když potvrdíš cyklus, neschvaluješ tím žádnou změnu v plánu.
+- **Ověřené mlčení a neznámý stav.** V obou případech odpověď chybí. Liší se jen tím, zda má plán doklad, že cesty fungovaly.
+- **Shoda přátel a shoda serverů.** Přátelé mluví o člověku, servery o záznamech. Kdyby se servery shodly stokrát, o tom, jak ti je, neřeknou nic. Proč plán chce obojí, rozebírá téma [shoda serverů](/grand-finale/temata/shoda-serveru/).
+- **Pauza a ochranná lhůta.** Obě vypadají jako čekání. Lhůta ale sama doběhne a předání po ní přijde. Z [pauzy](/grand-finale/zpetna-vazba/plan-pozastaven/) se plán sám nerozjede, dokud nepodepíšeš novou verzi. A nikomu ji neohlásí.
+- **Odvolání a pozdní odpověď.** Odvolání je podepsaný příkaz k zastavení. [Pozdní odpověď](/grand-finale/scenare/pozdni-odpoved/) je jen obyčejná odpověď po termínu. Do konce lhůty zastaví plán obojí, i kód z e-mailu. Platí to bohužel i pro toho, kdo ti čte poštu.
+- **Přítel a příjemce.** Přítel podepisuje, příjemce dostává. Jeden člověk může být obojím, ale pak se hůř pozná, proč podepsal."""
+id = "article-pairs"
+title = "Sedm dvojic, které se pletou"
+
+[[extra.article.sections]]
+body = """
+Vezmi si [Janin archiv](/grand-finale/scenare/predani-digitalniho-archivu/) a čti ho se slovníkem v ruce. Plánovač otevře **cyklus** a Janě odejde **výzva** třemi cestami. Tím začíná **okno**. Kdyby Jana opsala kód nebo odpověď podepsala, bylo by to **potvrzení** a cyklus by skončil **uzavřením**. Běžný cyklus dál než sem nedojde.
+
+Jana mlčí. Plán se podívá na **zdraví kanálu**. Protože cesty prokazatelně fungovaly, může mluvit o **ověřeném mlčení** a začíná **eskalace**: zeptá se přátel. Ana i Ben podepíší každý svou **atestaci**, že se s Janou nespojili. Tím je **shoda přátel** hotová. Potom dostanou slovo **koordinátoři**, tedy nezávislé servery, a když se shodnou dva ze tří serverů, rozběhne se **ochranná lhůta**.
+
+Teprve po ní nastane **simulovaný účinek** a plán tím končí. Všimni si, kolikrát mohl příběh skončit jinak. Na každém z těch míst stojí jiné slovo: potvrzení, neznámý stav, podpis přítele, který tě zastihl, pauza, [odvolání](/grand-finale/akce/odvolat/). Jestli si z celého slovníku odneseš jen tohle pořadí, porozumíš všem ostatním příběhům na webu."""
+id = "article-cycle"
+title = "Janin cyklus, slovo po slově"
+
+[[extra.article.sections]]
+body = """
+Některá slova chybějí schválně. Nenajdeš tu žádné, které by z ticha dělalo zprávu o zdraví nebo o životě. Píšeme „nepřišla platná odpověď“, protože přesně tohle plán ví. Zní to suše. Ale představ si, že si takovou větu přečte tvoje máma. Suchá věta ji vede k telefonu, dramatická k panice.
+
+Nepíšeme ani „online“ nebo „aktivní“, jako by to něco znamenalo. Počítač umí být aktivní celý týden sám. Pravidlo [vědomé odpovědi](/grand-finale/pravidla/vedome-potvrzeni/) tohle slovo nahrazuje jediným: odpověděl.
+
+Neslibujeme ochranu, bezpečí ani anonymitu. U takových slov si čtenář domyslí, že už nic nehrozí, a přestane dávat pozor. Místo nich popisujeme, [co plán ustojí a co ne](/grand-finale/architektura/model-hrozeb/). Stejně opatrní jsme se slovy z práva. Podpis v plánu není souhlas pro úřad a příjemce není dědic.
+
+A ještě jedno tiché pravidlo: o otázce plánu neříkáme, že ji máš v ruce. Víme jen, že odešla a že cesta fungovala. Jestli jsi ji četl, nebo skončila ve spamu, nepozná nikdo než ty. Kdybychom psali víc, vymýšleli bychom si."""
+id = "article-avoid"
+title = "Co tu nenajdeš a proč"
+
+[[extra.article.sections]]
+body = """
+Se čtyřiceti pojmy nezačínej. Pro první večer stačí pět a ke každému místo, kde ho uvidíš při práci:
+
+1. **Cyklus.** Jedno kolo od otázky ke konci. Nejklidnější najdeš v [běžném potvrzení](/grand-finale/simulace/bezne-potvrzeni/).
+2. **Okno.** Čas, který máš na odpověď. Co se stane, když uplyne, ukazuje [žádost přátelům](/grand-finale/zpetna-vazba/zadost-pratelum/).
+3. **Neznámý stav.** Poctivé „nevím“. Pochopíš ho nejlíp, když si přečteš o [dohledu nad cestami](/grand-finale/udalosti/stav-kanalu/).
+4. **Atestace.** Podpis přítele o tom, co zažil. Vidět je v [příběhu Lenky a Kláry](/grand-finale/scenare/ozve-se-ti-blizky-clovek/).
+5. **Ochranná lhůta.** Poslední chvíle, kdy se dá všechno zastavit. Běží v [simulaci Petřina balíku](/grand-finale/simulace/predani-duverneho-balicku/).
+
+Slova se nejlíp učí mluvením. Zkus někomu blízkému převyprávět jeden scénář a použít všech pět. Kde se zadrhneš nebo začneš říkat „no prostě se to nějak ověří“, tam se vrať k definici. Zbytek slovníku nech na dobu, kdy na ta slova narazíš jinde. Každé z nich má na stránce vlastní místo, takže na něj můžeš poslat odkaz i příteli, který se zeptá, co po něm vlastně chceš."""
+id = "article-start"
+title = "Pět slov pro první večer"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -58,6 +205,62 @@ name = "přítel, důvěryhodný kontakt"
 other = "friend, trusted contact"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
@@ -70,6 +273,30 @@ path = "scenare/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.groups.terms.uses]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.terms.uses]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.groups.terms.uses]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.groups.terms.uses]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.groups.terms.uses]]
 path = "scenare/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
@@ -78,8 +305,16 @@ path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
 path = "scenare/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
@@ -100,6 +335,134 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 [[extra.groups.terms.uses]]
 path = "architektura/model-hrozeb/"
 title = "Model hrozeb a soukromí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/nouzova-eskalace/"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/kody-pro-obnovu/"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
 
 [[extra.groups.terms]]
 definition = "Kdokoli, jehož podepsaná prohlášení plán přijímá (principál, přítel, koordinátor), vždy s registrovaným veřejným klíčem a rolí."
@@ -140,6 +503,70 @@ path = "jak-to-funguje/"
 title = "Jak to funguje"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
 
@@ -160,8 +587,20 @@ path = "scenare/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.groups.terms.uses]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
 path = "scenare/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.terms.uses]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.groups.terms.uses]]
 path = "scenare/podvrzene-odpovedi/"
@@ -190,6 +629,10 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 [[extra.groups.terms.uses]]
 path = "scenare/vecerni-cesta-domu/"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
@@ -247,11 +690,315 @@ title = "Model hrozeb a soukromí"
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.terms.uses]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/zverejneni-repozitare/"
+title = "Zveřejnění soukromého repozitáře, když se neozveš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-fotek-a-videi/"
+title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/osobni-nahravka/"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/nouzova-eskalace/"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-ssh-pristupu/"
+title = "SSH přístup k serverům pro nástupce bez sdílení klíče"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
 [[extra.groups.terms]]
 definition = "Popis situace v čase (`grand-finale.scenario/v1`), kterým simulátor přehraje plán se syntetickými událostmi a ověří očekávaný výsledek."
 id = "scenario"
 name = "scénář"
 other = "scenario"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.terms.uses]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.terms.uses]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups.terms.uses]]
 path = "otazky/"
@@ -282,6 +1029,10 @@ name = "otisk plánu"
 other = "plan digest"
 
 [[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
@@ -296,6 +1047,10 @@ title = "Co deklaruješ, co se odvodí a co vynucuje běh"
 [[extra.groups.terms.uses]]
 path = "architektura/rust-rhai-wasm/"
 title = "Rust, Rhai a WASM: kde co běží a proč"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
 
 [[extra.groups.terms]]
 definition = "Podpis principála nad otiskem plánu; jakákoli změna obsahu ho zneplatní a plán se pozastaví."
@@ -380,12 +1135,88 @@ path = "jak-to-funguje/"
 title = "Jak to funguje"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.groups.terms.uses]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.groups.terms.uses]]
 path = "scenare/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.groups.terms.uses]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.groups.terms.uses]]
 path = "scenare/pozdni-odpoved/"
@@ -396,6 +1227,10 @@ path = "scenare/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.groups.terms.uses]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.groups.terms.uses]]
 path = "scenare/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
@@ -404,8 +1239,20 @@ path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.terms.uses]]
 path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups.terms.uses]]
 path = "funkce/pravidelne-vyzvy/"
@@ -459,6 +1306,122 @@ title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené"
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.terms.uses]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/zverejneni-repozitare/"
+title = "Zveřejnění soukromého repozitáře, když se neozveš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/osobni-nahravka/"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/nouzova-eskalace/"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/kody-pro-obnovu/"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
 [[extra.groups.terms]]
 definition = "Vstupní uzel každého cyklu, podle kterého je cyklus *k* na řadě v čase `first + k * every`."
 id = "schedule"
@@ -480,6 +1443,62 @@ name = "výzva"
 other = "challenge"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
 
@@ -496,6 +1515,22 @@ path = "scenare/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.groups.terms.uses]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.terms.uses]]
 path = "scenare/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
@@ -504,12 +1539,24 @@ path = "scenare/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.groups.terms.uses]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.groups.terms.uses]]
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups.terms.uses]]
 path = "scenare/vecerni-cesta-domu/"
@@ -555,6 +1602,118 @@ title = "Model hrozeb a soukromí"
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
 [[extra.groups.terms]]
 definition = "Doba, po kterou plán čeká na vědomé potvrzení principála."
 id = "window"
@@ -562,20 +1721,112 @@ name = "okno"
 other = "window"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.terms.uses]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.groups.terms.uses]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.groups.terms.uses]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.groups.terms.uses]]
 path = "scenare/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.groups.terms.uses]]
 path = "scenare/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.groups.terms.uses]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.groups.terms.uses]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.groups.terms.uses]]
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.terms.uses]]
 path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/vedome-potvrzeni/"
@@ -601,11 +1852,91 @@ title = "Běží jen autorizovaná revize plánu"
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
 [[extra.groups.terms]]
 definition = "Vědomá podepsaná odpověď principála na čerstvou výzvu doručená v okně; aktivita ani otevření odkazu potvrzením nejsou."
 id = "confirmation"
 name = "potvrzení"
 other = "confirmation"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
@@ -655,6 +1986,26 @@ title = "Shoda serverů na stejném stavu"
 path = "architektura/distribuovana-koordinace/"
 title = "Distribuovaná koordinace: co je simulované a co je návrh"
 
+[[extra.groups.terms.uses]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
+
 [[extra.groups.terms]]
 definition = "Uzel, ve kterém politika vybere jednu z deklarovaných cest."
 id = "branch"
@@ -672,8 +2023,20 @@ name = "atestace"
 other = "attestation"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
 title = "Důvěryhodné kontakty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
 
 [[extra.groups.terms]]
 definition = "Předem autorizovaný krok plánu (zpráva, předání, zveřejnění), který má vlastní podmínky a v této verzi je vždy simulovaný."
@@ -682,8 +2045,28 @@ name = "akce, účinek"
 other = "action, effect"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
 path = "scenare/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups.terms.uses]]
 path = "funkce/samostatne-podminky-ucinku/"
@@ -717,11 +2100,91 @@ title = "Pravidelné kontroly a eskalace na vlastním počítači"
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.terms.uses]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/zverejneni-repozitare/"
+title = "Zveřejnění soukromého repozitáře, když se neozveš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+title = "Spuštění předem schváleného automatického postupu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
 [[extra.groups.terms]]
 definition = "Bezpečné zastavení plánu, dokud principál neautorizuje novou revizi."
 id = "pause"
 name = "pauza"
 other = "pause"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.terms.uses]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.groups.terms.uses]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.groups.terms.uses]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/neznamy-stav/"
@@ -798,8 +2261,16 @@ name = "ověřené mlčení"
 other = "verified silence (`elapsed`)"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
 
 [[extra.groups.terms.uses]]
 path = "scenare/opatrna-politika/"
@@ -813,6 +2284,10 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 path = "pravidla/neznamy-stav/"
 title = "Neznámý stav není mlčení"
 
+[[extra.groups.terms.uses]]
+path = "konektory/predani/kody-pro-obnovu/"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+
 [[extra.groups.terms]]
 definition = "Výsledek, kdy nelze doložit, že pozorování bylo úplné (nebo politika selhala); neznámý stav plán pozastaví a nikdy nevede k účinku."
 id = "unknown"
@@ -820,8 +2295,16 @@ name = "neznámý stav"
 other = "unknown (`unknown`)"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
 path = "scenare/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.groups.terms.uses]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
 
 [[extra.groups.terms.uses]]
 path = "funkce/rhai-politiky/"
@@ -838,6 +2321,14 @@ title = "Model hrozeb a soukromí"
 [[extra.groups.terms.uses]]
 path = "otazky/"
 title = "Otázky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
 
 [[extra.groups.terms]]
 definition = "Hlášení, zda kanál po dané období doručoval zdravě a úplně; bez něj se mlčení nepočítá."
@@ -870,6 +2361,10 @@ name = "shoda přátel"
 other = "friends' quorum (`quorum`)"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
@@ -893,6 +2388,10 @@ title = "Přítel potvrzuje pod vlastní identitou"
 path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
 
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
 [[extra.groups.terms]]
 definition = "Nezávislí koordinátoři podepíšou stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín; bez shody nastává pauza."
 id = "node-agreement"
@@ -900,8 +2399,36 @@ name = "shoda uzlů (serverů)"
 other = "node agreement"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.groups.terms.uses]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
@@ -915,11 +2442,67 @@ title = "Samostatné podmínky každého účinku"
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
+[[extra.groups.terms.uses]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/kody-pro-obnovu/"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+
 [[extra.groups.terms]]
 definition = "Čas mezi shodou a účinkem, během kterého může principál účinek ještě zrušit."
 id = "hold"
 name = "ochranná lhůta"
 other = "hold (grace period)"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
@@ -930,12 +2513,44 @@ path = "scenare/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.terms.uses]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.groups.terms.uses]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.groups.terms.uses]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups.terms.uses]]
 path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups.terms.uses]]
 path = "funkce/eskalace-a-ochranna-lhuta/"
@@ -961,6 +2576,102 @@ title = "Model hrozeb a soukromí"
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.terms.uses]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/nouzova-eskalace/"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
 [[extra.groups.terms]]
 definition = "Podepsané prohlášení principála, které účinek zruší, pokud dorazí do konce ochranné lhůty; pozdější odvolání se jen zaznamená."
 id = "stand-down"
@@ -968,12 +2679,64 @@ name = "odvolání"
 other = "stand-down"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.groups.terms.uses]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.terms.uses]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.terms.uses]]
 path = "scenare/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/vedome-potvrzeni/"
@@ -994,6 +2757,58 @@ title = "Distribuovaná koordinace: co je simulované a co je návrh"
 [[extra.groups.terms.uses]]
 path = "architektura/model-hrozeb/"
 title = "Model hrozeb a soukromí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
 
 [[extra.groups.terms]]
 definition = "Každá cesta k akci projde ověřeným mlčením a splněnou shodou přátel a nikdy neznámým stavem: S1 to kontroluje validátor staticky, R1 runtime na skutečné cestě (v rozhodovací stopě jako `invariant.r1`)."
@@ -1019,11 +2834,43 @@ other = "evidence log"
 path = "jak-to-funguje/"
 title = "Jak to funguje"
 
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/doklad-o-umrti/"
+title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+
 [[extra.groups.terms]]
 definition = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
 id = "channel"
 name = "kanál"
 other = "channel"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.groups.terms.uses]]
 path = "funkce/pravidelne-vyzvy/"
@@ -1061,11 +2908,47 @@ title = "Pravidelné kontroly a eskalace na vlastním počítači"
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.terms.uses]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
 [[extra.groups.terms]]
 definition = "Deterministický výstup vyhodnocení: co by systém udělal a proč, se svým otiskem."
 id = "trace"
 name = "rozhodovací stopa"
 other = "trace"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.groups.terms.uses]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.groups.terms.uses]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
 
 [[extra.groups.terms.uses]]
 path = "funkce/samohostovani/"
@@ -1083,6 +2966,42 @@ title = "Rust, Rhai a WASM: kde co běží a proč"
 path = "architektura/samohostovane-kontroly/"
 title = "Pravidelné kontroly a eskalace na vlastním počítači"
 
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
 [[extra.groups.terms]]
 definition = "Účinek, který by vyhodnocení spustilo; jádro záměry jen vytváří a samo nic neodesílá."
 id = "intent"
@@ -1094,8 +3013,24 @@ path = "jak-to-funguje/"
 title = "Jak to funguje"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.groups.terms.uses]]
 path = "pravidla/autorizovana-revize/"
 title = "Běží jen autorizovaná revize plánu"
+
+[[extra.groups.terms.uses]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.groups.terms.uses]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 
 [[extra.groups.terms]]
 definition = "Typovaná hranice mezi jádrem a okolím (hodiny, důkazy, úložiště, koordinace, akce)."
@@ -1153,7 +3088,7 @@ path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 +++

@@ -19,8 +19,8 @@ idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Plán připraví a zahájí předání domény nebo správy DNS nástupci podle pravidel registrátora. Rozhoduje registrátor; nic se nepředává mimo jeho postup."
-og_alt = "Předání domény a správy DNS nástupci podle registrátora – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán připraví a zahájí předání domény nebo správy DNS…"
-og_image = "social/cs/connector-domain-dns-handover.png"
+og_alt = "Předání domény a správy DNS nástupci podle registrátora – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Plán připraví a zahájí předání domény nebo správy DNS…"
+og_image = "social/cs/connector-domain-dns-handover.jpg"
 path = "konektory/predani/predani-domeny-a-dns/"
 readers = ["self-hosters"]
 reversibility = "irreversible"
@@ -37,6 +37,97 @@ title_tag = "Předání domény a správy DNS nástupci podle registrátora"
 view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[extra.article]
+characters = 4337
+checklist = ["Podívej se, na jaký e-mail ti píše registrátor. Nesmí být na téže doméně.", "Vypiš lidi, kterým na doméně chodí pošta, a řekni jim, že je tvoje.", "Rozhodni, jestli má nástupce platit, měnit záznamy, nebo doménu vlastnit.", "Ulož si výpis dnešních záznamů DNS mimo účet, kde se spravují.", "Nech někoho druhého zaplatit příští prodloužení."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.article.links]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.article.links]]
+path = "simulace/nedosazena-shoda-uzlu/"
+title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "funkce/samohostovani/"
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.article.questions]]
+a = "Nenech ji jen tak propadnout. Nejdřív ať si všichni přesunou důležité účty na jiné adresy, pak ji ještě nějakou dobu plaťte prázdnou. Teprve když na ni nic nechodí, je bezpečné ji pustit. Kdo ji po vás získá, dostane i poštu, kterou lidé pošlou omylem."
+q = "Co když doménu nikdo převzít nechce?"
+
+[[extra.article.questions]]
+a = "Na většinu oprav ano. Přesune web i poštu a ty zůstaneš držitelem. Prodloužit doménu ale odtud obvykle nejde, to je věc registrátora. Ověřte si, jestli obojí neběží u téže firmy pod jedním přihlášením. Pak by dostal víc, než bylo v plánu."
+q = "Stačí bratrovi přístup ke správě DNS, když doménu držím já?"
+
+[[extra.article.sections]]
+body = """
+Rodinná adresa vypadá jako příjmení se zavináčem. Chodí na ni faktury, zprávy ze školy i odkaz na nové heslo do banky. Nikoho nenapadne, že za tím vším je jeden účet u registrátora a že k němu má přístup jen Jana. Pro ostatní je to prostě e-mail, který funguje.
+
+Předání domény se proto netýká jen Jany a Tomáše. Kdo může změnit, kam pošta směřuje, může si ji nechat posílat k sobě. Dostal by se k dopisům lidí, kteří o tom nerozhodovali a možná si s Tomášem zrovna nepíšou. Zprávy, které jednou odešly jinam, už nikdo nevrátí.
+
+Jana by to měla rodině říct. Nemusí vysvětlovat DNS. Stačí věta: ta adresa je moje, kdyby se mi dlouho nikdo nedovolal, převezme ji bratr, a komu to vadí, ať si důležité účty přesune jinam. O čem dalším se vyplatí mluvit včas, píše stránka o [digitálním odkazu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+id = "article-day"
+title = "Nikdo doma neví, že mu pošta chodí přes Janu"
+
+[[extra.article.sections]]
+body = """
+Za slovem „předat“ se schovávají tři různé věci a každá otevírá jinak velké dveře:
+
+- **Platit.** Tomáš hlídá prodloužení. Když to registrátor dovolí, zaplatí i bez přihlášení do Janina účtu. Nic nepokazí a [plán](/grand-finale/slovnik/#plan) k tomu není potřeba.
+- **Opravovat.** Smí měnit záznamy, třeba když se přestěhuje web. Tím už ale může přesměrovat i poštu celé rodiny.
+- **Rozhodovat.** Stane se držitelem. Doménu může převést, zrušit nebo nechat být. Stejně jako u [převodu repozitáře](/grand-finale/konektory/predani/predani-repozitare-nastupci/) ji pak Jana po návratu dostane zpátky, jen když bude chtít on.
+
+Vyber nejnižší stupeň, se kterým se rodina bez Jany delší dobu obejde. Většinou je to první, pro jistotu druhý. Třetí nech na chvíli, kdy je jasné, že se doma mění správce natrvalo.
+
+Když registrátor zná jen jediné přihlášení, bývá rozumnější [nouzový přístup ke správci hesel](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/) než heslo napsané v dopise. A co na doméně běží, patří do [příručky pro toho, kdo to převezme](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/), jinak bude Tomáš mazat záznamy podle citu."""
+id = "article-choose"
+title = "Má bratr platit, opravovat, nebo rozhodovat?"
+
+[[extra.article.sections]]
+body = """
+Jana má u registrátora uvedený svůj rodinný e-mail. Vypadá to samozřejmě, a přitom je to past. Když doména vypadne, přestane chodit i pošta. Upozornění na neuhrazené prodloužení skončí ve schránce, která už nic nepřijímá, a odkaz pro obnovu hesla také. Tomáš má všechny pokyny, ale k účtu se nedostane nikdo.
+
+Pozná se to za chvilku: otevři účet u registrátora a přečti si kontaktní adresu. Je-li na doméně, kterou tam spravuješ, změň ji dnes. Stejně zkontroluj účet u poskytovatele DNS.
+
+Druhé překvapení je čas. Když se servery plánu neshodnou, plán se zastaví a [zůstane stát, dokud nepodepíšeš novou verzi](/grand-finale/zpetna-vazba/plan-pozastaven/). Pro předání je to bezpečné. Doména ale na nikoho nečeká a vyprší ve svůj den. Propadlou adresu si časem může koupit cizí člověk a číst poštu, kterou tam lidé budou ze zvyku dál posílat. Prodloužení proto nikdy nesmí záviset na plánu."""
+id = "article-trouble"
+title = "Klíč zamčený uvnitř domu"
+
+[[extra.article.sections]]
+body = """
+Doménu dnes plán nepředá a žádný krok u registrátora ani nesimuluje. Ukáže ti ale, jak přísná je [shoda serverů](/grand-finale/pravidla/shoda-uzlu/) před nevratným krokem. V běhu, kde [dva servery neodpovídají](/grand-finale/simulace/nedosazena-shoda-uzlu/), [přátelé](/grand-finale/slovnik/#friend) podepsali, a přesto se nepředalo nic. Samotné servery jsou také jen simulované, [provoz na vlastních strojích](/grand-finale/funkce/samohostovani/) je zatím návrh.
+
+U domény začni výpisem. Příkazy `dig NS`, `dig MX` a `dig TXT` s tvou doménou ukážou, kdo spravuje záznamy, kam chodí pošta a které služby si doménu ověřily. Nejsou to všechny záznamy, celý seznam si stáhni ve správě DNS. Ke každému připiš jednou větou, k čemu je. Řádek, u kterého si nevzpomeneš, by Tomáš smazal jako první.
+
+Potom udělej skutečnou zkoušku. Až přijde příští [výzva](/grand-finale/slovnik/#challenge) k platbě, pošli ji bratrovi a nech ho jednat. Než doména vyprší, sám si u registrátora ověř, že je opravdu prodloužená. Zjistíte, jestli ví, kde se platí, a jestli pozná pravou fakturu od podvodné, která přišla od cizí firmy. Takových chodí držitelům domén dost."""
+id = "article-today"
+title = "Nech prodloužení jednou na bratrovi"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -181,6 +272,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
 [[extra.related]]
 description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen schválenou verzi a až po přísné kontrole."
 family = "release"
@@ -280,16 +375,6 @@ title = "Přístup spolupracovníka"
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
 
 [[extra.tags]]
 id = "server-agreement"

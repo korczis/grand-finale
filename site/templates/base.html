@@ -42,7 +42,7 @@
 <meta property="og:locale" content="{% if lang == 'cs' %}cs_CZ{% else %}en_US{% endif %}">
 <meta property="og:locale:alternate" content="{% if lang == 'cs' %}en_US{% else %}cs_CZ{% endif %}">
 <meta property="og:image" content="{{ base }}{{ ex.og_image }}">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ ex.og_alt }}">
@@ -105,7 +105,7 @@
 {% include "partials/sidebar.html" %}
 <div id="main-content" class="relative min-h-screen pt-16 lg:ms-64"{% if ex.kind is defined and ex.kind in ["simulation", "use_case"] %} data-thread="{{ ctx.title }}"{% endif %}>
 {% block layout %}
-<main id="main" tabindex="-1"{% if ex.readers is defined %} data-audience="{{ ex.readers | join(sep=" ") }}" data-page-view="{{ ex.view }}"{% endif %} class="mx-auto min-w-0 max-w-screen-xl px-4 pb-16 pt-6">
+<main id="main" tabindex="-1"{% if ex.readers is defined %} data-audience="{{ ex.readers | join(sep=" ") }}" data-page-view="{{ ex.view }}"{% endif %} class="gf-container min-w-0 pb-16 pt-6">
 {%- if ex.kind is defined and ex.kind in ["feature", "rule", "connector", "entry"] %}
   <p hidden class="mb-2 rounded-base border-s-4 border-brand bg-neutral-primary px-4 text-base" data-back="{{ trans(key='back_to', lang=lang) }}" data-back-step="{{ trans(key='back_to_step', lang=lang) }}"><a href="{{ base }}{{ trans(key='path_use_cases', lang=lang) }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline"></a></p>
 {%- endif %}
@@ -114,6 +114,9 @@
 {% include "gf/parts/tags.html" %}
 {%- endif %}
 {% include "gf/parts/guide.html" %}
+{%- if ex.read_in is defined %}
+{% set ltitle = trans(key="article_read_in", lang=lang) %}{% set litems = ex.read_in %}{% set lid = "read-in" %}{% include "gf/parts/links.html" %}
+{%- endif %}
 {%- if ex.academy_links is defined %}
 {% set ltitle = trans(key="academy_related", lang=lang) %}{% set litems = ex.academy_links %}{% set lid = "related-academy" %}{% include "gf/parts/links.html" %}
 {%- endif %}

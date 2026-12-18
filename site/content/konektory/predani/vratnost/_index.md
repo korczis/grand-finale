@@ -14,8 +14,8 @@ facet_text = "Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje siln
 family = "release"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Vratnost · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje silnější důkazy a delší ochrannou lhůtu…"
-og_image = "social/cs/facet-release-reversibility.png"
+og_alt = "Vratnost · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje silnější důkazy a delší ochrannou lhůtu…"
+og_image = "social/cs/facet-release-reversibility.jpg"
 path = "konektory/predani/vratnost/"
 readers = ["everyone"]
 title_tag = "Vratnost · Konektory předání · Grand Finale"
@@ -83,14 +83,19 @@ path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.values]]
 count = 0

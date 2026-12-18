@@ -15,8 +15,8 @@ facet_text = "Whether the effect can be undone. What cannot be undone needs stro
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Reversibility: revocable · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Access or rights can be withdrawn later. What someone has already seen or…"
-og_image = "social/en/facet-release-reversibility-revocable.png"
+og_alt = "Reversibility: revocable · Release connectors – A Grand Finale card picturing the made-up people the page is for: Access or rights can be withdrawn later. What someone has already seen or downloaded…"
+og_image = "social/en/facet-release-reversibility-revocable.jpg"
 path = "en/connectors/release/reversibility/revocable/"
 readers = ["everyone"]
 title_tag = "Reversibility: revocable · Release connectors · Grand Finale"
@@ -365,14 +365,14 @@ path = "en/connectors/release/reversibility/irreversible/"
 value = "irreversible"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [[extra.tags]]
 id = "silence"

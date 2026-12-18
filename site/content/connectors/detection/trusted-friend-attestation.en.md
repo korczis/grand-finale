@@ -18,8 +18,8 @@ id = "trusted-friend-attestation"
 kind = "connector"
 lang = "en"
 lead = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
-og_alt = "Friends you trust confirm whether they reached you – A Grand Finale card illustrating the made-up people the page is for: Simulated. Friends you chose in advance sign what they know: we talked, or we…"
-og_image = "social/en/connector-trusted-friend-attestation.png"
+og_alt = "Friends you trust confirm whether they reached you – A Grand Finale card picturing the made-up people the page is for: Simulated. Friends you chose in advance sign what they know: we talked, or we…"
+og_image = "social/en/connector-trusted-friend-attestation.jpg"
 path = "en/connectors/detection/trusted-friend-attestation/"
 readers = ["family-friends", "digital-legacy", "journalists", "conflict-zones", "maintainers-founders", "living-alone", "family-business", "solo-travellers", "human-rights-defenders"]
 role = "attestation"
@@ -37,6 +37,97 @@ description = "Understand the role of trusted people, the distinction between th
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
+
+[extra.article]
+characters = 4879
+checklist = ["Ask three people separately what they would do first if your phone was switched off.", "Replace anyone who would only ring one of the other two.", "Agree that whoever changes their phone tells you before wiping the old one.", "Before you all go somewhere together, lengthen your window, or have somebody in the three who stays at home.", "Give all three of them each other's numbers."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.article.links]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.article.links]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.article.links]]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.article.links]]
+path = "en/simulate/friend-confirmation/"
+title = "Simulation: A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.article.questions]]
+a = "Only if you raise the number of signatures along with the number of people. With five friends and two signatures it is enough for two to be wrong, and the others may never notice. For finding you, on the other hand, more people help: the chance grows that one of them really gets through and [closes the cycle](/grand-finale/en/glossary/#complete)."
+q = "Is it better to have more than three friends in the plan?"
+
+[[extra.article.questions]]
+a = "Yes, the request to friends also says who else was asked. If two of your three are not on speaking terms, tell them beforehand. That is far less awkward than their first conversation in years, held on your account."
+q = "Do friends learn who else the plan is asking?"
+
+[[extra.article.sections]]
+body = """
+Ben once promised Jana that he would be in her [plan](/grand-finale/en/glossary/#plan). He gave her the public half of his key and went back to his own affairs. Jana answers for herself, so nobody asks Ben anything. He does not even get a message that all is well. After a while he thinks of that promise about as often as of the spare keys he keeps for a neighbour.
+
+Now imagine that he buys a new phone. The photographs move over by themselves, the signing key does not. It bothers nobody until the day Jana misses her [window](/grand-finale/en/glossary/#window). From then on her [friends](/grand-finale/en/glossary/#friend) have 3 days. Ben runs into Jana at the shop straight away, they chat for a while, and he has nothing to sign it with.
+
+He can make a new key in a moment, but the plan still holds the old one. Only Jana may replace it, and then she has to [sign the plan again](/grand-finale/en/actions/revise-a-plan/). This time it can still be saved: he is standing right in front of her, so she can answer for herself. Next time he may not be so lucky."""
+id = "article-day"
+title = "A part that is easy to forget"
+
+[[extra.article.sections]]
+body = """
+Two signatures out of three sound like insurance. They are, but only if two different experiences stand behind them. Take a sister, a brother-in-law and an aunt. All of them would ring your mum first. The plan sees three people, while in truth one mum is speaking. If she is wrong, they are all wrong.
+
+So ask one question about every name: how would they look for me if I did not pick up? A good three gives three different answers. One walks over to your door, another asks at work, the third knows the crowd at the climbing wall. They need not be the three closest people you have.
+
+Such variety has a price. You must tell the three more about your life, and accept that they do not know one another. Whom a hospital would ring first is [another question and another person](/grand-finale/en/connectors/detection/emergency-contact/). If you fear that one of them might profit from your silence, look for [a witness who gets nothing from the plan](/grand-finale/en/connectors/detection/independent-witness/). And [the plan's servers](/grand-finale/en/connectors/detection/distributed-node-agreement/) cannot stand in for friends. They compare their records, but they will not come and ring your bell."""
+id = "article-choose"
+title = "How would each of them find out?"
+
+[[extra.article.sections]]
+body = """
+Best friends tend to make plans together. Say Jana, Ana, Ben and Cyril all leave for a cottage with no signal. Jana does not see the check-in and misses it. The ways to her worked, though, so the plan turns to three people for help. They are all having dinner with Jana and know nothing of the request.
+
+Nobody signs, the friends' window ends and the plan stops. Nothing is handed over, and that is right. But Jana comes home to a plan that stands still. Until she signs a new version there will be no further check-in, and [nobody writes to tell her about the pause](/grand-finale/en/feedback/plan-paused/). For months she may believe that the plan is looking out for her.
+
+You can spot this beforehand, a glance at the guest list will do. Are all three on it? Then lengthen the window before you set off. What else to think through is in the lesson on [deciding before a longer absence](/grand-finale/en/academy/plan-ahead/). The other option is to have somebody in the three who does not travel with you and knows the number at the cottage. One such call and [one signature close the cycle](/grand-finale/en/rules/friend-attestation/), even while the other two are washing up."""
+id = "article-trouble"
+title = "All three were sitting at the same table"
+
+[[extra.article.sections]]
+body = """
+Today the plan writes to no real friend, everything is only simulated. But you can choose your three and test them without it. Send each of them the same message separately: "If you had to find me and my phone was off, what would you do first?" Do not let on that you are asking others too.
+
+Put the answers side by side. If two come out the same, one of your three people is a double. If somebody writes "I honestly don't know", they lack an address, a work number or the name of the woman next door. Fill that in at once. It helps even if you never have a plan at all.
+
+Then all watch [the day the plan asks Ana](/grand-finale/en/simulate/friend-confirmation/). Stop it just before she signs, and let each person say what they would sign and why. It usually turns out that for one of them "I reached her" means a message marked as read, and for another a conversation. That is just the sort of thing to clear up over a beer rather than with a deadline behind you. Anyone who prefers to go through it alone can start with [the people you trust](/grand-finale/en/topics/people-you-trust/)."""
+id = "article-today"
+title = "Three identical messages in one evening"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -394,7 +485,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -574,7 +665,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -873,6 +964,14 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.read_in]]
+path = "en/connectors/detection/"
+title = "Detection connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/legal-document-verification/"
+title = "A legal document as a plan condition, never authorization"
+
 [[extra.related]]
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 family = "detection"
@@ -954,16 +1053,6 @@ id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
 [extra.task]
 path = "en/connectors/detection/#a-person-or-a-document"
 title = "A person or a document vouches"
@@ -971,7 +1060,7 @@ title = "A person or a document vouches"
 [extra.text]
 configure = ["Choose your friends and agree with them on what you expect.", "Register their public keys.", "Set how many of them must agree before the plan moves on.", "Try in the simulation how a friend confirms they reached you."]
 demo = "The friend confirmation simulation shows Jana signing that she spoke with you, and the cycle closing even though you missed the challenge yourself."
-failure = "When friends do not answer or their answers disagree, no agreement forms and the plan waits. Your friends' silence never means something happened to you; it only means nobody knows."
+failure = "When friends do not answer, no agreement forms and the plan goes no further. When their answers differ, the word that somebody reached you decides: as many such signatures as the plan asks for close the cycle. Your friends' silence never means something happened to you; it only means nobody knows."
 inputs = ["a challenge for the friend with the plan fingerprint, cycle number and nonce", "the friend's signed answer: reached, or not reached"]
 interacts = "It follows a window that went unanswered. Its result is one piece of evidence the plan weighs; only the plan starts effects, under its own rules. An independent witness, whose vote belongs to none of the beneficiaries, complements it."
 name = "Trusted friend attestation"
@@ -985,7 +1074,7 @@ story = "Marek spends three weeks in the mountains without signal and misses two
 story_title = "Jana knows first"
 threats = "One friend can be wrong, be deceived or act in their own interest, which is why agreement among several decides. Someone who steals a friend's key can sign as them, and still gains no more than one vote. A friend's attestation is not authorization: it does not say you are dead, only that they could not reach you. What happens next is the plan's decision under each effect's own rule, with a hold during which your signed stand-down wins."
 timing = "Friends get the challenge only after a window closed without your reply, and they have their own deadline for it. Only answers the host received within that deadline count."
-valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; one confirmation that you are fine is enough to close the cycle."
+valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; in the sample plans one signature that somebody reached you is enough to close the cycle."
 what = "When you miss a window, the plan asks the friends you put in it yourself. Each signs a simple answer: I reached them, or I did not. One confirmation that you are fine closes the cycle. For the plan to go further, an agreed number of friends must all say they could not reach you."
 who = "Anyone with a few people who would notice they had gone quiet: family, close friends, colleagues in a newsroom. It also suits places where technology may fail you while the people around you remain."
 

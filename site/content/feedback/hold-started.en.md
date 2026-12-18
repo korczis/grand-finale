@@ -21,8 +21,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "The hold is the time between agreement and the effect. It belongs to you: your signature beats everything else during it. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["Even when everyone agreed, you may just be travelling, in hospital or out of signal; you need time to set it straight.", "You need the exact end of the hold, not an estimate."]
-og_alt = "Hold started: the last moment to stop everything – A Grand Finale card illustrating the made-up people the page is for: When the coordinators agree, a hold begins. The plan tells you exactly until…"
-og_image = "social/en/feedback-hold-started.png"
+og_alt = "Hold started: the last moment to stop everything – A Grand Finale card picturing the made-up people the page is for: When the coordinators agree, a hold begins. The plan tells you exactly until when…"
+og_image = "social/en/feedback-hold-started.jpg"
 path = "en/feedback/hold-started/"
 position = [7, 10]
 readers = ["everyone"]
@@ -103,6 +103,10 @@ description = "When the required number of distinct friends sign that they could
 id = "quorum-reached"
 path = "en/feedback/quorum-reached/"
 title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.read_in]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
 
 [[extra.related]]
 key = "people"

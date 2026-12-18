@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "no-node-agreement"
 kind = "simulation"
 lang = "en"
-og_alt = "Missing node agreement leads to a pause – A Grand Finale card illustrating the made-up people the page is for: Missing node agreement leads to a pause: 18 steps, outcome “paused”. The command line's…"
-og_image = "social/en/simulation-no-node-agreement.png"
+og_alt = "Missing node agreement leads to a pause – A Grand Finale card picturing the made-up people the page is for: Missing node agreement leads to a pause: 18 steps, outcome “paused”. The command line's…"
+og_image = "social/en/simulation-no-node-agreement.jpg"
 path = "en/simulate/no-node-agreement/"
 readers = ["conflict-zones"]
 timeline_alt = "Timeline (derived from the simulation): Missing node agreement leads to a pause"
@@ -541,6 +541,42 @@ path = "en/simulate/recovery-after-lost-connection/"
 state = "effected"
 state_label = "Handed over"
 title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.read_in]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+
+[[extra.read_in]]
+path = "en/connectors/release/authorized-workflow-execution/"
+title = "Running one pre-authorized automated workflow"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
+
+[[extra.read_in]]
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

@@ -14,8 +14,8 @@ facet_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se
 family = "detection"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Stav · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy…"
-og_image = "social/cs/facet-detection-status.png"
+og_alt = "Stav · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy…"
+og_image = "social/cs/facet-detection-status.jpg"
 path = "konektory/detekce/stav/"
 readers = ["everyone"]
 title_tag = "Stav · Konektory detekce · Grand Finale"
@@ -80,14 +80,14 @@ path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
 [[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 
 [[extra.values]]
 count = 10

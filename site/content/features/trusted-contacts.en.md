@@ -44,8 +44,8 @@ id = "trusted-contacts"
 kind = "feature"
 lang = "en"
 limits = "Rotating friends' keys mid-cycle is a design."
-og_alt = "Trusted contacts – A Grand Finale card illustrating the made-up people the page is for: Registered friends attest under their own key whether they reached you. One confirmed contact can close the…"
-og_image = "social/en/feature-trusted-contacts.png"
+og_alt = "Trusted contacts – A Grand Finale card picturing the made-up people the page is for: Registered friends attest under their own key whether they reached you. One confirmed contact can close the cycle."
+og_image = "social/en/feature-trusted-contacts.jpg"
 path = "en/features/trusted-contacts/"
 readers = ["away-for-a-while", "family-friends", "maintainers-founders", "living-alone", "family-business", "human-rights-defenders"]
 status = "implemented"
@@ -380,6 +380,14 @@ surface = "docs"
 [[extra.questions]]
 path = "en/faq/#friends"
 title = "What do friends see and confirm?"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

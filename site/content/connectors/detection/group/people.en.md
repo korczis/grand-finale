@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: People and evidence · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: What the people you chose, and documents from outside, can say about you. They…"
-og_image = "social/en/facet-detection-group-people.png"
+og_alt = "Group: People and evidence · Detection connectors – A Grand Finale card picturing the made-up people the page is for: What the people you chose, and documents from outside, can say about you. They…"
+og_image = "social/en/facet-detection-group-people.jpg"
 path = "en/connectors/detection/group/people/"
 readers = ["everyone"]
 title_tag = "Group: People and evidence · Detection connectors · Grand Finale"
@@ -238,6 +238,11 @@ title = "Your rules and their limits"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.use_cases]]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."

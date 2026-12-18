@@ -9,6 +9,7 @@ weight = 12
 alt = "en/for/field-researchers/"
 alt_lang = "en"
 at_risk = false
+connector_groups = ["channels", "observation", "people", "documents", "code"]
 decision = "Rozhoduje, jestli odpověď patří k této výzvě a nese Arjunův podpis nebo kód. Množství nahraných dat na tom nic nezmění."
 helps = "Plán zapíše každou stopu provozu, ale odpovědí je jen vědomý podpis nebo kód k dané výzvě. Přístroj tě tak nemůže omylem potvrdit, ani kdyby vysílal celé měsíce."
 id = "researchers"
@@ -17,8 +18,8 @@ image_alt = "Ilustrace: měřicí stanice u vody sama vysílá tři záznamy, ty
 kind = "audience"
 lang = "cs"
 limit = "Grand Finale nesleduje tvou polohu ani stav stanice a nepřivolá pomoc do terénu. Když tě čeká delší cesta bez signálu, nastav si předem delší okno."
-og_alt = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Měřicí stanice dál nahrává data, i když se vědec neozval. Proč plán…"
-og_image = "social/cs/audience-researchers.png"
+og_alt = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Měřicí stanice dál nahrává data, i když se vědec neozval. Proč plán…"
+og_image = "social/cs/audience-researchers.jpg"
 path = "pro-koho/vyzkumnici-v-terenu/"
 portrait = "img/persona-researchers.webp"
 readers = ["researchers"]
@@ -34,6 +35,155 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[extra.article]
+characters = 7626
+checklist = ["Sepiš všechno, co pod tvým jménem běží samo: nahrávání dat, příspěvky, platby, automatické odpovědi.", "Dej stanici vlastní účet a vlastní klíč, ať nic nepodepisuje tvým.", "Najdi v terénním deníku své nejdelší běžné ticho a podle něj nastav okno.", "Domluv se s kolegy, že nová data nejsou důvod podepsat, že tě zastihli.", "Určete na pracovišti jednoho člověka, který se zastaveného plánu ujme.", "Zkontroluj, že se k datům a ke stanici dostane ještě někdo, než vyrazíš.", "Ulož si místní čísla pomoci a nech doma popis trasy."]
+minutes = 7
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://drozd.mzv.gov.cz/"]
+title = "Podrobně: jak na to ve tvé situaci"
+
+[[extra.article.links]]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.article.links]]
+path = "udalosti/aktivita-nepotvrzuje/"
+title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.article.links]]
+path = "simulace/aktivita-neni-potvrzeni/"
+title = "Simulace: Aktivita není potvrzení"
+
+[[extra.article.links]]
+path = "funkce/overeni-dukazu/"
+title = "Ověření důkazů"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "akce/atestovat-kontakt/"
+title = "Podepsat, že jsi ho zastihl: cyklus se uzavře"
+
+[[extra.article.links]]
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
+[[extra.article.links]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.article.links]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.article.questions]]
+a = "Technicky by takový podpis prošel, a právě proto to nedělej. Plán by pak hlídal, jestli má stanice proud, a ne jestli odpovídáš ty. Přístroji nech jeho vlastní klíč a ten svůj měj u sebe."
+q = "Může za mě odpovídat stanice, když jí dám klíč?"
+
+[[extra.article.questions]]
+a = "Nic. Stav přístroje nesleduje a nepočítá ho za tvoje mlčení. Na výpadek měření měj obyčejné hlídání, které napíše kolegovi. Ať ve zprávě stojí, že mlčí stanice, ne Arjun. Proč i [pravidelný signál ze skriptu](/grand-finale/konektory/detekce/pravidelny-heartbeat/) vypovídá jen o skriptu, rozebírá jeho vlastní stránka."
+q = "Co udělá plán, když zmlkne stanice?"
+
+[[extra.article.questions]]
+a = "Nemusíš. Ve vzorovém plánu stačí u SMS a e-mailu kód, který patří k dané výzvě. Podpis potřebuje jen odpověď v repozitáři. Dnes jsou všechny tyto cesty simulované, takže si obojí můžeš zkusit jen nanečisto."
+q = "Musím odpovědět podpisem, i když mám jen starý telefon?"
+
+[[extra.article.questions]]
+a = "Cyklus se zavře a přátelé už nic podepisovat nemusí. Pozdní platná odpověď má stejnou váhu jako [odvolání](/grand-finale/slovnik/#stand-down). Napiš jim ale i sám, protože tě mezitím nejspíš sháněli, a podívej se, jestli příště nepotřebuješ delší okno."
+q = "Co když se ozvu, až když se plán ptá přátel?"
+
+[[extra.article.sections]]
+body = """
+Arjun si dal práci, aby ho měření u jezera nepotřebovalo. Stanice nahrává hodnoty sama, příspěvky o projektu jsou napsané dopředu, úložiště se platí automaticky. Kolegové na ústavu otevřou ráno graf, vidí nový bod a mají klid. Ten bod ale neříká nic o Arjunovi. Říká, že stanice má proud.
+
+Funguje to i obráceně. Jednou se graf zastaví a na chodbě se začne mluvit o tom, že se Arjun neozývá. Přitom sedí na břehu s kleštěmi v ruce a mění kabel, který překousalo zvíře. Kdo si splete přístroj s člověkem, uklidní se ve špatnou chvíli a ve špatnou chvíli se také vyděsí.
+
+Proto [plán](/grand-finale/slovnik/#plan) drží obě věci odděleně. [Aktivita není potvrzení](/grand-finale/pravidla/aktivita-neni-potvrzeni/), ať je jí sebevíc. Plán ji zapíše, aby bylo vidět, že o ní ví, a dál čeká na Arjuna. Ani ticho stanice pro něj neznamená ticho člověka. Jak se taková aktivita v záznamu ukáže, popisuje stránka [aktivita zaznamenána](/grand-finale/udalosti/aktivita-nepotvrzuje/)."""
+id = "article-why"
+title = "Čím lépe stanice běží, tím méně si tě všimnou"
+
+[[extra.article.sections]]
+body = """
+Nejdůležitější nastavení není v plánu, ale u tebe. Stanice má mít vlastní účet a vlastní klíč. Svádí to udělat jinak: přihlásíš ji pod sebou, protože to bylo první odpoledne rychlejší. Pak ale nikdo nerozliší, co podepsala ona a co ty. Kdyby měla tvůj klíč a skript, který na [výzvy](/grand-finale/slovnik/#challenge) odpovídá, plán by její podpis vzal za tvůj. Platit má jen [vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/) a o to, aby vědomá byla, se musíš postarat ty.
+
+Pak se podívej na cesty. Arjun má tři: e-mail, SMS a podepsanou odpověď v repozitáři. Když jeho pošta i stanice visí na jednom modemu, spadnou spolu. Zprávě [přes mobilní síť](/grand-finale/konektory/detekce/potvrzeni-sms/) stačí slabý signál, na [odpověď e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) potřebuješ připojení. Vyber takové, které nezávisí na stejné krabici. Podepsanou odpověď si můžeš připravit i bez signálu, když už výzvu máš. Počítá se ale chvíle, kdy ji plán přijme, ne kdy jsi ji napsal.
+
+Zbývá rytmus. Ve vzoru odchází [pravidelná výzva](/grand-finale/funkce/pravidelne-vyzvy/) každých 14 dní a na odpověď máš 7 dní. Kdo jezdí každou sobotu do vesnice pro zásoby, odpoví odtud. Kdo míří na delší dobu dál od lidí, potřebuje delší [okno](/grand-finale/slovnik/#window). Vezmi terénní [deník](/grand-finale/slovnik/#evidence-log) z loňska a najdi nejdelší mezeru mezi dvěma zprávami domů. Okno má být delší než ona, jinak budeš plašit lidi pokaždé, když všechno jde dobře."""
+id = "article-setup"
+title = "Odděl sebe od svých přístrojů"
+
+[[extra.article.sections]]
+body = """
+Po 3 hodinách se zdá, že Arjun otevřel odkaz ve zprávě. Byl to skener, který v poště hledá nebezpečné stránky. Plán takové otevření odmítne. Po 1 dni přibudou v repozitáři data ze stanice, po 2 dnech vyjde připravený příspěvek, po 4 dnech odejde platba za úložiště. Kdo by sledoval jen tohle, řekl by, že má Arjun rušný týden.
+
+Když uplyne 7 dní, plán počítá jinak. Cesty k Arjunovi celou dobu fungovaly a odpověď žádná. Čtyři [stopy](/grand-finale/slovnik/#trace) provozu na tom nemění nic, ani v jeho prospěch, ani proti němu. Plán se proto zeptá [přátel](/grand-finale/slovnik/#friend) a dá jim 3 dny. Nikdo nepodepíše, že s ním mluvil, a nikdo ani to, že ho nezastihl. Chybějící podpis plán nedomýšlí. Bez [shody přátel](/grand-finale/pravidla/shoda-pratel/) končí pauzou a nikomu nic nepředá.
+
+V [simulaci s automatickým provozem](/grand-finale/simulace/aktivita-neni-potvrzeni/) si můžeš u každé stopy přečíst, proč se nepočítala. Pak si představ jedinou změnu: stejný repozitář, ale tentokrát do něj Arjun sám uloží podepsanou odpověď na tuto výzvu. [Cyklus](/grand-finale/slovnik/#cycle) by se tím zavřel. Rozdíl dělá to, k čemu se podpis hlásí, ne místo, kde leží. Plán tomu říká [ověření důkazů](/grand-finale/funkce/overeni-dukazu/)."""
+id = "article-course"
+title = "Týden plný provozu a žádná odpověď"
+
+[[extra.article.sections]]
+body = """
+Plán sám se grafem zmást nenechá, kolega ano. Dostane žádost o podpis, podívá se na stránku projektu, uvidí dnešní měření a v dobré víře podepíše „zastihl jsem ho“. Jeden takový podpis cyklus uzavře a ostatních se už nikdo neptá. Plán nemá jak poznat, o co se podpis opírá. Tohle musíš vyřešit rozhovorem, ne nastavením.
+
+Zmást tě může i zpráva, která odešla v pořádku. Plán vidí, že ji brána odeslala, ale ne že dál čeká, až se Arjunův telefon přihlásí do sítě. Takové ticho se počítá a řada přijde na přátele. Pokud vědí, že jsi na delší dobu odešel k přítoku, nikdo se nevyleká. Něco jiného je, když vypadnou samotné cesty. Pak je [stav neznámý a plán se zastaví](/grand-finale/scenare/vypadek-kontaktu/) dřív, než se někoho zeptá.
+
+Nejsnáz se přehlédne [pauza](/grand-finale/slovnik/#pause). Pozastavený plán nikomu nezavolá a žádná siréna nehouká. Stanice přitom nahrává dál, takže na grafu není nic vidět. Kdyby o pauze věděl jen záznam, mohla by ležet bez povšimnutí. Člověk, který se podívá, musí být domluvený předem."""
+id = "article-trouble"
+title = "Omyly, které data z terénu podporují"
+
+[[extra.article.sections]]
+body = """
+Přátele do plánu vybírej podle toho, jak tě umějí najít. Kdo tě zná jen z porad, u jezera moc nepomůže. Arjunovi by víc pomohl jeden z ústavu, jeden místní, který zná cestu k jezeru, a někdo z rodiny. Místní člověk může dojít na břeh. Doma zase poznají, že zpráva nezní jako on. Projděte spolu stránku o tom, co znamená [podepsat, že jsi někoho zastihl](/grand-finale/akce/atestovat-kontakt/).
+
+Dej jim větu, kterou si zapamatují: „Nová data nejsou já.“ Podepsat mají jen to, co sami ověřili, tedy že s tebou mluvili, viděli tě, nebo se o to poctivě pokusili a nešlo to. Když si nejsou jistí, je lepší nepodepsat a zavolat dalšímu. Zeptej se jich i na to, podle čeho poznají, že píšeš opravdu ty. Otázka, na kterou odpovíš jen ty, vydá za deset zelených teček. Povinnosti i hranice téhle role shrnuje lekce o [lidech, kterým věříš](/grand-finale/akademie/duveryhodni-lide/).
+
+Na ústavu pak určete člověka, který převezme pauzu. Potřebuje tři věci: záznam plánu, tvou trasu a číslo na někoho blízko místa. Neptej se jen nadřízeného, ale toho, kdo zvedá telefon i v srpnu.
+
+Rodině vysvětli příspěvky psané dopředu. Když uvidí usměvavou fotku z jezera, pomyslí si, že máš signál a jen jim nepíšeš. Poznámka „naplánováno před odjezdem“ ušetří výčitky oběma stranám."""
+id = "article-people"
+title = "Co si domluvit na ústavu a doma"
+
+[[extra.article.sections]]
+body = """
+Tahle verze jen simuluje, nic neposílá a žádnou skutečnou výpravu na ní nestav. Tvou polohu nebude hlídat ani hotová a záchranáře nepošle. Na to měj terénní pravidla svého pracoviště, místního průvodce a domluvené časy hlášení. V Evropské unii zavoláš pomoc na [tísňové lince 112](https://digital-strategy.ec.europa.eu/en/policies/112), jinde si čísla zjisti předem. Češi, kteří míří za hranice, se mohou zapsat do [registru cest DROZD](https://drozd.mzv.gov.cz/) ministerstva zahraničí. Vyplníš v něm i kontaktní osobu doma.
+
+Druhá věc jsou data. Pokud má přístup k úložišti jen Arjun, stačí neplatná karta a řada měření se přeruší. Na to není potřeba žádný plán. Převeď platbu na pracoviště. Kolegovi dej přístup hned a sepiš mu [návod ke stanici](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/): kde stojí, kdo má klíč od skříně, jak ji vypnout a co znamenají podivné hodnoty z března. Kód, kterým data čistíš, může jednou předat [archiv pro jmenované lidi](/grand-finale/konektory/predani/archiv-zdrojoveho-kodu/), dnes je to jen návrh.
+
+Na plán potom zbývá to, co za tebe nikdo jiný neuhlídá: okamžik, kdy se ticho opravdu týká tebe. Jak si takovou delší nepřítomnost připravit, vypráví stránka pro lidi, kteří [odjíždějí na čas pryč](/grand-finale/pro-koho/na-cas-mimo-kontakt/)."""
+id = "article-elsewhere"
+title = "Bezpečí v terénu a péče o data patří jinam"
 
 [[extra.connectors_detection]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -151,7 +301,7 @@ label = "Projít, co se nepočítá"
 path = "simulace/aktivita-neni-potvrzeni/"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -179,6 +329,14 @@ label = "Rozhodnutí"
 path = "scenare/aktivita-neni-potvrzeni/?view=decisions"
 title = "Aktivita není potvrzení"
 view = "decisions"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
 
 [[extra.related_audiences]]
 description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Aktivita není potvrzení · Aktivita ani otevření odkazu nejsou potvrzení · Pravidelné výzvy · Ověření důkazů"
@@ -339,11 +497,6 @@ title = "Vědomé potvrzení"
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 
 [extra.use_case]
 description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."

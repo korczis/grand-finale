@@ -15,8 +15,8 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Sensitivity: low sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: If the signal reached the wrong hands, little harm would follow: it reveals…"
-og_image = "social/en/facet-detection-sensitivity-low.png"
+og_alt = "Sensitivity: low sensitivity · Detection connectors – A Grand Finale card picturing the made-up people the page is for: If the signal reached the wrong hands, little harm would follow: it reveals no…"
+og_image = "social/en/facet-detection-sensitivity-low.jpg"
 path = "en/connectors/detection/sensitivity/low/"
 readers = ["everyone"]
 title_tag = "Sensitivity: low sensitivity · Detection connectors"
@@ -300,9 +300,9 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
 id = "silence"
@@ -310,9 +310,9 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."

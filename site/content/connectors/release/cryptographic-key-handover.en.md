@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
-og_alt = "Handing over PGP and cryptographic keys to a successor – A Grand Finale card illustrating the made-up people the page is for: Proposed. A private PGP or other cryptographic key goes only to a named…"
-og_image = "social/en/connector-crypto-key-handover.png"
+og_alt = "Handing over PGP and cryptographic keys to a successor – A Grand Finale card picturing the made-up people the page is for: Proposed. A private PGP or other cryptographic key goes only to a named…"
+og_image = "social/en/connector-crypto-key-handover.jpg"
 path = "en/connectors/release/cryptographic-key-handover/"
 readers = ["digital-legacy"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Handing over PGP and cryptographic keys to a successor"
 view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[extra.article]
+characters = 4886
+checklist = ["Decide for each key whether the other person is to read old content or sign something new.", "Encrypt one ordinary file for both of you and ask whether it opened.", "Store the revocation certificate somewhere other than the key.", "Make sure you have a copy of the key that really opens, and that you know its passphrase.", "Delete messages that nobody needs any more and that could hurt someone."]
+minutes = 5
+outside = ["https://www.nkcr.cz/"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.article.links]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
+
+[[extra.article.links]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.article.links]]
+path = "en/features/encrypted-bundle/"
+title = "Encrypted bundle handover"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/features/escalation-and-grace/"
+title = "Escalation and grace periods"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.questions]]
+a = "No. Put neither a seed phrase nor a wallet key into a bundle, and send nobody even a part of one. Whoever sees it can move everything, and nobody will return it. Technically, wallets that need several signatures help. Who the property goes to is settled by the law, a will and [a notary](https://www.nkcr.cz/), not by the plan."
+q = "Does this go for cryptocurrency keys too?"
+
+[[extra.article.questions]]
+a = "Yes, and she should be able to refuse. Together with the content she takes on the care for the people in it. She also has to look after [her own key](/grand-finale/en/actions/register-a-key/), or she will open nothing. Read together what the role involves on the page about [the recipient](/grand-finale/en/people/recipient/)."
+q = "Should Jana know that she may receive the archive one day?"
+
+[[extra.article.sections]]
+body = """
+Marek is saving a message from a source, and the program asks whom to encrypt it for. Until now he chose only himself. If he adds the key of his editor Jana, nothing in his day changes. Jana sees nothing, because the file lies on his disk. Mind one thing, though: OpenPGP normally writes into the file which keys it is locked for, so whoever gets Marek's disk may recognise Jana too. But if she received it one day, she would open it with her own key and would not need Marek's at all. An [encrypted archive](/grand-finale/en/connectors/release/encrypted-archive/) is meant to work the same way.
+
+That leaves what came before. Marek locked his old mail for himself alone. He can open it bit by bit and lock it again for both. Along the way he finds that there is no reason to keep many of the messages. What he deletes today nobody has to guard or hand over.
+
+In the end he is left with a small remainder he had no time to encrypt again. Only because of that does it make sense to think about handing over the key itself. It helps to see it in this order: less content, then two locks, and the key last of all."""
+id = "article-day"
+title = "A second lock on every new message"
+
+[[extra.article.sections]]
+body = """
+Ask what the other person is to do with the key. If they are to read what already exists, content locked for them as well is enough. If they are to sign new things, never give them your key. Let them sign with their own, and announce in advance that they come after you. Otherwise the world would see your signature under something you never read.
+
+Handing over the key makes sense only where neither is possible. Even then, give as little as you can. OpenPGP can keep the subkey for encryption apart from the one for signatures. With the first, Jana reads the archive but cannot sign as Marek.
+
+The price is different in each case. Two locks cost a little work with every file, and Jana really has to take care of her key. A key handed over costs almost nothing today and everything later, because it also opens what you have forgotten about. If other things go with it, such as access to the archive and instructions, a [recovery package](/grand-finale/en/connectors/release/recovery-package/) suits better."""
+id = "article-choose"
+title = "Reading the past or signing the future?"
+
+[[extra.article.sections]]
+body = """
+Jana opens the bundle, loads Marek's key, and the program asks for a passphrase. Marek typed it every day, and for that very reason he did not mention it in the instructions. Without it the whole file is useless. Or the key lives in a hardware token, and not even its owner can get it out. The bundle then holds an old copy, or nothing.
+
+Only a trial shows this. Make a practice key that protects nothing, lock it for Jana and let her open one file with it. With the real one, try the same by yourself on your own computer.
+
+People are also mistaken about what a revocation does. It tells others not to use the key any more. But it does not lock old messages: whoever has a copy can go on reading them. Nobody can erase the name of a source once it has been read. Those who risk most are the people who wrote to Marek and never heard of Jana. While he can, he is the one who should ask them. What the newsroom owes its sources is for its lawyer to judge, not for the [plan](/grand-finale/en/glossary/#plan). The page for [journalists](/grand-finale/en/for/journalists/) says more."""
+id = "article-trouble"
+title = "The key is there and wants a passphrase"
+
+[[extra.article.sections]]
+body = """
+Take a photo that does not matter and encrypt it for yourself and for a person you trust. Before that, read each other your key fingerprints aloud when you meet. If the photo opens for them, you have done most of what this connector is meant to do one day, with ordinary tools and today.
+
+Then make a revocation certificate and store it separately. Nothing can be read with it, but whoever finds it can declare your key invalid. So do not leave it in your mailbox.
+
+Put no key into the plan. This version only simulates with a made-up document, and [encryption for the recipient](/grand-finale/en/features/encrypted-bundle/) is still a proposal. Play [Petra's return](/grand-finale/en/simulate/confidential-bundle-release/) all the same. Her [friends](/grand-finale/en/glossary/#friend) had signed, the nodes had agreed and a [hold](/grand-finale/en/glossary/#hold) of 24 hours was running. Petra spoke up after 11 hours, and her signature stopped everything. With a key this really is the last moment when your word changes anything. Decide how long a wait would be enough for you when you set [the hold](/grand-finale/en/features/escalation-and-grace/)."""
+id = "article-today"
+title = "One file, two keys"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -402,14 +489,14 @@ title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
 
 [[extra.tags]]
 id = "stopping"
@@ -428,7 +515,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["Consider whether encrypting the archives for the recipient as well is enough; then the key need not move.", "Prepare a revocation certificate and store it separately.", "Encrypt the private key on your own device for the named recipient and store only the bundle in the plan.", "Make the rule stricter than for messages: more attestations and a longer hold."]
 demo = "The confidential bundle simulation shows your signed stand-down during the hold stopping the handover before it becomes irreversible. The document is synthetic and holds no real key."
-failure = "Without enough evidence or the coordinators' agreement the bundle with the key is not released. A failed delivery is retried with the same bundle; the ledger makes sure the handover is recorded once."
+failure = "Without enough evidence or the coordinators' agreement the bundle with the key is not released. Today's version does not retry a failed delivery; a real carrier could send only the same bundle, and the ledger would record the handover once."
 inputs = ["an encrypted bundle with the private key, for a named recipient", "the plan's decision under a stricter rule"]
 interacts = "Belongs with the recovery package, where it can be bound together with other secrets. The signing keys you check in with are never handed over: the recipient could then answer for you."
 name = "Cryptographic key handover"

@@ -15,8 +15,8 @@ id = "forged-replies"
 inputs = ["A replayed cycle-0 reply", "A signature by a foreign key", "A wrong code", "A wrong nonce, [cycle](/grand-finale/en/glossary/#cycle) and [revision](/grand-finale/en/glossary/#plan-revision)"]
 kind = "use_case"
 lang = "en"
-og_alt = "Forged and replayed replies – A Grand Finale card illustrating the made-up people the page is for: An attacker replays an old reply, signs with a foreign key, guesses a code and answers another…"
-og_image = "social/en/use-case-forged-replies.png"
+og_alt = "Forged and replayed replies – A Grand Finale card picturing the made-up people the page is for: An attacker replays an old reply, signs with a foreign key, guesses a code and answers another…"
+og_image = "social/en/use-case-forged-replies.jpg"
 outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a [friends' quorum](/grand-finale/en/glossary/#quorum) and the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/forged-replies/"
 readers = ["family-friends", "whistleblowers", "maintainers-founders", "human-rights-defenders"]
@@ -40,6 +40,147 @@ description = "Test normal confirmation, forgery, outages, late replies and your
 id = "rehearse-then-review"
 path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
+
+[extra.article]
+characters = 7925
+checklist = ["Settle who opens the plan's record now and then. Refused attempts do not ring anybody by themselves.", "Protect your e-mail with two-step login for as long as you read the plan's codes there.", "Decide whether you want to answer with a code or only with a signature, and what you will do if you lose the key.", "Practise changing your key and signing the plan again before you need to do it in earnest.", "Go through all six attempts in the simulation and say for each what the forger was missing."]
+minutes = 8
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/activity/evidence-rejected/"
+title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.article.links]]
+path = "en/features/evidence-verification/"
+title = "Evidence verification"
+
+[[extra.article.links]]
+path = "en/features/rhai-policies/"
+title = "Your own plan rules"
+
+[[extra.article.links]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.article.links]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.article.links]]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.links]]
+path = "en/simulate/forged-replies/"
+title = "Simulation: Forged and replayed replies"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
+[[extra.article.links]]
+path = "en/feedback/refusal-explained/"
+title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.article.questions]]
+a = "No. An answer can only calm a cycle, never hurry it. A handover needs [verified silence](/grand-finale/en/glossary/#verified-silence), friends' signatures with their own keys, the agreement of the nodes and a hold that has run out. What someone after exactly that might try is described on the page about the [adversary](/grand-finale/en/people/adversary/)."
+q = "Can a forged answer bring a handover forward?"
+
+[[extra.article.questions]]
+a = "Not by how it looks, and not by the fact that it wants a code. A fraudster asks for a code too. Nor is the right day any proof. If in doubt, click nothing in the message and check in the plan's record whether a cycle is really running. Never send a code from your bank or another service, a password or money."
+q = "How do I know that a check-in really comes from my plan?"
+
+[[extra.article.questions]]
+a = "Nothing happens. The first one counts, the second is noted as a repeat. It is the same note that the first forgery got, and for that very reason you cannot tell from it alone whether an attacker was behind it or just an eager mail server."
+q = "What if my genuine answer is delivered twice?"
+
+[[extra.article.questions]]
+a = "First ask yourself whether it was yours: a mistyped code and an answer to an old message are common. The [explanation of the refusal](/grand-finale/en/feedback/refusal-explained/) tells you what did not fit. While the window is open, answer again, correctly. If you are certain that you sent nothing, and the signature keeps failing, change the key and check who can get into your mail."
+q = "There is a refused attempt in the record. What now?"
+
+[[extra.article.sections]]
+body = """
+The first of the six attempts is the best one. A day after the second cycle begins, someone sends Petra's own answer, the one she signed herself in the cycle before. Nothing about it is forged. The key is hers, the signature fits, the words are hers. If this were a password, the attacker would be in.
+
+But the plan does not check whether Petra has ever answered. It wants to know whether she has answered now. The old answer belongs to another question, and besides, it is already in the record, so the plan just marks it as the same thing delivered twice. This is where the run is decided. Had this one attempt worked, no other would have been needed.
+
+It is worth knowing for a quite ordinary reason too. You need neither hide nor delete old answers. Whoever reads them in a repository or a mail archive learns at most when you answered. They cannot use them for the next cycle. What happens to an entry the plan does not count is described on the page about [rejected evidence](/grand-finale/en/activity/evidence-rejected/)."""
+id = "article-point"
+title = "A genuine signature that no longer opens anything"
+
+[[extra.article.sections]]
+body = """
+The plan refused the five other attempts, and the reasons can be read almost like tracks:
+
+- **The signature does not fit.** The writer knows what an answer should look like but lacks Petra's key.
+- **A wrong code.** They have probably not read the text message with the code, and are guessing.
+- **Another check-in or another cycle.** They [hold](/grand-finale/en/glossary/#hold) something that belongs elsewhere.
+
+Yet Petra herself can produce the same reasons. She mistypes the code, answers an old message, or uses a check-in from before she changed the plan. For a stranger's key and for another version of the plan the record says the same thing: the signature does not fit. [Evidence verification](/grand-finale/en/features/evidence-verification/) tells you why something does not count, not who sent it or what they meant by it.
+
+That is why the plan concludes nothing from forgeries. At the end of the [window](/grand-finale/en/glossary/#window) it added up the valid answers and got zero, while the ways to Petra had worked. It is the same silence as if nothing at all had come. So it asked the [friends](/grand-finale/en/glossary/#friend), and when nobody had signed in 3 days, it stopped.
+
+Five refused attempts might seem reason enough to stop right away. A [rule of your own](/grand-finale/en/features/rhai-policies/) sees their number and can arrange that. But think it over. You would be giving an off switch to anyone able to send you a bit of nonsense. So the sample plan lets forgeries neither calm it nor stop it."""
+id = "article-reasons"
+title = "What the reason for a refusal gives away"
+
+[[extra.article.sections]]
+body = """
+Ana, Ben and Cyril got the same request as after any other missed window: Petra has not answered, try to get hold of her. That someone had posed as her six times was not in it. Yet they are the people who could use that most. Whoever fails with the plan may try ringing Ana, claiming to be Petra and saying that all is well. How to prepare people for that is covered on the page for [human rights defenders](/grand-finale/en/for/human-rights-defenders/), which tells the same run from the other side.
+
+Petra would have known of the attempts only if she had opened the record. The plan gave her no warning. Why she did not answer herself, the run does not say and the plan does not claim.
+
+And the attacker? They have nothing to show for it. They failed even at something that would be easy with an ordinary account: locking it. The plan blocks nothing after five bad attempts. Petra's correct answer would have counted until the end of the window just as well as on the first day.
+
+Still, nobody has won here. The attacker wanted quiet and did not get it. Petra wanted a plan that runs on, and has one that stands still. But it was not the forgeries that led to the pause, it was three empty spaces left by the friends. Anyone judging by the ending alone would credit the attacker with a success that is not theirs."""
+id = "article-seen"
+title = "The friends did not know about the forgeries"
+
+[[extra.article.sections]]
+body = """
+The one change that would turn everything round is uncomfortably small. The person guessing the code would only have had to read it on Petra's phone instead. The plan would have closed the cycle as confirmed, would not have asked the friends, and nothing suspicious would have been left in the record. It would have looked exactly like a [regular check-in](/grand-finale/en/use-cases/regular-check-in/), where Klára answers with the code from a message. That is the limit of all this protection: it spots a wrong key and a wrong code, it does not spot the wrong person with the right code.
+
+Nor is this only about the window. The right code for the same check-in stops the plan later too, when it is already asking the friends or while the hold is running. Someone who reads Petra's messages could keep the plan quiet in this way, cycle after cycle. She would find out only by coming across answers in the record that she never sent. That is one more reason to read not just the refused lines but the accepted ones as well.
+
+The good change is just as small. One genuine signature from Petra at any time during the window, and nobody would have cared about the forgeries around it.
+
+The third way leads through the friends. Had two of the three signed that they could not get hold of Petra, the nodes would have been asked next, and then the hold would have begun. Six forgeries would not have held it up for a moment. What that part looks like, and how it can still be stopped, is shown by her other story, about a [confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/)."""
+id = "article-otherwise"
+title = "If the code had been right"
+
+[[extra.article.sections]]
+body = """
+Both count as a [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/), but each rests on something else. A code rests on nobody reading your messages. A signature rests on nobody having taken your key. If you fear the first more, say because a colleague or a former partner can see into your mail, prefer a [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/) and take the ways with a code out of the plan. As long as they stay in, the right code still counts. You pay in comfort, and the sample plan's demand for two verified ways must drop too. If you keep only the ways that need a signature and then lose the key, you cannot answer even late, and you can no longer stop the plan yourself.
+
+Whichever you choose, [tying an answer to one check-in](/grand-finale/en/rules/evidence-binding/) applies to both and cannot be switched off.
+
+If you suspect something, do not tinker with the plan bit by bit. [Register a new key](/grand-finale/en/actions/register-a-key/) and sign a new version. Answers to the old version then stop fitting all at once, your own included, so do not reply to an old message afterwards.
+
+This version only simulates and has not faced any real attacker yet. All the more calmly you can [go through every forgery](/grand-finale/en/simulate/forged-replies/) and try to find a seventh that nobody here thought of. What the plan can do against whom, and what it cannot, is summed up in the [threat model](/grand-finale/en/architecture/threat-model/)."""
+id = "article-yours"
+title = "Code or signature: which lock do you trust"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -262,7 +403,7 @@ label = "Use cases"
 path = "en/use-cases/"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -866,6 +1007,18 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "step-9:window.2", "step-10:window.2", "step-11:window.2", "step-12:window.2", "step-13:window.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
+[[extra.read_in]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."

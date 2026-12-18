@@ -20,8 +20,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Teprve potvrzení přijetí říká, že tvoje odpověď prošla ověřením. Doručení samo nestačí. V tomto vydání se zpráva neposílá; totéž vyčteš ze stopy simulace."
 motives = ["Potřebuješ jistotu, že tvoje odpověď opravdu platí, ne jen že někam odešla.", "Chceš vědět, kdy přijde další výzva, abys mezi nimi mohl žít v klidu."]
-og_alt = "Potvrzení přijetí: tvoje odpověď platí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když plán ověří tvou odpověď a přiřadí ji k této výzvě, dá ti vědět, že platí a kdy…"
-og_image = "social/cs/feedback-confirmation-receipt.png"
+og_alt = "Potvrzení přijetí: tvoje odpověď platí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když plán ověří tvou odpověď a přiřadí ji k této výzvě, dá ti vědět, že platí a kdy…"
+og_image = "social/cs/feedback-confirmation-receipt.jpg"
 path = "zpetna-vazba/potvrzeni-prijeti/"
 position = [2, 10]
 readers = ["everyone"]
@@ -166,6 +166,18 @@ id = "challenge-notice"
 path = "zpetna-vazba/vyzva-k-potvrzeni/"
 title = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku"
 
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.read_in]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -248,7 +260,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

@@ -9,6 +9,7 @@ weight = 13
 alt = "en/for/human-rights-defenders/"
 alt_lang = "en"
 at_risk = true
+connector_groups = ["channels", "people", "crypto", "documents", "messages"]
 decision = "Rozhoduje podpis a vazba na tuto výzvu, ne jméno odesílatele. Podvrh ji nepotvrdí a sám také nic nespustí."
 helps = "Odpověď platí, jen když patří k této výzvě, k tomuto cyklu a k této verzi plánu a nese tvůj podpis nebo kód. Každý odmítnutý pokus zůstane v záznamu i s důvodem."
 id = "human-rights-defenders"
@@ -17,8 +18,8 @@ image_alt = "Ilustrace: tři podvržené podpisy jsou odmítnuté křížkem, š
 kind = "audience"
 lang = "cs"
 limit = "Grand Finale nechrání tebe, tvé klienty ani spisy a nikoho nevaruje. Kdo získá tvůj klíč nebo čte kódy v tvé poště, může odpovědět místo tebe."
-og_alt = "Obhájci lidských práv: cizí odpověď neprojde – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Někdo opakovaně odpovídá místo právničky. Podle čeho plán pozná podvrh, co o něm…"
-og_image = "social/cs/audience-human-rights-defenders.png"
+og_alt = "Obhájci lidských práv: cizí odpověď neprojde – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Někdo opakovaně odpovídá místo právničky. Podle čeho plán pozná podvrh, co o něm…"
+og_image = "social/cs/audience-human-rights-defenders.jpg"
 path = "pro-koho/obhajci-lidskych-prav/"
 portrait = "img/persona-human-rights-defenders.webp"
 readers = ["human-rights-defenders"]
@@ -34,6 +35,149 @@ id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.article]
+characters = 7394
+checklist = ["Projdi si, kdo všechno dnes umí číst tvou poštu a zprávy, včetně sdílených zařízení v kanceláři.", "Rozhodni, jestli má za odpověď stačit kód, nebo chceš jen podpis svým klíčem.", "Domluv se s přáteli, že kontakt s tebou podepíšou až po rozhovoru, nikdy po textové zprávě.", "Urči člověka, který přečte záznam, když se plán zastaví, a zastupitele pro případ, že zrovna nemůže.", "Vyškrtni z plánu jména klientů, spisové značky a všechno, podle čeho by se dali poznat.", "Přehraj si v simulaci všech šest podvrhů a u každého si přečti důvod odmítnutí."]
+minutes = 7
+outside = ["https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders", "https://www.accessnow.org/help/"]
+title = "Podrobně: jak na to ve tvé situaci"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.article.links]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.article.links]]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.article.links]]
+path = "zpetna-vazba/vysvetlene-odmitnuti/"
+title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.article.links]]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.article.links]]
+path = "simulace/podvrzene-odpovedi/"
+title = "Simulace: Podvržená a znovu použitá odpověď"
+
+[[extra.article.links]]
+path = "funkce/overeni-dukazu/"
+title = "Ověření důkazů"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.article.links]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.article.questions]]
+a = "Ne. Podvrh nic nepotvrdí a nic nespustí. K předání by musela vést celá cesta: [ověřené ticho](/grand-finale/slovnik/#verified-silence), podpisy dvou ze tří přátel, [shoda serverů](/grand-finale/slovnik/#node-agreement) a [ochranná lhůta](/grand-finale/slovnik/#hold). V Lucíině běhu nepodepsal žádný přítel, takže se plán zastavil dávno předtím."
+q = "Může podvržená odpověď spustit předání?"
+
+[[extra.article.questions]]
+a = "Z plánu ne. Zapíše, kdy pokus přišel, kterou cestou a proč neplatí, ale odesílatele nezkoumá a jeho jméno nehádá. Záznam může posloužit jako podklad pro odborníka na bezpečnost. Závěr, kdo za tím stojí, z něj sám neplyne."
+q = "Dozvím se, kdo se za mě vydával?"
+
+[[extra.article.questions]]
+a = "Platí tvoje odpověď. Jeden správný podpis cyklus zavře bez ohledu na to, kolik neplatných pokusů přišlo před ním nebo po něm. Odmítnuté zprávy tvůj hlas nijak neoslabí, ale podívej se na ně: říkají, že o tvé ticho někdo stojí."
+q = "Co když na výzvu odpovím já i podvodník?"
+
+[[extra.article.questions]]
+a = "Ne. Plán potřebuje vědět, koho se má zeptat, ne proč by tě někdo chtěl umlčet. Názvy případů, jména klientů i poznámky k nim nech tam, kde je chrání mlčenlivost. Pokud váháš nad svou konkrétní situací, začni u [příběhu Petry](/grand-finale/pro-koho/whistlebloweri/), která řeší předání podkladů."
+q = "Mám v plánu uvést, na jakých případech pracuji?"
+
+[[extra.article.sections]]
+body = """
+Ticho aspoň vyvolá otázku. Zpráva „jsem v pořádku, ozvu se po víkendu“ ji naopak zavře. Kolegové si oddechnou, schůzka se přesune a nikdo se neptá dál. Kdo by chtěl získat čas, nemusí Lucíi umlčet. Stačí mu pár slov napsaných za ni.
+
+Lucía má malou kancelář a zastupuje lidi, kterým se často nevěří. Ví tedy, jak málo stojí věta bez důkazu. U soudu by se nespokojila s tím, že dopis má správné jméno v hlavičce. U vlastních zpráv to ale všichni kolem ní dělají každý den: přijde to z jejího čísla, zní to jako ona, tak to bude ona. Styl se dá napodobit ze starých e-mailů a číslo je jen číslo.
+
+[Plán](/grand-finale/slovnik/#plan) proto klade jinou otázku. Neptá se, kdo zprávu poslal, ale jestli je to [vědomá odpověď na tuto výzvu](/grand-finale/pravidla/vedome-potvrzeni/), kterou mohl dát jen držitel klíče nebo kódu. Laskavý tón nepomůže a spěch také ne. Proč nestačí ani to, že je někdo zjevně online, vykládá [lekce o odpovědi a aktivitě](/grand-finale/akademie/vedome-potvrzeni/)."""
+id = "article-why"
+title = "Falešný klid je horší než ticho"
+
+[[extra.article.sections]]
+body = """
+Vzorový plán přijímá odpověď třemi cestami: e-mailem, SMS a podpisem v Git repozitáři. Stačí jedna. To je pohodlné, ale má to háček. U e-mailu a SMS se odpovídá kódem, takže kdo čte tvou schránku, může odpovědět taky. Silný klíč pak nepomůže, protože podvodník si vybere snazší dveře. Porovnej si, co dokazuje [odpověď e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) a co [podpis PGP klíčem](/grand-finale/konektory/detekce/vyzva-podepsana-pgp/).
+
+Jestli má kancelář společnou poštu nebo asistentku s přístupem, je to důvod kód nepoužívat. Cena je zřejmá: podepsat neumíš z půjčeného telefonu. Musíš si tedy vybrat, jestli se víc bojíš cizí odpovědi, nebo toho, že nestihneš včas odpovědět. Obojí najednou na minimum nedostaneš.
+
+Druhá volba se týká lidí. [Důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) podepisují vlastním klíčem, jestli tě zastihli. Lucíi se nehodí tři kolegové ze stejné chodby, protože stejný tlak nebo stejný výpadek by je postihl najednou. Lepší je směs: někdo z oboru, někdo z rodiny, někdo z jiného města. Každý z nich potřebuje svůj klíč a musí ho umět použít i za půl roku, až si na celou věc skoro nevzpomene."""
+id = "article-setup"
+title = "Nejslabší cesta určuje sílu celé odpovědi"
+
+[[extra.article.sections]]
+body = """
+První [výzvu](/grand-finale/slovnik/#challenge) Lucía podepíše už po 1 dni a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Za 14 dní od začátku prvního cyklu přijde na řadu další a tentokrát píše někdo jiný. Nejdřív vezme její starou, pravou odpověď a pošle ji znovu. Plán ji pozná jako opakování. Pak zkusí podpis cizím klíčem, uhodnutý kód, jinou výzvu, jiný cyklus a nakonec jinou verzi plánu. Všechno během prvních 5 dnů [okna](/grand-finale/slovnik/#window).
+
+Nic z toho neprojde, protože [důkaz platí jen tam, kam patří](/grand-finale/pravidla/vazba-dukazu/). Zajímavější je, co se stane se zápisy. U každého pokusu zůstane čas a důvod, takže po kanceláři nikdo nechce, aby hádala, co je pravé. Jak takové [odmítnutí s vysvětlením](/grand-finale/zpetna-vazba/vysvetlene-odmitnuti/) vypadá, stojí za přečtení dřív, než ho poprvé uvidíš doopravdy.
+
+Okno skončí po 7 dnech bez platné odpovědi. Plán osloví přátele a ti mají 3 dny. V tomhle běhu nepodepíše nikdo, takže chybí [shoda přátel](/grand-finale/pravidla/shoda-pratel/) a plán se zastaví. Nikdo nic nedostane. [Projdi si podvrhy jeden po druhém v simulaci](/grand-finale/simulace/podvrzene-odpovedi/) a představ si mezi nimi jediný pravý podpis od Lucíe. Cyklus by se zavřel a [přátel](/grand-finale/slovnik/#friend) by se plán vůbec neptal."""
+id = "article-course"
+title = "Šest pokusů a šest zápisů"
+
+[[extra.article.sections]]
+body = """
+Program se nedá ukecat, člověk ano. Kdo ovládne Lucíin účet, může napsat Aně: „Nic se neděje, klidně potvrď, že jsme spolu mluvily.“ Ana to myslí dobře a podepíše. Její podpis je pravý, klíč taky, a plán cyklus zavře. Jediná taková chyba stačí. Proto musí být předem jasné, co slovo „zastihla“ znamená: živý hovor, videohovor nebo osobní setkání, a při pochybnosti otázka, na kterou se odpověď v poště nenajde.
+
+Druhá potíž je krádež. Když někdo získá tvůj klíč, jeho podpis je pro plán tvůj podpis. Žádné [ověření důkazů](/grand-finale/funkce/overeni-dukazu/) to nerozliší. Stejně tak nepozná, že tě k vlastnímu podpisu někdo donutil. Obrana je mimo plán: dávat na klíč pozor a při podezření [vydat novou verzi plánu](/grand-finale/akce/upravit-plan/) s novým klíčem. Jak rychle to dokážeš, si vyzkoušej v klidném týdnu.
+
+A třetí věc se týká samotného zastavení. Šest podvrhů Lucíin plán nezastavilo, zastavilo ho až chybějící slovo přátel. Plán sám nikoho nevaruje, že se někdo snaží odpovídat místo ní. Že je v záznamu najednou tolik odmítnutých pokusů, si musí všimnout člověk. Když se tam nikdo nedívá, zůstane nejcennější informace ležet."""
+id = "article-trouble"
+title = "Co když podvodník nepíše plánu, ale přátelům"
+
+[[extra.article.sections]]
+body = """
+Kanceláři řekni hlavně to, co má udělat, když plán stojí. [Pozastavený plán](/grand-finale/zpetna-vazba/plan-pozastaven/) se sám nerozběhne, čeká na novou verzi s tvým podpisem. Někdo proto musí mít za úkol záznam otevřít, přečíst odmítnuté pokusy a zkusit tě najít jinou cestou. Lucía na to určí jednoho člověka a jednoho zástupce. „Podívá se na to někdo z nás“ v praxi znamená nikdo.
+
+Klienti o plánu slyšet nemusí, ale musí vědět, co bude s jejich věcí, když jejich právnička nebude k zastižení. To je otázka zastupování a mlčenlivosti, ne programu. Kdo smí převzít spis a co z něj smí vidět, si ověř u své advokátní komory. Teprve podle toho vybírej příjemce. Přítel, který je na seznamu jen proto, že umí podepisovat, nemá mít ke spisům žádný přístup.
+
+Rodina se zeptá jinak: „Poznáme, že je to opravdu od tebe?“ Odpověz poctivě. Plán to pozná u své výzvy. U běžné zprávy to musíte poznat vy, stejně jako dosud. Právě proto je dobré se doma domluvit, že na naléhavou prosbu po síti nikdo nic neposílá a nejdřív zavolá zpátky na číslo, které už zná."""
+id = "article-people"
+title = "Kancelář, klienti a ten, kdo čte záznam"
+
+[[extra.article.sections]]
+body = """
+Tahle verze nic neposílá ani nehlídá. Lucía i její podvodník jsou smyšlení a běží jen v simulaci. Plán nezabezpečí tvůj telefon, neochrání klienty a nepřivolá pomoc. Jestli máš podezření, že tvou poštu čte někdo další, nečekej na žádný plán a ozvi se lidem, kteří se tím zabývají.
+
+[Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders) pomáhají obhájcům lidských práv, kteří jsou v ohrožení, a na stránce mají chráněný formulář pro první kontakt. Pro napadené účty a zařízení je tu [linka digitální bezpečnosti Access Now](https://www.accessnow.org/help/). Pracuje ve dne v noci, zdarma a v několika jazycích včetně španělštiny. Nejdřív si ověří, že jí tvůj případ přísluší. Přečti si předem, co od tebe bude potřebovat, a pro první zprávu zvol zařízení, kterému věříš.
+
+Plán se hodí až na to, co zbude potom: aby tvoje „ano“ nešlo napsat bez tebe. Jestli předáváš i důvěrné podklady, podívej se, jak funguje [odvolání před předáním balíku](/grand-finale/scenare/predani-duverneho-balicku/). Co všechno se počítá jako důkaz a co ne, má na jednom místě téma [důkazy a podpisy](/grand-finale/temata/dukazy-a-podpisy/)."""
+id = "article-elsewhere"
+title = "Kdo pomáhá obhájcům, když jde o ně samé"
 
 [[extra.connectors_detection]]
 description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
@@ -151,7 +295,7 @@ label = "Projít podvržené odpovědi"
 path = "simulace/podvrzene-odpovedi/"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -190,6 +334,22 @@ label = "Příběh"
 path = "scenare/podvrzene-odpovedi/?view=story"
 title = "Podvržená a znovu použitá odpověď"
 view = "story"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
 
 [[extra.related_audiences]]
 description = "Sdílí: Předání důvěrného balíku a odvolání v ochranné lhůtě · Podvržená a znovu použitá odpověď · Důkaz je vázaný na plán, cyklus, účel a výzvu · Ověření důkazů"

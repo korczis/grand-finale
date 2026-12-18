@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "confidential-bundle"
 kind = "simulation"
 lang = "cs"
-og_alt = "Předání důvěrného balíku a odvolání v ochranné lhůtě – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17…"
-og_image = "social/cs/simulation-confidential-bundle.png"
+og_alt = "Předání důvěrného balíku a odvolání v ochranné lhůtě – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17…"
+og_image = "social/cs/simulation-confidential-bundle.jpg"
 path = "simulace/predani-duverneho-balicku/"
 readers = ["whistleblowers"]
 timeline_alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
@@ -490,6 +490,62 @@ path = "simulace/vypadek-kontaktu/"
 state = "paused"
 state_label = "Pozastaveno"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-repozitare/"
+title = "Zveřejnění soukromého repozitáře, když se neozveš"
+
+[[extra.read_in]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.read_in]]
+path = "konektory/predani/oznameni-v-messengeru/"
+title = "Zpráva přes Matrix nebo Telegram, když se neozveš"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-webove-stranky/"
+title = "Webová stránka, která vyjde, až to plán dovolí"
+
+[[extra.read_in]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
+
+[[extra.read_in]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

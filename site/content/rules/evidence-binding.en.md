@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-forged-and-replayed.en.json"]
 id = "evidence-binding"
 kind = "rule"
 lang = "en"
-og_alt = "Evidence is bound to plan, cycle, purpose and challenge – A Grand Finale card illustrating the made-up people the page is for: Every signed statement carries the plan digest, cycle, nonce and expiry…"
-og_image = "social/en/rule-evidence-binding.png"
+og_alt = "Evidence is bound to plan, cycle, purpose and challenge – A Grand Finale card picturing the made-up people the page is for: Every signed statement carries the plan digest, cycle, nonce and expiry, so…"
+og_image = "social/en/rule-evidence-binding.jpg"
 path = "en/rules/evidence-binding/"
 proposed = false
 questions = []
@@ -316,7 +316,7 @@ status = "simulated"
 title = "Regular check-ins"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -399,6 +399,30 @@ description = "An answer for another cycle, someone else's signature, a damaged 
 id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
+
+[[extra.read_in]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/connectors/detection/telegram-bot-check-in/"
+title = "Check in through a Telegram bot"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.read_in]]
+path = "en/connectors/detection/passkey-check-in/"
+title = "Checking in with a passkey, no password"
+
+[[extra.read_in]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
 
 [extra.source]
 path = "crates/gf-model/src/evidence.rs"

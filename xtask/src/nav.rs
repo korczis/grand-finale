@@ -592,7 +592,10 @@ fn shows(reference: &str, rule: &str, detail: &str) -> bool {
 pub fn shared_element(reference: &str) -> bool {
     matches!(
         reference,
-        "effect.simulated_release" | "evidence.attestation" | "evidence.activity"
+        "effect.simulated_release"
+            | "evidence.attestation"
+            | "evidence.activity"
+            | "node.attestation"
     )
 }
 

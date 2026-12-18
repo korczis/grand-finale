@@ -9,6 +9,7 @@ weight = 8
 alt = "pro-koho/integratori/"
 alt_lang = "cs"
 at_risk = false
+connector_groups = ["observation", "crypto", "channels", "code", "continuity", "secrets"]
 decision = "The node agreement threshold (2 of 3) within a round decides; after the last round without agreement the plan pauses."
 helps = "The same decision engine runs on the command line and in a browser, and reaches the same result bit for bit. The running plan enforces authority, not a form. The plan's nodes are only simulated so far."
 id = "self-hosters"
@@ -17,8 +18,8 @@ image_alt = "Illustration: two nodes acknowledge the same state, a third holds a
 kind = "audience"
 lang = "en"
 limit = "Grand Finale runs nothing for you: no hosted service, no backups and no monitoring of your machines."
-og_alt = "For integrators and self-hosters: one plan, one decision – A Grand Finale card illustrating the made-up people the page is for: Self-hosted check-in and escalation workflows: run it yourself, read…"
-og_image = "social/en/audience-self-hosters.png"
+og_alt = "For integrators and self-hosters: one plan, one decision – A Grand Finale card picturing the made-up people the page is for: Self-hosted check-in and escalation workflows: run it yourself, read every…"
+og_image = "social/en/audience-self-hosters.jpg"
 path = "en/for/self-hosters/"
 portrait = "img/persona-self-hosters.webp"
 readers = ["self-hosters"]
@@ -46,6 +47,178 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[extra.article]
+characters = 8904
+checklist = ["Run the simulation with the nodes switched off, and at each step ask yourself whether you would have decided the same.", "List what your servers have in common: power, provider, account, the backup of their keys and the night they update.", "Ask one administrator outside the company whether they would host the third node one day.", "Try your own rule mainly on the cases where everything should stay put.", "Note what on your machines ends by itself when nobody looks after them for a longer time.", "Set up emergency access to your passwords. You need not wait for any plan to do that."]
+minutes = 9
+outside = ["https://bitwarden.com/help/emergency-access/", "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"]
+title = "In detail: how to go about it in your situation"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/people/coordinator/"
+title = "Coordinator (a plan server): checks that everyone sees the same"
+
+[[extra.article.links]]
+path = "en/features/rhai-policies/"
+title = "Your own plan rules"
+
+[[extra.article.links]]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.article.links]]
+path = "en/features/visual-editor/"
+title = "Plan editor"
+
+[[extra.article.links]]
+path = "en/simulate/no-node-agreement/"
+title = "Simulation: Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/features/simulator/"
+title = "Simulator with virtual time"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.article.links]]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.article.links]]
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/architecture/self-hosted-check-ins/"
+title = "Self-hosted check-in and escalation workflows"
+
+[[extra.article.links]]
+path = "en/features/self-hosting/"
+title = "Self-hosted independent nodes"
+
+[[extra.article.links]]
+path = "en/architecture/distributed-coordination/"
+title = "Distributed coordination: what is simulated and what is a design"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
+
+[[extra.article.links]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
+[[extra.article.questions]]
+a = "Not deploy it, only try it out. You can check, sign and replay it on your computer, but the nodes do not talk over a network and nothing is sent anywhere. The keys in the samples are public on purpose, so do not use them for anything else."
+q = "Can I deploy the plan on my own servers today?"
+
+[[extra.article.questions]]
+a = "With two you choose between two bad options. Either both must agree, and then every outage stops the plan. Or one is enough, and then it decides alone. Three is the smallest number that can bear one fault and still gives no single machine the final say."
+q = "Would two nodes not be enough?"
+
+[[extra.article.questions]]
+a = "No. In the sample where a [more careful rule wants every friend to sign](/grand-finale/en/use-cases/cautious-policy/), one missing signature stopped the plan. Fewer mistakes mean more [pauses](/grand-finale/en/glossary/#pause), and each pause needs a person to read it. Choose which of the two troubles you less in practice."
+q = "Is a stricter rule always better?"
+
+[[extra.article.questions]]
+a = "Above all the runs in which nothing should happen: a forged answer, a late answer, and a way that nobody sent a report on. The lesson on [practising a plan beforehand](/grand-finale/en/academy/rehearse-and-review/) offers an order that makes sense. In each run read the reason, not only the result."
+q = "What should I test besides nodes going down?"
+
+[[extra.article.sections]]
+body = """
+Vít looks after the servers of a small company and puts little faith in the words of a manual. "Fault tolerant" often means that nobody has tried to switch it off yet. With a website such a gap is easy to spot: the page is down and somebody calls. A [plan](/grand-finale/en/glossary/#plan) that is to hand something over one day can do worse. Everything runs, only the decision is wrong and cannot be taken back.
+
+So Vít does not only ask whether the plan survives a fault. He asks what it does in one. When a machine fails, a website should keep serving as many people as it can. Here the opposite holds: when there is no reason to go on, everything should stop, even if that means nothing is handed over. If you have spent years tuning for uptime, you have to turn that reflex around.
+
+The base of it is [node agreement on the same state](/grand-finale/en/rules/node-agreement/). Each node signs which version of the plan it sees, which [cycle](/grand-finale/en/glossary/#cycle) and round is running, and how much evidence has come in so far. It signs nothing about how you are. That is up to your [friends](/grand-finale/en/glossary/#friend). The page about the [coordinator](/grand-finale/en/people/coordinator/) describes what such a machine does and what is none of its business."""
+id = "article-why"
+title = "First find out which way the plan falls"
+
+[[extra.article.sections]]
+body = """
+The sample plan has three nodes and wants two of them to agree. It can lose one, then, but only if the others do not fail for the same reason. Three containers on one machine are one node. Three virtual machines under one account vanish when a single payment does not go through. Before you build anything, go through four things:
+
+- **Place.** Each machine on different power and with a different provider.
+- **Administrator.** Whoever has admin rights on two of the nodes holds the whole agreement.
+- **Keys.** Each node signs with its own. If they all sit in one backup, stealing that backup is enough.
+- **Updates.** Never all on the same night. A shared bug would bring them down at once.
+
+The other half of the setup is [your own rules](/grand-finale/en/features/rhai-policies/). With them you can change when the plan asks your friends and how long it waits for them. Still, [the rule proposes and the plan keeps the bounds](/grand-finale/en/rules/policy-proposes-host-enforces/). In the sample the wait may take from 1 day to 7 days. The number of signatures can only go up. A rule sees no clock, no network and no files, and when it fails, the plan stops.
+
+You can read the whole text of the plan and change it in the [editor](/grand-finale/en/features/visual-editor/) too. It is a form, so you cannot draw in it. Any change of content voids the signature, and the edited plan waits until you approve it again."""
+id = "article-setup"
+title = "Three nodes that do not fail together"
+
+[[extra.article.sections]]
+body = """
+Vít changes only one thing at a time when he tests. So he let every other condition be met: the ways to him worked for all 7 days, he did not answer, and two friends signed that they had not reached him. If the plan had a weak spot, it would show here. Only the agreement is missing, and [one node is left alone with it](/grand-finale/en/simulate/no-node-agreement/).
+
+The first round takes 1 day. Node A signs, B and C stay silent. When the round ends a second one opens, and A has to sign again, because an approval belongs to one round only and does not carry over. It ends the same way. The plan has no further round, so it stops. The [hold](/grand-finale/en/glossary/#hold) never starts, which leaves nothing to [stand down](/grand-finale/en/glossary/#stand-down) from.
+
+It pays to walk through the same thing with a small change. In another run the [network comes back after the first round](/grand-finale/en/use-cases/recovery-after-lost-connection/) and the plan goes on. Watch the node there that answered in time but with an older state of the evidence. Its vote not only did not count, it ended the whole round. One node showing a different state before two have agreed is enough for the round to fail.
+
+And finally, what Vít came for. The [simulator](/grand-finale/en/features/simulator/) plays the same [scenario](/grand-finale/en/glossary/#scenario) in the browser and on the command line. Both runs end with a fingerprint of the whole decision. Compare them. If they match, both programs came to the same result by the same path."""
+id = "article-course"
+title = "What a day with a single node left looks like"
+
+[[extra.article.sections]]
+body = """
+The first weak spot is you. If Vít runs all the nodes, agreement protects him from a fault, not from losing his own laptop with all the logins on it. Whoever gets into that gets in everywhere. And whoever holds readable content and the means to send it need not ask the plan at all. The [threat model](/grand-finale/en/architecture/threat-model/) says so openly. The cure, content encrypted for the recipient and a split key, is only a proposal so far.
+
+The second weak spot is easy to miss. The plan should work when you are silent, but it runs on machines that need you of all people. A disk fills up, a certificate runs out, the card at the provider stops working. The nodes may be gone before the waiting is over. That breaks nothing, it only means that nothing is handed over either. So go through your bank statements and note what is paid by hand and what is charged to your own card.
+
+The third trap is monitoring. Vít has a script for everything, so it occurs to him to let a script answer as well. But a [regular signal from a script](/grand-finale/en/connectors/detection/scheduled-heartbeat/) shows only that the script runs. If you gave it your key, the plan could not tell, and the check would lose its point.
+
+You need not worry about a shortcut around your friends, though. A plan with any way to the handover other than a [safe path](/grand-finale/en/rules/safe-path-to-an-effect/) is refused outright, and the same is checked again while it runs."""
+id = "article-trouble"
+title = "What three nodes do not help against"
+
+[[extra.article.sections]]
+body = """
+An independent node means another person. A good candidate is an administrator you swap favours with, who has their own machines, their own backups and their own mind. Tell them beforehand what they would be taking on. Running a node shows when check-ins go out and when answers come, and that is sensitive. Read together what the [operator of a plan](/grand-finale/en/people/operator/) sees and does not see. Then agree how they let you know when they want to switch the machine off. Offer them the same in return. And do not align your setups. Their different system and habits are an advantage to you.
+
+Talk differently to the friends who are to sign. Ana and Ben need not know what a node is. They are asked whether they reached you, and "his website is up" does not answer that. If both are administrators, tell them twice, because they are the very people who would look at the monitoring and not pick up the phone.
+
+That leaves the question of who takes a look when the plan stops. A [paused plan](/grand-finale/en/feedback/plan-paused/) does not rouse anybody, and it takes a new version signed by you to start it again. This has a hard consequence: if you cannot sign, it stays where it is. So nothing the company needs to keep running may depend on it alone."""
+id = "article-people"
+title = "Whom to ask for the third node"
+
+[[extra.article.sections]]
+body = """
+Today you can check, sign and replay a plan on your own computer. [Running it locally](/grand-finale/en/architecture/self-hosted-check-ins/) keeps the log in a folder, picks up from it at the next start and does not repeat a step already done. The nodes, the ways to you, the reports on their state and the handover itself are simulated. A network between the nodes, running unattended and the care of real keys are only proposed. The goal is [running it yourself with no central server](/grand-finale/en/features/self-hosting/), but it is not here yet. The page about [agreement among several nodes](/grand-finale/en/architecture/distributed-coordination/) says exactly where the line is.
+
+The company should not wait for that. Write an [operations runbook](/grand-finale/en/connectors/release/infrastructure-runbook-handover/) now: what runs where, who pays for it and how to shut it down safely. Passwords do not belong in it. Your colleague should have their own account on the servers and [their own access key](/grand-finale/en/connectors/release/ssh-key-handover/), not a copy of yours.
+
+For passwords, [emergency access in Bitwarden](https://bitwarden.com/help/emergency-access/) fits well; it is part of the paid plans. The person you chose asks for it, a wait you have set begins, and you can refuse the request. But they need an account on the same server as you. If you host that server yourself, check what is left of it once the machine is down. For repositories on a personal account you can [name a successor on GitHub itself](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories)."""
+id = "article-elsewhere"
+title = "What really runs today, and what to arrange elsewhere"
 
 [[extra.connectors_detection]]
 description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
@@ -661,6 +834,14 @@ label = "Decisions"
 path = "en/use-cases/no-node-agreement/?view=decisions"
 title = "Missing node agreement leads to a pause"
 view = "decisions"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"

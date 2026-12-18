@@ -20,8 +20,8 @@ kind_singular = "Akce"
 lang = "cs"
 lead = "Každý, kdo v plánu něco podepisuje, k tomu potřebuje vlastní klíč. Registrace určí, čí podpis plán uzná a k čemu."
 motives = ["Chceš, aby plán uznal jen podpisy lidí, které jsi vybral, a nikoho jiného.", "Přítel chce mít jistotu, že za něj nikdo nemůže podepsat svědectví."]
-og_alt = "Zaregistrovat klíč: kdo smí v plánu podepisovat – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen…"
-og_image = "social/cs/actions-register-key.png"
+og_alt = "Zaregistrovat klíč: kdo smí v plánu podepisovat – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen…"
+og_image = "social/cs/actions-register-key.jpg"
 path = "akce/zaregistrovat-klic/"
 position = [6, 10]
 readers = ["everyone"]
@@ -107,6 +107,46 @@ id = "stand-down"
 path = "akce/odvolat/"
 title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
 
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.read_in]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.read_in]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.read_in]]
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
+[[extra.read_in]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-ssh-pristupu/"
+title = "SSH přístup k serverům pro nástupce bez sdílení klíče"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -179,7 +219,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

@@ -14,8 +14,8 @@ editor = "en/simulate/"
 id = "trusted-person-reaches"
 kind = "simulation"
 lang = "en"
-og_alt = "Someone you trust gets in touch – A Grand Finale card illustrating the made-up people the page is for: Someone you trust gets in touch: 7 steps, outcome “closed”. The command line's engine, in your…"
-og_image = "social/en/simulation-trusted-person-reaches.png"
+og_alt = "Someone you trust gets in touch – A Grand Finale card picturing the made-up people the page is for: Someone you trust gets in touch: 7 steps, outcome “closed”. The command line's engine, in your…"
+og_image = "social/en/simulation-trusted-person-reaches.jpg"
 path = "en/simulate/a-trusted-person-gets-in-touch/"
 readers = ["away-for-a-while"]
 timeline_alt = "Timeline (derived from the simulation): Someone you trust gets in touch"
@@ -209,6 +209,18 @@ path = "en/simulate/evening-walk-home/"
 state = "effected"
 state_label = "People told"
 title = "An evening walk home: one notice and nothing more"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

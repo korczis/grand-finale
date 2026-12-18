@@ -9,6 +9,7 @@ weight = 10
 alt = "en/for/living-alone/"
 alt_lang = "en"
 at_risk = true
+connector_groups = ["channels", "people", "messages"]
 decision = "Rozhoduje, jestli Karel do 7 dnů vědomě odpoví. Stačí jediný podpis nebo kód, a je jedno, kterou cestou přijde."
 helps = "Stačí jedna vědomá odpověď za cyklus a nic dalšího se neděje. Plán tě nesleduje. Přátel se zeptá, až když okno skončí bez odpovědi a cesty k tobě prokazatelně fungovaly."
 id = "living-alone"
@@ -17,8 +18,8 @@ image_alt = "Ilustrace: telefon s potvrzením, klidná řada kontrol, z nichž p
 kind = "audience"
 lang = "cs"
 limit = "Grand Finale není tísňové tlačítko: nepozná pád ani nevolnost a nikoho k tobě nepošle. Výzva chodí jen jednou za 14 dní, takže na rychlou pomoc si nech telefon a lidi kolem sebe."
-og_alt = "Žiješ sám: občas odpovíš a máš svůj klid – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak vypadá běžný cyklus pro člověka, který žije sám: jedna vědomá odpověď stačí…"
-og_image = "social/cs/audience-living-alone.png"
+og_alt = "Žiješ sám: občas odpovíš a máš svůj klid – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak vypadá běžný cyklus pro člověka, který žije sám: jedna vědomá odpověď stačí…"
+og_image = "social/cs/audience-living-alone.jpg"
 path = "pro-koho/ziju-sam/"
 portrait = "img/persona-living-alone.webp"
 readers = ["living-alone"]
@@ -34,6 +35,155 @@ id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.article]
+characters = 7838
+checklist = ["Vyber cestu, kterou už dnes používáš. Když jsou to esemesky, nepouštěj se kvůli plánu do ničeho nového.", "Spoj odpověď s něčím, co děláš rád, třeba se zaléváním nebo s ranním čajem.", "Najdi tři lidi, kterých se plán smí zeptat, a ať aspoň jeden bydlí tak blízko, že u tebe může zazvonit.", "Dej někomu z nich klíče od bytu, nebo mu řekni, kdo je má.", "Domluv se s rodinou, že za tebe nikdo neodpovídá, ani v dobrém.", "Ujasni si, co použiješ při pádu nebo nevolnosti. Plán to není.", "Pusť si běžný cyklus v simulaci a ukaž ho dětem, než jim cokoli vysvětlíš."]
+minutes = 8
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.zivot90.cz/"]
+title = "Podrobně: jak na to ve tvé situaci"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "simulace/bezne-potvrzeni/"
+title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.article.links]]
+path = "zpetna-vazba/cyklus-uzavren/"
+title = "Cyklus uzavřen: jak skončil a co bude dál"
+
+[[extra.article.links]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.article.links]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.article.links]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.article.links]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.article.links]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.questions]]
+a = "Ne. Dokud odpovídáš, nedozví se nic, ani že se plán ptal. Ozve se jim teprve tehdy, když okno skončí bez odpovědi a cesty k tobě fungovaly. Kdo chce vědět víc, ať ti zavolá."
+q = "Uvidí děti, kdy jsem odpověděl?"
+
+[[extra.article.questions]]
+a = "Plán nepozná, kde jsi. Po skončení okna se zeptá lidí, které sis vybral. Stačí, když tě některý z nich navštíví a podepíše, že tě zastihl, a cyklus se zavře. Proto se hodí mít mezi nimi i [nouzový kontakt z rodiny](/grand-finale/konektory/detekce/nouzovy-kontakt/), kterému by z nemocnice volali."
+q = "Co když budu v nemocnici bez telefonu?"
+
+[[extra.article.questions]]
+a = "Odpověz i tak. [Pozdní platná odpověď](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) plán zastaví, dokud neskončí [ochranná lhůta](/grand-finale/slovnik/#hold). Nejspíš ti mezitím jen zavolá někdo, koho sis sám vybral. Poděkuj mu, vzal svůj slib vážně."
+q = "Co když si vzpomenu pozdě?"
+
+[[extra.article.questions]]
+a = "Na samotnou odpověď ne, opsat kód z SMS stačí. S nastavením si nech pomoct od někoho trpělivého a chtěj, aby ti všechno ukázal dvakrát. Odpovídat a rozhodovat o lidech v plánu máš ale vždycky ty."
+q = "Musím umět s počítačem?"
+
+[[extra.article.sections]]
+body = """
+Karlovy děti to myslí dobře. Rády by volaly každé ráno a slyšely, že táta vstal. Karel ale tuší, jak by to dopadlo. Hovor by brzy zvedal jen proto, aby se na druhé straně nikdo nelekl. Z otázky „jak se máš“ by zbylo „jsi tam?“ a z povídání o kytkách by se stala docházka.
+
+Odmítnout děti úplně ale taky nechce. Kdo bydlí sám, může zmizet lidem z očí, aniž by si toho hned všimli. Ne proto, že by jim byl lhostejný. Syn si myslí, že s ním mluvila dcera, dcera počítá se sousedkou a sousedka ví, že přece volají děti. Každý má kousek pravdy a nikdo celek.
+
+Karel proto hledal dohodu, která ho nebude nic stát, když je všechno v pořádku. Jednou za čas dá najevo, že tu je, a tím to končí. Musí to ale udělat sám a schválně, říká pravidlo o [vědomém potvrzení](/grand-finale/pravidla/vedome-potvrzeni/). Rozsvícené [okno](/grand-finale/slovnik/#window), nákup zaplacený kartou ani otevřený e-mail za odpověď neplatí. [Plán](/grand-finale/slovnik/#plan) se po nich ani nepídí. A to je ta důstojná část: nikdo nesleduje, kdy Karel vstává, kam chodí a jestli dnes mluvil s lidmi. Zeptá se ho a počká, co řekne."""
+id = "article-why"
+title = "Mezi dozorem a zapomenutím"
+
+[[extra.article.sections]]
+body = """
+Karel má na odpověď 7 dní a [pravidelná výzva](/grand-finale/funkce/pravidelne-vyzvy/) se vydává po 14 dnech. Tak dlouhé okno není lenost. Dovolí ti odjet za sestrou, proležet rýmu nebo nechat mobil den v předsíni, aniž bys někoho vyplašil. Potíž bývá spíš v paměti. Pomáhá spojit odpověď s něčím, co děláš stejně. Karel by ji mohl mít u konve na zalévání.
+
+Cestu vybírej podle zvyku, ne podle toho, co je modernější. [Odpověď kódem z SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) zvládne i starý telefon s tlačítky. [Potvrzení e-mailem](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) sedne tomu, kdo si poštu čte u snídaně. Karel má ještě třetí cestu, podepsanou odpověď do Git repozitáře. To je úložiště na počítači, které mu připravila vnučka. Stačí mu vždycky jen jedna z nich.
+
+A teď to, co se snadno přehlédne. Kdo ti s nastavením pomáhá, neměl by si nechat klíč. Kdyby vnučka mohla podepisovat za dědu, jeho odpověď by už neříkala nic o něm. Stejně tak dopadne dcera, která mu při nedělní návštěvě ochotně opíše kód z mobilu. Myslí to hezky, a přitom právě vyřadila jedinou věc, kvůli které plán existuje. Pomoc s přístrojem ano, odpověď ne."""
+id = "article-setup"
+title = "Jak to zařídit, aby to neobtěžovalo"
+
+[[extra.article.sections]]
+body = """
+Většina příběhů na tomhle webu má zápletku. Karlův ne, a proto stojí za přečtení. [Výzva](/grand-finale/slovnik/#challenge) odejde třemi cestami a Karel ji nechá být. Zrovna přesazuje kytky. Po 2 dnech si sedne k počítači a odpoví podpisem. Plán ověří, že podpis patří jemu a míří k této výzvě, a [cyklus](/grand-finale/slovnik/#cycle) zavře.
+
+Podruhé je to ještě kratší. Další výzva odejde 14 dní po té první, Karel do 1 dne opíše kód z SMS a vrátí se k čaji. Kód platí jen pro tuhle jednu výzvu. Na příště by už neplatil, takže si ho nemusí nikam psát ani pamatovat.
+
+Teď si představ, co z toho mají děti. Nic. Nepřišlo jim upozornění, tabulka ani zelená tečka. [Projdi si oba cykly v simulaci](/grand-finale/simulace/bezne-potvrzeni/) a všímej si hlavně toho, co v průběhu chybí: otázka [přátelům](/grand-finale/slovnik/#friend), rozhodování serverů, jakákoli zpráva ven. Zůstane jen krátký zápis v plánu, [jak cyklus skončil](/grand-finale/zpetna-vazba/cyklus-uzavren/) a kdy začne další. Takhle má vypadat skoro celý život takového plánu. Jestli tě to trochu nudí, je nastavený dobře.
+
+Pro srovnání se podívej i na chvíli, kdy odpověď nepřijde. U Jany se plán zeptal přátel, kamarádka jí prostě zavolala a [jeden podpis všechno ukončil](/grand-finale/scenare/potvrzeni-pritelem/)."""
+id = "article-course"
+title = "Dva cykly, ve kterých se nic nestane"
+
+[[extra.article.sections]]
+body = """
+Nejdřív to nejdůležitější: je pomalý. Řekněme, že Karel odpoví ráno a odpoledne už nebude moct k telefonu. Další výzva odejde až ve svém termínu, jednou za 14 dní. Pak běží 7 dní na odpověď. Teprve potom se plán zeptá přátel, a ti mají ještě 3 dny. Na pád v koupelně je to k ničemu. Zkrátit rozestup nepomůže: na rychlou pomoc by to pořád nestačilo a z klidu by byla zase docházka.
+
+Plán také nevidí do bytu. O mobilu vypnutém v kapse kabátu víš jen ty. SMS odešla, pošta běžela, a tak se ticho počítá. Přátelé dostanou otázku, někdo zazvoní a najde Karla na balkoně. Trapné to být nemusí, když si předem řeknete, že se to jednou stane. Něco jiného je porucha po cestě. Když se nedá doložit, že po celé okno fungovaly aspoň dvě ze tří cest, platí, že [neznámý stav není mlčení](/grand-finale/pravidla/neznamy-stav/). Plán se zastaví, přátel se neptá a čeká na člověka.
+
+A pak jsou tu podvodníci. Zpráva, která vypadá jako výzva, může přijít od kohokoli. Pravá chce jediné: opsat zpátky kód, který stojí přímo v ní. Kód od banky nebo z jiné služby nikdy nikomu neposílej, ať o něj prosí kdokoli. Výzva po tobě nechce ani heslo, číslo karty nebo peníze. Když chce, smaž ji a zavolej někomu z rodiny. Co se za odpověď počítá a co ne, ukazuje krátká [lekce o vědomé odpovědi](/grand-finale/akademie/vedome-potvrzeni/)."""
+id = "article-trouble"
+title = "Co plán nepozná a kdy zbytečně zneklidní"
+
+[[extra.article.sections]]
+body = """
+Věta „nevolejte mi každé ráno“ zní jako zabouchnuté dveře. Zkus ji otočit: „Volejte, když si chcete povídat. Kontrolovat mě nemusíte, na to máme dohodu.“ Dětem tím nebereš místo ve svém životě, jen jednu povinnost. Karel navíc získá hovory, ve kterých se mluví o něčem jiném než o tom, jestli vstal včas.
+
+Pak proberte, koho se plán smí zeptat. Děti jsou první nápad, ale dcera z druhého konce republiky u dveří nezazvoní. Dobrá trojice může být dcera, soused a kamarád od karet. Každý z těchto [důvěryhodných kontaktů](/grand-finale/funkce/duveryhodne-kontakty/) má vlastní klíč a jediný podpis „zastihl jsem ho“ cyklus zavře. Nic dalšího se po nich nechce. Nemají hlásit, jak to u tebe vypadá, jestli jíš a jestli máš uklizeno. Kdo tu roli přijme, ať si přečte, [co jeho podpis znamená](/grand-finale/pro-koho/rodina-a-pratele/), a hlavně ať ví, že smí i odmítnout.
+
+Jednu věc řekni rovnou. Když plán mlčí, není to zpráva, že je táta v pořádku. Znamená to jen, že nemá důvod se ptát. Kdo si to splete, přestane volat úplně, a to by byla špatná výměna. A vnučka, která všechno nastavila? Ať to ukáže ještě někomu. Až si Karel pořídí nové číslo, bude potřeba [plán upravit a znovu podepsat](/grand-finale/akce/upravit-plan/), a ona může být zrovna na prázdninách."""
+id = "article-people"
+title = "Jak to říct dětem, aby se neurazily"
+
+[[extra.article.sections]]
+body = """
+Dnešní verze je jen simulace. Žádnou SMS nepošle a nikoho se nezeptá, takže kvůli ní neruš nic, co ti teď funguje. Ani hotový plán by nebyl hlídač zdraví. Když je zle, volá se [evropská tísňová linka 112](https://digital-strategy.ec.europa.eu/en/policies/112). Jestli se bojíš pádu, poohlédni se po tísňové péči, tedy po tlačítku, které máš u sebe. Nabízí ji třeba [organizace Život 90](https://www.zivot90.cz/), která má i bezplatnou linku pro seniory, když si chceš jen s někým promluvit.
+
+Nejvíc práce stejně udělají obyčejné věci. Náhradní klíče u někoho, kdo je najde i potmě. Papír na lednici s léky a čísly, protože do zamčeného mobilu se soused nedostane. Pár slov s paní z pošty. Plán tohle nenahradí, jen hlídá mezeru, kterou nikdo jiný nevidí.
+
+Ještě jedna poctivá poznámka. Karlův běh používá obecný vzorový plán a ten má na samém konci i předání vymyšleného dokumentu. Pokud nic předávat nechceš, bližší ti bude plán, po kterém se ti [jen ozve někdo, komu věříš](/grand-finale/scenare/ozve-se-ti-blizky-clovek/). A jestli naopak přemýšlíš, komu jednou připadnou fotky a dopisy, přečti si, jak to řeší [Jana s rodinným archivem](/grand-finale/pro-koho/digitalni-pozustalost/). Obojí v jednom plánu spíš zamotá hlavu tobě i dětem."""
+id = "article-elsewhere"
+title = "Na co je telefon, soused a tlačítko"
 
 [[extra.connectors_detection]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -186,6 +336,14 @@ label = "Časová osa"
 path = "scenare/bezne-potvrzeni/?view=timeline"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 view = "timeline"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 
 [[extra.related_audiences]]
 description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy · Důvěryhodné kontakty"

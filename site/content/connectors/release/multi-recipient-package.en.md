@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision."
-og_alt = "An encrypted package with a separate part for each recipient – A Grand Finale card illustrating the made-up people the page is for: Documented. Each recipient gets only their own part, encrypted for…"
-og_image = "social/en/connector-multi-recipient-package.png"
+og_alt = "An encrypted package with a separate part for each recipient – A Grand Finale card picturing the made-up people the page is for: Documented. Each recipient gets only their own part, encrypted for…"
+og_image = "social/en/connector-multi-recipient-package.jpg"
 path = "en/connectors/release/multi-recipient-package/"
 readers = ["whistleblowers"]
 reversibility = "irreversible"
@@ -42,6 +42,93 @@ id = "action.encrypted_bundle"
 label = "planned"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
+
+[extra.article]
+characters = 5250
+checklist = ["Take real envelopes and write on each a name and one sentence about what is inside.", "Read every part by itself and ask whether it makes sense without the others.", "Look for ties between the parts: who has the password to a disk that lies with somebody else?", "Picture all the recipients at one table. What would take them aback?", "Hand over now whatever need not wait, and take it out of the package."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
+
+[[extra.article.links]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
+
+[[extra.article.links]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.questions]]
+a = 'The plan will not talk them round, nor find a replacement. So ask beforehand, and note for each part who comes second. With sensitive things, "nobody, let it stay closed" is a better answer than a stand-in chosen out of embarrassment.'
+q = "What if one recipient refuses their part?"
+
+[[extra.article.questions]]
+a = "As few as you can. Each further part is another person whose key you have to check, another text that will age, and another place where something may get lost. If two envelopes look nearly the same, join them and choose one recipient."
+q = "Into how many parts is it worth dividing a package?"
+
+[[extra.article.sections]]
+body = """
+Dividing things among people sounds like a moment's work. Try it one Sunday with real envelopes. Daughter, business partner, lawyer. The photographs go to your daughter, of course. The lease of the workshop to your partner. But the workshop is in your name and your sister's, and she has no envelope. The loan from your uncle? The lawyer ought to know about that, but it is your daughter who writes to him and not the lawyer.
+
+This is not about tidiness, it is about relationships. A package for several people is really several conversations that will one day take place without you. Each envelope has to stand on its own, because its reader may have nobody to ask.
+
+Then further weeks come, and the envelopes age at different speeds. The memories in a letter to your daughter [hold](/grand-finale/en/glossary/#hold) for many years, the advice in it does not. Instructions for the company are useless once the accountant changes. So do not check them all equally often. Open the one that speaks of money or of operations after every bigger change. And whenever a recipient changes, [the plan needs a new signature](/grand-finale/en/actions/revise-a-plan/), even if you never touched the other parts."""
+id = "article-day"
+title = "Three envelopes on the kitchen table"
+
+[[extra.article.sections]]
+body = """
+Count on them telling each other. Encryption keeps Lea from opening somebody else's part. It does not prevent "and what did you get?" over Sunday lunch. If you picture all the recipients at one table and nothing sends a chill down your spine, a package is the right choice. If something does, a better lock will not help, but an extra sentence in each envelope will, or a conversation today.
+
+For one person you need no package. If a successor is to take over everything, [a recovery package](/grand-finale/en/connectors/release/recovery-package/) suits better, where passwords and instructions stay together. Letters that have nothing to do with the rest can remain [personal letters of their own](/grand-finale/en/connectors/release/personal-letters/).
+
+Now for what today's version cannot do. One [effect](/grand-finale/en/glossary/#action) hands over one document. If you enter two recipients in a [plan](/grand-finale/en/glossary/#plan), such as the editor and the lawyer in [Petra's confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/), both get the same in the simulation. In the design everyone gets the whole package and opens only their own part, but that encryption is not finished. So different parts would today mean several plans, each with check-ins and [friends](/grand-finale/en/glossary/#friend) of its own. That is a price to think over before you start slicing."""
+id = "article-choose"
+title = "What happens when they tell each other?"
+
+[[extra.article.sections]]
+body = """
+Tomáš put the photographs on a disk and locked it with a password. The disk belongs to Lea's part. He noted the password among his other passwords, and those are in Ondra's part, because they concern the company. Every envelope is in order and encrypted for the right person. Still Lea holds a little box that will not open, and Ondra a line he can make nothing of.
+
+If the two get on, a phone call settles it. If they do not, the photographs have become grounds for a quarrel. And once the package has been handed over, its author can add nothing. At that moment the plan ends, and a late [stand-down](/grand-finale/en/glossary/#stand-down) [takes nothing back](/grand-finale/en/rules/hold-and-stand-down/).
+
+The only way to see such a tie is to give each part to somebody who does not know the others. Ask them to tell you what they would do with it. Where they ask "and where is the password?", you have found something. In the same way you will discover a person you forgot. A son who receives nothing will draw his own conclusions, even if it was mere oversight. Giving him an envelope with a single sentence is better than leaving him to guess."""
+id = "article-trouble"
+title = "The daughter got the lock, the partner the key"
+
+[[extra.article.sections]]
+body = """
+Today no real encrypted parts go anywhere, everything is only simulated. So put nothing genuine into a plan. The paper envelopes are useful all the same. Go through them once more and take out of each whatever you can hand over this month. The album to your daughter, a copy of the lease to your sister, the accountant's number to your partner. Little will be left, and that little is much easier to work with.
+
+To what remains, add the first sentence the person will read. It should not begin with a password or an account number. This will do: "This is for you, there is no hurry, and if you do not understand something, ring Eva."
+
+Then play [the way of Jana's archive to her brother](/grand-finale/en/simulate/digital-archive-handover/). Notice the daughter, who has a letter in the plan and still receives nothing. That is just what happens to a part you only put on the list and tie to no step. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are still a proposal. Before you settle on people, read with them what it means to be a [recipient](/grand-finale/en/people/recipient/). One of them may say that they do not want their part, and that is better known today."""
+id = "article-today"
+title = "Make the package smaller before you wrap it"
 
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
@@ -170,6 +257,14 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
 [[extra.related]]
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One handover, then every secret changes."
 family = "release"
@@ -211,7 +306,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.related]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -235,23 +330,23 @@ kind = "effect type"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#deliver-content-privately"
 title = "Deliver content privately"
 
 [extra.text]
-configure = ["Decide who should get what, and name a recipient for each part.", "Check each recipient's public key with them.", "Encrypt each part separately on your own device and store only the results in the plan.", "Put the more sensitive parts under a stricter rule, and walk the whole path in the simulation."]
+configure = ["Decide who should get what, and name a recipient for each part.", "Check each recipient's public key with them.", "Encrypt each part separately on your own device and store only the results in the plan.", "Put the more sensitive parts in a plan of their own with a stricter rule, and walk the whole path in the simulation."]
 demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the coordinators' agreement, the hold and the (simulated) release of synthetic documents to named recipients."
-failure = "Without enough evidence or the coordinators' agreement nothing is delivered. When one part does not arrive, only that part is retried; the ledger records each delivery once, so nobody receives their part twice."
+failure = "Without enough evidence or the coordinators' agreement nothing is delivered. Today's version does not retry a failed delivery, so check the recipients' contacts from time to time."
 inputs = ["encrypted parts, each for its own recipient", "the plan's decision"]
 interacts = "It gathers personal letters, encrypted archives and a recovery package under one decision with separate delivery. Publication does not belong here; it has its own, independent conditions."
 name = "Multi-recipient package"
@@ -261,13 +356,13 @@ payload = ["Separate encrypted parts: letters, documents, operating instructions
 permissions = ["Each recipient's public key, checked in person.", "Your own device, where you put the parts together and encrypt them.", "The plan's host holds only the encrypted parts and their fingerprints."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Delivery part by part", "Outcome record"]
 retention = "The log records each part's fingerprint, its recipient and the delivery time. The host never sees the content of any part."
-story = "Tomáš wants his daughter Lea to receive letters and photos, his business partner Ondra the company instructions, and his lawyer Eva the documents. So his plan holds three parts, each encrypted for one of them alone. When he is silent for a month after a fall in the mountains and his friends and the coordinators agree, each of them receives their own part after the hold. Ondra does not read Lea's letters, and Lea never sees the company instructions."
+story = "Tomáš wants his daughter Lea to receive letters and photos, his business partner Ondra the company instructions, and his lawyer Eva the documents. So his plan holds three parts, each encrypted for one of them alone. When he is silent for a month after a fall in the mountains and his friends and the coordinators agree, each of them receives the package after the hold and opens their own part in it. Ondra does not read Lea's letters, and Lea never sees the company instructions."
 story_title = "An envelope for each"
 threats = "A delivered part cannot be taken back: what a recipient has read, they know. So each part is encrypted for its recipient alone, and nobody, not even whoever runs the plan, sees another's part. A leak of one recipient's key opens only their part. If the package holds access details, they are changed after the handover. Nothing from the package belongs on a web page."
 timing = "Each recipient receives their encrypted part and opens it with their key. About the other parts they know only what you wrote them yourself; if their part held access details, they change them."
-valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. Parts with more sensitive content can go under a stricter rule of their own."
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. The rule is the same for every part; more sensitive content belongs in a plan of its own."
 visibility_note = "Each recipient sees only their own part. Nothing is published, and neither the public site nor the demo holds any part."
-what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once, but each person sees only their own part; nobody reads anyone else's."
+what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once and every recipient gets the whole package, but each can open only their own part in it."
 who = "Several named people, each with their own key: family, a business partner, a lawyer, an editor. Each gets only what is meant for them."
 
 [[extra.text.faq]]

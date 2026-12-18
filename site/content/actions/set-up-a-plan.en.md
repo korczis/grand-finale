@@ -21,8 +21,8 @@ kind_singular = "Action"
 lang = "en"
 lead = "A whole plan is one cycle drawn in advance: what happens when you answer, when you stay silent, and when nobody knows."
 motives = ["You want to decide in advance and precisely what will happen, rather than leave it to chance or to someone else's system.", "You want every effect to have its own clear conditions that you can show to the people it concerns."]
-og_alt = "Set up a plan: a schedule, people and a rule for every effect – A Grand Finale card illustrating the made-up people the page is for: You decide how often a challenge comes, how long to wait, whom to…"
-og_image = "social/en/actions-set-up-plan.png"
+og_alt = "Set up a plan: a schedule, people and a rule for every effect – A Grand Finale card picturing the made-up people the page is for: You decide how often a challenge comes, how long to wait, whom to ask…"
+og_image = "social/en/actions-set-up-plan.jpg"
 path = "en/actions/set-up-a-plan/"
 position = [7, 10]
 readers = ["everyone"]
@@ -166,6 +166,14 @@ description = "You, your friends and the coordinators sign with your own keys. T
 id = "register-key"
 path = "en/actions/register-a-key/"
 title = "Register a key: who may sign in the plan"
+
+[[extra.read_in]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-procedure-activation/"
+title = "Starting a recovery procedure when the administrator is gone"
 
 [[extra.related]]
 key = "people"

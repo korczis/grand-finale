@@ -15,8 +15,8 @@ facet_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Stav: navrženo · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí…"
-og_image = "social/cs/facet-detection-status-proposed.png"
+og_alt = "Stav: navrženo · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí…"
+og_image = "social/cs/facet-detection-status-proposed.jpg"
 path = "konektory/detekce/stav/navrzeno/"
 readers = ["everyone"]
 title_tag = "Stav: navrženo · Konektory detekce · Grand Finale"
@@ -322,9 +322,14 @@ path = "konektory/detekce/stav/simulovano/"
 value = "simulated"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "trusted-people"
@@ -332,14 +337,9 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [[extra.use_cases]]
 description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."

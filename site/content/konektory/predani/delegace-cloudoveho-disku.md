@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh."
-og_alt = "Přístup blízkých ke složce na cloudovém disku – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke…"
-og_image = "social/cs/connector-cloud-drive-delegation.png"
+og_alt = "Přístup blízkých ke složce na cloudovém disku – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke…"
+og_image = "social/cs/connector-cloud-drive-delegation.jpg"
 path = "konektory/predani/delegace-cloudoveho-disku/"
 readers = ["digital-legacy", "family-friends"]
 reversibility = "revocable"
@@ -37,6 +37,97 @@ title_tag = "Přístup blízkých ke složce na cloudovém disku · Grand Finale
 view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[extra.article]
+characters = 4456
+checklist = ["Projdi složku a rozděl ji na to, co může partner vidět hned, a na zbytek.", "První část nasdílej ještě dnes, jen ke čtení a na jeho vlastní účet.", "Zjisti, které aplikace do složky samy ukládají, a nasměruj je jinam.", "Podívej se, z jaké karty se disk platí a co se stane, když platba neprojde.", "Nech partnera otevřít jeden soubor na jeho telefonu, zatímco sedíš vedle."]
+minutes = 4
+outside = ["https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.article.links]]
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.article.questions]]
+a = "Na čtení smluv ho nepotřebuje. Kdo smí zapisovat, může omylem něco smazat nebo přepsat, a Marek by to po návratu skládal dohromady. Jestli domácnost vedete spolu, založte si společnou složku už dnes a pište do ní oba."
+q = "Má mít Lea právo i zapisovat?"
+
+[[extra.article.questions]]
+a = "Nespoléhej na to. Jak podrobně služba ukazuje, co kdo otevřel, se liší a vyfocená obrazovka nezanechá [stopu](/grand-finale/slovnik/#trace) nikde. Počítej s tím, že co druhý viděl, to má. Proto rozhoduj o obsahu složky, ne o dohledu nad člověkem."
+q = "Uvidím, co si Lea ze složky stáhla?"
+
+[[extra.article.sections]]
+body = """
+Marek je v horách, Lea doma a kotel přestal topit. Návod i číslo na instalatéra jsou ve složce Domácnost. Kdyby měla čekat na [plán](/grand-finale/slovnik/#plan), seděla by v kabátu dlouho: nejdřív se musí minout [okno](/grand-finale/slovnik/#window) na odpověď, ve vzorovém plánu 7 dní, pak se plán ptá [lidí, kterým Marek věří](/grand-finale/temata/lide-kterym-veris/), a pak serverů. Na studený byt je to nesmysl. Návod ke kotli měla Lea vidět už dávno.
+
+Delegace se hodí na pomalejší věci. Přijde vyúčtování, končí smlouva na plyn, je třeba najít záruční list. To všechno pár týdnů počká a Lea k tomu jednou bude chtít přesné znění, ne Markovo vyprávění.
+
+Z jejího pohledu by to celé bylo nenápadné. Ve schránce najde pozvánku ke složce, jaké chodí i od podvodníků. Když o ní nikdy neslyšela, zahodí ji. Když ví, od koho a k čemu je, najde složku sama po přihlášení do svého účtu a na odkaz ve zprávě klikat nemusí. Řekni to [tomu, kdo má přístup dostat](/grand-finale/lide/prijemce/), předem."""
+id = "article-day"
+title = "Kotel zhasne v pátek večer"
+
+[[extra.article.sections]]
+body = """
+**Na tvém.** To je delegace. Nic se nekopíruje a příjemce vidí dnešní stav, ne loňský. Všechno ale visí na účtu člověka, který se právě neozývá. Když účet skončí, skončí i složka.
+
+**Na jeho.** To je kopie, jakou dává [předání dokumentů](/grand-finale/konektory/predani/predani-soukromych-dokumentu/). Nikdo mu ji nezruší a nezáleží na tom, jestli ti někdo platí tarif. Zato ji nevezmeš zpátky ani ty, a kdo si ji nechá rok v šuplíku, má v ruce starou verzi.
+
+**Na společném.** Na tuhle možnost se zapomíná. Složka, do které oba vidíte každý den, žádné předávání nepotřebuje. Stojí tě soukromí: co do ní dáš, to druhý uvidí dnes. U návodů a smluv to nikomu nevadí a ušetříš si celý plán.
+
+Delegaci si nech na to, co druhý teď vidět nemá, ale jednou mu to pomůže v aktuální podobě. Pokud ho nechceš otevřít hned po prvním tichu, [opatrnější pravidlo](/grand-finale/scenare/opatrna-politika/) počká až na druhý zmeškaný [cyklus](/grand-finale/slovnik/#cycle). Pro člověka bez účtu u stejné služby se víc hodí [odkaz do úložiště](/grand-finale/konektory/predani/pristup-k-objektovemu-ulozisti/), jenže ten otevře každý, kdo ho získá."""
+id = "article-choose"
+title = "Na čím účtu to má stát?"
+
+[[extra.article.sections]]
+body = """
+Marek si kdysi nastavil, aby se naskenované papíry ukládaly rovnou do Domácnosti. Byly to účtenky. Jednou tak naskenuje lékařskou zprávu a nevšimne si, kam spadla. Přístup se uděluje k místu, ne k obsahu. Lea proto uvidí všechno, co ve složce bude, i to, co tam přibylo až po pozvání. Ublížit to může také lidem, kteří o ničem nevědí, třeba kamarádovi, jehož nájemní smlouvu tam Marek kdysi odložil.
+
+Odhalíš to dvojím pohledem. Otevři složku z jiného účtu než ze svého. A po měsíci se podívej, co v ní je nového a kdo to tam dal.
+
+Druhé překvapení přijde z banky. Disk se platí kartou, karta vyprší a služba začne účet omezovat. Upozornění posílá Markovi, tedy tomu jedinému, kdo ho nečte. Co Lea potřebuje nadlouho, to ať si hned stáhne.
+
+A kdo přístup zruší, až se Marek ozve? Neměla by to být jen Lea. Člověk, který složku používá, na úklid snadno zapomene. Stažené soubory jí stejně zůstanou, [odvolání](/grand-finale/slovnik/#stand-down) je tedy úklid, ne záchrana. Zastavit vše bez následků jde jen dřív, [nejpozději v ochranné lhůtě](/grand-finale/temata/kdy-jde-vse-zastavit/)."""
+id = "article-trouble"
+title = "Složka, která se dál plní"
+
+[[extra.article.sections]]
+body = """
+Tenhle konektor neexistuje ani v simulaci. Ta umí jen předat vymyšlený dokument, a tak ti [předání archivu](/grand-finale/simulace/predani-digitalniho-archivu/) ukáže podmínky, kterými by přístup musel projít, ne přístup samotný. Nic skutečného nenastavuje.
+
+Většinu užitku ale získáš bez plánu. Vezmi složku a u každého souboru se zeptej: proč ho druhý nemá vidět už dnes? Kde tě nic nenapadne, sdílej hned, jen ke čtení. Možná zjistíš, že nezbylo skoro nic. Číslo na instalatéra napiš rovnou na kotel, tam ho najde i soused.
+
+Pro zbytek použij, co nabízí sama služba. U Googlu si nastavíš, [kdo se k datům dostane po delší neaktivitě](https://support.google.com/accounts/answer/3036546), a u Applu slouží [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631). Ten ale potřebuje přístupový klíč a úřední listinu, samotné ticho nic neotevře. Obojí míří na celé druhy dat, ne na jednu složku, takže se nejdřív podívej, co všechno by tím odešlo. Jak rozdělit, co má čekat a co ne, rozebírá stránka o [digitálním odkazu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+id = "article-today"
+title = "Nasdílej půlku a druhou přetřiď"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
@@ -188,6 +279,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
 [[extra.related]]
 description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
 family = "release"
@@ -209,7 +304,7 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.related]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -274,6 +369,16 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
@@ -285,7 +390,7 @@ title = "Předat přístup nebo obnovu"
 [extra.text]
 configure = ["Zjisti, jestli tvůj disk nabízí vlastní funkci pro neaktivní účet nebo nouzový přístup, a pokud ano, nastav nejdřív ji.", "Vytvoř složku jen s tím, co mají příjemci vidět.", "Zapiš do plánu účty příjemců, právo jen ke čtení a dobu platnosti přístupu.", "Rozhodni, kdo smí přístup odvolat, kdyby se ukázalo, že jsi v pořádku."]
 demo = "Simulace předání archivu ukáže řetězec podmínek, který by musel splnit i tento účinek. Udělení přístupu ke složce sama nesimuluje: simuluje předání syntetického dokumentu."
-failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše a plán může použít záložní předání. Neshoda serverů znamená, že se nic nesdílí."
+failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše. Náhradní předání plán nemá, proto si účet příjemce ověř předem. Neshoda serverů znamená, že se nic nesdílí."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "složka, účty příjemců, právo a doba platnosti"]
 interacts = "Hodí se pro velké sbírky fotek a dokumentů, kde je kopírování zbytečné. Oznámení o přístupu nese e-mail nebo SMS. Pro úložiště, které nemá uživatelské účty, je tu objektové úložiště s časově omezenými odkazy."
 name = "Delegace cloudového disku"
@@ -295,7 +400,7 @@ payload = ["Přístup jen ke čtení k jedné vybrané složce.", "Doba platnost
 permissions = ["Pověření s právem sdílet jen vybranou složku, ne spravovat celý účet.", "Účty příjemců u téže služby, zapsané v plánu.", "Žádné tvé heslo ani přístup k celému účtu."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení účinku", "Udělení přístupu", "Záznam výsledku"]
 retention = "Deník účinků uchová identifikátor účinku, příjemce, složku, dobu platnosti a případné odvolání. Obsah složky v deníku není."
-story = "Marek má na cloudovém disku složku Domácnost: smlouvy na energie, návody ke kotli a kontakt na instalatéra. Jeho partnerka Lea vlastní účet u stejné služby, ale do složky zatím nevidí. Plán jí v případě potřeby udělí přístup jen ke čtení na tři měsíce. Když se ukáže, že Marek je jen bez signálu na horách, Lea přístup odvolá a Marek si ho po návratu ani nemusí hlídat."
+story = "Marek má na cloudovém disku složku Domácnost: smlouvy na energie, návody ke kotli a kontakt na instalatéra. Jeho partnerka Lea vlastní účet u stejné služby, ale do složky zatím nevidí. Plán jí v případě potřeby udělí přístup jen ke čtení na tři měsíce. Kdyby se ukázalo, že Marek byl jen bez signálu na horách, po návratu jí přístup ve sdílení složky zase zruší. Co si Lea mezitím stáhla, už jí zůstane."
 story_title = "Složka Domácnost"
 threats = "Kdo dostane přístup, může si soubory stáhnout; odvolání zastaví další přístup, ale stažené kopie nevrátí. Sdílení odkazem, který otevře kdokoli, sem nepatří; jen pozvánka na jmenovaný účet. Přístup k celému tvému účtu nebo tvé heslo se nepředávají nikdy. Pověření, kterým plán sdílení zakládá, musí mít co nejmenší oprávnění."
 timing = "Přístup platí po dobu, kterou nastavíš, a pak sám skončí. Kdykoli předtím ho můžeš odvolat ty nebo osoba, které to plán svěří; co si příjemce mezitím stáhl, mu zůstane."

@@ -13,8 +13,8 @@ id = "plan-before-an-absence"
 kind = "academy-lesson"
 lang = "en"
 minutes = 4
-og_alt = "Make your decisions before you make a plan – A Grand Finale card illustrating the made-up people the page is for: Choose what matters, the people involved, the conditions and the recipients. Turn…"
-og_image = "social/en/lesson-plan-before-an-absence.png"
+og_alt = "Make your decisions before you make a plan – A Grand Finale card picturing the made-up people the page is for: Choose what matters, the people involved, the conditions and the recipients. Turn your…"
+og_image = "social/en/lesson-plan-before-an-absence.jpg"
 path = "en/academy/plan-ahead/"
 prompt = "Your daughter should receive a letter and your brother the family archive. Should one decision govern both?"
 readers = ["digital-legacy", "family-friends"]
@@ -108,13 +108,13 @@ text = "The conditions do not matter, the friends decide."
 why = "Friends attest only whether they are in contact with you. What is handed over, to whom and when is what you set in the plan beforehand."
 
 [[extra.connectors]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 id = "personal-letters"
 path = "en/connectors/release/personal-letters/"
 title = "Farewell letters that reach only the person they are for"
 
 [[extra.connectors]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 id = "photo-video-delivery"
 path = "en/connectors/release/photo-and-video-delivery/"
 title = "Family photos and videos for your people, when you no longer can"
@@ -229,6 +229,26 @@ offset = "+11d1h"
 path = "en/simulate/digital-archive-handover/?step=16#s16"
 timeline = "gen/timeline-family-archive-handover.svg"
 title = "Passing a digital archive to a designated recipient"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
+[[extra.read_in]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."

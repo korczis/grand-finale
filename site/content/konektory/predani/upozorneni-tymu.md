@@ -19,8 +19,8 @@ idempotent = false
 kind = "connector"
 lang = "cs"
 lead = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
-og_alt = "Upozornění týmu, když se člen přestane ozývat – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a…"
-og_image = "social/cs/connector-team-escalation.png"
+og_alt = "Upozornění týmu, když se člen přestane ozývat – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a…"
+og_image = "social/cs/connector-team-escalation.jpg"
 path = "konektory/predani/upozorneni-tymu/"
 readers = ["conflict-zones", "self-hosters"]
 reversibility = "irreversible"
@@ -36,6 +36,93 @@ title_tag = "Upozornění týmu, když se člen přestane ozývat · Grand Final
 view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[extra.article]
+characters = 4287
+checklist = ["Vyber jednoho člověka, který po zprávě začne jednat, a jednoho, který ho zastoupí.", "Napiš zprávu na pět řádků a jako první dej „neposílej to dál“.", "Vyškrtni z ní dohady, jména přátel i důvod, proč bys mohl mlčet.", "Dej text přečíst kolegovi a zeptej se, co by udělal jako první.", "Domluvte si i druhou zprávu: kdo a jak týmu řekne, že jsi zpátky."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.article.links]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.article.links]]
+path = "konektory/predani/nouzova-eskalace/"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
+
+[[extra.article.questions]]
+a = "Říct ti o ní a pak to dát vědět ostatním příjemcům, nikomu dalšímu. Plán jeho odpověď nečte a zprávu nevezme zpět. Proto je dobré mít předem určeno, kdo napíše tu druhou, kratší: ozval se, je to vyřešené, dál se neptejte."
+q = "Co má udělat kolega, který mě po té zprávě potká?"
+
+[[extra.article.questions]]
+a = "Ne. Přátelé podepisovali odpověď plánu, ne prohlášení pro tvou práci. Kdyby tam stála jejich jména, začne jim volat celá firma. Stačí uvést jedinou kontaktní osobu, která o tom ví a souhlasila s tím."
+q = "Má se ve zprávě psát, kdo mě nezastihl?"
+
+[[extra.article.sections]]
+body = """
+V kanceláři je prázdná židle vidět. V týmu, kde každý pracuje odjinud, vypadá chybějící člověk stejně jako člověk, který se konečně soustředí. V pondělí neodpoví na otázku, v úterý ho někdo omluví, protože má asi dovolenou. Ve čtvrtek se zjistí, že zakázka leží.
+
+V takovém týmu nechybí starost, chybí dohoda, kdo se má ptát. Každý si něčeho všiml a každý předpokládal, že to ví vedoucí. Upozornění od [plánu](/grand-finale/slovnik/#plan) by z toho udělalo jednu jasnou věc pro jednoho člověka.
+
+Může vypadat třeba takhle: „Neposílej to dál. Vít se neozval svému plánu a jeho [přátelé](/grand-finale/slovnik/#friend) ho nezastihli. Nevíme proč a nic z toho nevyvozujeme. Převezmi prosím jeho službu a zavolej Evě, ta je v kontaktu s rodinou.“ Nic víc v ní být nemá. Na stejné střídmosti stojí [upozornění pro Mainu sestru](/grand-finale/scenare/vecerni-cesta-domu/), jen je určené domů, a ne do práce. V běžném týdnu nevidí tým ani jedno z toho a Vít prostě odpovídá."""
+id = "article-day"
+title = "V týmu na dálku si ticha nikdo nevšimne"
+
+[[extra.article.sections]]
+body = """
+Podle toho vybírej příjemce. Kolega, který může převzít službu, zavolat rodině nebo odložit uzávěrku, do seznamu patří. Kolega, který by se jen lekl, ne. Jestli potřebuješ, aby o tom věděl celý [kanál](/grand-finale/slovnik/#channel), je na to [zpráva do společného kanálu](/grand-finale/konektory/predani/oznameni-tymu/). Ta se ale dostane ke každému, kdo v něm zrovna je, i k externistovi. A když má někdo zvednout telefon a hledat tě, není to práce pro tým, nýbrž [prosba nouzovému kontaktu](/grand-finale/konektory/predani/nouzova-eskalace/).
+
+Nečekej, že tým bude vědět první. Vlastní text smí plán v dnešní verzi poslat až po stejné cestě jako dokument. Ve vzorovém plánu to znamená 7 dní ticha, podpisy dvou ze tří přátel a [shodu serverů](/grand-finale/slovnik/#node-agreement). Potom ještě běží [ochranná lhůta](/grand-finale/slovnik/#hold). Bez přátel se obejde jen soukromé upozornění s pevným zněním, jaké má Mai.
+
+Navíc [jeden cyklus udělá nejvýš jednu věc](/grand-finale/funkce/samostatne-podminky-ucinku/). Upozornit tým a později předat provoz v jednom plánu dnes nejde, potřebuješ dva. Pro výpadek služby v noci se tohle nehodí vůbec, tam má pípnout dohled."""
+id = "article-choose"
+title = "Kdo z nich smí hned něco udělat?"
+
+[[extra.article.sections]]
+body = """
+Zpráva dorazí třem lidem. Jeden z nich má o tebe starost, a tak ji pošle do skupiny s dotazem, jestli někdo něco neví. Odtud ji někdo vyfotí. Večer to ví zákazník a druhý den se ptá tvoje dospívající dcera, proč o tom píše cizí člověk na síti.
+
+Nikdo z nich nechtěl ublížit. A ty možná sedíš ve vlaku bez signálu, nebo řešíš něco, co je jen tvoje: léčbu, rozchod, pohovor jinde. Po návratu o tobě celá firma mluví a nejde to vzít zpět. Zprávu můžeš zastavit, dokud [neskončí ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Na to, co si z ní lidé dopovědí, už nedosáhneš.
+
+Proto testuj text na tom nejhorším čtenáři. Představ si ho vytištěný u výtahu: prozrazuje, kde jsi, s kým mluvíš nebo co se asi děje? Pak ho zkrať. Kdo pracuje v místech, kde může taková věta někoho ohrozit, ať si přečte i stránku o práci [v oblastech, kde padá spojení](/grand-finale/pro-koho/konfliktni-oblasti/). Tam je každé slovo navíc riziko pro lidi, kteří o plánu nevědí."""
+id = "article-trouble"
+title = "Kolega to v dobrém přepošle"
+
+[[extra.article.sections]]
+body = """
+Plán dnes do žádného týmového nástroje nic neposílá, jen simuluje. Text ale můžeš napsat a vyzkoušet obyčejným e-mailem. Do předmětu dej „zkouška, nic se neděje“ a pošli ho člověku, který by měl jednat. Pak se ho zeptej na tři věci: co uděláš teď, komu to řekneš a co ti v tom chybí. Jeho odpovědi ti upraví zprávu líp než hodina přemýšlení.
+
+Stejný rozhovor rovnou vyřeší i obyčejnou nemoc. Dohodněte se, do kdy se kdo ráno ohlásí, kdo se zeptá, když se neohlásí, a kdy se volá domů. Na tohle plán nečeká a nikdy by to nezvládl dost rychle.
+
+Nakonec si projděte [běh s rodinným archivem](/grand-finale/simulace/predani-digitalniho-archivu/) a místo předání si představte svou zprávu. Všimněte si, jak dlouhá cesta k ní vede. Kolik toho tým stihne poznat sám ještě před ní? Jestli skoro všechno, upozornění nepotřebujete a stačí ta dohoda o ránu. Jak si podobnou zkoušku připravit pořádně, popisuje lekce o [nacvičení plánu](/grand-finale/akademie/zkouska-a-revize/)."""
+id = "article-today"
+title = "Pošli tu zprávu sám, a s nadpisem zkouška"
 
 [[extra.audiences]]
 description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
@@ -187,6 +274,14 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
 [[extra.related]]
 description = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
 family = "release"
@@ -268,35 +363,25 @@ kind = "typ účinku"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#upozornit-cloveka-nebo-tym"
 title = "Upozornit člověka nebo tým"
 
 [extra.text]
-configure = ["Napiš krátkou zprávu: co se ví, co se neví, kdo je kontaktní osoba a co dělat.", "Urči, kdo z týmu ji dostane, a ověř jejich kontakty.", "Nastav pravidlo tak, aby zpráva odešla dřív než jakékoli předání.", "Vyzkoušej si v simulaci, že bez shody koordinátorů neodejde nic."]
+configure = ["Napiš krátkou zprávu: co se ví, co se neví, kdo je kontaktní osoba a co dělat.", "Urči, kdo z týmu ji dostane, a ověř jejich kontakty.", "Upozornění dej do vlastního plánu s kratším oknem, aby mohlo odejít dřív než jakékoli předání.", "Vyzkoušej si v simulaci, že bez shody koordinátorů neodejde nic."]
 demo = "Simulace předání archivu ukáže, jak se efekt spustí až po tichu, potvrzení přátel, shodě koordinátorů a ochranné lhůtě. Simulace modeluje upozornění příjemců zprávou; v ukázkovém plánu je efektem uvolnění dokumentu, upozornění by šlo stejnou cestou."
-failure = "Bez shody koordinátorů nebo s neúplnými důkazy se nic nepošle. Selhané doručení se zkusí znovu bez druhého záznamu, takže tým nedostane stejnou zprávu dvakrát."
+failure = "Bez shody koordinátorů nebo s neúplnými důkazy se nic nepošle. Selhané doručení dnešní verze neopakuje, proto kontakty týmu občas ověř."
 inputs = ["předem napsaná zpráva pro tým", "seznam příjemců", "rozhodnutí plánu"]
-interacts = "Často předchází provoznímu předání a ostatní efekty běží pod vlastními pravidly. Nouzový kontakt rodiny je oddělený kanál s jinou zprávou."
+interacts = "Často má předcházet provoznímu předání; to dnes znamená dva plány, protože jeden cyklus provede jediný účinek. Nouzový kontakt rodiny je oddělený kanál s jinou zprávou."
 name = "Upozornění týmu"
 not_built = "Skutečné odesílání do týmových nástrojů zatím neexistuje: simulace jen zaznamená, komu by zpráva odešla."
 outputs = ["(simulované) upozornění týmu", "záznam v deníku efektů"]
@@ -308,7 +393,7 @@ story = "Jana je reportérka a posílá zprávy z oblasti, kde často vypadává
 story_title = "Zpráva, na kterou redakce čekala"
 threats = "Upozornění se nedá vzít zpět, a kdyby přišlo omylem, zbytečně tým vyděsí; proto i tady platí ochranná lhůta a odvolání. Zpráva nesmí prozradit polohu, kontakty ani zdroje, protože by mohla ohrozit tebe nebo jiné. Odpověď kolegy na zprávu ani její přečtení nejsou potvrzením, že jsi v pořádku. Opakované odeslání by tým zmátlo, a proto deník efektů zapíše upozornění jen jednou."
 timing = "Tým dostane upozornění a postupuje podle připraveného postupu: kontaktní osoba ověří, co se děje, a rozhodne o dalších krocích. Pozdější předání nebo zveřejnění mají vlastní, přísnější pravidla."
-valid = "Pravidlo tohoto efektu, obvykle mírnější než u předání: prokázané ticho, souhlas koordinátorů a krátká ochranná lhůta. Tým může dostat zprávu dřív než nástupce, protože upozornění samo nic nevydá."
+valid = "Stejné podmínky jako u předání: prokázané ticho, podpisy přátel, souhlas koordinátorů a ochranná lhůta. Má-li tým dostat zprávu dřív než nástupce, potřebuje vlastní plán s kratším oknem."
 visibility_note = "Omezené na jmenované členy týmu. Nic se nezveřejňuje a zpráva neprozradí, kde jsi."
 what = "Redakce, malá firma nebo humanitární tým potřebuje vědět, že se člen odmlčel, dřív, než začne hádat. Plán týmu pošle zprávu, kterou jsi napsal předem: co se ví, co se neví a kdo je teď kontaktní osoba. Zpráva nic neprozradí, nic nepředává a nic nespouští."
 who = "Jmenovaní lidé z tvého týmu nebo celá předem určená skupina: editor, vedoucí směny, krizový koordinátor."

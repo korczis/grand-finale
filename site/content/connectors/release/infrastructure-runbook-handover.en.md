@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, encrypted only for the people you named. No passwords in it."
-og_alt = "A server runbook for whoever takes your infrastructure over – A Grand Finale card illustrating the made-up people the page is for: Simulated. A written guide to what runs where, how to shut it down…"
-og_image = "social/en/connector-infrastructure-runbook.png"
+og_alt = "A server runbook for whoever takes your infrastructure over – A Grand Finale card picturing the made-up people the page is for: Simulated. A written guide to what runs where, how to shut it down…"
+og_image = "social/en/connector-infrastructure-runbook.jpg"
 path = "en/connectors/release/infrastructure-runbook-handover/"
 readers = ["self-hosters", "maintainers-founders"]
 reversibility = "irreversible"
@@ -42,6 +42,97 @@ id = "action.encrypted_bundle"
 label = "planned"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
+
+[extra.article]
+characters = 4896
+checklist = ["Put on the first page what to do at once, what can wait and what not to touch.", "Decide for each service whether it should keep running or come to a quiet end.", "Switch the server off and let the other person start it by the runbook alone.", "Give them a printed copy of the first page, so that it is not only on that server.", "Try the emergency access to your passwords from somebody else's computer."]
+minutes = 5
+outside = ["https://bitwarden.com/help/emergency-access/"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.article.links]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.article.links]]
+path = "en/connectors/release/recovery-package/"
+title = "An encrypted recovery package for your accounts"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.questions]]
+a = "Most of it, yes. What is to help her on the first evening she must have in hand before it is needed. Leave to the plan only the parts nobody should know now, such as where other people's backups are kept. If you find no such part, you do not need a plan for the runbook."
+q = "Should I not give Eva the runbook straight away, without a plan?"
+
+[[extra.article.questions]]
+a = "After every change ask whether Eva would still succeed by it. A new disk, another provider, a service you closed: any of these is enough. Then the change in the file has to get into the plan too, and you must [sign the new version](/grand-finale/en/rules/authorized-revision/), or the old one would be handed over."
+q = "How can I tell that the runbook is out of date?"
+
+[[extra.article.sections]]
+body = """
+Photos from the phone have stopped backing up, and somebody from the club writes that the website will not open. Eva goes down to the basement. An orange light is blinking on the box. Tomáš would know that it is an old disk and that he is going to replace it at the weekend. Eva only knows that she does not like it, and she feels like pulling the plug.
+
+At such a moment nobody reads twenty pages on how the network is laid out. What helps is a single sheet with the heading "When something does not work". What each light means. What may be switched off. Whom in the club to tell. And one sentence in bold: do not touch the disk marked Backup.
+
+Everything else can come after it and be read at home at a desk. But there too, write for Eva, not for yourself. A guide is there for [the one who receives it](/grand-finale/en/people/recipient/), and that person will probably have no way to ask its author anything. Abbreviations and the pet names of machines tell her nothing. And think of those who pay if she gets it wrong: the family loses photos that exist nowhere else."""
+id = "article-day"
+title = "Eva is in the basement and an orange light is blinking"
+
+[[extra.article.sections]]
+body = """
+Answer this for each service separately, because the answer decides what the runbook should teach at all. Nobody has to operate the backups of family photos. It is enough to copy them to a disk and switch the server off. Eva can manage that in an afternoon. The club's website, on the other hand, should run, only not in a basement. Let somebody from the club take it over, and let the runbook describe the move, not the upkeep.
+
+If you mark everything "must run", you are not handing over a guide but a second job. For a company the right way may be an [operational handover](/grand-finale/en/connectors/release/operational-handover/), where the successor also gets roles with the individual services. But that is still a proposal. If the successor is to repair things alone, they need [access to the repositories](/grand-finale/en/connectors/release/collaborator-access-grant/) as well as the runbook.
+
+Passwords do not belong here whatever you choose. Where emergency access cannot be set up, the [recovery package](/grand-finale/en/connectors/release/recovery-package/) is meant for them. The runbook then merely names them. Even so, do not leave the whole of it lying on a desk, because it tells where to find what. Print its first page."""
+id = "article-choose"
+title = "Should it keep running or come to a quiet end?"
+
+[[extra.article.sections]]
+body = """
+Eva does what everyone advises: she turns it off and on again. The server does not come up. Tomáš has the disk encrypted, and after each start he types a password on the keyboard in the basement. He does it so naturally that he did not put it in the runbook. The password is in the password manager, and that runs on the same server. So does the latest version of the runbook. One press of a button closed the circle.
+
+Reading will not find such a hole, because the author does not see it. Only a real cold start does: switch the machine off for real and let the other person bring it up. Everything they need for that must be within reach while the server is not running.
+
+Expect a similar gap in time. Before the [plan](/grand-finale/en/glossary/#plan) in the sample hands anything over, there are 7 days to answer, and after them the [friends](/grand-finale/en/glossary/#friend) have 3 days. Once the servers have agreed too, the [hold](/grand-finale/en/rules/hold-and-stand-down/) begins. For a full disk or an unpaid bill that is long. Whatever is urgent, Eva has to know today."""
+id = "article-trouble"
+title = "The restart after which the server stayed silent"
+
+[[extra.article.sections]]
+body = """
+The plan delivers no real runbook to anyone today. It only simulates a handover with a made-up document. How it would go is shown by a [family archive on its way to one recipient](/grand-finale/en/simulate/digital-archive-handover/), and a version with a procedure for a successor is in the story of [Marek's project](/grand-finale/en/use-cases/project-handover-to-successor/).
+
+The runbook itself, though, you can try out at the weekend. First check that you have a backup somewhere else. Then switch the server off, hand Eva the paper and sit down to one side. You may not advise, only write down what she asks. Each question is a missing line. Stop when the server runs, or when it is clear why it cannot.
+
+Then set up her access to your passwords. [Bitwarden](https://bitwarden.com/help/emergency-access/), for one, has a ready solution in its paid version. Try it from beginning to end, waiting included. If you run your password manager at home, this counts double. What else somebody who manages everything alone thinks of is described in [Vít's story](/grand-finale/en/for/self-hosters/)."""
+id = "article-today"
+title = "An afternoon when Tomáš may only keep quiet"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -321,6 +412,34 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.read_in]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
+
+[[extra.read_in]]
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
+
 [[extra.related]]
 description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"
@@ -406,24 +525,14 @@ kind = "effect type"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#deliver-content-privately"
@@ -432,7 +541,7 @@ title = "Deliver content privately"
 [extra.text]
 configure = ["List the services, servers, domains, backups and accounts they depend on.", "For each, write how to shut it down or hand it over safely, and what happens if nobody acts.", "Only name passwords and keys; hand them over separately through emergency access or a recovery package.", "Register the recipients' keys and verify them with them directly.", "Set a reminder to review the runbook regularly, and try the handover in the simulation."]
 demo = "The archive handover simulation walks the whole path: silence on healthy channels, friends' attestations, the quorum, the hold and finally the simulated release of a synthetic document to the named recipients."
-failure = "When delivery fails, the plan records it and retries under the effect's rules; the effect log makes sure the runbook does not arrive twice. When the channel to a recipient is down, the outcome is unknown and the plan waits."
+failure = "When delivery fails, it is recorded. Today's version cannot retry; a real carrier would tell from the effect log that the runbook must not arrive twice. When the channel to a recipient is down, the outcome is unknown and the plan waits."
 inputs = ["an authorized plan with a rule for this effect", "the encrypted runbook and the list of recipients with their keys"]
 interacts = "Goes with collaborator access and the domain and DNS handover: the runbook says what, the access says how. The source code archive adds the services' code to it."
 name = "Infrastructure runbook"

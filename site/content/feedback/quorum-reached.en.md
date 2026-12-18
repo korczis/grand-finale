@@ -21,8 +21,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "A friends' quorum says one thing only: a number of people you trust could not reach you. Nothing else follows from it. In this release no message is sent; you read the same in the simulation's trace."
 motives = ["A decision should never rest on one person who might be mistaken or deceived.", "You want to know that the plan has reached the step after which a hold may start, and that you can still stop it."]
-og_alt = "Quorum reached: enough people could not reach you, nothing more – A Grand Finale card illustrating the made-up people the page is for: When the required number of distinct friends sign that they…"
-og_image = "social/en/feedback-quorum-reached.png"
+og_alt = "Quorum reached: enough people could not reach you, nothing more – A Grand Finale card picturing the made-up people the page is for: When the required number of distinct friends sign that they could…"
+og_image = "social/en/feedback-quorum-reached.jpg"
 path = "en/feedback/quorum-reached/"
 position = [6, 10]
 readers = ["everyone"]
@@ -108,6 +108,14 @@ description = "When you stay silent and your channels provably worked, the plan 
 id = "friends-asked"
 path = "en/feedback/friends-asked/"
 title = "Friends asked: try to reach them and sign the result"
+
+[[extra.read_in]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
 
 [[extra.related]]
 key = "people"

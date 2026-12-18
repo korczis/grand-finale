@@ -9,7 +9,7 @@ alt = "en/people/recipient/"
 alt_lang = "en"
 catalog_key = "people"
 consequences = ["Kdo mezi příjemci účinku není, jeho obsah nedostane.", "Doručený účinek už odvolání nevrátí: historie se nepřepisuje.", "Když příjemce zároveň podepisuje svědectví jako přítel, jeho slovo ztrácí nezávislost; proto se hodí nezávislý svědek."]
-example = "Jana připraví pro syna Marka archiv rodinných fotek. Marek nedostane nic, dokud plán neprojde celou cestou, a když se Jana během ochranné lhůty ozve, archiv nikam nejde. V simulaci se zapíše jako syntetický dokument do místní schránky."
+example = "Jana připraví pro svého bratra archiv rodinných fotek. Bratr nedostane nic, dokud plán neprojde celou cestou, a když se Jana během ochranné lhůty ozve, archiv nikam nejde. V simulaci se zapíše jako syntetický dokument do místní schránky."
 graph_alt = "Co tomu předchází a co následuje: Příjemce: ten, komu je účinek určený"
 graph_src = "gen/graph/guide-people-recipient.cs.json"
 graphs = ["gen/graph/run-family-archive-handover.cs.json"]
@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "cs"
 lead = "Příjemce je ten, pro koho jsi něco připravil. V plánu nehlasuje; čeká jen na to, co pro něj platí."
 motives = ["Chceš, aby to, co pro něj máš, dostal právě on, a nikdo jiný.", "Příjemce chce mít jistotu, že dopis nepřišel omylem kvůli výpadku nebo vybitému telefonu."]
-og_alt = "Příjemce: ten, komu je účinek určený – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo…"
-og_image = "social/cs/people-recipient.png"
+og_alt = "Příjemce: ten, komu je účinek určený – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo…"
+og_image = "social/cs/people-recipient.jpg"
 path = "lide/prijemce/"
 portrait = "gen/person-recipient.svg"
 position = [4, 7]
@@ -122,6 +122,102 @@ id = "coordinator"
 image = "gen/person-coordinator.svg"
 path = "lide/koordinator/"
 title = "Koordinátor (server plánu): pojistka, že všichni vidí totéž"
+
+[[extra.read_in]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.read_in]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.read_in]]
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-fotek-a-videi/"
+title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
+
+[[extra.read_in]]
+path = "konektory/predani/osobni-nahravka/"
+title = "Zvukový nebo video vzkaz pro blízké na později"
+
+[[extra.read_in]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.read_in]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.read_in]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+title = "Předání hesla a přihlášení důvěryhodné osobě"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
+
+[[extra.read_in]]
+path = "konektory/predani/kody-pro-obnovu/"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+
+[[extra.read_in]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
 
 [[extra.related]]
 key = "people"

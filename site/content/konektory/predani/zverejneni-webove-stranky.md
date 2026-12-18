@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
-og_alt = "Webová stránka, která vyjde, až to plán dovolí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo…"
-og_image = "social/cs/connector-static-website.png"
+og_alt = "Webová stránka, která vyjde, až to plán dovolí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo…"
+og_image = "social/cs/connector-static-website.jpg"
 path = "konektory/predani/zverejneni-webove-stranky/"
 readers = ["journalists"]
 reversibility = "irreversible"
@@ -37,6 +37,97 @@ title_tag = "Webová stránka, která vyjde, až to plán dovolí · Grand Final
 view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
+
+[extra.article]
+characters = 4107
+checklist = ["Rozděl text na to, co může být veřejné už dnes, a na to, co opravdu musí čekat.", "Tu první část zveřejni sám a řekni lidem kolem sebe, kde ji najdou.", "Zeptej se každého, kdo je na fotkách nebo v textu, jestli s tím souhlasí i teď.", "Vyber člověka, který stránku opraví nebo stáhne, když u toho nebudeš.", "Dej si do kalendáře den, kdy všechno znovu přečteš očima cizího člověka."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.article.links]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.article.links]]
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.article.links]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.article.questions]]
+a = "Ne. Adresu prozradí přeposlaný odkaz, historie prohlížeče nebo sám hosting a ty si toho ani nevšimneš. Co nemá nikdo vidět, na veřejný server nepatří, ani na zkoušku. Drž to doma a zašifrované."
+q = "Nestačí dát stránku na tajnou adresu a nikomu ji neříct?"
+
+[[extra.article.questions]]
+a = "Plán ne, jeho práce nasazením končí. Určeného člověka vyber předem a dej mu vlastní přístup, ne svoje heslo. Domluvte si jedno pravidlo: když o to požádá někdo, kdo je na stránce zmíněný, obsah nejdřív zmizí a teprve pak se mluví."
+q = "Kdo stránku opraví, když zrovna nejsem k zastižení?"
+
+[[extra.article.sections]]
+body = """
+Eva, která roky píše o horských túrách, má stránku na rozloučenou skoro hotovou. Představ si ji při poslední kontrole. Vedle fotek tam nejspíš bude i něco docela praktického: kdo smí převzít její popisy tras a komu napsat, když některá cesta už neexistuje.
+
+Právě tady stojí za to zpozornět. Proč by to mělo čekat, až se Eva přestane ozývat? Kdo se o web stará, když ona nemůže, to se čtenářům hodí vědět i dnes. Může to vystavit hned a kdykoli opravit. [Plán](/grand-finale/slovnik/#plan) k tomu nepotřebuje a co je venku předem, nemůže vyjít omylem.
+
+Zbude krátký osobní text. U něj patří na stůl tvrdší otázka: komu bude chybět, když nevyjde vůbec? Jestli Evu napadnou tři jména, není to stránka, ale tři dopisy. A [osobní dopis](/grand-finale/konektory/predani/osobni-dopisy/) jde napsat tak, jak se na veřejný web psát nedá."""
+id = "article-day"
+title = "Půlka té stránky čekat nemusí"
+
+[[extra.article.sections]]
+body = """
+Stránka nikoho neosloví. Leží na své adrese a čeká, až ji někdo otevře. Hodí se proto pro lidi, které neznáš a kteří budou hledat sami: čtenáře starého webu, uživatele programu, kolegy z oboru. Těm poslouží líp než [příspěvek na síti](/grand-finale/konektory/predani/prispevek-na-socialni-siti/), který brzy zapadne pod ostatními.
+
+Kdo se o tebe bude bát, ten nemá hledat adresu. Rodina a kolegové potřebují zprávu od člověka. A pokud máš web na GitHubu, přečti si i o [zveřejnění na GitHub Pages](/grand-finale/konektory/predani/zverejneni-github-pages/). Ve veřejném repozitáři je totiž vidět nejen stránka, ale i to, co jsi z ní dřív vyškrtl.
+
+Cena se platí až později. Někdo musí hlídat hosting, doménu a také to, co mezitím přestalo platit. Když takového člověka nemáš, dej text spolku nebo komunitě, která svůj web udrží i bez tebe. A když nemáš ani čtenáře, kteří by přišli, nezveřejňuj nic. Nevydaná stránka nikomu neublíží."""
+id = "article-choose"
+title = "Přijdou sami, nebo jim to musíš říct?"
+
+[[extra.article.sections]]
+body = """
+Vezmi si nevinnou fotku z chaty: tři lidé u ohně, pod ní jména a název údolí. Když vznikla, nikomu nevadila. Od té doby se jeden z nich odstěhoval před bývalým partnerem a dává pozor, aby nebylo znát, kde tráví víkendy. Ty to nevíš. Stránka leží schválená a nikdo z fotky netuší, že jednou vyjde.
+
+Tohle plán nepozná. Má pohlídat, že vyjde přesně ta verze, kterou jsi podepsal, ne že je pořád slušné ji vydat. Čím déle stránka čeká, tím spíš někomu ublíží. A zrovna v den vydání nejsi po ruce, abys obrázek stáhl a omluvil se.
+
+Obrana je prostá. Na veřejnou stránku patří jen lidé, kteří o ní vědí. Ptej se jich znovu pokaždé, když plán [měníš a podepisuješ](/grand-finale/akce/upravit-plan/), a kdo váhá, toho vynech. Počítej i s tím, že stránka míří ven a ty jsi v pořádku. Dokud běží [ochranná lhůta](/grand-finale/slovnik/#hold), [stačí odvolání nebo pozdní odpověď](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Potom vypneš adresu, ale ne paměť těch, kdo četli."""
+id = "article-trouble"
+title = "Souhlas, který mezitím vypršel"
+
+[[extra.article.sections]]
+body = """
+Nasazení stránky dnes neexistuje, ani jako simulace. Přehrát si můžeš jen to, co by mu předcházelo. V [Petřině běhu](/grand-finale/simulace/predani-duverneho-balicku/) jsou splněné všechny podmínky, trvá ochranná lhůta 24 hodin a jediné [odvolání](/grand-finale/slovnik/#stand-down) všechno zruší. Zeptej se při tom sám sebe, jestli by ti u veřejné stránky takový čas stačil na cestu domů ke klíči.
+
+Pak otevři svůj koncept. Co obstojí i dnes, zveřejni vlastní rukou. Co se týká druhého člověka, přečti mu nahlas a sleduj, jak se u toho tváří. Co patří jen blízkým, přesuň do dopisů. Možná ti na konci nezůstane nic, co by mělo čekat na plán. To je dobrý výsledek.
+
+Nakonec napiš, kdo smí web změnit nebo vypnout, a domluv se s ním. U vlastní adresy sem patří i [předání domény](/grand-finale/konektory/predani/predani-domeny-a-dns/), protože o propadlé jméno si může říct kdokoli. Jak [oddělit soukromé od veřejného](/grand-finale/akademie/prijemce-a-kontrola/), si vyzkoušíš v krátké lekci. Kdo skládá celek z více kousků, najde oporu na stránce o [odkazu, nad kterým máš kontrolu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+id = "article-today"
+title = "Vystav, co můžeš, a zbytek škrtni"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
@@ -322,14 +413,9 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/predani/#zverejnit-pripraveny-obsah"
@@ -348,7 +434,7 @@ payload = ["připravená stránka nebo malý web", "texty, fotky a odkazy, kter�
 permissions = ["Přístup k hostingu s právem nasadit jen tuto jednu stránku nebo web.", "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.", "Hosting musí nasazení přes svůj přístup povolovat; jeho pravidla mají přednost."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Autorizace a kontrola otisku", "Nasazení stránky", "Záznam výsledku"]
 retention = "Do neměnného deníku efektů se zapíše otisk obsahu, kam se nasadil, čas, důkazy a odpověď hostingu. Každý efekt se zapíše jen jednou."
-story = "Eva roky píše o horských túrách a sleduje ji pár tisíc lidí, kteří o ní jinak nic nevědí. Připraví si krátkou stránku na rozloučenou s pár oblíbenými fotkami. Při kontrole si všimne, že na jedné fotce je vidět poznávací značka auta jejího kamaráda, a fotku vymění. Plánu nastaví, aby stránka vyšla až týden poté, co rodina dostane její dopisy."
+story = "Eva roky píše o horských túrách a sleduje ji pár tisíc lidí, kteří o ní jinak nic nevědí. Připraví si krátkou stránku na rozloučenou s pár oblíbenými fotkami. Při kontrole si všimne, že na jedné fotce je vidět poznávací značka auta jejího kamaráda, a fotku vymění. Dopisy rodině má v jiném plánu s kratším oknem, aby se to blízcí dozvěděli dřív než z internetu."
 story_title = "Stránka pro ty, kdo ji znali z internetu"
 threats = "Zveřejnění je nevratné: stránku si uloží vyhledávače, archivy a čtenáři a pozdější smazání jejich kopie nevrátí. Někdo tě může nutit, aby stránka vyšla dřív, nebo ji chtít zveřejnit, když jsi jen bez signálu; proti tomu chrání nezávislé podmínky a podepsané odvolání během zadržení. Stránka může ohrozit jiné lidi: jména, fotky, místa nebo podrobnosti, podle kterých je lze poznat, proto ji před schválením projdi s ohledem na ně. Připravený text, který leží u poskytovatele hostingu, může poskytovatel přečíst dřív, než vyjde."
 timing = "Stránka je veřejná hned po nasazení. Zůstane online, dokud běží hosting a doména; plán už nic dalšího nedělá, o prodloužení se starají lidé, které jsi určil."
@@ -363,7 +449,7 @@ id = "q1"
 q = "Můžu stránku po zveřejnění smazat?"
 
 [[extra.text.faq]]
-a = "Neměla by. Ticho na kanálu, jehož zdraví není prokázané, je neznámo a plán počká. Navíc musí přátelé potvrdit, že tě nezastihli, a během zadržení tvoje podepsané odvolání vyhraje."
+a = "Může. Že nemáš signál jen ty, plán nepozná: když kanály fungovaly, tvoje ticho se počítá. Před delší cestou proto podepiš verzi s delším oknem. Navíc musí přátelé potvrdit, že tě nezastihli, a během zadržení tvoje podepsané odvolání vyhraje."
 id = "q2"
 q = "Vyjde stránka, i když jsem jen bez signálu?"
 

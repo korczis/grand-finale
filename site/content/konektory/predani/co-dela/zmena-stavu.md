@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: změna stavu · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Změní něco ve světě: převod repozitáře, spuštění procesu. Často nevratné. Konektory…"
-og_image = "social/cs/facet-release-role-state-change.png"
+og_alt = "Co dělá: změna stavu · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Změní něco ve světě: převod repozitáře, spuštění procesu. Často nevratné. Konektory…"
+og_image = "social/cs/facet-release-role-state-change.jpg"
 path = "konektory/predani/co-dela/zmena-stavu/"
 readers = ["everyone"]
 title_tag = "Co dělá: změna stavu · Konektory předání · Grand Finale"
@@ -265,14 +265,19 @@ path = "konektory/predani/co-dela/zverejneni/"
 value = "public-disclosure"
 
 [[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

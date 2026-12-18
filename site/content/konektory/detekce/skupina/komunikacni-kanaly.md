@@ -15,8 +15,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Skupina: Komunikační kanály · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Cesty, kterými se k tobě dostane výzva a od tebe odpověď: e-mail, SMS…"
-og_image = "social/cs/facet-detection-group-channels.png"
+og_alt = "Skupina: Komunikační kanály · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Cesty, kterými se k tobě dostane výzva a od tebe odpověď: e-mail, SMS, telefon…"
+og_image = "social/cs/facet-detection-group-channels.jpg"
 path = "konektory/detekce/skupina/komunikacni-kanaly/"
 readers = ["everyone"]
 title_tag = "Skupina: Komunikační kanály · Konektory detekce · Grand Finale"
@@ -228,6 +228,11 @@ path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
 [[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
@@ -236,11 +241,6 @@ title = "Tvoje pravidla a meze"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
 
 [[extra.use_cases]]
 description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."

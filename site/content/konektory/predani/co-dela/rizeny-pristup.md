@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: řízený přístup · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nic neposílá: zpřístupní obsah, který příjemce otevře sám, s omezením a záznamem…"
-og_image = "social/cs/facet-release-role-controlled-access.png"
+og_alt = "Co dělá: řízený přístup · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Nic neposílá: zpřístupní obsah, který příjemce otevře sám, s omezením a záznamem…"
+og_image = "social/cs/facet-release-role-controlled-access.jpg"
 path = "konektory/predani/co-dela/rizeny-pristup/"
 readers = ["everyone"]
 title_tag = "Co dělá: řízený přístup · Konektory předání · Grand Finale"
@@ -253,6 +253,11 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

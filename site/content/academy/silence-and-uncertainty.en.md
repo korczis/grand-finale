@@ -13,8 +13,8 @@ id = "unknown-is-a-state"
 kind = "academy-lesson"
 lang = "en"
 minutes = 5
-og_alt = "Silence is not proof: what if contact fails? – A Grand Finale card illustrating the made-up people the page is for: Distinguish a completed observation window with healthy channels from a loss of…"
-og_image = "social/en/lesson-unknown-is-a-state.png"
+og_alt = "Silence is not proof: what if contact fails? – A Grand Finale card picturing the made-up people the page is for: Distinguish a completed observation window with healthy channels from a loss of…"
+og_image = "social/en/lesson-unknown-is-a-state.jpg"
 path = "en/academy/silence-and-uncertainty/"
 prompt = "The SMS gateway was down and nobody replied. Is that grounds to start a delivery?"
 readers = ["journalists", "conflict-zones"]
@@ -189,7 +189,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -372,6 +372,18 @@ offset = "+7d1h"
 path = "en/simulate/contact-outage/?step=3#s3"
 timeline = "gen/timeline-channel-outage.svg"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-codes/"
+title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

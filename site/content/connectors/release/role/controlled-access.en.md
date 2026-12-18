@@ -15,8 +15,8 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "What it does: controlled access · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Sends nothing: it opens access the recipient uses themselves, limited and…"
-og_image = "social/en/facet-release-role-controlled-access.png"
+og_alt = "What it does: controlled access · Release connectors – A Grand Finale card picturing the made-up people the page is for: Sends nothing: it opens access the recipient uses themselves, limited and…"
+og_image = "social/en/facet-release-role-controlled-access.jpg"
 path = "en/connectors/release/role/controlled-access/"
 readers = ["everyone"]
 title_tag = "What it does: controlled access · Release connectors"
@@ -253,6 +253,11 @@ title = "People you trust"
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

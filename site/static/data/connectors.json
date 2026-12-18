@@ -1544,8 +1544,8 @@
       ],
       "status": "simulated",
       "summary": {
-        "cs": "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou.",
-        "en": "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+        "cs": "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou.",
+        "en": "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
       },
       "url": {
         "cs": "https://korczis.github.io/grand-finale/konektory/predani/predani-fotek-a-videi/",
@@ -1879,7 +1879,7 @@
       "role": "notification",
       "sensitivity": "high",
       "simulated_by": [
-        "effect.simulated_notify"
+        "node.attestation"
       ],
       "status": "documented",
       "summary": {
@@ -1925,8 +1925,8 @@
       ],
       "status": "documented",
       "summary": {
-        "cs": "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou.",
-        "en": "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+        "cs": "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou.",
+        "en": "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
       },
       "url": {
         "cs": "https://korczis.github.io/grand-finale/konektory/predani/osobni-dopisy/",

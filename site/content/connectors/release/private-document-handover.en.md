@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
-og_alt = "Handing your will, contracts and instructions to named people – A Grand Finale card illustrating the made-up people the page is for: Simulated. The plan hands instructions, contracts or a copy of…"
-og_image = "social/en/connector-private-document-handover.png"
+og_alt = "Handing your will, contracts and instructions to named people – A Grand Finale card picturing the made-up people the page is for: Simulated. The plan hands instructions, contracts or a copy of your…"
+og_image = "social/en/connector-private-document-handover.jpg"
 path = "en/connectors/release/private-document-handover/"
 readers = ["digital-legacy", "family-friends", "journalists", "family-business"]
 reversibility = "irreversible"
@@ -42,6 +42,93 @@ description = "Learn to distinguish private handover from publication and why a 
 id = "recipient-and-control"
 path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
+
+[extra.article]
+characters = 5364
+checklist = ["Tip the papers out on a table and set aside everything that no longer applies.", "Next to each one left, write who needs it, what they will do with it and where the original is.", "For each, decide whether knowing about it is enough or a power of attorney is needed.", "Read the package through the recipient's eyes and cross out mentions of parts they will not get.", "Let your partner find the valid insurance policy without your help."]
+minutes = 6
+outside = ["https://www.nkcr.cz/"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
+[[extra.article.links]]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.article.links]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.article.questions]]
+a = "She keeps the copies and your message is written down as late. Until the hold ends, a signed [stand-down](/grand-finale/en/glossary/#stand-down) or a valid answer with the code would have been enough. After that only an agreement is left: what she deletes, what she keeps and what the two of you now have to talk about."
+q = "What if Jana receives the documents and then I get in touch?"
+
+[[extra.article.questions]]
+a = "Ask them first. A note of a debt, a medical report or a tenancy agreement says something about the other person too, and they never agreed to your plan. If you would rather not ask, that is a good reason to leave the document out."
+q = "May I hand over a document that is about somebody else too?"
+
+[[extra.article.sections]]
+body = """
+On Sunday evening Tomáš tips a box of papers out on the table. In it are the contract for the house, several insurance [policies](/grand-finale/en/glossary/#policy) of which only one is valid, a notary's card, and a sheet on which his brother confirms that he borrowed money. Jana would be digging through it for a long time. Above all, she could not tell what ended long ago.
+
+So it is not the box that belongs in the [plan](/grand-finale/en/glossary/#plan) but a selection. Tomáš keeps a few things and adds a sentence to each: what it is, whom to ring about it and where the original is. He spends longest on the insurance company, which has changed its name since. The contract carries a name Jana will not find over any door. Only he knows a detail like that.
+
+Then he picks up the sheet from his brother. Jana does not know about the loan. If Tomáš adds it, she will read of it at a time when she cannot ask him anything. If he leaves it out, only the borrower will know about the money. No plan will settle that for him. The two of them should talk about it at home before it becomes a document [for a named recipient](/grand-finale/en/people/recipient/)."""
+id = "article-day"
+title = "A box of papers and one free evening"
+
+[[extra.article.sections]]
+body = """
+Ask one question of every paper: is it enough for the other person to see it, or are they meant to arrange something with it? A document passes on knowledge. It does not pass on the right to act. From a copy of the electricity contract Jana learns where to ring. Whether anyone there will talk to her, when the contract is in Tomáš's name, is another matter.
+
+Where a right is needed, the answer is something you can arrange now and without a plan: a power of attorney, a second signature on the account, a contract in both names. It costs you a trip to an office, and the other person has the power straight away. Where it is about signing in somewhere, there is [emergency access to a password manager](/grand-finale/en/connectors/release/password-manager-emergency-access/). A password copied into a document would be seen by everyone who sees the document.
+
+The rest is left for a document handover: what is where, what is valid and whom to ask. You pay for it in time. In the sample plan a person has 7 days to answer, the [friends](/grand-finale/en/glossary/#friend) another 3 days, then the servers must agree, and at the end a [hold](/grand-finale/en/glossary/#hold) of 24 hours runs. [There is no short cut to a handover](/grand-finale/en/rules/safe-path-to-an-effect/). And if a paper could put somebody at risk in the wrong hands, even this is not enough, and it has to wait for an [archive locked for its recipient](/grand-finale/en/connectors/release/encrypted-archive/)."""
+id = "article-choose"
+title = "Is it enough to know, or must they be allowed to act?"
+
+[[extra.article.sections]]
+body = """
+Tomáš wants to give Jana everything and his brother only the part about the business. He prepares two packages and writes in his brother's: "Jana has the rest, the paper about the loan too." He meant it as help. But from that sentence his brother learns that Jana knows about the debt, and that he has not been given everything. What has been read cannot be taken back, and the quarrel is left to Jana, who did not start it.
+
+You can notice this only beforehand. Read each package as if you were the one who receives it, and ask: what is somebody not telling me here? Cross out references to other people's parts. Look at the file names and the list of attachments as well, because they talk too.
+
+Today's plan adds an obstacle of its own. It can do a single handover with a single document in it, the same for everyone you name there. If Jana and the brother were in one plan, they would get the same thing. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are still a proposal. So two different packages mean two plans, two sets of check-ins and answering twice. And when one of them [stops and waits for a person](/grand-finale/en/feedback/plan-paused/), it tells nobody."""
+id = "article-trouble"
+title = "What the smaller package gives away"
+
+[[extra.article.sections]]
+body = """
+Do not put a real contract in here yet. This version only simulates, stores nothing safely and sends nothing to anyone. [Play the archive handover](/grand-finale/en/simulate/digital-archive-handover/) and notice how little the recipient has at the end: one made-up document, and nobody to ask about it. That is exactly the gap your covering note should fill.
+
+The part that matters can be tried at home. Ask your partner to find, alone, the valid policy for the house and the number for reporting damage. You just sit there and say nothing. You will soon see which papers are missing, which have a confusing name and what you carry only in your head. Write one sheet about whatever they got stuck on, add the date and put it in a place you both know. Unlike the plan, it will work this very evening.
+
+As for a will, ask [your notary](https://www.nkcr.cz/) how it will be looked for and what your family should know about it. A copy in a folder does not answer that. If the talk at home is also about a business where the wages hang on one signature, go on to the page about the [family business](/grand-finale/en/for/family-business/)."""
+id = "article-today"
+title = "A trial in the kitchen"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -223,6 +310,30 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-recording/"
+title = "A voice or video message for your people, for later"
+
+[[extra.read_in]]
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/credential-handover/"
+title = "Handing over a password to someone you trust"
+
 [[extra.related]]
 description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 family = "release"
@@ -308,14 +419,14 @@ kind = "effect type"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/release/#deliver-content-privately"
@@ -334,13 +445,13 @@ payload = ["Copies of the documents meant for one specific recipient.", "Coverin
 permissions = ["A place where the documents wait encrypted, visible only to the plan's host.", "For each recipient, a way to collect them and ideally their own key.", "No document is public anywhere."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Document handover", "Outcome record"]
 retention = "The effect log keeps the effect's id, the recipients, the handed-over documents by fingerprint and the time. The documents' content is not in the log."
-story = "Tomáš made his will with a notary, but his wife Jana does not know which one, nor where the house insurance is. He uploaded copies to the plan with a short note on whom to call first. Jana gets everything; his brother only the part about the business. When Tomáš does not answer for two weeks after an operation, the plan asks his friend Ondra to try to reach him, and Ondra signs that he spoke to him in hospital. Nothing is handed over, and back home Tomáš simply carries on answering the challenges."
+story = "Tomáš made his will with a notary, but his wife Jana does not know which one, nor where the house insurance is. He uploaded copies to the plan with a short note on whom to call first, all in one bundle for Jana. The part about the business, for his brother, sits in a second plan of its own. When Tomáš does not answer for two weeks after an operation, the plan asks his friend Ondra to try to reach him, and Ondra signs that he spoke to him in hospital. Nothing is handed over, and back home Tomáš simply carries on answering the challenges."
 story_title = "Where the will is"
 threats = "A document handed over at the wrong moment or to the wrong person cannot be taken back, so documents carry stricter conditions than a plain notice. A copy of a will is not a will: the original is what has legal force under your country's law. An outdated version can do harm, so keep it current. Other people's personal data in the documents (a child's ID number, clients' details) deserves the same care as yours."
 timing = "Once handed over, the recipient has their copy and nobody can take it away. The host records the effect and never runs it again. A stand-down after the handover is recorded as late and does not rewrite history."
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, agreement of independent nodes and a hold with no stand-down. If the nodes disagree, nothing happens."
 visibility_note = "Only the named recipients see the documents, each only their own. Nothing is published."
-what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. For each one you name its recipients. The plan hands them over only after every condition and the hold, each person getting only what is meant for them."
+what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. You name the recipients too. The plan hands them over only after every condition and the hold. One plan gives all its recipients the same thing today; whoever should get something else needs a plan of their own."
 who = "The people you name for specific documents: a partner, an adult child, a lawyer, an editor. They receive the files, or access to them, as you set it up, and nothing that belongs to someone else."
 
 [[extra.text.faq]]

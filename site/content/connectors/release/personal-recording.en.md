@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
-og_alt = "A voice or video message for your people, for later – A Grand Finale card illustrating the made-up people the page is for: Documented. Record a voice or video message for one person. They receive it…"
-og_image = "social/en/connector-personal-recording.png"
+og_alt = "A voice or video message for your people, for later – A Grand Finale card picturing the made-up people the page is for: Documented. Record a voice or video message for one person. They receive it…"
+og_image = "social/en/connector-personal-recording.jpg"
 path = "en/connectors/release/personal-recording/"
 readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
@@ -36,6 +36,95 @@ title_tag = "A voice or video message for your people, for later"
 view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[extra.article]
+characters = 5452
+checklist = ["Ask yourself whether it would matter if nobody ever played the message. Whatever would be missing, write down.", "At the start of the recording, say whom it is for and when it was made.", "Listen to it only the next day and take out every sentence that would make a person want to ask more.", "Tell one more adult that a recording for the child exists.", "Agree at home on a question that only the family can answer."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
+
+[[extra.article.links]]
+path = "en/connectors/release/photo-and-video-delivery/"
+title = "Family photos and videos for your people, when you no longer can"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.article.questions]]
+a = "Better not. You do not know when or why the person will come to it, and silence alone says nothing about how you are. Speak so that the message makes sense even if you happen to be sitting in the next room. Messages like that are easier to listen to as well."
+q = "Should I say in the recording that it is for when I do not get in touch?"
+
+[[extra.article.questions]]
+a = "The one you approved last would be handed over. So do not record anything that is true only this year, such as a reproach or a promise. If you feel that a message is no longer true, take it out of the plan at once and sign the change. Record a new one when you have the peace for it."
+q = "What if one day I want to change the recording and do not manage to?"
+
+[[extra.article.sections]]
+body = """
+Jana tries to record the lullaby in the kitchen once it is quiet. On the first take the fridge hums and Lea calls from the bathroom that she wants some water. Jana is about to delete it. Then she plays it to her husband, and it is the water that makes him smile. In a recording for your family it does not matter that the flat can be heard. It matters if the person cannot. Putting the phone closer and turning off the radio will do.
+
+At the start she says whom the message is for and what year it is. It sounds official, but with time a file gets renamed, copied and moved to another phone. A voice carries its own label.
+
+In spring she records a new version, and only that one belongs in the [plan](/grand-finale/en/glossary/#plan). But do not delete last year's; keep it at home among the photographs. In a few years it will be interesting to hear how both Lea and Jana have changed. What really has to wait and what belongs in the family box today is easier to sort out after the lesson on [the recipient and the right to cancel](/grand-finale/en/academy/recipient-and-control/)."""
+id = "article-day"
+title = "A lullaby with a humming fridge"
+
+[[extra.article.sections]]
+body = """
+Some people cannot bear to listen to a recording of someone close for months. Some never can. So before you record, ask what would happen then. If your answer is "she would miss something important", do not speak, write. A contract number or a request to ring an aunt belongs on paper, or among the [documents handed over](/grand-finale/en/connectors/release/private-document-handover/). If your answer is "nothing, it is a gift", a voice is the right thing.
+
+A [personal letter](/grand-finale/en/connectors/release/personal-letters/) stands in between. It can be put down halfway, read in three sittings, and returned to for a single sentence. A recording runs at its own pace and is hard to find your way around in. But she will hear you laugh in it. Nothing stops you from doing both: write down the words and sing only the song.
+
+Add a picture only if it has something to show. Video is good for hands: how Grandma wraps dumplings, how the old bicycle is adjusted. For a message from one person to another the face is often too much, because people watch themselves on camera and then sound like somebody else. Anyone who dislikes talking to a phone can tell the message to somebody and let them ask questions, because a conversation sounds more natural than a speech. And holiday footage in which you speak to nobody in particular belongs with the [photos and videos](/grand-finale/en/connectors/release/photo-and-video-delivery/)."""
+id = "article-choose"
+title = "Would it matter if she never played it?"
+
+[[extra.article.sections]]
+body = """
+The recording is for Lea, but the recipient is her dad. That makes sense, Lea is small. Yet the plan ends with him. It knows nothing of Lea and does not watch whether the song got to her. Every year her dad may decide that it is still too soon. Or they move house, and Lea finds the old phone by herself, at night, with headphones on. It cannot be taken back, however much her dad might want to.
+
+The safeguard is simple and has nothing to do with technology. Tell one more adult, a godmother for instance, that the recording exists. They need not know what is in it. It is enough if a few years from now they ask whether Lea has heard it. Next to the file, write when you would like Lea to hear it, and that the decision is her dad's all the same.
+
+The other trouble is that you cannot ask a recording anything. The sentence "one day you will understand why we moved away back then" opens a question and leaves the child alone with it. Say such things in person or not at all.
+
+And mind the notice beforehand. It is a second step beside the handover itself, and today's plan can manage only one in a [cycle](/grand-finale/en/glossary/#cycle). Until there are [conditions for each step of its own](/grand-finale/en/features/separate-effect-conditions/), it is you who must prepare the [recipient](/grand-finale/en/people/recipient/)."""
+id = "article-trouble"
+title = "A message somebody else has to pass on"
+
+[[extra.article.sections]]
+body = """
+The plan does not take or play anybody's voice yet. In the simulation [a made-up archive goes to a brother](/grand-finale/en/simulate/digital-archive-handover/), and you have to imagine the recording in its place. But recording itself need not wait for anything. Take your phone and record today what you do at home without thinking: a song, a fairy tale with your voices in it, the dog's nickname. Then ask an older relative for the same. While you sit at one table, you can also ask about the words in the song that you do not understand, and who in the family sang it first.
+
+Save the file as ordinary audio in two places that will not fail together. Do not put it on a public page. These days an imitation can be made from a sample of a voice, and somebody can use it to ring Grandma and ask for money. So agree at home on a question that a stranger cannot answer, and on a rule that in such a moment you hang up and ring back on a number you know.
+
+If you are also thinking about what your family should do when nobody can get through to you for a while, there is a page [for family and friends](/grand-finale/en/for/family-and-friends/)."""
+id = "article-today"
+title = "Record it even if it goes nowhere"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -204,7 +293,7 @@ title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.related]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -224,7 +313,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.related]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -268,25 +357,25 @@ kind = "effect type"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#deliver-content-privately"
 title = "Deliver content privately"
 
 [extra.text]
-configure = ["Record a message for each recipient separately, calmly, as many takes as you like.", "Choose how the recipient learns about the message and where they collect it.", "Set the conditions and the hold; stricter than for practical messages if you like.", "Replace older recordings over time; the plan hands over the latest approved version."]
+configure = ["Record the message calmly, as many takes as you like; a message for somebody else belongs in a plan of its own.", "Choose how the recipient learns about the message and where they collect it.", "Set the conditions and the hold; stricter than for practical messages if you like.", "Replace older recordings over time; the plan hands over the latest approved version."]
 demo = "The archive handover simulation shows the whole path: verified silence, the friends' quorum, node agreement, the hold and one simulated handover. A synthetic document stands in for the recording."
 failure = "When a delivery fails, the host records it and the recording keeps waiting; it is never handed to anyone else. After a network outage heals, the effect runs at most once."
 inputs = ["the plan's decision that the effect may run", "a recording and its recipient"]
-interacts = "Belongs with personal letters and photo delivery. The notice that a message is waiting goes by SMS, email or messenger."
+interacts = "Belongs with personal letters and photo delivery. A separate notice beforehand would need a second plan: one cycle carries out a single effect today."
 name = "Personal recording"
 not_built = "Real delivery of recordings does not exist; the simulation hands a synthetic document to a local outbox of effects. Recording, encrypted storage and a player for the recipient are not built."
 outputs = ["the recording with its recipient (simulated in this release)", "an effect entry in the log"]
@@ -294,13 +383,13 @@ payload = ["A voice or video message for one recipient.", "A short notice before
 permissions = ["A place where the recordings wait encrypted, reachable only by the plan's host.", "For each recipient, a way to collect it and a notice that it is waiting.", "No recording is public anywhere."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Recording delivery", "Outcome record"]
 retention = "The effect log keeps the effect's id, the recipient, the recording's fingerprint and the time of delivery. The recording itself is not in the log."
-story = "Every evening Jana sings the same lullaby to her small daughter Lea. She recorded it on her phone, together with a few sentences she would want to tell her when she is older. The recording goes to Jana's husband, not to Lea directly, with a notice first, so he decides when to play it for their daughter. The plan has handed over nothing, and Jana records it again every spring, because Lea keeps growing."
+story = "Every evening Jana sings the same lullaby to her small daughter Lea. She recorded it on her phone, together with a few sentences she would want to tell her when she is older. The recording would go to Jana's husband, not to Lea directly. Jana has told him about it, so that he decides when to play it for their daughter. The plan has handed over nothing, and Jana records it again every spring, because Lea keeps growing."
 story_title = "A lullaby"
 threats = "A recording of your voice and face is valuable to fraudsters too: if it leaked, it could be used to imitate your voice. That is why it waits encrypted and goes only to the named recipient. A message that arrives unexpectedly can hit hard, hence the notice first. Once delivered, it cannot be taken back."
 timing = "Once delivered, the recipient keeps the recording for good and plays it whenever they want. The host records the effect and never runs it again. A stand-down after delivery is recorded as late."
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
 visibility_note = "Only its recipient hears and sees the recording. Nothing is published."
-what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient first gets a notice that a message is waiting, and plays it when they choose."
+what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient plays it when they choose; tell them yourself beforehand that one may be waiting some day."
 who = "The people you record for: children, a partner, parents, friends. Each gets only their own recording. It is better when they first get a notice about it, rather than playback straight away."
 
 [[extra.text.faq]]
@@ -309,7 +398,7 @@ id = "q1"
 q = "Can anyone other than the recipient hear it?"
 
 [[extra.text.faq]]
-a = "No. They first get a notice that a message is waiting, and play it when they are ready."
+a = "No. They play it when they are ready. The plan sends no separate notice beforehand, so tell them about the message yourself."
 id = "q2"
 q = "Does the recipient have to play it straight away?"
 

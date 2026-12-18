@@ -18,8 +18,8 @@ id = "independent-witness"
 kind = "connector"
 lang = "cs"
 lead = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
-og_alt = "Nezávislý svědek, který na výsledku nic nezíská – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán…"
-og_image = "social/cs/connector-independent-witness.png"
+og_alt = "Nezávislý svědek, který na výsledku nic nezíská – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Popsáno. Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví…"
+og_image = "social/cs/connector-independent-witness.jpg"
 path = "konektory/detekce/nezavisly-svedek/"
 readers = ["whistleblowers", "journalists", "digital-legacy"]
 role = "attestation"
@@ -31,6 +31,93 @@ status = "documented"
 status_label = "popsáno"
 title_tag = "Nezávislý svědek, který na výsledku nic nezíská · Grand Finale"
 view = "reference"
+
+[extra.article]
+characters = 4545
+checklist = ["Napiš vedle sebe dva seznamy: kdo podepisuje a kdo něco dostane. Jedno jméno nesmí být v obou.", "U každého, kdo podepisuje, si poznamenej, co by tvým tichem získal a co ztratil.", "Domluv si se svědkem pravidelný hovor, ať má podle čeho poznat, že je něco jinak.", "Řekni mu, že smí odmítnout, a to i později.", "Projdi oba seznamy znovu pokaždé, když podepisuješ novou verzi plánu."]
+minutes = 5
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.article.links]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.article.questions]]
+a = "Může, pokud dostane zaplaceno stejně, ať to dopadne jakkoli. Zeptej se ho ale předem, jestli něco takového podepisovat smí a kdo to převezme, až z kanceláře odejde. Jeho podpis nemá v plánu žádnou úřední váhu navíc, počítá se jako každý jiný."
+q = "Může být svědkem advokát, kterému za to platím?"
+
+[[extra.article.questions]]
+a = "Jména přátel uvidí v žádosti tak jako tak. Komu je co určeno, se z ní nedozví, a to je dobře. Střet zájmů zjisti obráceně: ať ti sám řekne, pro koho pracuje a s kým je ve sporu. Firmu nebo úřad, kterých se věc týká, nejmenuj, pokud by to mohlo prozradit tebe nebo tvůj zdroj."
+q = "Mám svědkovi říct, kdo jsou ostatní?"
+
+[[extra.article.sections]]
+body = """
+Ondra a Lea spolu chodili do školy. Dnes žijí každý v jiném městě a nemají společné známé, peníze ani práci. Proto je Lea dobrá svědkyně. A ze stejného důvodu o Ondrovi skoro nic neví. Nepozná, že je na dovolené, že má nové číslo nebo že se přestěhoval.
+
+Kdyby přišla žádost [plánu](/grand-finale/slovnik/#plan), začínala by od nuly. Vytočila by číslo, nikdo by to nevzal, a tím by její možnosti skončily. Podpis „nezastihla jsem ho“ by byl pravdivý, a přitom by neříkal skoro nic. Nezávislost bez kontaktu je jen razítko.
+
+Pomůže obyčejný zvyk. Ti dva si můžou volat třeba každou první neděli v měsíci a mluvit o čemkoli kromě plánu. Lea pak ví, kdy je pro Ondru ticho normální, zná jeho hlas a má v ruce víc než jedno číslo. V běžném týdnu ji to nestojí nic. Plán se jí nezeptá, dokud Ondra odpovídá, a co přesně po ní jednou bude chtít, popisuje [role nezávislého svědka](/grand-finale/lide/nezavisly-svedek/)."""
+id = "article-day"
+title = "Kdo stojí stranou, vidí méně"
+
+[[extra.article.sections]]
+body = """
+Téhle otázce se lidé vyhýbají, protože zní ošklivě. Nejde ale o to, že by tvůj bratr lhal. Jde o to, že mu jednou někdo může nevěřit. Podepíše, že tě nezastihl, dostane archiv a zbytek rodiny si spojí dvě a dvě. Svědek chrání i jeho, protože pak nestojí všechno na slově člověka, který z toho něco má.
+
+Ptej se na obě strany. Někdo získá, když se věci předají. Jiný získá, když se nepředají: bývalý šéf, konkurent, příbuzný, o kterém se v dopisech nepíše hezky. Dobrý svědek nemá důvod pospíchat ani zdržovat. [Blízký přítel](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) tě pozná líp, [listina od úřadu](/grand-finale/konektory/detekce/overeni-pravniho-dokumentu/) zase nezávisí na ničí náladě, ale neřekne nic o dnešku. Svědek je mezi nimi.
+
+A teď důležitý háček. V dnešní simulaci je svědek jeden z [přátel](/grand-finale/slovnik/#friend). Když stačí dva podpisy ze tří, můžou dva ostatní rozhodnout bez něj a jeho hlas nikdo nepostrádá. Nutný je jen tehdy, když [pravidlo plánu chce podpisy všech](/grand-finale/scenare/opatrna-politika/). Zaplatíš za to tím, že jediné opomenutí kohokoli z nich všechno zastaví."""
+id = "article-choose"
+title = "Komu by tvoje ticho něco přineslo?"
+
+[[extra.article.sections]]
+body = """
+V jednom vzorovém plánu na tomhle webu dostane podklady redaktor a právník. Komu by sis při skládání takového plánu řekl o [svědectví](/grand-finale/slovnik/#attestation)? Nejspíš tomu právníkovi. Je pečlivý, mlčí a věříš mu. Jenže pak svým podpisem pomáhá k předání něčeho, co sám dostane. Nikdo mu nemusí nic vyčítat, a stejně už nezávislý není.
+
+Plán na to neupozorní. Přátele a [příjemce](/grand-finale/lide/prijemce/) vede zvlášť a nepozná, že je to tentýž člověk. Nezeptá se ani za rok, když se věci změní samy. Bývalá kolegyně nastoupí do redakce, která má balík dostat. Svědek si začne něco s tvým bratrem. V den podpisu bylo všechno v pořádku, dnes není, a v plánu se přitom nezměnilo ani písmeno.
+
+Všimneš si toho jedině porovnáním jmen. Dělej to ve chvíli, kdy plán stejně otevíráš, a [novou verzi podepiš](/grand-finale/pravidla/autorizovana-revize/) až po něm. Svědka popros, ať ti podobnou změnu ohlásí sám. Když to udělá, je to nejlepší důkaz, že jsi vybral dobře. A kdyby se to ukázalo uprostřed běhu, nic neopravuj potají: odpověz na [výzvu](/grand-finale/slovnik/#challenge) sám a jména vyměň v klidu potom."""
+id = "article-trouble"
+title = "Právník na dvou seznamech"
+
+[[extra.article.sections]]
+body = """
+Skutečný svědek dnes nic nepodepíše, celý plán je simulace. Papír a tužka ale stačí. Vlevo napiš lidi, kteří mají rozhodovat, vpravo ty, kteří mají něco dostat. Potom spoj čarou každého, kdo s někým naproti bydlí, pracuje nebo se soudí. Svědek by měl zůstat bez jediné čáry. Když takového člověka na listu nemáš, hledej mezi spolužáky, bývalými sousedy a lidmi z koníčku, o kterém rodina nic neví.
+
+Pak ho pozvi na oběd. Neříkej mu, co v plánu je, ale řekni mu, že je to citlivé a že se ho jednou někdo může vyptávat. Má právo vědět, do čeho jde, a má právo odmítnout.
+
+Nakonec si pusť [předání Janina archivu](/grand-finale/simulace/predani-digitalniho-archivu/) a všímej si jen jmen. Ana, Ben a Cyril podepisují, bratr dostává. Nikdo není na obou stranách. Zkus do toho děje dosadit svoje lidi. U které scény by se ostatní začali dívat divně? Tam chybí svědek. O věcech, které potřebují opatrnost i potom, mluví stránka pro [lidi s důvěrnými materiály](/grand-finale/pro-koho/whistlebloweri/)."""
+id = "article-today"
+title = "Dva sloupce na jednom papíře"
 
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
@@ -386,7 +473,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -566,7 +653,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -865,6 +952,10 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
 [[extra.related]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 family = "detection"
@@ -918,24 +1009,9 @@ kind = "typ důkazu"
 ref = "evidence.attestation"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 
 [extra.task]
 path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"

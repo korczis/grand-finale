@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
-og_alt = "Handing over a password to someone you trust – A Grand Finale card illustrating the made-up people the page is for: Proposed. The password to an account with no emergency access goes only to a named…"
-og_image = "social/en/connector-credential-handover.png"
+og_alt = "Handing over a password to someone you trust – A Grand Finale card picturing the made-up people the page is for: Proposed. The password to an account with no emergency access goes only to a named…"
+og_image = "social/en/connector-credential-handover.jpg"
 path = "en/connectors/release/credential-handover/"
 readers = ["digital-legacy", "family-friends", "self-hosters"]
 reversibility = "revocable"
@@ -37,6 +37,93 @@ title_tag = "Handing over a password to someone you trust · Grand Finale"
 view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[extra.article]
+characters = 5055
+checklist = ["List the accounts somebody else would care about, and write keep, download, transfer or close next to each.", "Where only the content is needed, export it and cross the password off the list.", "Try signing in to your own account from a device it does not know, and note what it asked you.", "Find out what the terms of the service say about transferring an account and sharing its password.", "Add a second administrator wherever the service lets you."]
+minutes = 5
+outside = ["https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
+[[extra.article.links]]
+path = "en/connectors/release/recovery-codes/"
+title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.article.links]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.questions]]
+a = "Better not. From then on two people have the account, and neither knows what the other does in it. Some services even forbid it. If Marek should use the account now, let him have a sign-in of his own. If he does not need it now, he should not have the password either."
+q = "Can I simply tell Marek the password today?"
+
+[[extra.article.questions]]
+a = "Then this route is not for you yet. A locked file with its password in the next message is only a more elaborate form of the same mistake. Begin with what needs no key: an export, a second administrator, or the service's own tool. Talk beforehand about what [a recipient](/grand-finale/en/people/recipient/) has to manage."
+q = "What if the other person has no key I could encrypt for?"
+
+[[extra.article.sections]]
+body = """
+Jana signs in to the family album a few times a year. She uploads Christmas, deletes the blurred pictures and forgets about it again. When she pictures what her brother Marek would do with the password, only one thing comes to mind: he would download the photos. He need not sign in as his sister for that. It is enough if Jana saves the whole album to a disk for him.
+
+One line further down her list is something else. The account where the family pays for its domain and its mail is in her name. There is nothing to download there. Someone has to sign in now and then, pay, and correct the contact, or the mail stops for everybody. This one is a real candidate. But even here Jana should first find out whether Marek can be added as a second administrator.
+
+Go through your own list like this. On many lines you will see that the other person does not need your password but the thing behind it. You can give them that now, or put it among your [private documents](/grand-finale/en/connectors/release/private-document-handover/)."""
+id = "article-day"
+title = "Who needs the password and who only wants the photos"
+
+[[extra.article.sections]]
+body = """
+The whole choice rests on this question. If only the content matters, do not hand over the password at all. An export is smaller, nothing in it can be spoiled and nobody has to pass for you. The price is that a copy ages and you have to make it again now and then.
+
+If the account should live on, look for a place in it for a second person. A sign-in of one's own is always better than a borrowed one. And if you have dozens of accounts, do not hand them over one by one: [emergency access in a password manager](/grand-finale/en/connectors/release/password-manager-emergency-access/) opens them together. This connector is then left with a few stubborn exceptions.
+
+For those, expect the highest price. Whoever comes with your password is you, as far as the service can tell. They can write, order and delete in your name, and afterwards nobody can say which of you it was. Some services also forbid it in their terms. Then the terms decide, not your [plan](/grand-finale/en/glossary/#plan). A password to your bank does not belong here at all: money is a matter for the contract with the bank, a power of attorney and, in an inheritance, [a notary](https://www.nkcr.cz/)."""
+id = "article-choose"
+title = "Should the account live on, or does someone just want something from it?"
+
+[[extra.article.sections]]
+body = """
+Marek sits at home at his own computer and copies the password without a mistake. The service replies that it has sent a code to a known device. That is Jana's phone. From its side, a new place and an [unknown](/grand-finale/en/glossary/#unknown) browser look exactly like a theft. After a few more tries it locks the account, and Marek is worse off than if he had tried nothing.
+
+You can find this out in advance. Sign in yourself from a device the service has never seen, perhaps an old tablet you have wiped. What it wanted from you it will want from him too. If it asks for a second step, the password alone is not enough and you have to settle the [recovery codes](/grand-finale/en/connectors/release/recovery-codes/) as well. Sign the old tablet out again afterwards.
+
+Think also of the people who know nothing about this. The shared album has pictures of cousins and their children, and the mailbox has messages from people who wrote to Jana, not to Marek. A new password shuts the account again. But nobody forgets a message they have read, and nobody can call back one that was sent. That is why the last word is Jana's until [the hold](/grand-finale/en/rules/hold-and-stand-down/) ends, and nobody's after that."""
+id = "article-trouble"
+title = "The right password, and still shut out"
+
+[[extra.article.sections]]
+body = """
+This version only simulates and accepts no password. Play [Petra's last-minute stand-down](/grand-finale/en/simulate/confidential-bundle-release/) in it. The [hold](/grand-finale/en/glossary/#hold) there lasts 24 hours and Petra speaks up after 11 hours. Ask yourself honestly whether you would get to your key in that time, say from a hospital or from someone else's flat.
+
+With pencil and paper you can do even more. Write out the accounts, and next to each one word for what should happen to it. Leave the passwords out. You can show such a list to Marek over Sunday lunch and settle a few lines on the spot. For the rest there is a lesson on [who should have what and who may stop it](/grand-finale/en/academy/recipient-and-control/).
+
+Meanwhile do not send the password by e-mail or in a chat. It would lie in two mailboxes long after you have both forgotten it. With the big services you often do not need it anyway: [Google lets you decide in advance](https://support.google.com/accounts/answer/3036546) who gets selected data when you have not used the account for a long time. How it all fits together is described on the page about [a digital legacy](/grand-finale/en/for/digital-legacy/)."""
+id = "article-today"
+title = "Make a list without a single password in it"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -276,14 +363,9 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"
@@ -292,7 +374,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["First check whether the service offers emergency access or delegation; if it does, use it.", "For the remaining accounts, write down the login and a short note on your own device.", "Encrypt it for the named recipient and store only the resulting bundle in the plan.", "Agree with the recipient to change the password on receipt, and rehearse a stand-down during the hold in the simulation."]
 demo = "The confidential bundle simulation shows your signed stand-down during the hold cancelling the handover. It holds no real password: the document is synthetic."
-failure = "When evidence is missing or the coordinators disagree, nothing is handed over and the plan waits. When delivery fails, the effect stays in the log as unfinished and the next attempt sends the same encrypted bundle, not a new one."
+failure = "When evidence is missing or the coordinators disagree, nothing is handed over and the plan waits. When delivery fails, the effect stays in the log as unfinished. Today's version cannot retry it; a real carrier could send only the same encrypted bundle, not a new one."
 inputs = ["an encrypted bundle with the login, for a named recipient", "the plan's decision under this effect's rule"]
 interacts = "It sits beside password-manager emergency access and recovery codes, which are the safer routes. Several logins are better bound into one recovery package that goes under a single rule."
 name = "Credential handover"
@@ -302,7 +384,7 @@ payload = ["The username and password of an account with no emergency access, en
 permissions = ["Each recipient's public key, checked with them in person.", "Your own device, where you encrypt the login; nothing else ever sees it in the clear.", "The plan's host holds only the encrypted bundle and needs no access to the account."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Encrypted bundle delivery", "Outcome record"]
 retention = "The log records that the bundle was delivered, to whom, its fingerprint and the time. The bundle's content is not in the log, and the host never sees it decrypted."
-story = "Jana looks after an old family photo account that offers no emergency access. She encrypts its password on her laptop for her brother Marek and stores only the bundle in the plan. When she spends three weeks out of signal in the mountains, the plan waits, because her channels were never proven healthy. Marek never receives the bundle, and back home Jana simply confirms the cycle."
+story = "Jana looks after an old family photo account that offers no emergency access. She encrypts its password on her laptop for her brother Marek and stores only the bundle in the plan. Before she leaves for three weeks in the mountains without signal, she signs a new version of the plan with a longer window: the plan could not tell that only she has no signal, and would count her silence. A cycle that has not begun cannot be stood down beforehand. Marek does not receive the bundle, and back home Jana answers the next challenge."
 story_title = "A password good for one sign-in"
 threats = "The worst case is a password in the clear: so it is encrypted for the recipient before anything stores it, and it never goes into a web form. Whoever steals the recipient's key can open the bundle, which is why you or your successor change the password after the handover. An outdated password makes the handover worthless, so renew the bundle whenever you change it. Pressure on the recipient is met by the hold, during which your signed stand-down wins."
 timing = "The recipient receives the encrypted bundle and opens it with their key. They sign in, change the password at once and turn on their own second factor. The old password stops working, so a leaked bundle opens nothing any more."

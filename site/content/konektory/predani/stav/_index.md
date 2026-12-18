@@ -14,8 +14,8 @@ facet_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se
 family = "release"
 kind = "connector-facet"
 lang = "cs"
-og_alt = "Stav · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy…"
-og_image = "social/cs/facet-release-status.png"
+og_alt = "Stav · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy…"
+og_image = "social/cs/facet-release-status.jpg"
 path = "konektory/predani/stav/"
 readers = ["everyone"]
 title_tag = "Stav · Konektory předání · Grand Finale"
@@ -90,6 +90,11 @@ title = "Ticho a nejistota"
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "own-rules"

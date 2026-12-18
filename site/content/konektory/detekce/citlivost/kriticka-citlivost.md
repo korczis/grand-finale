@@ -15,8 +15,8 @@ facet_text = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal d
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Citlivost: kritická citlivost · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto…"
-og_image = "social/cs/facet-detection-sensitivity-critical.png"
+og_alt = "Citlivost: kritická citlivost · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto…"
+og_image = "social/cs/facet-detection-sensitivity-critical.jpg"
 path = "konektory/detekce/citlivost/kriticka-citlivost/"
 readers = ["everyone"]
 title_tag = "Citlivost: kritická citlivost · Konektory detekce · Grand Finale"
@@ -163,19 +163,9 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.use_cases]]
 description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."

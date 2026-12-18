@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "cs"
 lead = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
-og_alt = "Předání hesla a přihlášení důvěryhodné osobě – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný…"
-og_image = "social/cs/connector-credential-handover.png"
+og_alt = "Předání hesla a přihlášení důvěryhodné osobě – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný…"
+og_image = "social/cs/connector-credential-handover.jpg"
 path = "konektory/predani/predani-prihlasovacich-udaju/"
 readers = ["digital-legacy", "family-friends", "self-hosters"]
 reversibility = "revocable"
@@ -37,6 +37,93 @@ title_tag = "Předání hesla a přihlášení důvěryhodné osobě · Grand Fi
 view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
+
+[extra.article]
+characters = 4331
+checklist = ["Sepiš účty, na kterých by někomu jinému záleželo, a ke každému připiš nechat, stáhnout, převést, nebo zrušit.", "U účtů, ze kterých je potřeba jen obsah, udělej export a heslo ze seznamu škrtni.", "Zkus se ke svému účtu přihlásit ze zařízení, které nezná, a zapiš si, na co se tě zeptal.", "Najdi v podmínkách služby, co říkají o převodu účtu a o sdílení hesla.", "Přidej druhého správce všude, kde to služba dovolí."]
+minutes = 4
+outside = ["https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
+[[extra.article.links]]
+path = "konektory/predani/kody-pro-obnovu/"
+title = "Kódy pro obnovu a záložní klíče pro blízké"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.article.links]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.questions]]
+a = "Radši ne. Od té chvíle mají účet dva lidé a ani jeden neví, co v něm dělá ten druhý. Některé služby to i zakazují. Pokud má Marek účet používat už teď, ať dostane vlastní přihlášení. Pokud ho nepotřebuje teď, nemá mít ani heslo."
+q = "Můžu Markovi heslo prostě říct už dnes?"
+
+[[extra.article.questions]]
+a = "Pak tahle cesta zatím není pro vás. Zaheslovaný soubor a heslo k němu v další zprávě je jen složitější podoba téže chyby. Začněte tím, co klíč nechce: exportem, druhým správcem nebo nástrojem samotné služby. O tom, co všechno má [příjemce](/grand-finale/lide/prijemce/) zvládnout, si promluvte předem."
+q = "Co když ten druhý nemá žádný klíč, pro který bych šifroval?"
+
+[[extra.article.sections]]
+body = """
+Do rodinného alba se Jana hlásí párkrát za rok. Nahraje Vánoce, smaže rozmazané snímky a zase na něj zapomene. Když si představí, co by s heslem dělal bratr Marek, vyjde jí jediná věc: stáhl by si fotky. Kvůli tomu se za sestru přihlašovat nemusí. Stačí, když mu Jana celé album uloží na disk.
+
+O řádek níž má v seznamu něco jiného. Na její jméno je vedený účet u firmy, kde rodina platí za doménu a poštu. Tam není co stáhnout. Někdo se tam musí jednou za čas přihlásit, zaplatit a opravit kontakt, jinak přestane pošta chodit všem. Tohle už je opravdový kandidát. I u něj ale má Jana nejdřív zjistit, jestli nejde Marka přidat jako druhého správce.
+
+Projdi takhle vlastní seznam. U mnoha řádků ti vyjde, že ten druhý nepotřebuje tvoje heslo, ale věc, která za ním leží. Tu mu můžeš dát hned, nebo ji zařadit mezi [soukromé dokumenty](/grand-finale/konektory/predani/predani-soukromych-dokumentu/)."""
+id = "article-day"
+title = "Kdo potřebuje heslo a kdo jen fotky"
+
+[[extra.article.sections]]
+body = """
+Na téhle otázce stojí celá volba. Když jde jen o obsah, heslo vůbec nepředávej. Export je menší, nedá se v něm nic pokazit a nikdo se nemusí vydávat za tebe. Cenou je, že kopie stárne a musíš ji občas udělat znovu.
+
+Když má účet běžet dál, hledej v něm místo pro druhého člověka. Vlastní přihlášení je vždycky lepší než půjčené. A pokud máš účtů desítky, nepředávej je po jednom: otevře je [nouzový přístup ve správci hesel](/grand-finale/konektory/predani/nouzovy-pristup-spravce-hesel/). Pro tenhle konektor zbude jen pár tvrdohlavých výjimek.
+
+U nich počítej s nejvyšší cenou. Kdo přijde s tvým heslem, je pro službu tebou. Může tvým jménem psát, objednávat i mazat a nikdo zpětně nerozliší, kdo z vás to byl. Některé služby to navíc svými podmínkami zakazují. Pak platí podmínky, ne tvůj [plán](/grand-finale/slovnik/#plan). Heslo do banky sem nepatří vůbec: o penězích rozhoduje smlouva s bankou, plná moc a v dědictví [notář](https://www.nkcr.cz/)."""
+id = "article-choose"
+title = "Má účet běžet dál, nebo z něj jen někdo něco chce?"
+
+[[extra.article.sections]]
+body = """
+Marek sedí doma u svého počítače a heslo opíše bez chyby. Služba odpoví, že poslala kód na známé zařízení. Tím je Janin telefon. Nové místo a [neznámý](/grand-finale/slovnik/#unknown) prohlížeč vypadají z její strany přesně jako krádež. Po pár dalších pokusech účet zamkne a Marek je na tom hůř, než kdyby nezkoušel nic.
+
+Dá se to zjistit předem. Přihlas se sám z přístroje, který služba ještě neviděla, třeba ze starého tabletu po vymazání. Co chtěla po tobě, bude chtít i po něm. Pokud žádá druhý krok, samotné heslo nestačí a musíš vyřešit i [kódy pro obnovu](/grand-finale/konektory/predani/kody-pro-obnovu/). Starý tablet pak zase odhlas.
+
+Mysli i na lidi, kteří o ničem nevědí. Ve společném albu jsou fotky sestřenic a jejich dětí, ve schránce zprávy od lidí, kteří psali Janě, ne Markovi. Nové heslo účet znovu zavře. Přečtenou zprávu ale nikdo nezapomene a odeslanou nestáhne. Proto patří poslední slovo Janě, dokud neskončí [ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), a potom už nikomu."""
+id = "article-trouble"
+title = "Správné heslo, a přesto zavřeno"
+
+[[extra.article.sections]]
+body = """
+Tahle verze jen simuluje a žádné heslo nepřijme. Pusť si v ní [Petřino odvolání na poslední chvíli](/grand-finale/simulace/predani-duverneho-balicku/). [Ochranná lhůta](/grand-finale/slovnik/#hold) tam trvá 24 hodin a Petra se ozve po 11 hodinách. Zkus si upřímně odpovědět, jestli by ses za tu dobu dostal ke svému klíči i ty, třeba z nemocnice nebo z cizího bytu.
+
+S papírem a tužkou zmůžeš ještě víc. Vypiš účty a ke každému jedno slovo, co se s ním má stát. Hesla tam nepiš. Takový seznam můžeš Markovi ukázat v neděli u oběda a několik řádků vyřídíte rovnou. Ke zbytku pomůže lekce o tom, [komu co patří a kdo to smí zastavit](/grand-finale/akademie/prijemce-a-kontrola/).
+
+Heslo mezitím neposílej e-mailem ani v chatu. Zůstalo by ležet ve dvou schránkách dávno potom, co na něj oba zapomenete. U velkých služeb ho často ani nepotřebuješ: [Google ti dovolí předem určit](https://support.google.com/accounts/answer/3036546), komu půjdou vybraná data, když účet dlouho nepoužíváš. Jak to celé složit dohromady, popisuje stránka o [digitálním odkazu](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+id = "article-today"
+title = "Udělej seznam, ve kterém není jediné heslo"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
@@ -276,14 +363,9 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/predani/#predat-pristup-nebo-obnovu"
@@ -292,7 +374,7 @@ title = "Předat přístup nebo obnovu"
 [extra.text]
 configure = ["Nejdřív zjisti, jestli služba nemá nouzový přístup nebo delegaci; pokud ano, použij je.", "Pro zbylé účty sepiš na svém zařízení přihlašovací údaje a krátký návod.", "Zašifruj je pro jmenovaného příjemce a do plánu ulož jen výsledný balíček.", "Domluv se s příjemcem, že po převzetí heslo změní, a v simulaci si vyzkoušej odvolání během ochranné lhůty."]
 demo = "Simulace důvěrného balíčku ukáže, jak tvé podepsané odvolání během ochranné lhůty předání zruší. Žádné skutečné heslo v ní není: dokument je syntetický."
-failure = "Když chybí důkazy nebo se koordinátoři neshodnou, nic se nepředá a plán čeká. Když doručení selže, efekt zůstane v deníku jako nedokončený a příští pokus pošle tentýž šifrovaný balíček, ne nový."
+failure = "Když chybí důkazy nebo se koordinátoři neshodnou, nic se nepředá a plán čeká. Když doručení selže, efekt zůstane v deníku jako nedokončený. Opakovat ho dnešní verze neumí; skutečný nosič by směl poslat jen tentýž šifrovaný balíček, ne nový."
 inputs = ["šifrovaný balíček s přihlašovacími údaji pro jmenovaného příjemce", "rozhodnutí plánu podle pravidla tohoto efektu"]
 interacts = "Patří vedle nouzového přístupu správce hesel a kódů pro obnovu, které jsou bezpečnější cestou. Více údajů najednou je lepší svázat do balíčku pro obnovu, který jde jedním pravidlem."
 name = "Předání přihlašovacích údajů"
@@ -302,7 +384,7 @@ payload = ["Přihlašovací jméno a heslo k účtu bez nouzového přístupu, �
 permissions = ["Veřejný klíč každého příjemce, ověřený s ním osobně.", "Tvé zařízení, na kterém údaje zašifruješ; nic jiného je v čitelné podobě nevidí.", "Hostitel plánu drží jen šifrovaný balíček a nepotřebuje žádný přístup k účtu."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Doručení šifrovaného balíčku", "Záznam výsledku"]
 retention = "Deník zaznamená, že a komu byl balíček doručen, otisk balíčku a čas. Obsah balíčku v deníku není a hostitel ho nikdy nevidí rozšifrovaný."
-story = "Jana spravuje starý účet rodinného fotoalba, který žádný nouzový přístup nenabízí. Heslo zašifruje na svém notebooku pro bratra Marka a do plánu uloží jen balíček. Když se jednou na tři týdny ztratí bez signálu na horách, plán čeká, protože její kanály nebyly prokazatelně v pořádku. Marek balíček nikdy nedostane a Jana po návratu jen potvrdí cyklus."
+story = "Jana spravuje starý účet rodinného fotoalba, který žádný nouzový přístup nenabízí. Heslo zašifruje na svém notebooku pro bratra Marka a do plánu uloží jen balíček. Než jednou na tři týdny odjede do hor bez signálu, podepíše novou verzi plánu s delším oknem: že nemá signál ona, by plán nepoznal a její ticho by počítal. Odvolat předem cyklus, který ještě nezačal, totiž nejde. Marek balíček nedostane a Jana po návratu odpoví na další výzvu."
 story_title = "Heslo, které přežije jen jedno přihlášení"
 threats = "Nejhorší je heslo v čitelné podobě: proto se šifruje pro příjemce dřív, než ho cokoli uloží, a nikdy ho nevkládej do webového formuláře. Kdo ukradne příjemcův klíč, otevře balíček, a proto po předání heslo změníš ty nebo nástupce. Zastaralé heslo předání znehodnotí; balíček proto obnovuj spolu se změnou hesla. Nátlak na příjemce řeší ochranná lhůta, během níž tvé podepsané odvolání vyhrává."
 timing = "Příjemce dostane šifrovaný balíček a otevře ho svým klíčem. Pak se přihlásí, heslo hned změní a zapne si vlastní druhý faktor. Původní heslo tím přestane platit a únik balíčku už nic neotevře."

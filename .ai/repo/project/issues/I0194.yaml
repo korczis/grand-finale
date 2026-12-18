@@ -12,7 +12,7 @@ scope:
   - "xtask/"
   - "site/"
   - "tests/e2e/"
-  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v1.md"
+  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v2.md"
 depends_on: [I0193]
 acceptance_criteria:
   - "Every audience has a sentence and a lead in both languages, and cargo xtask gen judges its story by the same limits as a scenario's"

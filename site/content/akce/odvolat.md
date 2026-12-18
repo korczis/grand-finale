@@ -20,8 +20,8 @@ kind_singular = "Akce"
 lang = "cs"
 lead = "Tvoje pojistka proti omylu: jediný podpis zastaví všechno, co se v tomto cyklu chystá."
 motives = ["Vrátil ses z hor a zjistil, že plán už se ptal přátel; chceš to celé zastavit.", "Víš, že někdo mohl podepsat omylem, a chceš mít poslední slovo ty."]
-og_alt = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až…"
-og_image = "social/cs/actions-stand-down.png"
+og_alt = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až…"
+og_image = "social/cs/actions-stand-down.jpg"
 path = "akce/odvolat/"
 position = [5, 10]
 readers = ["everyone"]
@@ -106,6 +106,34 @@ description = "Nezávislý koordinátor podepíše, že vidí stejný plán, cyk
 id = "acknowledge-round"
 path = "akce/potvrdit-kolo-shody/"
 title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
+
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.read_in]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.related]]
 key = "people"

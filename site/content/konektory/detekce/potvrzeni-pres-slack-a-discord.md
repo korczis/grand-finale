@@ -18,8 +18,8 @@ id = "team-chat-check-in"
 kind = "connector"
 lang = "cs"
 lead = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
-og_alt = "Potvrzení přes Slack nebo Discord – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená…"
-og_image = "social/cs/connector-team-chat-check-in.png"
+og_alt = "Potvrzení přes Slack nebo Discord – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená…"
+og_image = "social/cs/connector-team-chat-check-in.jpg"
 path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
 readers = ["self-hosters", "family-friends"]
 role = "transport"
@@ -32,6 +32,97 @@ status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení přes Slack nebo Discord · Grand Finale"
 view = "reference"
+
+[extra.article]
+characters = 4504
+checklist = ["Napiš si ke každé své cestě, komu patří: tobě, zaměstnavateli, nebo správci komunity.", "Nech v plánu aspoň dvě cesty, které přežijí tvůj poslední den v práci.", "Zeptej se správce, kdo smí číst soukromé zprávy a co se děje s účtem po odchodu.", "Podívej se, kde máš podpisový klíč. Na firemním notebooku být nemá.", "Rozmysli si, jestli chceš, aby v práci věděli, že takový plán vůbec máš."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.article.links]]
+path = "zpetna-vazba/zadost-pratelum/"
+title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+
+[[extra.article.links]]
+path = "simulace/aktivita-neni-potvrzeni/"
+title = "Simulace: Aktivita není potvrzení"
+
+[[extra.article.links]]
+path = "udalosti/aktivita-nepotvrzuje/"
+title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.article.links]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.article.questions]]
+a = "Ano, a plán to nepozná, protože kód i účet sedí. Většinou půjde o hloupý vtip, výsledek je ale stejný: [cyklus](/grand-finale/slovnik/#cycle) se zavře a o tobě neříká nic. Zamykej obrazovku, a kdo chce víc jistoty, ať má v plánu cestu s podpisem."
+q = "Může kolega odpovědět z mého odemčeného počítače?"
+
+[[extra.article.questions]]
+a = "Rozhodni podle toho, odkud odejdeš později. Z práce se odchází jednou a naráz, z komunity pomalu a často bez rozloučení. U Slacku tedy hlídej poslední den, u Discordu to, jestli tam vůbec ještě chodíš."
+q = "Je lepší Slack, nebo Discord?"
+
+[[extra.article.sections]]
+body = """
+Vzorový [plán](/grand-finale/slovnik/#plan) se ptá v pondělí ráno, a to je pro pracovní chat dobrá hodina. Marek stejně otevírá Slack, aby zjistil, co se přes víkend pokazilo. Najde [výzvu](/grand-finale/slovnik/#challenge) mezi dotazem na fakturu a pozvánkou na poradu, odepíše botovi kód a za chvíli si na ni nevzpomene. Takhle se dá odpovídat roky.
+
+Teď si představ jiný týden. Marek má dovolenou, vypne si oznámení a Slack v telefonu poslušně mlčí. Dělá to správně, kvůli tomu dovolená je. Jenže tím odložil i výzvu. [Okno](/grand-finale/slovnik/#window) trvá 7 dní, a když ho prošvihne, svítí mu přitom na pracovním počítači pořád zelená tečka. Plánu je to jedno: počítač, který [se hlásí sám od sebe](/grand-finale/konektory/detekce/pravidelny-heartbeat/), není Marek.
+
+Na Discordu to bývá obráceně. Tam lidé chodí večer a o víkendu a přes zkouškové období třeba vůbec. Než tedy výzvu pošleš do chatu, podívej se na svůj rok, ne na svůj den. Cesta, kterou s úlevou vypínáš pokaždé, když si chceš odpočinout, nemůže být ta hlavní."""
+id = "article-day"
+title = "Výzva mezi poradou a obědem"
+
+[[extra.article.sections]]
+body = """
+U většiny cest se ptáš, jak je spolehlivá. Tady se ptej, čí je. Slack patří firmě, server na Discordu tomu, kdo ho založil. Oba ti přístup můžou vzít bez varování a oba musí nejdřív bota povolit. U komunity navíc stačí, aby zakladatele omrzela, a server zmizí i s botem. Žádost o bota má i společenskou cenu: správce se dozví, že se tě nějaký plán pravidelně ptá, jestli jsi dostupný. Někde to vyvolá zájem, jinde drby.
+
+U soukromého [e-mailu](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) tohle odpadá. Nikoho se neprosíš a zůstane ti i po výpovědi. [Matrix](/grand-finale/konektory/detekce/potvrzeni-pres-matrix/) se Slacku podobá ovládáním, jen server může být tvůj. Oba jsou lepší základ.
+
+Kdy má tedy pracovní chat smysl? Jako třetí cesta, když máš dvě vlastní. Zvýší šanci, že si výzvy všimneš. Plán ale počítá, kolik cest funguje, ne čí jsou: běžící Slack může zastoupit tvou vlastní, která zrovna vypadla, a ticho se pak počítá. A přidat ho znamená změnit plán a [znovu ho podepsat](/grand-finale/pravidla/autorizovana-revize/). A jestli chceš hlavně to, aby se tým dozvěděl, že něco zůstalo ležet, hledáš nejspíš opačný směr: [upozornění týmu](/grand-finale/konektory/predani/upozorneni-tymu/)."""
+id = "article-choose"
+title = "Komu ten kanál patří"
+
+[[extra.article.sections]]
+body = """
+Řekněme, že Marek dá výpověď. Poslední odpoledne odevzdá notebook a telefon, podepíše papír a jde domů. Do večera mu zruší Slack, firemní poštu i číslo. Měl v plánu tři cesty a všechny patřily jednomu zaměstnavateli. Na papíře vypadaly nezávisle.
+
+Co na to plán? Záleží, co se vlastně hlídá. Kdo zkouší, jestli jde zpráva přímo Markovi, uvidí nedostupnou cestu. Kdo se dívá jen na to, jestli Slack běží, uvidí zdravou službu, protože Slack běží dál, jen bez Marka. Pak se ticho začne počítat a plán [se zeptá přátel](/grand-finale/zpetna-vazba/zadost-pratelum/). Nic hrozného, nejspíš mu jeden z nich zavolá. Jen je škoda plašit lidi kvůli odevzdanému notebooku.
+
+Horší je zapomenutý klíč. Kdyby ležel v počítači, který jsi právě vrátil, nemáš čím plán změnit ani odvolat, a podepisovat za tebe může ten, kdo počítač převzal. Dřív než cokoli odevzdáš, proto zaregistruj nový klíč, uprav cesty a podepiš novou verzi. Varování je přitom jasné a přijde včas. Je to den, kdy začneš přemýšlet o odchodu."""
+id = "article-trouble"
+title = "Poslední den v práci zavře všechno naráz"
+
+[[extra.article.sections]]
+body = """
+Bot pro Slack ani Discord neexistuje a dnešní verze tuhle cestu ani nesimuluje. Zato ti ukáže, jak málo znamená čilý účet. V [simulaci automatické aktivity](/grand-finale/simulace/aktivita-neni-potvrzeni/) přibývají Tomášovi commity i naplánovaný příspěvek, a přesto okno skončí bez odpovědi. Zelená tečka by dopadla stejně. Co plán s takovými stopami dělá, popisuje stránka o [zaznamenané aktivitě](/grand-finale/udalosti/aktivita-nepotvrzuje/).
+
+Na papír si nakresli tři sloupce: cesta, komu patří, co ji ukončí. Vyplň e-mail, telefon, chat a místo, kde máš klíč. Jestli se v prostředním sloupci opakuje jméno, které není tvoje, počítej všechny ty řádky za jednu cestu. Zmizí totiž společně.
+
+V týmu si zatím vystačíte s obyčejnou dohodou. Kdo na dovolené není a druhý den se neozve, tomu někdo zavolá, a všichni předem vědí kdo. Nepotřebuje to bota ani správce. A pokud na tobě visí celý projekt, nejen tvoje přítomnost na poradě, pokračuj u [správců a zakladatelů](/grand-finale/pro-koho/spravci-a-zakladatele/)."""
+id = "article-today"
+title = "Tabulka o třech sloupcích"
 
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
@@ -232,16 +323,6 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
@@ -253,7 +334,7 @@ title = "Odpovědět na výzvu"
 [extra.text]
 configure = ["Požádej správce o povolení bota plánu.", "Spáruj svůj účet s plánem kódem z nastavení.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej kanál, který ti zůstane i po odchodu z prostoru, třeba e-mail."]
 demo = "Tento kanál zatím simulace nepokrývá. Že běžná aktivita cyklus nepotvrdí, ukazuje simulace automatické aktivity na commitech, plánovaných příspěvcích a skeneru odkazů."
-failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Co v týmovém prostoru napíšeš až po zavření okna, se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
+failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Co v týmovém prostoru napíšeš až po zavření okna, cyklus nepotvrdí, ale platná odpověď ho ještě zastaví, dokud neskončí ochranná lhůta. Odpověď z jiného účtu se odmítne."
 inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje odpověď botovi s tímto kódem"]
 interacts = "Hodí se jako jeden z více kanálů. Týmová oznámení a eskalace ve stejném prostoru jsou samostatné konektory na straně předání a s potvrzením nesouvisí."
 name = "Potvrzení přes Slack nebo Discord"
@@ -277,7 +358,7 @@ id = "q1"
 q = "Počítá se, že jsem online?"
 
 [[extra.text.faq]]
-a = "Pak tento kanál zanikne spolu s tvým účtem. Plán to uvidí jako nedostupný kanál, ne jako tvoje mlčení; proto si nastav i kanál, který ti zůstane."
+a = "Pak tento kanál zanikne spolu s tvým účtem. Dokud ti ho nikdo nenahlásí jako nedostupný, vypadá služba zdravě a ticho se může počítat. Nastav si proto i kanál, který ti zůstane, a po odchodu plán uprav."
 id = "q2"
 q = "Co když z firmy odejdu?"
 

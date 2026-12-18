@@ -20,8 +20,8 @@ kind_singular = "Zpětná vazba"
 lang = "cs"
 lead = "Odmítnutí má ve stopě jmenovitý důvod, který si můžeš ověřit. Co dorazí mimo krok, ve kterém na to plán čeká, zůstane v záznamu, ale stopa k tomu řádek nemá. V tomto vydání se zpráva neposílá."
 motives = ["Když něco nefunguje, potřebuješ vědět proč, abys to mohl opravit, dokud je čas.", "Kdo by chtěl plán oklamat starou nebo cizí odpovědí, musí narazit, a ty to musíš vidět."]
-og_alt = "Vysvětlené odmítnutí: proč se důkaz nepočítá – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Když plán odpověď, svědectví nebo potvrzení odmítne, řekne proč: starý cyklus…"
-og_image = "social/cs/feedback-refusal-explained.png"
+og_alt = "Vysvětlené odmítnutí: proč se důkaz nepočítá – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Když plán odpověď, svědectví nebo potvrzení odmítne, řekne proč: starý cyklus…"
+og_image = "social/cs/feedback-refusal-explained.jpg"
 path = "zpetna-vazba/vysvetlene-odmitnuti/"
 position = [9, 10]
 readers = ["everyone"]
@@ -171,6 +171,18 @@ id = "effect-simulated"
 path = "zpetna-vazba/simulovany-ucinek/"
 title = "Simulovaný účinek: co by se stalo, ale nestalo"
 
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"
@@ -298,7 +310,7 @@ key = "features"
 title = "Funkce"
 
 [[extra.related.items]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"

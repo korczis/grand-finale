@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: Communication channels · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: The ways a challenge reaches you and your answer comes back: email, SMS…"
-og_image = "social/en/facet-detection-group-channels.png"
+og_alt = "Group: Communication channels · Detection connectors – A Grand Finale card picturing the made-up people the page is for: The ways a challenge reaches you and your answer comes back: email, SMS…"
+og_image = "social/en/facet-detection-group-channels.jpg"
 path = "en/connectors/detection/group/channels/"
 readers = ["everyone"]
 title_tag = "Group: Communication channels · Detection connectors"
@@ -228,6 +228,11 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
@@ -236,11 +241,6 @@ title = "Your rules and their limits"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
 
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."

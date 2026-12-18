@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "cs"
 lead = "Provozovatelem můžeš být ty na vlastním počítači, kamarád s domácím serverem nebo služba. Drží stroj, ne rozhodnutí."
 motives = ["Chce mít plán pod vlastní střechou, bez centrálního serveru, kterému by musel věřit.", "Chce si sám ověřit, že příkazová řádka i prohlížeč vyloží stejný plán stejně."]
-og_alt = "Provozovatel: plán hostuje, ale nerozhoduje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám…"
-og_image = "social/cs/people-operator.png"
+og_alt = "Provozovatel: plán hostuje, ale nerozhoduje – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám…"
+og_image = "social/cs/people-operator.jpg"
 path = "lide/provozovatel/"
 portrait = "gen/person-operator.svg"
 position = [6, 7]
@@ -245,6 +245,30 @@ id = "independent-witness"
 image = "gen/person-independent-witness.svg"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.read_in]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.read_in]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
 
 [[extra.related]]
 key = "actions"

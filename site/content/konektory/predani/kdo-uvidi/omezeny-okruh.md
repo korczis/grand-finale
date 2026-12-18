@@ -15,8 +15,8 @@ facet_text = "Kdo uvidí výsledek předání: jen jmenovaní příjemci, omezen
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Kdo uvidí: omezený okruh · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy…"
-og_image = "social/cs/facet-release-visibility-restricted.png"
+og_alt = "Kdo uvidí: omezený okruh · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Výsledek uvidí omezený okruh: tým, správci nebo služba s přístupem. Nikdy…"
+og_image = "social/cs/facet-release-visibility-restricted.jpg"
 path = "konektory/predani/kdo-uvidi/omezeny-okruh/"
 readers = ["everyone"]
 title_tag = "Kdo uvidí: omezený okruh · Konektory předání · Grand Finale"
@@ -501,19 +501,24 @@ path = "konektory/predani/kdo-uvidi/verejne/"
 value = "public"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

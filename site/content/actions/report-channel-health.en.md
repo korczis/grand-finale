@@ -20,8 +20,8 @@ kind_singular = "Action"
 lang = "en"
 lead = "Silence means something only when you know the challenge could arrive and the answer could come back. A channel health record proves exactly that."
 motives = ["The operator wants an outage of their channel never to look like the plan author's silence.", "The plan's author wants to be sure that a broken phone or a server going down sets nothing off."]
-og_alt = "Report channel health: no proof of health, no silence – A Grand Finale card illustrating the made-up people the page is for: A channel health record says whether delivery worked for the whole window…"
-og_image = "social/en/actions-report-channel-health.png"
+og_alt = "Report channel health: no proof of health, no silence – A Grand Finale card picturing the made-up people the page is for: A channel health record says whether delivery worked for the whole window…"
+og_image = "social/en/actions-report-channel-health.jpg"
 path = "en/actions/report-channel-health/"
 position = [10, 10]
 readers = ["everyone"]
@@ -170,6 +170,10 @@ id = "simulate-plan"
 path = "en/actions/simulate-a-plan/"
 title = "Simulate a plan: a whole cycle as a dry run, step by step"
 
+[[extra.read_in]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -247,7 +251,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

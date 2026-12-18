@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no one else's data. It cannot be undone."
-og_alt = "Making a private repository public if you go silent – A Grand Finale card illustrating the made-up people the page is for: Proposed. A private repository goes public only when the plan allows it and…"
-og_image = "social/en/connector-repository-visibility.png"
+og_alt = "Making a private repository public if you go silent – A Grand Finale card picturing the made-up people the page is for: Proposed. A private repository goes public only when the plan allows it and it…"
+og_image = "social/en/connector-repository-visibility.jpg"
 path = "en/connectors/release/repository-visibility-change/"
 readers = ["self-hosters"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Making a private repository public if you go silent"
 view = "reference"
 visibility = "public"
 visibility_label = "public"
+
+[extra.article]
+characters = 4816
+checklist = ["List the names and e-mail addresses of every author the history holds.", "Change every password and key that was ever in it, even those already deleted.", "Go through the bug reports and build logs, not only the files with code.", "Ask the people who appear in the records whether they mind them going public.", "Consider a new public repository without the history while you can still set it up and check it in person."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.article.links]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.article.links]]
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.article.links]]
+path = "en/connectors/release/github-pages-publication/"
+title = "A project page on GitHub Pages, published by your plan"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.questions]]
+a = "Ask them before you sign the plan. Being let into a private repository does not mean they agree to it going public. If the code was written at work, the employer may have a say as well. The plan does not check this for you, and a part whose author has not agreed should not be in the public version."
+q = "What if other people wrote code in the repository too?"
+
+[[extra.article.questions]]
+a = "Not today. A [cycle](/grand-finale/en/glossary/#cycle) has a single [effect](/grand-finale/en/glossary/#action), and [separate conditions for further steps](/grand-finale/en/features/separate-effect-conditions/) are still a proposal. Start with what does less harm, which is the private handover. The successor can then go through the repository and publish it themselves once they know what is in it."
+q = "Can one plan hand the code over first and publish it later?"
+
+[[extra.article.sections]]
+body = """
+A private repository tempts you to be frank. Marek adds a remark to a commit that he is working around some nonsense a colleague insisted on. A user sends him the program's output to show a bug, and the output has the name of the user's customer in it. Marek fixes the bug, says thank you and forgets about the output. None of it looks like a secret. It is an ordinary working week.
+
+The [plan](/grand-finale/en/glossary/#plan) would one day throw that door wide open, along with years nobody remembers any more. The ones to pay for it would be people who know of no plan: the colleague, the user and the customer. They could not ask Marek, and for copies already downloaded there would be nobody to ask for a deletion.
+
+So from the moment you add a repository to the plan, write in it as if anyone were reading. The lesson on [who should receive what](/grand-finale/en/academy/recipient-and-control/) helps you settle what belongs to everyone and what to one person only."""
+id = "article-day"
+title = "What you write behind closed doors"
+
+[[extra.article.sections]]
+body = """
+Picture the day after it goes public, and the person who starts doing something with the code. If you can name them, you do not need the public. A [transfer of the repository](/grand-finale/en/connectors/release/repository-transfer-to-successor/) or an [encrypted copy of the code](/grand-finale/en/connectors/release/source-code-archive/) is enough. Both go to that person and open nothing to anybody else. Going public makes sense when you have no such person, or when everyone who relies on the library should be able to repair it for themselves.
+
+The price is that you do not choose your readers. Nor does public code look after itself. If Marek writes nowhere that nobody stands behind the project any more, people will go on sending him bugs and waiting. A note on the [project's page](/grand-finale/en/connectors/release/github-pages-publication/) saves them more time than the code alone.
+
+A third option tends to be forgotten. Start a new repository, put only today's state of the files in it, and publish it now, without a plan. You lose the record of why things are written as they are. But that can be left to a successor in private."""
+id = "article-choose"
+title = "Must everyone see it, or is it enough that someone has it?"
+
+[[extra.article.sections]]
+body = """
+Marek found an old password in the history and removed it. He did well, but it may not be enough. He rewrote his own copy and the one on the forge. The original commit can still sit on his colleague's disk, in somebody's fork or under an old pull request. Whoever knows its identifier can sometimes get to it even afterwards. Only changing the password where it is used makes you sure. After that it does not matter who finds the old one.
+
+The second surprise is not in the files. Discussions and the logs of automated builds can become public too. Such a log often holds the address of an internal server, or a path that carries a client's name. A check of the code alone misses it.
+
+A stranger's eye is more likely to notice in time. Ask someone who never worked on the project to look for real people in the repository. Repeat it after a while, because what was added after the first check would go public too. It can be stopped only [until the hold ends](/grand-finale/en/rules/hold-and-stand-down/)."""
+id = "article-trouble"
+title = "A deleted password that still works"
+
+[[extra.article.sections]]
+body = """
+Today's version makes no repository public and does not even simulate this step. What you can try is the part that matters around it: [stopping things during the hold](/grand-finale/en/simulate/confidential-bundle-release/). The [hold](/grand-finale/en/glossary/#hold) in the sample leaves 24 hours to think. For a step that cannot be undone you would probably find that too little. And instead of the usual two signatures you can ask for [the agreement of all the friends](/grand-finale/en/use-cases/cautious-policy/).
+
+Then download the repository with its whole history into an empty folder. The command `git log --all --format='%an %ae %cn %ce'` prints the names and addresses of the authors and of those who committed their changes. More names often stand in the commit messages themselves. The command `git log --all -p -S 'password'` finds the changes that added or removed that word. Repeat it with a client's name, a server's address and everything a stranger would look for first.
+
+Sort what you find into three piles: what to change, whom to ask and what to leave. If the middle pile keeps growing, that is a good reason for a new repository without the history."""
+id = "article-today"
+title = "Search what the files no longer show"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -262,14 +349,14 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#publish-prepared-content"

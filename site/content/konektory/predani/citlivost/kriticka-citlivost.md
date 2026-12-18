@@ -15,8 +15,8 @@ facet_text = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal d
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Citlivost: kritická citlivost · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto…"
-og_image = "social/cs/facet-release-sensitivity-critical.png"
+og_alt = "Citlivost: kritická citlivost · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto…"
+og_image = "social/cs/facet-release-sensitivity-critical.jpg"
 path = "konektory/predani/citlivost/kriticka-citlivost/"
 readers = ["everyone"]
 title_tag = "Citlivost: kritická citlivost · Konektory předání · Grand Finale"
@@ -494,6 +494,11 @@ title = "Lidé, kterým věříš"
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "silence"

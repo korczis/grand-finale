@@ -14,8 +14,8 @@ facet_text = "How far the connector really is. Never estimated: derived from wha
 family = "detection"
 kind = "connector-facet"
 lang = "en"
-og_alt = "Status · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How far the connector really is. Never estimated: derived from what the engine really has, and…"
-og_image = "social/en/facet-detection-status.png"
+og_alt = "Status · Detection connectors – A Grand Finale card picturing the made-up people the page is for: How far the connector really is. Never estimated: derived from what the engine really has, and never…"
+og_image = "social/en/facet-detection-status.jpg"
 path = "en/connectors/detection/status/"
 readers = ["everyone"]
 title_tag = "Status · Detection connectors · Grand Finale"
@@ -80,14 +80,14 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
 
 [[extra.values]]
 count = 10

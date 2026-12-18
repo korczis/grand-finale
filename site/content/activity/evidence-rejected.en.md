@@ -20,8 +20,8 @@ kind_singular = "Event"
 lang = "en"
 lead = "Rejected evidence does not vanish. The plan records it with the reason, so you can see what tried to enter the decision and why it failed."
 motives = ["Anyone abusing the plan would try to slip in an old, foreign or altered answer; every such attempt must be visible.", "When you read the trace afterwards, you want to know not only what counted but also what did not, and why."]
-og_alt = "Evidence rejected: an entry the plan does not count – A Grand Finale card illustrating the made-up people the page is for: An answer for another cycle, someone else's signature, a damaged entry or…"
-og_image = "social/en/activity-evidence-rejected.png"
+og_alt = "Evidence rejected: an entry the plan does not count – A Grand Finale card picturing the made-up people the page is for: An answer for another cycle, someone else's signature, a damaged entry or one…"
+og_image = "social/en/activity-evidence-rejected.jpg"
 path = "en/activity/evidence-rejected/"
 position = [12, 12]
 readers = ["everyone"]
@@ -112,6 +112,14 @@ id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
 
+[[extra.read_in]]
+path = "en/use-cases/forged-replies/"
+title = "Forged and replayed replies"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -193,7 +201,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

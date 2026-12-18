@@ -30,8 +30,8 @@ id = "self-hosting"
 kind = "feature"
 lang = "cs"
 limits = "Žádný síťový provoz mezi servery."
-og_alt = "Nezávislé servery, které si provozuješ sám – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního…"
-og_image = "social/cs/feature-self-hosting.png"
+og_alt = "Nezávislé servery, které si provozuješ sám – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes…"
+og_image = "social/cs/feature-self-hosting.jpg"
 path = "funkce/samohostovani/"
 readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 status = "proposed"
@@ -324,6 +324,10 @@ title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

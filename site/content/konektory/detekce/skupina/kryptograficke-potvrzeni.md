@@ -15,8 +15,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Skupina: Kryptografické potvrzení · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Odpověď podepsaná klíčem, který máš jen ty. Dokládá, že odpovídáš…"
-og_image = "social/cs/facet-detection-group-crypto.png"
+og_alt = "Skupina: Kryptografické potvrzení · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Odpověď podepsaná klíčem, který máš jen ty. Dokládá, že odpovídáš opravdu…"
+og_image = "social/cs/facet-detection-group-crypto.jpg"
 path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 readers = ["everyone"]
 title_tag = "Skupina: Kryptografické potvrzení · Konektory detekce"
@@ -221,11 +221,6 @@ title = "Důkazy a podpisy"
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
 
 [[extra.use_cases]]
 description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."

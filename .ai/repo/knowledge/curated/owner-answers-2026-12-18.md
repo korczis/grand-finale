@@ -273,3 +273,18 @@ between 17:35Z and 17:59Z, in Czech; quoted as asked.
 - Correction to the third question: it said that no approval of I0196 was on record. One was. The
   issue's own `why` quotes "Ano, opravit (Recommended)" and "Ano, opravit stejně (Recommended)" from
   session df513bc2, given before the repair landed. The question was not needed; the answer agrees.
+
+## The long texts: pull request #127 and the branch after it
+
+Asked through the question dialog in session 7e027337-ddf9-4ee4-950f-b0d29373962b on 2026-12-18
+at about 18:56Z, in Czech; quoted as asked.
+
+- Question: "Souhlasíš se sloučením a nasazením dlouhých textů na web, jakmile projdou všechny
+  testy? Jde o dvě části: #127 (15 stránek „Pro koho“ a fotka v náhledu při sdílení) a potom druhou
+  větev (scénáře, 60 konektorů, glosář). Session, která slučuje, na to chce tvůj výslovný souhlas."
+- Answer: "Obě části (Recommended)"
+- What the option said: "Každá se sloučí a nasadí, jakmile jí projdou všechny testy v CI. Výsledek
+  ti pak otevřu na živém webu. Cena: texty uvidíš až po nasazení, případné úpravy půjdou další
+  změnou."
+- Consequence: #127 (I0219) and then feature/page-family-articles (I0220) land, each with all its
+  checks green. The owner reads the texts on the live site; changes they ask for are a new change.

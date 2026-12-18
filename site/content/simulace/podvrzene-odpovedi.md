@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "forged-replies"
 kind = "simulation"
 lang = "cs"
-og_alt = "Podvržená a znovu použitá odpověď – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Podvržená a znovu použitá odpověď: počet kroků 21, výsledek „pauza“. Stejný engine jako…"
-og_image = "social/cs/simulation-forged-replies.png"
+og_alt = "Podvržená a znovu použitá odpověď – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Podvržená a znovu použitá odpověď: počet kroků 21, výsledek „pauza“. Stejný engine jako…"
+og_image = "social/cs/simulation-forged-replies.jpg"
 path = "simulace/podvrzene-odpovedi/"
 readers = ["family-friends"]
 timeline_alt = "Časová osa (odvozená ze simulace): Podvržená a znovu použitá odpověď"
@@ -634,6 +634,34 @@ path = "simulace/pozdni-odpoved/"
 state = "awaiting"
 state_label = "Zastaveno včas"
 title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.read_in]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
+
+[[extra.read_in]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
 
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."

@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: soukromé doručení · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory…"
-og_image = "social/cs/facet-release-role-private-delivery.png"
+og_alt = "Co dělá: soukromé doručení · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Doručí obsah jen určeným příjemcům. Šifrování pro ně je zatím návrh. Konektory…"
+og_image = "social/cs/facet-release-role-private-delivery.jpg"
 path = "konektory/predani/co-dela/soukrome-doruceni/"
 readers = ["everyone"]
 title_tag = "Co dělá: soukromé doručení · Konektory předání · Grand Finale"
@@ -285,7 +285,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -325,7 +325,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.items]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -455,19 +455,24 @@ path = "konektory/predani/co-dela/zverejneni/"
 value = "public-disclosure"
 
 [[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

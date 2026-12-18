@@ -3,8 +3,8 @@
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
-<header class="mb-6 max-w-3xl">
-  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
+<header class="mb-6">
+  <h1 class="gf-title">{{ ctx.title }}</h1>
   <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
   <p class="mt-2 text-body-subtle">{{ ex.lead }}</p>
 </header>

@@ -20,8 +20,8 @@ kind_singular = "Feedback"
 lang = "en"
 lead = "The effect message describes an intent: what, to whom and on what grounds. In this release nothing goes out to anyone."
 motives = ["You want to see exactly what the plan would do before anything depends on it.", "A recipient should get the reason as well as the file, so they know what the handover means and what it does not."]
-og_alt = "Simulated effect: what would happen, but did not – A Grand Finale card illustrating the made-up people the page is for: When every condition holds, the plan records what it would release, to whom and…"
-og_image = "social/en/feedback-effect-simulated.png"
+og_alt = "Simulated effect: what would happen, but did not – A Grand Finale card picturing the made-up people the page is for: When every condition holds, the plan records what it would release, to whom and…"
+og_image = "social/en/feedback-effect-simulated.jpg"
 path = "en/feedback/effect-simulated/"
 position = [8, 10]
 readers = ["everyone"]
@@ -115,6 +115,10 @@ description = "When the coordinators agree, a hold begins. The plan tells you ex
 id = "hold-started"
 path = "en/feedback/hold-started/"
 title = "Hold started: the last moment to stop everything"
+
+[[extra.read_in]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
 
 [[extra.related]]
 key = "people"

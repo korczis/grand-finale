@@ -18,8 +18,8 @@ id = "death-record-evidence"
 kind = "connector"
 lang = "cs"
 lead = "Úmrtní list může být podmínkou pro účinky, které nelze vzít zpět. Je to důkaz, ne povolení, a pohřešovaný člověk není mrtvý člověk."
-og_alt = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Úmrtní list může být podmínkou pro účinky, které nelze vzít…"
-og_image = "social/cs/connector-death-record-evidence.png"
+og_alt = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Navrženo. Úmrtní list může být podmínkou pro účinky, které nelze vzít…"
+og_image = "social/cs/connector-death-record-evidence.jpg"
 path = "konektory/detekce/doklad-o-umrti/"
 readers = ["digital-legacy", "family-friends"]
 role = "evidence"
@@ -32,6 +32,97 @@ status = "proposed"
 status_label = "navrženo"
 title_tag = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
 view = "reference"
+
+[extra.article]
+characters = 4844
+checklist = ["Projdi věci, které chceš jednou předat, a u každé si řekni, jestli by víc uškodilo čekání, nebo omyl.", "Doklad z matriky chtěj jako podmínku jen u toho, co nejde vzít zpátky.", "Zeptej se člověka, kterého bys určil, jestli by to zvládl. A urči mu zástupce.", "Napiš rodině jeden list: kde jsou papíry, komu zavolat a co nikam nespěchá.", "Nastav si vlastní nástroje u Googlu a Applu, ty fungují už dnes."]
+minutes = 5
+outside = ["https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "konektory/predani/zverejneni-dokumentu/"
+title = "Zveřejnění připraveného prohlášení nebo dokumentu"
+
+[[extra.article.links]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
+
+[[extra.article.links]]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "simulace/opatrna-politika/"
+title = "Simulace: Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.article.questions]]
+a = "Dokud běží [ochranná lhůta](/grand-finale/slovnik/#hold), vyhraješ ty: stačí podepsané [odvolání](/grand-finale/slovnik/#stand-down), nebo platná pozdní odpověď. Jakmile se věc předá, zápis o tvém návratu na tom nic nezmění. Proto má smysl dát u nevratných kroků lhůtu raději delší a podmínek raději víc."
+q = "Co když se ozvu ve chvíli, kdy už někdo doklad předložil?"
+
+[[extra.article.questions]]
+a = "Protože by se tím ptal na tvůj život, a to dělat nemá. Přístup do rejstříku by navíc znamenal další místo, kde se o tobě vedou záznamy. Návrh proto počítá jen s papírem, který ukáže jeden určený člověk druhému."
+q = "Proč by si plán neověřil údaj v matrice sám?"
+
+[[extra.article.questions]]
+a = "Možná trochu, ale nemusíte začínat listinou. Začni tím, co komu chceš nechat a proč. K tomu, že některé věci mají zůstat dlouho zavřené, se dostanete sami, a nejspíš si přitom řeknete i to, co žádný plán předat neumí."
+q = "Nebude pro děti těžké o takové podmínce mluvit?"
+
+[[extra.article.sections]]
+body = """
+Pro tebe by tahle podmínka znamenala jediný večer práce. Sedneš si, projdeš, co v [plánu](/grand-finale/slovnik/#plan) máš, a u některé věci si řekneš: tady chci víc než ticho a podpisy [přátel](/grand-finale/slovnik/#friend). Určíš dva lidi, napíšeš jim pár řádků a zavřeš to. V žádném z dalších týdnů se tě na to nikdo nezeptá.
+
+Jinak to vypadá z druhé strany. Rodina po ztrátě vyřizuje spoustu papírů a stejnou listinu chce vidět úřad, banka i pojišťovna. Každé další „ještě nám pošlete“ bolí. Plán by neměl být další přepážka v té řadě.
+
+Proto má smysl nechtít skoro nic. Jeden určený člověk by doklad z matriky jednou ukázal druhému a tím by to skončilo. Nikdo nic nenahrává. Napiš to rodině přesně takhle prostě: „Eva to ukáže Lee. Nic víc po vás nikdo chtít nebude.“ Že to nikam nespěchá, jim ale neslibuj, dokud nevíš, jak dlouho by plán na papír čekal. Co všechno se jinak může při předání pokazit a co plán ohlídá, shrnuje téma [bezpečného předání](/grand-finale/temata/bezpecne-predani/)."""
+id = "article-day"
+title = "Jedno rozhodnutí za jeden klidný večer"
+
+[[extra.article.sections]]
+body = """
+Odpověď se liší věc od věci, a právě proto nepatří všechny pod stejnou podmínku. Rodinné fotky o pár týdnů dřív málokdy někomu ublíží, zato čekání by bratra trápilo. Stačí jim cesta, kterou jde [Janin archiv](/grand-finale/scenare/predani-digitalniho-archivu/). Číslo pojistky nebo klíče od sklepa ať má rodina hned dnes, bez jakéhokoli plánu.
+
+Na druhém konci leží věci, u kterých je omyl horší. Zveřejněný [deník](/grand-finale/slovnik/#evidence-log) už nikdo nesmaže a lidé, o kterých se v něm píše, s tím budou žít dál. Když se jeho autor vrátí domů, bude mezi nimi i on. Tady má podmínka smysl: raději ať zůstane archiv zavřený příliš dlouho než otevřený příliš brzy. Stejně přísný má být plán u všeho, co se stane [veřejným dokumentem](/grand-finale/konektory/predani/zverejneni-dokumentu/).
+
+Příbuzné konektory odpovídají na jiné otázky. [Právní dokument](/grand-finale/konektory/detekce/overeni-pravniho-dokumentu/) říká, kdo smí jednat. [Svědectví přátel](/grand-finale/pravidla/atestace-pritele/) říká, jestli tě někdo zastihl. Ani jedno, ani samotné ticho nevypovídá nic o tvém životě. Cena podmínky je poctivá a tvrdá: když listina nikdy nevznikne, zavřená věc zůstane zavřená, možná napořád."""
+id = "article-choose"
+title = "Co by uškodilo víc: čekat, nebo se splést?"
+
+[[extra.article.sections]]
+body = """
+Lidé přemýšlejí o podvodu a o chybě v matrice. Pravděpodobnější je něco tiššího. Určíš sestru, protože je ti nejblíž. A právě proto bude první, kdo na to nebude mít sílu. Papír zůstane ležet v obálce a ona si bude vyčítat, že tě zklamala.
+
+To se dá ošetřit dvěma větami, které napíšeš už teď. První: kdo ji zastoupí, když nebude chtít nebo moct. Druhá: nic se nestane, když to neudělá nikdo. Ta druhá je důležitější. Vezme z ramen povinnost a řekne pravdu, protože bez listiny se věc jednoduše nepředá.
+
+Druhé překvapení je technické. Plán neumí čekat donekonečna. Nejde jen o tenhle doklad: dnešní verze má u každého čekání konec. Když do té doby chybí něco, co potřebuje, [zastaví se a znovu ji spustí jen autorův podpis](/grand-finale/zpetna-vazba/plan-pozastaven/). Jak by měl plán čekat na listinu, která přijde za dlouhou dobu nebo vůbec, musí návrh teprve vyřešit. Poznáš to snadno: zeptej se u každého svého „až“ na to, co se stane, když to nepřijde. Když odpověď neznáš, svěř tu věc raději člověku než plánu."""
+id = "article-trouble"
+title = "Ten, kdo ho měl přinést, nemůže"
+
+[[extra.article.sections]]
+body = """
+Z tohohle konektoru dnes nefunguje nic, je to návrh a nezná ho ani simulace. Přesto můžeš udělat to nejcennější. Vezmi jeden list papíru a napiš na něj, kde jsou důležité listiny, komu se má zavolat a co může počkat. Na konec přidej něco laskavého. List dej na místo, o kterém ví aspoň jeden další člověk, a jednou ho s ním projdi.
+
+Pro účty mají velké služby vlastní cestu. Google nabízí [správce neaktivních účtů](https://support.google.com/accounts/answer/3036546), kde sám určíš, komu a po jaké době se co zpřístupní. Apple má [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631). U něj si vybereš člověka předem a on pak potřebuje přístupový klíč i úřední listinu. O majetku rozhoduje závěť, a když žádná není, zákon. Poraď se o tom s notářem.
+
+Jak se plán chová, když mu jedna podmínka chybí, ukazuje [běh s opatrným pravidlem](/grand-finale/simulace/opatrna-politika/). Dva podpisy nestačí, třetí nepřijde, a nic se nepředá. Až ho uvidíš, vrať se ke svému seznamu a zeptej se, u kterých věcí by ti takový konec vyhovoval. Pro celou tu úvahu je napsaná stránka o [digitálním dědictví](/grand-finale/pro-koho/digitalni-pozustalost/)."""
+id = "article-today"
+title = "Co má rodina najít na jednom listu"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
@@ -380,7 +471,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -560,7 +651,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -911,16 +1002,6 @@ use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "plann
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"

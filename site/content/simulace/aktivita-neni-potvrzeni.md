@@ -13,8 +13,8 @@ editor = "simulace/"
 id = "activity-not-proof"
 kind = "simulation"
 lang = "cs"
-og_alt = "Aktivita není potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v…"
-og_image = "social/cs/simulation-activity-not-proof.png"
+og_alt = "Aktivita není potvrzení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v…"
+og_image = "social/cs/simulation-activity-not-proof.jpg"
 path = "simulace/aktivita-neni-potvrzeni/"
 readers = ["journalists"]
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
@@ -445,6 +445,34 @@ path = "simulace/podvrzene-odpovedi/"
 state = "paused"
 state_label = "Pozastaveno"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.read_in]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.read_in]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.read_in]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."

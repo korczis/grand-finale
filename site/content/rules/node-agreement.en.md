@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-a
 id = "node-agreement"
 kind = "rule"
 lang = "en"
-og_alt = "Node agreement on the same state – A Grand Finale card illustrating the made-up people the page is for: Independent nodes acknowledge the same revision, cycle, action, round, evidence position and…"
-og_image = "social/en/rule-node-agreement.png"
+og_alt = "Node agreement on the same state – A Grand Finale card picturing the made-up people the page is for: Independent nodes acknowledge the same revision, cycle, action, round, evidence position and…"
+og_image = "social/en/rule-node-agreement.jpg"
 path = "en/rules/node-agreement/"
 proposed = false
 readers = ["motorcycle-riders", "conflict-zones", "self-hosters", "walking-home"]
@@ -547,6 +547,18 @@ title = "A coordinators' round: each confirms the same state"
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
+
+[[extra.read_in]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.read_in]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+
+[[extra.read_in]]
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

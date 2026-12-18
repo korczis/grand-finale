@@ -15,8 +15,8 @@ facet_text = "How far the connector really is. Never estimated: derived from wha
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Status: simulated · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Driven by the Grand Finale engine on made-up data. No real effect is possible…"
-og_image = "social/en/facet-detection-status-simulated.png"
+og_alt = "Status: simulated · Detection connectors – A Grand Finale card picturing the made-up people the page is for: Driven by the Grand Finale engine on made-up data. No real effect is possible. Detection…"
+og_image = "social/en/facet-detection-status-simulated.jpg"
 path = "en/connectors/detection/status/simulated/"
 readers = ["everyone"]
 title_tag = "Status: simulated · Detection connectors · Grand Finale"
@@ -286,11 +286,6 @@ path = "en/connectors/detection/status/documented/"
 value = "documented"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
@@ -299,6 +294,11 @@ title = "People you trust"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "evidence"

@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: Technical observation · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: What watches the windows, the channels and the servers, and what it may not…"
-og_image = "social/en/facet-detection-group-observation.png"
+og_alt = "Group: Technical observation · Detection connectors – A Grand Finale card picturing the made-up people the page is for: What watches the windows, the channels and the servers, and what it may not…"
+og_image = "social/en/facet-detection-group-observation.jpg"
 path = "en/connectors/detection/group/observation/"
 readers = ["everyone"]
 title_tag = "Group: Technical observation · Detection connectors"
@@ -243,9 +243,14 @@ path = "en/connectors/detection/group/people/"
 value = "people"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [[extra.tags]]
 id = "trusted-people"
@@ -253,9 +258,9 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.use_cases]]
 description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."

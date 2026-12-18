@@ -1,0 +1,105 @@
+# External workflow webhook: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zjisti, kdo uvidí jako první, že událost přišla, a jestli ví, co má udělat.",
+  "Sepiš, koho zasáhne, když se postup spustí zbytečně.",
+  "Vlož mezi událost a první nevratný krok člověka, který smí říct ne.",
+  "Pošli systému událost s pokaženým podpisem. Když projde, nic nezapojuj.",
+  "Obnov přijímací systém ze zálohy a pošli mu starou testovací událost ještě jednou.",
+]
+en.checklist = [
+  "Find out who will be the first to see that the event came, and whether they know what to do.",
+  "List the people affected if the procedure starts for nothing.",
+  "Put a person who is allowed to say no between the event and the first step that cannot be undone.",
+  "Send the system an event with a broken signature. If it passes, connect nothing.",
+  "Restore the receiving system from a backup and send it an old test event once more.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Pět údajů a žádné vysvětlení"
+en.title = "Five values and no explanation"
+cs.body = """
+Představ si obyčejné ráno v organizaci, kde Marek koordinuje dobrovolníky. Do systému přijde událost: otisk plánu, číslo cyklu, označení účinku, jednorázové číslo a podpis. Žádné jméno, žádná prosba. Koordinátorka Jana na ni koukne a má hned vědět, co znamená. Jestli neví, je celé spojení k ničemu.
+
+Překlad proto patří na její stranu. Vedle přijímacího skriptu má ležet text psaný pro lidi: Marek neodpověděl, přátelé podepsali, že ho nezastihli, a jeho plán došel až na konec. Proč mlčí, z toho nevyplývá. Zavolej jeho rodině. Rozpis sestav bez něj. Transporty neruš, dokud to neschválí člověk.
+
+Nejlepší první krok bývá nudný: založit úkol, rozsvítit upozornění. Planý poplach tím nikomu neublíží. Jakmile má událost sama mazat, rušit nebo [něco zveřejňovat](connector:static-website), přesunul jsi nevratné rozhodnutí do skriptu. A ten o [pojistkách na cestě k účinku](rule:safe-path-to-action) nic neví.
+"""
+en.body = """
+Imagine an ordinary morning in the organisation where Marek coordinates volunteers. An event comes into the system: the plan fingerprint, the cycle number, the name of an effect, a one-time number and a signature. No person's name, no request. Jana, the coordinator, glances at it and should know at once what it means. If she does not, the whole connection is useless.
+
+So the translation belongs on her side. Next to the receiving script there should be a text written for people: Marek did not answer, friends signed that they could not reach him, and his plan ran to its end. Why he is silent does not follow from that. Ring his family. Draw up the rota without him. Do not cancel any transport until a person approves it.
+
+The best first step tends to be a dull one: open a task, light up a notice. A false alarm then hurts nobody. Once the event is to delete, cancel or [publish something](connector:static-website) by itself, you have moved a decision that cannot be undone into a script. And the script knows nothing of [the safeguards on the way to an effect](rule:safe-path-to-action).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Kdo na druhém konci čte?"
+en.title = "Who is reading at the other end?"
+cs.body = """
+Má-li reagovat člověk, pošli mu zprávu, které rozumí. [Upozornění vybraným kolegům](connector:team-escalation) nese větu, webhook nese čísla. Posílat událost do systému, který z ní stejně jen vyrobí e-mail, znamená přidat si další místo, kde se to pokazí.
+
+Webhook se vyplatí, když na druhé straně běží zavedený postup, který někdo udržuje a zkouší i bez tebe. Tomu stačí vědět, že nastala jedna předem dohodnutá věc. Když by sis ho kvůli plánu musel teprve napsat, je ti blíž [spuštění schváleného postupu](connector:authorized-workflow), kde schvaluješ podmínky i samotný krok. Cena webhooku je právě v té hranici: co je za ní, neřídíš a nezastavíš.
+
+Nezaměň ho s jmenovcem na vstupu. [Podepsaným webhookem](connector:signed-webhook) bys plánu odpovídal, že jsi tady. Tímhle naopak plán oznamuje něco ven. A jsou-li za hranicí lidé, kteří o tvém plánu nevědí a může se jich dotknout, nezapojuj ho, dokud jim to někdo neřekne.
+"""
+en.body = """
+If a person is to react, send them a message they understand. [An alert to chosen colleagues](connector:team-escalation) carries a sentence, a webhook carries numbers. Sending the event to a system that only turns it into an e-mail anyway gives you one more place where things go wrong.
+
+A webhook pays off when an established procedure runs on the other side, one that somebody maintains and tests without you. It needs to know only that one thing agreed beforehand has happened. If you would first have to write it because of the plan, [starting an approved procedure](connector:authorized-workflow) is closer to you, as there you approve both the conditions and the step itself. The price of a webhook lies in that border: what is behind it you neither control nor stop.
+
+Do not mix it up with its namesake on the way in. With [a signed webhook](connector:signed-webhook) you would answer the plan that you are here. With this one the plan announces something outwards. And if there are people behind the border who know nothing of your plan and may be affected, do not connect it until somebody has told them.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Záloha, která zapomněla"
+en.title = "The backup that forgot"
+cs.body = """
+Jana s Markem vyzkoušeli, že druhou stejnou událost protokol pozná a nechá být. Platí to, dokud si systém pamatuje čísla, která už viděl. Teď si představ poruchu disku. Událost stihla projít, ale odpověď se ztratila. Správce obnoví systém ze starší zálohy, ve které to číslo ještě není. Plán má podle návrhu poslat událost znovu pod stejným číslem. Protokol ho nezná a rozběhne všechno podruhé.
+
+Co to způsobí, záleží na konci řetězu. Dvojí úkol někdo zavře. Dvakrát rozeslaný pokyn k přesunu může vyslat lidi na cestu, která už není bezpečná. Podpis seděl pokaždé. Chyběla paměť.
+
+Seznam použitých čísel proto ukládej mimo systém, který se obnovuje. Kroky piš tak, aby druhé provedení nic nezměnilo. A po každé obnově nech události chvíli jen zapisovat. Plán sám umí v simulaci [provést účinek právě jednou](use_case:recovery-after-outage), jenže ten slib končí přede dveřmi příjemce.
+"""
+en.body = """
+Jana and Marek have tried out that the protocol recognises a second identical event and leaves it alone. That holds as long as the system remembers the numbers it has seen. Now imagine a disk failure. The event had passed, but the answer was lost. The administrator restores the system from an older backup that does not have the number yet. By design the plan is to send the event again under the same number. The protocol does not know it and sets everything going a second time.
+
+What that causes depends on the end of the chain. A task opened twice is closed by someone. An instruction to move, sent out twice, may put people on a road that is no longer safe. The signature was right each time. The memory was missing.
+
+So keep the list of used numbers outside the system that gets restored. Write the steps so that doing them again changes nothing. And after every restore let events only be logged for a while. In the simulation the plan itself can [carry out an effect exactly once](use_case:recovery-after-outage), but that promise ends at the receiver's door.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Přijímací stranu postavíš už teď"
+en.title = "The receiving side you can build now"
+cs.body = """
+Plán zatím žádnou událost neodešle a simulace ji nezná. Druhá strana je ale celá tvoje. Napiš si malý testovací odesílatel s vlastním klíčem a pošli čtyři zprávy: správnou, tutéž podruhé, s pokaženým podpisem a pro neznámý účinek. Projít smí jen první. Potom připoj jediný krok, nejlíp upozornění pro Janu, a za něj tlačítko, které mačká člověk. Pro den, kdy Jana není, jmenuj někoho dalšího.
+
+V simulaci si pak přehraj [běh, ve kterém se servery neshodly](simulation:no-node-agreement). Pro příjemce z něj plyne něco nenápadného: nepřijde nic, ani slovo o tom, že [plán stojí](guide:plan-paused). Když tedy webhook mlčí, neznamená to, že je všechno v pořádku.
+
+Zastavený plán pozná jen člověk, který čte jeho záznam. Určete, kdo to bude, a spojte to se [zkouškou, která se opakuje](lesson:rehearse-then-review). Co jde z plánu provozovat doma dnes a co je teprve návrh, vysvětluje stránka o [postupech na vlastních strojích](architecture:self-hosted-workflows).
+"""
+en.body = """
+The plan does not send any event yet, and the simulation does not know one. But the other side is all yours. Write a small test sender with a key of its own and send four messages: a correct one, the same again, one with a broken signature and one for an unknown effect. Only the first may pass. Then connect a single step, ideally a notice to Jana, and behind it a button that a person presses. Name somebody else for the day when Jana is away.
+
+After that play [the run in which the nodes did not agree](simulation:no-node-agreement). For a receiver something quiet follows from it: nothing comes, not even word that [the plan has stopped](guide:plan-paused). So when the webhook is silent, that does not mean all is well.
+
+Only a person who reads the plan's record will notice that it has stopped. Settle who that is, and combine it with [a rehearsal that is repeated](lesson:rehearse-then-review). What you can run from the plan at home today and what is still a design is explained on the page about [workflows on your own machines](architecture:self-hosted-workflows).
+"""
+
+[[question]]
+cs.q = "Můžu do události přidat jméno nebo odkaz na dokument?"
+en.q = "Can I add a name or a link to a document to the event?"
+cs.a = "Podle návrhu ne, a je to dobře. Událost zůstane v provozních záznamech a v zálohách, kde ji uvidí lidé, kteří o plánu nic nevědí. Význam ať je popsaný u příjemce. Dokument patří jmenovanému člověku jinou cestou."
+en.a = "By design you cannot, and that is a good thing. The event stays in operating logs and backups, where people who know nothing about the plan will see it. Let its meaning be described at the receiver's end. A document belongs to a named person and goes another way."
+
+[[question]]
+cs.q = "Dá se spuštěný postup ještě zastavit?"
+en.q = "Can a procedure still be stopped once it has started?"
+cs.a = "Plánem ne. [Tvoje odvolání](guide:stand-down) platí do konce ochranné lhůty, potom se už jen zapíše. Domluv se proto s provozovatelem na jeho vlastní brzdě: kdo ji smí použít, jak ho seženeš a od kterého kroku už nepomůže."
+en.a = "Not by the plan. [Your stand-down](guide:stand-down) counts until the hold ends, and after that it is only recorded. So agree with the operator on a brake of their own: who may use it, how you get hold of them, and from which step on it no longer helps."

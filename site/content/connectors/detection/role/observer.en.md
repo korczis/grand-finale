@@ -15,8 +15,8 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "What it does: observation · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Watches whether the channels and the watching itself worked. Without it…"
-og_image = "social/en/facet-detection-role-observer.png"
+og_alt = "What it does: observation · Detection connectors – A Grand Finale card picturing the made-up people the page is for: Watches whether the channels and the watching itself worked. Without it, silence…"
+og_image = "social/en/facet-detection-role-observer.jpg"
 path = "en/connectors/detection/role/observer/"
 readers = ["everyone"]
 title_tag = "What it does: observation · Detection connectors · Grand Finale"
@@ -170,19 +170,19 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.use_cases]]
 description = "Klára answers a day after the deadline, and her signature still stops everything."

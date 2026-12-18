@@ -8,14 +8,14 @@ weight = 9
 [extra]
 alt = "temata/zkouska-nanecisto/"
 alt_lang = "cs"
-count = 8
+count = 10
 graphs = ["gen/graph/run-ride-without-a-return.en.json", "gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "rehearsal"
 kind = "topic"
 lang = "en"
 lead = "Before you trust the plan with anything, play it. The simulation runs on the same engine as a real decision, so it also shows what you do not expect."
-og_alt = "Rehearsing the plan – A Grand Finale card illustrating the made-up people the page is for: How to walk through the plan step by step before you trust it, including an outage or a forgery."
-og_image = "social/en/topic-rehearsal.png"
+og_alt = "Rehearsing the plan – A Grand Finale card picturing the made-up people the page is for: How to walk through the plan step by step before you trust it, including an outage or a forgery."
+og_image = "social/en/topic-rehearsal.jpg"
 path = "en/topics/rehearsal/"
 readers = ["everyone"]
 title_tag = "Rehearsing the plan · Grand Finale"
@@ -229,6 +229,20 @@ description = "After an evening walk home the check-in is missing. Two people ch
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
+[[extra.groups.items]]
+description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.groups]]
+at = "en/use-cases/"
+title = "Use cases"
+
+[[extra.groups.items]]
+description = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
+path = "en/use-cases/"
+title = "Use cases"
+
 [[extra.groups]]
 at = "en/features/"
 title = "Features"
@@ -309,6 +323,18 @@ title = "Safe handover"
 description = "How you adapt the plan, what your own rule may propose, and what no change can ever get past."
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.tags]]
 id = "rehearsal"

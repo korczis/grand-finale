@@ -13,8 +13,8 @@ editor = "en/simulate/"
 id = "regular-check-in"
 kind = "simulation"
 lang = "en"
-og_alt = "A regular check-in: you answer and nothing happens – A Grand Finale card illustrating the made-up people the page is for: A regular check-in: you answer and nothing happens: 10 steps, outcome…"
-og_image = "social/en/simulation-regular-check-in.png"
+og_alt = "A regular check-in: you answer and nothing happens – A Grand Finale card picturing the made-up people the page is for: A regular check-in: you answer and nothing happens: 10 steps, outcome “closed”…"
+og_image = "social/en/simulation-regular-check-in.jpg"
 path = "en/simulate/regular-check-in/"
 readers = ["living-alone"]
 timeline_alt = "Timeline (derived from the simulation): A regular check-in: you answer and nothing happens"
@@ -315,6 +315,26 @@ path = "en/simulate/cautious-policy/"
 state = "paused"
 state_label = "Paused"
 title = "The same silence, a more cautious rule"
+
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

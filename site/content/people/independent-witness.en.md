@@ -20,8 +20,8 @@ kind_singular = "Role"
 lang = "en"
 lead = "A witness attests like any other friend. The difference is that they gain nothing from the outcome."
 motives = ["They want to help without anyone suspecting they profit from the outcome.", "You want the friends' quorum to hold up even before people who do not know your friends."]
-og_alt = "Independent witness: attests, but receives nothing – A Grand Finale card illustrating the made-up people the page is for: An independent witness is a friend who confirms whether they reached you but…"
-og_image = "social/en/people-independent-witness.png"
+og_alt = "Independent witness: attests, but receives nothing – A Grand Finale card picturing the made-up people the page is for: An independent witness is a friend who confirms whether they reached you but is…"
+og_image = "social/en/people-independent-witness.jpg"
 path = "en/people/independent-witness/"
 portrait = "gen/person-independent-witness.svg"
 position = [5, 7]
@@ -293,6 +293,26 @@ id = "recipient"
 image = "gen/person-recipient.svg"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
+
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.read_in]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
 
 [[extra.related]]
 key = "people"

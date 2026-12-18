@@ -15,8 +15,8 @@ id = "friend-confirmation"
 inputs = ["[Channel health](/grand-finale/en/glossary/#channel-health) reports", "A signed contact [attestation](/grand-finale/en/glossary/#attestation) bound to the [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle) and the [friends](/grand-finale/en/glossary/#friend)' [challenge](/grand-finale/en/glossary/#challenge)"]
 kind = "use_case"
 lang = "en"
-og_alt = "A friend's confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: How a trusted contact check-in works: after the window elapses, a friend attests she…"
-og_image = "social/en/use-case-friend-confirmation.png"
+og_alt = "A friend's confirmation closes the cycle – A Grand Finale card picturing the made-up people the page is for: How a trusted contact check-in works: after the window elapses, a friend attests she…"
+og_image = "social/en/use-case-friend-confirmation.jpg"
 outcome = "The [cycle closes](/grand-finale/en/glossary/#complete) as confirmed; no [effect](/grand-finale/en/glossary/#action); the next challenge on [schedule](/grand-finale/en/glossary/#schedule)."
 path = "en/use-cases/friend-confirmation/"
 readers = ["family-friends", "living-alone"]
@@ -34,6 +34,133 @@ description = "Understand the role of trusted people, the distinction between th
 id = "trusted-people"
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
+
+[extra.article]
+characters = 7780
+checklist = ["Tell your friends that a phone call is not enough. Only a signature counts, and only until their window ends.", 'Teach them to leave "I could not reach her" until the end. Whoever signs it too soon throws away a later "I reached her".', 'Give them a way to pass you a quick "answer it yourself". Once their window has ended, only you can stop the plan.', 'Think about whether a single "I reached her" should really be enough, or whether you want two.', "Whenever you change the plan, let your friends know that an old signature does not fit the new version."]
+minutes = 8
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/features/escalation-and-grace/"
+title = "Escalation and grace periods"
+
+[[extra.article.links]]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.article.links]]
+path = "en/feedback/friends-asked/"
+title = "Friends asked: try to reach them and sign the result"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.article.links]]
+path = "en/features/trusted-contacts/"
+title = "Trusted contacts"
+
+[[extra.article.links]]
+path = "en/simulate/friend-confirmation/"
+title = "Simulation: A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.article.questions]]
+a = "A second, opposite signature will not help Ana: the plan takes the two as a conflict and stops when the window ends. Ben or Cyril can still close the cycle if they have talked to Jana. The simplest thing is for [Jana to answer herself, even past the deadline](/grand-finale/en/use-cases/late-reply/)."
+q = "What if Ana wrote that she could not reach her and Jana rings an hour later?"
+
+[[extra.article.questions]]
+a = "No. A signature answers a request, and the request only comes into being once Jana's window has ended. Until then Ana has nothing to answer. If they are on holiday together, she had better remind Jana of her phone: Jana's own answer settles everything before the plan asks anybody else."
+q = "Can Ana sign in advance that she will be with Jana all week?"
+
+[[extra.article.questions]]
+a = "It does not. It checks the key, not the hand that holds it. It refuses a signature made with another key, but an unlocked phone with her key on it would fool it. What can be read from a signature and what cannot is summed up in the topic of [evidence and signatures](/grand-finale/en/topics/evidence-and-signatures/)."
+q = "How does the plan know that it was Ana who signed, and not someone with her phone?"
+
+[[extra.article.questions]]
+a = "The plan would accept such a signature, because it does not ask on which day they talked. But it is more honest to ring again. The request wants to know whether you can find Jana now, not whether you had coffee together last week. A new call takes a moment, and Ana need not wonder afterwards what she has actually signed."
+q = 'May Ana sign "I reached her" if they talked before the request came?'
+
+[[extra.article.sections]]
+body = """
+Try playing the same day with a worse beginning. Ben cannot get through to Jana and signs that. So does Cyril. Two signatures saying "I could not reach her" are exactly what the plan needs to be allowed to go on. And only then does Ana speak up: I have talked to her.
+
+Who wins? Ana, and at once. The rule is that a single valid "I reached her" [closes the cycle even if the others wrote the opposite](/grand-finale/en/actions/attest-contact/). This is not a vote. Neither Ben nor Cyril lied, they really did not find Jana. But a failed attempt tells you about the attempt, while a conversation tells you about Jana.
+
+In the sample run Ana came first, so nobody had to overtake anyone. It is still good to know that the order between people does not matter as long as their [window](/grand-finale/en/glossary/#window) is running. For one and the same person, though, the order decides everything. Whoever signed "I reached her" has closed the cycle, and nothing later changes that. Whoever began the other way round has thrown away both of their votes.
+
+There is some courtesy in that too. If Ana's signature merely took a point away from Ben and Cyril, the three would have to argue about whom to believe. As it is, there is nothing to argue about. It is enough that one person among them really heard Jana, and the others need not withdraw or correct anything. Their signatures stay in the record as they were, true and no longer needed."""
+id = "article-point"
+title = "One yes outweighs two noes"
+
+[[extra.article.sections]]
+body = """
+Set the two mistakes side by side. Ana signs "I reached her" and it is not true. The plan loses one cycle, and the next check-in asks Jana again. Now turn it round: somebody signs "I could not reach her" because they did not feel like calling. If once were enough, a single lazy friend would push the plan towards a handover. A cheap mistake may pass on one signature, a costly one may not.
+
+Before the plan asked anybody, it had to have proof that at least two of the three ways to Jana had worked. [Without it the state is unknown](/grand-finale/en/rules/unknown-is-not-silence/), and the friends would have got no request. After the window they were given 3 days, because [waiting for them is part of the plan](/grand-finale/en/features/escalation-and-grace/), not a delay in it.
+
+Then the plan checked four things about Ana's signature: whether Jana had entered her, and whether it fitted this version of the plan, this cycle and this request. It did not ask how long they had talked. Had Jana changed the plan meanwhile and Ana signed the old version, it would have refused her even though she was right. That is the rule by which [a friend answers under their own key](/grand-finale/en/rules/friend-attestation/), and to one particular question."""
+id = "article-reasons"
+title = 'Why one "I reached her" is enough and one "I could not" is not'
+
+[[extra.article.sections]]
+body = """
+The [request the friends get](/grand-finale/en/feedback/friends-asked/) told Ana little: Jana has not answered, the ways to her worked, here is the deadline. It left out one important thing, namely what comes if nobody responds. The sample plan goes on from the friends towards handing over a document. Other plans simply stop at that point. You cannot tell from the request.
+
+For Ana this means simple advice: act as if it mattered. She need not question Jana about what is in the plan, nor guess who would get what. It is enough that she does not put off the signature until the weekend.
+
+Jana could have made this easier beforehand. "There is something that matters behind the three of you in my plan, so please start looking at once, and sign straight away if you reach me" gives nothing away, and yet it tells Ana exactly what the request leaves out. Anyone who says nothing to their friends is counting on them to hurry for no reason.
+
+Jana, for her part, finds out that Ana closed the cycle, and when. Why Ana was so sure is not in the record, only a digest of it. But the digest of a short sentence can be guessed by trying, so "we talked at the hospital" does not belong in the note. Ben and Cyril do not even know that it is over. In today's version nobody writes to tell them, unless Ana does."""
+id = "article-seen"
+title = "Ana did not know what she was holding"
+
+[[extra.article.sections]]
+body = """
+The worst version of that day starts just as well. Ana reaches Jana, they laugh about it, and Ana feels the matter is settled. She signs nothing. Meanwhile Ben and Cyril honestly write that they did not find Jana. The plan sees two signatures pointing one way and none the other. After the friends' window it goes on, and nothing in it hints that one of the friends has known the answer all along. Where that road leads you can see in [the handover of a family archive](/grand-finale/en/use-cases/digital-archive-handover/).
+
+Now for something few people expect. If Ana remembers after the window has ended, it no longer helps. Her "I reached her" would be late and the plan would not count it. From then on, of these four people only Jana can stop the handover: with a [stand-down](/grand-finale/en/glossary/#stand-down), or with a late answer, such as the code from an SMS. So Ana should not look for a button but dial Jana's number again and tell her plainly: now you have to stop it yourself.
+
+The opposite case, with nothing to fear, is [Klára in the mountains](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/). Her plan hands nothing over, so a forgotten signature merely stops it."""
+id = "article-otherwise"
+title = "The same phone call, only without a signature"
+
+[[extra.article.sections]]
+body = """
+Ana has an unusual position in Jana's plan. Alone she can set nothing off, yet once the plan asks the friends, she alone can end the cycle. Among people you trust that is a good arrangement. But if you fear that somebody might lean on one of them, a plan can ask for two [confirmations](/grand-finale/en/glossary/#confirmation) of contact. You pay for it: the honest signature of one friend who really did talk to you will no longer be enough. If the two others sign that they could not reach you, the plan goes on towards a handover in spite of hers.
+
+Asking for two has another catch. Two people would have to find you within the same three days, and when you really are out of range, talking to even one is hard. It pays only where pressure is more likely than plain bad luck. For family and friends that is seldom so.
+
+So when you choose your [trusted contacts](/grand-finale/en/features/trusted-contacts/), do not ask only "who knows me". Ask who finishes things. Somebody who rings you and waves the signature off with "I'll do that later" is weaker here than somebody who rings later but sees it through.
+
+For now all of this exists only as a simulation: Ana is made up and the signatures are for practice. [Walk through her day with your friends](/grand-finale/en/simulate/friend-confirmation/) and [pause](/grand-finale/en/glossary/#pause) where the plan reads the signature. What such a signature might look like for real one day is described in the proposal for [confirmation by friends](/grand-finale/en/connectors/detection/trusted-friend-attestation/)."""
+id = "article-yours"
+title = "How much power to give one friend"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -457,6 +584,38 @@ waiting = "Waiting for the next cycle or evidence"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "friends:friends.2", "friends.2:confirmed"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "friends.2", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[[extra.read_in]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.read_in]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

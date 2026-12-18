@@ -15,8 +15,8 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Sensitivity: critical sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A leak would be irreversible and could endanger people or whole…"
-og_image = "social/en/facet-detection-sensitivity-critical.png"
+og_alt = "Sensitivity: critical sensitivity · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A leak would be irreversible and could endanger people or whole systems…"
+og_image = "social/en/facet-detection-sensitivity-critical.jpg"
 path = "en/connectors/detection/sensitivity/critical/"
 readers = ["everyone"]
 title_tag = "Sensitivity: critical sensitivity · Detection connectors"
@@ -163,19 +163,9 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.use_cases]]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."

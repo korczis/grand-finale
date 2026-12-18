@@ -15,8 +15,8 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "What it does: external evidence · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A document or record from outside. It can tighten the conditions, but it…"
-og_image = "social/en/facet-detection-role-evidence.png"
+og_alt = "What it does: external evidence · Detection connectors – A Grand Finale card picturing the made-up people the page is for: A document or record from outside. It can tighten the conditions, but it…"
+og_image = "social/en/facet-detection-role-evidence.jpg"
 path = "en/connectors/detection/role/evidence/"
 readers = ["everyone"]
 title_tag = "What it does: external evidence · Detection connectors"
@@ -199,11 +199,6 @@ path = "en/connectors/detection/role/agreement/"
 value = "agreement"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
@@ -217,6 +212,11 @@ title = "People you trust"
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.use_cases]]
 description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."

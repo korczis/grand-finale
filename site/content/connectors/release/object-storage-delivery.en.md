@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
-og_alt = "Time-limited links to files in S3-compatible storage – A Grand Finale card illustrating the made-up people the page is for: Proposed. Named people receive signed links to chosen files in…"
-og_image = "social/en/connector-object-storage-delivery.png"
+og_alt = "Time-limited links to files in S3-compatible storage – A Grand Finale card picturing the made-up people the page is for: Proposed. Named people receive signed links to chosen files in S3-compatible…"
+og_image = "social/en/connector-object-storage-delivery.jpg"
 path = "en/connectors/release/object-storage-delivery/"
 readers = ["journalists", "digital-legacy", "researchers"]
 reversibility = "revocable"
@@ -37,6 +37,95 @@ title_tag = "Time-limited links to files in S3-compatible storage"
 view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
+
+[extra.article]
+characters = 5190
+checklist = ["Ask whether you would pin the link to a notice board. If not, encrypt the file first.", "Create a separate key that may only read the chosen objects, and test that it can do nothing else.", "Sign a link, download the file through it from another network and restore a backup from it.", "Try the same link again after it has expired, and note what the error looks like.", "Write down for your successor how the backup is restored, and tell the people on the server who would do it."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.article.links]]
+path = "en/connectors/release/cloud-drive-delegation/"
+title = "Giving your people access to a cloud drive folder"
+
+[[extra.article.links]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/simulate/recovery-after-lost-connection/"
+title = "Simulation: Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.questions]]
+a = "Not from the plan. It ends with the handover and issues no further link. Set the lifetime so that the recipient has time for a second attempt, or agree which person could sign a new one for them. If the locked file puts nobody at risk, a longer one does no harm."
+q = "Can a recipient ask for a new link when the old one runs out?"
+
+[[extra.article.questions]]
+a = "Only if the storage has access logs switched on, and even there you will see an address and a time at most, not a person. Switch them on before you hand anything over. It will not prevent a download, but you will learn that there is something to ask about."
+q = "Can I tell that somebody other than Eva used the link?"
+
+[[extra.article.sections]]
+body = """
+Eva gets the link after work. She clicks, and the browser starts to download. Then she shuts the laptop, the connection breaks, and in the morning there is a piece of a file on her disk. The link is still valid, so she tries again, this time from a computer that does not fall asleep. Only after that come the key to the backup, the disk space and the restore itself. The download is the shortest part of the whole job.
+
+Ondra can help a good deal in advance. His backups are stored every night under a name with a date. If the [plan](/grand-finale/en/glossary/#plan) named one particular file, Eva would get the mail of that day and not of yesterday. A constant name is better, with the last good backup always behind it, and beside it a short file with instructions.
+
+For the link itself says nothing. It is a long address full of characters. What it is for, in what order to go and whom to ask has to be [in the handbook for running things](/grand-finale/en/connectors/release/infrastructure-runbook-handover/), which Eva read before she needed it."""
+id = "article-day"
+title = "Eva's evening with somebody else's backup"
+
+[[extra.article.sections]]
+body = """
+A signed link is like a cloakroom ticket. They hand the coat to anyone who brings it. So ask what would happen if a stranger found it.
+
+"Nothing, they would download a jumble of characters." Then the file is locked by itself, the link is only transport, and this way suits you very well. Let the key travel by another road, best of all as the design of the [encrypted archive](/grand-finale/en/connectors/release/encrypted-archive/) has it. You pay in extra work: locking, testing that it unlocks, looking after the key.
+
+"They would read other people's mail." Then do not send a link, not even a short-lived one. A short lifetime only shrinks the time in which something can happen. For people with an account at the same service, [access to a folder](/grand-finale/en/connectors/release/cloud-drive-delegation/) is better, because there at least somebody checks who has come.
+
+"Let anyone download it." Then you need neither a signature nor a plan. Publish data that is meant to be public now, while you are around to answer questions about it. For research files there is more on the page [for researchers](/grand-finale/en/for/field-researchers/)."""
+id = "article-choose"
+title = "Would you pin the link to a notice board?"
+
+[[extra.article.sections]]
+body = """
+The link says that it is valid for 7 days. Eva opens it the next day, and the storage refuses. Yet nobody cancelled anything. The link was signed with temporary credentials, of the kind servers are commonly given today, and those ran out the same evening. A link never outlives what it was signed with. A longer lifetime takes a permanent key, which in turn is a more tempting prize. So let it do one thing only: read the chosen files.
+
+The second trap is that a signature is worked out on your side, and nobody asks the storage anything. Common tools will happily sign a link to a file that a rule for clearing old backups has already deleted. That is why, in the design, the host should first check that the file is there. If you do it by hand, check it yourself.
+
+Watch out for chats too. Many apps open a link by themselves to show a preview, and so the address passes through somebody else's hands. And finally, think of the people this is about. In the backup is the mail of Ondra's [friends](/grand-finale/en/glossary/#friend). After a restore Eva could read all of it, and they may not even know of her. Once downloaded, a copy cannot be called back. It should be a [deliberate choice of recipient](/grand-finale/en/people/recipient/), not a side [effect](/grand-finale/en/glossary/#action) of making backups."""
+id = "article-trouble"
+title = "The link that stopped working early"
+
+[[extra.article.sections]]
+body = """
+This project will not issue you any link, not even as a rehearsal. The connector is a proposal. In the simulation you can play the [archive handover](/grand-finale/en/simulate/digital-archive-handover/), and after it perhaps the [servers that drifted apart](/grand-finale/en/simulate/recovery-after-lost-connection/), to see everything that would come before a link is issued.
+
+The whole technical part, however, you can try out yourself, because signed links are standard equipment in S3-compatible storage. Create a key that has only the right to read the chosen objects. Take an old backup with no one else's data in it, encrypt it and sign a short-lived link to it. Then send it to your successor and go and make some tea. Give them no advice. If they restore the backup, you have a tested backup and a tested person. If they do not, you know exactly which sentence to add to the instructions.
+
+At the end, disable the key and try the link once more. You will see that every link signed with it has stopped working, not just the one. So keep a separate key for each recipient. And if you run the servers yourself, the page [for self-hosters](/grand-finale/en/for/self-hosters/) belongs to this as well."""
+id = "article-today"
+title = "A dress rehearsal without a plan"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -211,6 +300,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/content-addressed-storage/"
+title = "Publishing to IPFS-like storage, where nothing can be deleted"
+
 [[extra.related]]
 description = "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
 family = "release"
@@ -252,7 +345,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.related]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -282,9 +375,9 @@ path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "server-agreement"
@@ -298,7 +391,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["Choose the files, ideally encrypted beforehand for their recipients.", "Create an access key that can only read those files and keep it on the plan's host.", "Choose the links' lifetime; shorter is safer, but the recipient must have time to download.", "Decide how recipients learn the links; ideally on a channel no third party sees."]
 demo = "The archive handover simulation shows the chain of conditions this effect would also have to pass. It does not simulate issuing a signed link itself: it simulates handing over a synthetic document."
-failure = "When the storage is down or a file is missing, the host records it and issues no link. When a link expires before the recipient opens it, the plan may issue a new one under its own rule. If the nodes disagree, no link is issued."
+failure = "When the storage is down or a file is missing, the host records it and issues no link. When a link expires before the recipient opens it, the plan issues no new one: it ended with its effect. So set a longer rather than a shorter validity. If the nodes disagree, no link is issued."
 inputs = ["the plan's decision that the effect may run", "the chosen files, the recipients and the lifetime"]
 interacts = "A large encrypted archive can live here, with its key handed over another way. The notice carrying the link goes by email or messenger. For people with an account on a cloud drive, folder delegation fits better."
 name = "Object storage access"

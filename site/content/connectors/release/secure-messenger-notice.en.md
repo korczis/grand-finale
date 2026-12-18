@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
-og_alt = "A Matrix or Telegram message if you go silent – A Grand Finale card illustrating the made-up people the page is for: Documented. A prewritten message reaches the people you name on Matrix or Telegram…"
-og_image = "social/en/connector-secure-messenger-notice.png"
+og_alt = "A Matrix or Telegram message if you go silent – A Grand Finale card picturing the made-up people the page is for: Documented. A prewritten message reaches the people you name on Matrix or Telegram…"
+og_image = "social/en/connector-secure-messenger-notice.jpg"
 path = "en/connectors/release/secure-messenger-notice/"
 readers = ["journalists", "conflict-zones", "whistleblowers", "human-rights-defenders"]
 reversibility = "irreversible"
@@ -36,6 +36,93 @@ title_tag = "A Matrix or Telegram message if you go silent · Grand Finale"
 view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
+
+[extra.article]
+characters = 5002
+checklist = ["Decide for each pair of recipients whether they may learn of each other.", "Give the bot and the room a name that tells a stranger nothing.", "Turn off message previews on the locked screens of all the recipients.", "After every change of phone, send a test sentence to the room.", "Write down next to the bot why it is there, so that nobody tidies it away."]
+minutes = 5
+outside = ["https://ssd.eff.org/", "https://securedrop.org/"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
+
+[[extra.article.links]]
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
+
+[[extra.article.links]]
+path = "en/connectors/release/sms-retrieval-notice/"
+title = "An SMS that says where to collect a message securely"
+
+[[extra.article.links]]
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.article.questions]]
+a = "Better not. The editors would see the source's account and the source would see theirs. A source should first decide for themselves whether to be in any plan at all. For a first contact with a newsroom there are tools such as [SecureDrop](https://securedrop.org/), not your room."
+q = "Can I invite my source to the room as well?"
+
+[[extra.article.questions]]
+a = "Yes, but only on an agreed day and with the word test at the start. If it writes too often, people will mute it. If it never writes, you will not notice that somebody removed it, or that an editor cannot read its messages."
+q = "Should the bot write something now and then as a test?"
+
+[[extra.article.sections]]
+body = """
+In Tomáš's room they settle headlines, deadlines and who is buying the coffee. Among the members is a bot that has not said a word in all that time. That is how it should be. As long as Tomáš [answers his check-ins](/grand-finale/en/use-cases/regular-check-in/), the bot has nothing to talk about.
+
+But a silent account that nobody remembers inviting looks suspicious. One day the younger editor is tidying up, goes through the list of members and removes the bot. She does the right thing, only nobody told her. On Telegram the same happens even more easily: the recipient finds an empty chat with a robot and blocks it. The [plan](/grand-finale/en/glossary/#plan) does not learn of it until it wants to send something.
+
+The remedy takes a minute. Pin one sentence in the room: who invited the bot, and that it should stay. Do not say exactly what it is waiting for. If you use the room every day, put the notice in another, quieter one. Otherwise the message that matters slides away under twenty replies about lunch."""
+id = "article-day"
+title = "The fourth member who never speaks"
+
+[[extra.article.sections]]
+body = """
+A shared room does something that separate e-mails do not: it shows everybody who is inside. With two editors from one newsroom that does no harm, quite the opposite. Each sees at once that the other knows too, and they can settle things on the spot. Encryption has nothing to do with it. It protects the text from strangers, not the members' names from one another.
+
+If the recipients include a source, a lawyer or a [friend](/grand-finale/en/glossary/#friend) from another life, a shared room is a mistake. Give each of them a chat of their own. You pay in work: everyone has to start with the bot themselves, and you then have to try it out with each one.
+
+If, on the other hand, they all know each other and it is about work, use a [notice in the team's channel](/grand-finale/en/connectors/release/team-notification/). Starting a new app for it makes no sense. Keep sensitive content out of the message in either case. It should point to an [archive encrypted for its recipients](/grand-finale/en/connectors/release/encrypted-archive/), though that is still only a proposal. And to somebody who is not at home in a messenger, send a [text naming the agreed place](/grand-finale/en/connectors/release/sms-retrieval-notice/)."""
+id = "article-choose"
+title = "May the recipients know each other?"
+
+[[extra.article.sections]]
+body = """
+An editor bought a new phone and signed out of the old one. When he signs in to Matrix again, he may find a line in the room for which he has no key. He sees that the bot sent something, but not what. Meanwhile the plan has recorded that the [effect](/grand-finale/en/glossary/#action) took place, and does nothing more. This is how strong protection turns against the person it was meant to protect. A backup of the keys helps, and above all a test after every change of phone, not after the summer holidays.
+
+The other danger is not in the cipher but on the table. A phone lies face up at a meeting and "Tomáš's backup plan" lights up. Whoever catches sight of it knows that Tomáš is preparing something, and with whom. If a source is among the recipients and their phone is seized, the very name of the chat ties them to Tomáš. No deleting undoes such a link, and the one who pays for it is somebody who had no say.
+
+Bear in mind too that an [adversary](/grand-finale/en/people/adversary/) does not have to break anything. Anyone who would like the notice never to go out only needs to read Tomáš's mail and copy the code for him in time. A [valid answer stops the cycle](/grand-finale/en/rules/hold-and-stand-down/) right up to the end of the [hold](/grand-finale/en/glossary/#hold), whoever copied the code. It leaves a [trace](/grand-finale/en/glossary/#trace) in the record. So take an odd answer that you do not recognise seriously."""
+id = "article-trouble"
+title = "The message is there, but cannot be unlocked"
+
+[[extra.article.sections]]
+body = """
+This version sends nothing, neither to Matrix nor to Telegram. It only simulates the notice. But the room does not have to wait for a bot. Open it, verify each other's devices and agree who picks up the phone first when Tomáš does not answer. Two editors who have that clear are worth more today than any robot. How to secure a phone and choose an app is well explained in the [Surveillance Self-Defense guide](https://ssd.eff.org/).
+
+Then play [Petra's run with the stand-down](/grand-finale/en/simulate/confidential-bundle-release/). Everything was met and part of the 24 hours of the hold was left when Petra signed the stop after 11 hours. Try to answer where you would sign from at such a moment. If your key is only in a laptop that stayed in the newsroom, at least answer the last check-in with its code. That counts too.
+
+And finally some tidying: go through who is in the rooms you already have. You will probably find somebody who has long worked elsewhere. More advice on working with confidential material is on the page for [whistleblowers](/grand-finale/en/for/whistleblowers/)."""
+id = "article-today"
+title = "Open the room now and leave the bot for later"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
@@ -302,14 +389,9 @@ kind = "effect type"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/release/#alert-a-person-or-a-team"
@@ -318,7 +400,7 @@ title = "Alert a person or a team"
 [extra.text]
 configure = ["Create the bot and keep its credentials on the plan's host, nowhere else.", "Ask the recipients to start a chat with the bot or invite it to a private room; on Matrix, choose an encrypted room.", "Write a message without passwords or sensitive content; leave those to the encrypted archive or the document handover.", "Send a test message and agree how the recipients will recognise the real one."]
 demo = "The stand-down during the hold simulation shows that even with every condition met, a signed stand-down stops the effect and nothing goes out. A messenger notice would stop the same way."
-failure = "When the bot cannot deliver, because the recipient blocked it or the room is gone, the host records it against the effect. The plan can fall back to an email or SMS notice."
+failure = "When the bot cannot deliver, because the recipient blocked it or the room is gone, the host records it against the effect. The plan does not try another way, so check the room from time to time."
 inputs = ["the plan's decision that the effect may run", "a prewritten message and the recipient's chat"]
 interacts = "Usually a notice for an encrypted archive or a document handover. For a group of colleagues a team notification fits better; for family, SMS or email."
 name = "Messenger notice"

@@ -15,8 +15,8 @@ facet_text = "A group says where a signal comes from or what is handed over. Con
 family = "release"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Group: Code, repositories and infrastructure · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Repositories, releases, web pages, domains and runbooks: who…"
-og_image = "social/en/facet-release-group-code.png"
+og_alt = "Group: Code, repositories and infrastructure · Release connectors – A Grand Finale card picturing the made-up people the page is for: Repositories, releases, web pages, domains and runbooks: who…"
+og_image = "social/en/facet-release-group-code.jpg"
 path = "en/connectors/release/group/code/"
 readers = ["everyone"]
 title_tag = "Group: Code, repositories and infrastructure · Release connectors"
@@ -387,19 +387,24 @@ path = "en/connectors/release/group/continuity/"
 value = "continuity"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

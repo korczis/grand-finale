@@ -18,8 +18,8 @@ id = "legal-document-verification"
 kind = "connector"
 lang = "en"
 lead = "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
-og_alt = "A legal document as a plan condition, never authorization – A Grand Finale card illustrating the made-up people the page is for: Proposed. A power of attorney, a court decision or a guardianship…"
-og_image = "social/en/connector-legal-document-verification.png"
+og_alt = "A legal document as a plan condition, never authorization – A Grand Finale card picturing the made-up people the page is for: Proposed. A power of attorney, a court decision or a guardianship order…"
+og_image = "social/en/connector-legal-document-verification.jpg"
 path = "en/connectors/detection/legal-document-verification/"
 readers = ["digital-legacy", "family-friends"]
 role = "evidence"
@@ -32,6 +32,97 @@ status = "proposed"
 status_label = "proposed"
 title_tag = "A legal document as a plan condition, never authorization"
 view = "reference"
+
+[extra.article]
+characters = 5512
+checklist = ["Ask your bank and the authorities which paper they would want. They will not care about your plan.", "Write three lines for the reviewer: who should issue the paper, whom it concerns and what it must say.", "Choose a reviewer who can say no even to somebody they are fond of.", "Write down where the originals are and tell one more person.", "If a second signatory on the account would settle it, arrange that now and leave it out of the plan."]
+minutes = 6
+outside = ["https://www.nkcr.cz/"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.article.links]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.article.links]]
+path = "en/simulate/cautious-policy/"
+title = "Simulation: The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.article.questions]]
+a = "No, there is nowhere to put it. Nor does the design want the plan to keep a copy: it would record only a digest and the reviewer's decision. Leave the original where the person who should present it can find it, and write down for them which drawer that is."
+q = "Should I upload the paper to the plan now?"
+
+[[extra.article.questions]]
+a = "No. It says who may act, not whether anybody reached you today. The person holding it may well be the first one you rang yesterday. So a paper would only add to the conditions and would not cancel any of them."
+q = "Would a power of attorney replace the friends' signatures?"
+
+[[extra.article.questions]]
+a = "Somebody who is not a recipient, does not live with the person bringing the paper, and has the patience for small print. Legal training helps but is not everything. What matters more is whether they could refuse at a tense moment, with a whole family waiting on them."
+q = "Who makes a good reviewer?"
+
+[[extra.article.sections]]
+body = """
+You go to collect a parcel for the woman next door, and she has given you a power of attorney. The clerk reads the paper, compares the name and looks at what exactly it covers. She rings nobody. She does not ask why your neighbour did not come herself, or whether she meant well. She judges one paper for one purpose and either nods or does not.
+
+That is just the work a reviewer would do in the [plan](/grand-finale/en/glossary/#plan). They are not a judge, an investigator or the last resort. They look at a paper somebody else has brought, and answer a question you wrote down for them beforehand.
+
+The difference is in what follows the nod. At the post office you get the parcel. In the plan a single condition would be ticked off, and all the others would still have to [hold](/grand-finale/en/glossary/#hold). So in an ordinary week nothing happens and nobody carries papers about. Only one thing needs doing: keeping them valid. A name changes with a wedding, a company gets a new number, and a paper that used to fit suddenly speaks of somebody else. [A plan with an old signature on it](/grand-finale/en/actions/revise-a-plan/) ages in the same way."""
+id = "article-day"
+title = "Somebody else's parcel at the post office"
+
+[[extra.article.sections]]
+body = """
+Answer this in one sentence before you add the condition. "That Eva may act for the company" is a good answer, because no [friend](/grand-finale/en/glossary/#friend) can sign that. "That my brother is not in touch" is a bad one. A paper knows nothing about it, whereas [friends with their own keys](/grand-finale/en/connectors/detection/trusted-friend-attestation/) do. And if your main concern is that people with a stake should not decide alone, an [independent witness](/grand-finale/en/connectors/detection/independent-witness/) is cheaper.
+
+Then ask a second time: who will be shown this paper? A bank or an authority has rules of its own and no interest in your plan. If Eva came to the counter saying "the plan allowed it", she would get nowhere. If the paper gets her through, it would have done so without the plan. So the condition is worth having only for things the plan itself holds, such as [documents for the family or the company](/grand-finale/en/connectors/release/private-document-handover/).
+
+The price is time. Neither a court nor an office hurries, and every day of waiting is paid for by somebody who has done nothing wrong: staff without wages, a supplier without money. The opposite mistake is worse still. The brother comes back and finds that somebody else has been deciding about his company."""
+id = "article-choose"
+title = "What would the paper prove that people cannot?"
+
+[[extra.article.sections]]
+body = """
+Everyone fears a forgery, yet something far more ordinary will be more common. In a folder Eva finds a power of attorney her brother once signed for the tax office. It has a stamp and a certified signature, the name and the date of birth are right. Lea is to review it. She is tired, she is on Eva's side, and she can see that the paper is genuine. She signs.
+
+But the question was not "is this genuine?". It was "is this the paper her brother wanted for this step?". A paper about taxes gives nobody a right to the company accounts. Nobody lied and nobody forged anything, and still the condition would have been met wrongly. The [hold](/grand-finale/en/rules/hold-and-stand-down/) might yet save it, but only if the brother got in touch in time.
+
+You can tell beforehand by one thing: does Lea have it in writing what to look for? Without that she will judge whatever is put in her hand. Give her a short brief, and add a line saying that she may send a paper back without explaining. There is also a lesson for working out [what to give to whom while keeping the last word](/grand-finale/en/academy/recipient-and-control/). Eva, after all, is both the one who brings the paper and the one who receives something."""
+id = "article-trouble"
+title = "A genuine paper for another question"
+
+[[extra.article.sections]]
+body = """
+This connector is only a proposal, and not even the simulation knows documents. But you can rehearse the reviewing at home. Take out some old and harmless paper, such as a lease that has run out. Give it to the person you would name, with a question written next to it. Watch what they ask you in return. Somebody who asks nothing is not a good reviewer.
+
+Then go to the real places. At the bank, find out how to add another person to the business account. Talk to a professional about a power of attorney and about when it stops being valid. In Czechia you can start from [the list of notaries](https://www.nkcr.cz/), elsewhere ask a local notary or solicitor. This helps at once, and no plan is needed for it.
+
+Finally, see what a missing condition does. In the simulation [Tomáš's cautious plan](/grand-finale/en/simulate/cautious-policy/) shows it: one signature out of three is missing and nothing happens. A missing paper would work the same way. Ask yourself who would be standing outside at that moment, waiting, and whether you could help them in some other way. For family firms this is taken apart on the [page about a business in the family](/grand-finale/en/for/family-business/)."""
+id = "article-today"
+title = "A rehearsal with an old paper"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -380,7 +471,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -560,7 +651,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -908,19 +999,9 @@ title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/detection/#a-person-or-a-document"

@@ -1,0 +1,157 @@
+# Conflict zones: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zeptej se své organizace, kdo hlídá pravidelná hlášení konvoje a co udělá po prvním zmeškaném.",
+  "Vyber přátele, kteří s tebou nejezdí a mají spojení i tehdy, když ho tvůj kraj nemá.",
+  "Nakresli si, na čem servery plánu stojí: proud, síť, budova, poskytovatel. Co mají společné, to je slabé místo.",
+  "Domluv s rodinou, od koho dostane zprávu a že zastavený plán sám žádnou zprávou není.",
+  "Projdi s kolegy, co je ve zprávách z terénu o místních lidech, a vyřaď, co je může prozradit.",
+  "Přehraj si v simulaci obnovu spojení a pak si řekni, co uděláte, když se servery neshodnou ani podruhé.",
+]
+en.checklist = [
+  "Ask your organisation who watches the convoy's regular reports and what they do after the first one missed.",
+  "Choose friends who do not travel with you and have a connection even when your region has none.",
+  "Draw what the plan's nodes stand on: power, network, building, provider. Whatever they share is the weak spot.",
+  "Agree with your family who will bring them news, and that a stopped plan is not news in itself.",
+  "Go through what your field reports say about local people, and take out what could give them away.",
+  "Play the recovery in the simulation, then settle what you will do if the nodes do not agree the second time either.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Dva různé výpadky, které vypadají stejně"
+en.title = "Two different outages that look the same"
+cs.body = """
+Když v kraji spadne síť, z dálky to působí jako jedna věc: nikdo nic neví. Ve skutečnosti se mohly přetrhnout dvě různé nitky. Jedna vede od plánu k Amiře. Druhá spojuje servery, na kterých plán běží. Každá znamená něco jiného a plete se to i zkušeným lidem.
+
+Když se přetrhne první, nedá se doložit, že Amira měla kudy odpovědět. Tady platí, že [neznámo se nepočítá jako ticho](rule:unknown-is-not-silence), a plán se zastaví. Jak takový den vypadá, ukazuje [příběh novináře Tomáše](audience:journalists). Když se přetrhne druhá, může být všechno ostatní jasné, ale stroje si o tom nerozumějí. Jeden má novější zápisy, druhý starší a třetí se neozývá vůbec.
+
+Amira jezdí s humanitárním konvojem a její plán potká právě tento druhý případ. Láká tu jednoduché řešení: ať rozhodne ten server, který zrovna běží. Jenže osamocený stroj neví, co mu chybí. Třeba někde leží podpis, který všechno ruší, a on ho jen nevidí. Proto je v plánu pravidlo, že sám nerozhodne žádný.
+"""
+en.body = """
+When the network in a region fails, from far away it seems to be one thing: nobody knows anything. In fact two different threads may have snapped. One leads from the plan to Amira. The other joins the nodes on which the plan runs. Each means something else, and even experienced people mix them up.
+
+If the first one snaps, nobody can show that Amira had any way to answer. Here the rule is that [not knowing does not count as silence](rule:unknown-is-not-silence), and the plan stops. The [story of Tomáš the journalist](audience:journalists) shows what such a day looks like. If the second one snaps, everything else may be clear, but the machines no longer share one picture of it. One has newer entries, another older ones, and the third does not respond at all.
+
+Amira travels with a humanitarian convoy, and this second case is the one her plan meets. A simple fix is tempting: let whichever node is running decide. But a machine on its own does not know what it is missing. There may be a signature somewhere that calls everything off, and it just cannot see it. That is why the plan has a rule that none of them decides alone.
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Tři servery nejsou tři, když visí na jednom drátu"
+en.title = "Three nodes are not three if they hang on one wire"
+cs.body = """
+Amiřin plán má tři servery a potřebuje [shodu na stejném stavu](rule:node-agreement) aspoň od dvou. Číslo samo nic nezaručí. Tři počítače na základně zmizí při jedné evakuaci. Tři servery v jednom městě odřízne jeden přetržený kabel. Když o rozmístění přemýšlíš, ptej se u každé dvojice: co by je mohlo vypnout obě zároveň? A nestav žádný v místě, kde pracuješ, protože právě tam spojení padá nejspíš.
+
+Servery se také mají lišit tím, kdo se o ně stará. Jestli má ke všem klíče jeden správce, rozhoduje ve skutečnosti on. Provoz [vlastních nezávislých serverů](feature:self-hosting) je zatím návrh, dnes jsou všechny tři jen simulované. Úvaha o nich se ale vyplatí už teď, protože je to spíš otázka lidí než techniky.
+
+Pak jsou tu časy. Vzorová výzva vychází jednou za 14 dní a okno na odpověď je 7 dní. Na to, aby někdo poznal, že konvoj nedorazil na místo, je to nesmyslně pomalé. Takový plán se hodí na jiný úkol: komu připadnou tvoje zprávy a podklady, když budeš mimo dosah opravdu dlouho. Pravidelná hlášení z cesty musí běžet vedle něj, u lidí s vysílačkou.
+"""
+en.body = """
+Amira's plan has three nodes and needs [agreement on the same state](rule:node-agreement) from at least two. The number alone guarantees nothing. Three computers at the base are gone after one evacuation. Three servers in one town are cut off by one broken cable. When you think about where to put them, ask of every pair: what could switch both off at once? And place none where you work, because that is exactly where the connection is most likely to fail.
+
+The nodes should also differ in who looks after them. If one administrator holds the keys to all of them, it is really that person who decides. Running [independent nodes of your own](feature:self-hosting) is still a proposal; today all three are only simulated. It pays to think about them now all the same, because it is a question of people more than of technology.
+
+Then there are the times. The sample challenge goes out once every 14 days and the window for an answer is 7 days. For noticing that a convoy has not turned up, that is absurdly slow. Such a plan suits another task: who gets your reports and papers when you are out of touch for a really long time. Regular reports from the road must run beside it, with people who have a radio.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Jeden hlas nestačí, a tak se čeká"
+en.title = "One vote is not enough, so the plan waits"
+cs.body = """
+Amira 7 dní neodpověděla, i když cesty k ní podle hlášení fungovaly. Ana a Ben podepsali, že ji nezastihli. Na řadě jsou servery a zrovna teď se mezi nimi rozpadne síť. Server A vidí všechno. Server B podepíše starší stav, jako kdyby četl včerejší noviny. Server C mlčí. Zbývá jediný použitelný hlas.
+
+[Kolo shody](guide:coordination-round) má svůj termín, 1 den. Když uplyne bez výsledku, nic se nepředá a otevře se druhé, poslední kolo. Mezitím se spojení obnoví. Servery si doplní, co jim chybělo, a do 1 hodiny dva z nich podepíšou totéž. Teprve teď začne ochranná lhůta 24 hodin. Odvolání nepřijde a proběhne simulované předání vymyšleného dokumentu editorovi a právníkovi.
+
+Všimni si, co zdržení Amiře přineslo. Po celou dobu obou kol i lhůty mohla všechno zastavit jedním podpisem. Porucha jí čas na rozhodnutí nevzala, spíš přidala. [Pusť si to v simulaci](simulation:recovery-after-outage) a sleduj, kdy se který server vrátí. [Simulátor](feature:simulator) dá při každém přehrání stejný výsledek, takže se o něm dá v týmu mluvit jako o mapě, ne jako o dojmu.
+"""
+en.body = """
+Amira did not answer for 7 days, although the reports say the ways to her worked. Ana and Ben signed that they could not get hold of her. It is the nodes' turn, and right now the network between them splits. Node A sees everything. Node B signs an older state, as if it were reading yesterday's paper. Node C is silent. A single usable vote is left.
+
+A [round of agreement](guide:coordination-round) has a deadline of 1 day. When it passes with no result, nothing is handed over and the second, last round opens. Meanwhile the connection comes back. The nodes fill in what they were missing, and within 1 hour two of them sign the same thing. Only now does the hold of 24 hours begin. No stand-down comes, and a simulated handover of a made-up document to an editor and a lawyer takes place.
+
+Notice what the delay gave Amira. Throughout both rounds and the hold she could have stopped everything with one signature. The fault took none of her time to decide; if anything it added some. [Run it in the simulation](simulation:recovery-after-outage) and watch when each node returns. The [simulator](feature:simulator) gives the same result at every replay, so a team can discuss it like a map rather than an impression.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Kde plán v terénu selže"
+en.title = "Where the plan fails in the field"
+cs.body = """
+Síť se nemusí obnovit včas. Když se servery neshodnou ani ve druhém kole, plán se zastaví a sám už nepokračuje. V oblasti, kde spojení chybí dlouho, je to pravděpodobný konec, ne výjimka. Materiál pak nedostane nikdo, ani když by měl. Podobný případ, kdy dva servery zůstanou vypnuté úplně, rozebírá scénář o [shodě, které nejde dosáhnout](use_case:no-node-agreement). S oběma konci počítej předem a urči člověka, který v tu chvíli převezme rozhodování.
+
+Druhá slabina je v měření cest. Hlídání může ohlásit, že SMS brána běží, přestože v celém údolí někdo vypnul mobilní síť. Plán takové ticho započítá, protože o údolí neví. Co se dá o cestě zjistit a co ne, popisuje [hlídání poskytovatelů](connector:provider-health-observer). Zbytek musí vědět přátelé. Kdo ví o vypnuté síti, nemusí s podpisem spěchat. Když se dva podpisy nesejdou, plán se zastaví.
+
+Nejčastější potíž ale není porucha, je to nedorozumění. Shoda serverů zní důležitě, a tak ji lidé čtou jako zprávu o Amiře. Je to jen zpráva o tom, že dva stroje mají stejné zápisy. Co se s ní děje, z nich nevyčteš.
+"""
+en.body = """
+The network may not come back in time. If the nodes do not agree in the second round either, the plan stops and does not go on by itself. In a region without a connection for long, that is a likely ending, not an exception. Then nobody gets the material, even when they should. A related case, in which two nodes stay switched off altogether, is covered by the scenario about an [agreement that cannot be had](use_case:no-node-agreement). Reckon with such endings beforehand and name a person who takes over the decision at that point.
+
+The second weakness lies in how the ways are measured. Monitoring can report that an SMS gateway is running even though somebody has switched off the mobile network in a whole valley. The plan counts such a silence, because it knows nothing of the valley. What can be learned about a way, and what cannot, is described under [watching the providers](connector:provider-health-observer). The friends have to know the rest. Someone who knows the network is off need not hurry to sign. If two signatures do not come together, the plan stops.
+
+The most common trouble, though, is no fault at all but a misunderstanding. Agreement between nodes sounds important, so people read it as news of Amira. It only says that two machines hold the same entries. What is happening to her cannot be read from them.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Základna, kolegové a rodina"
+en.title = "The base, colleagues and family"
+cs.body = """
+Nejčastější chyba při výběru přátel je vzít ty nejbližší, tedy lidi ze stejného auta. Když konvoj ztratí signál, ztratí ho i oni a podepsat nemohou nic. Amira potřebuje někoho na základně, někoho v ústředí a někoho úplně mimo organizaci. Každý uvidí jiný kousek. Co od nich plán čeká a co ne, si s nimi projdi podle [lekce o lidech, kterým věříš](lesson:trusted-people).
+
+Se základnou vyjasni pořadí. Když konvoj zmešká hlášení, platí bezpečnostní postup organizace, a to hned. Na plán se nečeká a nikdo se na něj nevymlouvá. Řekni to i opačně: když je plán v klidu, neznamená to, že je v klidu Amira. Mezi dvěma výzvami se plán na nic neptá.
+
+S rodinou mluv o tom, co nebude vědět. Síť v oblasti padá běžně a zastavený plán je v takovém týdnu normální stav. Domluvte se, který člověk z organizace jim zavolá a jak často, i když nebude co oznámit. Plán jim nic nepošle, ani když se zastaví. Pravidelné „nic nového nevíme“ unese rodina lépe než ticho. A pověz jim ještě jedno: i [pozdní odpověď](use_case:late-reply) plán zastaví, dokud se nic nepředalo.
+"""
+en.body = """
+The usual mistake in choosing friends is to take the closest ones, meaning the people in the same vehicle. When the convoy loses its signal, so do they, and they cannot sign anything. Amira needs someone at the base, someone at headquarters and someone outside the organisation altogether. Each will see a different piece. Go through what the plan expects of them, and what it does not, with the [lesson on the people you trust](lesson:trusted-people).
+
+Settle the order of things with the base. When a convoy misses a report, the organisation's own security procedure applies, and at once. Nobody waits for the plan and nobody uses it as an excuse. Say it the other way round too: a quiet plan does not mean that all is quiet with Amira. Between two challenges the plan asks nothing.
+
+Talk with your family about what they will not know. Networks in the region fail all the time, and in such a week a stopped plan is a normal state. Agree which person from the organisation will call them and how often, even with nothing to report. The plan will send them nothing, not even when it stops. A regular "we have no news" is easier on a family than silence. And tell them one more thing: a [late reply](use_case:late-reply) stops the plan too, as long as nothing has been handed over.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Na koho se obrátit, když nejde o servery"
+en.title = "Whom to turn to when it is not about servers"
+cs.body = """
+Dnes je všechno jen simulace: smyšlená Amira, smyšlený konvoj a servery, mezi kterými neběží žádný skutečný provoz. Na výjezd s tím nejezdi. Plán neví, kde jsi, nikoho nepošle na pomoc a nepozná, že je cesta nebezpečná. Za bezpečnost výjezdu odpovídá tvoje organizace a tam patří první otázka.
+
+Jestli taková pravidla teprve vznikají, pomůže síť neziskových organizací [GISF](out:gisf), která zveřejňuje příručky k bezpečnosti humanitární práce. Občané Česka mohou cestu nahlásit v systému ministerstva zahraničí [DROZD](out:drozd), ať ví, koho má v zemi při mimořádné události kontaktovat. Dohodni se nejdřív s organizací, co se má do registrace napsat. Když se v konfliktu ztratí spojení mezi příbuznými, hledá je a znovu spojuje [služba Červeného kříže pro rodiny](out:icrc-families). Dej ten odkaz rodině, ne jen sobě.
+
+Plánu zůstává úzký úkol: aby o předání tvých zpráv nerozhodl jeden odříznutý počítač. Jak na tom dnes jsme a co je teprve návrh, říká stránka o [spolupráci serverů](architecture:distributed-coordination). Další případy neshody a obnovy sbírá téma [servery se musí shodnout](topic:server-agreement).
+"""
+en.body = """
+Today all of this is only a simulation: a made-up Amira, a made-up convoy and nodes with no real traffic between them. Do not take it on a mission. The plan does not know where you are, sends nobody to help and cannot tell that a road is dangerous. Your organisation is responsible for the safety of the trip, and that is where the first question belongs.
+
+If such rules are only taking shape, the [GISF](out:gisf) network of aid organisations helps; it publishes guides to security in humanitarian work. Czech citizens can register a trip with the foreign ministry's [DROZD](out:drozd) system, so that it knows whom to contact in a country in an emergency. Agree with your organisation first what should go into the registration. When relatives lose touch with each other in a conflict, the [Red Cross service for families](out:icrc-families) searches for them and puts them back in contact. Give that link to your family, not only to yourself.
+
+A narrow task is left for the plan: that no single computer cut off from the rest decides to hand over your reports. Where this stands today, and what is only a proposal, is set out on the page about [how the nodes work together](architecture:distributed-coordination). More cases of disagreement and recovery are gathered under the topic [servers must agree](topic:server-agreement).
+"""
+
+[[question]]
+cs.q = "Proč nestačí jeden dobře chráněný server?"
+en.q = "Why is one well-protected server not enough?"
+cs.a = "Protože ani dobře chráněný server nepozná, že je odříznutý a že mu něco uniklo. Dva, kteří se shodnou, si navzájem potvrdí, že pracují se stejnými zápisy. Cenou je, že při dlouhém výpadku se plán raději zastaví, než aby něco předal."
+en.a = "Because even a well-protected server cannot tell that it is cut off and has missed something. Two that agree confirm to each other that they work with the same entries. The price is that in a long outage the plan would rather stop than hand something over."
+
+[[question]]
+cs.q = "Co když se ozvu až po předání?"
+en.q = "What if I get in touch only after the handover?"
+cs.a = "Plán zprávu zapíše jako pozdní a předání už nevezme zpět. Proto do něj nedávej nic, co by po tvém návratu způsobilo škodu. S editorem a právníkem se předem dohodni, že se ti před dalším krokem ještě zkusí sami ozvat."
+en.a = "The plan writes the message down as late and does not take the handover back. So put nothing in it that would do harm once you return. Agree with the editor and the lawyer beforehand that they will try to contact you themselves before they take the next step."
+
+[[question]]
+cs.q = "Může plán upozornit základnu, že konvoj nedojel?"
+en.q = "Can the plan alert the base that a convoy is missing?"
+cs.a = "Ne. O konvoji nic neví, nesleduje polohu a jeho okna jsou mnohem delší než rozestup mezi hlášeními z cesty. Dnes navíc nic skutečného neodešle. Na tohle je dispečer, vysílačka a postup, který má základna nacvičený."
+en.a = "No. It knows nothing about the convoy, follows no position, and its windows are far longer than the gaps between reports from the road. Today it also sends nothing real. This is a job for a dispatcher, a radio and a procedure the base has practised."
+
+[[question]]
+cs.q = "Co bude s plánem, když se zastaví a já budu bez spojení?"
+en.q = "What becomes of a stopped plan while I have no connection?"
+cs.a = "Zůstane stát. Rozběhne ho jen nová verze s tvým podpisem, takže na dálku ho za tebe nikdo neobnoví. Je to záměr: nikdo si nemůže tvoje rozhodnutí vyložit po svém. Naléhavé věci proto svěř lidem, kteří jednají i bez něj."
+en.a = "It stays where it is. Only a new version with your signature starts it again, so nobody can revive it for you from afar. That is intended: no one can read your decision in their own way. So leave urgent matters to people who act without it."

@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-timely-con
 id = "deliberate-confirmation"
 kind = "rule"
 lang = "en"
-og_alt = "A deliberate confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: A confirmation counts only when it answers a fresh challenge of this plan, cycle and…"
-og_image = "social/en/rule-deliberate-confirmation.png"
+og_alt = "A deliberate confirmation closes the cycle – A Grand Finale card picturing the made-up people the page is for: A confirmation counts only when it answers a fresh challenge of this plan, cycle and…"
+og_image = "social/en/rule-deliberate-confirmation.jpg"
 path = "en/rules/deliberate-confirmation/"
 proposed = false
 readers = ["motorcycle-riders", "living-alone", "family-business", "researchers", "human-rights-defenders"]
@@ -510,6 +510,30 @@ title = "Why doesn't my commit today count?"
 [[extra.questions]]
 path = "en/faq/#late"
 title = "What if I answer late?"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.read_in]]
+path = "en/connectors/detection/blockchain-signed-message/"
+title = "Checking in with a message signed by your wallet key"
+
+[[extra.read_in]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

@@ -1,43 +1,50 @@
 {#- An audience: how it helps, the story, the deciding moment, three consequences, its plan
     templates, the way into the simulation and the exact rules; and the same story on one A4 sheet
     (?view=a4). -#}
-{% extends "base.html" %}
-{% block content %}
-{% include "gf/parts/crumbs.html" %}
+{% extends "gf/skeleton.html" %}
+{% block hero %}
 <header class="grid items-center gap-6 lg:grid-cols-2">
   <img src="{{ base }}{{ ex.portrait }}" alt="" width="768" height="480" class="aspect-[4/3] w-full rounded-base border border-default object-cover" fetchpriority="high">
   <div>
     <p class="gf-kicker mb-3">{% if lang == "cs" %}Modelový příběh · fiktivní postava{% else %}Illustrative story · fictional character{% endif %}</p>
-    <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
+    <h1 class="gf-title">{{ ctx.title }}</h1>
     <p class="mt-4 text-lg text-body" data-perex>{{ ex.story.perex }}</p>
     <a href="{{ base }}{{ ex.cta.path }}" class="mt-6 inline-flex min-h-11 flex-wrap items-center gap-x-2 gap-y-1 rounded-base bg-brand px-5 py-2 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium">{{ ex.cta.label }}<span class="whitespace-nowrap rounded-base bg-neutral-primary px-1.5 py-0.5 text-xs text-heading">{{ trans(key="simulation_badge", lang=lang) }}</span></a>
     <p class="mt-3"><a href="{{ base }}{{ ex.opens.path }}" class="inline-flex min-h-11 items-center gap-2 text-base text-fg-brand hover:underline" data-opens-view="{{ ex.opens.view }}">{{ trans(key="opens_in_view", lang=lang) }}: {{ ex.opens.label }} <span aria-hidden="true">→</span></a></p>
   </div>
 </header>
 {%- if ex.at_risk %}
-<div class="mt-6 flex items-start gap-3 rounded-base border border-warning-subtle bg-warning-soft p-4 text-base text-fg-warning" role="note" data-at-risk>
+<div class="gf-card mt-6 flex items-start gap-3 border-warning-subtle bg-warning-soft text-base text-fg-warning" role="note" data-at-risk>
   <svg class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
   <p><strong class="font-semibold">{{ trans(key="at_risk_title", lang=lang) }}</strong> {{ trans(key="at_risk_text", lang=lang) }}</p>
 </div>
 {%- endif %}
+{% endblock hero %}
 
+{% block body %}
 <div x-data="gfViews({{ ex.views | json_encode() }})" class="mt-8">
 {% include "gf/parts/views.html" %}
 <div id="view-story" data-view="story" x-show="view === 'story'" :role="'tabpanel'" aria-label="{{ trans(key='view_story', lang=lang) }}">
-<section class="mt-8" aria-labelledby="helps">
-  <h2 id="helps" class="text-2xl font-bold text-heading">{{ trans(key="how_helps", lang=lang) }}</h2>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.helps }}</p>
+<section class="gf-section" aria-labelledby="helps">
+  <h2 id="helps" class="gf-h2">{{ trans(key="how_helps", lang=lang) }}</h2>
+  <p class="mt-3 text-lg text-body">{{ ex.helps }}</p>
 </section>
 
-<section class="mt-10" aria-labelledby="story">
-  <h2 id="story" class="text-2xl font-bold text-heading">{{ trans(key="story", lang=lang) }}</h2>
-  <p class="mt-3 max-w-3xl text-body" data-paragraph>{{ ex.story.paragraph }}</p>
-  <p class="mt-4"><a href="#view-a4" @click.prevent="look('a4')" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-a4>{{ trans(key="story_open_a4", lang=lang) }} →</a></p>
-  <img src="{{ base }}{{ ex.image }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="mt-5 w-full max-w-2xl rounded-base border border-default dark:hidden">
-  <img src="{{ base }}{{ ex.image | replace(from=".svg", to="-dark.svg") }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="mt-5 hidden w-full max-w-2xl rounded-base border border-default dark:block" data-dark-twin>
-  <ol class="mt-4 grid gap-3 md:grid-cols-2">
+<section class="gf-section" aria-labelledby="story">
+  <div class="grid items-center gap-6 lg:grid-cols-2">
+    <div>
+      <h2 id="story" class="gf-h2">{{ trans(key="story", lang=lang) }}</h2>
+      <p class="mt-3 text-lg leading-relaxed text-body" data-paragraph>{{ ex.story.paragraph }}</p>
+      <p class="mt-4"><a href="#view-a4" @click.prevent="look('a4')" class="inline-flex min-h-11 items-center rounded-base border border-default px-5 text-base font-medium text-heading hover:bg-neutral-secondary-soft" data-open-a4>{{ trans(key="story_open_a4", lang=lang) }} →</a></p>
+    </div>
+    <div>
+      <img src="{{ base }}{{ ex.image }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="w-full rounded-base border border-default dark:hidden">
+      <img src="{{ base }}{{ ex.image | replace(from=".svg", to="-dark.svg") }}" alt="{{ ex.image_alt }}" width="640" height="400" loading="lazy" class="hidden w-full rounded-base border border-default dark:block" data-dark-twin>
+    </div>
+  </div>
+  <ol class="mt-6 grid gap-3 md:grid-cols-2 md:gap-x-6">
     {%- for s in ex.steps %}
-    <li class="flex gap-3 rounded-base border border-default bg-neutral-primary p-4"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><span class="text-body">{{ s }}</span></li>
+    <li class="gf-card flex gap-3"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><span class="text-body">{{ s }}</span></li>
     {%- endfor %}
   </ol>
 </section>
@@ -46,8 +53,8 @@
 {% include "gf/parts/session.html" %}
 {%- endif %}
 
-<section class="mt-10 rounded-base border-s-4 border-brand bg-neutral-primary p-5" id="decision" aria-labelledby="decision-h">
-  <h2 id="decision-h" class="text-xl font-bold text-heading">{{ trans(key="decision", lang=lang) }}</h2>
+<section class="gf-panel border-s-4 border-s-brand gf-section" id="decision" aria-labelledby="decision-h">
+  <h2 id="decision-h" class="gf-h2-box">{{ trans(key="decision", lang=lang) }}</h2>
   <p class="mt-2 text-body">{{ ex.decision }}</p>
   <div class="mt-4 flex flex-wrap gap-3">
     <a href="{{ base }}{{ ex.cta.path }}" class="inline-flex min-h-11 items-center rounded-base border border-brand px-4 text-base sm:text-sm font-medium text-fg-brand hover:bg-brand-softer dark:hover:bg-brand-soft">{{ trans(key="open_simulation", lang=lang) }}</a>
@@ -55,11 +62,11 @@
   </div>
 </section>
 
-<section class="mt-10" aria-labelledby="cons">
-  <h2 id="cons" class="text-2xl font-bold text-heading">{{ trans(key="consequences", lang=lang) }}</h2>
+<section class="gf-section" aria-labelledby="cons">
+  <h2 id="cons" class="gf-h2">{{ trans(key="consequences", lang=lang) }}</h2>
   <div class="mt-4 grid gap-4 md:grid-cols-3">
     {%- for c in ex.consequences %}
-    <div class="rounded-base border border-default bg-neutral-primary p-5" data-consequence="{{ c.key }}">
+    <div class="gf-panel" data-consequence="{{ c.key }}">
       <h3 class="flex items-center gap-2 font-semibold text-heading"><span aria-hidden="true">{% if c.key == "confirm" %}✓{% elif c.key == "unknown" %}?{% else %}◆{% endif %}</span>{{ c.label }}</h3>
       <p class="mt-2 text-base sm:text-sm text-body">{{ c.text }}</p>
     </div>
@@ -67,9 +74,9 @@
   </div>
 </section>
 
-<section class="mt-10" aria-labelledby="not-yet">
-  <h2 id="not-yet" class="text-2xl font-bold text-heading">{{ trans(key="not_yet", lang=lang) }}</h2>
-  <p class="mt-3 max-w-3xl border-s-4 border-default ps-4 text-lg font-medium text-heading" data-own-limit>{{ ex.limit }}</p>
+<section class="gf-section" aria-labelledby="not-yet">
+  <h2 id="not-yet" class="gf-h2">{{ trans(key="not_yet", lang=lang) }}</h2>
+  <p class="mt-3 border-s-4 border-default ps-4 text-lg font-medium text-heading" data-own-limit>{{ ex.limit }}</p>
   <dl class="mt-4 divide-y divide-default rounded-base border border-default bg-neutral-primary">
     {%- for l in ex.limits %}
     <div class="p-4" data-limit><dt><a href="{{ base }}{{ l.path }}" class="inline-flex min-h-11 items-center font-semibold text-fg-brand hover:underline">{{ l.title }}</a></dt><dd class="text-base sm:text-sm text-body">{{ l.text }}</dd></div>
@@ -81,18 +88,18 @@
     status the plan can claim, every plan node in order with its plain text, and the way into the
     simulation that replays the plan. #}
 {%- for t in ex.templates %}
-<section class="mt-10 rounded-base border border-default bg-neutral-primary-soft p-5 sm:p-6" id="template-{{ t.id }}" aria-labelledby="template-{{ t.id }}-h" data-template="{{ t.id }}">
+<section class="gf-section" id="template-{{ t.id }}" aria-labelledby="template-{{ t.id }}-h" data-template="{{ t.id }}">
   <div class="flex flex-wrap items-center gap-2">
     <p class="gf-kicker">{{ trans(key="template", lang=lang) }}</p>
     <span class="inline-flex items-center rounded-base border border-default bg-neutral-primary px-2 py-0.5 text-xs font-medium text-heading" data-status="{{ t.status }}">{{ t.status_label }}</span>
   </div>
-  <h2 id="template-{{ t.id }}-h" class="mt-2 text-2xl font-bold text-heading">{{ t.title }}</h2>
-  <p class="mt-3 max-w-3xl text-lg text-body" data-template-persona>{{ t.persona }}</p>
-  <p class="mt-3 max-w-3xl text-base text-body" data-template-status>{{ trans(key="template_status_note", lang=lang) }}</p>
+  <h2 id="template-{{ t.id }}-h" class="gf-h2 mt-2">{{ t.title }}</h2>
+  <p class="mt-3 text-lg text-body" data-template-persona>{{ t.persona }}</p>
+  <p class="mt-3 text-base text-body" data-template-status>{{ trans(key="template_status_note", lang=lang) }}</p>
   <h3 class="mt-6 text-lg font-semibold text-heading">{{ trans(key="template_steps", lang=lang) }}</h3>
   <ol class="mt-3 grid gap-3 md:grid-cols-2" data-template-steps>
     {%- for s in t.steps %}
-    <li class="flex min-w-0 gap-3 rounded-base border border-default bg-neutral-primary p-4" data-node="{{ s.node }}" data-kind="{{ s.kind }}"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><span class="min-w-0"><span class="block text-sm font-medium text-heading">{{ s.kind_name }}</span><span class="block break-words text-body">{{ s.text }}</span></span></li>
+    <li class="gf-card flex min-w-0 gap-3" data-node="{{ s.node }}" data-kind="{{ s.kind }}"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><span class="min-w-0"><span class="block text-sm font-medium text-heading">{{ s.kind_name }}</span><span class="block break-words text-body">{{ s.text }}</span></span></li>
     {%- endfor %}
   </ol>
   <div class="mt-5 flex flex-wrap gap-3">
@@ -105,7 +112,9 @@
 </div>
 {% include "gf/parts/view_a4.html" %}
 </div>
+{% endblock body %}
 
+{% block links %}
 {% set ltitle = trans(key="full_use_case", lang=lang) %}{% set litems = [ex.use_case] %}{% set lid = "use-case" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="also_see", lang=lang) %}{% set litems = ex.also %}{% set lid = "also" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="similar_audiences", lang=lang) %}{% set litems = ex.related_audiences %}{% set lid = "related-audiences" %}{% include "gf/parts/links.html" %}
@@ -113,4 +122,4 @@
 {% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = ex.features %}{% set lid = "features" %}{% include "gf/parts/links.html" %}
 {% if ex.connectors_detection is defined %}{% set ltitle = trans(key="c_connectors_detection", lang=lang) %}{% set litems = ex.connectors_detection %}{% set lid = "connectors-detection" %}{% include "gf/parts/links.html" %}{% endif %}
 {% if ex.connectors_release is defined %}{% set ltitle = trans(key="c_connectors_release", lang=lang) %}{% set litems = ex.connectors_release %}{% set lid = "connectors-release" %}{% include "gf/parts/links.html" %}{% endif %}
-{% endblock content %}
+{% endblock links %}

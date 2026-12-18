@@ -22,7 +22,7 @@ slug_en = "private-document-handover"
 name = "Předání soukromých dokumentů"
 title = "Předání závěti, smluv a pokynů jmenovaným lidem"
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
-what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Ke každému určíš příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou, každému jen to, co je pro něj."
+what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Určíš i příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou. Jeden plán dnes předá všem příjemcům totéž; kdo má dostat něco jiného, potřebuje vlastní plán."
 who = "Lidé, které v plánu jmenuješ u konkrétních dokumentů: partner, dospělé dítě, právník, redaktor. Dostanou soubory nebo přístup k nim podle toho, jak předání nastavíš, a nic, co patří někomu jinému."
 valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda nezávislých serverů a ochranná lhůta bez odvolání. Neshoda serverů znamená, že se nic nestane."
 threats = "Dokument předaný v nepravou chvíli nebo nepravému člověku nejde vrátit, proto mají dokumenty přísnější podmínky než prosté oznámení. Kopie závěti není závěť: právní platnost má originál podle práva tvé země. Zastaralá verze dokumentu může napáchat škodu, proto ji udržuj aktuální. Cizí osobní údaje v dokumentech (rodné číslo dítěte, údaje klientů) chraň stejně jako svoje."
@@ -52,7 +52,7 @@ payload = [
 ]
 visibility_note = "Dokumenty vidí jen jmenovaní příjemci, každý jen své. Nic se nezveřejňuje."
 story_title = "Kde je závěť"
-story = "Tomáš sepsal závěť u notáře, ale jeho žena Jana neví, u kterého, ani kde leží pojistky na dům. Nahrál do plánu kopie a krátký pokyn, komu zavolat jako prvnímu. Jana dostane všechno, jeho bratr jen část o firmě. Když Tomáš po operaci dva týdny neodpovídá, plán požádá jeho přítele Ondru, ať ho zkusí zastihnout, a Ondra podepíše, že s ním v nemocnici mluvil. Nic se nepředá a Tomáš po návratu domů jen pokračuje v odpovědích na výzvy."
+story = "Tomáš sepsal závěť u notáře, ale jeho žena Jana neví, u kterého, ani kde leží pojistky na dům. Nahrál do plánu kopie a krátký pokyn, komu zavolat jako prvnímu, všechno v jednom balíku pro Janu. Část o firmě pro bratra má ve vlastním, druhém plánu. Když Tomáš po operaci dva týdny neodpovídá, plán požádá jeho přítele Ondru, ať ho zkusí zastihnout, a Ondra podepíše, že s ním v nemocnici mluvil. Nic se nepředá a Tomáš po návratu domů jen pokračuje v odpovědích na výzvy."
 
 [[connector.cs.faq]]
 q = "Nahrazuje předání kopie závěti skutečnou závěť?"
@@ -66,7 +66,7 @@ a = "Ano. Každý jmenovaný příjemce dostane svou kopii. Ostatní dokumenty, 
 name = "Private document handover"
 title = "Handing your will, contracts and instructions to named people"
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
-what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. For each one you name its recipients. The plan hands them over only after every condition and the hold, each person getting only what is meant for them."
+what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. You name the recipients too. The plan hands them over only after every condition and the hold. One plan gives all its recipients the same thing today; whoever should get something else needs a plan of their own."
 who = "The people you name for specific documents: a partner, an adult child, a lawyer, an editor. They receive the files, or access to them, as you set it up, and nothing that belongs to someone else."
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, agreement of independent nodes and a hold with no stand-down. If the nodes disagree, nothing happens."
 threats = "A document handed over at the wrong moment or to the wrong person cannot be taken back, so documents carry stricter conditions than a plain notice. A copy of a will is not a will: the original is what has legal force under your country's law. An outdated version can do harm, so keep it current. Other people's personal data in the documents (a child's ID number, clients' details) deserves the same care as yours."
@@ -96,7 +96,7 @@ payload = [
 ]
 visibility_note = "Only the named recipients see the documents, each only their own. Nothing is published."
 story_title = "Where the will is"
-story = "Tomáš made his will with a notary, but his wife Jana does not know which one, nor where the house insurance is. He uploaded copies to the plan with a short note on whom to call first. Jana gets everything; his brother only the part about the business. When Tomáš does not answer for two weeks after an operation, the plan asks his friend Ondra to try to reach him, and Ondra signs that he spoke to him in hospital. Nothing is handed over, and back home Tomáš simply carries on answering the challenges."
+story = "Tomáš made his will with a notary, but his wife Jana does not know which one, nor where the house insurance is. He uploaded copies to the plan with a short note on whom to call first, all in one bundle for Jana. The part about the business, for his brother, sits in a second plan of its own. When Tomáš does not answer for two weeks after an operation, the plan asks his friend Ondra to try to reach him, and Ondra signs that he spoke to him in hospital. Nothing is handed over, and back home Tomáš simply carries on answering the challenges."
 
 [[connector.en.faq]]
 q = "Does handing over a copy of my will replace the will itself?"
@@ -232,8 +232,8 @@ slug_en = "photo-and-video-delivery"
 [connector.cs]
 name = "Předání fotek a videí"
 title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
-what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Ke každému výběru určíš příjemce. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
+what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Určíš i příjemce; jeden plán dnes předá všem totéž, takže jiný výběr pro někoho dalšího znamená další plán. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta."
 who = "Rodina a přátelé, které jmenuješ u konkrétních alb. Dostanou kopii vybraných fotek a videí nebo časově omezený přístup k nim; nic dalšího z tvého úložiště neuvidí."
 valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 threats = "Na fotkách a videích jsou i jiní lidé, často děti; předání jim může zasáhnout do soukromí, proto vybírej s rozmyslem. Fotky nesou skrytá data, třeba polohu, kde vznikly; zvaž jejich odstranění. Velké soubory se lákavě posílají přes veřejné odkazy, které může otevřít kdokoli; tady se předávají jen jmenovaným lidem. Předanou kopii nejde vzít zpět."
@@ -243,7 +243,7 @@ permissions = [
   "Žádné album není nikde veřejně.",
 ]
 configure = [
-  "Vyber alba a videa a ke každému výběru urči příjemce.",
+  "Vyber alba a videa a urči příjemce; kdo má dostat něco jiného, potřebuje vlastní plán.",
   "Zvaž, jestli z fotek odstranit polohu a jiná skrytá data.",
   "U velkých sbírek zvol předání přístupem k úložišti s omezenou platností.",
   "Jednou za čas výběr aktualizuj; plán předá poslední verzi, kterou jsi schválil.",
@@ -263,7 +263,7 @@ payload = [
 ]
 visibility_note = "Fotky a videa vidí jen jmenovaní příjemci, každý jen svůj výběr. Nic se nezveřejňuje."
 story_title = "Alba pro Marka"
-story = "Ondra fotí rodinu dvacet let a všechno má na jednom disku, ke kterému nikdo jiný nemá přístup. Pro syna Marka vybral alba z jeho dětství, pro sestru Evu fotky jejich rodičů. Polohu ze snímků odstranil, protože některé vznikly u nich doma. Plán zatím nic nepředal; Ondra jen každé Vánoce přidá do výběru nový rok."
+story = "Ondra fotí rodinu dvacet let a všechno má na jednom disku, ke kterému nikdo jiný nemá přístup. Pro syna Marka vybral alba z jeho dětství a do druhého plánu fotky rodičů pro sestru Evu. Polohu ze snímků odstranil, protože některé vznikly u nich doma. Plán zatím nic nepředal; Ondra jen každé Vánoce přidá do výběru nový rok."
 
 [[connector.cs.faq]]
 q = "Dostanou příjemci celé moje úložiště?"
@@ -276,8 +276,8 @@ a = "Pak je lepší předat časově omezený přístup k úložišti než kopii
 [connector.en]
 name = "Photo and video delivery"
 title = "Family photos and videos for your people, when you no longer can"
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
-what = "You choose the albums and videos that should stay with the people you love: the children growing up, a wedding, trips. For each selection you name its recipients. The plan hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
+what = "You choose the albums and videos that should stay with the people you love: the children growing up, a wedding, trips. You name the recipients too; one plan gives all of them the same thing today, so another selection for somebody else means another plan. The plan hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed."
 who = "Family and friends you name for specific albums. They receive a copy of the chosen photos and videos, or time-limited access to them; they see nothing else in your storage."
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
 threats = "Other people appear in photos and videos, often children; handing them over can touch their privacy, so choose with care. Photos carry hidden data, such as where they were taken; consider stripping it. Large files tempt people to use public links that anyone can open; here they go to named people only. A delivered copy cannot be taken back."
@@ -287,7 +287,7 @@ permissions = [
   "No album is public anywhere.",
 ]
 configure = [
-  "Choose the albums and videos and name the recipients of each selection.",
+  "Choose the albums and videos and name the recipients; whoever should get something else needs a plan of their own.",
   "Consider stripping location and other hidden data from the photos.",
   "For large collections, choose delivery through storage access with a limited lifetime.",
   "Update the selection now and then; the plan hands over the latest version you approved.",
@@ -307,7 +307,7 @@ payload = [
 ]
 visibility_note = "Only the named recipients see the photos and videos, each only their own selection. Nothing is published."
 story_title = "Albums for Marek"
-story = "Ondra has photographed his family for twenty years and keeps everything on one drive nobody else can reach. For his son Marek he chose the albums of his childhood; for his sister Eva, photos of their parents. He stripped the location from the pictures, because some were taken at home. The plan has handed over nothing yet; every Christmas Ondra just adds another year to the selection."
+story = "Ondra has photographed his family for twenty years and keeps everything on one drive nobody else can reach. For his son Marek he chose the albums of his childhood, and into a second plan he put photos of their parents for his sister Eva. He stripped the location from the pictures, because some were taken at home. The plan has handed over nothing yet; every Christmas Ondra just adds another year to the selection."
 
 [[connector.en.faq]]
 q = "Will recipients get my whole storage?"
@@ -338,7 +338,7 @@ slug_en = "personal-recording"
 name = "Osobní nahrávka"
 title = "Zvukový nebo video vzkaz pro blízké na později"
 description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
-what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
+what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce si ho pustí, až bude chtít; že na něj jednou může čekat, mu řekni předem sám."
 who = "Lidé, pro které vzkaz nahraješ: děti, partner, rodiče, přátelé. Každý dostane jen svou nahrávku. Dobré je, když o ní nejdřív dostanou oznámení, ne rovnou přehrávání."
 valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 threats = "Nahrávka tvého hlasu a tváře je cenná i pro podvodníky: kdyby unikla, dá se zneužít k napodobení tvého hlasu. Proto čeká šifrovaná a předává se jen jmenovanému příjemci. Vzkaz, který dorazí nečekaně, může zasáhnout; proto nejdřív oznámení. Po předání ho nejde vzít zpět."
@@ -348,7 +348,7 @@ permissions = [
   "Žádná nahrávka není nikde veřejně.",
 ]
 configure = [
-  "Nahraj vzkaz pro každého příjemce zvlášť, v klidu a třeba víckrát.",
+  "Nahraj vzkaz v klidu a třeba víckrát; vzkaz pro někoho dalšího patří do vlastního plánu.",
   "Zvol, jak se příjemce o vzkazu dozví a kde si ho vyzvedne.",
   "Nastav podmínky a ochrannou lhůtu; klidně přísnější než pro praktické zprávy.",
   "Starší nahrávky časem nahraď; plán předá poslední schválenou verzi.",
@@ -356,7 +356,7 @@ configure = [
 failure = "Když se předání nepovede, hostitel to zapíše a nahrávka dál čeká; nikomu jinému se nepředá. Po výpadku sítě a obnově proběhne účinek nejvýš jednou."
 timing = "Po předání má příjemce nahrávku natrvalo a pustí si ji, kdy chce. Hostitel účinek zapíše a znovu ho nespustí. Odvolání po předání se zapíše jako pozdní."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisk nahrávky a čas předání. Nahrávka sama v deníku není."
-interacts = "Patří k osobním dopisům a předání fotek. Oznámení, že vzkaz čeká, nese SMS, e-mail nebo messenger."
+interacts = "Patří k osobním dopisům a předání fotek. Samostatné oznámení předem by potřebovalo druhý plán: jeden cyklus dnes provede jediný účinek."
 demo = "Simulace předání archivu ukáže celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a jedno simulované předání. Místo nahrávky se simuluje syntetický dokument."
 not_built = "Skutečné předání nahrávek neexistuje; simulace předává syntetický dokument do místní schránky odchozích účinků. Nahrávání, šifrované uložení ani přehrávač pro příjemce postavené nejsou."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "nahrávka a její příjemce"]
@@ -368,7 +368,7 @@ payload = [
 ]
 visibility_note = "Nahrávku slyší a vidí jen její příjemce. Nic se nezveřejňuje."
 story_title = "Ukolébavka"
-story = "Jana zpívá své malé dceři Lee každý večer stejnou ukolébavku. Nahrála ji na telefon spolu s pár větami, které by jí chtěla říct, až bude starší. Nahrávku dostane Janin muž, ne Lea přímo, a s oznámením předem, aby sám rozhodl, kdy ji dceři pustí. Plán nic nepředal a Jana nahrávku každé jaro nahraje znovu, protože Lea roste."
+story = "Jana zpívá své malé dceři Lee každý večer stejnou ukolébavku. Nahrála ji na telefon spolu s pár větami, které by jí chtěla říct, až bude starší. Nahrávku by dostal Janin muž, ne Lea přímo. Jana mu o ní řekla, aby sám rozhodl, kdy ji dceři pustí. Plán nic nepředal a Jana nahrávku každé jaro nahraje znovu, protože Lea roste."
 
 [[connector.cs.faq]]
 q = "Může nahrávku slyšet někdo jiný než příjemce?"
@@ -376,13 +376,13 @@ a = "Nemá. Čeká šifrovaná a předá se jen jmenovanému příjemci. V této
 
 [[connector.cs.faq]]
 q = "Musí si ji příjemce pustit hned?"
-a = "Ne. Nejdřív dostane oznámení, že vzkaz čeká, a pustí si ho, až bude připravený."
+a = "Ne. Pustí si ho, až bude připravený. Samostatné oznámení předem plán nepošle, proto mu o vzkazu řekni sám."
 
 [connector.en]
 name = "Personal recording"
 title = "A voice or video message for your people, for later"
 description = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
-what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient first gets a notice that a message is waiting, and plays it when they choose."
+what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient plays it when they choose; tell them yourself beforehand that one may be waiting some day."
 who = "The people you record for: children, a partner, parents, friends. Each gets only their own recording. It is better when they first get a notice about it, rather than playback straight away."
 valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
 threats = "A recording of your voice and face is valuable to fraudsters too: if it leaked, it could be used to imitate your voice. That is why it waits encrypted and goes only to the named recipient. A message that arrives unexpectedly can hit hard, hence the notice first. Once delivered, it cannot be taken back."
@@ -392,7 +392,7 @@ permissions = [
   "No recording is public anywhere.",
 ]
 configure = [
-  "Record a message for each recipient separately, calmly, as many takes as you like.",
+  "Record the message calmly, as many takes as you like; a message for somebody else belongs in a plan of its own.",
   "Choose how the recipient learns about the message and where they collect it.",
   "Set the conditions and the hold; stricter than for practical messages if you like.",
   "Replace older recordings over time; the plan hands over the latest approved version.",
@@ -400,7 +400,7 @@ configure = [
 failure = "When a delivery fails, the host records it and the recording keeps waiting; it is never handed to anyone else. After a network outage heals, the effect runs at most once."
 timing = "Once delivered, the recipient keeps the recording for good and plays it whenever they want. The host records the effect and never runs it again. A stand-down after delivery is recorded as late."
 retention = "The effect log keeps the effect's id, the recipient, the recording's fingerprint and the time of delivery. The recording itself is not in the log."
-interacts = "Belongs with personal letters and photo delivery. The notice that a message is waiting goes by SMS, email or messenger."
+interacts = "Belongs with personal letters and photo delivery. A separate notice beforehand would need a second plan: one cycle carries out a single effect today."
 demo = "The archive handover simulation shows the whole path: verified silence, the friends' quorum, node agreement, the hold and one simulated handover. A synthetic document stands in for the recording."
 not_built = "Real delivery of recordings does not exist; the simulation hands a synthetic document to a local outbox of effects. Recording, encrypted storage and a player for the recipient are not built."
 inputs = ["the plan's decision that the effect may run", "a recording and its recipient"]
@@ -412,7 +412,7 @@ payload = [
 ]
 visibility_note = "Only its recipient hears and sees the recording. Nothing is published."
 story_title = "A lullaby"
-story = "Every evening Jana sings the same lullaby to her small daughter Lea. She recorded it on her phone, together with a few sentences she would want to tell her when she is older. The recording goes to Jana's husband, not to Lea directly, with a notice first, so he decides when to play it for their daughter. The plan has handed over nothing, and Jana records it again every spring, because Lea keeps growing."
+story = "Every evening Jana sings the same lullaby to her small daughter Lea. She recorded it on her phone, together with a few sentences she would want to tell her when she is older. The recording would go to Jana's husband, not to Lea directly. Jana has told him about it, so that he decides when to play it for their daughter. The plan has handed over nothing, and Jana records it again every spring, because Lea keeps growing."
 
 [[connector.en.faq]]
 q = "Can anyone other than the recipient hear it?"
@@ -420,7 +420,7 @@ a = "They should not. It waits encrypted and goes only to the named recipient. I
 
 [[connector.en.faq]]
 q = "Does the recipient have to play it straight away?"
-a = "No. They first get a notice that a message is waiting, and play it when they are ready."
+a = "No. They play it when they are ready. The plan sends no separate notice beforehand, so tell them about the message yourself."
 
 [[connector]]
 id = "cloud-drive-delegation"
@@ -458,7 +458,7 @@ configure = [
   "Zapiš do plánu účty příjemců, právo jen ke čtení a dobu platnosti přístupu.",
   "Rozhodni, kdo smí přístup odvolat, kdyby se ukázalo, že jsi v pořádku.",
 ]
-failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše a plán může použít záložní předání. Neshoda serverů znamená, že se nic nesdílí."
+failure = "Když služba sdílení odmítne, třeba proto, že příjemce nemá účet, hostitel to zapíše. Náhradní předání plán nemá, proto si účet příjemce ověř předem. Neshoda serverů znamená, že se nic nesdílí."
 timing = "Přístup platí po dobu, kterou nastavíš, a pak sám skončí. Kdykoli předtím ho můžeš odvolat ty nebo osoba, které to plán svěří; co si příjemce mezitím stáhl, mu zůstane."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, složku, dobu platnosti a případné odvolání. Obsah složky v deníku není."
 interacts = "Hodí se pro velké sbírky fotek a dokumentů, kde je kopírování zbytečné. Oznámení o přístupu nese e-mail nebo SMS. Pro úložiště, které nemá uživatelské účty, je tu objektové úložiště s časově omezenými odkazy."
@@ -473,7 +473,7 @@ payload = [
 ]
 visibility_note = "Složku vidí jen pozvaní příjemci a služba, která disk provozuje. Není veřejná a přístup lze odvolat."
 story_title = "Složka Domácnost"
-story = "Marek má na cloudovém disku složku Domácnost: smlouvy na energie, návody ke kotli a kontakt na instalatéra. Jeho partnerka Lea vlastní účet u stejné služby, ale do složky zatím nevidí. Plán jí v případě potřeby udělí přístup jen ke čtení na tři měsíce. Když se ukáže, že Marek je jen bez signálu na horách, Lea přístup odvolá a Marek si ho po návratu ani nemusí hlídat."
+story = "Marek má na cloudovém disku složku Domácnost: smlouvy na energie, návody ke kotli a kontakt na instalatéra. Jeho partnerka Lea vlastní účet u stejné služby, ale do složky zatím nevidí. Plán jí v případě potřeby udělí přístup jen ke čtení na tři měsíce. Kdyby se ukázalo, že Marek byl jen bez signálu na horách, po návratu jí přístup ve sdílení složky zase zruší. Co si Lea mezitím stáhla, už jí zůstane."
 
 [[connector.cs.faq]]
 q = "Dostane příjemce přístup k celému mému disku?"
@@ -502,7 +502,7 @@ configure = [
   "Record the recipients' accounts, read-only rights and the access lifetime in the plan.",
   "Decide who may revoke the access if it turns out you are fine.",
 ]
-failure = "When the service refuses to share, for instance because a recipient has no account, the host records it and the plan can use a fallback handover. If the nodes disagree, nothing is shared."
+failure = "When the service refuses to share, for instance because a recipient has no account, the host records it. The plan has no fallback handover, so check the recipient's account beforehand. If the nodes disagree, nothing is shared."
 timing = "Access lasts as long as you set and then ends by itself. Before that, you or a person the plan entrusts can revoke it at any time; whatever the recipient downloaded meanwhile stays with them."
 retention = "The effect log keeps the effect's id, the recipients, the folder, the lifetime and any revocation. The folder's content is not in the log."
 interacts = "Suits large collections of photos and documents, where copying is pointless. The notice of access goes by email or SMS. For storage without user accounts there is object storage with time-limited links."
@@ -517,7 +517,7 @@ payload = [
 ]
 visibility_note = "Only the invited recipients and the service running the drive see the folder. It is not public, and the access can be revoked."
 story_title = "The Household folder"
-story = "Marek keeps a Household folder on his cloud drive: energy contracts, boiler manuals and the plumber's number. His partner Lea has her own account with the same service but cannot see the folder yet. If needed, the plan grants her read-only access for three months. When it turns out Marek is only without signal in the mountains, Lea revokes the access, and back home Marek has nothing to tidy up."
+story = "Marek keeps a Household folder on his cloud drive: energy contracts, boiler manuals and the plumber's number. His partner Lea has her own account with the same service but cannot see the folder yet. If needed, the plan grants her read-only access for three months. If it turned out that Marek had only been without signal in the mountains, he would remove her access in the folder's sharing settings once back home. What Lea downloaded in the meantime stays with her."
 
 [[connector.en.faq]]
 q = "Does the recipient get access to my whole drive?"
@@ -563,7 +563,7 @@ configure = [
   "Zvol dobu platnosti odkazů; čím kratší, tím menší riziko, ale příjemce musí stihnout stahovat.",
   "Rozhodni, jak se příjemci odkazy dozví; ideálně kanálem, který nevidí nikdo třetí.",
 ]
-failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán může podle svého pravidla vydat nový. Neshoda serverů znamená, že se žádný odkaz nevydá."
+failure = "Když úložiště nefunguje nebo soubor chybí, hostitel to zapíše a odkaz nevydá. Když odkaz vyprší dřív, než si ho příjemce otevře, plán nový nevydá: účinkem skončil. Platnost proto nastav raději delší. Neshoda serverů znamená, že se žádný odkaz nevydá."
 timing = "Odkaz po nastavené době sám přestane fungovat. Dřív ho zastavíš jen zneplatněním podpisového klíče nebo odstraněním souboru. Hostitel účinek zapíše a stejný odkaz znovu nevydá."
 retention = "Deník účinků uchová identifikátor účinku, příjemce, otisky souborů, dobu platnosti a případné zneplatnění. Samotné odkazy ani obsah souborů v deníku nejsou."
 interacts = "Velký šifrovaný archiv může ležet právě tady a klíč k němu se předá jinou cestou. Oznámení s odkazem nese e-mail nebo messenger. Pro lidi s účtem u cloudového disku se hodí spíš delegace složky."
@@ -607,7 +607,7 @@ configure = [
   "Choose the links' lifetime; shorter is safer, but the recipient must have time to download.",
   "Decide how recipients learn the links; ideally on a channel no third party sees.",
 ]
-failure = "When the storage is down or a file is missing, the host records it and issues no link. When a link expires before the recipient opens it, the plan may issue a new one under its own rule. If the nodes disagree, no link is issued."
+failure = "When the storage is down or a file is missing, the host records it and issues no link. When a link expires before the recipient opens it, the plan issues no new one: it ended with its effect. So set a longer rather than a shorter validity. If the nodes disagree, no link is issued."
 timing = "A link stops working by itself after the set time. You can stop it earlier only by disabling the signing key or removing the file. The host records the effect and never issues the same link again."
 retention = "The effect log keeps the effect's id, the recipients, the files' fingerprints, the lifetime and any disabling. Neither the links nor the files' content are in the log."
 interacts = "A large encrypted archive can live here, with its key handed over another way. The notice carrying the link goes by email or messenger. For people with an account on a cloud drive, folder delegation fits better."

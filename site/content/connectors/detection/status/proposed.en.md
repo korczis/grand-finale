@@ -15,8 +15,8 @@ facet_text = "How far the connector really is. Never estimated: derived from wha
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "Status: proposed · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Designed in words, nothing built yet. It describes what the connector would do, not what…"
-og_image = "social/en/facet-detection-status-proposed.png"
+og_alt = "Status: proposed · Detection connectors – A Grand Finale card picturing the made-up people the page is for: Designed in words, nothing built yet. It describes what the connector would do, not what it…"
+og_image = "social/en/facet-detection-status-proposed.jpg"
 path = "en/connectors/detection/status/proposed/"
 readers = ["everyone"]
 title_tag = "Status: proposed · Detection connectors · Grand Finale"
@@ -322,9 +322,14 @@ path = "en/connectors/detection/status/simulated/"
 value = "simulated"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
 id = "trusted-people"
@@ -332,14 +337,9 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."

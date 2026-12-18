@@ -14,8 +14,8 @@ facet_text = "How much harm it would do if the signal or content reached the wro
 family = "detection"
 kind = "connector-facet"
 lang = "en"
-og_alt = "Sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How much harm it would do if the signal or content reached the wrong hands. The higher it is…"
-og_image = "social/en/facet-detection-sensitivity.png"
+og_alt = "Sensitivity · Detection connectors – A Grand Finale card picturing the made-up people the page is for: How much harm it would do if the signal or content reached the wrong hands. The higher it is…"
+og_image = "social/en/facet-detection-sensitivity.jpg"
 path = "en/connectors/detection/sensitivity/"
 readers = ["everyone"]
 title_tag = "Sensitivity · Detection connectors · Grand Finale"
@@ -74,14 +74,9 @@ label = "critical sensitivity"
 path = "en/connectors/detection/sensitivity/critical/"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
 id = "trusted-people"
@@ -92,6 +87,11 @@ title = "People you trust"
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.values]]
 count = 9

@@ -14,8 +14,8 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "release"
 kind = "connector-facet"
 lang = "en"
-og_alt = "What it does · Release connectors – A Grand Finale card illustrating the made-up people the page is for: What the connector does in the plan: it carries, proves, attests, watches, delivers or…"
-og_image = "social/en/facet-release-role.png"
+og_alt = "What it does · Release connectors – A Grand Finale card picturing the made-up people the page is for: What the connector does in the plan: it carries, proves, attests, watches, delivers or changes…"
+og_image = "social/en/facet-release-role.jpg"
 path = "en/connectors/release/role/"
 readers = ["everyone"]
 title_tag = "What it does · Release connectors · Grand Finale"
@@ -104,9 +104,9 @@ path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.values]]
 count = 7

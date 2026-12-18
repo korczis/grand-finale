@@ -3,26 +3,28 @@
     state lives in the URL. Every facet value is also a page of its own: its label links there,
     and the browse section lists them all without JavaScript. Facets and items come from the
     generated front matter. -#}
-{% extends "base.html" %}
-{% block content %}
-{% include "gf/parts/crumbs.html" %}
+{% extends "gf/skeleton.html" %}
+{% block hero %}
 <header class="mb-6">
   <p class="gf-kicker">{{ ex.nav_name }}</p>
-  <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
-  <p class="mt-3 max-w-3xl text-base text-body">{{ trans(key="c_" ~ ex.family ~ "_principle", lang=lang) }}</p>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
+  <p class="mt-3 text-base text-body">{{ trans(key="c_" ~ ex.family ~ "_principle", lang=lang) }}</p>
 </header>
+{% endblock hero %}
+
+{% block body %}
 <script type="application/json" id="atlas-data">{{ ex.items | json_encode() | safe }}</script>
 <script src="{{ get_url(path='js/gf-atlas.js', cachebust=true) }}"></script>
 <div x-data="gfAtlas" data-atlas @popstate.window="restore()">
   {#- Browsing by task: a plain nested list of links that js/gf-atlas.js turns into a tree (roles,
       arrow keys, one tab stop). Own implementation: the Pro set has no tree. -#}
-  <nav class="mb-6 rounded-base border border-default bg-neutral-primary p-4" aria-labelledby="tree-h" data-tree x-init="tree($el)">
-    <h2 id="tree-h" class="text-lg font-semibold text-heading">{{ trans(key="c_tree", lang=lang) }}</h2>
+  <nav class="gf-card mb-6" aria-labelledby="tree-h" data-tree x-init="tree($el)">
+    <h2 id="tree-h" class="gf-h2-box">{{ trans(key="c_tree", lang=lang) }}</h2>
     <p id="tree-hint" class="hidden text-sm text-body-subtle lg:in-[.gf-js]:block">{{ trans(key="c_tree_hint", lang=lang) }}</p>
     <ul class="mt-2 grid items-start gap-x-6 sm:grid-cols-2" data-tree-root>
       {%- for t in ex.tree %}
-      <li id="{{ t.id }}" class="scroll-mt-24" data-tree-node data-alt-id="{{ t.alt }}">
+      <li id="{{ t.id }}" data-tree-node data-alt-id="{{ t.alt }}">
         <span class="gf-tree-item cursor-pointer font-medium" data-tree-item><svg class="gf-nav-chevron" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg><span class="min-w-0 flex-1">{{ t.title }}</span><span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-sm font-normal text-body" x-text="taskCount({{ t.ids | json_encode() }})" data-tree-count>{{ t.items | length }}</span></span>
         <ul id="{{ t.id }}-items" data-tree-leaves>
           {%- for leaf in t.items %}
@@ -33,7 +35,7 @@
       {%- endfor %}
     </ul>
   </nav>
-  <form class="hidden mb-6 rounded-base border border-default bg-neutral-primary p-4" :class="{ 'hidden': false }" role="search" aria-label="{{ trans(key='c_filters', lang=lang) }}" @submit.prevent data-atlas-filters>
+  <form class="gf-card hidden mb-6" :class="{ 'hidden': false }" role="search" aria-label="{{ trans(key='c_filters', lang=lang) }}" @submit.prevent data-atlas-filters>
     <div class="flex flex-wrap items-end gap-3">
       <div class="min-w-0 flex-1 basis-60">
         <label for="atlas-q" class="mb-1 block text-base font-medium text-heading">{{ trans(key="c_search", lang=lang) }}</label>
@@ -52,7 +54,7 @@
     <div class="mt-3 flex flex-wrap gap-2" data-atlas-facets>
       {%- for f in ex.facets %}
       <button type="button" id="dd-{{ f.name }}-b" data-dropdown-toggle="dd-{{ f.name }}" data-dropdown-placement="bottom-start" aria-expanded="false" aria-controls="dd-{{ f.name }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-base font-medium text-heading hover:bg-neutral-secondary-soft focus:outline-none focus:ring-4 focus:ring-brand-medium" :class="picked('{{ f.name }}') && 'border-brand'" data-facet-open="{{ f.name }}">{{ f.label }}<span x-cloak x-show="picked('{{ f.name }}')" x-text="picked('{{ f.name }}')" class="rounded-base bg-brand px-1.5 text-sm text-white"></span><svg class="size-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/></svg></button>
-      <div id="dd-{{ f.name }}" class="z-30 hidden w-80 max-w-[calc(100vw-2rem)] rounded-base border border-default bg-neutral-primary p-3 shadow-lg" @keydown.escape.stop="closeFacet('{{ f.name }}')">
+      <div id="dd-{{ f.name }}" class="gf-card z-30 hidden w-80 max-w-[calc(100vw-2rem)] shadow-lg" @keydown.escape.stop="closeFacet('{{ f.name }}')">
       <fieldset class="max-h-[60vh] overflow-y-auto" data-facet="{{ f.name }}">
         <legend class="mb-1 text-base font-medium text-heading">{% if f.path is defined %}<a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline" data-facet-hub>{{ f.label }}</a>{% else %}{{ f.label }}{% endif %}</legend>
         {%- for v in f.values %}
@@ -74,11 +76,11 @@
     </div>
     <p class="mt-2 text-base sm:text-sm text-body-subtle">{{ trans(key="c_compare_hint", lang=lang) }}</p>
   </form>
-  <p class="hidden mb-6 rounded-base border border-default bg-neutral-primary p-4 text-base text-body" :class="{ 'hidden': shown !== 0 }" data-atlas-none>{{ trans(key="c_none", lang=lang) }} {{ trans(key="c_none_how", lang=lang) }}</p>
+  <p class="gf-card hidden mb-6 text-base text-body" :class="{ 'hidden': shown !== 0 }" data-atlas-none>{{ trans(key="c_none", lang=lang) }} {{ trans(key="c_none_how", lang=lang) }}</p>
   <ul x-cloak x-show="sort !== 'group'" x-ref="flat" class="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-atlas-flat></ul>
   {%- for g in ex.groups %}
-  <section class="mb-10" aria-labelledby="g-{{ g.group }}" data-group="{{ g.group }}" x-show="sort === 'group' && groupShown('{{ g.group }}')">
-    <h2 id="g-{{ g.group }}" class="mb-4 text-2xl font-bold text-heading"><a href="{{ base }}{{ g.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ g.label }}</a></h2>
+  <section class="gf-section" aria-labelledby="g-{{ g.group }}" data-group="{{ g.group }}" x-show="sort === 'group' && groupShown('{{ g.group }}')">
+    <h2 id="g-{{ g.group }}" class="gf-h2 mb-4"><a href="{{ base }}{{ g.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ g.label }}</a></h2>
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {%- for it in ex.items %}{% if it.group == g.group %}
       <li class="flex flex-col rounded-base border border-default bg-neutral-primary shadow-xs" data-connector="{{ it.id }}" x-show="visible('{{ it.id }}')">
@@ -94,14 +96,14 @@
   </section>
   {%- endfor %}
   {#- What is picked for the comparison, always in view while picking. -#}
-  <div x-cloak x-show="rows.length" class="sticky bottom-2 z-20 mb-6 flex flex-wrap items-center gap-3 rounded-base border border-brand bg-neutral-primary p-3 shadow-lg" data-compare-bar>
+  <div x-cloak x-show="rows.length" class="gf-card sticky bottom-2 z-20 mb-6 flex flex-wrap items-center gap-3 border-brand shadow-lg" data-compare-bar>
     <p class="text-base text-heading" aria-live="polite">{{ trans(key="c_compare", lang=lang) }}: <span x-text="rows.length"></span> / 4<span x-show="full">. {{ trans(key="c_compare_full", lang=lang) }}</span></p>
     <button type="button" x-show="rows.length > 1" @click="showCompare()" class="inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong" data-compare-go>{{ trans(key="c_compare_show", lang=lang) }}</button>
     <button type="button" @click="cmp = []; sync(true)" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base text-heading hover:bg-neutral-secondary-soft">{{ trans(key="c_compare_clear", lang=lang) }}</button>
   </div>
   <div class="hidden mb-10" :class="{ 'hidden': rows.length < 2 }" data-atlas-compare>
     <div class="mb-3 flex flex-wrap items-center gap-3">
-      <h2 id="cmp" tabindex="-1" class="scroll-mt-24 text-2xl font-bold text-heading">{{ trans(key="c_compare", lang=lang) }}</h2>
+      <h2 id="cmp" tabindex="-1" class="gf-h2">{{ trans(key="c_compare", lang=lang) }}</h2>
     </div>
     <div class="overflow-x-auto rounded-base border border-default" tabindex="0" role="region" aria-labelledby="cmp">
       <table class="w-full text-left text-base text-body">
@@ -116,11 +118,14 @@
     </div>
   </div>
 </div>
-<nav class="mb-10" aria-labelledby="browse" data-browse>
-  <h2 id="browse" class="mb-4 text-2xl font-bold text-heading">{{ trans(key="cf_browse", lang=lang) }}</h2>
+{% endblock body %}
+
+{% block links %}
+<nav class="gf-section" aria-labelledby="browse" data-browse>
+  <h2 id="browse" class="gf-h2 mb-4">{{ trans(key="cf_browse", lang=lang) }}</h2>
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {%- for f in ex.facets %}
-    <section class="rounded-base border border-default bg-neutral-primary p-4" aria-labelledby="browse-{{ f.name }}" data-browse-facet="{{ f.name }}">
+    <section class="gf-card" aria-labelledby="browse-{{ f.name }}" data-browse-facet="{{ f.name }}">
       <h3 id="browse-{{ f.name }}" class="mb-2 text-lg font-semibold text-heading">{% if f.path is defined %}<a href="{{ base }}{{ f.path }}" class="inline-flex min-h-11 items-center hover:text-fg-brand hover:underline">{{ f.label }}</a>{% else %}<span class="inline-flex min-h-11 items-center">{{ f.label }}</span>{% endif %}</h3>
       <ul class="flex flex-wrap gap-2">
         {%- for v in f.values %}
@@ -136,4 +141,4 @@
   <a href="{{ base }}data/connectors.json" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="c_inventory", lang=lang) }}</a>
   <a href="{{ base }}{{ trans(key="path_api", lang=lang) }}" class="inline-flex min-h-11 items-center text-fg-brand underline">{{ trans(key="nav_api", lang=lang) }}</a>
 </p>
-{% endblock content %}
+{% endblock links %}

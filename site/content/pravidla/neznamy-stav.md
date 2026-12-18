@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-trusted-person-reaches.cs.json", "gen/graph/run-ride-wi
 id = "unknown-is-not-silence"
 kind = "rule"
 lang = "cs"
-og_alt = "Neznámý stav není mlčení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně…"
-og_image = "social/cs/rule-unknown-is-not-silence.png"
+og_alt = "Neznámý stav není mlčení – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně…"
+og_image = "social/cs/rule-unknown-is-not-silence.jpg"
 path = "pravidla/neznamy-stav/"
 proposed = false
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "conflict-zones", "living-alone", "walking-home"]
@@ -534,7 +534,7 @@ sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -600,6 +600,34 @@ title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
 [[extra.questions]]
 path = "otazky/#outage"
 title = "Co když vypadne SMS brána nebo e-mail?"
+
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.read_in]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.read_in]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
+[[extra.read_in]]
+path = "konektory/predani/nouzova-eskalace/"
+title = "Upozornění nouzovému kontaktu, že se neozýváš"
+
+[[extra.read_in]]
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
+
+[[extra.read_in]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

@@ -21,8 +21,8 @@ kind_singular = "Event"
 lang = "en"
 lead = "Your friends do not watch your activity. The plan only asks whether they got in touch with you, and they answer under their own signature."
 motives = ["People who know you tell a holiday from real trouble better than any automaton.", "A signature with their own key means nobody can make an attestation without the friend's key. The sample keys in this release are public, though."]
-og_alt = "A friend's attestation: did they reach you or not? – A Grand Finale card illustrating the made-up people the page is for: After verified silence the plan asks your friends for a signed attestation…"
-og_image = "social/en/activity-attestation-received.png"
+og_alt = "A friend's attestation: did they reach you or not? – A Grand Finale card picturing the made-up people the page is for: After verified silence the plan asks your friends for a signed attestation. One…"
+og_image = "social/en/activity-attestation-received.jpg"
 path = "en/activity/attestation-received/"
 position = [7, 12]
 readers = ["everyone"]
@@ -114,6 +114,10 @@ description = "When the window ends, the plan decides only on what it received b
 id = "window-closed"
 path = "en/activity/window-closed/"
 title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.read_in]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
 
 [[extra.related]]
 key = "people"

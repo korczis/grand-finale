@@ -21,8 +21,8 @@ kind_singular = "Událost"
 lang = "cs"
 lead = "Odvolání je tvoje brzda. Platí v každém kroku cyklu až do konce ochranné lhůty včetně."
 motives = ["Chceš jistotu, že tvůj jediný podpis má nad celým plánem poslední slovo.", "Vazba na číslo cyklu brání tomu, aby někdo znovu použil tvé staré odvolání a zastavil jím pozdější cyklus."]
-og_alt = "Odvolání přijato: tvůj podpis cyklus zastaví – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do…"
-og_image = "social/cs/activity-stand-down-received.png"
+og_alt = "Odvolání přijato: tvůj podpis cyklus zastaví – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do…"
+og_image = "social/cs/activity-stand-down-received.jpg"
 path = "udalosti/odvolani-prijato/"
 position = [11, 12]
 readers = ["everyone"]
@@ -231,6 +231,14 @@ description = "Po shodě koordinátorů běží předem daná lhůta. Až do jej
 id = "hold-running"
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
 
 [[extra.related]]
 key = "people"

@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
-og_alt = "Repository access for a trusted collaborator – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan invites a person you chose to repositories or a team with the…"
-og_image = "social/en/connector-collaborator-access.png"
+og_alt = "Repository access for a trusted collaborator – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan invites a person you chose to repositories or a team with the…"
+og_image = "social/en/connector-collaborator-access.jpg"
 path = "en/connectors/release/collaborator-access-grant/"
 readers = ["self-hosters", "maintainers-founders"]
 reversibility = "revocable"
@@ -37,6 +37,93 @@ title_tag = "Repository access for a trusted collaborator · Grand Finale"
 view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
+
+[extra.article]
+characters = 4634
+checklist = ["Write down what in the repository really cannot wait until you are back.", "Find out which secrets the automation can get at when somebody with write access changes it.", "Take samples with real people in them out of the repository.", "Let your colleague fix one bug while you can still watch.", "When you return, check the changes to the automation as well as the list of people."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.article.links]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/simulate/cautious-policy/"
+title = "Simulation: The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/features/rhai-policies/"
+title = "Your own plan rules"
+
+[[extra.article.links]]
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.article.questions]]
+a = "They can, but they would be signing something that gives them access. Better are [people who gain nothing from the handover](/grand-finale/en/topics/people-you-trust/). Ondra can help in another way: if he gets [hold](/grand-finale/en/glossary/#hold) of Lea, he can remind her that a check-in is waiting. She has to answer it herself."
+q = "Can the collaborator also be a friend who signs?"
+
+[[extra.article.questions]]
+a = "Look in two places: the plan's record and the list of people on the repository. The second matters more. It shows who has access now, even if somebody other than the plan gave it to them. Do not expect the plan to tell you by itself."
+q = "How will I know after my return that an invitation went out?"
+
+[[extra.article.sections]]
+body = """
+Lea is away, and the tool her newsroom reads documents with refuses a new type of file. Ondra finds the cause before lunch. He has the fix on his own computer but may not save it to the shared repository. So he sends it to his colleagues as an attachment. The next day the newsroom runs two versions and nobody knows which is the right one.
+
+An invitation solves exactly this. Ondra gets neither the project nor the right to decide about it. He can only finish the work in a place where Lea will see it on her return and can undo it.
+
+The catch is not in the code. A repository for handling leaked documents often holds the samples the tool was tried on. One piece of a real contract is enough, and with access to the code Ondra also gets a [trace](/grand-finale/en/glossary/#trace) of the source. What he has downloaded you cannot take back by removing his rights. Why a newsroom is sensitive about this is shown on the page for [journalists](/grand-finale/en/for/journalists/)."""
+id = "article-day"
+title = "A three-line fix and nobody to save it"
+
+[[extra.article.sections]]
+body = """
+With a transfer or a publication, too early is worse. Here it tends to be the other way round. Lea cancels an invitation sent by mistake, while an invitation that comes after her return has helped nobody. Caution that protects other steps can do harm here. In the sample with a stricter rule the [plan](/grand-finale/en/glossary/#plan) asks the [friends](/grand-finale/en/glossary/#friend) only after the second missed [cycle](/grand-finale/en/glossary/#cycle), and leaves them 5 days. Anyone away for a shorter time is home by then.
+
+If you know about a trip in advance, you do not need a plan for it. Give Ondra write access before you leave and take it back when you return. An invitation from the plan makes sense for an absence nobody expected. Klára's story shows why even [an absence announced in advance](/grand-finale/en/use-cases/planned-absence/) does not stop a plan by itself.
+
+Sometimes he needs no access at all. If he only has to start the tool again, a [guide to running it](/grand-finale/en/connectors/release/infrastructure-runbook-handover/) is enough. And if Lea does not want to come back to it? Then a [transfer to a successor](/grand-finale/en/connectors/release/repository-transfer-to-successor/) is more honest, because a project cannot be run on an invitation."""
+id = "article-choose"
+title = "Which is worse: inviting him too early or too late?"
+
+[[extra.article.sections]]
+body = """
+Lea chose a small role and feels at ease: Ondra can neither delete nor publish anything. But the repository also holds the recipe by which the tool is built and uploaded to the server. On many services anyone who may write may change it, and the recipe works with stored keys. Whoever edits it can have the keys printed out, or send anything at all to the server. It need not be Ondra. A stolen laptop of his is enough. Hurt most would be the people the documents are about, because all of those documents pass through the server.
+
+You can tell beforehand if you go through the automation settings and ask of every secret who can use it. Then make deployment depend on a second person's consent. Who else to think of is set out in the [threat model](/grand-finale/en/architecture/threat-model/).
+
+Check the same place when you return. Removing the access takes Ondra off the list, but a job he added in the meantime may keep running. There need be no ill will in it. Perhaps he only had error reports sent to himself, and now they go to someone who should no longer read them."""
+id = "article-trouble"
+title = "Write access that reaches as far as the server"
+
+[[extra.article.sections]]
+body = """
+The plan invites nobody today and does not even simulate an invitation. But you can play [the more cautious rule in the simulation](/grand-finale/en/simulate/cautious-policy/). Two friends sign in it, the third does not, and the plan stops. Had an invitation been waiting at the end, Ondra would not have got it and the newsroom would still have two versions. Consider whether a milder [rule of the plan](/grand-finale/en/features/rhai-policies/) would do for such a step.
+
+Without a plan, do this. Pick a small bug and let Ondra fix it from start to finish, with exactly the role he would one day receive. Do not help him. Write down where he got stuck: is a password missing, or test data, or does he just not know whom to tell?
+
+When it is done, take the rights away again and look at what he left behind. Use the occasion to agree whom he will ask when he is not sure. Access without such a person tempts him to decide for you."""
+id = "article-today"
+title = "One fix together before you go"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -188,6 +275,18 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
+
+[[extra.read_in]]
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
+
 [[extra.related]]
 description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
 family = "release"
@@ -267,11 +366,6 @@ title = "Domain and DNS handover"
 use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "restricted"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
 
 [[extra.tags]]
 id = "own-rules"

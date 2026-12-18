@@ -15,8 +15,8 @@ facet_text = "Skupina říká, odkud signál přichází nebo co se předává. 
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Skupina: Kód, repozitáře a infrastruktura · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Repozitáře, vydání, webové stránky, domény a provozní příručky…"
-og_image = "social/cs/facet-release-group-code.png"
+og_alt = "Skupina: Kód, repozitáře a infrastruktura · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Repozitáře, vydání, webové stránky, domény a provozní příručky…"
+og_image = "social/cs/facet-release-group-code.jpg"
 path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
 readers = ["everyone"]
 title_tag = "Skupina: Kód, repozitáře a infrastruktura · Konektory předání"
@@ -387,19 +387,24 @@ path = "konektory/predani/skupina/kontinuita-a-provoz/"
 value = "continuity"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

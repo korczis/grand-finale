@@ -15,8 +15,8 @@ facet_text = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal d
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Citlivost: střední citlivost · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který…"
-og_image = "social/cs/facet-release-sensitivity-medium.png"
+og_alt = "Citlivost: střední citlivost · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který…"
+og_image = "social/cs/facet-release-sensitivity-medium.jpg"
 path = "konektory/predani/citlivost/stredni-citlivost/"
 readers = ["everyone"]
 title_tag = "Citlivost: střední citlivost · Konektory předání · Grand Finale"
@@ -271,9 +271,19 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

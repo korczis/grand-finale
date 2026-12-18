@@ -17,8 +17,8 @@ id = "trusted-person-reaches"
 inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, 7 days to answer", "Proof that a way to Klára worked the whole time", 'A signed "I reached her" within 3 days']
 kind = "use_case"
 lang = "en"
-og_alt = "Someone you trust gets in touch – A Grand Finale card illustrating the made-up people the page is for: Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to…"
-og_image = "social/en/use-case-trusted-person-reaches.png"
+og_alt = "Someone you trust gets in touch – A Grand Finale card picturing the made-up people the page is for: Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get…"
+og_image = "social/en/use-case-trusted-person-reaches.jpg"
 outcome = "The [plan](/grand-finale/en/glossary/#plan) asks her sister, a [friend](/grand-finale/en/glossary/#friend) and a neighbour to get in touch. Her sister reaches her, signs it, and the [cycle closes](/grand-finale/en/glossary/#complete)."
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 readers = ["away-for-a-while"]
@@ -30,6 +30,139 @@ timeline_alt = "Timeline (derived from the simulation): Someone you trust gets i
 title_tag = "Someone you trust gets in touch · Grand Finale"
 view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
+
+[extra.article]
+characters = 7663
+checklist = ["Decide whether your plan should hand anything over at all. If not, leave recipients and documents empty.", "Agree on an order with your three: whoever reaches you signs first, then writes to the others.", "Name one person who takes over when the plan stops without a result.", "Tell them that once the plan has stopped, no further check-in goes out until you sign it again.", "Go through Klára's run with them in the simulation, and at each step ask which of you knows about it."]
+minutes = 8
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/features/escalation-and-grace/"
+title = "Escalation and grace periods"
+
+[[extra.article.links]]
+path = "en/feedback/cycle-closed/"
+title = "Cycle closed: how it ended and what comes next"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.article.links]]
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.article.links]]
+path = "en/features/trusted-contacts/"
+title = "Trusted contacts"
+
+[[extra.article.links]]
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Simulation: Someone you trust gets in touch"
+
+[[extra.article.links]]
+path = "en/features/simulator/"
+title = "Simulator with virtual time"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
+[[extra.article.questions]]
+a = "No. The [regular check-ins](/grand-finale/en/features/regular-check-ins/) keep to their [schedule](/grand-finale/en/glossary/#schedule), whenever a cycle ends. So the next one goes out 14 days after the last one, not after the phone call. Klára should expect it in less than a week, and she has to answer that one herself. Lenka's signature does not cover it."
+q = "Does Lenka's signature move the next check-in?"
+
+[[extra.article.questions]]
+a = "This sample plan turns to all three at the same moment. If Lenka had her phone switched off just then, time would pass and nobody else would know a thing. But you can agree on an order among yourselves: the sister calls, and the others give her a day's head start."
+q = "Why does the plan not ask the sister first and the others only later?"
+
+[[extra.article.questions]]
+a = "The plan cannot tell. It checks that the signature belongs to her key and to this request, not that it is true. The cycle closes, and the next chance comes only with the next check-in. What such a signature means and what it does not is the subject of a [lesson about the people you trust](/grand-finale/en/academy/trusted-people/)."
+q = "And what if Lenka signs that she reached her just to be done with it?"
+
+[[extra.article.sections]]
+body = """
+Take a sheet of paper and draw every way Klára's plan can come to an end. You will find only two: the cycle closes, or the plan stops. An ending in which somebody receives something is missing. Nobody banned it, it simply is not in the plan. There is no document and no recipient, so there is nothing to set off by mistake.
+
+That turns the usual worry upside down. In a plan with a letter or an archive, the worst thing is a false "I could not reach her". Here such a signature would open nothing, even if all three gave it. An untrue "I reached her", on the other hand, closes the cycle, and with it the request for help.
+
+So it is neither the end of the [window](/grand-finale/en/glossary/#window) nor the phone call itself that decides this run. It is Lenka's signature under the sentence that she reached her sister. The rule that [a friend signs only what they know themselves](/grand-finale/en/rules/friend-attestation/) carries almost all the weight here. No further check stands behind it.
+
+It is an unusual balance of power. Klára set up her plan so that her people cannot harm her; they can only make a mistake and stop looking. Anyone with a letter or a password at the end of their plan has to guard against something else: people who give up too early, so that something leaves. Before you copy somebody's settings, find out which of the two groups you belong to."""
+id = "article-point"
+title = "A plan with nothing to give away"
+
+[[extra.article.sections]]
+body = """
+When the window ended, the plan held two things: no answer, and proof that both e-mail and SMS had worked. A single verified way would have been enough. Plans that hand something over at the end ask for more. The difference makes sense once you look at what follows from the silence. Here it is only that three people pick up a phone. If the plan is wrong, Klára gets a few calls she did not need.
+
+Without any proof, though, even this plan would not have moved. [Unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/), even when all that follows is a call. Otherwise every fault at the gateway would send Lenka looking for a sister who had answered, only the answer never got through.
+
+Notice too what did not change. Even after the plan had turned to her people, Klára could still have answered while they were looking, and ended it for them. The request for help did not take the word away from her. It only added three more people who could give it in her place.
+
+After the signature the plan asked nobody else. The nodes that must agree elsewhere are not in it at all. Nor is there a [hold before an effect](/grand-finale/en/features/escalation-and-grace/), because a [hold](/grand-finale/en/glossary/#hold) gives a person time to stop a handover, and nothing is handed over here. The plan was only waiting for the first "I reached her". It came the next day, and nobody needed the rest of the 3 days set aside for her people."""
+id = "article-reasons"
+title = "Why the plan was content with so little"
+
+[[extra.article.sections]]
+body = """
+In the simulation all three got the request at the same moment. It said that Klára had not answered, who else the plan was asking and by when. It did not say where Klára was, because the plan does not know. So each of them started from what they knew about her themselves.
+
+Then Lenka signed, and for the plan that was the end. For Ondra and Hana it was not. In this run nobody writes to tell them that the [cycle](/grand-finale/en/glossary/#cycle) is closed. The design does foresee a [note on how the cycle ended](/grand-finale/en/feedback/cycle-closed/), but today's version does not send it. So Hana may be ringing the bell of an empty flat that evening, and Ondra calling mountain huts, while Lenka has long known that Klára picked up the phone.
+
+Klára does not learn everything from the record either. She will see that Lenka closed the cycle. She will not see who else was looking for her, or how often, because the plan knows nothing of an attempt that nobody signed. To find out whom to thank, she has to ask Lenka.
+
+And what does the plan know of the call itself? Nothing but that it took place. Lenka keeps her note on why she is sure, and only a digest of it goes into the record. Whether Klára complained about blisters or cried from tiredness stays between the sisters, unless Lenka puts it into the note as one short sentence. That kind can be guessed from a digest by trying. Nor does the plan read from the signature that all is well."""
+id = "article-seen"
+title = "Two people nobody told it was over"
+
+[[extra.article.sections]]
+body = """
+One change is enough for the run to end differently, although nothing at all happens in the mountains. Lenka gets through, the sisters have a chat, Lenka breathes out and goes to cook dinner. She leaves the signature for tomorrow and then forgets. When her people's 3 days are up, the plan stops.
+
+That alone would do no harm. What matters is who knows about it. Klára walks on and counts on the plan asking her again next time. It will not. It has stopped, it has told nobody, and only a new signature of hers sets it going. Everybody feels fine and nobody is watching.
+
+Compare it with the stories that begin in much the same way:
+
+- If no way to her could be verified, the plan would stop sooner and would not ask her people. It went much like that in [the gateway outage of Tomáš the reporter](/grand-finale/en/use-cases/contact-outage/), only his plan wanted more verified ways.
+- If Klára came down to a village and answered herself, say a day late, that would do as well. You can see it in [the late reply that closed a cycle](/grand-finale/en/use-cases/late-reply/).
+- If the plan handed something over and nobody reached her, it would come down to the hold. That is the run in which another Klára has [a stand-down signed in advance](/grand-finale/en/use-cases/planned-absence/)."""
+id = "article-otherwise"
+title = "If Lenka had called and forgotten to sign"
+
+[[extra.article.sections]]
+body = """
+Ask yourself this before anything else. The answer "I just want somebody to get in touch" saves you most of the setting up and most of the worry. [Such a plan is put together](/grand-finale/en/actions/set-up-a-plan/) from a check-in, a window and a few people. The price is clear: if nobody reaches you, the plan stops and does nothing more. What happens then has to be agreed outside it.
+
+If you want both, do not join them. A letter for the family and a request that somebody ring you in the mountains have different rules, different people and a different hurry. In one plan the stricter half would hold up the milder one. Two small plans are easier to explain as well: Hana only needs to know the one she is in.
+
+Then think about the signature. Your [trusted contacts](/grand-finale/en/features/trusted-contacts/) will have a phone call in mind, not a form. So give them one sentence to remember: sign first, then write to the others. It takes care of both weak spots, the forgotten signature and Hana at the door of an empty flat.
+
+Finally, be clear about what not to expect. Today all of it runs only as a simulation, Lenka is made up and no SMS went out. But you can [go through Klára's week step by step](/grand-finale/en/simulate/a-trusted-person-gets-in-touch/). The [simulator](/grand-finale/en/features/simulator/) comes to the same end every time, so you can go back to it with the Lenka in your own family."""
+id = "article-yours"
+title = "Do you want a call, or a handover as well?"
 
 [[extra.audiences]]
 description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
@@ -241,6 +374,38 @@ waiting = "Waiting for the next cycle or evidence"
 edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "friends:friends.2", "friends.2:confirmed"]
 nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

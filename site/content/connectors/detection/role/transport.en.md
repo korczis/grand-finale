@@ -15,8 +15,8 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "detection"
 kind = "connector-facet-value"
 lang = "en"
-og_alt = "What it does: transport · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Carries the challenge out and the reply back. It proves nothing by itself; it…"
-og_image = "social/en/facet-detection-role-transport.png"
+og_alt = "What it does: transport · Detection connectors – A Grand Finale card picturing the made-up people the page is for: Carries the challenge out and the reply back. It proves nothing by itself; it only…"
+og_image = "social/en/facet-detection-role-transport.jpg"
 path = "en/connectors/detection/role/transport/"
 readers = ["everyone"]
 title_tag = "What it does: transport · Detection connectors · Grand Finale"
@@ -268,6 +268,11 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
@@ -276,11 +281,6 @@ title = "Your rules and their limits"
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
 
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."

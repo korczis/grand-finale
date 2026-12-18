@@ -18,7 +18,7 @@ const PEREX: (usize, usize) = (20, 50);
 const PARAGRAPH: (usize, usize) = (40, 110);
 const SHEET: (usize, usize) = (130, 270);
 /// The hardest a story may read (project.presentation-doctrine, line 10).
-const LIX_MAX: f64 = 40.0;
+pub const LIX_MAX: f64 = 40.0;
 /// Word stems that turn silence into a claim about the person's life
 /// (project.silence-is-not-death).
 const CLAIMS_ABOUT_LIFE: [&str; 21] = [
@@ -36,6 +36,41 @@ const COUNTED: [(&str, &[&str]); 3] = [
 /// worked; whether they saw it, nobody knows.
 const ARRIVED: [&str; 7] = [
     "došl", "docház", "doruč", "dorazil", "reach", "deliver", "arriv",
+];
+
+/// Phrases that promise what the engine does not do, in words without punctuation. A cycle carries
+/// out at most one effect and the effect ends the plan (`eval.rs`, `End::Effected`): nothing is
+/// sent a second time, no other way steps in, and nobody is told that something failed.
+const NOT_DONE: [(&str, &[&str]); 3] = [
+    (
+        "a retry",
+        &[
+            "zkusí se znovu",
+            "se zkusí znovu",
+            "zkouší se znovu",
+            "zkusí to znovu podle pravidel",
+            "is retried",
+            "and retries",
+            "recorded and tried again",
+            "the next attempt sends",
+        ],
+    ),
+    (
+        "a fallback way",
+        &[
+            "může mít záložní",
+            "může použít záložní",
+            "může poslat oznámení i",
+            "can fall back",
+            "can name a fallback",
+            "can use a fallback",
+            "can also notify",
+        ],
+    ),
+    (
+        "a warning about a failure",
+        &["upozorní lidi", "alerts the people"],
+    ),
 ];
 
 #[derive(Deserialize)]
@@ -162,7 +197,7 @@ fn moments(steps: &[Value]) -> Vec<Value> {
     out
 }
 
-fn words(text: &str) -> Vec<String> {
+pub fn words(text: &str) -> Vec<String> {
     text.split(|c: char| !c.is_alphanumeric())
         .filter(|w| !w.is_empty())
         .map(str::to_lowercase)
@@ -171,7 +206,7 @@ fn words(text: &str) -> Vec<String> {
 
 /// Sentences: up to a full stop, a question or an exclamation mark before a space, a quote or the
 /// end.
-fn sentences(text: &str) -> Vec<String> {
+pub fn sentences(text: &str) -> Vec<String> {
     let c: Vec<char> = text.chars().collect();
     let mut out = vec![String::new()];
     for (i, x) in c.iter().enumerate() {
@@ -188,7 +223,7 @@ fn sentences(text: &str) -> Vec<String> {
 }
 
 /// LIX: the words of a sentence plus the share of words longer than six letters.
-fn lix(text: &str) -> f64 {
+pub fn lix(text: &str) -> f64 {
     let w = words(text);
     let long = w.iter().filter(|x| x.chars().count() > 6).count();
     let n = w.len().max(1) as f64;
@@ -368,6 +403,92 @@ impl Truth {
     }
 }
 
+impl Truth {
+    /// What a text about several runs may state: whatever one of them has.
+    pub fn any(all: impl IntoIterator<Item = Truth>) -> Truth {
+        let mut t = Truth {
+            minutes: BTreeSet::new(),
+            holds: BTreeSet::new(),
+            shares: BTreeSet::new(),
+            effect: false,
+        };
+        for x in all {
+            t.minutes.extend(x.minutes);
+            t.holds.extend(x.holds);
+            t.shares.extend(x.shares);
+            t.effect |= x.effect;
+        }
+        t
+    }
+}
+
+/// What a text promises that the engine does not do: a retry, a fallback, a warning. One list for
+/// a story, an article and a connector's own page (`connectors.rs`).
+pub fn promises(all: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for one in sentences(all) {
+        let said = format!(" {} ", words(&one).join(" "));
+        for (what, phrases) in NOT_DONE {
+            if phrases.iter().any(|p| said.contains(&format!(" {p} "))) {
+                out.push(format!(
+                    "promises {what}, which the engine does not have: '{}'",
+                    one.trim()
+                ));
+            }
+        }
+    }
+    out
+}
+
+/// What a text claims that the plan, its run or the doctrine does not allow: a duration, a share of
+/// friends, nodes or ways, the length of the hold, a challenge said to have arrived, or a word
+/// about somebody's life. One judge for a story and for an article (`articles.rs`).
+pub fn claims(all: &str, truth: &Truth) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut no = |p: String| out.push(p);
+    for (said, minutes) in durations(all) {
+        if !truth.minutes.contains(&minutes) {
+            no(format!(
+                "says '{said}', which neither the plan nor its run has"
+            ));
+        }
+    }
+    for (said, who, k, n) in shares(all) {
+        if !truth.shares.contains(&(who, k, n)) {
+            no(format!(
+                "says '{said}', but the plan sets another share of {who}"
+            ));
+        }
+    }
+    for one in sentences(all) {
+        let w = words(&one);
+        let has = |stem: &str| w.iter().any(|x| x.starts_with(stem));
+        let long = durations(&one);
+        if (has("lhůt") || w.iter().any(|x| x == "hold"))
+            && !long.is_empty()
+            && !long.iter().any(|(_, m)| truth.holds.contains(m))
+        {
+            no(format!(
+                "gives the hold a length the plan does not: '{}'",
+                one.trim()
+            ));
+        }
+        if (has("výzv") || has("challenge")) && ARRIVED.iter().any(|x| has(x)) {
+            no(format!(
+                "says the challenge arrived; only the way to the person is checked: '{}'",
+                one.trim()
+            ));
+        }
+    }
+    for w in words(all) {
+        if w == "dead" || CLAIMS_ABOUT_LIFE.iter().any(|c| w.starts_with(c)) {
+            no(format!("says '{w}'; silence proves nothing about a life"));
+        }
+    }
+    out.extend(promises(all));
+    out
+}
+
 /// What is wrong with one story, in words the author can act on.
 pub fn problems(t: &Told, truth: &Truth) -> Vec<String> {
     let mut out = Vec::new();
@@ -405,40 +526,7 @@ pub fn problems(t: &Told, truth: &Truth) -> Vec<String> {
         ));
     }
     let all = [t.sentence, &whole, &t.also.join(" ")].join(" ");
-    for (said, minutes) in durations(&all) {
-        if !truth.minutes.contains(&minutes) {
-            no(format!(
-                "says '{said}', which neither the plan nor its run has"
-            ));
-        }
-    }
-    for (said, who, k, n) in shares(&all) {
-        if !truth.shares.contains(&(who, k, n)) {
-            no(format!(
-                "says '{said}', but the plan sets another share of {who}"
-            ));
-        }
-    }
-    for one in sentences(&all) {
-        let w = words(&one);
-        let has = |stem: &str| w.iter().any(|x| x.starts_with(stem));
-        let long = durations(&one);
-        if (has("lhůt") || w.iter().any(|x| x == "hold"))
-            && !long.is_empty()
-            && !long.iter().any(|(_, m)| truth.holds.contains(m))
-        {
-            no(format!(
-                "gives the hold a length the plan does not: '{}'",
-                one.trim()
-            ));
-        }
-        if (has("výzv") || has("challenge")) && ARRIVED.iter().any(|x| has(x)) {
-            no(format!(
-                "says the challenge arrived; only the way to the person is checked: '{}'",
-                one.trim()
-            ));
-        }
-    }
+    claims(&all, truth).into_iter().for_each(&mut no);
     let got = |text: &str| {
         words(text)
             .iter()
@@ -448,11 +536,6 @@ pub fn problems(t: &Told, truth: &Truth) -> Vec<String> {
         || truth.effect && got(t.paragraph) && !t.paragraph.contains("simul")
     {
         no("tells of an effect and does not say that it was simulated".into());
-    }
-    for w in words(&all) {
-        if w == "dead" || CLAIMS_ABOUT_LIFE.iter().any(|c| w.starts_with(c)) {
-            no(format!("says '{w}'; silence proves nothing about a life"));
-        }
     }
     out
 }
@@ -534,6 +617,29 @@ mod tests {
         assert!(p.contains("says the challenge arrived"), "{p}");
         let p = refused(|t| t.paragraph = t.paragraph.replace("v simulaci", "podle plánu"));
         assert!(p.contains("does not say that it was simulated"), "{p}");
+    }
+
+    #[test]
+    fn a_promise_the_engine_does_not_keep_is_refused() {
+        for said in [
+            "Selhané doručení se zkusí znovu se stejným balíčkem.",
+            "The plan records it and retries under the effect's rules.",
+            "Plán může mít záložní konektor, třeba SMS.",
+            "The plan can fall back to an email.",
+            "Žádost vyprší a plán upozorní lidi, které jsi určil.",
+        ] {
+            assert_eq!(promises(said).len(), 1, "{said}");
+        }
+        for kept in [
+            "Selhané doručení dnešní verze neopakuje.",
+            "Today's version does not retry a failed delivery.",
+            "Cyklus se zavřel a servery to zkusily znovu ve druhém kole.",
+            "The plan has no fallback way.",
+        ] {
+            assert_eq!(promises(kept), Vec::<String>::new(), "{kept}");
+        }
+        let p = refused(|t| t.limit += " Zpráva se zkusí znovu.");
+        assert!(p.contains("promises a retry"), "{p}");
     }
 
     #[test]

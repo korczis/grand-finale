@@ -11,12 +11,171 @@ family = "detection"
 kind = "connectors-detection"
 lang = "cs"
 nav_name = "Vstupní konektory"
-og_alt = "Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je…"
-og_image = "social/cs/page-connectors_detection.png"
+og_alt = "Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je…"
+og_image = "social/cs/page-connectors_detection.jpg"
 path = "konektory/detekce/"
 readers = ["everyone"]
 title_tag = "Konektory detekce · Grand Finale"
 view = "overview"
+
+[extra.article]
+characters = 7213
+checklist = ["Projdi si minulý týden a napiš, které zprávy jsi opravdu četl každý den.", "Z toho seznamu vyber dvě cesty, které nezávisejí na stejném telefonu ani na stejném zaměstnavateli.", "Rozhodni, kolik cest musí prokazatelně fungovat, aby tvoje ticho něco znamenalo.", "Vyber lidi, kteří se o tobě nedozvídají jeden od druhého.", "Domluv se s nimi, jak poznají tvůj hlas, a ne jen zprávu z tvého čísla.", "Zapni si ke schránce, kterou ses rozhodl používat, druhý krok přihlášení.", "Přehraj si výpadek a řekni si, jestli by ti pauza místo dotazu přátelům vyhovovala."]
+minutes = 7
+outside = []
+title = "Jak si vybrat"
+
+[[extra.article.links]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.article.links]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.article.links]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
+[[extra.article.links]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.article.links]]
+path = "konektory/detekce/pravidelny-heartbeat/"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.article.links]]
+path = "simulace/vypadek-kontaktu/"
+title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "scenare/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
+[[extra.article.links]]
+path = "zpetna-vazba/neznamy-stav/"
+title = "Neznámý stav: plán neví, a proto se zastaví"
+
+[[extra.article.links]]
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
+[[extra.article.links]]
+path = "funkce/overeni-dukazu/"
+title = "Ověření důkazů"
+
+[[extra.article.links]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.article.links]]
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.article.links]]
+path = "architektura/model-hrozeb/"
+title = "Model hrozeb a soukromí"
+
+[[extra.article.links]]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.article.questions]]
+a = "Ne, ve vzorových plánech stačí jedna platná odpověď kteroukoli z nich. Plán si můžeš nastavit přísněji, aby chtěl [potvrzení](/grand-finale/slovnik/#confirmation) dvě. Počítej ale s tím, že pak ti jedna rozbitá cesta zkazí i poctivou odpověď. Pro začátek to nedoporučujeme."
+q = "Musím odpovědět všemi cestami, kterými se plán ptal?"
+
+[[extra.article.questions]]
+a = "Dokud ho má odemčený, může opsat kód a plán uvěří, že ses ozval. Může tím i zastavit předání, na které se čeká. Řekni to přátelům, zablokuj SIM a schránku a co nejdřív [zaregistruj nový klíč](/grand-finale/akce/zaregistrovat-klic/) v nové verzi plánu."
+q = "Co když mi někdo vezme telefon?"
+
+[[extra.article.questions]]
+a = "Nepozná. Vidí jen to, že kód nebo podpis sedí. Co ustojí a co ne, popisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/). Jestli ti něco takového hrozí, je silnější domluva s člověkem, který pozná tvůj hlas a ví, na co se zeptat."
+q = "Pozná plán, že mě k odpovědi někdo nutí?"
+
+[[extra.article.questions]]
+a = "Protože online umí být i tvůj počítač bez tebe. Pravidlo, že [aktivita není potvrzení](/grand-finale/pravidla/aktivita-neni-potvrzeni/), tě navíc chrání: plán se nemusí dívat, co celý den děláš. Stačí mu jedna odpověď, kterou jsi dal schválně."
+q = "Proč nestačí, že jsem online?"
+
+[[extra.article.sections]]
+body = """
+Nejspíš sem přicházíš s otázkou, jak se budeš [plánu](/grand-finale/slovnik/#plan) ozývat. To je jen polovina. Druhá zní: **kdo doloží, že cesta ke mně fungovala, když se neozvu?** Bez ní je každé ticho jen prázdné místo a plán z něj nesmí nic vyvodit.
+
+Představ si zvonek. Když u dveří nikdo neotevře, můžou být obyvatelé pryč, nebo je zvonek rozbitý. Zvenku to vypadá stejně. Lidé obvykle kupují lepší zvonek. Tady potřebuješ ještě někoho, kdo ho pravidelně zkouší. Proto mezi konektory detekce najdeš vedle e-mailu a podpisů i [hlídače, který zkouší poštu a brány](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/).
+
+Vybíráš tedy tři věci naráz: svůj hlas, dohled nad cestou a lidi, kteří nastoupí, když hlas chybí. Žádná z nich nenahradí druhou. Hlídač nepozná tebe, [přítel](/grand-finale/slovnik/#friend) nepozná stav brány a podpis nic neřekne o dni, kdy jsi nepodepsal. Teprve dohromady z toho je [ticho, které se smí počítat](/grand-finale/pravidla/neznamy-stav/)."""
+id = "article-why"
+title = "Dvě otázky místo jedné"
+
+[[extra.article.sections]]
+body = """
+**Opíšeš kód.** Kód dokazuje, že někdo zprávu přečetl. Že jsi to byl ty, dokazuje jen tak dobře, jak dobře chráníš schránku nebo telefon. [Kód z e-mailu](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) ocení ten, kdo sedí u pošty. [Kód z SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) ten, kdo chodí venku a data má jen někdy.
+
+**Podepíšeš klíčem.** Podpis dokazuje, že máš v ruce klíč, a nezáleží na tom, kudy odpověď cestuje. Z celé téhle skupiny se dnes v simulaci odpovídá jediným způsobem, [podepsaným commitem v Gitu](/grand-finale/konektory/detekce/podepsany-git-commit/). Peněženka na blockchainu je jen popsaná: simulace na ní ukazuje, že obyčejná platba nic nepotvrdí.
+
+**Podepíšou jiní.** [Přátelé s vlastními klíči](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) řeknou, jestli tě zastihli. [Nezávislý svědek](/grand-finale/konektory/detekce/nezavisly-svedek/) má být navíc někdo, kdo z plánu nic nezíská. V dnešní simulaci ale podepisuje stejně jako každý jiný přítel a jeho nezávislost nikdo neověří.
+
+**Hlídají stroje.** [Pozorovatel okna](/grand-finale/konektory/detekce/pozorovatel-okna/) rozhodne, zda odpověď přišla včas, pozdě, nebo se to nedá poznat. [Nezávislé servery](/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/) pak kontrolují, že všechny vidí stejné záznamy. O tobě neříkají nic. A [pravidelný signál ze zařízení](/grand-finale/konektory/detekce/pravidelny-heartbeat/) je tu hlavně jako varování, protože hlásí jen to, že běží zařízení.
+
+Zbytek je **pouhý návrh a v simulaci není vůbec**: oznámení v telefonu, Telegram, Matrix, Slack a Discord, přístupový klíč, podpis PGP, oba druhy webhooků a dokumenty od soudu nebo z matriky. Ber je jako odpověď na otázku, kam to může směřovat, ne jako nabídku."""
+id = "article-choose"
+title = "Kód, podpis, člověk a hlídač"
+
+[[extra.article.sections]]
+body = """
+E-mail a SMS vypadají jako dobrá dvojice. Jsou to dvě sítě, dvě firmy a dva různé výpadky. Jenže obojí čteš na tomtéž telefonu. Když ti spadne do řeky, hlídač dál poctivě hlásí, že pošta i brána běží. Ticho se počítá a plán se zeptá přátel. Není to chyba, jen to předem věz. Lepší dvojici tvoří cesty, které leží na různých místech: třeba telefon a pracovní počítač.
+
+Další cesta ti navíc nepřidá jen pohodlí, přidá i dveře. Ve všech vzorových plánech stačí jediná platná odpověď kteroukoli cestou. Kdo se dostane do nejslabší z nich, může odpovědět za tebe a umlčet celý plán. Přidávej proto cesty, které opravdu střežíš. Tři napůl zapomenuté schránky jsou horší než jedna živá. Podpis to sám nespraví: dokud vedle něj stačí i kód, vejde se dovnitř ten, kdo přečte zprávu.
+
+Pak nastav, kolik cest musí prokazatelně fungovat. U Jany jsou to dvě ze tří cest, u Kláry v horách stačí jedna ze dvou cest, Mai má jen jednu. Přísnější nastavení znamená víc pauz a méně omylů. Mírnější naopak. Co je pro tebe horší, poznáš na [běhu s výpadkem brány](/grand-finale/simulace/vypadek-kontaktu/).
+
+Opatrně i s lidmi. Manželé, kteří si všechno řeknou, jsou dva podpisy, ale jeden zdroj. Lepší je sestra a kolega, kteří se sotva znají. Podobně tři servery u jedné firmy spadnou spolu. Počet tě uklidní, ale záleží na tom, co mají společného."""
+id = "article-together"
+title = "Dvě cesty v jedné kapse"
+
+[[extra.article.sections]]
+body = """
+Obvyklá chyba je vybrat podle dobrého dne. V práci u stolu je podpis hračka a pracovní pošta nejrychlejší cesta. Jenže plán tě bude nejvíc potřebovat ve chvíli, kdy u stolu nejsi. Pracovní schránka zmizí spolu s prací, klíč zůstane v zamčené kanceláři. Zeptej se, co z toho zvládneš nemocný, na cizím telefonu a bez nabíječky.
+
+Druhá chyba je věřit zeleným znakům. Zpráva „odesláno“, dvě fajfky u textu nebo otevřený odkaz nejsou tvůj hlas. Umějí je udělat stroje samy, jak ukazuje běh, kde [automaty pracují místo Tomáše](/grand-finale/scenare/aktivita-neni-potvrzeni/). Ani hlídač cest neví všechno. Pozná, že brána pracovala. Nepozná spam, vypnuté zvonění ani telefon v šuplíku.
+
+Stránka poskytovatele, na které svítí „vše v pořádku“, pomůže ještě méně. Mluví za celou službu, ne za tvoji schránku. Zkouška má proto jít co nejpodobnější cestou, jakou se ptá plán. A protože i hlídač může mlčet, potřebuje dohled také: když jeho hlášení chybí, bere se to jako nejistota, ne jako dobrá zpráva.
+
+Třetí chybu udělá spíš někdo jiný než ty. Jakmile se ví, že odpovídáš kódem, může se za plán vydávat kdokoli. To, že zpráva chce kód, vůbec neznamená, že je pravá. Neklikej na odkaz v ní. Když tě něco zarazí, třeba přišla mimo obvyklý den, otevři si plán sám, jak jsi zvyklý, a zjisti, jestli se opravdu ptal. Heslo, platební kartu ani kód z banky po tobě plán nechce nikdy.
+
+A poslední: plán úplně bez hlídačů působí klidně, protože nikoho neobtěžuje. Ve skutečnosti skončí každé tvoje ticho [neznámým stavem](/grand-finale/zpetna-vazba/neznamy-stav/) a přátelé se nedozvědí nic."""
+id = "article-trouble"
+title = "Vybíráš pro svůj nejhorší týden"
+
+[[extra.article.sections]]
+body = """
+Celé je to zatím simulace, takže skutečnou [výzvu](/grand-finale/slovnik/#challenge) ti nikdo nepošle. Vyzkoušet si ale můžeš sám sebe. Popros kamaráda, ať ti někdy v příštích dnech pošle jedno slovo cestou, kterou sis vybral, a neříká kdy. Ty ho máš opsat zpátky. Uvidíš, za jak dlouho si ho všimneš. Podle toho poznáš, jak dlouhé [okno](/grand-finale/slovnik/#window) potřebuješ, líp než z jakékoli tabulky. Zkus to i v týdnu, kdy jsi na cestách.
+
+Podobně zkus druhou polovinu. Zeptej se lidí, které bys do plánu zapsal, co by udělali, kdybys nebral telefon. Když všechny napadne jen zavolat znovu, potřebuješ ještě někoho, kdo k tobě může zajít. Zvlášť se zeptej toho nejspolehlivějšího, kdo by ho zastoupil o dovolené. Co přesně po nich plán bude chtít, projdete spolu v lekci o [lidech, kterým věříš](/grand-finale/akademie/duveryhodni-lide/).
+
+Kdo chce rozumět tomu, co se s odpovědí stane potom, najde všechny kontroly u [ověření důkazů](/grand-finale/funkce/overeni-dukazu/). Až budeš mít cesty i lidi, teprve má cenu přemýšlet, co se má komu předat. Tím se zabývá [druhá rodina konektorů](/grand-finale/konektory/predani/)."""
+id = "article-start"
+title = "Zkouška na obyčejném úterý"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -425,7 +584,7 @@ use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Podvržen
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 valid = "Platí jen podpis klíčem, který jsi do plánu zaregistroval předem, nad výzvou s otiskem plánu, číslem cyklu a nonce, s ověřením uživatele (otisk, obličej nebo PIN) a pro adresu stránky plánu. Rozhoduje čas, kdy podpis přijal hostitel. Pouhé otevření stránky nebo přihlášení bez výzvy nic nepotvrzuje."
 what = "Otevřeš stránku plánu a potvrdíš výzvu přístupovým klíčem, stejně jako se přihlašuješ do banky nebo k e-mailu. Zařízení podepíše čerstvou výzvu a adresu stránky klíčem, který z něj nikdy neodejde. Plán z podpisu pozná, že jsi to byl ty, teď a na správné stránce."
-who = "Pro každého, kdo už přístupové klíče používá nebo nechce řešit hesla: rodiny, lidé bez technického zázemí i novináři, kteří chtějí ochranu proti phishingu. Kdo se nechce spoléhat na jedno zařízení, zaregistruje dva klíče."
+who = "Pro každého, kdo už přístupové klíče používá nebo nechce řešit hesla: rodiny, lidé bez technického zázemí i novináři, kteří chtějí ochranu proti phishingu. Kdo se nechce spoléhat na jedno zařízení, přidá druhý kanál, kde odpoví kódem."
 words = "Přístupový klíč (passkey) Passkey Přístupový klíč (passkey) · Potvrzení přístupovým klíčem bez hesla · Passkey · Checking in with a passkey, no password · heslo · password · hesel · hesla · přihlašovací údaje · passkey · webauthn · přístupový klíč Vstupní konektory Potvrdit podepsanou odpovědí"
 
 [[extra.items]]
@@ -541,7 +700,7 @@ use_cases = ["activity-not-proof", "regular-check-in"]
 valid = "Heartbeat se zapíše jako činnost, pokud přijde od zaregistrovaného zdroje. Rozhoduje čas přijetí na hostiteli. Za potvrzení cyklu se nepočítá nikdy, ani když přijde přesně v okně."
 what = "Heartbeat je pravidelný signál od zařízení nebo skriptu: telefon, server nebo plánovaná úloha se ozve každou hodinu. Je to lákavé, protože nevyžaduje žádnou práci. Právě proto to není potvrzení. Plán heartbeat zapíše jako automatickou činnost, ukáže ho v časové ose a cyklus potvrdí jen tvá podepsaná odpověď."
 who = "Pro každého, kdo by si přál, aby se plán potvrzoval sám. Tento konektor existuje hlavně proto, aby bylo vidět, proč to nejde, a co heartbeat naopak říct umí."
-words = "Pravidelný heartbeat Scheduled heartbeat Pravidelný heartbeat · Pravidelný heartbeat: proč automat nepotvrdí, že žiješ · Scheduled heartbeat · A scheduled heartbeat, and why automation cannot confirm you Vstupní konektory Sledovat systémy a dostupnost"
+words = "Pravidelný heartbeat Scheduled heartbeat Pravidelný heartbeat · Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty · Scheduled heartbeat · A scheduled heartbeat, and why automation cannot confirm you Vstupní konektory Sledovat systémy a dostupnost"
 
 [[extra.items]]
 description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
@@ -561,7 +720,7 @@ status_label = "simulováno"
 title = "Pozorovatel okna"
 use_case_titles = ["Pozdní odpověď cyklus zastaví", "Výpadek kontaktu: neznámý stav místo eskalace", "Běžné potvrzení: odpovíš a nic se neděje"]
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
-valid = "Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením. Zmeškání platí jen tehdy, když zdraví každého kanálu výzvy bylo ověřené po celé okno. Odpověď přijatá po zavření se zapíše jako pozdní a okno už nepotvrdí."
+valid = "Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením. Zmeškání platí jen tehdy, když zdraví každého kanálu výzvy bylo ověřené po celé okno. Odpověď přijatá po zavření okno už nepotvrdí, ale platná ještě zastaví cyklus, dokud neskončí ochranná lhůta."
 what = "Každá výzva otevře okno, ve kterém můžeš odpovědět. Pozorovatel okna hlídá, kdy se otevřelo a kdy zavřelo, co v něm přišlo a jestli byly kanály po celou dobu prokazatelně zdravé. Z toho plyne jeden ze tří výsledků: potvrzeno, zmeškáno, nebo neznámo. Zmeškáno je jen ticho na kanálech, které po celé okno fungovaly; všechno ostatní je neznámo a plán počká."
 who = "Pro každého, kdo nechce, aby výpadek pošty nebo sítě vypadal jako jeho mlčení. Zvlášť pro lidi s nespolehlivým připojením: novináře na cestách, lidi v oblastech konfliktu."
 words = "Pozorovatel okna Check-in window observer Pozorovatel okna · Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo · Check-in window observer · A window observer: when silence is a miss, and when it is unknown Vstupní konektory Sledovat systémy a dostupnost"
@@ -630,7 +789,7 @@ status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
 use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Předání digitálního archivu určenému příjemci", "Výpadek kontaktu: neznámý stav místo eskalace", "Plánovaná nepřítomnost: odvolání předem nestačí"]
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
-valid = "Platí jen odpověď podepsaná klíčem přítele, kterého jsi zaregistroval předem, a vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas, kdy ji přijal hostitel plánu. Na tom, že tě nezastihli, se musí shodnout aspoň tolik přátel, kolik plán vyžaduje; jedno potvrzení, že jsi v pořádku, stačí k uzavření cyklu."
+valid = "Platí jen odpověď podepsaná klíčem přítele, kterého jsi zaregistroval předem, a vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas, kdy ji přijal hostitel plánu. Na tom, že tě nezastihli, se musí shodnout aspoň tolik přátel, kolik plán vyžaduje; k uzavření cyklu ve vzorových plánech stačí jeden podpis, že tě někdo zastihl."
 what = "Když se v okně neozveš, plán se zeptá přátel, které sis do něj sám zapsal. Každý z nich podepíše jednoduchou odpověď: zastihl jsem ho, nebo jsem ho nezastihl. Jedno potvrzení, že jsi v pořádku, cyklus uzavře. Aby plán pokračoval dál, musí se na tom, že tě nikdo nezastihl, shodnout předem stanovený počet přátel."
 who = "Pro každého, kdo má pár lidí, kteří by si všimli, že zmizel: rodinu, blízké kamarády, kolegy z redakce. Hodí se i tam, kde ti technika může vypadnout, ale lidé kolem tebe zůstávají."
 words = "Potvrzení od důvěryhodných přátel Trusted friend attestation Potvrzení od důvěryhodných přátel · Když se neozveš: potvrzení od přátel, kterým věříš · Trusted friend attestation · Friends you trust confirm whether they reached you · přítel · přátel · přátelé · friend · friends Vstupní konektory Doložit stav člověkem nebo dokumentem"
@@ -732,24 +891,19 @@ path = "konektory/predani/"
 title = "Konektory předání"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
 
 [[extra.tree]]
 alt = "answer-the-challenge"

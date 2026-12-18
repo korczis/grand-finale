@@ -20,8 +20,8 @@ kind_singular = "Event"
 lang = "en"
 lead = "The window is the time you have to answer. Its end is one of the cycle's most important decisions, and in an ordinary plan it has three possible outcomes. A plan that handles your signed SOS adds a fourth, which may lead only to a safety notice, never to the release of a document."
 motives = ["You want the decision at the end of the window to be predictable and checkable afterwards.", "You want a technical outage never to look like your silence."]
-og_alt = "The window closes: confirmed, verified silence, or unknown – A Grand Finale card illustrating the made-up people the page is for: When the window ends, the plan decides only on what it received by…"
-og_image = "social/en/activity-window-closed.png"
+og_alt = "The window closes: confirmed, verified silence, or unknown – A Grand Finale card picturing the made-up people the page is for: When the window ends, the plan decides only on what it received by then…"
+og_image = "social/en/activity-window-closed.jpg"
 path = "en/activity/window-closed/"
 position = [6, 12]
 readers = ["everyone"]
@@ -185,6 +185,22 @@ description = "A record of whether a channel worked and delivered everything. On
 id = "channel-health-recorded"
 path = "en/activity/channel-health-recorded/"
 title = "Channel health recorded: could you be reached at all?"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.read_in]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
 
 [[extra.related]]
 key = "actions"

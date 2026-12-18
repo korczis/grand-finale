@@ -18,8 +18,8 @@ id = "blockchain-signed-message"
 kind = "connector"
 lang = "en"
 lead = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
-og_alt = "Checking in with a message signed by your wallet key – A Grand Finale card illustrating the made-up people the page is for: Documented. Answer the challenge with a message signed by your wallet's…"
-og_image = "social/en/connector-blockchain-signed-message.png"
+og_alt = "Checking in with a message signed by your wallet key – A Grand Finale card picturing the made-up people the page is for: Documented. Answer the challenge with a message signed by your wallet's key…"
+og_image = "social/en/connector-blockchain-signed-message.jpg"
 path = "en/connectors/detection/blockchain-signed-message/"
 readers = ["self-hosters"]
 role = "authenticator"
@@ -37,6 +37,93 @@ id = "channel.chain"
 label = "registered, inert"
 status = "inert"
 summary = "A chain may carry a signed response; public metadata leaks timing."
+
+[extra.article]
+characters = 5088
+checklist = ["Find your address in a public blockchain explorer and read it through a stranger's eyes.", "List who knows your main address, for instance because they once sent money to it.", "Work out where a new address would get small change for fees without giving you away.", "Find out what exactly your wallet shows on its display before it signs anything.", "Have a way in the plan that does not rest on cryptocurrency."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/simulate/activity-is-not-proof/"
+title = "Simulation: Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.questions]]
+a = "Hardly. With such an account the exchange holds the key and you only have a login. So the signature would not be made by your key but by theirs, and a company you wanted to avoid would decide everything. You need a wallet whose key is in your own hands."
+q = "Can a wallet held at an exchange answer for me?"
+
+[[extra.article.questions]]
+a = "Then it does not confirm the window, even though you sent it in time. Once the plan receives it, it can still stop the [cycle](/grand-finale/en/glossary/#cycle), as long as the [hold](/grand-finale/en/glossary/#hold) has not ended. Do not rely on that or sit waiting for it: if the entry hangs for long, answer by your second way."
+q = "What if my answer is stuck in the queue until the window ends?"
+
+[[extra.article.sections]]
+body = """
+Tomáš keeps a hardware wallet in the drawer under the printer. When the [plan](/grand-finale/en/glossary/#plan) asks, he takes it out, plugs it in, reads on the small display what he is signing and confirms it with a button. Then the message waits for the network to pick it up. Sometimes that takes a moment, sometimes he can have dinner meanwhile. The [window](/grand-finale/en/glossary/#window) in the sample plan is 7 days, so even a slow evening fits in.
+
+Two small things can still catch him out. There has to be a little money at the address, or there is nothing to pay for the entry with. And the fee changes: what was enough for ten answers last year may not cover three this year. An empty address cannot answer, however good its key.
+
+The display deserves more attention than the price, though. A signature in a wallet may mean "I am here", but it may also approve a transfer of money. If you tap without reading, you pick up the very habit that fraudsters wait for. Here a [deliberate answer](/grand-finale/en/rules/deliberate-confirmation/) also defends your own account."""
+id = "article-day"
+title = "Small change for a fee and a look at the display"
+
+[[extra.article.sections]]
+body = """
+Try to answer that in concrete terms, with a name or at least a role. If nobody comes to mind, you do not need a blockchain. Its only real advantage is that it has no operator whom somebody could ring up to have you cut off. Everything else about it is a drawback: the fees, the waiting, and above all that an entry cannot be taken back.
+
+A [PGP signature](/grand-finale/en/connectors/detection/pgp-signed-challenge/) gives proof just as strong. It costs nothing, you can send it by any route, and it leaves no public [trace](/grand-finale/en/glossary/#trace). Ordinary [e-mail](/grand-finale/en/connectors/detection/email-check-in/) does have an operator, but it tends to fail for hours rather than for good. And beware of a common mistake: when your internet at home is down, you cannot get to the blockchain either. It protects you from a service being switched off, not from your connection being switched off.
+
+So who is left? Somebody who uses a wallet every week, knows their way around fees and has reason to expect that their accounts may be closed. For them it is a sensible reserve. For everybody else it is more of an interesting toy than a way for a plan to stand on."""
+id = "article-choose"
+title = "Who would want to switch off your other ways?"
+
+[[extra.article.sections]]
+body = """
+Tomáš wants to be careful. He sets up a new address, publishes it nowhere, and means to use it for answers only. Then he sends it a little money for the fees. From his main wallet, where else. With that he has joined the two addresses by a transfer anyone can look up, and no later step undoes it.
+
+Who would care? Perhaps somebody who once paid Tomáš for a job and so knows his main address. From there they get to the other one, and find entry after entry in a steady rhythm. They need not understand the content. It is enough to see that the latest entry is missing. So a stranger may learn of Tomáš's silence before his [friends](/grand-finale/en/glossary/#friend) do, whom the plan has yet to ask.
+
+You find out only by walking the path yourself, from the main address outwards. If it leads to the answers, all you can do is limit the harm: take another way and [sign a new version of the plan](/grand-finale/en/actions/revise-a-plan/). The past entries stay where they are. That is why this question belongs before the first deposit and not after it. What an adversary can read from such traces is summed up in the [threat model](/grand-finale/en/architecture/threat-model/)."""
+id = "article-trouble"
+title = "The first deposit gives you away"
+
+[[extra.article.sections]]
+body = """
+The plan does not watch any blockchain, and an answer sent over one is not even simulated yet. So send nothing anywhere, and set up no address for the plan's sake. The most useful experiment is free: open a public explorer, enter the address you already have and try to recognise yourself in it. When are you usually awake? When does your pay come in? How often have you gone quiet? If that makes you uneasy, you also have your answer on whether to send check-ins this way. But whoever runs the explorer may see where a question about an address comes from. If you have a reason to hide, do not enter yours.
+
+Then play the [week in which only machines ran for Tomáš](/grand-finale/en/simulate/activity-is-not-proof/). After 4 days a transaction takes place, and the plan writes it down and concludes nothing from it. The payment went out, and still nobody had answered. Why that is right is stated by the rule that [activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/).
+
+If what draws you to a blockchain is mainly independence from somebody else's company, you need not make anything public for it. [People who run their own services](/grand-finale/en/for/self-hosters/) face a similar question, and their answers do without a wallet."""
+id = "article-today"
+title = "Look at yourself from outside"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -154,19 +241,14 @@ kind = "simulator capability"
 ref = "channel.chain.simulated"
 
 [[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
-
-[[extra.tags]]
 id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [extra.task]
 path = "en/connectors/detection/#confirm-with-a-signature"
@@ -175,7 +257,7 @@ title = "Confirm with a signature"
 [extra.text]
 configure = ["Create a separate address just for check-ins and register it.", "Sign a test challenge to make sure your wallet can produce the signature.", "Choose how often a challenge comes and how long you have to answer; allow for network queues.", "Decide whether a public timing trail is acceptable, or choose another channel."]
 demo = "The automated activity simulation shows an ordinary wallet transaction during the window. The host records it and refuses it as confirmation, just like a commit or a scheduled post."
-failure = "When the network is congested or the observer sees no new blocks, the window ends as unknown and the plan waits. A message that lands in a block after the window closes is recorded as late. A message signed by another key or without the code is refused."
+failure = "When the network is congested or the observer sees no new blocks, the window ends as unknown and the plan waits. A message that lands in a block after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A message signed by another key or without the code is refused."
 inputs = ["a challenge with the plan fingerprint, cycle number and nonce", "a message signed by the registered address's key"]
 interacts = "A resilient addition to email or SMS. A window observer watches whether the network worked for the whole window; without one, silence is only unknown."
 name = "Signed blockchain message"

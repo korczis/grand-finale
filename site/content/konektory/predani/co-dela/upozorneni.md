@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "release"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: upozornění · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto…"
-og_image = "social/cs/facet-release-role-notification.png"
+og_alt = "Co dělá: upozornění · Konektory předání – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Dá někomu vědět, že se něco děje. Neobsahuje nic citlivého. Konektory předání s touto…"
+og_image = "social/cs/facet-release-role-notification.jpg"
 path = "konektory/predani/co-dela/upozorneni/"
 readers = ["everyone"]
 title_tag = "Co dělá: upozornění · Konektory předání · Grand Finale"
@@ -337,19 +337,24 @@ path = "konektory/predani/co-dela/zverejneni/"
 value = "public-disclosure"
 
 [[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

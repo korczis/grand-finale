@@ -17,8 +17,8 @@ graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partit
 id = "safe-path-to-action"
 kind = "rule"
 lang = "en"
-og_alt = "A safe path to an effect – A Grand Finale card illustrating the made-up people the page is for: Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The…"
-og_image = "social/en/rule-safe-path-to-action.png"
+og_alt = "A safe path to an effect – A Grand Finale card picturing the made-up people the page is for: Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The…"
+og_image = "social/en/rule-safe-path-to-action.jpg"
 path = "en/rules/safe-path-to-an-effect/"
 proposed = false
 questions = []
@@ -489,6 +489,22 @@ description = "After the coordinators agree, a hold set in advance runs. Up to a
 id = "hold-running"
 path = "en/activity/hold-running/"
 title = "The hold is running: the last moment to stop everything"
+
+[[extra.read_in]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.read_in]]
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

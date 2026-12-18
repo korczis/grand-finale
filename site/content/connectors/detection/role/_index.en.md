@@ -14,8 +14,8 @@ facet_text = "What the connector does in the plan: it carries, proves, attests, 
 family = "detection"
 kind = "connector-facet"
 lang = "en"
-og_alt = "What it does · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: What the connector does in the plan: it carries, proves, attests, watches, delivers or…"
-og_image = "social/en/facet-detection-role.png"
+og_alt = "What it does · Detection connectors – A Grand Finale card picturing the made-up people the page is for: What the connector does in the plan: it carries, proves, attests, watches, delivers or changes…"
+og_image = "social/en/facet-detection-role.jpg"
 path = "en/connectors/detection/role/"
 readers = ["everyone"]
 title_tag = "What it does · Detection connectors · Grand Finale"
@@ -82,9 +82,9 @@ label = "node agreement"
 path = "en/connectors/detection/role/agreement/"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
 id = "trusted-people"
@@ -92,14 +92,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
-
-[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.values]]
 count = 7

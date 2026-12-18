@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
-og_alt = "Operational handover: who takes over your servers and services – A Grand Finale card illustrating the made-up people the page is for: Proposed. When you stop checking in, your successor receives a…"
-og_image = "social/en/connector-operational-handover.png"
+og_alt = "Operational handover: who takes over your servers and services – A Grand Finale card picturing the made-up people the page is for: Proposed. When you stop checking in, your successor receives a map…"
+og_image = "social/en/connector-operational-handover.jpg"
 path = "en/connectors/release/operational-handover/"
 readers = ["self-hosters", "maintainers-founders", "family-business"]
 reversibility = "revocable"
@@ -37,6 +37,93 @@ title_tag = "Operational handover: who takes over your servers and services"
 view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
+
+[extra.article]
+characters = 5338
+checklist = ["For a week, write down every time you touch the running systems, even for two clicks.", "For each service, note whose e-mail gets the password reset and whose card pays.", "Split the list into what your successor should know and what they should be allowed to do.", "Agree with them who rings whom if you come back in the middle of a handover.", "Let them restore one backup from your notes, and do not help.", "Put their name on the list of things that get checked when somebody leaves the company."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
+
+[[extra.article.links]]
+path = "en/activity/stand-down-received/"
+title = "Stand-down received: your signature stops the cycle"
+
+[[extra.article.links]]
+path = "en/connectors/release/domain-and-dns-handover/"
+title = "Handing a domain and its DNS to a successor, registrar's way"
+
+[[extra.article.links]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.questions]]
+a = "Name one who starts and a second as a stand-in, and write to both which is which. Two people with the same role and no order will either repair the same thing against each other, or each will wait for the other to begin."
+q = "Should I name two successors, so that at least one responds?"
+
+[[extra.article.questions]]
+a = "Show them the bill instead of the servers: what stops working on the first day, who notices and how many people will ring. If even then nobody wants to be the successor, it is more honest to hire an outside company than to enter somebody who does not know they are in the plan."
+q = "What if nobody in the company wants to hear about my systems?"
+
+[[extra.article.sections]]
+body = """
+Ask an administrator what they did for the systems this week and they will say: nothing, it all runs. Then try writing it down. On Monday you confirm the payment for a domain, because otherwise it would not go through. On Wednesday you restart the print server, as you do every Wednesday. On Thursday a message comes to your private mailbox saying that a provider is changing an address. You read it, correct one line and forget about it.
+
+Systems that "run by themselves" are made of such trifles. You will find none of them on a list of servers, and yet without them things start to crumble within weeks. Not with a bang but little by little, and your successor will not know why.
+
+So for the map the [plan](/grand-finale/en/glossary/#plan) might one day hand over, a week of notes is better than a drawing of the network. It also shows what only you [hold](/grand-finale/en/glossary/#hold) in person: a card, a mailbox, a phone for the [confirmation](/grand-finale/en/glossary/#confirmation) code. Anyone who looks after servers entirely alone will find similar questions on the page for [those who run the plan themselves](/grand-finale/en/for/self-hosters/)."""
+id = "article-day"
+title = "The week in which you supposedly do nothing"
+
+[[extra.article.sections]]
+body = """
+These are two different handovers, and quite often the first will do. If your colleague has access of their own and lacks only the knowledge, send them [a description of how things run](/grand-finale/en/connectors/release/infrastructure-runbook-handover/). It is text, it gives nobody any power, and even the simulation can at least try handing it over with a made-up document. If on the contrary they know everything but have nowhere to sign in, they need [access with a key of their own](/grand-finale/en/connectors/release/ssh-key-handover/).
+
+An operational handover joins the two, and so it calls for more care. With a role at the hosting company your successor also gets other people's data: orders, addresses, customers' messages. Those people have never heard of them. The role can be taken away, but what they have seen or downloaded cannot be wiped from their memory or their disk.
+
+Think of the successor too. They get the responsibility before they get a contract, and perhaps in a week when they have troubles of their own. So start with the smallest role that keeps things alive. The right to delete, to change the owner or to pay for more services can wait until people have talked it over."""
+id = "article-choose"
+title = "Should your successor know, or be allowed?"
+
+[[extra.article.sections]]
+body = """
+The handover has taken place, your successor is at work. A little later you open your laptop in a hotel and see that somebody has signed in to your server. It looks like an attack. You change the passwords and lock them out. At that moment they are moving a database, and the connection drops halfway. Both of you acted sensibly, and the customers bear the damage.
+
+The plan does not step in. For the plan it is over, and it [merely writes down](/grand-finale/en/activity/stand-down-received/) your late [stand-down](/grand-finale/en/glossary/#stand-down). The role does not vanish by itself, a person has to take it away. And your own access may have been cancelled meanwhile, just as you had agreed.
+
+One sentence at the top of the map helps: "When I come back I will touch nothing until we have spoken. Until then the decisions are yours." The other such trap is the post. Your successor has a role, but password resets still go to you, so the first forgotten password stops them. The same goes for the domain, where [the registrar has rules of its own](/grand-finale/en/connectors/release/domain-and-dns-handover/). Go through the services together one by one and ask of each who would get the letter. In the sample project the [hold before the handover](/grand-finale/en/use-cases/project-handover-to-successor/) lasts 72 hours. Extra time like that may decide whether you get in touch before there are two administrators."""
+id = "article-trouble"
+title = "You come back and there are two administrators"
+
+[[extra.article.sections]]
+body = """
+Today the plan switches on no role, not even as a rehearsal. The simulation can only hand over a made-up document, as [Jana's archive for her brother](/grand-finale/en/simulate/digital-archive-handover/) shows. Look at the time before the handover in it, and try to say what would happen to your systems before anybody gets to them at all.
+
+An afternoon with a colleague will tell you far more. Give them your notes, sit them down at the computer and ask them to restore yesterday's backup to a test machine. You sit next to them and keep quiet. Every place where they turn to you is a hole in the map. Write it down, do not answer at once. The first time there are surprisingly many.
+
+Then settle what need not wait for any plan: a second person at the domain registrar, a shared mailbox for invoices, an account of their own at the hosting company. Once these exist, all that is left for the plan is the moment when your successor should take the lead. And whenever any of it changes, [a new version of the plan has to be approved](/grand-finale/en/rules/authorized-revision/), otherwise it would point at somebody who no longer works there."""
+id = "article-today"
+title = "An hour in which you say nothing"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -339,6 +426,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
 [[extra.related]]
 description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
 family = "release"
@@ -440,24 +531,9 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-control-or-run-a-procedure"
@@ -466,7 +542,7 @@ title = "Hand over control or run a procedure"
 [extra.text]
 configure = ["Write down what you run, where it runs and what it depends on.", "Agree with your successor and prepare least-privilege roles for them at each service.", "Handle server and API access separately, with their own keys.", "Keep the map current; every change is a new authorized revision of the plan."]
 demo = "The archive handover simulation shows the path from silence through friends' attestations and the coordinators' agreement to the hold. An operational handover would follow the same path, but the simulator does not model it yet."
-failure = "Without enough evidence nothing is handed over. When a role cannot be activated, that is recorded and retried; activating the same role twice changes nothing."
+failure = "Without enough evidence nothing is handed over. When a role cannot be activated, that is recorded. Today's version cannot retry it; a later attempt would do no harm, because activating the same role twice changes nothing."
 inputs = ["the map of operations", "the list of roles for your successor", "the plan's decision"]
 interacts = "Usually the first step, followed by the SSH access and API token handovers. A team escalation can come earlier, so people know what is going on."
 name = "Operational handover"

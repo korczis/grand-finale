@@ -20,8 +20,8 @@ kind_singular = "Událost"
 lang = "cs"
 lead = "Mlčení něco znamená, jen když víme, že výzva k tobě mohla dorazit. Hlášení o stavu kanálu je ten doklad."
 motives = ["Výpadek telefonu nebo poštovního serveru nesmí vypadat jako tvoje mlčení.", "Než se plán zeptá tvých přátel, potřebuje doklad, že výzva k tobě mohla dorazit."]
-og_alt = "Hlášení o kanálu: dalo se tě vůbec zastihnout? – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s ním může plán brát…"
-og_image = "social/cs/activity-channel-health-recorded.png"
+og_alt = "Hlášení o kanálu: dalo se tě vůbec zastihnout? – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s ním může plán brát…"
+og_image = "social/cs/activity-channel-health-recorded.jpg"
 path = "udalosti/stav-kanalu/"
 position = [5, 12]
 readers = ["everyone"]
@@ -106,6 +106,26 @@ description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapí�
 id = "activity-ignored"
 path = "udalosti/aktivita-nepotvrzuje/"
 title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.read_in]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.read_in]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
 
 [[extra.related]]
 key = "people"

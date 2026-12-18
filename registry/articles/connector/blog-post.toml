@@ -1,0 +1,105 @@
+# Blog post: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš nad koncept datum, kdy jsi naposledy ověřil každé tvrzení v něm.",
+  "Zjisti, jestli tvůj blog při vydání sám nerozešle e-mail odběratelům.",
+  "Podívej se, jestli jde obrázek z konceptu otevřít bez přihlášení.",
+  "Domluv se s editorem, kdo odpoví lidem, o kterých článek mluví.",
+  "Rozhodni, kdy text zestárne natolik, že už vyjít nemá.",
+]
+en.checklist = [
+  "Write above the draft the date when you last checked every claim in it.",
+  "Find out whether your blog sends an e-mail to subscribers by itself when a post goes out.",
+  "See whether a picture from a draft opens without signing in.",
+  "Agree with your editor who will answer the people the post talks about.",
+  "Decide when the text will be too old to go out at all.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Koncept stárne rychleji než plán"
+en.title = "A draft ages faster than a plan"
+cs.body = """
+Leina reportáž o městských zakázkách je skoro hotová. Editor Marek ji četl, detail o zdroji je pryč. Zašifrovaný text vydrží čekat, jak dlouho bude potřeba. Jenže město čekat nebude. Úředník z třetího odstavce může změnit místo. Soud může rozhodnout jinak, než všichni čekali.
+
+V běžném týdnu by si toho Lea všimla a větu přepsala. U plánu to znamená víc než uložit soubor. Nový text má jiný otisk, starý podpis na něj neplatí a Lea musí [schválit novou verzi celého plánu](rule:authorized-revision). Je to otrava a zároveň užitečné varování. Koho to čeká každou chvíli, ten má v plánu článek, který tam nepatří.
+
+Lépe tam sedí text, který se nemění: poděkování čtenářům, vysvětlení, proč blog utichl, popis rozdělané práce. Živá reportáž patří k živému člověku, v Leině případě k Markovi.
+"""
+en.body = """
+Lea's investigation into the town's contracts is almost ready. Her editor Marek has read it, and the detail about the source is gone. The encrypted text can wait as long as it has to. But the town will not wait. The official in the third paragraph may change jobs. A court may decide differently from what everyone expected.
+
+In an ordinary week Lea would notice and rewrite the sentence. With a plan that means more than saving a file. The new text has another fingerprint, the old signature does not cover it, and Lea has to [approve a new version of the whole plan](rule:authorized-revision). It is a nuisance, and also a useful warning. If it keeps happening to you, the plan holds a post that does not belong there.
+
+A text that does not change fits better: thanks to the readers, a note on why the blog has gone quiet, a description of unfinished work. A living story belongs with a living person, in Lea's case with Marek.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Kdo zvedne telefon v den vydání?"
+en.title = "Who picks up the phone on the day it runs?"
+cs.body = """
+Článek něco tvrdí. Ten, o kom mluví, se může ohradit, a čtenář může najít chybu. Rozhodni se proto podle jediné věci: kdo jim toho dne odpoví. Když si nikoho takového nevybavíš, text o druhých lidech nevydávej, i kdyby byl sebelepší.
+
+Nejčastěji vyjde líp dát ho editorovi. [Soukromé předání podkladů](connector:private-document-handover) mu nechá možnost doplnit, zkrátit, nebo nevydat vůbec. I vzorový [plán s důvěrným balíkem](use_case:confidential-bundle) má příjemce jen dva, redaktora a právníka. Blog mezi nimi není. Platíš tím, že poslední slovo má redakce.
+
+Vlastní blog dává smysl tam, kde mluvíš jen za sebe. Odběratelé se o článku dozvědí hned, kdežto [samostatnou stránku](connector:static-website) by museli najít. To je výhoda, dokud je v textu všechno v pořádku. Jakmile není, otočí se proti tobě i proti tomu, o kom píšeš: chyba se rozešle všem, oprava skoro nikomu.
+"""
+en.body = """
+A post claims something. The person it speaks of may object, and a reader may find a mistake. So decide by a single thing: who will answer them on that day. If nobody comes to mind, do not publish a text about other people, however good it is.
+
+Most often it works out better to give it to an editor. [A private handover of the material](connector:private-document-handover) leaves them free to add, to cut, or not to run it at all. Even the sample [plan with a confidential bundle](use_case:confidential-bundle) has only two recipients, an editor and a lawyer. A blog is not among them. Your price is that the newsroom has the last word.
+
+A blog of your own makes sense where you speak only for yourself. Subscribers hear of the post at once, while they would have to find [a separate page](connector:static-website). That is an advantage as long as everything in the text is right. Once it is not, it turns against you and against the person you wrote about: the mistake goes out to everyone, the correction to hardly anybody.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Obrázek byl venku dřív než článek"
+en.title = "The picture was out before the post"
+cs.body = """
+Lea drží koncept mimo redakční systém. Řekněme ale, že si tam předem nahraje aspoň fotku smlouvy, ať je všechno připravené. V řadě systémů dostane takový soubor veřejnou adresu hned při nahrání, i když článek k němu nikdy nevyšel. Kdo adresu uhodne nebo dostane, vidí smlouvu. A pokud na jejím okraji zůstala rukou psaná poznámka, pozná možná i toho, kdo ji vynesl.
+
+Druhé překvapení přijde po vydání. Blog může být nastavený tak, že nový článek sám rozešle odběratelům a ohlásí ho na připojených účtech. Schválil jsi jeden text na jednom místě. Ve skutečnosti odejde kopie do každé schránky a odtud ji žádné mazání nevytáhne.
+
+Obojí poznáš předem na úplně nevinném článku. Nahraj k němu obrázek, odhlas se a ještě před vydáním ho zkus otevřít z cizího počítače. Pak článek vydej a sleduj, kam všude se zpráva o něm dostala. A zdroji nikdy neslibuj bezpečí jen proto, že jde zatím o koncept. Co je v sázce z jeho strany, ukazuje stránka pro lidi s [důvěrným balíkem dokumentů](audience:whistleblowers).
+"""
+en.body = """
+Lea keeps the draft outside the content management system. But say she uploads at least a photo of the contract in advance, to have everything ready. In many systems such a file gets a public address the moment it is uploaded, even if its post never appeared. Whoever guesses that address, or is given it, sees the contract. And if a handwritten note was left in its margin, they may also recognise who carried it out.
+
+The second surprise comes after publication. A blog may be set to send each new post to subscribers by itself and to announce it on linked accounts. You approved one text in one place. In fact a copy goes to every inbox, and no deletion will get it out of there.
+
+You can find out both in advance with a perfectly innocent post. Upload a picture to it, sign out, and try to open the picture from another computer before the post is out. Then publish it and watch where news of it turns up. And never promise a source safety only because it is still a draft. What is at stake on their side is shown on the page for people with [a confidential bundle of documents](audience:whistleblowers).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Dopis editorovi místo hotového článku"
+en.title = "A letter to the editor instead of a finished post"
+cs.body = """
+Vydat článek na blogu tahle verze neumí, ani když jen simuluje. Za pozornost stojí běh, ve kterém má Tomáš [přísnější pravidlo pro stejné ticho](simulation:cautious-policy). Po prvním zmeškaném cyklu plán jen počká na další výzvu. Po druhém podepíšou dva přátelé, třetí nic, a plán se zastaví. U článku, který může někomu zničit pověst, je to správný konec. Jen počítej s tím, že [pauzu plán nikomu neohlásí](guide:plan-paused).
+
+Dnes ti víc poslouží dopis editorovi. Napiš mu, kde text leží, co je ověřené a co je teprve podezření. A pak to, co lidé vynechávají: co s textem rozhodně nedělat. Koho nejmenovat, koho se předem zeptat a po kterém datu nic nevydávat bez nové kontroly. Právě tahle část chrání ostatní.
+
+Dopis mu předej osobně a nech ho nahlas zopakovat, co z něj pochopil. Uvidíš, kde sis jen myslel, že je to jasné. Jak vypadá plán z pohledu člověka na cestách, popisuje stránka pro [novináře v terénu](audience:journalists).
+"""
+en.body = """
+This version cannot publish a blog post, not even when it only simulates. What is worth watching is the run in which Tomáš has [a stricter rule for the same silence](simulation:cautious-policy). After the first missed cycle the plan merely waits for the next check-in. After the second, two friends sign, the third signs nothing, and the plan stops. For a post that could ruin somebody's good name, that is the right ending. Just bear in mind that [the plan announces a pause to nobody](guide:plan-paused).
+
+Today a letter to your editor will serve you better. Say where the text is, what has been checked and what is still only a suspicion. Then add what people leave out: what must not be done with it. Whom not to name, whom to ask first, and after which date nothing should run without a fresh check. This is the part that protects others.
+
+Hand the letter over in person and have them say back what they understood. You will see where you only thought it was clear. How a plan looks to someone on the road is described on the page for [journalists in the field](audience:journalists).
+"""
+
+[[question]]
+cs.q = "Můžu článek naplánovat přímo v blogu na určité datum?"
+en.q = "Can I schedule the post in the blog itself for a certain date?"
+cs.a = "Můžeš, ale blog se neptá, jestli jsi v pořádku. Vydá ho, i když sedíš u oběda a jen jsi zapomněl posunout datum. Plánu tím navíc nic nedokážeš, protože [sama aktivita není tvoje odpověď](rule:activity-is-not-confirmation)."
+en.a = "You can, but the blog does not ask whether you are all right. It will publish even when you are sitting at lunch and merely forgot to move the date. Nor does it prove anything to the plan, because [activity alone is not your answer](rule:activity-is-not-confirmation)."
+
+[[question]]
+cs.q = "Co když mě někdo požádá, abych ho z připraveného článku vynechal?"
+en.q = "What if somebody asks me to leave them out of the prepared post?"
+cs.a = "Ber to vážně hned, po vydání už je pozdě. Zvaž, co se mu může stát a jestli článek jeho jméno opravdu potřebuje. Když ho vyškrtneš, podepiš novou verzi plánu a zeptej se editora, jestli ten člověk není poznat i bez jména."
+en.a = "Take it seriously now, because after publication it is too late. Consider what could happen to them and whether the post truly needs their name. If you cross it out, sign a new version of the plan, and ask your editor whether the person can still be recognised without it."

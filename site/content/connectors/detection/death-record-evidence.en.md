@@ -18,8 +18,8 @@ id = "death-record-evidence"
 kind = "connector"
 lang = "en"
 lead = "A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
-og_alt = "Death record evidence: a careful condition for final effects – A Grand Finale card illustrating the made-up people the page is for: Proposed. A death certificate can be a condition for effects that…"
-og_image = "social/en/connector-death-record-evidence.png"
+og_alt = "Death record evidence: a careful condition for final effects – A Grand Finale card picturing the made-up people the page is for: Proposed. A death certificate can be a condition for effects that…"
+og_image = "social/en/connector-death-record-evidence.jpg"
 path = "en/connectors/detection/death-record-evidence/"
 readers = ["digital-legacy", "family-friends"]
 role = "evidence"
@@ -32,6 +32,97 @@ status = "proposed"
 status_label = "proposed"
 title_tag = "Death record evidence: a careful condition for final effects"
 view = "reference"
+
+[extra.article]
+characters = 5634
+checklist = ["Go through the things you want to hand over one day, and decide for each whether waiting or a mistake would do more harm.", "Ask for the official record as a condition only for what cannot be taken back.", "Ask the person you would name whether they could manage it. And name a deputy.", "Write your family one sheet: where the papers are, whom to ring and what is in no hurry.", "Set up the tools Google and Apple have for this. They work today."]
+minutes = 6
+outside = ["https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
+
+[[extra.article.links]]
+path = "en/connectors/detection/legal-document-verification/"
+title = "A legal document as a plan condition, never authorization"
+
+[[extra.article.links]]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/simulate/cautious-policy/"
+title = "Simulation: The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.article.questions]]
+a = "As long as the [hold](/grand-finale/en/glossary/#hold) is running, you win: a signed [stand-down](/grand-finale/en/glossary/#stand-down) or a valid late answer is enough. Once the thing has been handed over, a note of your return changes nothing. That is why steps that cannot be taken back deserve a longer hold and more conditions."
+q = "What if I get in touch after somebody has already presented the record?"
+
+[[extra.article.questions]]
+a = "Because then it would be making enquiries about your life, and that is not its job. Access to a register would also mean one more place that keeps records about you. So the design counts only on a paper that one named person shows to another."
+q = "Why would the plan not check with the register itself?"
+
+[[extra.article.questions]]
+a = "Perhaps a little, but you need not begin with the paper. Begin with what you would like to leave to whom, and why. You will come by yourselves to the fact that some things should stay closed for long, and will probably say a few things no plan can hand over."
+q = "Will it not be hard for my children to talk about this condition?"
+
+[[extra.article.sections]]
+body = """
+For you this condition would mean a single evening's work. You sit down, go through what is in your [plan](/grand-finale/en/glossary/#plan), and of one thing or another you say: here I want more than silence and [friends](/grand-finale/en/glossary/#friend)' signatures. You name two people, write them a few lines and close it. In none of the weeks that follow will anybody ask you about it.
+
+It looks different from the other side. After a loss a family deals with a great many papers, and the same one is wanted by the authorities, the bank and the insurer. Each further "please also send us" hurts. The plan should not be one more counter in that row.
+
+So it makes sense to ask for next to nothing. One named person would show the register's record to another, once, and that would be the end of it. Nobody uploads anything. Write it to your family just as simply: "Eva will show it to Lea. Nobody will want anything more from you." But do not promise them that there is no hurry until you know how long the plan would wait for the paper. What else can go wrong in a handover, and what the plan looks after, is summed up under [safe handover](/grand-finale/en/topics/safe-handover/)."""
+id = "article-day"
+title = "One decision on one quiet evening"
+
+[[extra.article.sections]]
+body = """
+The answer differs from one thing to another, and that is why they do not all belong under the same condition. Family photographs a few weeks early seldom hurt anyone, while waiting would be hard on the brother. For them the route of [Jana's archive](/grand-finale/en/use-cases/digital-archive-handover/) is enough. The insurance number or the cellar keys should be with the family today, with no plan at all.
+
+At the other end lie things where a mistake is worse. Nobody can delete a published diary any more, and the people it describes will go on living with it. If its author comes home, they will be among them. Here the condition makes sense: better an archive that stays closed too long than one opened too early. A plan should be just as strict with anything that becomes a [public document](/grand-finale/en/connectors/release/public-document-release/).
+
+The related connectors answer other questions. A [legal document](/grand-finale/en/connectors/detection/legal-document-verification/) says who may act. [What friends attest](/grand-finale/en/rules/friend-attestation/) says whether anybody reached you. Neither of them, nor silence by itself, says anything about your life. The price of the condition is honest and hard: if the paper never comes to exist, what is closed stays closed, perhaps for good."""
+id = "article-choose"
+title = "What would do more harm: waiting or a mistake?"
+
+[[extra.article.sections]]
+body = """
+People think about fraud and about a mistake at the register. Something quieter is more likely. You name your sister, because she is closest to you. And for that very reason she will be the first who does not have the strength for it. The paper stays in its envelope, and she blames herself for letting you down.
+
+Two sentences written now take care of that. One: who stands in for her if she does not want to, or cannot. The other: nothing bad happens if nobody does it. The second matters more. It takes a duty off her shoulders and it is true, because without the paper the thing is simply not handed over.
+
+The other surprise is technical. The plan cannot wait for ever. It is not only about this record: in today's version every wait has an end. If something it needs is still missing by then, [the plan stops and only its author's signature starts it again](/grand-finale/en/feedback/plan-paused/). How a plan should wait for a paper that comes after a long time or never is something the design has yet to solve. It is easy to check: for each of your own "when"s, ask what happens if it does not come. If you do not know the answer, trust that thing to a person rather than to the plan."""
+id = "article-trouble"
+title = "The one who should bring it cannot"
+
+[[extra.article.sections]]
+body = """
+No part of this connector works today, it is a proposal and not even the simulation knows it. Still you can do the most valuable part. Take one sheet of paper and write on it where the important papers are, whom to ring and what can wait. Add something kind at the end. Put the sheet where at least one other person knows to look, and go through it with them once.
+
+For accounts, the big services have a way of their own. Google offers an [Inactive Account Manager](https://support.google.com/accounts/answer/3036546), where you decide yourself who gets access to what, and after how long. Apple has a [Legacy Contact](https://support.apple.com/en-us/102631). With that you choose a person in advance, and they later need an access key and an official paper. Property is settled by a will or, where there is none, by the law. Talk to a notary or a solicitor about it.
+
+How a plan behaves when one condition is missing is shown by [the run with the cautious rule](/grand-finale/en/simulate/cautious-policy/). Two signatures are not enough, the third does not come, and nothing is handed over. Once you have seen it, go back to your list and ask for which things such an ending would suit you. The whole of that thinking has a page of its own, about [a digital legacy](/grand-finale/en/for/digital-legacy/)."""
+id = "article-today"
+title = "What your family should find on one sheet"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
@@ -380,7 +471,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -560,7 +651,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -911,16 +1002,6 @@ use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "plann
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/detection/#a-person-or-a-document"

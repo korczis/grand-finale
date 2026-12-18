@@ -19,8 +19,8 @@ idempotent = true
 kind = "connector"
 lang = "en"
 lead = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
-og_alt = "An encrypted source code archive for named successors – A Grand Finale card illustrating the made-up people the page is for: Documented. A full copy of chosen repositories, encrypted for the people…"
-og_image = "social/en/connector-source-archive.png"
+og_alt = "An encrypted source code archive for named successors – A Grand Finale card picturing the made-up people the page is for: Documented. A full copy of chosen repositories, encrypted for the people you…"
+og_image = "social/en/connector-source-archive.jpg"
 path = "en/connectors/release/source-code-archive/"
 readers = ["self-hosters", "maintainers-founders", "researchers"]
 reversibility = "irreversible"
@@ -42,6 +42,93 @@ id = "action.encrypted_bundle"
 label = "planned"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
+
+[extra.article]
+characters = 4726
+checklist = ["Write a cover sheet: which repositories are in use and which are only kept for memory.", "Settle which successor will carry on and who only keeps the archive.", "Restore one repository from the copy on a computer where you are not signed in anywhere.", "Check whether large files and nested repositories are missing from the copy.", "Find the step in the plan that really hands the archive over, and read to whom."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.article.links]]
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.article.links]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.article.links]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/features/encrypted-bundle/"
+title = "Encrypted bundle handover"
+
+[[extra.article.links]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.questions]]
+a = "Then they cannot open the archive, and whoever runs the plan cannot help them. You have to encrypt it again for a new key and [register that key](/grand-finale/en/actions/register-a-key/). Ask about the key every time you refresh the archive. When it is needed, there will be nobody to ask."
+q = "What if a successor loses their key?"
+
+[[extra.article.questions]]
+a = "The exact list of versions, always. The libraries themselves when their licence allows it and when a successor would have trouble finding them elsewhere. With private ones this counts double: without them the archive is only good for reading."
+q = "Should I include other people's libraries the code rests on?"
+
+[[extra.article.sections]]
+body = """
+Jana opens the archive and sees dozens of repositories in alphabetical order. Ondra would point at once to the three the newsroom uses every day. Of the rest he would say they are experiments, an old version of the website and something he wrote at a weekend. But Ondra will not be there. The archive is complete, and that is exactly why nobody can find their way in it.
+
+The most valuable page in the whole bundle is therefore the one without code. It only has to say what runs, who uses it, what it is built from and what may be thrown away. A date at the top tells how old the copy is.
+
+Remember the people who do not show in the archive, too. Ondra wrote tools for a newsroom. A folder named after a source may have stayed in the settings or the tests. Only two people open the archive, but one of them may pass it on, and then nobody gets it back. How to part what is needed from what is sensitive is covered by the topic of [a safe handover](/grand-finale/en/topics/safe-handover/)."""
+id = "article-day"
+title = "Dozens of folders and no cover sheet"
+
+[[extra.article.sections]]
+body = """
+Ondra wants to give the archive to both Jana and Marek, because two copies are safer than one. For keeping it, that is true. For carrying on, it is not. Both receive the same thing, both fix something in good faith, and in time there are two projects of one name. So write into the archive itself who carries on. The other only holds a copy in case the first cannot.
+
+If each is to take over a different part, one shared copy is wrong. Better is a [package divided by recipient](/grand-finale/en/connectors/release/multi-recipient-package/), where Jana does not see what belongs to Marek.
+
+And if what matters is the address people are used to, an archive does not help at all. A new maintainer builds the project again from it, but somewhere else. Only a [repository transfer](/grand-finale/en/connectors/release/repository-transfer-to-successor/) keeps the old address, and that in turn depends on the service and on the successor accepting it. The archive is a rescue copy, the transfer is a continuation. Whoever can will prepare both, the archive first, because it needs nobody's permission."""
+id = "article-choose"
+title = "Two successors, two truths"
+
+[[extra.article.sections]]
+body = """
+The worst fault of an archive is not that it fails to open. That comes out at once. It is worse when it opens and the essential part is missing. Git sometimes stores large files elsewhere and leaves only a pointer in the history. Nested repositories are only pointers too. And a private library the tool cannot be built without sits under the same account that has meanwhile gone.
+
+At his own computer Ondra does not notice. Everything missing is on his disk, or is quietly downloaded because he is signed in. That is why you try a restore elsewhere: on somebody else's computer, without his account and with the network off. What cannot be built there, Jana will not build either.
+
+The second unpleasant discovery waits in the [plan](/grand-finale/en/glossary/#plan). In his [sample project handover](/grand-finale/en/use-cases/project-handover-to-successor/) Marek has a source archive listed, but no step gives it to anyone. The successor there receives only the runbook. A document on the list does not yet mean that somebody gets it."""
+id = "article-trouble"
+title = "The copy opens, but nothing can be built from it"
+
+[[extra.article.sections]]
+body = """
+Handing over an archive exists today only as a simulation with a made-up document. Play it with the example of [Jana and her brother](/grand-finale/en/simulate/digital-archive-handover/) and notice how much had to come together before he got the document. The [encrypted bundle](/grand-finale/en/features/encrypted-bundle/) is still a proposal, so do not trust the plan with real code.
+
+The copy, though, you can prepare now. The command `git clone --mirror` downloads a repository with all its [branches](/grand-finale/en/glossary/#branch) and tags. Inside it, `git bundle create project.bundle --all` turns the whole history into one file and `git bundle verify project.bundle` checks it. On the other computer `git clone project.bundle` is enough. Bug reports are not in it, so export those from your service separately.
+
+Put the file on an encrypted disk and give that to somebody you trust. It works without a plan and without servers. Just write the date on it and agree when you will replace it. If you care more about data and methods from research, there are similar thoughts on the page for [researchers](/grand-finale/en/for/field-researchers/)."""
+id = "article-today"
+title = "Back it up and restore it straight away"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -184,6 +271,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
 [[extra.related]]
 description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
 family = "release"
@@ -289,21 +380,6 @@ kind = "effect type"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
@@ -315,7 +391,7 @@ title = "Deliver content privately"
 [extra.text]
 configure = ["Pick the repositories and prepare a full copy with history and issues.", "Review the history and remove passwords, keys and third-party personal data.", "Register your successors' public keys and verify them with them directly.", "Decide how often you refresh the archive so it does not go stale.", "Run the whole handover in the simulation: silence, friends, quorum, hold, delivery."]
 demo = "The archive handover simulation walks the whole path: silence on healthy channels, friends' attestations, the quorum, the hold and finally the simulated release of a synthetic document to the named recipients."
-failure = "When delivery fails (a successor is unreachable, the storage is down), the plan records it and retries under the effect's rules; the effect log makes sure the archive is not delivered twice. When the coordinators do not agree, nothing is delivered and the plan waits."
+failure = "When delivery fails (a successor is unreachable, the storage is down), it is recorded. Today's version cannot retry; a real carrier would tell from the effect log that the archive must not be delivered twice. When the coordinators do not agree, nothing is delivered and the plan waits."
 inputs = ["an authorized plan with a rule for this effect", "the encrypted archive and the list of successors with their keys"]
 interacts = "It is the safety net for a repository transfer and a natural companion of the infrastructure runbook. Unlike making a repository public it stays private, so it can come earlier and under milder conditions."
 name = "Source code archive"

@@ -9,6 +9,7 @@ weight = 14
 alt = "en/for/solo-travellers/"
 alt_lang = "en"
 at_risk = true
+connector_groups = ["channels", "people", "messages"]
 decision = "Rozhoduje, kdy odvolání přijde. Před začátkem cyklu nezastaví nic, od jeho otevření do konce ochranné lhůty zastaví všechno."
 helps = "Odvolání zastaví plán kdykoli od začátku cyklu do konce ochranné lhůty. Na delší cestu si proto předem nastav delší okno, místo abys spoléhal nebo spoléhala na odvolání odeslané doma."
 id = "solo-travellers"
@@ -17,8 +18,8 @@ image_alt = "Ilustrace: cesta přes hřeben, obálka odeslaná před začátkem 
 kind = "audience"
 lang = "cs"
 limit = "Grand Finale nenahradí horskou službu ani domluvu doma: nezná tvou trasu, nepozná nouzi a pomoc nepřivolá. Nepozná ani, že nemáš signál."
-og_alt = "Sólo na cestách: odvolání poslané předem nestačí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Turistka pošle odvolání ještě před túrou a myslí si, že má klid. Proč ho plán…"
-og_image = "social/cs/audience-solo-travellers.png"
+og_alt = "Sólo na cestách: odvolání poslané předem nestačí – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Turistka pošle odvolání ještě před túrou a myslí si, že má klid. Proč ho plán…"
+og_image = "social/cs/audience-solo-travellers.jpg"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 portrait = "img/persona-solo-travellers.webp"
 readers = ["solo-travellers"]
@@ -34,6 +35,173 @@ id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[extra.article]
+characters = 7535
+checklist = ["Zjisti, na který den túry padne začátek dalšího cyklu, a napiš si to k trase.", "Na výzvu, která běží teď, odpověz ještě před odchodem, ať máš čistý stůl.", "Jdeš-li na delší přechod, nastav delší okno a novou verzi plánu podepiš doma.", "Vyzkoušej si, že umíš plán zastavit jen s tím, co neseš v batohu.", "Řekni přátelům, odkdy dokdy budeš bez signálu a kde tě zastihnou potom.", "Nech doma trasu a hodinu, po které má někdo volat horskou službu."]
+minutes = 7
+outside = ["https://www.horskasluzba.cz/", "https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "Podrobně: jak na to ve tvé situaci"
+
+[[extra.article.links]]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.article.links]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "udalosti/novy-cyklus/"
+title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/planovana-nepritomnost/"
+title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.article.links]]
+path = "funkce/eskalace-a-ochranna-lhuta/"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.article.links]]
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.article.links]]
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.questions]]
+a = "Ano, ale musíš ho poslat znovu, až ten cyklus poběží. Klára udělala přesně to a její druhý pokus platil. Plán ho nezahodil jako kopii prvního. Rozhoduje, kdy odvolání přijal, ne kdy vzniklo."
+q = "Může být odvolání k něčemu, i když ho podepíšu předem?"
+
+[[extra.article.questions]]
+a = "Vypínač s datem návratu nemá. Plán běží jen v podepsané verzi, takže nepodepsaná úprava ho zastaví. Jenže pak stojí i po tvém návratu, dokud si na podpis nevzpomeneš. Delší okno je spolehlivější, protože se k němu nemusíš vracet hned po příchodu."
+q = "Jde plán na dobu túry prostě vypnout?"
+
+[[extra.article.questions]]
+a = "Ano. Vzorový plán se ptá i poštou, takže stačí otevřít schránku a [odpovědět kódem z e-mailu](/grand-finale/konektory/detekce/potvrzeni-e-mailem/). Cyklus to zavře i po termínu, pokud ještě běží. Ověř si doma, že se k poště dostaneš i bez potvrzovací SMS, která by na chatě nepřišla."
+q = "Na chatě není signál, ale mají wi-fi. Pomůže to?"
+
+[[extra.article.questions]]
+a = "Ne. Fotka na síti se za odpověď nepočítá, i když ji přátelé uvidí a uklidní se. Mohla se nahrát sama, až telefon chytil signál, nebo ji přidal někdo jiný. Plán čeká na tvůj podpis nebo na kód z výzvy."
+q = "Pozná plán, že jsem v pořádku, podle fotky z vrcholu?"
+
+[[extra.article.questions]]
+a = "Nehodí. Počítá ve dnech, ne v hodinách, a než by se vůbec někoho zeptal, byl by výlet dávno zapomenutý. Na odpoledne stačí člověk, který ví, kam jdeš a kdy máš být zpátky, a který v danou hodinu opravdu zavolá."
+q = "Hodí se takový plán na odpolední výlet?"
+
+[[extra.article.sections]]
+body = """
+Klára chodí po horách sama. Doma vždycky řekne, kdy se vrátí, a kdo to slyší, ten se do té doby nediví. Stejně jednala i s [plánem](/grand-finale/slovnik/#plan): než si sbalila batoh, podepsala, že příští [cyklus](/grand-finale/slovnik/#cycle) nemá nic dělat. Připadalo jí to vyřízené.
+
+Jenže člověk rozumí souvislostem a plán ne. Každý cyklus je pro něj nová věc a [odvolání](/grand-finale/slovnik/#stand-down) se ptá jen na jediné: běží cyklus, kterého se týkám? Tehdy neběžel. Podpis byl pravý, jen přišel brzy, a plán ho proto nepočítal. Když nový cyklus začal, nic ho nebrzdilo.
+
+Vypadá to jako schválnost. Zkus si ale představit podpis, který by platil napořád a na všechno. Na jaře s ním něco zastavíš, zapomeneš na něj a na podzim plán mlčí, i když ho zrovna potřebuješ. Proto je každý důkaz [vázaný na jeden plán a jeden cyklus](/grand-finale/pravidla/vazba-dukazu/).
+
+Tahle stránka je o plánu, na jehož konci se něco předává. Jestli chceš jen to, aby tě po delším tichu sháněla sestra nebo kamarád, sedne ti spíš [jiná Klára a její měsíc mimo kontakt](/grand-finale/pro-koho/na-cas-mimo-kontakt/)."""
+id = "article-why"
+title = "Proč podpis z domova nic nezastavil"
+
+[[extra.article.sections]]
+body = """
+Dobrá zpráva je, že plán se dá na túru připravit. Jen jinak, než to zkusila Klára. Máš tři možnosti:
+
+1. **Odpověz a hned vyraz.** [Výzvy odcházejí po 14 dnech](/grand-finale/funkce/pravidelne-vyzvy/). Po odpovědi máš klid až do té příští a potom ještě celé její [okno](/grand-finale/slovnik/#window). Kratší túra se sem vejde beze změny.
+2. **Nastav delší okno.** Ve vzorovém plánu je na odpověď 7 dní. Když půjdeš déle, uprav ho doma a [podepiš novou verzi](/grand-finale/akce/upravit-plan/). Nepodepsaná změna neplatí a plán s ní stojí.
+3. **Odvolej hned po startu.** Když [nový cyklus začne](/grand-finale/udalosti/novy-cyklus/) a ty máš ještě signál, odvolání ho zavře dřív, než se plán kohokoli zeptá. Den startu znáš předem.
+
+Jak velkou rezervu máš, si snadno spočítáš. U Kláry je to 7 dní na odpověď, potom 3 dny pro přátele a nakonec 24 hodin [ochranné lhůty](/grand-finale/slovnik/#hold). Porovnej to s nejdelším úsekem, kde nebudeš mít signál, a přičti špatné počasí. Když ti to vychází jen o chlup, nevychází to. Počítej přitom hlavně s prvním číslem: jakmile uplyne, začnou tě [přátelé](/grand-finale/slovnik/#friend) shánět a mají o tebe starost.
+
+Pak se podívej do batohu. Odvolání se podepisuje klíčem. Když ho máš jen v počítači doma, signál na chatě ti nepomůže. Naštěstí existuje jednodušší záloha: i opožděná odpověď [kódem z SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) cyklus zavře a stačí k ní telefon. Kde přesně máš klíč a co z plánu opravdu potřebuješ, si ujasni u [lekce o rozhodování před cestou](/grand-finale/akademie/plan-predem/)."""
+id = "article-setup"
+title = "Co před túrou funguje místo odvolání"
+
+[[extra.article.sections]]
+body = """
+Na první [výzvu](/grand-finale/slovnik/#challenge) odpověděla Klára za 1 den. Nazítří podepsala odvolání pro příští cyklus a šla balit. Nový cyklus začal podle rozvrhu, Klára už byla na hřebeni a 7 dní neodpověděla. Cesty k ní přitom fungovaly.
+
+Plán se zeptal přátel. Ana podepsala, že Kláru nezastihla, a Ben totéž o 6 hodin později. Dva podpisy stačily, ale plán i tak nechal doběhnout celé okno přátel. Teprve potom se ozvaly servery. Když se dva ze tří serverů shodly, rozběhla se ochranná lhůta 24 hodin.
+
+Pak došla Klára na chatu a telefon se probral. Od [shody serverů](/grand-finale/slovnik/#node-agreement) uběhlo 11 hodin. Poslala přesně to odvolání, které podepsala už doma. Stejný text, stejný podpis. Jediný rozdíl byl v tom, že cyklus teď běžel. Plán ho zavřel a nikdo nic nedostal. Že má poslední slovo Klára, a ne servery, zaručuje pravidlo o [ochranné lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/).
+
+V [simulaci obou odvolání](/grand-finale/simulace/planovana-nepritomnost/) si najdi ta dvě místa a porovnej je. Po tom prvním jde všechno dál úplně stejně, jako by ho nikdo neposlal. Po druhém se příběh zastaví uprostřed kroku."""
+id = "article-course"
+title = "Dvě stejná odvolání, dva různé výsledky"
+
+[[extra.article.sections]]
+body = """
+Klářin příběh skončil dobře jen proto, že signál přišel včas. Kdyby ji bouřka zdržela na druhé straně hřebene o noc déle, mohla lhůta skončit dřív, než by se k telefonu dostala. V simulaci by pak proběhlo předání. Odvolání, které přijde potom, se jen zapíše a zpátky nic nevezme. Nespoléhej tedy na to, že to stihneš. Spoléhej na okno, které túru i s rezervou přesáhne.
+
+Plán ti s tím sám nepomůže. Kontroluje brány a servery, ne počasí a terén. Tvoje ticho vypadá jako každé jiné a nikdo kvůli tomu nebude čekat déle. [Kdy se má ptát přátel a jak dlouho čekat](/grand-finale/funkce/eskalace-a-ochranna-lhuta/), tomu ho musíš naučit předem.
+
+A ještě jedna past: jedno odvolání zavře jeden cyklus. Klára z chaty zastavila ten, který běžel. Kdyby šla dál, příští výzva by odešla v obvyklém termínu a všechno by začalo znovu. Na dlouhý přechod je proto lepší jedna podepsaná změna než hrst odvolání. Kdo jen přišel pozdě, tomu pomůže i [obyčejná odpověď po termínu](/grand-finale/scenare/pozdni-odpoved/)."""
+id = "article-trouble"
+title = "Co kdyby Klára na chatu nedošla včas"
+
+[[extra.article.sections]]
+body = """
+Ana a Ben neudělali nic špatně. Sháněli Kláru, nesehnali ji a pravdivě to podepsali. Jenže právě jejich dva podpisy posunuly plán dál. Ušetřila by je jedna věta před odjezdem: „Do neděle budu nahoře bez signálu, pak zavolám.“
+
+Přátelé mají na odpověď tři dny a nikdo je nenutí podepsat hned první večer. Když vědí, že se máš ozvat z údolí, můžou to zkusit znovu. Jakmile tě jeden z nich opravdu zastihne, [podepíše to](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) a cyklus končí. Nikdy po nich ale nechtěj podpis za rozhovor, který se nekonal. Příště by už neznamenal nic.
+
+Z chaty zavolej i jim. Odvolání je vzkaz pro plán, ne pro lidi, a Ana s Benem by jinak měli dál jen nepřijatý hovor.
+
+Nakonec si promluv s tím, komu by na konci něco připadlo. Má vědět, že do poslední chvíle rozhoduješ ty, a že když nic nedostane, je to běžný výsledek. Jak takového člověka vybrat, probírá [lekce o příjemci a hranicích](/grand-finale/akademie/prijemce-a-kontrola/). Možná by se ti líbilo poslat sestře krátký vzkaz hned a dokumenty až později. To plán zatím neumí: [vlastní podmínky pro každý krok](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou jen návrh."""
+id = "article-people"
+title = "Co říct Aně a Benovi, než vypneš telefon"
+
+[[extra.article.sections]]
+body = """
+Všechno, co se tu Kláře přihodilo, byla simulace s vymyšleným dokumentem. Nic nikam neodešlo a na skutečnou túru s plánem dnes nepočítej. Ani hotový by nevěděl, kudy jdeš, nepoznal by, že bloudíš nebo máš zlomenou nohu, a nikoho by ti nepřivolal.
+
+Kdo chodí sám, potřebuje hlavně jednoho člověka v údolí. Ten má mít na papíře tvou trasu, místo, kam máš dojít, a hodinu, po které zvedne telefon. Počítá se tu na hodiny, ne na cykly. Podmínky, rady a kontakty pro české hory najdeš u [Horské služby](https://www.horskasluzba.cz/). Přečti si je doma, dokud máš připojení, a ulož si číslo.
+
+Když se něco stane, volej [evropskou tísňovou linku 112](https://digital-strategy.ec.europa.eu/en/policies/112). Platí v celé Evropské unii a hovor může projít i přes síť jiného operátora, než máš ty.
+
+K plánu se vrať, až budeš zpátky v suchu. Dobrý začátek je přehled toho, [kdy se dá všechno zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/), a stránka o tom, [jak odvolání podepsat](/grand-finale/akce/odvolat/). Je příjemnější to zjišťovat u kuchyňského stolu než s jednou čárkou signálu za chatou."""
+id = "article-elsewhere"
+title = "Kdo ti v horách opravdu pomůže"
 
 [[extra.connectors_detection]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
@@ -187,6 +355,22 @@ label = "Časová osa"
 path = "scenare/planovana-nepritomnost/?view=timeline"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 view = "timeline"
+
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
 
 [[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Eskalace a ochranná lhůta"

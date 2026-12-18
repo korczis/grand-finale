@@ -15,8 +15,8 @@ facet_text = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hl�
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Co dělá: vnější důkaz · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí…"
-og_image = "social/cs/facet-detection-role-evidence.png"
+og_alt = "Co dělá: vnější důkaz · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí…"
+og_image = "social/cs/facet-detection-role-evidence.jpg"
 path = "konektory/detekce/co-dela/vnejsi-dukaz/"
 readers = ["everyone"]
 title_tag = "Co dělá: vnější důkaz · Konektory detekce · Grand Finale"
@@ -199,11 +199,6 @@ path = "konektory/detekce/co-dela/shoda-serveru/"
 value = "agreement"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
@@ -217,6 +212,11 @@ title = "Lidé, kterým věříš"
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.use_cases]]
 description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."

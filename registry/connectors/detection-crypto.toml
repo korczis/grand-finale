@@ -35,7 +35,7 @@ configure = [
   "Zvol, jak často přijde výzva a jak dlouho je okno na odpověď.",
   "Vyzkoušej si v simulaci jednu odpověď včas, jednu pozdě a jednu podvrženou.",
 ]
-failure = "Když je forge nedostupná nebo hostitel plánu repozitář nevidí, ticho se nepočítá jako tvoje mlčení: okno skončí stavem neznámo a plán počká. Commit, který dorazí po zavření okna, se zaznamená jako pozdní a cyklus už nepotvrdí."
+failure = "Když je forge nedostupná nebo hostitel plánu repozitář nevidí, ticho se nepočítá jako tvoje mlčení: okno skončí stavem neznámo a plán počká. Commit, který dorazí po zavření okna, cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta."
 timing = "Okno se otevře s výzvou a zavře po lhůtě z plánu. Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením; datum v commitu nic nemění."
 retention = "Hostitel si zapíše otisk commitu, výsledek ověření podpisu a čas přijetí do neměnného deníku. Obsah repozitáře si neukládá."
 interacts = "Bývá jedním z několika kanálů téhož okna: stačí platná odpověď kterýmkoli z nich. Zdraví kanálu hlídá pozorovatel kanálů; bez něj je ticho na Gitu jen neznámý stav."
@@ -74,7 +74,7 @@ configure = [
   "Choose how often a challenge comes and how long the window for an answer stays open.",
   "Try one timely, one late and one forged answer in the simulation.",
 ]
-failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A commit that arrives after the window closes is recorded as late and no longer confirms the cycle."
+failure = "When the forge is down or the plan's host cannot see the repository, the silence is not counted as yours: the window ends as unknown and the plan waits. A commit that arrives after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends."
 timing = "The window opens with the challenge and closes after the plan's timeout. Only a reply the host received between opening and closing belongs to it; the date in the commit changes nothing."
 retention = "The host writes the commit's hash, the signature check result and the time of receipt to an append-only log. It keeps no copy of the repository."
 interacts = "Usually one of several channels in the same window: a valid answer on any of them is enough. A channel observer watches the channel's health; without one, silence on Git is only unknown."
@@ -113,9 +113,9 @@ name = "Přístupový klíč (passkey)"
 title = "Potvrzení přístupovým klíčem bez hesla"
 description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
 what = "Otevřeš stránku plánu a potvrdíš výzvu přístupovým klíčem, stejně jako se přihlašuješ do banky nebo k e-mailu. Zařízení podepíše čerstvou výzvu a adresu stránky klíčem, který z něj nikdy neodejde. Plán z podpisu pozná, že jsi to byl ty, teď a na správné stránce."
-who = "Pro každého, kdo už přístupové klíče používá nebo nechce řešit hesla: rodiny, lidé bez technického zázemí i novináři, kteří chtějí ochranu proti phishingu. Kdo se nechce spoléhat na jedno zařízení, zaregistruje dva klíče."
+who = "Pro každého, kdo už přístupové klíče používá nebo nechce řešit hesla: rodiny, lidé bez technického zázemí i novináři, kteří chtějí ochranu proti phishingu. Kdo se nechce spoléhat na jedno zařízení, přidá druhý kanál, kde odpoví kódem."
 valid = "Platí jen podpis klíčem, který jsi do plánu zaregistroval předem, nad výzvou s otiskem plánu, číslem cyklu a nonce, s ověřením uživatele (otisk, obličej nebo PIN) a pro adresu stránky plánu. Rozhoduje čas, kdy podpis přijal hostitel. Pouhé otevření stránky nebo přihlášení bez výzvy nic nepotvrzuje."
-threats = "Podvodná stránka podpis nezíská, protože je vázaný na adresu skutečné stránky plánu. Synchronizovaný přístupový klíč žije i ve tvém účtu u Applu, Googlu nebo správce hesel: kdo převezme ten účet, může odpovídat za tebe, proto ho chraň a zvaž hardwarový bezpečnostní klíč. Zopakovaný starý podpis neprojde, protože patří k jiné výzvě. Ztracené zařízení bez druhého klíče znamená, že se nebudeš moci ozvat."
+threats = "Podvodná stránka podpis nezíská, protože je vázaný na adresu skutečné stránky plánu. Synchronizovaný přístupový klíč žije i ve tvém účtu u Applu, Googlu nebo správce hesel: kdo převezme ten účet, může odpovídat za tebe, proto ho chraň a zvaž hardwarový bezpečnostní klíč. Zopakovaný starý podpis neprojde, protože patří k jiné výzvě. Plán zná jen jeden tvůj klíč: když o něj přijdeš a nemáš druhý kanál, nebudeš se moci ozvat."
 permissions = [
   "Veřejná část přístupového klíče zaregistrovaná v plánu.",
   "Soukromá část zůstává v tvém zařízení, bezpečnostním klíči nebo správci hesel.",
@@ -123,11 +123,11 @@ permissions = [
 ]
 configure = [
   "Na stránce plánu vytvoř přístupový klíč a pojmenuj ho.",
-  "Přidej druhý klíč na jiném zařízení nebo bezpečnostním klíči jako zálohu.",
+  "Přidej druhý kanál, na kterém odpovíš kódem, pro případ, že o klíč přijdeš.",
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Nastav kanál, kterým ti připomenutí výzvy přijde, třeba e-mail.",
 ]
-failure = "Když stránka plánu nebo hostitel nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podpis přijatý po zavření okna se zapíše jako pozdní. Podpis neznámým klíčem, bez ověření uživatele nebo pro jinou adresu se odmítne."
+failure = "Když stránka plánu nebo hostitel nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podpis přijatý po zavření okna cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta. Podpis neznámým klíčem, bez ověření uživatele nebo pro jinou adresu se odmítne."
 timing = "Podpis je hotový za pár vteřin. Okno počítá s časem, kdy ho hostitel přijal."
 retention = "Do neměnného deníku se zapíše identifikátor klíče, výsledek ověření podpisu a čas přijetí. Biometrické údaje nikdy neopustí tvé zařízení a plán je nevidí."
 interacts = "Výzvu ti připomene jiný kanál, třeba e-mail nebo oznámení v telefonu; potvrzením je ale až podpis přístupovým klíčem. Stejný druh klíče používá i oznámení v aplikaci."
@@ -141,7 +141,7 @@ story = "Eva dostane e-mail, který vypadá jako připomenutí od plánu, ale od
 
 [[connector.cs.faq]]
 q = "Co když ztratím telefon?"
-a = "Proto si zaregistruj aspoň dva klíče, třeba v telefonu a na bezpečnostním klíči. Bez zálohy se ozveš jiným kanálem, který máš v plánu."
+a = "Ozveš se kódem na jiném kanálu, který máš v plánu. Plán zná jen jeden tvůj klíč, nový do něj proto dostaneš až podepsanou novou verzí."
 
 [[connector.cs.faq]]
 q = "Vidí plán můj otisk prstu?"
@@ -152,9 +152,9 @@ name = "Passkey"
 title = "Checking in with a passkey, no password"
 description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
 what = "You open the plan's page and confirm the challenge with a passkey, the same way you sign in to your bank or email. Your device signs the fresh challenge and the page's address with a key that never leaves it. From the signature the plan learns it was you, now, and on the right page."
-who = "Anyone who already uses passkeys or wants no passwords: families, people without a technical background, and journalists who want protection against phishing. Anyone who does not want to rely on one device registers two keys."
+who = "Anyone who already uses passkeys or wants no passwords: families, people without a technical background, and journalists who want protection against phishing. Anyone who does not want to rely on one device adds a second channel and answers there with a code."
 valid = "Only a signature by a key you registered in the plan beforehand, over a challenge with the plan's fingerprint, the cycle number and a nonce, with user verification (fingerprint, face or PIN) and for the plan page's address. The time the host received the signature decides. Merely opening the page or signing in without the challenge confirms nothing."
-threats = "A fake page cannot obtain the signature, because it is bound to the real page's address. A synced passkey also lives in your Apple, Google or password manager account: whoever takes over that account can answer for you, so protect it and consider a hardware security key. A replayed old signature fails, because it belongs to another challenge. A lost device with no second key means you cannot check in this way."
+threats = "A fake page cannot obtain the signature, because it is bound to the real page's address. A synced passkey also lives in your Apple, Google or password manager account: whoever takes over that account can answer for you, so protect it and consider a hardware security key. A replayed old signature fails, because it belongs to another challenge. The plan knows only one key of yours: if you lose it and have no second channel, you cannot check in."
 permissions = [
   "The public half of the passkey, registered in the plan.",
   "The private half stays on your device, security key or password manager.",
@@ -162,11 +162,11 @@ permissions = [
 ]
 configure = [
   "Create a passkey on the plan's page and name it.",
-  "Add a second key on another device or a security key as a backup.",
+  "Add a second channel where you answer with a code, in case you lose the key.",
   "Choose how often a challenge comes and how long you have to answer.",
   "Set the channel that reminds you of a challenge, such as email.",
 ]
-failure = "When the plan's page or host is unreachable and the observer records it, the window ends as unknown and the plan waits. A signature received after the window closes is recorded as late. A signature by an unknown key, without user verification or for another address is refused."
+failure = "When the plan's page or host is unreachable and the observer records it, the window ends as unknown and the plan waits. A signature received after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A signature by an unknown key, without user verification or for another address is refused."
 timing = "The signature takes a few seconds. The window counts the time the host received it."
 retention = "The append-only log keeps the key's identifier, the signature check result and the time of receipt. Biometric data never leaves your device and the plan never sees it."
 interacts = "Another channel, such as email or a phone notification, reminds you of the challenge; the confirmation is the passkey signature. The phone notification uses the same kind of key."
@@ -180,7 +180,7 @@ story = "Eva receives an email that looks like a reminder from the plan, but its
 
 [[connector.en.faq]]
 q = "What if I lose my phone?"
-a = "That is why you register at least two keys, for example on your phone and on a security key. Without a backup you check in on another channel in your plan."
+a = "You check in with a code on another channel in your plan. The plan knows only one key of yours, so a new one gets in only with a signed new version."
 
 [[connector.en.faq]]
 q = "Does the plan see my fingerprint?"
@@ -219,7 +219,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Poznač si, kdy klíč vyprší, a obnov ho včas.",
 ]
-failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podepsaný text, který dojde po zavření okna, se zapíše jako pozdní. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
+failure = "Když kanál, kterým podpis posíláš, nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podepsaný text, který dojde po zavření okna, cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta. Neplatný podpis, cizí klíč nebo jiný text se odmítne s důvodem."
 timing = "Podpis vytvoříš za chvíli, doručení záleží na zvoleném kanálu. Okno počítá s časem přijetí u hostitele, ne s časem v podpisu."
 retention = "Do neměnného deníku se zapíše otisk klíče, výsledek ověření podpisu a čas přijetí. Tvůj soukromý klíč se nikam neukládá."
 interacts = "Podpis může jet po e-mailu nebo jiném kanálu, který plán sleduje; kanál ho jen doručí. Podepsaný Git commit je příbuzný postup pro ty, kdo pracují v Gitu."
@@ -258,7 +258,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "Note when your key expires and renew it in time.",
 ]
-failure = "When the channel you send the signature on is down and the observer records it, the window ends as unknown and the plan waits. A signed text that arrives after the window closes is recorded as late. An invalid signature, a foreign key or another text is refused with its reason."
+failure = "When the channel you send the signature on is down and the observer records it, the window ends as unknown and the plan waits. A signed text that arrives after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. An invalid signature, a foreign key or another text is refused with its reason."
 timing = "Signing takes a moment; delivery depends on the channel. The window counts the time of receipt at the host, not the time inside the signature."
 retention = "The append-only log keeps the key's fingerprint, the signature check result and the time of receipt. Your private key is never stored anywhere."
 interacts = "The signature can travel by email or any other channel the plan watches; the channel only delivers it. A signed Git commit is the related route for people who work in Git."
@@ -312,7 +312,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď; počítej s frontou v síti.",
   "Rozhodni, jestli ti stačí, že je časová stopa veřejná, nebo zvolíš jiný kanál.",
 ]
-failure = "Když je síť přetížená nebo pozorovatel nevidí nové bloky, okno skončí stavem neznámo a plán počká. Zpráva, která se do bloku dostane po zavření okna, se zapíše jako pozdní. Zpráva podepsaná cizím klíčem nebo bez kódu se odmítne."
+failure = "Když je síť přetížená nebo pozorovatel nevidí nové bloky, okno skončí stavem neznámo a plán počká. Zpráva, která se do bloku dostane po zavření okna, cyklus nepotvrdí, ale platná ho ještě zastaví, dokud neskončí ochranná lhůta. Zpráva podepsaná cizím klíčem nebo bez kódu se odmítne."
 timing = "Zápis na blockchain trvá od vteřin po hodiny podle sítě a poplatku, proto bývá okno delší. Rozhoduje čas, kdy hostitel zprávu přijal, ne čas bloku."
 retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek ověření podpisu a čas přijetí. Samotná zpráva zůstává navždy na blockchainu a smazat ji nelze."
 interacts = "Hodí se jako odolný doplněk k e-mailu nebo SMS. Pozorovatel okna sleduje, jestli síť po celé okno fungovala; bez něj je ticho jen neznámý stav."
@@ -351,7 +351,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer; allow for network queues.",
   "Decide whether a public timing trail is acceptable, or choose another channel.",
 ]
-failure = "When the network is congested or the observer sees no new blocks, the window ends as unknown and the plan waits. A message that lands in a block after the window closes is recorded as late. A message signed by another key or without the code is refused."
+failure = "When the network is congested or the observer sees no new blocks, the window ends as unknown and the plan waits. A message that lands in a block after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A message signed by another key or without the code is refused."
 timing = "Writing to a blockchain takes seconds to hours depending on the network and the fee, so the window is usually longer. The time the host received the message decides, not the block time."
 retention = "The append-only log keeps the message identifier, the signature check result and the time of receipt. The message itself stays on the blockchain forever and cannot be deleted."
 interacts = "A resilient addition to email or SMS. A window observer watches whether the network worked for the whole window; without one, silence is only unknown."
@@ -404,7 +404,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Vyzkoušej jednu platnou, jednu zopakovanou a jednu nepodepsanou odpověď.",
 ]
-failure = "Když hostitel plánu nepřijímá požadavky nebo pozorovatel zaznamená výpadek, okno skončí stavem neznámo a plán počká. Požadavek přijatý po zavření okna se zapíše jako pozdní. Nepodepsaný, poškozený nebo zopakovaný požadavek se odmítne s důvodem."
+failure = "Když hostitel plánu nepřijímá požadavky nebo pozorovatel zaznamená výpadek, okno skončí stavem neznámo a plán počká. Požadavek přijatý po zavření okna cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta. Nepodepsaný, poškozený nebo zopakovaný požadavek se odmítne s důvodem."
 timing = "Webhook dorazí během vteřin. Okno počítá s časem, kdy ho hostitel přijal, ne s razítkem v hlavičce."
 retention = "Do neměnného deníku se zapíše identifikátor klíče, výsledek ověření podpisu a čas přijetí. Obsah požadavku nad rámec odpovědi se neukládá."
 interacts = "Obecný webhook událostí a plánovaný signál ze stroje jsou pozorování a nikdy nic nepotvrzují; podepsaný webhook je potvrzení jen proto, že ho spouštíš ty a odpovídá na výzvu."
@@ -443,7 +443,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "Try one valid, one replayed and one unsigned answer.",
 ]
-failure = "When the plan's host does not accept requests or the observer records an outage, the window ends as unknown and the plan waits. A request received after the window closes is recorded as late. An unsigned, malformed or replayed request is refused with its reason."
+failure = "When the plan's host does not accept requests or the observer records an outage, the window ends as unknown and the plan waits. A request received after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. An unsigned, malformed or replayed request is refused with its reason."
 timing = "A webhook arrives within seconds. The window counts the time the host received it, not the timestamp in the header."
 retention = "The append-only log keeps the key's identifier, the signature check result and the time of receipt. Nothing in the request beyond the answer is stored."
 interacts = "A generic event webhook and a scheduled machine heartbeat are observations and never confirm anything; a signed webhook is a confirmation only because you trigger it and it answers the challenge."

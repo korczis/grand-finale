@@ -40,8 +40,8 @@ id = "escalation-grace"
 kind = "feature"
 lang = "cs"
 limits = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní zvenčí."
-og_alt = "Eskalace a ochranná lhůta – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta…"
-og_image = "social/cs/feature-escalation-grace.png"
+og_alt = "Eskalace a ochranná lhůta – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta…"
+og_image = "social/cs/feature-escalation-grace.jpg"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 readers = ["away-for-a-while", "digital-legacy", "family-friends", "family-business", "solo-travellers"]
 status = "implemented"
@@ -386,6 +386,14 @@ title = "Rozhoduje Grand Finale o tom, že někdo zemřel?"
 [[extra.questions]]
 path = "otazky/#late"
 title = "Co když odpovím pozdě?"
+
+[[extra.read_in]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-kryptografickych-klicu/"
+title = "Předání PGP a kryptografických klíčů nástupci"
 
 [[extra.rules]]
 description = "Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť, soubory ani náhodu; každá chyba nebo překročení mezí je neurčitý stav a pauza."

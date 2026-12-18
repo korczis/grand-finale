@@ -19,8 +19,8 @@ idempotent = false
 kind = "connector"
 lang = "en"
 lead = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so it is strict."
-og_alt = "Starting a recovery procedure when the administrator is gone – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan starts a recovery procedure you prepared: it…"
-og_image = "social/en/connector-recovery-procedure.png"
+og_alt = "Starting a recovery procedure when the administrator is gone – A Grand Finale card picturing the made-up people the page is for: Proposed. The plan starts a recovery procedure you prepared: it…"
+og_image = "social/en/connector-recovery-procedure.jpg"
 path = "en/connectors/release/recovery-procedure-activation/"
 readers = ["self-hosters", "conflict-zones"]
 reversibility = "irreversible"
@@ -37,6 +37,93 @@ title_tag = "Starting a recovery procedure when the administrator is gone"
 view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
+
+[extra.article]
+characters = 5397
+checklist = ["Restore one backup to another machine and measure how long it takes.", "List everything that runs under your personal account and move it to a service account.", "Sign out old devices and cancel the keys you no longer use.", "Check that a colleague can let you back in. Then block your own access for one afternoon and watch together what stops working.", "Set up monitoring that raises an alarm in an outage. The plan is too slow for that."]
+minutes = 6
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.article.links]]
+path = "en/connectors/release/authorized-workflow-execution/"
+title = "Running one pre-authorized automated workflow"
+
+[[extra.article.links]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.article.links]]
+path = "en/simulate/recovery-after-lost-connection/"
+title = "Simulation: Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/architecture/distributed-coordination/"
+title = "Distributed coordination: what is simulated and what is a design"
+
+[[extra.article.questions]]
+a = "Better not as an automatic step. Access can be closed without looking at the data, while for a restore somebody has to compare which is newer. Leave it to a colleague, and in the procedure state only where the backup is and how to tell that it is complete."
+q = "Should restoring from a backup be part of the procedure?"
+
+[[extra.article.questions]]
+a = "No, do not wait for the plan now. From another device change your e-mail password at once, sign out every other session and cancel the keys that were on the laptop. If your key to the plan was on it too, sign a new version with a different key, or the thief can answer for you. The plan wakes only after a long silence, whereas you are talking and can act for yourself."
+q = "My laptop was stolen. Will a recovery procedure help?"
+
+[[extra.article.sections]]
+body = """
+Every morning a message comes: the backup went fine. In time you send it to a folder and stop looking. It is green, so why bother. It does not say that nobody has tried to restore anything from that backup for years.
+
+Access is a similar story. Last week you signed in from your tablet, before that from your parents' computer, and last year from a laptop you have since sold. Some of those sign-ins may still be valid. All is well as long as all is well. Nobody will show you unasked the list of doors you opened and never closed.
+
+A recovery procedure rests on these two things. It would close the doors and switch operations to the standby. If you do not know which doors those are, or whether the standby will [hold](/grand-finale/en/glossary/#hold), the automation only finds out faster that it does not work. So in an ordinary week you look after no [plan](/grand-finale/en/glossary/#plan) but two lists: what should be closed, and what to restore from. Anyone who has them in order is well off, even if they never [set up a plan](/grand-finale/en/actions/set-up-a-plan/)."""
+id = "article-day"
+title = "The green e-mail that nobody reads"
+
+[[extra.article.sections]]
+body = """
+Do the sum on the sample plan. The [window](/grand-finale/en/glossary/#window) for an answer is 7 days, then the [friends](/grand-finale/en/glossary/#friend) have 3 days. After that the servers come to an agreement, and finally the hold runs. Only after it would anything start. If your server goes down on a Tuesday morning, most customers will have left by then. An outage calls for monitoring and a colleague with a phone, not for a plan about your silence.
+
+So what is left for the plan? Things that a few weeks will not hurt: closing access nobody looks after any more, and passing the administration to whoever has stayed. Often [a single step](/grand-finale/en/connectors/release/authorized-workflow-execution/) is enough, and easier to try out. And if you have a colleague you trust, the best recovery is that person, together with [a map of what runs](/grand-finale/en/connectors/release/operational-handover/).
+
+Mind whom a mistake would hurt. Switching to the standby can wipe out everything added since the backup: an order, a medical record, a message from somebody in need. Those people find out only when they need it. It cannot be pieced together again, because nobody knows what is missing."""
+id = "article-choose"
+title = "Can it wait that long?"
+
+[[extra.article.sections]]
+body = """
+The procedure revokes your access, just as you wanted. The next day there is no backup. Nobody touched it, only for years it had been running under your name, because you once set it up from your own account. With the same account the sending of invoices may go dark too, and the renewal of a certificate. Guarding against one risk has created three new ones.
+
+You will not see this on paper, because an administrator does not notice such ties. A trial helps. First let a colleague show you that they can let you back in. Then block your own account for one afternoon and watch together what stops working. Whatever complains, move to an account that belongs to no person. Only then does it make sense to plan any revoking.
+
+The other surprise comes in a large outage. That is just when you would expect the recovery, but if it cannot be shown that the ways to you worked, the plan starts nothing. It follows the rule that [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/). This protects you from locked doors. But it saves no servers, and so in regions [where connections break down](/grand-finale/en/for/conflict-zones/) you need a person on the spot. Give them only the smallest access they need, and first ask whether they want it: whoever holds the key to the servers there may become a target."""
+id = "article-trouble"
+title = "It locked your doors and switched off the backups"
+
+[[extra.article.sections]]
+body = """
+Today the plan starts no recovery. It is a proposal, and the simulation does not know it. The best rehearsal is the real one anyway: take yesterday's backup, load it onto an old computer and open one particular file in it. Write down how long it took and where you got stuck. That sheet is the beginning of your procedure.
+
+Then go through the settings of your main services and find the list of signed-in devices. Sign out whatever you do not recognise. It takes a moment, and with it you do today exactly what the plan would one day do for you.
+
+In the simulation, play [recovery after a network outage](/grand-finale/en/simulate/recovery-after-lost-connection/), but do not let the name mislead you. No server is restored in it. You see a plan that, once the connection is back, first has to find out whether its servers speak of the same thing. One [had an older view after the network split](/grand-finale/en/use-cases/recovery-after-lost-connection/), and so the whole first round failed. Take a question away from it: how will you know that your backup is not just an older view of what people wrote down this morning? What is real about such agreement and what is only a proposal is explained on the page about [several servers working together](/grand-finale/en/architecture/distributed-coordination/)."""
+id = "article-today"
+title = "Restore something before you have to"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -265,19 +352,9 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-control-or-run-a-procedure"

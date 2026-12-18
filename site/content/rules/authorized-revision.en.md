@@ -17,8 +17,8 @@ graph_src = "gen/graph/rule-authorized-revision.en.json"
 id = "authorized-revision"
 kind = "rule"
 lang = "en"
-og_alt = "Only an authorized plan revision runs – A Grand Finale card illustrating the made-up people the page is for: The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor…"
-og_image = "social/en/rule-authorized-revision.png"
+og_alt = "Only an authorized plan revision runs – A Grand Finale card picturing the made-up people the page is for: The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor…"
+og_image = "social/en/rule-authorized-revision.jpg"
 path = "en/rules/authorized-revision/"
 proposed = false
 readers = ["whistleblowers", "maintainers-founders"]
@@ -207,6 +207,54 @@ title = "A new cycle opens: the plan checks in on schedule"
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
+
+[[extra.read_in]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.read_in]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.read_in]]
+path = "en/connectors/release/authorized-workflow-execution/"
+title = "Running one pre-authorized automated workflow"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
+
+[[extra.read_in]]
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

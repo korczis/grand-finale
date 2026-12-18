@@ -15,8 +15,8 @@ facet_text = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se
 family = "detection"
 kind = "connector-facet-value"
 lang = "cs"
-og_alt = "Stav: simulováno · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory…"
-og_image = "social/cs/facet-detection-status-simulated.png"
+og_alt = "Stav: simulováno · Konektory detekce – Karta Grand Finale s obrázkem vymyšlených lidí, pro které stránka je: Pohání ho jádro Grand Finale na vymyšlených datech. Skutečný účinek není možný. Konektory…"
+og_image = "social/cs/facet-detection-status-simulated.jpg"
 path = "konektory/detekce/stav/simulovano/"
 readers = ["everyone"]
 title_tag = "Stav: simulováno · Konektory detekce · Grand Finale"
@@ -286,11 +286,6 @@ path = "konektory/detekce/stav/popsano/"
 value = "documented"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
@@ -299,6 +294,11 @@ title = "Lidé, kterým věříš"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "evidence"
