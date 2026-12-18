@@ -36,5 +36,6 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [social.spec.mjs](social.spec.mjs) | Every page the sitemap lists shares well on Facebook, X, LinkedIn and messengers: the full Open Graph and Twitter set, a card of its own (no two pages share one), and that card is a real 1200x630 PNG whose declared size and type match the file. |
 | [story.spec.mjs](story.spec.mjs) | A simulation reads as a story (knowledge simulation-design-brief-2026-12-18): the person, the situation and the outcome first; a player that steps the engine's trace with the plan graph marking the current node; the outcome, the recipients, the deciding rules and what would change it; the proof (the command line, the digest, the input) last. |
 | [templates.spec.mjs](templates.spec.mjs) | The maintainer and founder path (I0090): the audience page in each language is linked from the audiences index, shows the plan template's persona, its status (simulated: nothing is sent), every plan node's plain step text and the way into the simulation that replays the template's plan, and fits a phone without sideways scrolling. |
+| [words.spec.mjs](words.spec.mjs) | What a plan will do, in plain sentences (I0200): the editor's preview before the simulation. |
 
 <!-- readme-index:end -->

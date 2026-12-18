@@ -54,6 +54,8 @@ The binary is `grand-finale` (crate `gf-cli`). Its usage text, from `crates/gf-c
 grand-finale <command>
 
   validate <plan.json>                    validate; print the report (exit 1 when invalid)
+  describe <plan.json> [--lang cs|en]     say in plain sentences what the plan will do (exit 1 when
+                                          it is invalid)
   digest <plan.json>                      print the plan digest (GF-CJ1, SHA-256)
   sign --test-key <plan.json> [--write]   authorize with the published TEST key of the principal
   simulate <scenario.json> [--plan <plan.json>] [--until <span>] [--json] [--state <dir>]
@@ -72,6 +74,13 @@ Use `cargo run -q -p gf-cli -- <command>` or build once and call `target/debug/g
 ```sh
 cargo run -q -p gf-cli -- validate fixtures/plans/journalist.plan.json
 cargo run -q -p gf-cli -- digest fixtures/plans/journalist.plan.json
+```
+
+To read the plan instead of checking it, ask for it in plain sentences. They are the same
+sentences the editor shows above its Simulate button, written by the same function:
+
+```sh
+cargo run -q -p gf-cli -- describe fixtures/plans/journalist.plan.json --lang en
 ```
 
 `validate` prints the report described in [[Plan Schema]]: `ok`, the `digest`, the

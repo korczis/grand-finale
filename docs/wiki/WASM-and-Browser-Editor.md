@@ -34,8 +34,13 @@ imports and simulates. All decisions come from the module.
 | `{"op": "validate", "plan": {...}}` | the validator's report |
 | `{"op": "sign_test", "plan": {...}}` | the plan signed with the principal's test key |
 | `{"op": "simulate", "plan": {...}, "scenario": {...}, "until"?: "20d"}` | the simulation result |
+| `{"op": "project", "plan": {...}, "words": {...}}` | the plan as the graph the editor draws, `grand-finale.graph/v1` |
+| `{"op": "describe", "plan": {...}, "words": {...}}` | the plan in plain sentences, `grand-finale.plan-in-words/v1` |
 | `{"op": "registry"}` | the adapter registry |
 | `{"op": "test_public_key", "verifier": "id"}` | a verifier's test public key |
+
+`words` are the site's strings for one language (`site/static/gen/words.<lang>.json`, generated from
+`registry/site.toml`); a missing one is an error that names its key.
 
 Every answer is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`. The same
 dispatch runs natively in tests, so the browser and the command line share one evaluator.
@@ -44,6 +49,17 @@ The build is `cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unkn
 The `wasm` profile sets every key explicitly (`opt-level = "s"`, LTO, one codegen unit,
 `panic = "abort"`, stripped), so a machine-wide release profile cannot change what the browser
 loads. The engine version the module reports is the workspace version.
+
+## The plan in plain sentences
+
+Above its Simulate button the editor says what the plan will do: when the challenge comes, what
+counts as an answer, who can step in and when, what an outage does, and what may be handed over.
+`gf_model::describe` composes each sentence from the typed plan and its connections, never from a
+template's text, so an edit changes the sentence it is about and the page marks it. Each sentence
+links to its step. A plan with mistakes is described as it stands, under a note that it cannot run
+and without the promise that uncertainty never leads to a handover; a plan the engine cannot read
+has no description. `grand-finale describe <plan.json> --lang cs|en` prints the same sentences, and
+`tests/e2e/words.spec.mjs` compares the two on every template, before and after an edit.
 
 ## The editor component
 

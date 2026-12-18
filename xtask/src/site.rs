@@ -1169,7 +1169,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
 }
 
 /// The prefixes of the strings `gen/words.<lang>.json` carries to the plan editor.
-const EDITOR_WORDS: [&str; 9] = [
+const EDITOR_WORDS: [&str; 11] = [
     "nodename_",
     "node_",
     "graph_sub_",
@@ -1179,6 +1179,8 @@ const EDITOR_WORDS: [&str; 9] = [
     "story_",
     "result_",
     "wire_",
+    "say_",
+    "way_",
 ];
 
 /// An audience's portrait: its editorial photograph when one exists, else the invented person of

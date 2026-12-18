@@ -25,7 +25,7 @@ and verify all of it from source.
 | Coordination rounds, partitions, what distribution still needs | `eval.rs`, `sim.rs` | [[Coordination and Distribution]] |
 | Simulator and WASM: `grand-finale.scenario/v1`, `gf_call` ABI, the browser editor | `sim.rs`, `crates/gf-wasm`, `site/static/js/gf-sim.js` | [[WASM and Browser Editor]] |
 | Adapter traits and registry | `crates/gf-engine/src/adapters.rs` | [[Adapter Authoring]] |
-| CLI: `grand-finale validate, digest, sign, simulate, evaluate, check` | `crates/gf-cli` | [[Build and Verify]] |
+| CLI: `grand-finale validate, describe, digest, sign, simulate, evaluate, check` | `crates/gf-cli` | [[Build and Verify]] |
 | Threats, mitigations, limits, with the rule id and test for each | all of the above | [[Threat Model]] |
 | Tests, fixture scenarios, CI, reproducing a trace digest | `crates/gf-engine/tests`, `fixtures/`, `.github/workflows/ci.yml` | [[Testing and Reproduction]] |
 | Decision records | `docs/adr/`, `.ai/repo/adrs/` | [[ADR Index]] |

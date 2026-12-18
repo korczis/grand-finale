@@ -9,7 +9,8 @@
 //! Requests: `{"op": "version"}`, `{"op": "validate", "plan": {...}}`,
 //! `{"op": "sign_test", "plan": {...}}`, `{"op": "simulate", "plan": {...}, "scenario": {...},
 //! "until"?: "20d"}`, `{"op": "project", "plan": {...}, "words": {...}}` (the plan's graph,
-//! worded with the site strings the caller hands over), `{"op": "registry"}`, `{"op": "test_public_key", "verifier": "id"}`.
+//! worded with the site strings the caller hands over), `{"op": "describe", "plan": {...}, "words":
+//! {...}}` (the plan in plain sentences, with the same strings), `{"op": "registry"}`, `{"op": "test_public_key", "verifier": "id"}`.
 //!
 //! Safety Sessions (ADR 0015), the same Rust semantics the CLI runs, never re-implemented in
 //! JavaScript:
@@ -29,6 +30,7 @@ use gf_engine::adapters::REGISTRY;
 use gf_engine::policy::LIMITS;
 use gf_engine::sim::{parse_scenario, run, run_until};
 use gf_model::crypto::{test_public_key, test_signing_key};
+use gf_model::describe::describe;
 use gf_model::graph::project;
 use gf_model::safety::fence::{check_fences, Geofence};
 use gf_model::safety::geojson::{fences_from_geojson, fences_to_geojson};
@@ -128,6 +130,33 @@ fn plan_of(req: &Value) -> Result<(Plan, Report), String> {
     }
 }
 
+/// What `say` writes with the words the request carries; a word it lacks is an error, never a gap
+/// in a sentence.
+fn worded(
+    req: &Value,
+    say: impl FnOnce(&dyn Fn(&str) -> String) -> Value,
+) -> Result<Value, String> {
+    let words = req
+        .get("words")
+        .and_then(Value::as_object)
+        .ok_or("missing words")?;
+    let missing = RefCell::new(BTreeSet::new());
+    let said = say(&|k| match words.get(k).and_then(Value::as_str) {
+        Some(w) => w.to_string(),
+        None => {
+            missing.borrow_mut().insert(k.to_string());
+            String::new()
+        }
+    });
+    let missing = missing.into_inner();
+    if missing.is_empty() {
+        Ok(said)
+    } else {
+        let keys: Vec<String> = missing.into_iter().collect();
+        Err(format!("missing words: {}", keys.join(", ")))
+    }
+}
+
 fn dispatch(req: &Value) -> Result<Value, String> {
     match req.get("op").and_then(Value::as_str) {
         Some("version") => Ok(json!({"abi": ABI_VERSION, "engine": env!("CARGO_PKG_VERSION")})),
@@ -175,30 +204,12 @@ fn dispatch(req: &Value) -> Result<Value, String> {
         }
         Some("project") => {
             let (p, _) = plan_of(req)?;
-            let words = req
-                .get("words")
-                .and_then(Value::as_object)
-                .ok_or("missing words")?;
-            let missing = RefCell::new(BTreeSet::new());
-            let g = project(
-                &p,
-                &plan_digest(&p),
-                &format!("{}.plan.json", p.id),
-                |k| match words.get(k).and_then(Value::as_str) {
-                    Some(w) => w.to_string(),
-                    None => {
-                        missing.borrow_mut().insert(k.to_string());
-                        String::new()
-                    }
-                },
-            );
-            let missing = missing.into_inner();
-            if missing.is_empty() {
-                Ok(g)
-            } else {
-                let keys: Vec<String> = missing.into_iter().collect();
-                Err(format!("missing words: {}", keys.join(", ")))
-            }
+            let source = format!("{}.plan.json", p.id);
+            worded(req, |ui| project(&p, &plan_digest(&p), &source, ui))
+        }
+        Some("describe") => {
+            let (p, r) = plan_of(req)?;
+            worded(req, |ui| describe(&p, &r, &ui))
         }
         Some("registry") => {
             Ok(json!({"node_kinds": NODE_KINDS, "adapters": REGISTRY, "limits": LIMITS}))

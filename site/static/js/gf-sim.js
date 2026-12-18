@@ -365,6 +365,10 @@
       future: [],
       // The engine's last projection: it knows which outcomes each step has.
       drawing: null,
+      // The plan in plain sentences, written by the same engine; null while it cannot read the
+      // plan. `heard` holds the sentences before the last edit, so the changed ones are marked.
+      said: null,
+      heard: null,
       // The edit after which the engine could no longer read the plan: its report names no field.
       cause: null,
       all: branches,
@@ -464,6 +468,15 @@
         for (const d of box.querySelectorAll('details')) d.open = d.open || d.contains(input);
         input.focus();
       },
+      /** What the plan will do, in sentences. A plan the engine cannot read has none, and neither
+       * has a page whose words did not load: a gap in a sentence would be worse than no sentence. */
+      say(call) {
+        if (this.said) this.heard = new Set(this.said.sections.flatMap((s) => s.lines.map((l) => l.text)));
+        this.said = this.report.digest && this.words.say_h ? call({ op: 'describe', plan: this.plan, words: this.words }) : null;
+      },
+      changed(text) {
+        return this.heard !== null && !this.heard.has(text);
+      },
       /** The graph marks the node whose field the reader is in. */
       here(node) {
         window.dispatchEvent(new CustomEvent('gf:step', { detail: { node } }));
@@ -483,7 +496,7 @@
           call = await load();
         } catch (e) {
           // Nothing was checked, so nothing is said about the plan.
-          Object.assign(this, { report: null, issues: [], warnings: [], auth: '', trouble: 'load', errors: String(e.message || e) });
+          Object.assign(this, { report: null, issues: [], warnings: [], auth: '', said: null, trouble: 'load', errors: String(e.message || e) });
           return;
         }
         // Without the site's words the plan is still checked, in the engine's own.
@@ -495,6 +508,7 @@
         const a = this.report.authorization;
         this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state;
         this.trouble = this.report.digest ? '' : 'plan';
+        this.say(call);
         // The same findings in the drawing, at the step and the outcome they are about.
         const at = (kind) => (e) => ({ kind, node: e.node, outcome: e.field.startsWith('on:') ? e.field.slice(3) : '', text: e.text });
         window.dispatchEvent(new CustomEvent('gf:found', {
