@@ -1,0 +1,23 @@
+id: I0084
+milestone: M012
+title: "Handover pages say what each recipient gets"
+slug: handover-pages
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every release connector and handover scenario states who receives what, under which condition, and what the recipient sees, from the registry."
+why: "The owner's orders of 2026-12-18 (relayed verbatim by 84767; and in chat: dark and light inconsistent, charts look bad, handover pages unfinished), one five-minute deliverable per issue as the owner chose the same day."
+scope:
+  - "registry/"
+  - "xtask/src/connectors.rs"
+  - "site/templates/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "Every release connector page has a filled 'Who gets what' section in both languages, refused empty by the build"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production in light and dark"
+created_at: 2026-12-18
+updated_at: 2026-12-18

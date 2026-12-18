@@ -1,0 +1,23 @@
+id: I0080
+milestone: M012
+title: "Connectors over WebMCP and a stdio MCP tool"
+slug: connector-mcp
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "The same derived connector data is exposed as WebMCP tools on the site and a stdio MCP server, every connector inert or simulated."
+why: "The owner's orders of 2026-12-18 (relayed verbatim by 84767; and in chat: dark and light inconsistent, charts look bad, handover pages unfinished), one five-minute deliverable per issue as the owner chose the same day."
+scope:
+  - "xtask/"
+  - "site/"
+  - "scripts/"
+  - "tests/e2e/"
+depends_on: ["I0079"]
+acceptance_criteria:
+  - "An MCP client lists and reads every connector from the stdio server; WebMCP registers the same tools in the browser"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production in light and dark"
+created_at: 2026-12-18
+updated_at: 2026-12-18
