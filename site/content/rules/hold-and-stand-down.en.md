@@ -9,6 +9,7 @@ weight = 8
 alt = "pravidla/ochranna-lhuta-a-odvolani/"
 alt_lang = "cs"
 engine_rules = ["cancel.stand_down", "cancel.cycle_not_open", "cancel.after_effect", "evidence.accepted.late_confirmation"]
+examples_data = "sim/rule/hold-and-stand-down.json"
 graph_alt = "How it decides: The hold and the stand-down"
 graph_focus = ""
 graph_src = "gen/graph/rule-hold-and-stand-down.en.json"
@@ -19,6 +20,7 @@ lang = "en"
 og_alt = "The hold and the stand-down – A Grand Finale card illustrating the made-up people the page is for: A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and…"
 og_image = "social/en/rule-hold-and-stand-down.png"
 path = "en/rules/hold-and-stand-down/"
+proposed = false
 readers = ["digital-legacy", "whistleblowers", "maintainers-founders", "family-business", "solo-travellers"]
 status = "implemented"
 status_label = "implemented in the simulated core"
@@ -287,6 +289,117 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[extra.enforced.function]
+line = 452
+name = "stand_down"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L452"
+
+[extra.enforced.test]
+line = 1443
+name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1443"
+
+[[extra.examples]]
+changes = []
+cycles = ["cancelled"]
+end = "cancelled"
+end_label = "Stopped by you"
+label = "You stand down: nothing happens"
+n = 0
+scenario = "cancel-during-hold"
+step = 16
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+kind = "accepted"
+offset = "+10d12h"
+rule = "cancel.stand_down"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 5
+text = "cycle 0 · +10d12h · the principal's stand-down"
+
+[extra.examples.use_case]
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+id = "confidential-bundle"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.examples]]
+changes = ["added: cycle 0 · +11d2h · the principal's stand-down"]
+cycles = ["effected"]
+end = "effected"
+end_label = "The handover happens (simulated)"
+label = "Stand-down after the effect: recorded only"
+n = 1
+scenario = "family-archive-handover"
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+cycle = 0
+detail = "stand-down received after the simulated effect: recorded, the effect stands"
+kind = "late"
+offset = "+11d2h"
+rule = "cancel.after_effect"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +0h · a channel health report (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cycle 0 · +8d6h · a friend's attestation (friend: friend.ben, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 5
+text = "cycle 0 · +11d2h · the principal's stand-down"
+
+[extra.examples.use_case]
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
+id = "archive-handover"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
 [[extra.features]]
 description = "You decide when your friends are asked and how long to wait. Before any effect a hold runs, and during it you can stop everything."
 id = "escalation-grace"
@@ -454,4 +567,48 @@ id = "planned-absence"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+kind_violation = "The host refused what the policy proposed"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "Cycle, and time from its start"
 +++

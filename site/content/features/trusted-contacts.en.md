@@ -358,7 +358,7 @@ href = "en/features/trusted-contacts/#rules"
 surface = "rules"
 
 [[extra.presence]]
-count = 5
+count = 6
 href = "en/features/trusted-contacts/#tests"
 surface = "tests"
 
@@ -403,6 +403,10 @@ title = "People you trust"
 [extra.task]
 path = "en/features/#set-up-the-plan"
 title = "Set up the plan"
+
+[[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.tests]]
 path = "fixtures/scenarios/cautious-policy.scenario.json"

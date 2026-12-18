@@ -9,6 +9,7 @@ weight = 5
 alt = "en/rules/friend-attestation/"
 alt_lang = "en"
 engine_rules = ["attestation.contact_confirmed", "attestation.no_contact", "attestation.conflicting", "evidence.rejected.not_registered_friend"]
+examples_data = "sim/rule/friend-attestation.json"
 graph_alt = "Jak se rozhoduje: Přítel potvrzuje pod vlastní identitou"
 graph_focus = ""
 graph_src = "gen/graph/rule-friend-attestation.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Přítel potvrzuje pod vlastní identitou – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům…"
 og_image = "social/cs/rule-friend-attestation.png"
 path = "pravidla/atestace-pritele/"
+proposed = false
 readers = ["away-for-a-while", "family-friends"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -381,6 +383,97 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.enforced.function]
+line = 721
+name = "run_cycle"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
+
+[extra.enforced.test]
+line = 60
+name = "every_fixture_scenario_meets_its_expectation"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L60"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed"]
+end = "confirmed"
+end_label = "Cyklus se v klidu uzavře"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 0
+scenario = "friend-confirms-contact"
+step = 8
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+cycle = 0
+detail = "1 friend contact attestation(s) close the cycle"
+kind = "outcome"
+offset = "+8d"
+rule = "attestation.contact_confirmed"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: contact)"
+
+[extra.examples.use_case]
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
+id = "friend-confirmation"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.examples]]
+changes = ["vynecháno: svědectví přítele", "přidáno: cyklus 0 · +8d · svědectví přítele (friend: friend.stranger, observation: contact)"]
+cycles = ["paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Důkaz odmítnut"
+n = 1
+scenario = "trusted-person-reaches"
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+cycle = 0
+detail = "attestation by friend.stranger rejected: not_registered_friend"
+kind = "rejected"
+offset = "+8d"
+rule = "evidence.rejected.not_registered_friend"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.stranger, observation: contact)"
+
+[extra.examples.use_case]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
 [[extra.features]]
 description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
 id = "trusted-contacts"
@@ -492,6 +585,10 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tests]]
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
+
+[[extra.tests]]
 path = "fixtures/scenarios/friend-confirms-contact.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/friend-confirms-contact.scenario.json"
 
@@ -516,4 +613,48 @@ id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Cyklus a čas od jeho začátku"
 +++

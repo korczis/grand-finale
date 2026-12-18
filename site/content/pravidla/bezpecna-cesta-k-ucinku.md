@@ -9,6 +9,7 @@ weight = 9
 alt = "en/rules/safe-path-to-an-effect/"
 alt_lang = "en"
 engine_rules = ["invariant.r1", "effect.simulated_release"]
+examples_data = "sim/rule/safe-path-to-action.json"
 graph_alt = "Jak se rozhoduje: Bezpečná cesta k účinku"
 graph_focus = ""
 graph_src = "gen/graph/rule-safe-path-to-action.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Bezpečná cesta k účinku – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří…"
 og_image = "social/cs/rule-safe-path-to-action.png"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
+proposed = false
 questions = []
 readers = ["digital-legacy", "self-hosters"]
 status = "implemented"
@@ -290,6 +292,118 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.enforced.function]
+line = 973
+name = "path_refusal"
+path = "crates/gf-model/src/validate.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L973"
+
+[extra.enforced.test]
+line = 1113
+name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1113"
+
+[[extra.examples]]
+changes = []
+cycles = ["effected"]
+end = "effected"
+end_label = "Dojde k předání (simulace)"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 0
+scenario = "family-archive-handover"
+step = 16
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+cycle = 0
+detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
+kind = "intent"
+offset = "+11d1h"
+rule = "effect.simulated_release"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 0 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 0 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
+id = "archive-handover"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Shoda přátel nesplněna"
+n = 1
+scenario = "automated-activity"
+step = 13
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+cycle = 0
+detail = "0 of 2 required; a missing quorum never authorizes"
+kind = "outcome"
+offset = "+10d"
+rule = "quorum.unmet"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 0 · +1d · běžná aktivita (source: git_commit)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 0 · +2d · běžná aktivita (source: scheduled_social_post)"
+
+[[extra.examples.events]]
+n = 5
+text = "cyklus 0 · +3h · robot otevřel odkaz výzvy (channel: ch.email)"
+
+[[extra.examples.events]]
+n = 6
+text = "cyklus 0 · +4d · běžná aktivita (source: chain_transaction)"
+
+[extra.examples.use_case]
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
+id = "activity-not-proof"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+title = "Aktivita není potvrzení"
+
 [[extra.features]]
 description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
 id = "separate-effect-conditions"
@@ -439,4 +553,48 @@ id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Cyklus a čas od jeho začátku"
 +++

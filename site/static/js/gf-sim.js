@@ -776,5 +776,42 @@
         }
       },
     }));
+
+    // A rule's two examples, run again here (I0173): the reader picks the accepted or the refused
+    // one, switches its events off or on, and the engine says what this rule decided. The plan,
+    // the scenario and the build's trace digest load with the engine, on the first run.
+    Alpine.data('gfRuleRun', (url, count) => ({
+      pick: 0,
+      off: Array.from({ length: count }, () => []),
+      busy: false,
+      error: '',
+      result: null,
+      toggle(example, n, on) {
+        const off = this.off[example].filter((x) => x !== n);
+        this.off[example] = on ? off : [...off, n];
+      },
+      async run() {
+        this.busy = true;
+        this.error = '';
+        try {
+          const [call, data] = await Promise.all([load(), fetchJson(url)]);
+          const ex = data.examples[this.pick];
+          const events = ex.scenario.events.filter((_, i) => !this.off[this.pick].includes(i));
+          const r = call({ op: 'simulate', plan: ex.plan, scenario: { ...ex.scenario, events } });
+          const own = (e) => data.engine_rules.some((x) => x === e.rule || (x.endsWith('.') && e.rule.startsWith(x)));
+          const named = (e) => e.rule === ex.expect.rule && e.kind === ex.expect.kind;
+          this.result = {
+            state: r.trace.status.state,
+            same: r.trace.trace_digest === ex.expect.trace_digest,
+            decided: r.trace.events.map((e, n) => ({ n, ...e })).filter((e) => own(e) || named(e)),
+          };
+        } catch (e) {
+          this.result = null;
+          this.error = String(e.message || e);
+        } finally {
+          this.busy = false;
+        }
+      },
+    }));
   });
 })();

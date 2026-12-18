@@ -9,6 +9,7 @@ weight = 10
 alt = "en/rules/policy-proposes-host-enforces/"
 alt_lang = "en"
 engine_rules = ["rhai."]
+examples_data = "sim/rule/policy-proposes-host-enforces.json"
 graph_alt = "Jak se rozhoduje: Politika navrhuje, hostitel rozhoduje"
 graph_focus = ""
 graph_src = "gen/graph/rule-policy-proposes-host-enforces.cs.json"
@@ -19,6 +20,7 @@ lang = "cs"
 og_alt = "Politika navrhuje, hostitel rozhoduje – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Rhai politika vybírá cestu, délku okna pro přátele a smí zvýšit práh. Nemá hodiny, síť…"
 og_image = "social/cs/rule-policy-proposes-host-enforces.png"
 path = "pravidla/politika-navrhuje/"
+proposed = false
 readers = ["self-hosters"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
@@ -480,6 +482,133 @@ path = ""
 label = "Pravidla"
 path = "pravidla/"
 
+[extra.enforced.function]
+line = 74
+name = "sandboxed_engine"
+path = "crates/gf-engine/src/policy.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/policy.rs#L74"
+
+[extra.enforced.test]
+line = 1146
+name = "policies_only_propose_and_the_host_enforces_bounds"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1146"
+
+[[extra.examples]]
+changes = []
+cycles = ["missed", "paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 0
+scenario = "cautious-policy"
+step = 10
+verdict = "accepts"
+verdict_label = "Přijme"
+
+[extra.examples.event]
+cycle = 1
+detail = "grace period 5d (bounds 1d..7d)"
+kind = "policy"
+offset = "+7d"
+rule = "rhai.policy.cautious.grace_hours"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 5
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 6
+text = "cyklus 1 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 7
+text = "cyklus 1 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
+id = "cautious-policy"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.examples]]
+changes = ["nahrazena politika: policy.cautious"]
+cycles = ["missed", "paused"]
+end = "paused"
+end_label = "Systém se zastaví a čeká na člověka"
+label = "Hostitel odmítl, co politika navrhla"
+n = 1
+scenario = "cautious-policy"
+verdict = "refuses"
+verdict_label = "Odmítne"
+
+[extra.examples.event]
+cycle = 1
+detail = "policy proposed 500h outside 1d..7d; host refuses"
+kind = "violation"
+offset = "+7d"
+rule = "rhai.policy.cautious.grace_hours"
+
+[[extra.examples.events]]
+n = 0
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cyklus 0 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 3
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 4
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 5
+text = "cyklus 1 · +0h · hlášení o stavu kanálu (channel: ch.git, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 6
+text = "cyklus 1 · +8d · svědectví přítele (friend: friend.ana, observation: no_contact)"
+
+[[extra.examples.events]]
+n = 7
+text = "cyklus 1 · +8d6h · svědectví přítele (friend: friend.ben, observation: no_contact)"
+
+[extra.examples.use_case]
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
+id = "cautious-policy"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
 [[extra.features]]
 description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
 id = "escalation-grace"
@@ -588,4 +717,48 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[extra.words]
+accepts = "Přijme"
+act_activity = "běžná aktivita"
+act_attest = "svědectví přítele"
+act_cancel = "odvolání autorem plánu"
+act_confirm = "odpověď autora plánu"
+act_health = "hlášení o stavu kanálu"
+act_link_fetch = "robot otevřel odkaz výzvy"
+act_malformed = "poškozený vstup"
+act_replay = "přehraná dřívější odpověď"
+act_sos = "SOS autora plánu"
+added = "přidáno"
+changed = "Proti scénáři změněno"
+cycle = "cyklus"
+cycles = "cykly"
+decided = "Co v tomto běhu rozhodlo toto pravidlo"
+differs = "Jiná stopa než při sestavení webu: vstup se změnil"
+ended = "Jak běh skončil"
+enforced_h = "Kde se vynucuje"
+engine_wrote = "Jádro zapsalo"
+error = "Jádro se nepodařilo spustit"
+events = "Události scénáře"
+example = "Příklad"
+examples_h = "Co pravidlo přijme a co odmítne"
+examples_lead = "Oba příklady jsou běhy jádra nad syntetickým scénářem. Stránka ukazuje jen to, co jádro zapsalo do stopy rozhodnutí."
+function = "Funkce"
+kind_violation = "Hostitel odmítl, co politika navrhla"
+left_out = "vynecháno"
+nothing = "Toto pravidlo v tomto běhu nerozhodlo nic."
+open_sim = "Otevřít simulaci scénáře"
+open_step = "Otevřít tento krok v simulaci"
+policy_replaced = "nahrazena politika"
+proposed = "Navržené pravidlo: jádro ho zatím neprovádí, proto tu není žádný běh ani příklad."
+refuses = "Odmítne"
+run = "Spustit jádro"
+running = "Jádro běží…"
+same = "Stejná stopa jako při sestavení webu"
+state = "Stav plánu"
+test = "Test"
+try_h = "Změň příklad a spusť jádro"
+try_lead = "Vyber příklad, vypni nebo zapni jeho události a spusť jádro (WebAssembly) přímo tady. Rozhoduje stejné jádro jako příkazová řádka."
+unsigned = "plán bez podpisu autora"
+when = "Cyklus a čas od jeho začátku"
 +++

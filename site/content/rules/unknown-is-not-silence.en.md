@@ -9,6 +9,7 @@ weight = 4
 alt = "pravidla/neznamy-stav/"
 alt_lang = "cs"
 engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
+examples_data = "sim/rule/unknown-is-not-silence.json"
 graph_alt = "How it decides: Unknown is not silence"
 graph_focus = ""
 graph_src = "gen/graph/rule-unknown-is-not-silence.en.json"
@@ -19,6 +20,7 @@ lang = "en"
 og_alt = "Unknown is not silence – A Grand Finale card illustrating the made-up people the page is for: An elapsed window is verified silence only if the channels were verifiably healthy for the whole window…"
 og_image = "social/en/rule-unknown-is-not-silence.png"
 path = "en/rules/unknown-is-not-silence/"
+proposed = false
 readers = ["away-for-a-while", "motorcycle-riders", "journalists", "conflict-zones", "living-alone", "walking-home"]
 status = "implemented"
 status_label = "implemented in the simulated core"
@@ -443,6 +445,94 @@ path = "en/"
 label = "Rules"
 path = "en/rules/"
 
+[extra.enforced.function]
+line = 685
+name = "settled"
+path = "crates/gf-engine/src/eval.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L685"
+
+[extra.enforced.test]
+line = 112
+name = "every_scenario_with_verified_silence_has_reports_from_after_the_window"
+path = "crates/gf-engine/tests/semantics.rs"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L112"
+
+[[extra.examples]]
+changes = []
+cycles = ["confirmed"]
+end = "confirmed"
+end_label = "The cycle closes calmly"
+label = "Verified silence: channels healthy all window"
+n = 0
+scenario = "trusted-person-reaches"
+step = 3
+verdict = "accepts"
+verdict_label = "Accepts"
+
+[extra.examples.event]
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+kind = "outcome"
+offset = "+7d"
+rule = "window.elapsed_healthy"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +8d · a friend's attestation (friend: friend.lenka, observation: contact)"
+
+[extra.examples.use_case]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.examples]]
+changes = []
+cycles = ["paused"]
+end = "paused"
+end_label = "The system stops and waits for a person"
+label = "Unknown: the observation is incomplete"
+n = 1
+scenario = "channel-outage"
+step = 3
+verdict = "refuses"
+verdict_label = "Refuses"
+
+[extra.examples.event]
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+kind = "outcome"
+offset = "+7d1h"
+rule = "window.unknown_observation"
+
+[[extra.examples.events]]
+n = 0
+text = "cycle 0 · +0h · a channel health report (channel: ch.email, complete: true, span: 7d, status: healthy)"
+
+[[extra.examples.events]]
+n = 1
+text = "cycle 0 · +0h · a channel health report (channel: ch.sms, complete: true, span: 2d, status: healthy)"
+
+[[extra.examples.events]]
+n = 2
+text = "cycle 0 · +2d · a channel health report (channel: ch.sms, complete: false, span: 3d, status: down)"
+
+[extra.examples.use_case]
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
+id = "contact-outage"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
 [[extra.features]]
 description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
@@ -606,4 +696,48 @@ id = "evening-walk"
 path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
+
+[extra.words]
+accepts = "Accepts"
+act_activity = "routine activity"
+act_attest = "a friend's attestation"
+act_cancel = "the principal's stand-down"
+act_confirm = "the principal's reply"
+act_health = "a channel health report"
+act_link_fetch = "a bot fetched the challenge link"
+act_malformed = "malformed input"
+act_replay = "an earlier reply replayed"
+act_sos = "the principal's SOS"
+added = "added"
+changed = "Changed from the scenario"
+cycle = "cycle"
+cycles = "cycles"
+decided = "What this rule decided in this run"
+differs = "A different trace from the site build: the input changed"
+ended = "How the run ended"
+enforced_h = "Where it is enforced"
+engine_wrote = "The engine wrote"
+error = "The engine could not run"
+events = "The scenario's events"
+example = "Example"
+examples_h = "What the rule accepts and what it refuses"
+examples_lead = "Both examples are runs of the engine on a synthetic scenario. The page shows only what the engine wrote into its decision trace."
+function = "Function"
+kind_violation = "The host refused what the policy proposed"
+left_out = "left out"
+nothing = "This rule decided nothing in this run."
+open_sim = "Open the scenario's simulation"
+open_step = "Open this step in the simulation"
+policy_replaced = "policy replaced"
+proposed = "A proposed rule: the engine does not run it yet, so there is no run and no example here."
+refuses = "Refuses"
+run = "Run the engine"
+running = "The engine is running…"
+same = "The same trace as when the site was built"
+state = "Plan state"
+test = "Test"
+try_h = "Change the example and run the engine"
+try_lead = "Pick an example, switch its events off or on, and run the engine (WebAssembly) right here. The same engine as the command line decides."
+unsigned = "the plan without the principal's signature"
+when = "Cycle, and time from its start"
 +++
