@@ -313,7 +313,7 @@ text = ["Grand Finale nesleduje tvou polohu ani stav stanice a nepřivolá pomoc
 title = "Kde záruka končí"
 
 [extra.sheet.run]
-digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8"
+digest = "sha256:f5eaa78c247dc1a77e5410bd5eb2537a11d600ed21267fb7770da19d31a8ae25"
 scenario = "automated-activity"
 
 [extra.story]

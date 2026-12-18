@@ -90,6 +90,7 @@
   "issue_unsafe_notice_path": "A route to the safety notice skips the signal it must rest on or continues after an uncertain outcome.",
   "issue_unsafe_path": "A route to the effect skips one of the safeguards or continues after an uncertain outcome.",
   "issue_weaker_quorum": "When “{value}” is not met, the plan asks again and settles for fewer friends. So only this lower number really protects the effect.",
+  "issue_window_fills_the_period": "The window, with the hour it waits for reports about the channels, reaches the next check-in. That one is skipped, and the plan asks less often than its schedule says.",
   "node_action": "A pre-authorized simulated effect behind node agreement and a hold.",
   "node_attestation": "Escalates to registered friends and collects their signed attestations.",
   "node_branch": "Your rule picks one of the routes set in advance; any failure means unknown.",
@@ -152,6 +153,7 @@
   "say_rule": "The rule may choose only from these: {thens}.",
   "say_rule_one": "The rule may choose only one thing: {thens}.",
   "say_schedule": "The first challenge goes out on {first}. The next ones follow every {every}.",
+  "say_settle": "When the time to answer is over, the plan waits at most {wait} for reports that the ways to you worked.",
   "say_simulated": "Today this is only a simulation: nothing is really sent.",
   "say_sos": "If you send a verified SOS, {then}.",
   "say_then_attestation": "the plan asks your friends",
@@ -238,6 +240,7 @@
   "wire_met": "Enough friends confirmed they could not reach the person",
   "wire_none_sos": "nowhere, the plan only records the call",
   "wire_none_unknown": "nowhere, the plan pauses safely",
+  "wire_refused": "This connection cannot be used.",
   "wire_sos": "A call for help arrived",
   "wire_unknown": "The state cannot be determined",
   "wire_unmet": "There are too few confirmations"

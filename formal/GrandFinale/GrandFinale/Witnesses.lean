@@ -68,9 +68,21 @@ example : WindowsPositive (cfgAt logIncomplete 300).plan ∧ ¬ VerifiedReport (
     List.mem_cons, List.mem_nil_iff, or_false] at he
   rcases he with rfl | rfl | rfl | rfl <;> simp at hev
 
-example : healthy (cfgAt logIncomplete 300) 20 0 100 100 = false := by decide
+example : healthy 20 0 100 logIncomplete = false := by decide
 
 example : (runCycle (cfgAt logIncomplete 300) 0 0 9 (St.init 1 0 [])).1 = .paused 3 := by decide
+
+/-! A report that promised the whole window when it opened vouches for none of it: the window waits
+for a true one, and pauses when none has come. A stand-down in that time ends the cycle. -/
+
+example : healthy 20 0 100 logPromise = false := by decide
+
+example : (runCycle (cfgAt logPromise 300) 0 0 9 (St.init 1 0 [])).1 = .pending 3 3700 := by decide
+
+example : (runCycle (cfgAt logPromise 3700) 0 0 9 (St.init 1 0 [])).1 = .paused 3 := by decide
+
+example : (runCycle (cfgAt (logPromise ++ [cancelAt 250]) 3700) 0 0 9 (St.init 1 0 [])).1 =
+    .cancelled 250 := by decide
 
 /-! ### INV-004: a verification function satisfying `Crypto.Binding` under which a cancel for
 another digest and an acknowledgment for another digest verify; an injective nonce hash. -/
