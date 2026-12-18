@@ -42,8 +42,9 @@ export async function serveBuild(context) {
 // Text of a site file: from the build, or from production in live mode. A CDN edge that answers
 // 5xx or drops the connection right after a deploy is retried (3 times, 2 s apart, 30 s per try);
 // a 404 still fails at once.
+// A 429 may name a wait longer than a test lives: after a minute it fails with its own words.
 // Over HTTP/2 curl ends a 503 as a broken transfer (exit 56) and does not ask again; over 1.1 it does.
-const CURL = ['-fsSL', '--http1.1', '--retry', '3', '--retry-delay', '2', '--retry-connrefused', '--max-time', '30'];
+const CURL = ['-fsSL', '--http1.1', '--retry', '3', '--retry-delay', '2', '--retry-connrefused', '--retry-max-time', '60', '--max-time', '30'];
 const curled = (rel) => execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8' });
 
 /** What this run has read of the live site, shared by all its workers; coverage-setup.mjs empties it
