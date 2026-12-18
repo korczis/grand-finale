@@ -26,4 +26,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:28:42Z
+started_at: 2026-12-18T19:28:27Z
+started_event: sha256:ff7cd46f5e71ff1738d9a14d48b798108177a260266d521a912e66319b5297c2
+verified_at: 2026-12-18T19:28:33Z
+verified_event: sha256:a20edb3e762011e3cf4976fd1330ae5b7452a22f251963e1eda6efe9aa4ce844
+completed_at: 2026-12-18T19:28:42Z
+completed_event: sha256:c458dd547fe6f3382f5ba8471f6609e3d0b7b236ee277a11e3dd5a547da8f17d
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50361509990) on a6a5814e: views.spec.mjs:26 a scenario page offers the same views of one run: scenare/aktivita-neni-potvrzeni/ (and 29 more); views.spec.mjs:41 each view shows the same run the engine gives in the browser and in the command line (en) (and 1 more); views.spec.mjs:71 the decision table shows how the engine ended each exception; views.spec.mjs:96 back and forward walk the views, and an address opens its view, step or record; views.spec.mjs:174 the record is the trace of the command line, step by step: scenare/aktivita-neni-potvrzeni (and 29 more). ci run 50361509990: site::exceptions::tests::a_claim_the_engine_does_not_keep_is_refused, site::exceptions::tests::a_row_without_a_run_and_a_run_without_a_row_are_refused"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50361509990"
+    commit: a6a5814e603cd6d4640a952fce1fe5c249460a71
+    recorded_at: 2026-12-18T19:28:38Z

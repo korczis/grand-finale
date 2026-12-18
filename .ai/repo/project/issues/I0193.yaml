@@ -25,4 +25,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production, with the printed page"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:29:45Z
+started_at: 2026-12-18T19:29:28Z
+started_event: sha256:a0f65e0a5e737577149abd1d556599a7a4b551f5464544444a02e020d0ae4c1a
+verified_at: 2026-12-18T19:29:34Z
+verified_event: sha256:267a4ab36b956c525c1e63565b85724d811767b00360a44692b00d7aa4c021c9
+completed_at: 2026-12-18T19:29:45Z
+completed_event: sha256:a85a2e8b530fcf0f12ea995606aa514a27c21fb768a54461cc65946ddb025dce
+evidence:
+  - covers: "the served commit and a real-browser check on production, with the printed page"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50361509990) on a6a5814e: stories.spec.mjs:20 the story registry and the scenario pages cover each other; stories.spec.mjs:26 each length of a story is where a reader needs it (cs) (and 1 more); stories.spec.mjs:85 every story prints on exactly one A4 page in the system font (cs) (and 3 more); stories.spec.mjs:99 printing shows the sheet alone, black on white, from any view and in the dark theme. ci run 50361509990: site::stories::tests::a_duration_the_run_does_not_have_is_refused, site::stories::tests::a_length_outside_its_limits_is_refused, site::stories::tests::hard_text_an_unnamed_person_and_a_claim_about_life_are_refused. Printed to A4 from production of 72376465: scenare/aktivita-neni-potvrzeni/ and en/use-cases/a-trusted-person-gets-in-touch/ give one page each, black on white, with the run over time and its digest"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50361509990"
+    commit: a6a5814e603cd6d4640a952fce1fe5c249460a71
+    recorded_at: 2026-12-18T19:29:41Z
