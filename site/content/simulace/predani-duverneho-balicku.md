@@ -475,7 +475,7 @@ outcome = "Odvolání vyhraje; cyklus se uzavře bez předání. Šifrovaný bal
 situation = "Všechny podmínky jsou splněné a běží 24hodinová ochranná lhůta. Autorka plánu podepíše odvolání."
 
 [extra.story.audience]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"

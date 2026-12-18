@@ -34,14 +34,14 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"

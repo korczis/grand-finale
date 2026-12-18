@@ -46,7 +46,7 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"

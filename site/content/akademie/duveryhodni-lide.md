@@ -21,14 +21,14 @@ prompt = "Dva servery se shodují, ale žádný přítel nepotvrdil kontakt. Je 
 title_tag = "Co mohou potvrdit lidé, kterým věříš · Grand Finale"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"

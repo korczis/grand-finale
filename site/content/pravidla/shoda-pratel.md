@@ -127,14 +127,14 @@ n = 11
 offset = "+10d"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"

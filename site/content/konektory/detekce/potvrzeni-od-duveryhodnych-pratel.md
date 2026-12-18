@@ -35,35 +35,35 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"

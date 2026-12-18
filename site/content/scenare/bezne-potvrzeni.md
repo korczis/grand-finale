@@ -368,6 +368,94 @@ path = "pravidla/vazba-dukazu/"
 status = "implemented"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Takhle vypadá skoro každý cyklus. Kláře přijde výzva, ona na ni během pár dní odpoví a tím to končí. Přátelé o ničem nevědí a nic se neodesílá."
+name = "Klára"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Nepočítá se, okno běží dál"
+when = "Odpověď na starou výzvu"
+
+[[extra.sheet.else]]
+then = "Nepotvrzuje, okno běží dál"
+when = "Jen aktivita (commit bez podpisu výzvy)"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Vědomé potvrzení přijato"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno skončilo potvrzením"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Vědomé potvrzení přijato"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno skončilo potvrzením"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Klára, vymyšlená postava, chce mít plán pro případ, že se dlouho neozve. Nechce ale, aby ji stál víc než pár vteřin. A nechce, aby přátelé dostávali zprávy pokaždé, když má plno práce."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Výzva přijde každých 14 dní třemi cestami a Klára má 7 dní na odpověď. Stačí jedna platná odpověď kteroukoli cestou: podpis jejím klíčem, nebo kód, který ve výzvě přišel. Každá výzva je nová, takže stará odpověď na ni nepasuje."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Na první výzvu odpověděla Klára po 2 dnech podepsaným commitem. Plán podpis ověřil a cyklus zavřel jako potvrzený. Druhá výzva odešla přesně podle plánu. Klára na ni odepsala kódem z SMS, tentokrát za 1 den. I tento cyklus se zavřel. Další začne zase ve svém termínu."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Odpověď říká jen to, že Klára na tuto výzvu vědomě reagovala. O zbytku dnů do další výzvy plán nic neví. A protože jde o simulaci, žádný e-mail ani SMS zatím nikomu nepřijde."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+scenario = "timely-confirmation"
+
 [extra.sim]
 cycles = 2
 data = "sim/timely-confirmation.json"
@@ -580,62 +668,8 @@ then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.story]
-course = "Na první výzvu odpověděla Klára po 2 dnech podepsaným commitem. Plán podpis ověřil a cyklus zavřel jako potvrzený. Druhá výzva odešla přesně podle plánu. Klára na ni odepsala kódem z SMS, tentokrát za 1 den. I tento cyklus se zavřel. Další začne zase ve svém termínu."
-limit = "Odpověď říká jen to, že Klára na tuto výzvu vědomě reagovala. O zbytku dnů do další výzvy plán nic neví. A protože jde o simulaci, žádný e-mail ani SMS zatím nikomu nepřijde."
 name = "Klára"
 paragraph = "Plán poslal Kláře výzvu e-mailem, SMS a do Git repozitáře. Po 2 dnech na ni odpověděla podepsaným commitem. Plán ověřil, že odpověď patří k této výzvě, a cyklus zavřel. Za 14 dní od první výzvy odešla další a Klára na ni za 1 den odpověděla kódem z SMS. Přátel se plán neptal, servery zůstaly v klidu a nikdo nic nedostal."
 perex = "Takhle vypadá skoro každý cyklus. Kláře přijde výzva, ona na ni během pár dní odpoví a tím to končí. Přátelé o ničem nevědí a nic se neodesílá."
 sentence = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
-setup = "Výzva přijde každých 14 dní třemi cestami a Klára má 7 dní na odpověď. Stačí jedna platná odpověď kteroukoli cestou: podpis jejím klíčem, nebo kód, který ve výzvě přišel. Každá výzva je nová, takže stará odpověď na ni nepasuje."
-stakes = "Klára, vymyšlená postava, chce mít plán pro případ, že se dlouho neozve. Nechce ale, aby ji stál víc než pár vteřin. A nechce, aby přátelé dostávali zprávy pokaždé, když má plno práce."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Vědomé potvrzení přijato"
-offset = "+2d"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno skončilo potvrzením"
-offset = "+2d"
-times = 1
-
-[[extra.story.moments]]
-label = "Cyklus uzavřen"
-offset = "+2d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Vědomé potvrzení přijato"
-offset = "+15d"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno skončilo potvrzením"
-offset = "+15d"
-times = 1
-
-[[extra.story.moments]]
-label = "Cyklus uzavřen"
-offset = "+15d"
-times = 1
 +++

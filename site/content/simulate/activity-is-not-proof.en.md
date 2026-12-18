@@ -417,7 +417,7 @@ outcome = "Activity is recorded and ignored, the scanner's link fetch is rejecte
 situation = "Routine automated activity happens during the window, but the principal does not deliberately answer."
 
 [extra.story.audience]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"

@@ -32,14 +32,14 @@ path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"

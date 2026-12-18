@@ -409,14 +409,14 @@ key = "audiences"
 title = "Who it is for"
 
 [[extra.related.items]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.related.items]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"

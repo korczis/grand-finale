@@ -565,7 +565,7 @@ outcome = "Round 0 fails on disagreement, round 1 agrees, and after the hold the
 situation = "In the first round node C does not answer and node B acknowledges an older evidence position. In the second round the network has recovered."
 
 [extra.story.audience]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"

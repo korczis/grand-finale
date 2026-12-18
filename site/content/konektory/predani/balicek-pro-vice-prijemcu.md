@@ -40,7 +40,7 @@ status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"

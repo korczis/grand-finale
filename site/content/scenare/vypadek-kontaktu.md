@@ -40,7 +40,7 @@ path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
@@ -391,6 +391,64 @@ path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Tomáš je na reportáži a neodpovídá. Jenže SMS brána mezitím vypadla a o cestě přes Git nikdo nic neví. Plán proto neřekne, že Tomáš mlčí. Řekne, že neví."
+name = "Tomáš"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Potvrzeno"
+when = "Autor plánu odpoví e-mailem"
+
+[[extra.sheet.else]]
+then = "Ověřené mlčení, eskalace"
+when = "Všechny kanály zdravé, žádná odpověď"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Neznámý stav: pozorování neúplné"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Plán pozastaven"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, vymyšlená postava, píše reportáž v kraji se slabým signálem. Pro vážný případ má nachystané podklady pro redaktora a právníka. Falešný poplach by mu ublížil: přátelé by ho začali hledat a jeho práce by odešla dřív, než je hotová. A to všechno jen kvůli rozbité bráně."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Výzva chodí každých 14 dní a na odpověď je 7 dní. Ticho se počítá jen tehdy, když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly. Jinak plán nesmí pokračovat. Neptá se přátel, nehledá náhradní vysvětlení a nic nepředá. Místo toho se zastaví."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["První 2 dny bylo všechno v pořádku. Pak spadla SMS brána. Hlídání cesty přes Git po celou dobu mlčelo, a chybějící hlášení se nepočítá jako dobrá zpráva. Když okno skončilo, byl ověřený jen e-mail. Plán zapsal neznámý stav a zastavil se. Přátelé nedostali žádnou žádost a podklady zůstaly, kde byly."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Pauza není ochrana. Plán Tomáše nehledá, nikoho nevaruje a o jeho bezpečí nic neví. Sám se znovu nerozběhne: čeká na člověka a na nově podepsanou verzi plánu. Kdo chce pomoc v terénu, potřebuje jiný nástroj."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+scenario = "channel-outage"
+
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
@@ -485,32 +543,8 @@ then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.story]
-course = "První 2 dny bylo všechno v pořádku. Pak spadla SMS brána. Hlídání cesty přes Git po celou dobu mlčelo, a chybějící hlášení se nepočítá jako dobrá zpráva. Když okno skončilo, byl ověřený jen e-mail. Plán zapsal neznámý stav a zastavil se. Přátelé nedostali žádnou žádost a podklady zůstaly, kde byly."
-limit = "Pauza není ochrana. Plán Tomáše nehledá, nikoho nevaruje a o jeho bezpečí nic neví. Sám se znovu nerozběhne: čeká na člověka a na nově podepsanou verzi plánu. Kdo chce pomoc v terénu, potřebuje jiný nástroj."
 name = "Tomáš"
 paragraph = "Výzva odešla Tomášovi třemi cestami. E-mail fungoval celých 7 dní. SMS brána po 2 dnech vypadla a o cestě přes Git nepřišlo jediné hlášení. Plán chce mít ověřené aspoň dvě cesty, tady byla jen jedna. Odpověď nepřišla, ale nejde říct, jestli výzvu vůbec bylo kde číst. Stav je proto neznámý. Plán se zastavil, přátel se neptal a nikomu nic nepředal."
 perex = "Tomáš je na reportáži a neodpovídá. Jenže SMS brána mezitím vypadla a o cestě přes Git nikdo nic neví. Plán proto neřekne, že Tomáš mlčí. Řekne, že neví."
 sentence = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
-setup = "Výzva chodí každých 14 dní a na odpověď je 7 dní. Ticho se počítá jen tehdy, když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly. Jinak plán nesmí pokračovat. Neptá se přátel, nehledá náhradní vysvětlení a nic nepředá. Místo toho se zastaví."
-stakes = "Tomáš, vymyšlená postava, píše reportáž v kraji se slabým signálem. Pro vážný případ má nachystané podklady pro redaktora a právníka. Falešný poplach by mu ublížil: přátelé by ho začali hledat a jeho práce by odešla dřív, než je hotová. A to všechno jen kvůli rozbité bráně."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Neznámý stav: pozorování neúplné"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Plán pozastaven"
-offset = "+7d"
-times = 1
 +++

@@ -233,14 +233,14 @@ key = "audiences"
 title = "Pro koho"
 
 [[extra.related.items]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.related.items]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"

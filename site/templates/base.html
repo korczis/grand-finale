@@ -65,14 +65,14 @@
   } catch (e) {}
 </script>
 <script defer src="{{ get_url(path='js/site.js', cachebust=true) }}"></script>
-{%- if ex.cases is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case" or ex.kind == "list-simulate")) %}
+{%- if ex.views is defined or ex.cases is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "list-simulate")) %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 {%- endif %}
 {%- if ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
 <script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
 {%- endif %}
 <script defer src="{{ base }}vendor/alpine.min.js"></script>
-{%- if ex.kind is defined and ex.kind == "use_case" %}
+{%- if ex.views is defined %}
 {#- The same layer as the rule it undoes: an important rule in a layer wins over one outside. -#}
 <noscript><style>@layer base{[data-view][x-cloak]{display:block!important}}</style></noscript>
 {%- endif %}

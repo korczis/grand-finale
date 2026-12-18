@@ -417,7 +417,7 @@ outcome = "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odm�
 situation = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
 
 [extra.story.audience]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"

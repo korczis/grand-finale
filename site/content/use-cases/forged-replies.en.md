@@ -40,21 +40,21 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -358,6 +358,130 @@ id = "deliberate-confirmation"
 path = "en/rules/deliberate-confirmation/"
 status = "implemented"
 title = "A deliberate confirmation closes the cycle"
+
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Petra answered properly a while ago. But in the next cycle only forgeries arrive: an old answer, a stranger's signature, a guessed code. The plan sorts them out one by one and writes down why."
+name = "Petra"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Counted once"
+when = "The same reply delivered twice"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Deliberate confirmation accepted"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The window ends confirmed"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Duplicate entry counted once"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+15d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+16d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+17d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+18d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+19d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is not met"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["""Petra, a made-up character, knows that someone could pretend to be her. A false "I am fine" would silence the whole plan just when she needs it. So she wants to know how the plan tells her answer from a stranger's."""]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Every challenge is different. A valid answer must belong to this one, to this cycle and to this version of the plan. And it must carry a signature with Petra's key, or the right code from the challenge. The sender's name and the tone of the message play no part. A copy of an old answer counts only once, and only where it belongs."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The forgeries came within 5 days. The plan saw the repeated answer as a second delivery. It rejected the other five: a stranger's key, a wrong code, another challenge, another cycle, another version of the plan. For the stranger's key and the other version it wrote down that the signature does not fit. So the window ended with no valid answer. The friends had 3 days and nobody signed. With no agreement among the friends, the plan stopped."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan judges a signature and a code, not a person. It does not know who sent the forgeries and it pursues nobody. Anyone who got hold of Petra's key, or could read the code in her e-mail or SMS, could answer in her place. So she has to look after the key and the mailbox and, if in doubt, issue a new version of the plan."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:3e4538d52f467874e74d292760612a4a47ba3cb3476f4ca33a8a08838daceeaf"
+scenario = "forged-and-replayed"
 
 [extra.sim]
 cycles = 2
@@ -793,102 +917,8 @@ then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.story]
-course = "The forgeries came within 5 days. The plan saw the repeated answer as a second delivery. It rejected the other five: a stranger's key, a wrong code, another challenge, another cycle, another version of the plan. For the stranger's key and the other version it wrote down that the signature does not fit. So the window ended with no valid answer. The friends had 3 days and nobody signed. With no agreement among the friends, the plan stopped."
-limit = "The plan judges a signature and a code, not a person. It does not know who sent the forgeries and it pursues nobody. Anyone who got hold of Petra's key, or could read the code in her e-mail or SMS, could answer in her place. So she has to look after the key and the mailbox and, if in doubt, issue a new version of the plan."
 name = "Petra"
 paragraph = "Petra confirmed the first challenge with a signature after only 1 day. The next cycle began after 14 days, and this time somebody else wrote. They repeated her old answer, signed with a stranger's key, guessed a code and aimed at another challenge, another cycle and another version of the plan. None of it passed. The window ended as silence, the friends signed nothing within 3 days and the plan stopped. Nobody received anything."
 perex = "Petra answered properly a while ago. But in the next cycle only forgeries arrive: an old answer, a stranger's signature, a guessed code. The plan sorts them out one by one and writes down why."
 sentence = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
-setup = "Every challenge is different. A valid answer must belong to this one, to this cycle and to this version of the plan. And it must carry a signature with Petra's key, or the right code from the challenge. The sender's name and the tone of the message play no part. A copy of an old answer counts only once, and only where it belongs."
-stakes = """Petra, a made-up character, knows that someone could pretend to be her. A false "I am fine" would silence the whole plan just when she needs it. So she wants to know how the plan tells her answer from a stranger's."""
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Deliberate confirmation accepted"
-offset = "+1d"
-times = 1
-
-[[extra.story.moments]]
-label = "The window ends confirmed"
-offset = "+1d"
-times = 1
-
-[[extra.story.moments]]
-label = "The cycle closes"
-offset = "+1d"
-times = 1
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Duplicate entry counted once"
-offset = "+15d"
-times = 1
-
-[[extra.story.moments]]
-label = "Evidence rejected"
-offset = "+15d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Evidence rejected"
-offset = "+16d"
-times = 1
-
-[[extra.story.moments]]
-label = "Evidence rejected"
-offset = "+17d"
-times = 1
-
-[[extra.story.moments]]
-label = "Evidence rejected"
-offset = "+18d"
-times = 1
-
-[[extra.story.moments]]
-label = "Evidence rejected"
-offset = "+19d"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+21d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+21d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' window ends"
-offset = "+24d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' quorum is not met"
-offset = "+24d"
-times = 1
-
-[[extra.story.moments]]
-label = "The plan pauses"
-offset = "+24d"
-times = 1
 +++

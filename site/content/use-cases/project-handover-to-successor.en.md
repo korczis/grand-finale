@@ -30,7 +30,7 @@ title_tag = "Handing a project to a named successor · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -141,6 +141,108 @@ id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
+
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Dozens of other projects rest on Marek's library, and only he can release it. If he falls silent, a person he chose himself should take over. The plan hands over a runbook, but only after checks and 3 days for a stand-down."
+name = "Marek"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The cycle closes, nothing is handed over"
+when = "Marek answers any time before the hold ends"
+
+[[extra.sheet.else]]
+then = "Rejected, nothing counts"
+when = "Someone sends a forged reply or attestation"
+
+[[extra.sheet.else]]
+then = "No quorum, the plan waits"
+when = "Only one trusted contact confirms"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+13d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Marek, a made-up character, alone looks after a library that dozens of projects use. Only he has the rights to the repository, the package registry and the deployment. If he falls silent, releases stop. And something worse could happen: someone who only pretends to be the successor asks to take over."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Marek named one successor and three trusted contacts in advance: Eva, Filip and Gita. The plan waits for 7 days of verified silence, for the signatures of two contacts and for two of three nodes to agree. The hold takes 72 hours, because handing over a project touches many people and deserves more time to think."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Eva signed that she could not reach Marek, and 6 hours later Filip signed the same. Gita did not reply and did not have to. When the contacts' window ended, the nodes agreed within 1 hour. Then 72 hours passed with no stand-down, and only the named successor received the runbook, exactly once. Nobody else received anything."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan hands over a runbook, not rights. Moving the repository, the registry rights and the deployment keys are separate steps, and this version does not take them. They follow the rules of the services where the project lives. How good the runbook is depends on what Marek writes into it."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+scenario = "maintainer-handover"
 
 [extra.sim]
 cycles = 1
@@ -489,72 +591,8 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [extra.story]
-course = "Eva signed that she could not reach Marek, and 6 hours later Filip signed the same. Gita did not reply and did not have to. When the contacts' window ended, the nodes agreed within 1 hour. Then 72 hours passed with no stand-down, and only the named successor received the runbook, exactly once. Nobody else received anything."
-limit = "The plan hands over a runbook, not rights. Moving the repository, the registry rights and the deployment keys are separate steps, and this version does not take them. They follow the rules of the services where the project lives. How good the runbook is depends on what Marek writes into it."
 name = "Marek"
 paragraph = "Marek did not answer for 7 days and the ways to reach him worked. The plan asked Eva, Filip and Gita. Eva and Filip signed that they could not reach him. Two of the three nodes agreed and the hold began, a longer one here: 72 hours. Marek could have stopped it all at any time. He did not write, so the successor received the runbook Marek had written in advance. The repository, the package registry and the deployment stayed as they were, and all of this was only simulated."
 perex = "Dozens of other projects rest on Marek's library, and only he can release it. If he falls silent, a person he chose himself should take over. The plan hands over a runbook, but only after checks and 3 days for a stand-down."
 sentence = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
-setup = "Marek named one successor and three trusted contacts in advance: Eva, Filip and Gita. The plan waits for 7 days of verified silence, for the signatures of two contacts and for two of three nodes to agree. The hold takes 72 hours, because handing over a project touches many people and deserves more time to think."
-stakes = "Marek, a made-up character, alone looks after a library that dozens of projects use. Only he has the rights to the repository, the package registry and the deployment. If he falls silent, releases stop. And something worse could happen: someone who only pretends to be the successor asks to take over."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' window ends"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' quorum is met"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node-agreement round opens"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node acknowledges the same state"
-offset = "+10d1h"
-times = 2
-
-[[extra.story.moments]]
-label = "The plan's nodes agree; the hold runs"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Simulated effect (nothing is sent)"
-offset = "+13d1h"
-times = 1
 +++

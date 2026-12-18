@@ -21,10 +21,10 @@ og_alt = "What a friend sees when asked to confirm – A Grand Finale card illus
 og_image = "social/en/audience-family-friends.png"
 path = "en/for/family-and-friends/"
 portrait = "img/persona-family-friends.webp"
-situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
 steps = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
 templates = []
 title_tag = "What a friend sees when asked to confirm · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -531,6 +531,94 @@ id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
+
+[extra.sheet]
+else_title = "What can happen"
+lead = "Jana's plan asks Ana one thing: did you reach her? Ana spoke with her yesterday, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
+name = "Ana"
+source = "The times and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "One confirmed contact (as the plan sets) closes the cycle."
+when = "After a valid confirmation"
+
+[[extra.sheet.else]]
+then = "Conflicting attestations by the same friend count as an abstention and are flagged; the friends' quorum is indeterminate and the plan pauses."
+when = "When the state is unknown"
+
+[[extra.sheet.else]]
+then = "Only when two of three friends attest they could not reach Jana may the plan move on to its nodes agreeing."
+when = "When the effect's conditions hold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend confirmed contact; the cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Friends do not have to guess. Each one confirms under their own registered identity with their own basis, and a single confirmed contact closes the cycle."]
+title = "How the plan helps"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Jana's window elapsed and the channels verifiably worked.", "Ana, Ben and Cyril receive a request valid for three days.", "Ana signs: I reached her (her basis stays with her; only a digest is stored).", "The cycle closes as confirmed; the next challenge comes on schedule."]
+title = "Step by step"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["A valid attestation, signed with the friend's key inside the friends' window, decides. An attestation for another plan, another cycle or from an unregistered person is rejected."]
+title = "The deciding moment"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Your signature does not confirm that Jana is well, only whether you reached her. Grand Finale does not check it for you."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+scenario = "friend-confirms-contact"
+
+[extra.story]
+name = "Ana"
+paragraph = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana spoke with her yesterday. She knows what she confirms, on whose behalf she speaks, and that her signature counts for this cycle only."
+perex = "Jana's plan asks Ana one thing: did you reach her? Ana spoke with her yesterday, so she signs that she did. That closes the cycle. Her signature says nothing more than what Ana knows herself."
+sentence = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 
 [extra.use_case]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."

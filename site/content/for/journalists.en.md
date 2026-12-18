@@ -21,9 +21,9 @@ og_alt = "A journalist off the grid: an outage is not silence – A Grand Finale
 og_image = "social/en/audience-journalists.png"
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
-situation = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
 steps = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses, the friends are not asked and nothing is handed over."]
 title_tag = "A journalist off the grid: an outage is not silence"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -550,6 +550,79 @@ id = "activity-is-not-confirmation"
 path = "en/rules/activity-is-not-confirmation/"
 status = "implemented"
 title = "Neither activity nor a link fetch is a confirmation"
+
+[extra.sheet]
+else_title = "What can happen"
+lead = "Tomáš is on assignment and the signal is weak. When the connection fails, silence alone cannot tell whether it is him or the network. The plan does not guess: it stops, asks no friends and hands nothing over."
+name = "Tomáš"
+source = "The times and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "A valid reply on any channel closes the cycle."
+when = "After a valid confirmation"
+
+[[extra.sheet.else]]
+then = "An unknown observation leads to a pause and human review, never to an effect."
+when = "When the state is unknown"
+
+[[extra.sheet.else]]
+then = "Only verified silence, the friends' quorum, the plan's nodes agreeing and the hold could lead to an effect."
+when = "When the effect's conditions hold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Unknown: the observation is incomplete"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Silence alone proves nothing. Silence counts only when the channels are verifiably healthy and complete for the whole window. Otherwise the state is unknown and no irreversible step starts."]
+title = "How the plan helps"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses, the friends are not asked and nothing is handed over."]
+title = "Step by step"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["What decides is how many channels were verified healthy for the whole seven-day window: the plan wants at least two of three, and here there is only one."]
+title = "The deciding moment"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale protects neither you nor your sources: it does not encrypt your communication, hide your location or warn anyone in real time."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+scenario = "channel-outage"
+
+[extra.story]
+name = "Tomáš"
+paragraph = "Tomáš, a made-up character, is on assignment somewhere with a weak signal. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false escalation would mean his friends start looking for him and his editor and lawyer receive his dossier, while he simply has no signal."
+perex = "Tomáš is on assignment and the signal is weak. When the connection fails, silence alone cannot tell whether it is him or the network. The plan does not guess: it stops, asks no friends and hands nothing over."
+sentence = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
 
 [[extra.templates]]
 editor = "en/simulate/?template=channel-outage#editor"

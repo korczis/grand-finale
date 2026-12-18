@@ -21,7 +21,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 | [academy-index.html](academy-index.html) | The bilingual learning path. |
 | [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and its situations played in place: each card and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
-| [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules. |
+| [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules; and the same story on one A4 sheet (?view=a4). |
 | [catalog.html](catalog.html) | A catalogue kind's index (xtask/src/catalog.rs): its lead, tabs to every other kind of the guide with their counts, and a card per entry. |
 | [connector-facet.html](connector-facet.html) | A facet of the connector atlas (kind connector-facet: every value with its explanation and count) and one value of it (kind connector-facet-value: what it means, its connectors, how they divide along the family's other facets, the sibling values, the same value in the other family and their use cases), each with a way into the explorer filtered to it. |
 | [connector.html](connector.html) | One connector, customer first: what it does for you, who it is for, what counts (or what triggers it), a story, the signal path, what can go wrong, how to prepare, what happens next, a way into the simulation, and its derived status. |

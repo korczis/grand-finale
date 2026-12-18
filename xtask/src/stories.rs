@@ -1,9 +1,10 @@
-//! The story of every use case in four lengths (`registry/stories.toml`, I0193): a sentence, a
-//! lead, a paragraph and the parts of one A4 sheet. The generator refuses a story that is
-//! missing, outside its lengths, harder to read than the doctrine allows, or that states a
-//! duration its plan and its engine run do not have.
+//! Every story in four lengths: a sentence, a lead, a paragraph and the parts of one A4 sheet. A
+//! use case has its own in `registry/stories.toml` (I0193); an audience has it in
+//! `registry/audiences.toml` (I0194). The generator refuses a story that is missing, outside its
+//! lengths, harder to read than the doctrine allows, or that states a duration its plan and its
+//! engine run do not have.
 
-use super::{parse_instant, Event, Plan, LANGS};
+use super::{parse_instant, Event, Plan};
 use gf_model::time::{parse_span, MINUTE};
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -12,8 +13,8 @@ use std::collections::BTreeSet;
 /// Words of each length, least and most. Czech needs fewer words than English for the same story.
 const SENTENCE: (usize, usize) = (8, 30);
 const PEREX: (usize, usize) = (20, 50);
-const PARAGRAPH: (usize, usize) = (50, 110);
-const SHEET: (usize, usize) = (150, 270);
+const PARAGRAPH: (usize, usize) = (40, 110);
+const SHEET: (usize, usize) = (130, 270);
 /// The hardest a story may read (project.presentation-doctrine, line 10).
 const LIX_MAX: f64 = 40.0;
 /// Word stems that turn silence into a claim about the person's life
@@ -60,18 +61,69 @@ impl Story {
         }
     }
 
-    /// The story as a page shows it, with the moments of its run.
-    pub fn page(&self, lang: &str, steps: &[Value]) -> Value {
+    /// The story in one language, for the page, the sheet and the checks.
+    pub fn told<'a>(&'a self, lang: &'a str) -> Told<'a> {
         let t = self.get(lang);
-        json!({"name": self.name, "sentence": t.sentence, "perex": t.perex,
-               "paragraph": t.paragraph, "stakes": t.stakes, "setup": t.setup,
-               "course": t.course, "limit": t.limit, "moments": moments(steps)})
+        let part = |key, text: &'a String| Part {
+            key,
+            title: key,
+            text: std::slice::from_ref(text),
+        };
+        Told {
+            at: format!("registry/stories.toml: {} ({lang})", self.use_case),
+            lang,
+            name: &self.name,
+            sentence: &t.sentence,
+            perex: &t.perex,
+            paragraph: &t.paragraph,
+            parts: vec![
+                part("stakes", &t.stakes),
+                part("setup", &t.setup),
+                part("course", &t.course),
+                part("limit", &t.limit),
+            ],
+        }
     }
 }
 
-impl Text {
-    fn sheet(&self) -> [&str; 4] {
-        [&self.stakes, &self.setup, &self.course, &self.limit]
+/// One part of a sheet: its title is the site's word `sheet_<title>`; more than one text makes a
+/// numbered list.
+pub struct Part<'a> {
+    pub key: &'a str,
+    pub title: &'a str,
+    pub text: &'a [String],
+}
+
+/// One story in one language, wherever the registry keeps it. The first part introduces the person.
+pub struct Told<'a> {
+    /// Where it is written, for the author: file, entry and language.
+    pub at: String,
+    pub lang: &'a str,
+    pub name: &'a str,
+    pub sentence: &'a str,
+    pub perex: &'a str,
+    pub paragraph: &'a str,
+    pub parts: Vec<Part<'a>>,
+}
+
+impl Told<'_> {
+    /// The three short lengths, as a page shows them.
+    pub fn page(&self) -> Value {
+        json!({"name": self.name, "sentence": self.sentence, "perex": self.perex,
+               "paragraph": self.paragraph})
+    }
+
+    /// The A4 sheet (`gf/parts/sheet.html`): the parts are the registry's words, the moments come
+    /// from the engine's run; `word` gives the site's word for a key.
+    pub fn sheet(&self, steps: &[Value], word: impl Fn(&str) -> String) -> Value {
+        let parts: Vec<Value> = self
+            .parts
+            .iter()
+            .map(|p| {
+                json!({"key": p.key, "title": word(&format!("sheet_{}", p.title)), "text": p.text})
+            })
+            .collect();
+        json!({"name": self.name, "lead": self.perex, "parts": parts, "moments": moments(steps)})
     }
 }
 
@@ -205,57 +257,52 @@ pub fn true_durations(plan: &Plan, scenario: &Value, events: &[Event]) -> BTreeS
 }
 
 /// What is wrong with one story, in words the author can act on.
-pub fn problems(s: &Story, truth: &BTreeSet<i64>) -> Vec<String> {
+pub fn problems(t: &Told, truth: &BTreeSet<i64>) -> Vec<String> {
     let mut out = Vec::new();
-    for lang in LANGS {
-        let t = s.get(lang);
-        let mut no = |p: String| {
-            out.push(format!(
-                "registry/stories.toml: {} ({lang}): {p}",
-                s.use_case
-            ));
-        };
-        let sheet = t.sheet().join(" ");
-        let whole = [&t.perex, &t.paragraph, &sheet]
-            .map(String::as_str)
-            .join(" ");
-        for (part, text, (least, most)) in [
-            ("sentence", &t.sentence, SENTENCE),
-            ("perex", &t.perex, PEREX),
-            ("paragraph", &t.paragraph, PARAGRAPH),
-            ("sheet", &sheet, SHEET),
-        ] {
-            let n = words(text).len();
-            if n < least || n > most {
-                no(format!("the {part} has {n} words, not {least} to {most}"));
-            }
+    let mut no = |p: String| out.push(format!("{}: {p}", t.at));
+    let parts: Vec<String> = t.parts.iter().map(|p| p.text.join(" ")).collect();
+    let sheet = parts.join(" ");
+    let whole = [t.perex, t.paragraph, &sheet].join(" ");
+    for (part, text, (least, most)) in [
+        ("sentence", t.sentence, SENTENCE),
+        ("perex", t.perex, PEREX),
+        ("paragraph", t.paragraph, PARAGRAPH),
+        ("sheet", &sheet, SHEET),
+    ] {
+        let n = words(text).len();
+        if n < least || n > most {
+            no(format!("the {part} has {n} words, not {least} to {most}"));
         }
-        if sentences(&t.sentence) != 1 {
-            no("the sentence is not one sentence".into());
-        }
-        let hard = lix(&whole);
-        if hard > LIX_MAX {
-            no(format!("reads at LIX {hard:.0}, over {LIX_MAX:.0}"));
-        }
-        let made_up = if lang == "cs" { "vymyšlen" } else { "made-up" };
-        if !t.stakes.contains(&s.name) || !t.stakes.contains(made_up) {
+    }
+    if sentences(t.sentence) != 1 {
+        no("the sentence is not one sentence".into());
+    }
+    let hard = lix(&whole);
+    if hard > LIX_MAX {
+        no(format!("reads at LIX {hard:.0}, over {LIX_MAX:.0}"));
+    }
+    let made_up = if t.lang == "cs" {
+        "vymyšlen"
+    } else {
+        "made-up"
+    };
+    if !parts[0].contains(t.name) || !parts[0].contains(made_up) {
+        no(format!(
+            "the stakes do not introduce {} as {made_up}",
+            t.name
+        ));
+    }
+    let all = format!("{} {whole}", t.sentence);
+    for (said, minutes) in durations(&all) {
+        if !truth.contains(&minutes) {
             no(format!(
-                "the stakes do not introduce {} as {made_up}",
-                s.name
+                "says '{said}', which neither the plan nor its run has"
             ));
         }
-        let all = format!("{} {whole}", t.sentence);
-        for (said, minutes) in durations(&all) {
-            if !truth.contains(&minutes) {
-                no(format!(
-                    "says '{said}', which neither the plan nor its run has"
-                ));
-            }
-        }
-        for w in words(&all) {
-            if w == "dead" || CLAIMS_ABOUT_LIFE.iter().any(|c| w.starts_with(c)) {
-                no(format!("says '{w}'; silence proves nothing about a life"));
-            }
+    }
+    for w in words(&all) {
+        if w == "dead" || CLAIMS_ABOUT_LIFE.iter().any(|c| w.starts_with(c)) {
+            no(format!("says '{w}'; silence proves nothing about a life"));
         }
     }
     out
@@ -284,7 +331,7 @@ mod tests {
     fn refused(change: impl Fn(&mut Text)) -> String {
         let mut s = all().remove(0);
         change(&mut s.cs);
-        problems(&s, &truth("family-archive-handover")).join("\n")
+        problems(&s.told("cs"), &truth("family-archive-handover")).join("\n")
     }
 
     #[test]

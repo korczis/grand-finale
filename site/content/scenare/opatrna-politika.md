@@ -34,7 +34,7 @@ path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -659,6 +659,105 @@ path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Stejné kroky, stejné ticho, jiné pravidlo. Tomáš chce, aby se přátelé ptali až po druhém zmeškaném cyklu a aby souhlasili všichni tři. Dva podpisy tu nestačí."
+name = "Tomáš"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Hostitel odmítne, pauza"
+when = "Pravidlo navrhne nižší práh"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+22d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+22d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel nesplněna"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Plán pozastaven"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, vymyšlená postava, jezdí na dlouhé cesty a výzvu občas zmešká. Přátele nechce obtěžovat po každém zpoždění. A když už dojde na vážné rozhodnutí, nemá stačit většina. Chce, aby souhlasili všichni, koho si vybral."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Kroky zůstaly stejné, změnilo se pravidlo, a Tomáš proto musel plán znovu podepsat. Po prvním zmeškaném cyklu se zkusí další výzva. Po druhém se plán zeptá přátel, dá jim 5 dní a čeká na všechny tři podpisy. Když se místo odpovědi objeví jen aktivita, třeba commit, plán se zastaví a počká na člověka. Pravidlo jen navrhuje. Plán hlídá meze: počet podpisů smí pravidlo zvýšit, nikdy snížit."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Prvních 7 dní uplynulo bez odpovědi a cyklus se zavřel jako zmeškaný. Nikdo další se nic nedozvěděl. Druhý cyklus dopadl stejně a přátelé dostali žádost. Ana podepsala po 1 dni, Ben o 6 hodin později. Cyril během 5 dnů neodpověděl. Třetí podpis chyběl, serverů se plán neptal a zastavil se."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Přísnější pravidlo má svou cenu. Stačí, aby jeden přítel neodpověděl, a plán se zastaví i tehdy, kdy by předání bylo na místě. Co je pro Tomáše správně, za něj nikdo nerozhodne. Může si ale obě pravidla předem přehrát a porovnat."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
+scenario = "cautious-policy"
+
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
@@ -1013,77 +1112,8 @@ then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.story]
-course = "Prvních 7 dní uplynulo bez odpovědi a cyklus se zavřel jako zmeškaný. Nikdo další se nic nedozvěděl. Druhý cyklus dopadl stejně a přátelé dostali žádost. Ana podepsala po 1 dni, Ben o 6 hodin později. Cyril během 5 dnů neodpověděl. Třetí podpis chyběl, serverů se plán neptal a zastavil se."
-limit = "Přísnější pravidlo má svou cenu. Stačí, aby jeden přítel neodpověděl, a plán se zastaví i tehdy, kdy by předání bylo na místě. Co je pro Tomáše správně, za něj nikdo nerozhodne. Může si ale obě pravidla předem přehrát a porovnat."
 name = "Tomáš"
 paragraph = "Tomáš první výzvu zmeškal a plán jen zavřel cyklus a zkusil to znovu. Po 14 dnech odešla druhá výzva a zase bez odpovědi. Teprve teď dostali přátelé žádost a na podpis měli 5 dní. Ana a Ben podepsali, že Tomáše nezastihli, Cyril nepodepsal nic. U běžného pravidla by dva podpisy stačily. Tady jsou potřeba tři, a tak se plán zastavil a čeká na člověka."
 perex = "Stejné kroky, stejné ticho, jiné pravidlo. Tomáš chce, aby se přátelé ptali až po druhém zmeškaném cyklu a aby souhlasili všichni tři. Dva podpisy tu nestačí."
 sentence = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
-setup = "Kroky zůstaly stejné, změnilo se pravidlo, a Tomáš proto musel plán znovu podepsat. Po prvním zmeškaném cyklu se zkusí další výzva. Po druhém se plán zeptá přátel, dá jim 5 dní a čeká na všechny tři podpisy. Když se místo odpovědi objeví jen aktivita, třeba commit, plán se zastaví a počká na člověka. Pravidlo jen navrhuje. Plán hlídá meze: počet podpisů smí pravidlo zvýšit, nikdy snížit."
-stakes = "Tomáš, vymyšlená postava, jezdí na dlouhé cesty a výzvu občas zmešká. Přátele nechce obtěžovat po každém zpoždění. A když už dojde na vážné rozhodnutí, nemá stačit většina. Chce, aby souhlasili všichni, koho si vybral."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Cyklus uzavřen"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+21d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+21d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+22d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+22d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno přátel skončilo"
-offset = "+26d"
-times = 1
-
-[[extra.story.moments]]
-label = "Shoda přátel nesplněna"
-offset = "+26d"
-times = 1
-
-[[extra.story.moments]]
-label = "Plán pozastaven"
-offset = "+26d"
-times = 1
 +++

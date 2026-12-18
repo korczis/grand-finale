@@ -1,0 +1,6 @@
+{#- The view `?view=a4`: the story on one printable sheet, with the button that prints it. -#}
+<section id="view-a4" data-view="a4" x-show="view === 'a4'" x-cloak :role="'tabpanel'" aria-labelledby="view-a4-h" class="mt-6">
+  <div class="flex flex-wrap items-center justify-between gap-3"><h2 id="view-a4-h" class="text-2xl font-bold text-heading">{{ trans(key="view_a4", lang=lang) }}</h2>
+    <button type="button" @click="window.print()" class="inline-flex min-h-11 items-center rounded-base bg-brand px-5 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-print>{{ trans(key="sheet_print", lang=lang) }}</button></div>
+  {% include "gf/parts/sheet.html" %}
+</section>

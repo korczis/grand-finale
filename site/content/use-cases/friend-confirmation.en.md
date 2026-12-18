@@ -34,7 +34,7 @@ path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
@@ -272,6 +272,87 @@ path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 title = "Unknown is not silence"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
+name = "Ana"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Rejected"
+when = "Attestation for another plan revision"
+
+[[extra.sheet.else]]
+then = "Not counted"
+when = "Attestation after the friends' window"
+
+[[extra.sheet.else]]
+then = "Abstention and a flag, pause"
+when = 'The same friend signs "not reached" and then "reached"'
+
+[[extra.sheet.else]]
+then = "The cycle is confirmed at once, the second signature changes nothing"
+when = 'The same friend signs "reached" and then "not reached"'
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend confirmed contact; the cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Ana, a made-up character, is Jana's friend. One day she is asked to confirm whether she has reached Jana. She does not want to guess, and she does not want to spoil anything. She needs to know what she signs, what it says about Jana and what comes next. Jana, for her part, wants a plain delay to set off no more than it must."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ['Jana chose three friends and each has their own key. The plan may ask them only after 7 days of verified silence, and it gives them 3 days to answer. A single signature saying "I reached her" closes the cycle. To go on, it would need two signatures saying they could not reach her. So Ana alone can set nothing off, but she alone can stop it all.']
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The time to answer ended and the plan wrote to all three friends. Ana called Jana and signed the next day that she had reached her. The plan checked her signature: it belonged to a registered friend, to this plan and to this request. So the cycle closed as confirmed. The nodes were not asked, the hold never began and nobody received anything."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The signature says only that Ana reached Jana. It does not say how Jana is, and the plan does not read that into it. It counts for one cycle and one request. And whether Ana tells the truth is something no program can check for her."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+scenario = "friend-confirms-contact"
+
 [extra.sim]
 cycles = 1
 data = "sim/friend-confirms-contact.json"
@@ -468,47 +549,8 @@ then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.story]
-course = "The time to answer ended and the plan wrote to all three friends. Ana called Jana and signed the next day that she had reached her. The plan checked her signature: it belonged to a registered friend, to this plan and to this request. So the cycle closed as confirmed. The nodes were not asked, the hold never began and nobody received anything."
-limit = "The signature says only that Ana reached Jana. It does not say how Jana is, and the plan does not read that into it. It counts for one cycle and one request. And whether Ana tells the truth is something no program can check for her."
 name = "Ana"
 paragraph = "Jana did not manage to answer within 7 days, although the ways to reach her worked. So the plan asked Ana, Ben and Cyril to confirm. Ana got in touch with Jana and signed the next day that she had reached her. She kept her reason to herself; the plan holds only its digest. The cycle closed at once. Ben and Cyril no longer had to answer, nobody received anything, and the next challenge comes on schedule."
 perex = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
 sentence = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
-setup = 'Jana chose three friends and each has their own key. The plan may ask them only after 7 days of verified silence, and it gives them 3 days to answer. A single signature saying "I reached her" closes the cycle. To go on, it would need two signatures saying they could not reach her. So Ana alone can set nothing off, but she alone can stop it all.'
-stakes = "Ana, a made-up character, is Jana's friend. One day she is asked to confirm whether she has reached Jana. She does not want to guess, and she does not want to spoil anything. She needs to know what she signs, what it says about Jana and what comes next. Jana, for her part, wants a plain delay to set off no more than it must."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: contact"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend confirmed contact; the cycle closes"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "The cycle closes"
-offset = "+8d"
-times = 1
 +++

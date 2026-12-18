@@ -94,6 +94,9 @@ A scenario page is generated from four files, and `cargo xtask gen` refuses a ga
 A story reads at LIX 40 or less and states only durations that its plan or its run has. It never
 says why someone is silent. The sheet's timeline, exceptions and source line are derived.
 
+An audience in `registry/audiences.toml` tells its own story of the same run. Write its `sentence`
+and `perex`; the paragraph is its `situation`, and its sheet is composed from the other fields.
+
 ## Hooks
 
 Enable the repository's hooks once per clone:

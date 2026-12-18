@@ -34,7 +34,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -659,6 +659,105 @@ path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
+name = "Tomáš"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "The host refuses, pause"
+when = "The policy proposes a lower threshold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+22d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+22d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is not met"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+26d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, a made-up character, goes on long trips and misses a challenge now and then. He does not want to trouble his friends after every delay. And when it comes to a serious decision, a majority should not be enough. He wants everyone he chose to agree."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The steps stayed the same and the rule changed, so Tomáš had to sign the plan again. After a first missed cycle another challenge is tried. After a second one the plan asks the friends, gives them 5 days and waits for all three signatures. If there is only activity instead of an answer, such as a commit, the plan stops and waits for a person. The rule only proposes. The plan guards the limits: a rule may raise the number of signatures but never lower it."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The first 7 days passed with no answer and the cycle closed as missed. Nobody else heard about it. The second cycle went the same way and the friends got a request. Ana signed after 1 day, Ben 6 hours later. Cyril did not answer within 5 days. The third signature was missing, the nodes were not asked and the plan stopped."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["A stricter rule has its price. If one friend does not answer, the plan stops even when a handover would be right. Nobody can decide for Tomáš what suits him. But he can play both rules in advance and compare them."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
+scenario = "cautious-policy"
+
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
@@ -1013,77 +1112,8 @@ then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.story]
-course = "The first 7 days passed with no answer and the cycle closed as missed. Nobody else heard about it. The second cycle went the same way and the friends got a request. Ana signed after 1 day, Ben 6 hours later. Cyril did not answer within 5 days. The third signature was missing, the nodes were not asked and the plan stopped."
-limit = "A stricter rule has its price. If one friend does not answer, the plan stops even when a handover would be right. Nobody can decide for Tomáš what suits him. But he can play both rules in advance and compare them."
 name = "Tomáš"
 paragraph = "Tomáš missed the first challenge, and the plan only closed the cycle and tried again. After 14 days a second challenge went out and again there was no answer. Only now did his friends get a request, with 5 days to sign. Ana and Ben signed that they could not reach Tomáš, and Cyril signed nothing. With the usual rule two signatures would do. Here it takes three, so the plan stopped and waits for a person."
 perex = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
 sentence = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
-setup = "The steps stayed the same and the rule changed, so Tomáš had to sign the plan again. After a first missed cycle another challenge is tried. After a second one the plan asks the friends, gives them 5 days and waits for all three signatures. If there is only activity instead of an answer, such as a commit, the plan stops and waits for a person. The rule only proposes. The plan guards the limits: a rule may raise the number of signatures but never lower it."
-stakes = "Tomáš, a made-up character, goes on long trips and misses a challenge now and then. He does not want to trouble his friends after every delay. And when it comes to a serious decision, a majority should not be enough. He wants everyone he chose to agree."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "The cycle closes"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+21d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+21d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+22d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+22d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' window ends"
-offset = "+26d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' quorum is not met"
-offset = "+26d"
-times = 1
-
-[[extra.story.moments]]
-label = "The plan pauses"
-offset = "+26d"
-times = 1
 +++

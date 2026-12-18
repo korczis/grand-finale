@@ -35,7 +35,7 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
@@ -682,6 +682,109 @@ path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Petra byla přes deset dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
+name = "Petra"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Odmítnuto, předání pokračuje"
+when = "Odvolání podepsané cizím klíčem"
+
+[[extra.sheet.else]]
+then = "Zaznamená se jako pozdní, historie se nepřepisuje"
+when = "Odvolání po předání"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Tvoje odvolání: nic se nestane"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Petra, vymyšlená postava, připravila důvěrný balík pro redaktora a právníka. Oba si vybrala sama. Pak skončila v nemocnici bez telefonu a nereagovala na nikoho. Nejhorší by bylo, kdyby balík odešel ve chvíli, kdy už je zpátky a chce o něm rozhodnout sama."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Plán čeká na 7 dní ověřeného ticha, na podpisy dvou ze tří přátel a na shodu dvou ze tří serverů. Ani potom ale nekoná hned. Nejdřív běží ochranná lhůta 24 hodin. Když během ní přijde odvolání podepsané Petřiným klíčem, vyhraje vždy. Nezáleží na tom, kolik podmínek už bylo splněno."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Ana a Ben podepsali, že Petru nezastihli. Když okno přátel skončilo, dva servery potvrdily stejný stav a lhůta se rozběhla. Uplynulo 11 hodin a přišlo odvolání. Plán ověřil, že ho podepsal Petřin klíč, zapsal ho a cyklus zavřel. K předání nedošlo. Příští výzva přijde v běžném termínu."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Odvolání musí přijít před koncem lhůty. Po předání se už jen zapíše a nic nevrátí. Předání šifrovaného balíku je zatím návrh a simulace pracuje s vymyšleným dokumentem. Plán nechrání Petřinu anonymitu a nenahradí právní radu."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+scenario = "cancel-during-hold"
+
 [extra.sim]
 cycles = 1
 data = "sim/cancel-during-hold.json"
@@ -1026,77 +1129,8 @@ then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.story]
-course = "Ana a Ben podepsali, že Petru nezastihli. Když okno přátel skončilo, dva servery potvrdily stejný stav a lhůta se rozběhla. Uplynulo 11 hodin a přišlo odvolání. Plán ověřil, že ho podepsal Petřin klíč, zapsal ho a cyklus zavřel. K předání nedošlo. Příští výzva přijde v běžném termínu."
-limit = "Odvolání musí přijít před koncem lhůty. Po předání se už jen zapíše a nic nevrátí. Předání šifrovaného balíku je zatím návrh a simulace pracuje s vymyšleným dokumentem. Plán nechrání Petřinu anonymitu a nenahradí právní radu."
 name = "Petra"
 paragraph = "Petra 7 dní neodpověděla a dva přátelé podepsali, že ji nezastihli. Shodly se i servery a začala běžet ochranná lhůta 24 hodin. Po 11 hodinách se Petra dostala ke svému klíči. Je v pořádku a o balíku chce rozhodnout sama. Podepsala odvolání, plán ho přijal a cyklus zavřel. Redaktor ani právník nic nedostali a Petra nemusela nikomu nic vysvětlovat."
 perex = "Petra byla přes deset dní mimo a všechny podmínky jejího plánu se mezitím splnily. Zbývá jen ochranná lhůta. Ta je tu přesně pro tuto chvíli: Petra podepíše odvolání a balík nikam neodejde."
 sentence = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
-setup = "Plán čeká na 7 dní ověřeného ticha, na podpisy dvou ze tří přátel a na shodu dvou ze tří serverů. Ani potom ale nekoná hned. Nejdřív běží ochranná lhůta 24 hodin. Když během ní přijde odvolání podepsané Petřiným klíčem, vyhraje vždy. Nezáleží na tom, kolik podmínek už bylo splněno."
-stakes = "Petra, vymyšlená postava, připravila důvěrný balík pro redaktora a právníka. Oba si vybrala sama. Pak skončila v nemocnici bez telefonu a nereagovala na nikoho. Nejhorší by bylo, kdyby balík odešel ve chvíli, kdy už je zpátky a chce o něm rozhodnout sama."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno přátel skončilo"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Shoda přátel splněna"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná kolo shody serverů"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Server plánu potvrzuje stejný stav"
-offset = "+10d1h"
-times = 2
-
-[[extra.story.moments]]
-label = "Servery plánu se shodly, běží ochranná lhůta"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Tvoje odvolání: nic se nestane"
-offset = "+10d12h"
-times = 1
-
-[[extra.story.moments]]
-label = "Cyklus uzavřen"
-offset = "+10d12h"
-times = 1
 +++
