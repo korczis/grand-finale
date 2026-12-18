@@ -27,7 +27,7 @@ runs on the repaired build.
 | 3 | The decision read the whole log again for each entry of the hour: 20,000 reports took 53.5 s | accepted: each entry is read once; the same log took 0.25 s, as before the repair | measured, no test on time |
 | 4 | A monitor that reports every 6 hours never verifies a window, and nothing said so | accepted: ADR 0016 and Evidence-and-Trust state the rhythm; the trace names the channel and the moment its reports stop | `a_channel_without_reports_is_named_with_the_time_they_stop` |
 | 5 | An SOS received in the waiting hour leaves no line in the trace | accepted as a sentence in Evidence-and-Trust; the engine did not read it before either | not held |
-| 6 | Older: a round that fails early writes the next round with its future time | the reviewer records it as I0208; the outcome is safe | not held |
+| 6 | Older: a round that fails early writes the next round with its future time | the reviewer records it as I0210; the outcome is safe | not held |
 | 7, second round | A report repeated word for word after the window was dropped as a duplicate of the one said too early, so an honest monitor with a fast clock ended as `unknown` | accepted: a health report is never counted, so every copy is read, as a stand-down is | `the_same_report_said_again_after_the_window_counts` |
 
 In the second round the reviewer ran 2,400 new random logs and 600 random edits of ten scenarios
