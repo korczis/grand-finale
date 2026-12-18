@@ -53,6 +53,19 @@ export function sitemapUrls() {
   return [...siteText('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 }
 
+/** Sets the page in a font as wide as the one a Linux reader gets: the site names its fonts and
+ * ships none, so a layout that only fits a Mac's is broken for others. */
+export async function widerFont(page) {
+  const font = "Verdana, 'DejaVu Sans'";
+  await page.addStyleTag({ content: `html, body { font-family: ${font}, sans-serif !important; }` });
+  const wider = await page.evaluate((f) => {
+    const c = document.createElement('canvas').getContext('2d');
+    const width = (family) => { c.font = `20px ${family}`; return c.measureText('handover in plain words').width; };
+    return width(f) / width("Arial, 'Liberation Sans'");
+  }, font);
+  expect(wider, 'this machine has no wide font to test with').toBeGreaterThan(1.1);
+}
+
 export const test = base.extend({
   context: async ({ context }, use) => {
     await serveBuild(context);
