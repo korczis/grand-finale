@@ -1,0 +1,98 @@
+{
+  "edges": [
+    {
+      "from": "gf",
+      "from_label": "Grand Finale",
+      "id": "gf->algoglyph",
+      "outcome": "závislost v Cargo",
+      "to": "algoglyph",
+      "to_label": "AlgoGlyph (Kahnovo řazení, rev bc0e3f0)"
+    },
+    {
+      "from": "majordomus",
+      "from_label": "Majordomus (vrstva .ai)",
+      "id": "majordomus->gf",
+      "outcome": "dohlíží",
+      "to": "gf",
+      "to_label": "Grand Finale"
+    },
+    {
+      "from": "majordomus",
+      "from_label": "Majordomus (vrstva .ai)",
+      "id": "majordomus->rules",
+      "outcome": "vynucuje",
+      "to": "rules",
+      "to_label": "Projektová pravidla"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "gf",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Grand Finale",
+      "outcomes": [
+        "závislost v Cargo"
+      ],
+      "source": "Cargo.toml",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Grand Finale",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "algoglyph",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "AlgoGlyph (Kahnovo řazení, rev bc0e3f0)",
+      "outcomes": [],
+      "source": "Cargo.toml",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/Cargo.toml",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "AlgoGlyph (Kahnovo řazení, rev bc0e3f0)",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "majordomus",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Majordomus (vrstva .ai)",
+      "outcomes": [
+        "dohlíží",
+        "vynucuje"
+      ],
+      "source": ".ai/manifest.yaml",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/.ai/manifest.yaml",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Majordomus (vrstva .ai)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "rules",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Projektová pravidla",
+      "outcomes": [],
+      "source": ".ai/repo/rules/project/README.md",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/.ai/repo/rules/project/README.md",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Projektová pravidla",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-ecosystem",
+  "schema": "grand-finale.graph/v1"
+}

@@ -9,20 +9,23 @@ weight = 3
 actors = ["Autor plánu (vymyšlený)", "Hlídání kanálů (simulované)"]
 alt = "en/use-cases/contact-outage/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/channel-outage.scenario.json --json"
+editor = "simulace/"
 id = "contact-outage"
-inputs = ["E-mail zdravý celé okno", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
+inputs = ["E-mail zdravý celé [okno](/grand-finale/slovnik/#window)", "SMS zdravá 2 dny, pak výpadek", "Git bez hlášení"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Výpadek kontaktu: neznámý stav místo eskalace – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu…"
 og_image = "social/cs/use-case-contact-outage.png"
-outcome = "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá."
+outcome = "Pozorování je [neznámé](/grand-finale/slovnik/#unknown) a [plán](/grand-finale/slovnik/#plan) se pozastaví k lidské kontrole. [Přátelé](/grand-finale/slovnik/#friend) se neosloví, nic se nepředá."
 path = "scenare/vypadek-kontaktu/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/vypadek-kontaktu/"
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
-table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá."], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno"], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace"]]
+table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 title_tag = "Výpadek kontaktu: neznámý stav místo eskalace · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -37,11 +40,11 @@ path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.connectors_detection]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -305,12 +308,146 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+id = "simulate-plan"
+path = "akce/vyzkouset-plan/"
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+
+[[extra.guide.items]]
+description = "Záznam o stavu kanálu říká, zda doručování fungovalo celé okno. Jen pak se mlčení počítá; jinak je stav neznámý a plán se pozastaví."
+id = "report-channel-health"
+path = "akce/nahlasit-stav-kanalu/"
+title = "Nahlásit stav kanálu: bez důkazu o zdraví není mlčení"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán nemůže ověřit, že tvé kanály fungovaly po celé okno, tvoje mlčení se nepočítá. Stav je neznámý a plán se bezpečně zastaví."
+id = "unknown-state"
+path = "zpetna-vazba/neznamy-stav/"
+title = "Neznámý stav: plán neví, a proto se zastaví"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Záznam o tom, jestli kanál fungoval a doručoval úplně. Jen s ním může plán brát mlčení jako mlčení; bez něj je stav neznámý."
+id = "channel-health-recorded"
+path = "udalosti/stav-kanalu/"
+title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.guide.items]]
+description = "Na konci okna plán rozhodne jen podle toho, co do té doby přijal: potvrzení, mlčení na ověřeně zdravých kanálech, nebo neznámý stav."
+id = "window-closed"
+path = "udalosti/okno-skoncilo/"
+title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
+nodes = ["schedule", "challenge", "window", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "unknown"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
 path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
+
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Tomáš je na reportáži a neodpovídá. Jenže SMS brána mezitím vypadla a o cestě přes Git nikdo nic neví. Plán proto neřekne, že Tomáš mlčí. Řekne, že neví."
+name = "Tomáš"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Potvrzeno"
+when = "Autor plánu odpoví e-mailem"
+
+[[extra.sheet.else]]
+then = "Ověřené mlčení, eskalace"
+when = "Všechny kanály zdravé, žádná odpověď"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Neznámý stav: pozorování neúplné"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Plán pozastaven"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, vymyšlená postava, píše reportáž v kraji se slabým signálem. Pro vážný případ má nachystané podklady pro redaktora a právníka. Falešný poplach by mu ublížil: přátelé by ho začali hledat a jeho práce by odešla dřív, než je hotová. A to všechno jen kvůli rozbité bráně."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Výzva chodí každých 14 dní a na odpověď je 7 dní. Ticho se počítá jen tehdy, když aspoň dvě ze tří cest po celou dobu prokazatelně fungovaly. Jinak plán nesmí pokračovat. Neptá se přátel, nehledá náhradní vysvětlení a nic nepředá. Místo toho se zastaví."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["První 2 dny bylo všechno v pořádku. Pak spadla SMS brána. Hlídání cesty přes Git po celou dobu mlčelo, a chybějící hlášení se nepočítá jako dobrá zpráva. Když okno skončilo, byl ověřený jen e-mail. Plán zapsal neznámý stav a zastavil se. Přátelé nedostali žádnou žádost a podklady zůstaly, kde byly."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Pauza není ochrana. Plán Tomáše nehledá, nikoho nevaruje a o jeho bezpečí nic neví. Sám se znovu nerozběhne: čeká na člověka a na nově podepsanou verzi plánu. Kdo chce pomoc v terénu, potřebuje jiný nástroj."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+scenario = "channel-outage"
 
 [extra.sim]
 cycles = 1
@@ -404,4 +541,10 @@ node_kind = "pause"
 offset = "+7d"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.story]
+name = "Tomáš"
+paragraph = "Výzva odešla Tomášovi třemi cestami. E-mail fungoval celých 7 dní. SMS brána po 2 dnech vypadla a o cestě přes Git nepřišlo jediné hlášení. Plán chce mít ověřené aspoň dvě cesty, tady byla jen jedna. Odpověď nepřišla, ale nejde říct, jestli výzvu vůbec bylo kde číst. Stav je proto neznámý. Plán se zastavil, přátel se neptal a nikomu nic nepředal."
+perex = "Tomáš je na reportáži a neodpovídá. Jenže SMS brána mezitím vypadla a o cestě přes Git nikdo nic neví. Plán proto neřekne, že Tomáš mlčí. Řekne, že neví."
+sentence = "Dvě ze tří cest k Tomášovi nejde ověřit, a tak plán nic nevyvozuje, zastaví se a čeká na člověka."
 +++

@@ -21,10 +21,10 @@ og_alt = "A confidential bundle with its own handover conditions – A Grand Fin
 og_image = "social/en/audience-whistleblowers.png"
 path = "en/for/whistleblowers/"
 portrait = "img/persona-whistleblowers.webp"
-situation = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
 steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, two of three friends attest they could not reach her, and the plan's nodes agree.", "A 24-hour hold runs; until it ends, Petra can stop everything.", "Petra signs a stand-down with her key: nothing is handed over and the cycle closes."]
 templates = []
 title_tag = "A confidential bundle with its own handover conditions"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
@@ -33,7 +33,7 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.also]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -275,6 +275,31 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.guide.items]]
+description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
+[[extra.guide.items]]
+description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
 [[extra.limits]]
 path = "en/features/encrypted-bundle/"
 text = "Not implemented; the simulation releases a synthetic document."
@@ -332,8 +357,126 @@ path = "en/rules/authorized-revision/"
 status = "implemented"
 title = "Only an authorized plan revision runs"
 
+[extra.sheet]
+else_title = "What can happen"
+lead = "Petra prepared a confidential bundle for an editor and a lawyer. Then she ends up in hospital without her phone and the plan starts to move. She is back while the hold is still running. One signature of hers is enough and nothing is handed over."
+name = "Petra"
+source = "The times and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "A valid stand-down or late reply closes the cycle with no handover."
+when = "After a valid confirmation"
+
+[[extra.sheet.else]]
+then = "Nodes that disagree or an incomplete observation pause the plan."
+when = "When the state is unknown"
+
+[[extra.sheet.else]]
+then = "Handing over an encrypted bundle is only proposed so far; this version simulates handing over a synthetic document."
+when = "When the effect's conditions hold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The principal stands down: nothing happens"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["You see who may do what and when the decision is made. A stand-down signed with your key during the hold always wins; a forged one is rejected."]
+title = "How the plan helps"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, two of three friends attest they could not reach her, and the plan's nodes agree.", "A 24-hour hold runs; until it ends, Petra can stop everything.", "Petra signs a stand-down with her key: nothing is handed over and the cycle closes."]
+title = "Step by step"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["The instant the hold ends decides: a signed stand-down up to that moment wins, and a tie at the same instant goes to the stand-down."]
+title = "The deciding moment"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale protects neither your anonymity nor your documents, and replaces neither a secure reporting channel nor legal advice."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+scenario = "cancel-during-hold"
+
+[extra.story]
+name = "Petra"
+paragraph = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
+perex = "Petra prepared a confidential bundle for an editor and a lawyer. Then she ends up in hospital without her phone and the plan starts to move. She is back while the hold is still running. One signature of hers is enough and nothing is handed over."
+sentence = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
+
 [extra.use_case]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

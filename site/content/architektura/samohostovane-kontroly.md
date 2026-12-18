@@ -8,9 +8,8 @@ weight = 6
 [extra]
 alt = "en/architecture/self-hosted-check-ins/"
 alt_lang = "en"
-graph = "gen/plan.svg"
 graph_alt = "Graf referenčního plánu: Pravidelné kontroly a eskalace na vlastním počítači"
-graph_src = "gen/graph/journalist.cs.json"
+graph_src = "gen/graph/arch-self-hosted-workflows.cs.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "cs"
@@ -131,4 +130,4 @@ cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json 
 cargo run -p gf-cli -- check fixtures/scenarios
 ```
 
-Adresář stavu drží log jen pro připojování (`log.jsonl`), knihu provedených účinků (`executed.txt`), schránku (`outbox.jsonl`) a stopu. Druhý běh ověří, že uložený log je prefixem nového, a provede jen účinky, které ještě neproběhly. Skutečné kanály a odchozí vykonavatel v tomto veřejném základu nejsou.
+Adresář stavu drží log jen pro připojování (`log.jsonl`), knihu provedených [účinků](/grand-finale/slovnik/#action) (`executed.txt`), schránku (`outbox.jsonl`) a [stopu](/grand-finale/slovnik/#trace). Druhý běh ověří, že uložený log je prefixem nového, a provede jen účinky, které ještě neproběhly. Skutečné [kanály](/grand-finale/slovnik/#channel) a odchozí vykonavatel v tomto veřejném základu nejsou.

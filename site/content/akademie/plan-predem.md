@@ -8,7 +8,6 @@ weight = 1
 [extra]
 alt = "en/academy/plan-ahead/"
 alt_lang = "en"
-answer = "Ne nutně. Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Oddělením omezíš nechtěné předání."
 graphs = ["gen/graph/family-legacy.cs.json"]
 id = "plan-before-an-absence"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "Chceš, aby dopis dostala dcera a rodinný archiv bratr. Stačí pro o
 title_tag = "Nejdřív rozhodni, potom nastav plán · Grand Finale"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
@@ -84,11 +83,26 @@ state_label = "Předáno"
 title = "Předání digitálního archivu určenému příjemci"
 
 [extra.cases.use_case]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.choices]]
+right = false
+text = "Ano, jedna podmínka je přehlednější."
+why = "Společná podmínka znamená, že dopis i archiv odejdou vždy zároveň, i když jeden z nich má počkat nebo se nemá předat vůbec."
+
+[[extra.choices]]
+right = true
+text = "Ne nutně, každé předání může mít vlastní podmínky."
+why = "Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Plán v simulaci předává jen archiv a jen bratrovi; dopis dceři by byl samostatný plán."
+
+[[extra.choices]]
+right = false
+text = "Na podmínkách nezáleží, rozhodnou přátelé."
+why = "Přátelé dosvědčují jen to, jestli jsou s tebou v kontaktu. Co se předá, komu a kdy, určuješ ty předem v plánu."
 
 [[extra.connectors]]
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
@@ -129,6 +143,39 @@ id = "separate-effect-conditions"
 path = "funkce/samostatne-podminky-ucinku/"
 status = "proposed"
 title = "Samostatné podmínky každého účinku"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+id = "set-up-plan"
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.guide.items]]
+description = "Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis. Dokud novou verzi nepodepíšeš, plán stojí a nic nespustí."
+id = "revise-plan"
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.guide.items]]
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+id = "simulate-plan"
+path = "akce/vyzkouset-plan/"
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
 
 [[extra.lessons]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -171,6 +218,14 @@ id = "confirmation-is-evidence"
 minutes = 4
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Předání digitálního archivu určenému příjemci"
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+11d1h"
+path = "simulace/predani-digitalniho-archivu/?step=16#s16"
+timeline = "gen/timeline-family-archive-handover.svg"
+title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."

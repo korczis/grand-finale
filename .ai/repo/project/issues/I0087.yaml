@@ -25,4 +25,18 @@ validation:
 evidence_required:
   - "the ci run of the merge commit passing the threat-table step"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T06:34:41Z
+started_at: 2026-12-18T06:34:37Z
+started_event: sha256:91fee996f42929ac19ec132f0c09632ffb09cf8122fea7af0b00ba8998290c6b
+verified_at: 2026-12-18T06:34:39Z
+verified_event: sha256:a2a3b428cb642b34023ab9d0aa3df4671ffd5cb4b2fc4fe57b5349b639141d35
+completed_at: 2026-12-18T06:34:41Z
+completed_event: sha256:790896814bd0c090b3d62f3e7d810849457b581dbce829088d9b671ae0c0654f
+evidence:
+  - covers: "the ci run of the merge commit passing the threat-table step"
+    type: ci
+    command: "workflow ci, step 'The threat table is backed by the code and threats.json is current'"
+    result: "1fe50ca landed with PR #82, merged as 24fcad87d7d42fb3e215b106dbaf05ef24a03f05; ci run 50225664046 on it passed the threat-table step; threats_test.py holds a case per refusal; production serves 24fcad87d7d42fb3e215b106dbaf05ef24a03f05"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50225664046"
+    commit: 24fcad87d7d42fb3e215b106dbaf05ef24a03f05
+    recorded_at: 2026-12-18T06:34:28Z

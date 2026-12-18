@@ -41,21 +41,21 @@ status = "inert"
 summary = "Real SMS. Inert: delivery receipts are not yet a verified observation."
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -301,28 +301,28 @@ id = "q2"
 q = "What if I have no signal?"
 
 [[extra.use_cases]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.use_cases]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.use_cases]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.use_cases]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"

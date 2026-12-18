@@ -9,8 +9,8 @@ weight = 4
 alt = "en/for/whistleblowers/"
 alt_lang = "en"
 at_risk = true
-decision = "Rozhoduje okamžik konce ochranné lhůty: podepsané odvolání, které dorazí do té chvíle, vyhraje. Přijde-li přesně v tu chvíli, platí také odvolání."
-helps = "Uvidíš, kdo co smí a kdy se rozhoduje. Odvolání podepsané tvým klíčem během ochranné lhůty vždy vyhraje; podvržené odvolání se odmítne."
+decision = "Rozhoduje konec ochranné lhůty. Podepsané odvolání, které dorazí do té chvíle, vyhraje. Když přijde přesně v tu chvíli, platí také."
+helps = "Uvidíš, kdo co smí a kdy se rozhoduje. Když během ochranné lhůty podepíšeš odvolání svým klíčem, vždy vyhraje. Podvržené odvolání plán odmítne."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Ilustrace: zapečetěná obálka se zámkem, ochranná lhůta a jediný určený příjemce."
@@ -21,10 +21,10 @@ og_alt = "Důvěrný balík s vlastními podmínkami předání – Karta Grand 
 og_image = "social/cs/audience-whistleblowers.png"
 path = "pro-koho/whistlebloweri/"
 portrait = "img/persona-whistleblowers.webp"
-situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka, které si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
-steps = ["Plán je podepsaný Petřiným klíčem; každá změna vyžaduje nový podpis.", "Okno vyprší, dva ze tří přátel potvrdí, že ji nezastihli, a servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta; do jejího konce může Petra vše zastavit.", "Petra podepíše odvolání svým klíčem: nic se nepředá a cyklus se uzavře."]
+steps = ["Plán nese podpis Petřiným klíčem. Každá změna chce nový podpis.", "Okno vyprší, dva ze tří přátel potvrdí, že ji nezastihli, a servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta; do jejího konce může Petra vše zastavit.", "Petra podepíše odvolání svým klíčem: nic se nepředá a cyklus se uzavře."]
 templates = []
 title_tag = "Důvěrný balík s vlastními podmínkami předání · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -33,7 +33,7 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.also]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
@@ -275,6 +275,31 @@ path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.guide.items]]
+description = "Nezávislý svědek je přítel, který potvrzuje, jestli tě zastihl, ale sám není příjemcem žádného účinku. Jeho slovo proto nikdo nepodezírá ze zájmu."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.guide.items]]
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
 [[extra.limits]]
 path = "funkce/sifrovany-balik/"
 text = "Neimplementováno; simulace předává syntetický dokument."
@@ -332,8 +357,126 @@ path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
+[extra.sheet]
+else_title = "Co se může stát"
+lead = "Petra připravila důvěrný balík pro editora a právníka. Pak skončí v nemocnici bez telefonu a plán se dá do pohybu. Vrátí se, když ještě běží ochranná lhůta. Stačí jeden její podpis a nic se nepředá."
+name = "Petra"
+source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Platné odvolání nebo pozdní odpověď cyklus uzavře bez předání."
+when = "Po platném potvrzení"
+
+[[extra.sheet.else]]
+then = "Neshoda serverů plánu nebo neúplné pozorování plán pozastaví."
+when = "Při neznámém stavu"
+
+[[extra.sheet.else]]
+then = "Předání šifrovaného balíku je zatím jen navržené; v této verzi se simuluje předání syntetického dokumentu."
+when = "Když jsou splněné podmínky účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Tvoje odvolání: nic se nestane"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+10d12h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka. Oba si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Uvidíš, kdo co smí a kdy se rozhoduje. Když během ochranné lhůty podepíšeš odvolání svým klíčem, vždy vyhraje. Podvržené odvolání plán odmítne."]
+title = "Jak plán pomáhá"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Plán nese podpis Petřiným klíčem. Každá změna chce nový podpis.", "Okno vyprší, dva ze tří přátel potvrdí, že ji nezastihli, a servery plánu se shodnou.", "Běží 24hodinová ochranná lhůta; do jejího konce může Petra vše zastavit.", "Petra podepíše odvolání svým klíčem: nic se nepředá a cyklus se uzavře."]
+title = "Krok za krokem"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["Rozhoduje konec ochranné lhůty. Podepsané odvolání, které dorazí do té chvíle, vyhraje. Když přijde přesně v tu chvíli, platí také."]
+title = "Rozhodující okamžik"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale nechrání tvou anonymitu ani tvé dokumenty a nenahradí bezpečný kanál pro oznámení ani právní radu."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:655c81e25e2c60bfe8d6b4399f9b7e1f7f3664c2053e7004fc3e5efde47e8c1a"
+scenario = "cancel-during-hold"
+
+[extra.story]
+name = "Petra"
+paragraph = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka. Oba si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
+perex = "Petra připravila důvěrný balík pro editora a právníka. Pak skončí v nemocnici bez telefonu a plán se dá do pohybu. Vrátí se, když ještě běží ochranná lhůta. Stačí jeden její podpis a nic se nepředá."
+sentence = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
+
 [extra.use_case]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"

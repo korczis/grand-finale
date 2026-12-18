@@ -121,7 +121,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -134,6 +134,28 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+id = "set-up-plan"
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.guide.items]]
+description = "You can change your plan at any time, but every change of content invalidates your signature. Until you sign the new version, the plan stands still."
+id = "revise-plan"
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.guide.items]]
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+id = "simulate-plan"
+path = "en/actions/simulate-a-plan/"
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
 
 [[extra.questions]]
 path = "en/faq/#same"
@@ -154,10 +176,10 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 +++
-The editor shows what follows from your plan: the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.
+The editor shows what follows from your [plan](/grand-finale/en/glossary/#plan): the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.

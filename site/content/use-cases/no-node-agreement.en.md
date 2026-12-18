@@ -9,20 +9,23 @@ weight = 6
 actors = ["Node A", "Unreachable nodes B and C"]
 alt = "scenare/nedosazena-shoda-uzlu/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/no-agreement.scenario.json --json"
+editor = "en/simulate/"
 id = "no-node-agreement"
 inputs = ["Nodes B and C offline in rounds 0 and 1"]
 kind = "use_case"
 lang = "en"
 og_alt = "Missing node agreement leads to a pause – A Grand Finale card illustrating the made-up people the page is for: Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and…"
 og_image = "social/en/use-case-no-node-agreement.png"
-outcome = "Both rounds fail at their deadlines; the plan pauses."
+outcome = "Both rounds fail at their deadlines; the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/no-node-agreement/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/no-node-agreement/"
 situation = "The friends reached a quorum, but nodes B and C answer in no round."
-table = [["Normal course", "The friends reached a quorum, but nodes B and C answer in no round.", "Both rounds fail at their deadlines; the plan pauses."], ["Exception", "One node returns in round 1", "Agreement 2 of 3, it continues"]]
+table = [["Normal course", "The friends reached a quorum, but nodes B and C answer in no round.", "Both rounds fail at their deadlines; the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "One node returns in round 1", "Agreement 2 of 3, it continues", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): Missing node agreement leads to a pause"
 title_tag = "Missing node agreement leads to a pause · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -31,21 +34,21 @@ path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -489,12 +492,203 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
+id = "coordinator"
+image = "gen/person-coordinator.svg"
+path = "en/people/coordinator/"
+title = "Coordinator (a plan server): checks that everyone sees the same"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+id = "acknowledge-round"
+path = "en/actions/acknowledge-a-round/"
+title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the required number of distinct friends sign that they could not reach you, the plan says so and only then asks coordinators. It is no conclusion about your life."
+id = "quorum-reached"
+path = "en/feedback/quorum-reached/"
+title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Before an effect comes anywhere near, independent coordinators must confirm in a timed round that they see the same state of the log. Without agreement the plan pauses."
+id = "coordination-round"
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+11d", "+11d", "+11d1h", "+12d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
+[[extra.player.path.cycles.path]]
+node = "release"
+outcome = "paused"
+
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"
 path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
+
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Vít wants to run the plan on his own machines and tries out what a serious fault does. He turns off two nodes of three. Every other condition is met, but the plan stops and hands nothing over."
+name = "Vít"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Agreement 2 of 3, it continues"
+when = "One node returns in round 1"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "No node agreement: pause"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Vít, a made-up character, looks after the servers of a small company. Before he trusts the plan with anything real, he wants to know how it behaves in a fault. One question matters most to him: what does a machine do when it is left alone? If it decided for the others, an attacker would only have to cut off two."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The plan runs on three nodes and needs two of them to agree before a step that cannot be undone. Each round takes 1 day and there are two rounds. Vít let every other condition be met and turned off two nodes for both rounds. So he tests exactly one spot: an agreement that cannot be reached."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The time to answer ended, and his friends Ana and Ben signed that they could not reach Vít. The first round began. One node confirmed the state within 1 hour and the other two were silent. After 1 day the round ended, and the second one went the same way. That used up the rounds. The plan stayed stopped, the hold never began and there was no handover."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["A pause protects against a wrong step, not against an outage. If the nodes stay down, the plan hands over nothing, even when it should. Backups, monitoring and repairs are up to Vít. And a new run needs a newly signed version of the plan."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+scenario = "no-agreement"
 
 [extra.sim]
 cycles = 1
@@ -858,4 +1052,10 @@ waiting = "Paused: waiting for a person and a new authorized revision"
 [extra.steps.rule]
 path = "en/rules/node-agreement/"
 title = "Node agreement on the same state"
+
+[extra.story]
+name = "Vít"
+paragraph = "Vít set up a bad day in the simulation. The window passed, the ways to reach him worked and two friends signed that they could not reach him. Then he turned off two of the three nodes. The last one confirmed the state in both rounds, but its vote alone is not enough. After 2 days both rounds had ended with no agreement. The plan stopped and waits for a person. Nobody received anything, and the last node could not change that."
+perex = "Vít wants to run the plan on his own machines and tries out what a serious fault does. He turns off two nodes of three. Every other condition is met, but the plan stops and hands nothing over."
+sentence = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 +++

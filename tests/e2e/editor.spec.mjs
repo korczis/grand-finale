@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, ROOT, expect, test } from './fixtures.mjs';
+import { BASE, ROOT, expect, siteText, test } from './fixtures.mjs';
 
 const KEY = 'grand-finale.editor.plan/v1';
 
@@ -112,7 +112,7 @@ for (const [lang, story] of [['cs', 'simulace/predani-digitalniho-archivu/'], ['
     await page.goto(`${BASE}${story}`);
     const scenario = (await page.locator('[data-scenario]').textContent()).trim();
     const outcome = await page.locator('[data-outcome]').getAttribute('data-outcome');
-    const plan = JSON.parse(await (await page.request.get(`${BASE}sim/${scenario}.json`)).text()).plan;
+    const plan = JSON.parse(siteText(`sim/${scenario}.json`)).plan;
     await page.evaluate(([k, p]) => localStorage.setItem(k, JSON.stringify({ ...p, id: 'saved-elsewhere' })), [KEY, plan]);
     await page.locator('[data-open-editor]').click();
     await expect(page).toHaveURL(new RegExp(`\\?template=${scenario}#editor$`));

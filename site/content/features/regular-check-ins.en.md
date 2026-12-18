@@ -46,11 +46,11 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"
@@ -59,6 +59,59 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide.items]]
+description = "A channel health record says whether delivery worked for the whole window. Only then does silence count; otherwise the state is unknown and the plan pauses."
+id = "report-channel-health"
+path = "en/actions/report-channel-health/"
+title = "Report channel health: no proof of health, no silence"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan sends you a fresh challenge with a deadline. You answer with your signature or the code and that is it. It means nothing more."
+id = "challenge-notice"
+path = "en/feedback/challenge-notice/"
+title = "Challenge notice: the plan asks whether you are well"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
+id = "cycle-opened"
+path = "en/activity/cycle-opened/"
+title = "A new cycle opens: the plan checks in on schedule"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan issues a fresh challenge bound to this plan, cycle and purpose. In the simulation it is recorded, never sent."
+id = "challenge-issued"
+path = "en/activity/challenge-issued/"
+title = "Challenge issued: the plan asks whether you are well"
 
 [[extra.questions]]
 path = "en/faq/#activity"
@@ -79,38 +132,38 @@ status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.use_cases]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.use_cases]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 +++
-Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one cycle and the scheduler repeats it. Each challenge has its own nonce, so a reply from an earlier cycle does not count. Channels are simulated in this release; real delivery is registered as an inert adapter.
+Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/grand-finale/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/grand-finale/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/grand-finale/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/grand-finale/en/glossary/#inert-adapter).

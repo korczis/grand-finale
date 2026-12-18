@@ -13,7 +13,9 @@ description: "Playwright end to end: every route in both languages under the Pag
 
 | File | What it is |
 |---|---|
+| [about.spec.mjs](about.spec.mjs) | I0190: the project told at five lengths. |
 | [academy.spec.mjs](academy.spec.mjs) | The Academy uses the same localized routes and synthetic scenarios as the rest of the atlas. |
+| [architecture-graphs.spec.mjs](architecture-graphs.spec.mjs) | I0073: every architecture page draws its own topology from its graph JSON, with each part's status and source, every connection linking both ends, and no page reusing another's graph. |
 | [atlas.spec.mjs](atlas.spec.mjs) | The connector atlas: every connector of the public inventory has a page in both languages, reachable from its family's explorer; the explorer filters, compares and keeps its state in the URL; the page is complete without JavaScript; a connector page shows the status the inventory derived, leads into a simulation and back to its use cases; no built page carries anything that looks like a live credential. |
 | [audiences.spec.mjs](audiences.spec.mjs) | The bar every "who it is for" page meets (rule project.audience-pages-meet-the-bar), walked over every audience page the sitemap lists, in both languages: the story's parts, a way into the simulation, similar situations, rules and features, the person's own limit at the top of "what it does not do", and every link inside the page leading to a page that exists. |
 | [coverage-setup.mjs](coverage-setup.mjs) | Clears the previous run's coverage so the gate judges this run only. |
@@ -21,8 +23,11 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
 | [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
 | [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, and per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs). |
+| [glossary.spec.mjs](glossary.spec.mjs) | The glossary: a term opens at its own address from its first use on a technical page and leads back to the pages that use it. |
 | [golden-path.spec.mjs](golden-path.spec.mjs) | The golden path, whole, in each language: the founder of a project walks from the home page to their own situation, its simulated story, the same plan in the editor, a mistake and its repair, an edit that changes the plan's graph and one that changes how it ends, the export, a clean browser that imports it, and the command line that reaches the same digests. |
 | [graph.spec.mjs](graph.spec.mjs) | The graph component (js/gf-graph.js, rule project.graphs-are-responsive): every node graph fits its reader's width with no sideways page scroll, reads at full size on a desktop, keeps the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag, buttons and keys; nodes never overlap; the text version and the inspector say what the drawing says; the engine's trace marks the path it took; a failure is said, never hidden. |
+| [guide.spec.mjs](guide.spec.mjs) | The guide (registry/catalog/*.toml, xtask/src/catalog.rs): every kind is in the sidebar's guide group, in the kind tabs with its count and on the landing page; every entry page carries its motives, consequences and related links, plays the situations it happens in, and opens them on its own moment. |
+| [home-navigable.spec.mjs](home-navigable.spec.mjs) | Every heading and card on the home page leads to its page (I0189). |
 | [how.spec.mjs](how.spec.mjs) | How it works (atlas mission 4B): one plan, every situation the engine has run on it. |
 | [journey.spec.mjs](journey.spec.mjs) | The reader's path in each language: home -> audience -> its use case -> a rule it rests on -> the simulation step where that rule decided. |
 | [journeys.spec.mjs](journeys.spec.mjs) | The release journeys of the connector atlas, clicked from the home page as a reader would. |
@@ -34,8 +39,11 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [shell.spec.mjs](shell.spec.mjs) | The shell every page shares, seen as a reader sees it: each sidebar entry draws its icon, and a dark page shows the dark twin of every generated illustration. |
 | [simulation.spec.mjs](simulation.spec.mjs) | The browser runs the same engine as the command line: every simulation page replays its fixture through the WASM build and must reach the trace digest the native engine computed when the site was built, and (with GF_CLI naming the grand-finale binary) the one the CLI computes now. |
 | [social.spec.mjs](social.spec.mjs) | Every page the sitemap lists shares well on Facebook, X, LinkedIn and messengers: the full Open Graph and Twitter set, a card of its own (no two pages share one), and that card is a real 1200x630 PNG whose declared size and type match the file. |
+| [stories.spec.mjs](stories.spec.mjs) | Every scenario (I0193) and every audience (I0194) tells its story in four lengths: a sentence on its card, a lead under the title, a paragraph in the story view and a sheet that prints on exactly one A4 page. |
 | [story.spec.mjs](story.spec.mjs) | A simulation reads as a story (knowledge simulation-design-brief-2026-12-18): the person, the situation and the outcome first; a player that steps the engine's trace with the plan graph marking the current node; the outcome, the recipients, the deciding rules and what would change it; the proof (the command line, the digest, the input) last. |
 | [templates.spec.mjs](templates.spec.mjs) | The maintainer and founder path (I0090): the audience page in each language is linked from the audiences index, shows the plan template's persona, its status (simulated: nothing is sent), every plan node's plain step text and the way into the simulation that replays the template's plan, and fits a phone without sideways scrolling. |
+| [typography.spec.mjs](typography.spec.mjs) | The type scale is derived and held (rule project.typography-is-derived): typography.js over registry/typography.json gives every size (scripts/typography.mjs), and every page of the sitemap is read at phone and desktop width: a text size outside that scale is refused. |
+| [views.spec.mjs](views.spec.mjs) | A scenario page shows one engine run in eight views (I0046, I0193). |
 | [words.spec.mjs](words.spec.mjs) | What a plan will do, in plain sentences (I0200): the editor's preview before the simulation. |
 
 <!-- readme-index:end -->

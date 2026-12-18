@@ -59,14 +59,14 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
@@ -79,6 +79,49 @@ path = ""
 [[extra.crumbs]]
 label = "Funkce"
 path = "funkce/"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "lide/ty/"
+title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Přítel, kterého plán požádal, podepíše, že autora plánu v tomto cyklu nezastihl. Samo to nic nespustí: počítá se teprve shoda k různých přátel."
+id = "attest-no-contact"
+path = "akce/atestovat-nezastizeni/"
+title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už nic nevrátí."
+id = "stand-down"
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když se neozveš a kanály prokazatelně fungovaly, plán požádá přátele, které sis vybral, aby tě zkusili zastihnout a podepsali, jak to dopadlo."
+id = "friends-asked"
+path = "zpetna-vazba/zadost-pratelum/"
+title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
+
+[[extra.guide.items]]
+description = "Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do kdy přesně platí tvé odvolání; do té doby se nic nepředá."
+id = "hold-started"
+path = "zpetna-vazba/ochranna-lhuta-bezi/"
+title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
 
 [[extra.questions]]
 path = "otazky/#death"
@@ -103,24 +146,24 @@ status = "implemented"
 title = "Ochranná lhůta a odvolání"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.use_cases]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 +++
-Když se neozveš, plán se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží ochranná lhůta: tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.
+Když se neozveš, [plán](/grand-finale/slovnik/#plan) se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží [ochranná lhůta](/grand-finale/slovnik/#hold): tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.

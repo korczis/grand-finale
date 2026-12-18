@@ -8,7 +8,6 @@ weight = 4
 [extra]
 alt = "akademie/duveryhodni-lide/"
 alt_lang = "cs"
-answer = "No. Node agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person."
 graphs = ["gen/graph/journalist.en.json"]
 id = "trusted-people"
 kind = "academy-lesson"
@@ -21,18 +20,18 @@ prompt = "Two servers agree, but no friend has attested to contact. Does machine
 title_tag = "What the people you trust can confirm · Grand Finale"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.cases]]
 end = "confirmed"
@@ -71,7 +70,7 @@ state_label = "Waiting"
 title = "A friend's confirmation closes the cycle"
 
 [extra.cases.use_case]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
@@ -118,11 +117,26 @@ state_label = "Paused"
 title = "Missing node agreement leads to a pause"
 
 [extra.cases.use_case]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.choices]]
+right = false
+text = "Yes, two servers outweigh one friend."
+why = "The two are not added up. A server has never seen you, only the same entry in the log as the other server."
+
+[[extra.choices]]
+right = true
+text = "No, nothing replaces the friends' testimony."
+why = "Node agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person. When none of the three friends attests anything in the simulation, the plan stops before it asks the servers at all."
+
+[[extra.choices]]
+right = false
+text = "Yes, if the servers belong to the friends."
+why = "Who owns a server changes nothing. Testimony is signed by a person who actually tried to reach you."
 
 [[extra.connectors]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -150,6 +164,91 @@ id = "trusted-contacts"
 path = "en/features/trusted-contacts/"
 status = "implemented"
 title = "Trusted contacts"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A friend signs with their own key whether they reached you. They see no plan content and no letters, only a request with a deadline; one valid contact closes the cycle."
+id = "trusted-friend"
+image = "gen/person-trusted-friend.svg"
+path = "en/people/trusted-friend/"
+title = "Trusted friend: signs whether they reached you"
+
+[[extra.guide.items]]
+description = "An independent computer that confirms, before any effect, that it sees the same plan, cycle and evidence. Its agreement is separate from the friends' word."
+id = "coordinator"
+image = "gen/person-coordinator.svg"
+path = "en/people/coordinator/"
+title = "Coordinator (a plan server): checks that everyone sees the same"
+
+[[extra.guide.items]]
+description = "An independent witness is a friend who confirms whether they reached you but is not a recipient of any effect. Nobody can suspect their word of self-interest."
+id = "independent-witness"
+image = "gen/person-independent-witness.svg"
+path = "en/people/independent-witness/"
+title = "Independent witness: attests, but receives nothing"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
+id = "attest-no-contact"
+path = "en/actions/attest-no-contact/"
+title = "Attest no contact: a friend signs that they could not reach"
+
+[[extra.guide.items]]
+description = "A friend who really reached the plan's author signs it. One valid contact attestation closes the cycle, and no effect happens."
+id = "attest-contact"
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.guide.items]]
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+id = "acknowledge-round"
+path = "en/actions/acknowledge-a-round/"
+title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.guide.items]]
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+id = "set-up-plan"
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When you stay silent and your channels provably worked, the plan asks the friends you chose to try to reach you and to sign how it went."
+id = "friends-asked"
+path = "en/feedback/friends-asked/"
+title = "Friends asked: try to reach them and sign the result"
+
+[[extra.guide.items]]
+description = "When the required number of distinct friends sign that they could not reach you, the plan says so and only then asks coordinators. It is no conclusion about your life."
+id = "quorum-reached"
+path = "en/feedback/quorum-reached/"
+title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "After verified silence the plan asks your friends for a signed attestation. One valid reached closes the cycle; each not reached is counted."
+id = "attestation-received"
+path = "en/activity/attestation-received/"
+title = "A friend's attestation: did they reach you or not?"
+
+[[extra.guide.items]]
+description = "Before an effect comes anywhere near, independent coordinators must confirm in a timed round that they see the same state of the log. Without agreement the plan pauses."
+id = "coordination-round"
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
 
 [[extra.lessons]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -199,6 +298,14 @@ id = "unknown-is-a-state"
 minutes = 5
 path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Activity is not confirmation"
+label = "The friends' quorum is not met"
+offset = "+10d"
+path = "en/simulate/activity-is-not-proof/?step=13#s13"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Activity is not confirmation"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

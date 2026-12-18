@@ -9,9 +9,11 @@ weight = 7
 actors = ["Principal", "Friends"]
 alt = "scenare/pozdni-odpoved/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/late-confirmation.scenario.json --json"
 connectors_release = []
+editor = "en/simulate/"
 id = "late-reply"
-inputs = ["A signed reply to cycle 0's challenge delivered after the window"]
+inputs = ["A signed reply to [cycle](/grand-finale/en/glossary/#cycle) 0's [challenge](/grand-finale/en/glossary/#challenge) delivered after the [window](/grand-finale/en/glossary/#window)"]
 kind = "use_case"
 lang = "en"
 og_alt = "A late reply stops the cycle – A Grand Finale card illustrating the made-up people the page is for: The principal misses the window but answers the same challenge during the escalation to friends. A…"
@@ -21,9 +23,10 @@ path = "en/use-cases/late-reply/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/late-reply/"
 situation = "The window ended as verified silence and friends were asked. A day later a signed reply arrives."
-table = [["Normal course", "The window ended as verified silence and friends were asked. A day later a signed reply arrives.", "The cycle is stood down; no release starts."], ["Exception", "A reply to another cycle's challenge", "Rejected"], ["Exception", "A reply after the effect", "Recorded as late"]]
+table = [["Normal course", "The window ended as verified silence and friends were asked. A day later a signed reply arrives.", "The cycle is stood down; no release starts.", ["Stopped in time, nothing goes out"]], ["Exception", "A reply made out for another cycle", "Not counted", ["The system stops and waits for a person"]], ["Exception", "A reply after the effect", "Recorded as late", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): A late reply stops the cycle"
 title_tag = "A late reply stops the cycle · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
@@ -32,14 +35,14 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -163,6 +166,71 @@ path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
 
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "A signed stand-down or a valid late reply stops the cycle at any point up to and including the end of the hold. After the effect it undoes nothing."
+id = "stand-down"
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.guide.items]]
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+id = "simulate-plan"
+path = "en/actions/simulate-a-plan/"
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan has verified your answer and matched it to this challenge, it says so and when the next one comes. Until then, do not assume it counts."
+id = "confirmation-receipt"
+path = "en/feedback/confirmation-receipt/"
+title = "Confirmation receipt: your answer counts"
+
+[[extra.guide.items]]
+description = "When the coordinators agree, a hold begins. The plan tells you exactly until when your stand-down counts; until then nothing is released."
+id = "hold-started"
+path = "en/feedback/hold-started/"
+title = "Hold started: the last moment to stop everything"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."
+id = "stand-down-received"
+path = "en/activity/stand-down-received/"
+title = "Stand-down received: your signature stops the cycle"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", ""]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"
@@ -176,6 +244,79 @@ id = "deliberate-confirmation"
 path = "en/rules/deliberate-confirmation/"
 status = "implemented"
 title = "A deliberate confirmation closes the cycle"
+
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "Klára takes photographs in the mountains and answers the challenge late. Meanwhile the plan has begun to ask her friends. That is all right: until something is handed over, a late answer counts too."
+name = "Klára"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Not counted"
+when = "A reply made out for another cycle"
+
+[[extra.sheet.else]]
+then = "Recorded as late"
+when = "A reply after the effect"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+7d2h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Valid late reply: stand-down"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Klára, a made-up character, takes photographs in the mountains and is sometimes out of reach for a few days. If she fell silent for long, an editor and a lawyer should receive her material. But she does not want it to set off only because her way down took longer. And she does not want to keep watching the deadline."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days and there are 7 days to answer. When the time is up, the plan first asks her friends and gives them 3 days. All that time, and during the hold as well, Klára may answer late. A valid answer to the same challenge is enough. A valid late answer weighs as much as a stand-down."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The window ended with no answer and the plan wrote to three friends. Ana signed that she could not reach Klára. The plan was still waiting for a second signature when Klára's answer came, 1 day after the deadline. The plan checked her key and that the answer belonged to this challenge. It wrote it down as late but valid and closed the cycle. The nodes never took part."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Verified silence does not mean that Klára saw the challenge. It means only that the ways to reach her worked, as reported. If you know you will be away longer, set a longer window. An answer that comes after the handover is only written down and takes nothing back."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
+scenario = "late-confirmation"
 
 [extra.sim]
 cycles = 1
@@ -375,4 +516,10 @@ node_kind = "schedule"
 offset = "+8d"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+name = "Klára"
+paragraph = "Klára spent a week on a ridge with no signal and missed the time to answer. The reports said the ways to reach her worked, so the plan asked her friends. After only 2 hours Ana signed that she could not reach Klára. But the next day Klára came down to the valley and signed an answer to the first challenge. It was late, but it was valid. The plan closed the cycle, did not wait for the other friends, and nobody received anything."
+perex = "Klára takes photographs in the mountains and answers the challenge late. Meanwhile the plan has begun to ask her friends. That is all right: until something is handed over, a late answer counts too."
+sentence = "Klára answers a day after the deadline, and her signature still stops everything."
 +++

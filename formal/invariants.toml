@@ -202,8 +202,9 @@ rust_tests = [
   "non_monotonic_and_misnumbered_entries_are_refused",
   "event_order_in_the_input_does_not_change_decisions",
   "unknown_fields_and_bad_inputs_are_refused",
+  "an_early_stand_down_does_not_swallow_the_same_one_in_time",
 ]
-scenarios = ["malformed-and-duplicates", "forged-and-replayed"]
+scenarios = ["malformed-and-duplicates", "forged-and-replayed", "early-stand-down"]
 # simulated: ingest refusals are tested on synthetic logs.
 status = "simulated"
 

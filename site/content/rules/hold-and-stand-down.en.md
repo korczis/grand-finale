@@ -31,7 +31,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -43,7 +43,7 @@ n = 16
 offset = "+10d12h"
 
 [[extra.applied]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -55,21 +55,21 @@ n = 8
 offset = "+8d"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -97,6 +97,66 @@ path = "en/features/encrypted-bundle/"
 status = "proposed"
 title = "Encrypted bundle handover"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide.items]]
+description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "A signed stand-down or a valid late reply stops the cycle at any point up to and including the end of the hold. After the effect it undoes nothing."
+id = "stand-down"
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the coordinators agree, a hold begins. The plan tells you exactly until when your stand-down counts; until then nothing is released."
+id = "hold-started"
+path = "en/feedback/hold-started/"
+title = "Hold started: the last moment to stop everything"
+
+[[extra.guide.items]]
+description = "When every condition holds, the plan records what it would release, to whom and why. In this release nothing is sent: the effect exists only in the simulation."
+id = "effect-simulated"
+path = "en/feedback/effect-simulated/"
+title = "Simulated effect: what would happen, but did not"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."
+id = "hold-running"
+path = "en/activity/hold-running/"
+title = "The hold is running: the last moment to stop everything"
+
+[[extra.guide.items]]
+description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."
+id = "stand-down-received"
+path = "en/activity/stand-down-received/"
+title = "Stand-down received: your signature stops the cycle"
+
 [[extra.questions]]
 path = "en/faq/#late"
 title = "What if I answer late?"
@@ -108,12 +168,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "Node agreement."
+text = "[Node agreement](/grand-finale/en/glossary/#node-agreement)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "A stand-down signed by the principal's key for this cycle, or a valid reply to this cycle's challenge."
+text = "A [stand-down](/grand-finale/en/glossary/#stand-down) signed by the [principal's](/grand-finale/en/glossary/#principal) key for this [cycle](/grand-finale/en/glossary/#cycle), or a valid reply to this cycle's [challenge](/grand-finale/en/glossary/#challenge)."
 
 [[extra.table]]
 key = "authority"
@@ -123,12 +183,12 @@ text = "Only the principal."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the hold; a tie goes to the stand-down."
+text = "The end of the [hold](/grand-finale/en/glossary/#hold); a tie goes to the stand-down."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`cancelled` without effect, or the effect and a `late` stand-down."
+text = "`cancelled` without [effect](/grand-finale/en/glossary/#action), or the effect and a `late` stand-down."
 
 [[extra.table]]
 key = "exceptions"
@@ -144,32 +204,36 @@ path = "fixtures/scenarios/cancel-during-hold.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/cancel-during-hold.scenario.json"
 
 [[extra.tests]]
+path = "fixtures/scenarios/early-stand-down.scenario.json"
+url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/early-stand-down.scenario.json"
+
+[[extra.tests]]
 path = "fixtures/scenarios/late-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.use_cases]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"

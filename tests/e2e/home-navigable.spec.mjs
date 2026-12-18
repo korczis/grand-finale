@@ -1,0 +1,68 @@
+// Every heading and card on the home page leads to its page (I0189). A reader who wonders what
+// a heading, a step or a promise means can follow it to the page that explains it, and a crawler
+// reaches every section from the landing. The one exception is a section that is itself an index
+// of links (`data-link-index`): its heading titles the list, and every card in it must be a link.
+import fs from 'node:fs';
+import path from 'node:path';
+import { BASE, LIVE, ROOT, expect, fileFor, test } from './fixtures.mjs';
+
+// The promises of the registry, counted rather than typed.
+const PROMISES = fs.readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8').match(/^\[\[promise\]\]$/gm).length;
+
+for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {
+  test(`every heading and card on the ${locale} home page leads to its page`, async ({ page }) => {
+    expect((await page.goto(BASE + home)).status()).toBe(200);
+    const unlinked = await page.evaluate(() => {
+      const linked = (el) => !!(el.closest('a[href]') || el.querySelector('a[href]'));
+      const main = document.querySelector('main');
+      const out = [];
+      for (const h of main.querySelectorAll('h2, h3')) {
+        if (linked(h)) continue;
+        const index = h.closest('[data-link-index]');
+        const cards = index ? [...index.querySelectorAll('li, article')] : [];
+        if (cards.length && cards.every(linked)) continue;
+        out.push(`${h.tagName} ${h.textContent.trim()}`);
+      }
+      for (const card of main.querySelectorAll('li, article')) {
+        if (!linked(card)) out.push(`card ${card.textContent.trim().replace(/\s+/g, ' ').slice(0, 60)}`);
+      }
+      return out;
+    });
+    expect(unlinked).toEqual([]);
+
+    // Every link of the page leads somewhere real: a page of this build, or an https address.
+    const hrefs = new Set(await page.locator('main a[href]').evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
+    for (const href of hrefs) {
+      if (!href.startsWith(BASE)) expect(href, href).toMatch(/^https:\/\//);
+      else if (LIVE) expect((await page.request.get(href)).status(), href).toBe(200);
+      else expect(fileFor(href), href).not.toBeNull();
+    }
+
+    // Each promise leads to the rule or feature that explains it, and says which.
+    const promises = page.locator('[data-promise] a');
+    await expect(promises).toHaveCount(PROMISES);
+    for (const p of await promises.all()) {
+      expect(await p.getAttribute('href')).toMatch(new RegExp(`^${BASE}${home}(pravidla|funkce|rules|features)/[a-z0-9-]+/$`));
+    }
+    // Each step of the timeline leads to the rule that decides it or, when no rule of the registry
+    // decides it, to the same step of the simulation it is taken from.
+    for (const step of await page.locator('[data-step]').all()) {
+      const engine = await step.getAttribute('data-step');
+      const href = await step.locator('a').getAttribute('href');
+      if (new RegExp(`^${BASE}${home}(pravidla|rules)/[a-z0-9-]+/$`).test(href)) continue;
+      const [url, anchor] = href.split('#');
+      expect(url, engine).toMatch(new RegExp(`^${BASE}${home}(simulace|simulate)/[a-z0-9-]+/$`));
+      const html = LIVE ? await (await page.request.get(url)).text() : fs.readFileSync(fileFor(url), 'utf8');
+      expect(html, `${engine} at #${anchor}`).toMatch(new RegExp(`id="${anchor}"[^>]*data-rule="${engine}"`));
+    }
+    expect(page.consoleErrors).toEqual([]);
+
+    // Following a promise opens its page, whose heading is the rule or feature the card named.
+    const first = promises.first();
+    const target = await first.getAttribute('href');
+    const named = (await first.locator('[data-promise-page]').textContent()).replace('→', '').trim();
+    await first.click();
+    await expect(page).toHaveURL(target);
+    await expect(page.locator('main h1')).toHaveText(named);
+  });
+}

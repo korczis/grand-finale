@@ -70,21 +70,21 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
 title = "A confidential bundle with its own handover conditions"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -97,6 +97,43 @@ path = "en/"
 [[extra.crumbs]]
 label = "Features"
 path = "en/features/"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+id = "acknowledge-round"
+path = "en/actions/acknowledge-a-round/"
+title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.guide.items]]
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+id = "set-up-plan"
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When every condition holds, the plan records what it would release, to whom and why. In this release nothing is sent: the effect exists only in the simulation."
+id = "effect-simulated"
+path = "en/feedback/effect-simulated/"
+title = "Simulated effect: what would happen, but did not"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
@@ -113,24 +150,24 @@ status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
 +++
-An `action` node carries the effect, its own node-agreement threshold, rounds and hold. A cycle's graph ends in one action today; fanning out into several effects with different conditions is on the roadmap.
+An `action` node carries the [effect](/grand-finale/en/glossary/#action), its own node-agreement threshold, rounds and [hold](/grand-finale/en/glossary/#hold). A [cycle's](/grand-finale/en/glossary/#cycle) graph ends in one action today; fanning out into several effects with different conditions is on the roadmap.

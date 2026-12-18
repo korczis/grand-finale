@@ -8,9 +8,8 @@ weight = 2
 [extra]
 alt = "architektura/rust-rhai-wasm/"
 alt_lang = "cs"
-graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Rust, Rhai and WASM: what runs where, and why"
-graph_src = "gen/graph/journalist.en.json"
+graph_src = "gen/graph/arch-rust-rhai-wasm.en.json"
 id = "rust-rhai-wasm"
 kind = "architecture"
 lang = "en"
@@ -195,4 +194,4 @@ The evaluator `evaluate(plan, log, now)` is a pure function: no clock, randomnes
 
 Rhai (`=1.27.0`, features `no_time`, `no_float`, `only_i64`) has no registered host function, no `eval` and no imports, and has limits on operations, depth and sizes. Any failure is an indeterminate outcome.
 
-No native dynamic library is loaded (ADR 0005): extensions are Rhai modules pinned by the plan digest, later a versioned WASM or subprocess boundary.
+No native dynamic library is loaded (ADR 0005): extensions are Rhai modules pinned by the [plan digest](/grand-finale/en/glossary/#plan-digest), later a versioned WASM or subprocess boundary.

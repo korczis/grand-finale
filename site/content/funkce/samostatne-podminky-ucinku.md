@@ -70,21 +70,21 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -97,6 +97,43 @@ path = ""
 [[extra.crumbs]]
 label = "Funkce"
 path = "funkce/"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Nezávislý koordinátor podepíše, že vidí stejný plán, cyklus, akci, kolo a stav důkazů. Až se jich shodne dost, začne ochranná lhůta."
+id = "acknowledge-round"
+path = "akce/potvrdit-kolo-shody/"
+title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
+
+[[extra.guide.items]]
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+id = "set-up-plan"
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když projdou všechny podmínky, plán zapíše, co by komu předal a proč. V tomto vydání se nic neodešle: účinek existuje jen v simulaci."
+id = "effect-simulated"
+path = "zpetna-vazba/simulovany-ucinek/"
+title = "Simulovaný účinek: co by se stalo, ale nestalo"
 
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
@@ -113,24 +150,24 @@ status = "simulated"
 title = "Shoda serverů na stejném stavu"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
+description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
 sim = "simulace/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
 [[extra.use_cases]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 +++
-Uzel `action` nese účinek, vlastní práh shody serverů, počet kol a ochrannou lhůtu. Graf jednoho cyklu dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v plánu práce.
+Uzel `action` nese [účinek](/grand-finale/slovnik/#action), vlastní práh [shody serverů](/grand-finale/slovnik/#node-agreement), počet kol a [ochrannou lhůtu](/grand-finale/slovnik/#hold). Graf jednoho [cyklu](/grand-finale/slovnik/#cycle) dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v [plánu](/grand-finale/slovnik/#plan) práce.

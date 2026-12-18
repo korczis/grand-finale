@@ -8,7 +8,6 @@ weight = 5
 [extra]
 alt = "akademie/prijemce-a-kontrola/"
 alt_lang = "cs"
-answer = "No. A valid cancellation during the hold stops the handover. After real delivery, not every consequence can be automatically reversed."
 graphs = ["gen/graph/journalist.en.json"]
 id = "recipient-and-control"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "Checks have passed, but a valid cancellation arrives during the hold. 
 title_tag = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -75,7 +74,7 @@ state_label = "Waiting"
 title = "A confidential bundle and a stand-down in the hold"
 
 [extra.cases.use_case]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -122,11 +121,26 @@ state_label = "Waiting"
 title = "A late reply stops the cycle"
 
 [extra.cases.use_case]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.choices]]
+right = false
+text = "Yes, the checks have already passed."
+why = "The hold exists precisely so that the plan can still be stopped after every check."
+
+[[extra.choices]]
+right = false
+text = "Only if the friends agree with the cancellation."
+why = "A cancellation needs only your valid signature for this cycle. Neither friends nor servers approve it."
+
+[[extra.choices]]
+right = true
+text = "No, a valid cancellation stops the handover."
+why = "A cancellation during the hold closes the cycle and nothing leaves. After real delivery, not every consequence can be automatically reversed."
 
 [[extra.connectors]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
@@ -174,6 +188,78 @@ id = "escalation-grace"
 path = "en/features/escalation-and-grace/"
 status = "implemented"
 title = "Escalation and grace periods"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide.items]]
+description = "A recipient receives only what the rule of that effect assigns: a letter, an archive or a bundle. They take no part in the plan's decisions and sign nothing."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "An independent coordinator signs that it sees the same plan, cycle, action, round and evidence. Once enough of them agree, the hold begins."
+id = "acknowledge-round"
+path = "en/actions/acknowledge-a-round/"
+title = "Acknowledge a round: a coordinator signs what it sees"
+
+[[extra.guide.items]]
+description = "A signed stand-down or a valid late reply stops the cycle at any point up to and including the end of the hold. After the effect it undoes nothing."
+id = "stand-down"
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.guide.items]]
+description = "You decide how often a challenge comes, how long to wait, whom to ask and under which conditions each effect may happen. An unsafe plan is refused."
+id = "set-up-plan"
+path = "en/actions/set-up-a-plan/"
+title = "Set up a plan: a schedule, people and a rule for every effect"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the coordinators agree, a hold begins. The plan tells you exactly until when your stand-down counts; until then nothing is released."
+id = "hold-started"
+path = "en/feedback/hold-started/"
+title = "Hold started: the last moment to stop everything"
+
+[[extra.guide.items]]
+description = "When every condition holds, the plan records what it would release, to whom and why. In this release nothing is sent: the effect exists only in the simulation."
+id = "effect-simulated"
+path = "en/feedback/effect-simulated/"
+title = "Simulated effect: what would happen, but did not"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "After the coordinators agree, a hold set in advance runs. Up to and including its end, your signed stand-down or a valid late reply stops everything."
+id = "hold-running"
+path = "en/activity/hold-running/"
+title = "The hold is running: the last moment to stop everything"
+
+[[extra.guide.items]]
+description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."
+id = "stand-down-received"
+path = "en/activity/stand-down-received/"
+title = "Stand-down received: your signature stops the cycle"
 
 [[extra.lessons]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -223,6 +309,14 @@ id = "trusted-people"
 minutes = 5
 path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
+label = "The principal stands down: nothing happens"
+offset = "+10d12h"
+path = "en/simulate/confidential-bundle-release/?step=16#s16"
+timeline = "gen/timeline-cancel-during-hold.svg"
+title = "A confidential bundle and a stand-down in the hold"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

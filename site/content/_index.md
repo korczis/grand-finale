@@ -51,7 +51,7 @@ path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak dvě oddělené cesty: dopis k jednomu příjemci, zapečetěný archiv k druhému."
@@ -61,63 +61,63 @@ situation = "Jana, vymyšlená postava, třídí rodinné fotografie a píše os
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 image_alt = "Ilustrace: telefon s otazníkem a přítelkyně, která podepsaným potvrzením odpovídá, že tě zastihla."
 path = "pro-koho/rodina-a-pratele/"
 portrait = "img/persona-family-friends.webp"
-situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
+situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana jí zavolá a zastihne ji. Ví, co potvrzuje, o kom to je a že její podpis platí jen pro tento cyklus."
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 image_alt = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a symbol pauzy místo eskalace."
 path = "pro-koho/novinari/"
 portrait = "img/persona-journalists.webp"
-situation = "Tomáš, vymyšlená postava, je na reportáži v místě se slabým signálem. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešná eskalace by pro něj znamenala, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, zatímco on jen nemá signál."
-title = "Novinář bez signálu: výpadek není mlčení"
+situation = "Tomáš, vymyšlená postava, je na reportáži daleko od redakce. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešný poplach by pro něj znamenal, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, a to jen kvůli rozbité bráně."
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 image_alt = "Ilustrace: zapečetěná obálka se zámkem, ochranná lhůta a jediný určený příjemce."
 path = "pro-koho/whistlebloweri/"
 portrait = "img/persona-whistleblowers.webp"
-situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka, které si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
+situation = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka. Oba si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 image_alt = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 path = "pro-koho/konfliktni-oblasti/"
 portrait = "img/persona-conflict-zones.webp"
-situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
+situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Cesty k ní po celé okno prokazatelně fungovaly, ona ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
 path = "pro-koho/integratori/"
 portrait = "img/persona-self-hosters.webp"
-situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy a plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč vykládají stejný plán stejně, a vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+situation = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce jednou provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak větev repozitáře, která po předem dohodnuté cestě přejde k jedinému jmenovanému nástupci."
 path = "pro-koho/spravci-a-zakladatele/"
 portrait = "gen/persona-successor.svg"
-situation = "Marek sám spravuje knihovnu, na které stojí desítky dalších projektů. Jen on má práva k forge, registru balíčků i nasazení. Když se odmlčí, vydání se zastaví – a kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
+situation = "Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní desítky dalších projektů. Práva k forge, registru balíčků i nasazení má jen on. Když se odmlčí, nová verze nevyjde. A kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.connector_families]]
@@ -143,20 +143,52 @@ label = "Vyzkoušet simulaci"
 path = "simulace/"
 
 [[extra.promises]]
+id = "silence-is-not-death"
 text = "Zmeškaná odpověď je jen stav. Když nejde doložit, že cesty k tobě fungovaly, plán počká."
 title = "Ticho není smrt"
 
+[extra.promises.link]
+description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
+id = "unknown-is-not-silence"
+path = "pravidla/neznamy-stav/"
+status = "implemented"
+title = "Neznámý stav není mlčení"
+
 [[extra.promises]]
+id = "each-effect-has-its-rule"
 text = "Dopis, archiv i přístup mají vlastní podmínky a vlastní příjemce."
 title = "Každý účinek má své pravidlo"
 
+[extra.promises.link]
+description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
+id = "separate-effect-conditions"
+path = "funkce/samostatne-podminky-ucinku/"
+status = "proposed"
+title = "Samostatné podmínky každého účinku"
+
 [[extra.promises]]
+id = "your-stop-wins"
 text = "Před každým účinkem běží ochranná lhůta. Tvoje podepsané zastavení v ní platí vždy."
 title = "Tvoje stop vyhraje"
 
+[extra.promises.link]
+description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
+id = "hold-and-stand-down"
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+status = "implemented"
+title = "Ochranná lhůta a odvolání"
+
 [[extra.promises]]
+id = "try-everything-first"
 text = "Každé rozhodnutí si projdeš v simulaci a uvidíš proč, krok po kroku."
 title = "Všechno jde předem vyzkoušet"
+
+[extra.promises.link]
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+id = "simulator"
+path = "funkce/simulator/"
+status = "implemented"
+title = "Simulátor s virtuálním časem"
 
 [[extra.sections]]
 description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ ty a co hlídá systém."
@@ -197,6 +229,31 @@ title = "Mechanismy a principy"
 description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
 path = "otazky/"
 title = "Otázky"
+
+[[extra.sections]]
+description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném odborném článku."
+path = "o-projektu/"
+title = "O projektu"
+
+[[extra.sections]]
+description = "Kdo v plánu vystupuje: ty, přátelé, koordinátoři, příjemci, nezávislý svědek, provozovatel i ten, kdo by plán rád zneužil."
+path = "lide/"
+title = "Lidé a role"
+
+[[extra.sections]]
+description = "Co může kdo v plánu udělat: potvrdit, že je v pořádku, podepsat svědectví, odvolat, zaregistrovat klíč nebo plán upravit."
+path = "akce/"
+title = "Akce"
+
+[[extra.sections]]
+description = "Co ti plán v každém kroku řekne: že výzva přišla, že potvrzení platí, že je stav neznámý, nebo proč něco odmítl."
+path = "zpetna-vazba/"
+title = "Zpětná vazba"
+
+[[extra.sections]]
+description = "Co se v cyklu zapisuje do deníku: nová výzva, odpověď, hlášení o kanálu, svědectví, shoda, ochranná lhůta i odmítnutý důkaz."
+path = "udalosti/"
+title = "Události"
 
 [[extra.timeline]]
 at = "2027-01-04T09:00:00Z"

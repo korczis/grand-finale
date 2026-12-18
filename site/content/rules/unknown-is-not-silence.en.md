@@ -31,7 +31,7 @@ path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
@@ -43,7 +43,7 @@ n = 3
 offset = "+7d"
 
 [[extra.applied]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
@@ -55,7 +55,7 @@ n = 3
 offset = "+7d"
 
 [[extra.applied]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
@@ -67,7 +67,7 @@ n = 3
 offset = "+7d"
 
 [[extra.applied]]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
@@ -79,7 +79,7 @@ n = 3
 offset = "+7d"
 
 [[extra.applied]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
@@ -91,7 +91,7 @@ n = 3
 offset = "+7d"
 
 [[extra.applied]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
@@ -103,7 +103,7 @@ n = 3
 offset = "+7d"
 
 [[extra.applied]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -115,7 +115,7 @@ n = 3
 offset = "+7d"
 
 [[extra.applied]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -127,7 +127,7 @@ n = 14
 offset = "+21d"
 
 [[extra.applied]]
-description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
+description = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 id = "activity-not-proof"
 path = "en/use-cases/activity-is-not-proof/"
 sim = "en/simulate/activity-is-not-proof/"
@@ -139,7 +139,7 @@ n = 7
 offset = "+7d"
 
 [[extra.applied]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
@@ -156,7 +156,7 @@ n = 8
 offset = "+21d"
 
 [[extra.applied]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
@@ -168,14 +168,14 @@ n = 3
 offset = "+7d"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -196,6 +196,59 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "A channel health record says whether delivery worked for the whole window. Only then does silence count; otherwise the state is unknown and the plan pauses."
+id = "report-channel-health"
+path = "en/actions/report-channel-health/"
+title = "Report channel health: no proof of health, no silence"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan cannot verify that your channels worked for the whole window, your silence does not count. The state is unknown and the plan pauses safely."
+id = "unknown-state"
+path = "en/feedback/unknown-state/"
+title = "Unknown state: the plan does not know, so it stops"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "A record of whether a channel worked and delivered everything. Only with it can the plan treat silence as silence; without it the state is unknown."
+id = "channel-health-recorded"
+path = "en/activity/channel-health-recorded/"
+title = "Channel health recorded: could you be reached at all?"
+
+[[extra.guide.items]]
+description = "When the window ends, the plan decides only on what it received by then: a confirmation, silence on verified healthy channels, or unknown."
+id = "window-closed"
+path = "en/activity/window-closed/"
+title = "The window closes: confirmed, verified silence, or unknown"
+
 [[extra.questions]]
 path = "en/faq/#death"
 title = "Does Grand Finale decide that someone died?"
@@ -211,12 +264,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "The end of a window without confirmation."
+text = "The end of a [window](/grand-finale/en/glossary/#window) without [confirmation](/grand-finale/en/glossary/#confirmation)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "At least `min_healthy_channels` channels have continuous healthy-and-complete reports over the whole window and no outage report."
+text = "At least `min_healthy_channels` [channels](/grand-finale/en/glossary/#channel) have continuous healthy-and-complete reports over the whole window and no outage report."
 
 [[extra.table]]
 key = "authority"
@@ -231,12 +284,12 @@ text = "The end of the window."
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "`elapsed` (verified silence) or `unknown` (pause)."
+text = "`elapsed` ([verified silence](/grand-finale/en/glossary/#verified-silence)) or `unknown` ([pause](/grand-finale/en/glossary/#pause))."
 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "A provider outage alone never authorizes an effect."
+text = "A provider outage alone never authorizes an [effect](/grand-finale/en/glossary/#action)."
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
@@ -247,28 +300,28 @@ path = "fixtures/scenarios/channel-outage.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
+description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
 [[extra.use_cases]]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
 [[extra.use_cases]]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
 
 [[extra.use_cases]]
-description = "The whole path from a challenge to a successor's handover runbook: verified silence, two of three trusted contacts, the servers agreeing and a 72-hour hold."
+description = "Marek falls silent and the named successor receives the handover runbook, not the keys to the project."
 id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"

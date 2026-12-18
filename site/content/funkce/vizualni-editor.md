@@ -121,7 +121,7 @@ path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -134,6 +134,28 @@ path = ""
 [[extra.crumbs]]
 label = "Funkce"
 path = "funkce/"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+id = "set-up-plan"
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.guide.items]]
+description = "Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis. Dokud novou verzi nepodepíšeš, plán stojí a nic nespustí."
+id = "revise-plan"
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.guide.items]]
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+id = "simulate-plan"
+path = "akce/vyzkouset-plan/"
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
 
 [[extra.questions]]
 path = "otazky/#same"
@@ -154,10 +176,10 @@ status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
 [[extra.use_cases]]
-description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 +++
-Editor ti ukáže, co z plánu plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.
+Editor ti ukáže, co z [plánu](/grand-finale/slovnik/#plan) plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.

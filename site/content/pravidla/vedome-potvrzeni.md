@@ -32,7 +32,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
@@ -49,7 +49,7 @@ n = 4
 offset = "+1d"
 
 [[extra.applied]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
@@ -90,6 +90,71 @@ path = "funkce/pravidelne-vyzvy/"
 status = "simulated"
 title = "Pravidelné výzvy"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "lide/ty/"
+title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
+id = "confirm-check-in"
+path = "akce/potvrdit-vyzvu/"
+title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Na začátku cyklu ti plán pošle čerstvou výzvu s termínem. Odpovíš podpisem nebo kódem a je hotovo. Nic víc výzva neznamená a sama nic nespouští."
+id = "challenge-notice"
+path = "zpetna-vazba/vyzva-k-potvrzeni/"
+title = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Když plán ověří tvou odpověď a přiřadí ji k této výzvě, dá ti vědět, že platí a kdy přijde další výzva. Bez toho nepředpokládej, že se počítá."
+id = "confirmation-receipt"
+path = "zpetna-vazba/potvrzeni-prijeti/"
+title = "Potvrzení přijetí: tvoje odpověď platí"
+
+[[extra.guide.items]]
+description = "Na konci cyklu plán řekne, jak skončil: potvrzený, zmeškaný, nebo odvolaný, a kdy začne další. Zmeškaný neznamená, že se ti něco stalo."
+id = "cycle-closed"
+path = "zpetna-vazba/cyklus-uzavren/"
+title = "Cyklus uzavřen: jak skončil a co bude dál"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Na začátku cyklu plán vydá čerstvou výzvu vázanou na tento plán, cyklus a účel. V simulaci se nikam neposílá, jen se zapíše do stopy."
+id = "challenge-issued"
+path = "udalosti/vyzva-vydana/"
+title = "Výzva vydána: plán se ptá, jestli jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Podepsaná odpověď na čerstvou výzvu, která dorazí v okně, okno potvrdí. Rozhoduje, kdy ji plán přijal, ne čas, který uvádí odesílatel."
+id = "response-received"
+path = "udalosti/odpoved-prijata/"
+title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
+
+[[extra.guide.items]]
+description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to nepovažuje. Automatické otevření odkazu rovnou odmítne."
+id = "activity-ignored"
+path = "udalosti/aktivita-nepotvrzuje/"
+title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
 [[extra.questions]]
 path = "otazky/#activity"
 title = "Proč se nepočítá, že jsem dnes commitnul do repozitáře?"
@@ -105,12 +170,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Vstupní událost"
-text = "Odpověď doručená kanálem během okna."
+text = "Odpověď doručená [kanálem](/grand-finale/slovnik/#channel) během [okna](/grand-finale/slovnik/#window)."
 
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "Kanál byl ve výzvě; ověřovatel je autor plánu; cyklus, výzva (nonce), účel a platnost souhlasí; kód nebo podpis Ed25519 sedí."
+text = "Kanál byl ve [výzvě](/grand-finale/slovnik/#challenge); [ověřovatel](/grand-finale/slovnik/#verifier) je [autor plánu](/grand-finale/slovnik/#principal); [cyklus](/grand-finale/slovnik/#cycle), výzva (nonce), účel a platnost souhlasí; kód nebo podpis Ed25519 sedí."
 
 [[extra.table]]
 key = "authority"
@@ -120,12 +185,12 @@ text = "Jen autor plánu (jeho registrovaný klíč nebo kanál)."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Konec okna `[začátek, konec)`; později už jen jako odvolání."
+text = "Konec okna `[začátek, konec)`; později už jen jako [odvolání](/grand-finale/slovnik/#stand-down)."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Okno skončí výsledkem `confirmed`, cyklus se uzavře."
+text = "Okno skončí výsledkem `confirmed`, [cyklus se uzavře](/grand-finale/slovnik/#complete)."
 
 [[extra.table]]
 key = "exceptions"
@@ -141,21 +206,21 @@ path = "fixtures/scenarios/timely-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
 
 [[extra.use_cases]]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
 
 [[extra.use_cases]]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
 [[extra.use_cases]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"

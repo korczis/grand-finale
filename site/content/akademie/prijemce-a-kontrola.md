@@ -8,7 +8,6 @@ weight = 5
 [extra]
 alt = "en/academy/recipient-and-control/"
 alt_lang = "en"
-answer = "Ne. Platné odvolání v ochranné lhůtě předání zastavuje. Po skutečném předání nelze automaticky vzít zpět všechny následky."
 graphs = ["gen/graph/journalist.cs.json"]
 id = "recipient-and-control"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "Ověření proběhla, ale v ochranné lhůtě dorazí platné odvolán
 title_tag = "Urči příjemce, hranice a možnost odvolání · Grand Finale"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
@@ -75,7 +74,7 @@ state_label = "Čeká"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.cases.use_case]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
@@ -122,11 +121,26 @@ state_label = "Čeká"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.cases.use_case]
-description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.choices]]
+right = false
+text = "Ano, ověření už proběhla."
+why = "Ochranná lhůta je tu právě proto, aby šlo plán zastavit i po všech ověřeních."
+
+[[extra.choices]]
+right = false
+text = "Jen pokud s odvoláním souhlasí přátelé."
+why = "K odvolání stačí tvůj platný podpis pro tento cyklus. Přátelé ani servery ho neschvalují."
+
+[[extra.choices]]
+right = true
+text = "Ne, platné odvolání předání zastaví."
+why = "Odvolání v ochranné lhůtě uzavře cyklus a nic neodejde. Po skutečném předání už nejde automaticky vzít zpět všechny následky."
 
 [[extra.connectors]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
@@ -174,6 +188,78 @@ id = "escalation-grace"
 path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ty rozhoduješ, kdo se tě má pokusit zastihnout, jak dlouho čekat a co se smí stát. A tvé podepsané odvolání vyhraje nad čímkoli dalším."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "lide/ty/"
+title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
+
+[[extra.guide.items]]
+description = "Příjemce dostane jen to, co pro něj určuje pravidlo daného účinku: dopis, archiv nebo balík. O průběhu plánu nerozhoduje a nic nepodepisuje."
+id = "recipient"
+image = "gen/person-recipient.svg"
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Nezávislý koordinátor podepíše, že vidí stejný plán, cyklus, akci, kolo a stav důkazů. Až se jich shodne dost, začne ochranná lhůta."
+id = "acknowledge-round"
+path = "akce/potvrdit-kolo-shody/"
+title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už nic nevrátí."
+id = "stand-down"
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.guide.items]]
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+id = "set-up-plan"
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do kdy přesně platí tvé odvolání; do té doby se nic nepředá."
+id = "hold-started"
+path = "zpetna-vazba/ochranna-lhuta-bezi/"
+title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
+
+[[extra.guide.items]]
+description = "Když projdou všechny podmínky, plán zapíše, co by komu předal a proč. V tomto vydání se nic neodešle: účinek existuje jen v simulaci."
+id = "effect-simulated"
+path = "zpetna-vazba/simulovany-ucinek/"
+title = "Simulovaný účinek: co by se stalo, ale nestalo"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Po shodě koordinátorů běží předem daná lhůta. Až do jejího konce včetně tvé podepsané odvolání nebo platná pozdní odpověď všechno zastaví."
+id = "hold-running"
+path = "udalosti/ochranna-lhuta-bezi/"
+title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.guide.items]]
+description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už se jen zapíše."
+id = "stand-down-received"
+path = "udalosti/odvolani-prijato/"
+title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 
 [[extra.lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -223,6 +309,14 @@ id = "trusted-people"
 minutes = 5
 path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Předání důvěrného balíku a odvolání v ochranné lhůtě"
+label = "Tvoje odvolání: nic se nestane"
+offset = "+10d12h"
+path = "simulace/predani-duverneho-balicku/?step=16#s16"
+timeline = "gen/timeline-cancel-during-hold.svg"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

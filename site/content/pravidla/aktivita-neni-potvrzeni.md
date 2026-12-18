@@ -31,7 +31,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
@@ -58,11 +58,11 @@ n = 6
 offset = "+4d"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -78,6 +78,42 @@ id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
+id = "confirm-check-in"
+path = "akce/potvrdit-vyzvu/"
+title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán odpověď, svědectví nebo potvrzení odmítne, řekne proč: starý cyklus, cizí výzva, neplatný podpis, nebo jen aktivita. A co udělat místo toho."
+id = "refusal-explained"
+path = "zpetna-vazba/vysvetlene-odmitnuti/"
+title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapíše, ale za odpověď to nepovažuje. Automatické otevření odkazu rovnou odmítne."
+id = "activity-ignored"
+path = "udalosti/aktivita-nepotvrzuje/"
+title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.guide.items]]
+description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
+id = "evidence-rejected"
+path = "udalosti/dukaz-odmitnut/"
+title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
 [[extra.questions]]
 path = "otazky/#activity"
@@ -110,7 +146,7 @@ text = "Kdykoli."
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem politiky (opatrná politika pošle rozpor na lidskou kontrolu)."
+text = "Aktivita `ignored`, otevření odkazu `rejected`; počet je vstupem [politiky](/grand-finale/slovnik/#policy) (opatrná politika pošle rozpor na lidskou kontrolu)."
 
 [[extra.table]]
 key = "exceptions"
@@ -126,7 +162,7 @@ path = "fixtures/scenarios/automated-activity.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/automated-activity.scenario.json"
 
 [[extra.use_cases]]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"

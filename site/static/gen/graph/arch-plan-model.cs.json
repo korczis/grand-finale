@@ -1,0 +1,172 @@
+{
+  "edges": [
+    {
+      "from": "plan",
+      "from_label": "Deklarovaný plán (plan/v1)",
+      "id": "plan->validate",
+      "outcome": "kontroluje",
+      "to": "validate",
+      "to_label": "Validátor a invariant S1"
+    },
+    {
+      "from": "validate",
+      "from_label": "Validátor a invariant S1",
+      "id": "validate->report",
+      "outcome": "odvozuje",
+      "to": "report",
+      "to_label": "Odvozená zpráva"
+    },
+    {
+      "from": "plan",
+      "from_label": "Deklarovaný plán (plan/v1)",
+      "id": "plan->digest",
+      "outcome": "kanonizuje se",
+      "to": "digest",
+      "to_label": "Otisk GF-CJ1"
+    },
+    {
+      "from": "digest",
+      "from_label": "Otisk GF-CJ1",
+      "id": "digest->auth",
+      "outcome": "podepisuje se",
+      "to": "auth",
+      "to_label": "Podpis revize (Ed25519)"
+    },
+    {
+      "from": "layout",
+      "from_label": "Rozložení editoru (ui)",
+      "id": "layout->digest",
+      "outcome": "vynecháno z otisku",
+      "to": "digest",
+      "to_label": "Otisk GF-CJ1"
+    },
+    {
+      "from": "plan",
+      "from_label": "Deklarovaný plán (plan/v1)",
+      "id": "plan->gen",
+      "outcome": "generuje schémata",
+      "to": "gen",
+      "to_label": "cargo xtask gen"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "plan",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Deklarovaný plán (plan/v1)",
+      "outcomes": [
+        "kontroluje",
+        "kanonizuje se",
+        "generuje schémata"
+      ],
+      "source": "crates/gf-model/src/plan.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/plan.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Deklarovaný plán (plan/v1)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "validate",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Validátor a invariant S1",
+      "outcomes": [
+        "odvozuje"
+      ],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Validátor a invariant S1",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "report",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Odvozená zpráva",
+      "outcomes": [],
+      "source": "crates/gf-model/src/validate.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Odvozená zpráva",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "digest",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Otisk GF-CJ1",
+      "outcomes": [
+        "podepisuje se"
+      ],
+      "source": "crates/gf-model/src/canonical.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/canonical.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Otisk GF-CJ1",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "auth",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Podpis revize (Ed25519)",
+      "outcomes": [],
+      "source": "crates/gf-model/src/crypto.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/crypto.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Podpis revize (Ed25519)",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "layout",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Rozložení editoru (ui)",
+      "outcomes": [
+        "vynecháno z otisku"
+      ],
+      "source": "crates/gf-model/src/plan.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/plan.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Rozložení editoru (ui)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "gen",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "cargo xtask gen",
+      "outcomes": [],
+      "source": "xtask/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/xtask/src/main.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "cargo xtask gen",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-plan-model",
+  "schema": "grand-finale.graph/v1"
+}

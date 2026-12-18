@@ -12,7 +12,9 @@
 //   6. the vendored site-kit adds SEO, OG cards, sitemap, robots, llms.txt and 404, then gates links;
 //   7. scripts/link-graph.mjs refuses a page too few pages reach or that leads too few places;
 //   8. scripts/page-inventory.mjs records every entity's pages and findings in target/page-inventory.json
-//      and .md, and refuses a broken relation, an unreachable page or a journey that stops.
+//      and .md, and refuses a broken relation, an unreachable page or a journey that stops;
+//   9. scripts/language-parity.mjs refuses a section, link, control, status, safety notice or
+//      interface word that one language's page has and the other's lacks.
 //
 //   node scripts/site-build.mjs [--base-url <url>] [--serve]
 
@@ -50,6 +52,7 @@ if (zolaVersion !== pinned) {
 run('cargo', ['xtask', 'gen', '--check']);
 run('node', ['--test', 'scripts/front-matter.test.mjs']);
 run('node', ['scripts/front-matter.mjs']);
+run('node', ['scripts/typography.mjs', '--check']);
 run('cargo', ['build', '--locked', '-p', 'gf-wasm', '--profile', 'wasm', '--target', 'wasm32-unknown-unknown']);
 fs.mkdirSync(path.join(SITE, 'static/wasm'), { recursive: true });
 fs.copyFileSync(path.join(process.env.CARGO_TARGET_DIR || path.join(ROOT, 'target'), 'wasm32-unknown-unknown/wasm/gf_wasm.wasm'), path.join(SITE, 'static/wasm/gf_wasm.wasm'));
@@ -103,4 +106,5 @@ const site = baseUrl ? `${baseUrl.replace(/\/$/, '')}/` : JSON.parse(fs.readFile
 run('node', ['scripts/link-graph.mjs', OUT, '--site', site, '--policy', 'site/link-graph.json']);
 fs.mkdirSync(path.join(ROOT, 'target'), { recursive: true });
 run('node', ['scripts/page-inventory.mjs', OUT, '--site', site, '--json', 'target/page-inventory.json', '--md', 'target/page-inventory.md']);
+run('node', ['scripts/language-parity.mjs', OUT, '--site', site, '--policy', 'site/language-parity.json']);
 console.log(`site-build: ${OUT} ready (commit ${commit.slice(0, 7)})`);

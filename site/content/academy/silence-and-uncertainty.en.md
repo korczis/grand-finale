@@ -8,7 +8,6 @@ weight = 3
 [extra]
 alt = "akademie/ticho-a-nejistota/"
 alt_lang = "cs"
-answer = "No. Observation may be incomplete. The safe default is to mark the state unknown and wait."
 graphs = ["gen/graph/journalist.en.json"]
 id = "unknown-is-a-state"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "The SMS gateway was down and nobody replied. Is that grounds to start 
 title_tag = "Silence is not proof: what if contact fails? · Grand Finale"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -75,7 +74,7 @@ state_label = "Paused"
 title = "Contact outage: unknown, not escalation"
 
 [extra.cases.use_case]
-description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
+description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
 id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
@@ -131,11 +130,26 @@ state_label = "Handed over"
 title = "Recovery after a lost connection"
 
 [extra.cases.use_case]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[[extra.choices]]
+right = true
+text = "No, the plan stops and waits."
+why = "Observation may be incomplete. When too few channels are verified, the engine marks the state unknown and pauses."
+
+[[extra.choices]]
+right = false
+text = "Yes, the time to answer has run out."
+why = "A deadline that passed says nothing by itself. An answer may have been sent and not arrived because of the outage."
+
+[[extra.choices]]
+right = false
+text = "Yes, a gateway outage is a warning sign."
+why = "An outage says something about the gateway, not about the person. An unknown observation is not the same as verified silence."
 
 [[extra.connectors]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
@@ -176,6 +190,127 @@ id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
+
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide.items]]
+description = "The operator runs the computer hosting the plan and reads its log, but cannot set off an effect: they hold neither your key nor your friends' or coordinators' keys."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "en/people/operator/"
+title = "Operator: hosts the plan but does not decide"
+
+[[extra.guide.items]]
+description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide.items]]
+description = "A friend the plan asked signs that they did not reach the plan's author this cycle. That alone sets nothing off: k distinct friends must agree first."
+id = "attest-no-contact"
+path = "en/actions/attest-no-contact/"
+title = "Attest no contact: a friend signs that they could not reach"
+
+[[extra.guide.items]]
+description = "The simulator replays your plan against invented events and shows what it would do and why. Nothing is sent, and the same input always gives the same result."
+id = "simulate-plan"
+path = "en/actions/simulate-a-plan/"
+title = "Simulate a plan: a whole cycle as a dry run, step by step"
+
+[[extra.guide.items]]
+description = "A channel health record says whether delivery worked for the whole window. Only then does silence count; otherwise the state is unknown and the plan pauses."
+id = "report-channel-health"
+path = "en/actions/report-channel-health/"
+title = "Report channel health: no proof of health, no silence"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan sends you a fresh challenge with a deadline. You answer with your signature or the code and that is it. It means nothing more."
+id = "challenge-notice"
+path = "en/feedback/challenge-notice/"
+title = "Challenge notice: the plan asks whether you are well"
+
+[[extra.guide.items]]
+description = "At the end of a cycle the plan says how it ended (confirmed, missed or stood down) and when the next one starts. Missed never means something happened to you."
+id = "cycle-closed"
+path = "en/feedback/cycle-closed/"
+title = "Cycle closed: how it ended and what comes next"
+
+[[extra.guide.items]]
+description = "When the plan cannot verify that your channels worked for the whole window, your silence does not count. The state is unknown and the plan pauses safely."
+id = "unknown-state"
+path = "en/feedback/unknown-state/"
+title = "Unknown state: the plan does not know, so it stops"
+
+[[extra.guide.items]]
+description = "When the required number of distinct friends sign that they could not reach you, the plan says so and only then asks coordinators. It is no conclusion about your life."
+id = "quorum-reached"
+path = "en/feedback/quorum-reached/"
+title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.guide.items]]
+description = "When the plan refuses an answer, attestation or acknowledgment, it says why: an old cycle, another challenge, a bad signature, or mere activity."
+id = "refusal-explained"
+path = "en/feedback/refusal-explained/"
+title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Being online, reading mail or pushing a commit is recorded, but the plan never takes it as an answer. An automated link fetch is rejected outright."
+id = "activity-ignored"
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
+[[extra.guide.items]]
+description = "A record of whether a channel worked and delivered everything. Only with it can the plan treat silence as silence; without it the state is unknown."
+id = "channel-health-recorded"
+path = "en/activity/channel-health-recorded/"
+title = "Channel health recorded: could you be reached at all?"
+
+[[extra.guide.items]]
+description = "When the window ends, the plan decides only on what it received by then: a confirmation, silence on verified healthy channels, or unknown."
+id = "window-closed"
+path = "en/activity/window-closed/"
+title = "The window closes: confirmed, verified silence, or unknown"
+
+[[extra.guide.items]]
+description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."
+id = "quorum-evaluated"
+path = "en/activity/quorum-evaluated/"
+title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
 [[extra.lessons]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -225,6 +360,14 @@ id = "confirmation-is-evidence"
 minutes = 4
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
+label = "Unknown: the observation is incomplete"
+offset = "+7d"
+path = "en/simulate/contact-outage/?step=3#s3"
+timeline = "gen/timeline-channel-outage.svg"
+title = "Contact outage: unknown, not escalation"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

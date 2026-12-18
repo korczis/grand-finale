@@ -19,4 +19,18 @@ validation:
 evidence_required:
   - "the merged pull request and its green CI"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T06:33:55Z
+started_at: 2026-12-18T06:33:51Z
+started_event: sha256:cc52d89665dfa100bd97ebcb4b871ad9f0a834166b131e63ae3b0efc28e0467e
+verified_at: 2026-12-18T06:33:53Z
+verified_event: sha256:b57a655f4dc5c85d8891b988860b6de5a5bbec80441e9af3cb70b45ec41ab6e8
+completed_at: 2026-12-18T06:33:55Z
+completed_event: sha256:174640388622af300fd8460efe4379ad7cf35b62bd17c2e532c15ecc9faf71d2
+evidence:
+  - covers: "the merged pull request and its green CI"
+    type: ci
+    command: "cargo test --workspace --locked (workflow ci on the merge commit)"
+    result: "PR #82 merged as 24fcad87d7d42fb3e215b106dbaf05ef24a03f05; ci run 50225664046 green on it; tests every_fixture_session_is_signed_and_valid, every_scenario_replays_to_its_recorded_trace, the_motorcycle_ride_has_the_seven_outcomes pass; production serves 24fcad87d7d42fb3e215b106dbaf05ef24a03f05"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50225664046"
+    commit: 24fcad87d7d42fb3e215b106dbaf05ef24a03f05
+    recorded_at: 2026-12-18T06:33:50Z

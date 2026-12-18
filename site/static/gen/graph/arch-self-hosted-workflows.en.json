@@ -1,0 +1,173 @@
+{
+  "edges": [
+    {
+      "from": "fixture",
+      "from_label": "Synthetic plan",
+      "id": "fixture->validate",
+      "outcome": "read by",
+      "to": "validate",
+      "to_label": "grand-finale validate"
+    },
+    {
+      "from": "validate",
+      "from_label": "grand-finale validate",
+      "id": "validate->sign",
+      "outcome": "valid plan",
+      "to": "sign",
+      "to_label": "grand-finale sign"
+    },
+    {
+      "from": "sign",
+      "from_label": "grand-finale sign",
+      "id": "sign->simulate",
+      "outcome": "signed revision",
+      "to": "simulate",
+      "to_label": "grand-finale simulate"
+    },
+    {
+      "from": "simulate",
+      "from_label": "grand-finale simulate",
+      "id": "simulate->trace",
+      "outcome": "emits",
+      "to": "trace",
+      "to_label": "Trace"
+    },
+    {
+      "from": "simulate",
+      "from_label": "grand-finale simulate",
+      "id": "simulate->adapters",
+      "outcome": "simulated effects only",
+      "to": "adapters",
+      "to_label": "Adapter registry: real ones are inert"
+    },
+    {
+      "from": "scheduler",
+      "from_label": "Unattended scheduler",
+      "id": "scheduler->simulate",
+      "outcome": "proposed: runs cycles",
+      "to": "simulate",
+      "to_label": "grand-finale simulate"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "fixture",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Synthetic plan",
+      "outcomes": [
+        "read by"
+      ],
+      "source": "fixtures/plans/journalist.plan.json",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist.plan.json",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Synthetic plan",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "validate",
+      "kind": "surface",
+      "kind_name": "Surface for people",
+      "kind_text": "Where a person works with the mechanism.",
+      "label": "grand-finale validate",
+      "outcomes": [
+        "valid plan"
+      ],
+      "source": "crates/gf-cli/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "grand-finale validate",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "sign",
+      "kind": "surface",
+      "kind_name": "Surface for people",
+      "kind_text": "Where a person works with the mechanism.",
+      "label": "grand-finale sign",
+      "outcomes": [
+        "signed revision"
+      ],
+      "source": "crates/gf-cli/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "grand-finale sign",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "simulate",
+      "kind": "surface",
+      "kind_name": "Surface for people",
+      "kind_text": "Where a person works with the mechanism.",
+      "label": "grand-finale simulate",
+      "outcomes": [
+        "emits",
+        "simulated effects only"
+      ],
+      "source": "crates/gf-cli/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "grand-finale simulate",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "trace",
+      "kind": "contract",
+      "kind_name": "Data contract",
+      "kind_text": "Data of a fixed shape that the parts pass to each other.",
+      "label": "Trace",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Trace",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "adapters",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Adapter registry: real ones are inert",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/adapters.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Adapter registry: real ones are inert",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "scheduler",
+      "kind": "component",
+      "kind_name": "Component",
+      "kind_text": "Code that computes or checks something.",
+      "label": "Unattended scheduler",
+      "outcomes": [
+        "proposed: runs cycles"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "proposed",
+      "sub": "Unattended scheduler",
+      "terminal": false,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-self-hosted-workflows",
+  "schema": "grand-finale.graph/v1"
+}

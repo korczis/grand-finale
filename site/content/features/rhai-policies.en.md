@@ -33,7 +33,7 @@ status_label = "implemented in the simulated core"
 title_tag = "Your own plan rules · Grand Finale"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -47,6 +47,36 @@ path = "en/"
 label = "Features"
 path = "en/features/"
 
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You can change your plan at any time, but every change of content invalidates your signature. Until you sign the new version, the plan stands still."
+id = "revise-plan"
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan cannot go on safely, it stops and says why: an unknown state, coordinators that disagree, an unsigned change. Only your signed version restarts it."
+id = "plan-paused"
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "After the friends' window the plan counts how many distinct friends with distinct keys signed not reached. A missing quorum never authorizes anything."
+id = "quorum-evaluated"
+path = "en/activity/quorum-evaluated/"
+title = "The friends' quorum is evaluated: met, unmet, or in conflict"
+
 [[extra.questions]]
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
@@ -59,10 +89,10 @@ status = "implemented"
 title = "The policy proposes, the host enforces"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 +++
-Your rule only proposes what comes next; the plan decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as unknown and waits. The rule is part of the signed plan, so nobody can swap it quietly.
+Your rule only proposes what comes next; the [plan](/grand-finale/en/glossary/#plan) decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as [unknown](/grand-finale/en/glossary/#unknown) and waits. The rule is part of the signed plan, so nobody can swap it quietly.

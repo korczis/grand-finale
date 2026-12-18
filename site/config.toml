@@ -41,21 +41,312 @@ repo_url = "https://github.com/korczis/grand-finale"
 branch = "main"
 site_name = "Grand Finale"
 
+[extra.sidebar.cs]
+academy = [{ path = "akademie/plan-predem/", title = "Nejdřív rozhodni, potom nastav plán" }, { path = "akademie/vedome-potvrzeni/", title = "Odpověď je víc než aktivita na internetu" }, { path = "akademie/ticho-a-nejistota/", title = "Ticho není důkaz: co když vypadne spojení?" }, { path = "akademie/duveryhodni-lide/", title = "Co mohou potvrdit lidé, kterým věříš" }, { path = "akademie/prijemce-a-kontrola/", title = "Urči příjemce, hranice a možnost odvolání" }, { path = "akademie/zkouska-a-revize/", title = "Procvič plán dřív, než mu začneš věřit" }]
+architecture = [{ path = "architektura/model-planu/", title = "Co deklaruješ, co se odvodí a co vynucuje běh" }, { path = "architektura/rust-rhai-wasm/", title = "Rust, Rhai a WASM: kde co běží a proč" }, { path = "architektura/distribuovana-koordinace/", title = "Distribuovaná koordinace: co je simulované a co je návrh" }, { path = "architektura/model-hrozeb/", title = "Model hrozeb a soukromí" }, { path = "architektura/majordomus-prismatic-algoglyph/", title = "Majordomus, Prismatic a AlgoGlyph: co je skutečně zapojené" }, { path = "architektura/samohostovane-kontroly/", title = "Pravidelné kontroly a eskalace na vlastním počítači" }]
+audiences = [{ path = "pro-koho/digitalni-pozustalost/", title = "Digitální pozůstalost, kterou máš pod kontrolou" }, { path = "pro-koho/rodina-a-pratele/", title = "Co uvidí přítel, když ho požádáš o potvrzení" }, { path = "pro-koho/novinari/", title = "Novinář v terénu: výpadek brány není mlčení" }, { path = "pro-koho/whistlebloweri/", title = "Důvěrný balík s vlastními podmínkami předání" }, { path = "pro-koho/konfliktni-oblasti/", title = "Když vypadne infrastruktura a pak se obnoví" }, { path = "pro-koho/integratori/", title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí" }, { path = "pro-koho/spravci-a-zakladatele/", title = "Projekt, který nezůstane bez správce" }]
+connectors = [{ children = [{ path = "konektory/detekce/potvrzeni-e-mailem/", title = "Pravidelné potvrzení e-mailem: odpověď na výzvu" }, { path = "konektory/detekce/potvrzeni-sms/", title = "Potvrzení přes SMS: odpověz kódem z výzvy" }, { path = "konektory/detekce/oznameni-v-telefonu/", title = "Potvrzení přes oznámení v mobilu jedním dotykem" }, { path = "konektory/detekce/telegram-bot/", title = "Potvrzení přes Telegram bota" }, { path = "konektory/detekce/potvrzeni-pres-matrix/", title = "Potvrzení přes Matrix v šifrované místnosti" }, { path = "konektory/detekce/potvrzeni-pres-slack-a-discord/", title = "Potvrzení přes Slack nebo Discord" }, { path = "konektory/detekce/podepsany-git-commit/", title = "Potvrzení podepsaným Git commitem" }, { path = "konektory/detekce/pristupovy-klic/", title = "Potvrzení přístupovým klíčem bez hesla" }, { path = "konektory/detekce/vyzva-podepsana-pgp/", title = "Potvrzení výzvy podpisem PGP klíčem" }, { path = "konektory/detekce/podepsana-zprava-na-blockchainu/", title = "Potvrzení zprávou podepsanou klíčem peněženky" }, { path = "konektory/detekce/podepsany-webhook/", title = "Potvrzení podepsaným webhookem z vlastního nástroje" }, { path = "konektory/detekce/obecny-webhook-udalosti/", title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty" }, { path = "konektory/detekce/pravidelny-heartbeat/", title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ" }, { path = "konektory/detekce/pozorovatel-okna/", title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo" }, { path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/", title = "Když spadne pošta nebo SMS brána: ticho se nepočítá" }, { path = "konektory/detekce/shoda-nezavislych-uzlu/", title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje" }, { path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/", title = "Když se neozveš: potvrzení od přátel, kterým věříš" }, { path = "konektory/detekce/nouzovy-kontakt/", title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje" }, { path = "konektory/detekce/nezavisly-svedek/", title = "Nezávislý svědek, který na výsledku nic nezíská" }, { path = "konektory/detekce/overeni-pravniho-dokumentu/", title = "Právní dokument jako podmínka plánu, nikdy jako povolení" }, { path = "konektory/detekce/doklad-o-umrti/", title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky" }], path = "konektory/detekce/", title = "Konektory detekce" }, { children = [{ path = "konektory/predani/zverejneni-repozitare/", title = "Zveřejnění soukromého repozitáře, když se neozveš" }, { path = "konektory/predani/predani-repozitare-nastupci/", title = "Převod repozitáře na nástupce podle pravidel forge" }, { path = "konektory/predani/pristup-spolupracovnika/", title = "Přístup k repozitářům pro důvěryhodného spolupracovníka" }, { path = "konektory/predani/vydani-na-githubu/", title = "Poslední vydání projektu na GitHubu, připravené předem" }, { path = "konektory/predani/archiv-zdrojoveho-kodu/", title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce" }, { path = "konektory/predani/zverejneni-github-pages/", title = "Stránka projektu na GitHub Pages, zveřejněná plánem" }, { path = "konektory/predani/predani-domeny-a-dns/", title = "Předání domény a správy DNS nástupci podle registrátora" }, { path = "konektory/predani/provozni-prirucka-infrastruktury/", title = "Provozní příručka k serverům pro toho, kdo je převezme" }, { path = "konektory/predani/provozni-predani/", title = "Provozní předání: kdo převezme servery a služby" }, { path = "konektory/predani/upozorneni-tymu/", title = "Upozornění týmu, když se člen přestane ozývat" }, { path = "konektory/predani/spusteni-schvaleneho-postupu/", title = "Spuštění předem schváleného automatického postupu" }, { path = "konektory/predani/spusteni-postupu-obnovy/", title = "Spuštění postupu obnovy, když správce chybí" }, { path = "konektory/predani/balicek-pro-vice-prijemcu/", title = "Šifrovaný balíček s jinou částí pro každého příjemce" }, { path = "konektory/predani/predani-soukromych-dokumentu/", title = "Předání závěti, smluv a pokynů jmenovaným lidem" }, { path = "konektory/predani/sifrovany-archiv/", title = "Šifrovaný archiv důkazů pro novináře nebo právníka" }, { path = "konektory/predani/predani-fotek-a-videi/", title = "Rodinné fotky a videa pro blízké, až nebudeš moct" }, { path = "konektory/predani/osobni-nahravka/", title = "Zvukový nebo video vzkaz pro blízké na později" }, { path = "konektory/predani/delegace-cloudoveho-disku/", title = "Přístup blízkých ke složce na cloudovém disku" }, { path = "konektory/predani/pristup-k-objektovemu-ulozisti/", title = "Časově omezené odkazy k souborům v úložišti typu S3" }, { path = "konektory/predani/e-mailova-zprava/", title = "Automatický e-mail blízkým, když se přestaneš ozývat" }, { path = "konektory/predani/sms-oznameni-o-vyzvednuti/", title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout" }, { path = "konektory/predani/oznameni-v-messengeru/", title = "Zpráva přes Matrix nebo Telegram, když se neozveš" }, { path = "konektory/predani/oznameni-tymu/", title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš" }, { path = "konektory/predani/nouzova-eskalace/", title = "Upozornění nouzovému kontaktu, že se neozýváš" }, { path = "konektory/predani/osobni-dopisy/", title = "Dopisy na rozloučenou, které dostane jen ten, komu patří" }, { path = "konektory/predani/zverejneni-webove-stranky/", title = "Webová stránka, která vyjde, až to plán dovolí" }, { path = "konektory/predani/clanek-na-blogu/", title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem" }, { path = "konektory/predani/prispevek-na-socialni-siti/", title = "Připravený příspěvek na sociální síti, zveřejněný plánem" }, { path = "konektory/predani/zverejneni-dokumentu/", title = "Zveřejnění připraveného prohlášení nebo dokumentu" }, { path = "konektory/predani/verejny-archiv-dukazu/", title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek" }, { path = "konektory/predani/obsahove-adresovane-uloziste/", title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš" }, { path = "konektory/predani/webhook-externiho-workflow/", title = "Podepsaná událost, která spustí cizí systém nebo workflow" }, { path = "konektory/predani/predani-prihlasovacich-udaju/", title = "Předání hesla a přihlášení důvěryhodné osobě" }, { path = "konektory/predani/predani-api-tokenu/", title = "Přístup k API pro nástupce: nový token místo tvého" }, { path = "konektory/predani/predani-ssh-pristupu/", title = "SSH přístup k serverům pro nástupce bez sdílení klíče" }, { path = "konektory/predani/predani-kryptografickych-klicu/", title = "Předání PGP a kryptografických klíčů nástupci" }, { path = "konektory/predani/kody-pro-obnovu/", title = "Kódy pro obnovu a záložní klíče pro blízké" }, { path = "konektory/predani/nouzovy-pristup-spravce-hesel/", title = "Nouzový přístup ke správci hesel bez předání hesla" }, { path = "konektory/predani/balicek-pro-obnovu/", title = "Šifrovaný balíček pro obnovu přístupů" }], path = "konektory/predani/", title = "Konektory předání" }]
+features = [{ path = "funkce/pravidelne-vyzvy/", title = "Pravidelné výzvy" }, { path = "funkce/duveryhodne-kontakty/", title = "Důvěryhodné kontakty" }, { path = "funkce/eskalace-a-ochranna-lhuta/", title = "Eskalace a ochranná lhůta" }, { path = "funkce/overeni-dukazu/", title = "Ověření důkazů" }, { path = "funkce/samostatne-podminky-ucinku/", title = "Samostatné podmínky každého účinku" }, { path = "funkce/sifrovany-balik/", title = "Předání šifrovaného balíku" }, { path = "funkce/simulator/", title = "Simulátor s virtuálním časem" }, { path = "funkce/rhai-politiky/", title = "Vlastní pravidla plánu" }, { path = "funkce/vizualni-editor/", title = "Editor plánu" }, { path = "funkce/samohostovani/", title = "Nezávislé servery, které si provozuješ sám" }]
+rules = [{ path = "pravidla/vedome-potvrzeni/", title = "Vědomé potvrzení uzavře cyklus" }, { path = "pravidla/aktivita-neni-potvrzeni/", title = "Aktivita ani otevření odkazu nejsou potvrzení" }, { path = "pravidla/vazba-dukazu/", title = "Důkaz je vázaný na plán, cyklus, účel a výzvu" }, { path = "pravidla/neznamy-stav/", title = "Neznámý stav není mlčení" }, { path = "pravidla/atestace-pritele/", title = "Přítel potvrzuje pod vlastní identitou" }, { path = "pravidla/shoda-pratel/", title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá" }, { path = "pravidla/shoda-uzlu/", title = "Shoda serverů na stejném stavu" }, { path = "pravidla/ochranna-lhuta-a-odvolani/", title = "Ochranná lhůta a odvolání" }, { path = "pravidla/bezpecna-cesta-k-ucinku/", title = "Bezpečná cesta k účinku" }, { path = "pravidla/politika-navrhuje/", title = "Politika navrhuje, hostitel rozhoduje" }, { path = "pravidla/autorizovana-revize/", title = "Běží jen autorizovaná revize plánu" }]
+simulate = [{ path = "simulace/predani-digitalniho-archivu/", title = "Simulace: Předání digitálního archivu určenému příjemci" }, { path = "simulace/potvrzeni-pritelem/", title = "Simulace: Potvrzení přítelem uzavře cyklus" }, { path = "simulace/vypadek-kontaktu/", title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace" }, { path = "simulace/predani-duverneho-balicku/", title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě" }, { path = "simulace/obnova-po-ztrate-spojeni/", title = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo" }, { path = "simulace/nedosazena-shoda-uzlu/", title = "Simulace: Nedosažená shoda serverů vede na pauzu" }, { path = "simulace/pozdni-odpoved/", title = "Simulace: Pozdní odpověď cyklus zastaví" }, { path = "simulace/podvrzene-odpovedi/", title = "Simulace: Podvržená a znovu použitá odpověď" }, { path = "simulace/aktivita-neni-potvrzeni/", title = "Simulace: Aktivita není potvrzení" }, { path = "simulace/opatrna-politika/", title = "Simulace: Stejné mlčení, opatrnější pravidlo" }, { path = "simulace/bezne-potvrzeni/", title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje" }, { path = "simulace/predani-projektu-nastupci/", title = "Simulace: Předání projektu jmenovanému nástupci" }]
+use_cases = [{ path = "scenare/predani-digitalniho-archivu/", title = "Předání digitálního archivu určenému příjemci" }, { path = "scenare/potvrzeni-pritelem/", title = "Potvrzení přítelem uzavře cyklus" }, { path = "scenare/vypadek-kontaktu/", title = "Výpadek kontaktu: neznámý stav místo eskalace" }, { path = "scenare/predani-duverneho-balicku/", title = "Předání důvěrného balíku a odvolání v ochranné lhůtě" }, { path = "scenare/obnova-po-ztrate-spojeni/", title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo" }, { path = "scenare/nedosazena-shoda-uzlu/", title = "Nedosažená shoda serverů vede na pauzu" }, { path = "scenare/pozdni-odpoved/", title = "Pozdní odpověď cyklus zastaví" }, { path = "scenare/podvrzene-odpovedi/", title = "Podvržená a znovu použitá odpověď" }, { path = "scenare/aktivita-neni-potvrzeni/", title = "Aktivita není potvrzení" }, { path = "scenare/opatrna-politika/", title = "Stejné mlčení, opatrnější pravidlo" }, { path = "scenare/bezne-potvrzeni/", title = "Běžné potvrzení: odpovíš a nic se neděje" }, { path = "scenare/predani-projektu-nastupci/", title = "Předání projektu jmenovanému nástupci" }]
+
+[extra.sidebar.en]
+academy = [{ path = "en/academy/plan-ahead/", title = "Make your decisions before you make a plan" }, { path = "en/academy/deliberate-check-ins/", title = "A check-in is more than online activity" }, { path = "en/academy/silence-and-uncertainty/", title = "Silence is not proof: what if contact fails?" }, { path = "en/academy/trusted-people/", title = "What the people you trust can confirm" }, { path = "en/academy/recipient-and-control/", title = "Choose the recipient, boundaries and right to cancel" }, { path = "en/academy/rehearse-and-review/", title = "Rehearse your plan before you trust it" }]
+architecture = [{ path = "en/architecture/plan-model/", title = "What you declare, what is inferred and what the runtime enforces" }, { path = "en/architecture/rust-rhai-wasm/", title = "Rust, Rhai and WASM: what runs where, and why" }, { path = "en/architecture/distributed-coordination/", title = "Distributed coordination: what is simulated and what is a design" }, { path = "en/architecture/threat-model/", title = "Threat model and privacy" }, { path = "en/architecture/majordomus-prismatic-algoglyph/", title = "Majordomus, Prismatic and AlgoGlyph: what is actually integrated" }, { path = "en/architecture/self-hosted-check-ins/", title = "Self-hosted check-in and escalation workflows" }]
+audiences = [{ path = "en/for/digital-legacy/", title = "A digital legacy you stay in control of" }, { path = "en/for/family-and-friends/", title = "What a friend sees when asked to confirm" }, { path = "en/for/journalists/", title = "A journalist in the field: a gateway outage is not silence" }, { path = "en/for/whistleblowers/", title = "A confidential bundle with its own handover conditions" }, { path = "en/for/conflict-zones/", title = "When infrastructure fails and then comes back" }, { path = "en/for/self-hosters/", title = "For integrators and self-hosters: one plan, one decision" }, { path = "en/for/maintainers-and-founders/", title = "A project that is not left without a maintainer" }]
+connectors = [{ children = [{ path = "en/connectors/detection/email-check-in/", title = "Email check-in: answer the challenge, not just open it" }, { path = "en/connectors/detection/sms-check-in/", title = "SMS check-in: reply with the code from the challenge" }, { path = "en/connectors/detection/mobile-push-check-in/", title = "Check in from a phone notification with one tap" }, { path = "en/connectors/detection/telegram-bot-check-in/", title = "Check in through a Telegram bot" }, { path = "en/connectors/detection/matrix-check-in/", title = "Check in over Matrix in an encrypted room" }, { path = "en/connectors/detection/slack-discord-check-in/", title = "Check in from Slack or Discord" }, { path = "en/connectors/detection/signed-git-commit/", title = "Checking in with a signed Git commit" }, { path = "en/connectors/detection/passkey-check-in/", title = "Checking in with a passkey, no password" }, { path = "en/connectors/detection/pgp-signed-challenge/", title = "Signing the challenge with your PGP key" }, { path = "en/connectors/detection/blockchain-signed-message/", title = "Checking in with a message signed by your wallet key" }, { path = "en/connectors/detection/signed-webhook/", title = "Checking in with a signed webhook from your own tool" }, { path = "en/connectors/detection/generic-event-webhook/", title = "An event webhook: what happens around you, not proof it is you" }, { path = "en/connectors/detection/scheduled-heartbeat/", title = "A scheduled heartbeat, and why automation cannot confirm you" }, { path = "en/connectors/detection/check-in-window-observer/", title = "A window observer: when silence is a miss, and when it is unknown" }, { path = "en/connectors/detection/provider-health-observer/", title = "When mail or the SMS gateway is down, silence does not count" }, { path = "en/connectors/detection/distributed-node-agreement/", title = "Independent node agreement: one failed server decides nothing" }, { path = "en/connectors/detection/trusted-friend-attestation/", title = "Friends you trust confirm whether they reached you" }, { path = "en/connectors/detection/emergency-contact/", title = "An emergency contact in your family reports what they know" }, { path = "en/connectors/detection/independent-witness/", title = "An independent witness with nothing to gain" }, { path = "en/connectors/detection/legal-document-verification/", title = "A legal document as a plan condition, never authorization" }, { path = "en/connectors/detection/death-record-evidence/", title = "Death record evidence: a careful condition for final effects" }], path = "en/connectors/detection/", title = "Detection connectors" }, { children = [{ path = "en/connectors/release/repository-visibility-change/", title = "Making a private repository public if you go silent" }, { path = "en/connectors/release/repository-transfer-to-successor/", title = "Transferring a repository to a successor under forge rules" }, { path = "en/connectors/release/collaborator-access-grant/", title = "Repository access for a trusted collaborator" }, { path = "en/connectors/release/github-release-publication/", title = "A final GitHub release of your project, prepared in advance" }, { path = "en/connectors/release/source-code-archive/", title = "An encrypted source code archive for named successors" }, { path = "en/connectors/release/github-pages-publication/", title = "A project page on GitHub Pages, published by your plan" }, { path = "en/connectors/release/domain-and-dns-handover/", title = "Handing a domain and its DNS to a successor, registrar's way" }, { path = "en/connectors/release/infrastructure-runbook-handover/", title = "A server runbook for whoever takes your infrastructure over" }, { path = "en/connectors/release/operational-handover/", title = "Operational handover: who takes over your servers and services" }, { path = "en/connectors/release/team-escalation/", title = "Alerting your team when a member stops checking in" }, { path = "en/connectors/release/authorized-workflow-execution/", title = "Running one pre-authorized automated workflow" }, { path = "en/connectors/release/recovery-procedure-activation/", title = "Starting a recovery procedure when the administrator is gone" }, { path = "en/connectors/release/multi-recipient-package/", title = "An encrypted package with a separate part for each recipient" }, { path = "en/connectors/release/private-document-handover/", title = "Handing your will, contracts and instructions to named people" }, { path = "en/connectors/release/encrypted-archive/", title = "An encrypted evidence archive for an editor or a lawyer" }, { path = "en/connectors/release/photo-and-video-delivery/", title = "Family photos and videos for your people, when you no longer can" }, { path = "en/connectors/release/personal-recording/", title = "A voice or video message for your people, for later" }, { path = "en/connectors/release/cloud-drive-delegation/", title = "Giving your people access to a cloud drive folder" }, { path = "en/connectors/release/object-storage-delivery/", title = "Time-limited links to files in S3-compatible storage" }, { path = "en/connectors/release/email-message/", title = "An automatic email to your people if you stop checking in" }, { path = "en/connectors/release/sms-retrieval-notice/", title = "An SMS that says where to collect a message securely" }, { path = "en/connectors/release/secure-messenger-notice/", title = "A Matrix or Telegram message if you go silent" }, { path = "en/connectors/release/team-notification/", title = "A Slack or Discord notice to your team when you drop out" }, { path = "en/connectors/release/emergency-escalation/", title = "Alerting your emergency contact when you stop answering" }, { path = "en/connectors/release/personal-letters/", title = "Farewell letters that reach only the person they are for" }, { path = "en/connectors/release/static-website-publication/", title = "A web page that goes live only when your plan allows it" }, { path = "en/connectors/release/blog-post-publication/", title = "A prepared blog or CMS post, published by your plan" }, { path = "en/connectors/release/social-media-post/", title = "A prepared social media post, published by your plan" }, { path = "en/connectors/release/public-document-release/", title = "Releasing a prepared statement or document to the public" }, { path = "en/connectors/release/public-evidence-archive/", title = "A public evidence archive with fingerprints, under strict rules" }, { path = "en/connectors/release/content-addressed-storage/", title = "Publishing to IPFS-like storage, where nothing can be deleted" }, { path = "en/connectors/release/external-workflow-webhook/", title = "A signed event that triggers someone else's system or workflow" }, { path = "en/connectors/release/credential-handover/", title = "Handing over a password to someone you trust" }, { path = "en/connectors/release/api-token-handover/", title = "API access for your successor: a new token, not yours" }, { path = "en/connectors/release/ssh-key-handover/", title = "SSH access to your servers without sharing your key" }, { path = "en/connectors/release/cryptographic-key-handover/", title = "Handing over PGP and cryptographic keys to a successor" }, { path = "en/connectors/release/recovery-codes/", title = "Recovery codes and backup keys for the people close to you" }, { path = "en/connectors/release/password-manager-emergency-access/", title = "Password manager emergency access, with no password handed over" }, { path = "en/connectors/release/recovery-package/", title = "An encrypted recovery package for your accounts" }], path = "en/connectors/release/", title = "Release connectors" }]
+features = [{ path = "en/features/regular-check-ins/", title = "Regular check-ins" }, { path = "en/features/trusted-contacts/", title = "Trusted contacts" }, { path = "en/features/escalation-and-grace/", title = "Escalation and grace periods" }, { path = "en/features/evidence-verification/", title = "Evidence verification" }, { path = "en/features/separate-effect-conditions/", title = "Separate conditions per effect" }, { path = "en/features/encrypted-bundle/", title = "Encrypted bundle handover" }, { path = "en/features/simulator/", title = "Simulator with virtual time" }, { path = "en/features/rhai-policies/", title = "Your own plan rules" }, { path = "en/features/visual-editor/", title = "Plan editor" }, { path = "en/features/self-hosting/", title = "Self-hosted independent nodes" }]
+rules = [{ path = "en/rules/deliberate-confirmation/", title = "A deliberate confirmation closes the cycle" }, { path = "en/rules/activity-is-not-confirmation/", title = "Neither activity nor a link fetch is a confirmation" }, { path = "en/rules/evidence-binding/", title = "Evidence is bound to plan, cycle, purpose and challenge" }, { path = "en/rules/unknown-is-not-silence/", title = "Unknown is not silence" }, { path = "en/rules/friend-attestation/", title = "A friend attests under their own identity" }, { path = "en/rules/friends-quorum/", title = "Friends' quorum: at least as many friends as the plan asks" }, { path = "en/rules/node-agreement/", title = "Node agreement on the same state" }, { path = "en/rules/hold-and-stand-down/", title = "The hold and the stand-down" }, { path = "en/rules/safe-path-to-an-effect/", title = "A safe path to an effect" }, { path = "en/rules/policy-proposes-host-enforces/", title = "The policy proposes, the host enforces" }, { path = "en/rules/authorized-revision/", title = "Only an authorized plan revision runs" }]
+simulate = [{ path = "en/simulate/digital-archive-handover/", title = "Simulation: Passing a digital archive to a designated recipient" }, { path = "en/simulate/friend-confirmation/", title = "Simulation: A friend's confirmation closes the cycle" }, { path = "en/simulate/contact-outage/", title = "Simulation: Contact outage: unknown, not escalation" }, { path = "en/simulate/confidential-bundle-release/", title = "Simulation: A confidential bundle and a stand-down in the hold" }, { path = "en/simulate/recovery-after-lost-connection/", title = "Simulation: Recovery after a lost connection" }, { path = "en/simulate/no-node-agreement/", title = "Simulation: Missing node agreement leads to a pause" }, { path = "en/simulate/late-reply/", title = "Simulation: A late reply stops the cycle" }, { path = "en/simulate/forged-replies/", title = "Simulation: Forged and replayed replies" }, { path = "en/simulate/activity-is-not-proof/", title = "Simulation: Activity is not confirmation" }, { path = "en/simulate/cautious-policy/", title = "Simulation: The same silence, a more cautious rule" }, { path = "en/simulate/regular-check-in/", title = "Simulation: A regular check-in: you answer and nothing happens" }, { path = "en/simulate/project-handover-to-successor/", title = "Simulation: Handing a project to a named successor" }]
+use_cases = [{ path = "en/use-cases/digital-archive-handover/", title = "Passing a digital archive to a designated recipient" }, { path = "en/use-cases/friend-confirmation/", title = "A friend's confirmation closes the cycle" }, { path = "en/use-cases/contact-outage/", title = "Contact outage: unknown, not escalation" }, { path = "en/use-cases/confidential-bundle-release/", title = "A confidential bundle and a stand-down in the hold" }, { path = "en/use-cases/recovery-after-lost-connection/", title = "Recovery after a lost connection" }, { path = "en/use-cases/no-node-agreement/", title = "Missing node agreement leads to a pause" }, { path = "en/use-cases/late-reply/", title = "A late reply stops the cycle" }, { path = "en/use-cases/forged-replies/", title = "Forged and replayed replies" }, { path = "en/use-cases/activity-is-not-proof/", title = "Activity is not confirmation" }, { path = "en/use-cases/cautious-policy/", title = "The same silence, a more cautious rule" }, { path = "en/use-cases/regular-check-in/", title = "A regular check-in: you answer and nothing happens" }, { path = "en/use-cases/project-handover-to-successor/", title = "Handing a project to a named successor" }]
+
+[extra.atlas.case_connectors]
+activity-not-proof = ["email-check-in", "mobile-push", "team-chat-check-in", "blockchain-signed-message", "signed-webhook", "event-webhook", "scheduled-heartbeat"]
+archive-handover = ["distributed-node-observation", "trusted-friend-attestation", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "domain-dns-handover", "infrastructure-runbook", "operational-handover", "team-escalation", "multi-recipient-package", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "cloud-drive-delegation", "object-storage-delivery", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "external-workflow-webhook", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
+cautious-policy = ["emergency-contact", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "collaborator-access", "github-release", "pages-publication", "domain-dns-handover", "operational-handover", "authorized-workflow", "recovery-procedure", "cloud-drive-delegation", "team-notification", "emergency-escalation", "static-website", "blog-post", "social-post", "public-document", "content-addressed-storage", "credential-handover", "api-token-handover", "ssh-key-handover", "password-manager-emergency-access", "recovery-package"]
+confidential-bundle = ["repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "infrastructure-runbook", "authorized-workflow", "multi-recipient-package", "encrypted-archive", "photo-video-delivery", "personal-recording", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "external-workflow-webhook", "credential-handover", "crypto-key-handover", "recovery-codes", "recovery-package"]
+contact-outage = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in", "event-webhook", "monitoring-window-observer", "provider-health-observer", "trusted-friend-attestation", "infrastructure-runbook", "operational-handover", "emergency-escalation", "ssh-key-handover"]
+forged-replies = ["email-check-in", "sms-check-in", "telegram-bot", "matrix-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook", "crypto-key-handover"]
+friend-confirmation = ["trusted-friend-attestation", "emergency-contact", "team-escalation", "emergency-escalation", "recovery-codes", "password-manager-emergency-access"]
+late-reply = ["email-check-in", "sms-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "monitoring-window-observer"]
+maintainer-handover = []
+no-node-agreement = ["distributed-node-observation", "repository-succession", "source-archive", "domain-dns-handover", "team-escalation", "authorized-workflow", "recovery-procedure", "multi-recipient-package", "private-document-handover", "encrypted-archive", "cloud-drive-delegation", "object-storage-delivery", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "public-evidence-archive", "content-addressed-storage", "external-workflow-webhook", "api-token-handover", "recovery-package"]
+recovery-after-outage = ["matrix-check-in", "provider-health-observer", "distributed-node-observation", "recovery-procedure", "private-document-handover", "photo-video-delivery", "personal-recording", "object-storage-delivery", "personal-letters"]
+regular-check-in = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook", "scheduled-heartbeat", "monitoring-window-observer"]
+
+[extra.atlas.case_features]
+activity-not-proof = ["evidence-verification"]
+archive-handover = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator"]
+cautious-policy = ["rhai-policies", "visual-editor"]
+confidential-bundle = ["encrypted-bundle", "separate-effect-conditions"]
+contact-outage = ["regular-challenges", "evidence-verification"]
+forged-replies = ["evidence-verification"]
+friend-confirmation = ["trusted-contacts", "escalation-grace"]
+late-reply = ["regular-challenges", "escalation-grace"]
+maintainer-handover = ["regular-challenges", "trusted-contacts", "separate-effect-conditions", "simulator"]
+no-node-agreement = ["self-hosting", "simulator"]
+recovery-after-outage = ["self-hosting", "simulator"]
+regular-check-in = ["regular-challenges", "evidence-verification"]
+
+[extra.atlas.connector_features]
+api-token-handover = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
+authorized-workflow = ["separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
+blockchain-signed-message = ["regular-challenges", "evidence-verification"]
+blog-post = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+cloud-drive-delegation = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
+collaborator-access = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+content-addressed-storage = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
+credential-handover = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+crypto-key-handover = ["regular-challenges", "escalation-grace", "evidence-verification", "separate-effect-conditions", "encrypted-bundle", "simulator"]
+death-record-evidence = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
+distributed-node-observation = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "self-hosting"]
+domain-dns-handover = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
+email-check-in = ["regular-challenges", "escalation-grace", "evidence-verification"]
+email-message = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+emergency-contact = ["trusted-contacts", "escalation-grace", "rhai-policies", "visual-editor"]
+emergency-escalation = ["regular-challenges", "trusted-contacts", "escalation-grace", "evidence-verification", "rhai-policies", "visual-editor"]
+encrypted-archive = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+event-webhook = ["regular-challenges", "evidence-verification"]
+external-workflow-webhook = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+git-signed-commit = ["regular-challenges", "escalation-grace", "evidence-verification"]
+github-release = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+independent-witness = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
+infrastructure-runbook = ["regular-challenges", "escalation-grace", "evidence-verification", "separate-effect-conditions", "encrypted-bundle", "simulator"]
+legal-document-verification = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
+matrix-check-in = ["regular-challenges", "evidence-verification", "simulator", "self-hosting"]
+mobile-push = ["regular-challenges", "evidence-verification"]
+monitoring-window-observer = ["regular-challenges", "escalation-grace", "evidence-verification"]
+multi-recipient-package = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+object-storage-delivery = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "self-hosting"]
+operational-handover = ["regular-challenges", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
+pages-publication = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+passkey-webauthn = ["regular-challenges", "escalation-grace", "evidence-verification"]
+password-manager-emergency-access = ["regular-challenges", "trusted-contacts", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
+personal-letters = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+personal-recording = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+pgp-signed-challenge = ["regular-challenges", "escalation-grace", "evidence-verification"]
+photo-video-delivery = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+private-document-handover = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "self-hosting"]
+provider-health-observer = ["regular-challenges", "evidence-verification", "simulator", "self-hosting"]
+public-document = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+public-evidence-archive = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+recovery-codes = ["regular-challenges", "trusted-contacts", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator"]
+recovery-package = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
+recovery-procedure = ["simulator", "rhai-policies", "visual-editor", "self-hosting"]
+repository-succession = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+repository-visibility = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+scheduled-heartbeat = ["regular-challenges", "evidence-verification"]
+secure-messenger-notice = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+signed-webhook = ["regular-challenges", "evidence-verification"]
+sms-check-in = ["regular-challenges", "escalation-grace", "evidence-verification"]
+sms-retrieval-notice = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+social-post = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+source-archive = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "self-hosting"]
+ssh-key-handover = ["regular-challenges", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor"]
+static-website = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "encrypted-bundle", "simulator", "rhai-policies", "visual-editor"]
+team-chat-check-in = ["regular-challenges", "evidence-verification"]
+team-escalation = ["regular-challenges", "trusted-contacts", "escalation-grace", "separate-effect-conditions", "simulator", "self-hosting"]
+team-notification = ["regular-challenges", "escalation-grace", "separate-effect-conditions", "simulator", "rhai-policies", "visual-editor", "self-hosting"]
+telegram-bot = ["regular-challenges", "evidence-verification"]
+trusted-friend-attestation = ["regular-challenges", "trusted-contacts", "escalation-grace", "evidence-verification", "separate-effect-conditions", "simulator"]
+
+[extra.atlas.cs_connectors]
+api-token-handover = { path = "konektory/predani/predani-api-tokenu/", title = "Přístup k API pro nástupce: nový token místo tvého" }
+authorized-workflow = { path = "konektory/predani/spusteni-schvaleneho-postupu/", title = "Spuštění předem schváleného automatického postupu" }
+blockchain-signed-message = { path = "konektory/detekce/podepsana-zprava-na-blockchainu/", title = "Potvrzení zprávou podepsanou klíčem peněženky" }
+blog-post = { path = "konektory/predani/clanek-na-blogu/", title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem" }
+cloud-drive-delegation = { path = "konektory/predani/delegace-cloudoveho-disku/", title = "Přístup blízkých ke složce na cloudovém disku" }
+collaborator-access = { path = "konektory/predani/pristup-spolupracovnika/", title = "Přístup k repozitářům pro důvěryhodného spolupracovníka" }
+content-addressed-storage = { path = "konektory/predani/obsahove-adresovane-uloziste/", title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš" }
+credential-handover = { path = "konektory/predani/predani-prihlasovacich-udaju/", title = "Předání hesla a přihlášení důvěryhodné osobě" }
+crypto-key-handover = { path = "konektory/predani/predani-kryptografickych-klicu/", title = "Předání PGP a kryptografických klíčů nástupci" }
+death-record-evidence = { path = "konektory/detekce/doklad-o-umrti/", title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky" }
+distributed-node-observation = { path = "konektory/detekce/shoda-nezavislych-uzlu/", title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje" }
+domain-dns-handover = { path = "konektory/predani/predani-domeny-a-dns/", title = "Předání domény a správy DNS nástupci podle registrátora" }
+email-check-in = { path = "konektory/detekce/potvrzeni-e-mailem/", title = "Pravidelné potvrzení e-mailem: odpověď na výzvu" }
+email-message = { path = "konektory/predani/e-mailova-zprava/", title = "Automatický e-mail blízkým, když se přestaneš ozývat" }
+emergency-contact = { path = "konektory/detekce/nouzovy-kontakt/", title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje" }
+emergency-escalation = { path = "konektory/predani/nouzova-eskalace/", title = "Upozornění nouzovému kontaktu, že se neozýváš" }
+encrypted-archive = { path = "konektory/predani/sifrovany-archiv/", title = "Šifrovaný archiv důkazů pro novináře nebo právníka" }
+event-webhook = { path = "konektory/detekce/obecny-webhook-udalosti/", title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty" }
+external-workflow-webhook = { path = "konektory/predani/webhook-externiho-workflow/", title = "Podepsaná událost, která spustí cizí systém nebo workflow" }
+git-signed-commit = { path = "konektory/detekce/podepsany-git-commit/", title = "Potvrzení podepsaným Git commitem" }
+github-release = { path = "konektory/predani/vydani-na-githubu/", title = "Poslední vydání projektu na GitHubu, připravené předem" }
+independent-witness = { path = "konektory/detekce/nezavisly-svedek/", title = "Nezávislý svědek, který na výsledku nic nezíská" }
+infrastructure-runbook = { path = "konektory/predani/provozni-prirucka-infrastruktury/", title = "Provozní příručka k serverům pro toho, kdo je převezme" }
+legal-document-verification = { path = "konektory/detekce/overeni-pravniho-dokumentu/", title = "Právní dokument jako podmínka plánu, nikdy jako povolení" }
+matrix-check-in = { path = "konektory/detekce/potvrzeni-pres-matrix/", title = "Potvrzení přes Matrix v šifrované místnosti" }
+mobile-push = { path = "konektory/detekce/oznameni-v-telefonu/", title = "Potvrzení přes oznámení v mobilu jedním dotykem" }
+monitoring-window-observer = { path = "konektory/detekce/pozorovatel-okna/", title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo" }
+multi-recipient-package = { path = "konektory/predani/balicek-pro-vice-prijemcu/", title = "Šifrovaný balíček s jinou částí pro každého příjemce" }
+object-storage-delivery = { path = "konektory/predani/pristup-k-objektovemu-ulozisti/", title = "Časově omezené odkazy k souborům v úložišti typu S3" }
+operational-handover = { path = "konektory/predani/provozni-predani/", title = "Provozní předání: kdo převezme servery a služby" }
+pages-publication = { path = "konektory/predani/zverejneni-github-pages/", title = "Stránka projektu na GitHub Pages, zveřejněná plánem" }
+passkey-webauthn = { path = "konektory/detekce/pristupovy-klic/", title = "Potvrzení přístupovým klíčem bez hesla" }
+password-manager-emergency-access = { path = "konektory/predani/nouzovy-pristup-spravce-hesel/", title = "Nouzový přístup ke správci hesel bez předání hesla" }
+personal-letters = { path = "konektory/predani/osobni-dopisy/", title = "Dopisy na rozloučenou, které dostane jen ten, komu patří" }
+personal-recording = { path = "konektory/predani/osobni-nahravka/", title = "Zvukový nebo video vzkaz pro blízké na později" }
+pgp-signed-challenge = { path = "konektory/detekce/vyzva-podepsana-pgp/", title = "Potvrzení výzvy podpisem PGP klíčem" }
+photo-video-delivery = { path = "konektory/predani/predani-fotek-a-videi/", title = "Rodinné fotky a videa pro blízké, až nebudeš moct" }
+private-document-handover = { path = "konektory/predani/predani-soukromych-dokumentu/", title = "Předání závěti, smluv a pokynů jmenovaným lidem" }
+provider-health-observer = { path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/", title = "Když spadne pošta nebo SMS brána: ticho se nepočítá" }
+public-document = { path = "konektory/predani/zverejneni-dokumentu/", title = "Zveřejnění připraveného prohlášení nebo dokumentu" }
+public-evidence-archive = { path = "konektory/predani/verejny-archiv-dukazu/", title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek" }
+recovery-codes = { path = "konektory/predani/kody-pro-obnovu/", title = "Kódy pro obnovu a záložní klíče pro blízké" }
+recovery-package = { path = "konektory/predani/balicek-pro-obnovu/", title = "Šifrovaný balíček pro obnovu přístupů" }
+recovery-procedure = { path = "konektory/predani/spusteni-postupu-obnovy/", title = "Spuštění postupu obnovy, když správce chybí" }
+repository-succession = { path = "konektory/predani/predani-repozitare-nastupci/", title = "Převod repozitáře na nástupce podle pravidel forge" }
+repository-visibility = { path = "konektory/predani/zverejneni-repozitare/", title = "Zveřejnění soukromého repozitáře, když se neozveš" }
+scheduled-heartbeat = { path = "konektory/detekce/pravidelny-heartbeat/", title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ" }
+secure-messenger-notice = { path = "konektory/predani/oznameni-v-messengeru/", title = "Zpráva přes Matrix nebo Telegram, když se neozveš" }
+signed-webhook = { path = "konektory/detekce/podepsany-webhook/", title = "Potvrzení podepsaným webhookem z vlastního nástroje" }
+sms-check-in = { path = "konektory/detekce/potvrzeni-sms/", title = "Potvrzení přes SMS: odpověz kódem z výzvy" }
+sms-retrieval-notice = { path = "konektory/predani/sms-oznameni-o-vyzvednuti/", title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout" }
+social-post = { path = "konektory/predani/prispevek-na-socialni-siti/", title = "Připravený příspěvek na sociální síti, zveřejněný plánem" }
+source-archive = { path = "konektory/predani/archiv-zdrojoveho-kodu/", title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce" }
+ssh-key-handover = { path = "konektory/predani/predani-ssh-pristupu/", title = "SSH přístup k serverům pro nástupce bez sdílení klíče" }
+static-website = { path = "konektory/predani/zverejneni-webove-stranky/", title = "Webová stránka, která vyjde, až to plán dovolí" }
+team-chat-check-in = { path = "konektory/detekce/potvrzeni-pres-slack-a-discord/", title = "Potvrzení přes Slack nebo Discord" }
+team-escalation = { path = "konektory/predani/upozorneni-tymu/", title = "Upozornění týmu, když se člen přestane ozývat" }
+team-notification = { path = "konektory/predani/oznameni-tymu/", title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš" }
+telegram-bot = { path = "konektory/detekce/telegram-bot/", title = "Potvrzení přes Telegram bota" }
+trusted-friend-attestation = { path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/", title = "Když se neozveš: potvrzení od přátel, kterým věříš" }
+
+[extra.atlas.cs_features]
+encrypted-bundle = { path = "funkce/sifrovany-balik/", title = "Předání šifrovaného balíku" }
+escalation-grace = { path = "funkce/eskalace-a-ochranna-lhuta/", title = "Eskalace a ochranná lhůta" }
+evidence-verification = { path = "funkce/overeni-dukazu/", title = "Ověření důkazů" }
+regular-challenges = { path = "funkce/pravidelne-vyzvy/", title = "Pravidelné výzvy" }
+rhai-policies = { path = "funkce/rhai-politiky/", title = "Vlastní pravidla plánu" }
+self-hosting = { path = "funkce/samohostovani/", title = "Nezávislé servery, které si provozuješ sám" }
+separate-effect-conditions = { path = "funkce/samostatne-podminky-ucinku/", title = "Samostatné podmínky každého účinku" }
+simulator = { path = "funkce/simulator/", title = "Simulátor s virtuálním časem" }
+trusted-contacts = { path = "funkce/duveryhodne-kontakty/", title = "Důvěryhodné kontakty" }
+visual-editor = { path = "funkce/vizualni-editor/", title = "Editor plánu" }
+
+[extra.atlas.en_connectors]
+api-token-handover = { path = "en/connectors/release/api-token-handover/", title = "API access for your successor: a new token, not yours" }
+authorized-workflow = { path = "en/connectors/release/authorized-workflow-execution/", title = "Running one pre-authorized automated workflow" }
+blockchain-signed-message = { path = "en/connectors/detection/blockchain-signed-message/", title = "Checking in with a message signed by your wallet key" }
+blog-post = { path = "en/connectors/release/blog-post-publication/", title = "A prepared blog or CMS post, published by your plan" }
+cloud-drive-delegation = { path = "en/connectors/release/cloud-drive-delegation/", title = "Giving your people access to a cloud drive folder" }
+collaborator-access = { path = "en/connectors/release/collaborator-access-grant/", title = "Repository access for a trusted collaborator" }
+content-addressed-storage = { path = "en/connectors/release/content-addressed-storage/", title = "Publishing to IPFS-like storage, where nothing can be deleted" }
+credential-handover = { path = "en/connectors/release/credential-handover/", title = "Handing over a password to someone you trust" }
+crypto-key-handover = { path = "en/connectors/release/cryptographic-key-handover/", title = "Handing over PGP and cryptographic keys to a successor" }
+death-record-evidence = { path = "en/connectors/detection/death-record-evidence/", title = "Death record evidence: a careful condition for final effects" }
+distributed-node-observation = { path = "en/connectors/detection/distributed-node-agreement/", title = "Independent node agreement: one failed server decides nothing" }
+domain-dns-handover = { path = "en/connectors/release/domain-and-dns-handover/", title = "Handing a domain and its DNS to a successor, registrar's way" }
+email-check-in = { path = "en/connectors/detection/email-check-in/", title = "Email check-in: answer the challenge, not just open it" }
+email-message = { path = "en/connectors/release/email-message/", title = "An automatic email to your people if you stop checking in" }
+emergency-contact = { path = "en/connectors/detection/emergency-contact/", title = "An emergency contact in your family reports what they know" }
+emergency-escalation = { path = "en/connectors/release/emergency-escalation/", title = "Alerting your emergency contact when you stop answering" }
+encrypted-archive = { path = "en/connectors/release/encrypted-archive/", title = "An encrypted evidence archive for an editor or a lawyer" }
+event-webhook = { path = "en/connectors/detection/generic-event-webhook/", title = "An event webhook: what happens around you, not proof it is you" }
+external-workflow-webhook = { path = "en/connectors/release/external-workflow-webhook/", title = "A signed event that triggers someone else's system or workflow" }
+git-signed-commit = { path = "en/connectors/detection/signed-git-commit/", title = "Checking in with a signed Git commit" }
+github-release = { path = "en/connectors/release/github-release-publication/", title = "A final GitHub release of your project, prepared in advance" }
+independent-witness = { path = "en/connectors/detection/independent-witness/", title = "An independent witness with nothing to gain" }
+infrastructure-runbook = { path = "en/connectors/release/infrastructure-runbook-handover/", title = "A server runbook for whoever takes your infrastructure over" }
+legal-document-verification = { path = "en/connectors/detection/legal-document-verification/", title = "A legal document as a plan condition, never authorization" }
+matrix-check-in = { path = "en/connectors/detection/matrix-check-in/", title = "Check in over Matrix in an encrypted room" }
+mobile-push = { path = "en/connectors/detection/mobile-push-check-in/", title = "Check in from a phone notification with one tap" }
+monitoring-window-observer = { path = "en/connectors/detection/check-in-window-observer/", title = "A window observer: when silence is a miss, and when it is unknown" }
+multi-recipient-package = { path = "en/connectors/release/multi-recipient-package/", title = "An encrypted package with a separate part for each recipient" }
+object-storage-delivery = { path = "en/connectors/release/object-storage-delivery/", title = "Time-limited links to files in S3-compatible storage" }
+operational-handover = { path = "en/connectors/release/operational-handover/", title = "Operational handover: who takes over your servers and services" }
+pages-publication = { path = "en/connectors/release/github-pages-publication/", title = "A project page on GitHub Pages, published by your plan" }
+passkey-webauthn = { path = "en/connectors/detection/passkey-check-in/", title = "Checking in with a passkey, no password" }
+password-manager-emergency-access = { path = "en/connectors/release/password-manager-emergency-access/", title = "Password manager emergency access, with no password handed over" }
+personal-letters = { path = "en/connectors/release/personal-letters/", title = "Farewell letters that reach only the person they are for" }
+personal-recording = { path = "en/connectors/release/personal-recording/", title = "A voice or video message for your people, for later" }
+pgp-signed-challenge = { path = "en/connectors/detection/pgp-signed-challenge/", title = "Signing the challenge with your PGP key" }
+photo-video-delivery = { path = "en/connectors/release/photo-and-video-delivery/", title = "Family photos and videos for your people, when you no longer can" }
+private-document-handover = { path = "en/connectors/release/private-document-handover/", title = "Handing your will, contracts and instructions to named people" }
+provider-health-observer = { path = "en/connectors/detection/provider-health-observer/", title = "When mail or the SMS gateway is down, silence does not count" }
+public-document = { path = "en/connectors/release/public-document-release/", title = "Releasing a prepared statement or document to the public" }
+public-evidence-archive = { path = "en/connectors/release/public-evidence-archive/", title = "A public evidence archive with fingerprints, under strict rules" }
+recovery-codes = { path = "en/connectors/release/recovery-codes/", title = "Recovery codes and backup keys for the people close to you" }
+recovery-package = { path = "en/connectors/release/recovery-package/", title = "An encrypted recovery package for your accounts" }
+recovery-procedure = { path = "en/connectors/release/recovery-procedure-activation/", title = "Starting a recovery procedure when the administrator is gone" }
+repository-succession = { path = "en/connectors/release/repository-transfer-to-successor/", title = "Transferring a repository to a successor under forge rules" }
+repository-visibility = { path = "en/connectors/release/repository-visibility-change/", title = "Making a private repository public if you go silent" }
+scheduled-heartbeat = { path = "en/connectors/detection/scheduled-heartbeat/", title = "A scheduled heartbeat, and why automation cannot confirm you" }
+secure-messenger-notice = { path = "en/connectors/release/secure-messenger-notice/", title = "A Matrix or Telegram message if you go silent" }
+signed-webhook = { path = "en/connectors/detection/signed-webhook/", title = "Checking in with a signed webhook from your own tool" }
+sms-check-in = { path = "en/connectors/detection/sms-check-in/", title = "SMS check-in: reply with the code from the challenge" }
+sms-retrieval-notice = { path = "en/connectors/release/sms-retrieval-notice/", title = "An SMS that says where to collect a message securely" }
+social-post = { path = "en/connectors/release/social-media-post/", title = "A prepared social media post, published by your plan" }
+source-archive = { path = "en/connectors/release/source-code-archive/", title = "An encrypted source code archive for named successors" }
+ssh-key-handover = { path = "en/connectors/release/ssh-key-handover/", title = "SSH access to your servers without sharing your key" }
+static-website = { path = "en/connectors/release/static-website-publication/", title = "A web page that goes live only when your plan allows it" }
+team-chat-check-in = { path = "en/connectors/detection/slack-discord-check-in/", title = "Check in from Slack or Discord" }
+team-escalation = { path = "en/connectors/release/team-escalation/", title = "Alerting your team when a member stops checking in" }
+team-notification = { path = "en/connectors/release/team-notification/", title = "A Slack or Discord notice to your team when you drop out" }
+telegram-bot = { path = "en/connectors/detection/telegram-bot-check-in/", title = "Check in through a Telegram bot" }
+trusted-friend-attestation = { path = "en/connectors/detection/trusted-friend-attestation/", title = "Friends you trust confirm whether they reached you" }
+
+[extra.atlas.en_features]
+encrypted-bundle = { path = "en/features/encrypted-bundle/", title = "Encrypted bundle handover" }
+escalation-grace = { path = "en/features/escalation-and-grace/", title = "Escalation and grace periods" }
+evidence-verification = { path = "en/features/evidence-verification/", title = "Evidence verification" }
+regular-challenges = { path = "en/features/regular-check-ins/", title = "Regular check-ins" }
+rhai-policies = { path = "en/features/rhai-policies/", title = "Your own plan rules" }
+self-hosting = { path = "en/features/self-hosting/", title = "Self-hosted independent nodes" }
+separate-effect-conditions = { path = "en/features/separate-effect-conditions/", title = "Separate conditions per effect" }
+simulator = { path = "en/features/simulator/", title = "Simulator with virtual time" }
+trusted-contacts = { path = "en/features/trusted-contacts/", title = "Trusted contacts" }
+visual-editor = { path = "en/features/visual-editor/", title = "Plan editor" }
+
+[extra.atlas.feature_connectors]
+encrypted-bundle = ["repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "infrastructure-runbook", "authorized-workflow", "multi-recipient-package", "encrypted-archive", "photo-video-delivery", "personal-recording", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "external-workflow-webhook", "credential-handover", "crypto-key-handover", "recovery-codes", "recovery-package"]
+escalation-grace = ["email-check-in", "sms-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "monitoring-window-observer", "distributed-node-observation", "trusted-friend-attestation", "emergency-contact", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "domain-dns-handover", "infrastructure-runbook", "operational-handover", "team-escalation", "multi-recipient-package", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "cloud-drive-delegation", "object-storage-delivery", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "emergency-escalation", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "external-workflow-webhook", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
+evidence-verification = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook", "event-webhook", "scheduled-heartbeat", "monitoring-window-observer", "provider-health-observer", "trusted-friend-attestation", "infrastructure-runbook", "operational-handover", "emergency-escalation", "ssh-key-handover", "crypto-key-handover"]
+regular-challenges = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in", "git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook", "event-webhook", "scheduled-heartbeat", "monitoring-window-observer", "provider-health-observer", "distributed-node-observation", "trusted-friend-attestation", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "domain-dns-handover", "infrastructure-runbook", "operational-handover", "team-escalation", "multi-recipient-package", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "cloud-drive-delegation", "object-storage-delivery", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "emergency-escalation", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "external-workflow-webhook", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
+rhai-policies = ["emergency-contact", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "collaborator-access", "github-release", "pages-publication", "domain-dns-handover", "operational-handover", "authorized-workflow", "recovery-procedure", "cloud-drive-delegation", "team-notification", "emergency-escalation", "static-website", "blog-post", "social-post", "public-document", "content-addressed-storage", "credential-handover", "api-token-handover", "ssh-key-handover", "password-manager-emergency-access", "recovery-package"]
+self-hosting = ["matrix-check-in", "provider-health-observer", "distributed-node-observation", "repository-succession", "source-archive", "domain-dns-handover", "team-escalation", "authorized-workflow", "recovery-procedure", "multi-recipient-package", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "cloud-drive-delegation", "object-storage-delivery", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "personal-letters", "public-evidence-archive", "content-addressed-storage", "external-workflow-webhook", "api-token-handover", "recovery-package"]
+separate-effect-conditions = ["distributed-node-observation", "trusted-friend-attestation", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "domain-dns-handover", "infrastructure-runbook", "operational-handover", "team-escalation", "authorized-workflow", "multi-recipient-package", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "cloud-drive-delegation", "object-storage-delivery", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "external-workflow-webhook", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
+simulator = ["matrix-check-in", "provider-health-observer", "distributed-node-observation", "trusted-friend-attestation", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "repository-succession", "collaborator-access", "github-release", "source-archive", "pages-publication", "domain-dns-handover", "infrastructure-runbook", "operational-handover", "team-escalation", "authorized-workflow", "recovery-procedure", "multi-recipient-package", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "cloud-drive-delegation", "object-storage-delivery", "email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "personal-letters", "static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "external-workflow-webhook", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
+trusted-contacts = ["trusted-friend-attestation", "emergency-contact", "team-escalation", "emergency-escalation", "recovery-codes", "password-manager-emergency-access"]
+visual-editor = ["emergency-contact", "independent-witness", "legal-document-verification", "death-record-evidence", "repository-visibility", "collaborator-access", "github-release", "pages-publication", "domain-dns-handover", "operational-handover", "authorized-workflow", "recovery-procedure", "cloud-drive-delegation", "team-notification", "emergency-escalation", "static-website", "blog-post", "social-post", "public-document", "content-addressed-storage", "credential-handover", "api-token-handover", "ssh-key-handover", "password-manager-emergency-access", "recovery-package"]
+
 [translations]
+about_copied = "Zkopírováno"
+about_copy = "Kopírovat text"
+about_depths = "Kolik máš času?"
+about_depths_lead = "Stejný projekt v pěti délkách. Každá obstojí sama a vede k té podrobnější."
+about_facts = "Projekt v číslech"
+about_more = "O projektu"
+about_n_invariants = "dokázaných invariantů modelu"
+about_n_rules = "pravidel s vlastní stránkou"
+about_n_situations = "situací k přehrání"
+about_n_threats = "popsaných hrozeb"
+about_page = "Na jedné stránce"
+about_paper = "Podrobný článek"
+about_paragraph = "Jedním odstavcem"
+about_perex = "Perex"
+about_read_paper = "Přečíst článek"
+about_sentence = "Jednou větou"
+about_words = "slov"
 academy_count = "lekcí"
 academy_full = "Celá simulace"
 academy_index = "Všechny lekce"
 academy_minutes = "min čtení"
 academy_next = "Další lekce"
 academy_open = "Otevřít lekci"
+academy_pick = "Vyber odpověď. U každé se ukáže, proč platí, nebo neplatí."
 academy_play = "Přehrát tady"
 academy_practice = "Procvič si to v simulaci"
 academy_practice_lead = "Vyber situaci a projdi ji krok za krokem přímo tady. Průběh i konec spočítal skutečný engine, nic se neodesílá."
 academy_previous = "Předchozí lekce"
+academy_proof = "Takhle o tom rozhodl engine v simulaci"
+academy_proof_open = "Otevřít tento krok v simulaci"
 academy_question = "Ověř si porozumění"
 academy_related = "Související lekce"
-academy_show_answer = "Zobrazit vysvětlení"
+academy_right = "Správně"
 academy_start = "Začít první lekcí"
+academy_wrong = "Tohle neplatí"
 actors = "Aktéři"
 adr = "Rozhodnutí (ADR)"
 after_confirm = "Po platném potvrzení"
@@ -67,9 +358,26 @@ alt_nodes = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauz
 alt_outage = "Ilustrace: přeškrtnutý signál, otazník neznámého stavu a symbol pauzy místo eskalace."
 alt_partition = "Ilustrace: servery rozdělené přerušenou sítí, otazník u odříznutých serverů a hodiny opožděné události."
 alt_successor = "Ilustrace: pulz potvrzení se přeruší, přesýpací hodiny ochranné lhůty, pak větev repozitáře, která po předem dohodnuté cestě přejde k jedinému jmenovanému nástupci."
+arch_data = "Data grafu (JSON)"
 arch_features = "Funkce, které na tom stojí"
+arch_links = "Jak se části propojují"
 arch_more = "Další technické otázky"
+arch_nosource = "Zatím bez zdrojového kódu."
+arch_open_source = "Otevřít zdrojový kód"
+arch_parts = "Z čeho se skládá"
 arch_rules = "Pravidla, která to vynucují"
+archkind_component = "Součást"
+archkind_contract = "Datový kontrakt"
+archkind_control = "Ochrana"
+archkind_effect = "Účinek"
+archkind_surface = "Povrch pro lidi"
+archkind_threat = "Hrozba"
+archtext_component = "Kód, který něco počítá nebo ověřuje."
+archtext_contract = "Data s pevným tvarem, která si části předávají."
+archtext_control = "Opatření, které hrozbu odmítne nebo omezí."
+archtext_effect = "Co by plán způsobil. V tomto vydání jen simulace."
+archtext_surface = "Místo, kde s mechanismem pracuje člověk."
+archtext_threat = "Situace, proti které mechanismus stojí."
 at_risk_text = "Tahle verze jen simuluje: nic neodesílá, šifrování balíku ještě není hotové a všechna data jsou vymyšlená. Pokud ti hrozí skutečné nebezpečí, nespoléhej na ni. Žádná její část dnes nechrání tebe ani lidi kolem tebe."
 at_risk_title = "Zatím nikoho nechrání."
 authority = "Oprávněný aktér"
@@ -136,21 +444,38 @@ case_cancel-during-hold = "Zastavíš to v ochranné lhůtě"
 case_cautious-policy = "Opatrnější pravidlo plán zastaví"
 case_channel-outage = "Vypadne poskytovatel spojení"
 case_conflicting-attestations = "Přítel si protiřečí"
+case_early-stand-down = "Odvolání pošleš předem a pak znovu včas"
 case_end_cancelled = "Zastaveno tebou"
 case_end_confirmed = "Cyklus se v klidu uzavře"
 case_end_effected = "Dojde k předání (simulace)"
 case_end_paused = "Systém se zastaví a čeká na člověka"
+case_end_pending = "Cyklus běží dál"
 case_family-archive-handover = "Archiv převezme určený příjemce"
 case_forged-and-replayed = "Někdo podvrhne tvou odpověď"
 case_forged-attestations = "Někdo se vydává za přátele"
 case_friend-confirms-contact = "Přítel tě zastihne"
 case_friends-disagree = "Přátelé se neshodnou"
 case_late-confirmation = "Odpovíš pozdě"
+case_maintainer-handover = "Projekt převezme jmenovaný nástupce"
 case_malformed-and-duplicates = "Přijde poškozená a zdvojená zpráva"
 case_no-agreement = "Odpoví příliš málo serverů"
 case_partition-recovery = "Síť se rozdělí a zase spojí"
 case_silent-release = "Dva přátelé tě nezastihnou"
 case_timely-confirmation = "Ozveš se včas"
+catalog_consequences = "Co z toho plyne"
+catalog_example = "Příklad"
+catalog_explained = "Vysvětleno v průvodci"
+catalog_faq = "Časté otázky"
+catalog_guide = "Průvodce"
+catalog_moments = "Kdy to v běhu nastane"
+catalog_moments_lead = "Vyber okamžik a přehrávač se otevře přesně na něm. Průběh spočítal skutečný engine, nic se neodesílá."
+catalog_motives = "Proč na tom záleží"
+catalog_next = "Další"
+catalog_on_page = "Na této stránce"
+catalog_prev = "Předchozí"
+catalog_steps = "Krok za krokem"
+catalog_trace = "V rozhodovací stopě"
+catalog_trace_note = "Pod těmito názvy najdeš záznamy ve stopě, kterou engine ke každému běhu píše."
 cengine_adapter = "adaptér"
 cengine_capability = "schopnost simulátoru"
 cengine_effect = "typ účinku"
@@ -340,6 +665,14 @@ gate_released = "Předání proběhlo (jen v simulaci)"
 gate_shut = "Ne, podmínky zatím nejsou splněné"
 gate_stopped = "Ne, cyklus skončil bez předání"
 gate_waiting = "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta"
+glossary_cycle = "Cyklus a jeho uzly"
+glossary_open = "Význam pojmů vysvětluje slovník"
+glossary_other = "Anglicky"
+glossary_people = "Lidé a role"
+glossary_plan = "Plán"
+glossary_running = "Důkazy a běh"
+glossary_states = "Stavy a výsledky"
+glossary_uses = "Kde se pojem používá"
 graph_alt = "Graf referenčního plánu"
 graph_behind = "Tuto podobu plánu se nepodařilo nakreslit. Obrázek ukazuje předchozí verzi, textová podoba níže je aktuální."
 graph_edit = "Upravit tento krok"
@@ -375,6 +708,7 @@ graph_text = "Textová podoba grafu"
 graph_toolbar = "Ovládání grafu"
 graph_zoom_in = "Přiblížit"
 graph_zoom_out = "Oddálit"
+guide_order = "people actions feedback activity"
 hero_alt = "Ilustrace: přerušené spojení mezi telefonem a třemi přáteli, propojené předem domluvenou cestou k zapečetěnému archivu."
 home = "Domů"
 how_adjusted = "Odkaz vedl na situaci nebo krok, který tu není. Ukazuji nejbližší."
@@ -404,6 +738,10 @@ how_retry = "Zkusit znovu"
 how_story = "Celý příběh této situace"
 how_table = "Tabulka srovnání"
 how_unreached = "V této situaci se plán do tohoto uzlu nedostane. Dostane se tam, když:"
+icon_actions = "M13 3 4 14h7l-1 7 9-11h-7l1-7Z"
+icon_activity = "M3 12h4l3-8 4 16 3-8h4"
+icon_feedback = "M12 5.4V3m0 2.4a5.3 5.3 0 0 1 5.1 5.3v1.8c0 2.4 1.9 3 1.9 4.2 0 .6 0 1.3-.5 1.3H5.5C5 18 5 17.3 5 16.7c0-1.2 1.9-1.8 1.9-4.2v-1.8A5.3 5.3 0 0 1 12 5.4ZM8.7 18c.1.9.3 1.5.9 2.1a3.5 3.5 0 0 0 4.7 0c.6-.6 1.2-1.2 1.3-2.1H8.7Z"
+icon_people = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"
 inputs = "Vstupy"
 intent_simulated_challenge = "Výzva k potvrzení (simulovaně)"
 intent_simulated_escalation_notice = "Dotaz na přátele (simulovaně)"
@@ -484,18 +822,33 @@ issue_unknown_recipient = "Takový příjemce v plánu není."
 issue_unreachable = "K tomuto kroku nevede žádná cesta."
 issue_unsafe_notice_path = "K bezpečnostnímu upozornění vede cesta, která přeskakuje signál, na kterém má stát, nebo pokračuje po nejistém výsledku."
 issue_unsafe_path = "K účinku vede cesta, která vynechává některou pojistku nebo pokračuje po nejistém výsledku."
+issue_weaker_quorum = "Když se shoda v kroku „{value}“ nesejde, plán se zeptá znovu a spokojí se s menším počtem přátel. Účinek tak ve skutečnosti hlídá jen tento nižší počet."
 lang_name = "Čeština"
 lang_switch = "Přepnout do angličtiny"
+legal_advice = "Obecná informace, ne právní rada. Tato verze nic skutečně nepředává, takže na ni nespoléhej. Vlastní případ prober s právníkem nebo notářem ve své zemi."
+legal_lead = "Co z tohoto běhu plyne a co ne. Osoby, dokumenty i předání jsou vymyšlené."
+legal_not_attestation = "Potvrzení přítele je jeho vlastní podepsané prohlášení, ne úřední zjištění."
+legal_not_h = "Co nedokládá"
+legal_not_native = "Nenahrazuje nástroje, které pro tento případ nabízejí samy služby. Ty si nastav zvlášť."
+legal_not_silence = "Zmeškaná výzva nic nevypovídá o zdraví, způsobilosti ani o smrti."
+legal_not_transfer = "Běh ukazuje jen simulované předání souboru. O vlastnictví ani dědictví nic nedokládá."
+legal_nothing = "Žádný obsah se nepředal (simulovaně)."
+legal_shows_h = "Co běh dokládá"
 limits = "Limity"
 menu = "Menu"
+nav_about = "O projektu"
 nav_academy = "Akademie"
+nav_actions = "Akce"
+nav_activity = "Události"
 nav_architecture = "Mechanismy a principy"
 nav_audiences = "Pro koho"
 nav_connectors = "Konektory"
 nav_faq = "Otázky"
 nav_features = "Funkce"
+nav_feedback = "Zpětná vazba"
 nav_how = "Jak to funguje"
-nav_order = "how audiences use_cases academy features connectors rules simulate architecture faq"
+nav_order = "how audiences use_cases academy features connectors rules simulate architecture faq about"
+nav_people = "Lidé a role"
 nav_rules = "Pravidla"
 nav_simulate = "Simulace"
 nav_use_cases = "Scénáře"
@@ -527,7 +880,21 @@ og_alt = "Karta Grand Finale s ilustrací vymyšlených lidí, pro které strán
 open_simulation = "Otevřít simulaci"
 outcome = "Očekávaný výsledek"
 outcomes = "Výsledky"
+paper_abstract = "Abstrakt"
+paper_cite = "Jak článek citovat"
+paper_cite_lead = "Text se mění spolu s jádrem, proto cituj i revizi."
+paper_contents = "Obsah"
+paper_figure = "Obrázek 1. Referenční plán jako graf jednoho cyklu"
+paper_kind = "Odborný článek"
+paper_more = "Pro techniky: podrobný článek"
+paper_print = "Vytisknout nebo uložit jako PDF"
+paper_references = "Literatura a zdroje"
+paper_revision = "Revize"
+paper_simulated = "Všechny výsledky pocházejí ze simulace na vymyšlených datech. Nic z nich není důkaz bezpečnosti skutečného provozu."
+path_about = "o-projektu/"
 path_academy = "akademie/"
+path_actions = "akce/"
+path_activity = "udalosti/"
 path_architecture = "architektura/"
 path_audiences = "pro-koho/"
 path_connectors = "konektory/"
@@ -535,8 +902,11 @@ path_connectors_detection = "konektory/detekce/"
 path_connectors_release = "konektory/predani/"
 path_faq = "otazky/"
 path_features = "funkce/"
+path_feedback = "zpetna-vazba/"
+path_glossary = "slovnik/"
 path_home = ""
 path_how = "jak-to-funguje/"
+path_people = "lide/"
 path_rules = "pravidla/"
 path_simulate = "simulace/"
 path_use_cases = "scenare/"
@@ -617,6 +987,8 @@ say_unknown_stops = "Nejistota nikdy nevede k předání: když plán něco nev�
 say_when_h = "Kdy přijde výzva"
 say_window = "Na odpověď máš {duration}. Stačí jedna platná odpověď a {then}."
 say_window_more = "Na odpověď máš {duration}. Platná odpověď musí přijít přes {n}, pak {then}."
+scenario_connectors = "Konektory v souvisejících scénářích"
+scenario_features = "Funkce v souvisejících scénářích"
 search = "Hledat"
 search_none = "Nic nenalezeno."
 search_placeholder = "Hledat situace, scénáře, pravidla…"
@@ -637,6 +1009,8 @@ section_faq = "Otázky"
 section_faq_desc = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
 section_features = "Funkce"
 section_features_desc = "Co Grand Finale umí a v jakém je to stavu: od návrhu přes simulaci po ověřený provoz, u každé funkce zvlášť."
+section_glossary = "Slovník pojmů"
+section_glossary_desc = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
 section_rules = "Pravidla"
 section_rules_desc = "Pravidla, která nikdo neobejde: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a čím je to doloženo."
 section_simulate = "Simulace"
@@ -645,6 +1019,22 @@ section_use_cases = "Scénáře"
 section_use_cases_desc = "Jak přesně se jednotlivé scénáře odehrají: časová osa, rozhodovací tabulka, následky pro příjemce a vstup do simulace."
 sections = "Sekce"
 shares = "Sdílí"
+sheet_course = "Co se stalo"
+sheet_decision = "Rozhodující okamžik"
+sheet_else = "Když to jde jinak"
+sheet_helps = "Jak plán pomáhá"
+sheet_limit = "Kde záruka končí"
+sheet_moments = "Běh v čase"
+sheet_print = "Vytisknout nebo uložit jako PDF"
+sheet_setup = "Jak je plán nastavený"
+sheet_simulated = "jen simulace"
+sheet_source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+sheet_source_times = "Časy a tento otisk pocházejí ze simulovaného běhu:"
+sheet_stakes = "O co jde"
+sheet_steps = "Krok za krokem"
+sidebar = "Navigace webu"
+sidebar_children = "Podstránky"
+sidebar_close = "Zavřít navigaci"
 sim_card_sub = "Přehraj si to krok po kroku ve svém prohlížeči. Nic se neodešle, vše je simulace."
 sim_controls = "Ovládání simulace"
 sim_digest = "Otisk rozhodovací stopy"
@@ -675,6 +1065,8 @@ sim_waiting = "Čeká se na"
 sim_who = "Kdo co dostane"
 similar_audiences = "Podobné situace"
 simulation_badge = "vstup do simulace"
+simulation_connectors = "Konektory související se scénářem"
+simulation_connectors_note = "Simulace přehrává chování plánu na syntetických datech. Detaily níže uvádějí, co každý konektor skutečně podporuje."
 situation = "Situace"
 skip = "Přejít na obsah"
 source = "Zdroj"
@@ -721,6 +1113,7 @@ story_invalid_who = "Autor plánu, opravou a novým podpisem."
 story_keys = "Šipky ← → posouvají kroky, mezerník spouští a zastavuje přehrávání, klik na uzel grafu přejde na jeho krok."
 story_next = "Další příběh"
 story_now = "Teď"
+story_open_a4 = "Celý příběh na jedné stránce"
 story_open_editor = "Otevřít tento plán v editoru"
 story_outcome_h = "Jak to dopadlo"
 story_pause = "Pozastavit"
@@ -744,6 +1137,24 @@ story_verify_lead = "Příkazová řádka i prohlížeč počítají stejným j�
 story_who_can = "Kdo může jednat"
 story_why_h = "Proč to tak dopadlo"
 story_why_lead = "Rozhodla tato pravidla. Každé má vlastní stránku s vysvětlením."
+tab_answer = "Odpověď"
+tab_decided = "Co rozhodlo"
+tab_digest = "Otisk stopy"
+tab_end = "Jak skončila"
+tab_event = "Co se stalo"
+tab_gap = "Co chybí"
+tab_gate = "Co smí odejít"
+tab_id = "Označení"
+tab_invariant = "Invariant"
+tab_kind = "Druh uzlu"
+tab_rule = "Pravidlo jádra"
+tab_setting = "Nastavení"
+tab_situation = "Situace"
+tab_status = "Stav"
+tab_step = "Krok"
+tab_threat = "Hrozba"
+tab_what = "Co dělá"
+tab_when = "Kdy"
 template = "Šablona plánu"
 template_editor = "Upravit tento plán v editoru"
 template_plan = "Plán šablony (JSON podepsaný testovacím klíčem)"
@@ -762,6 +1173,23 @@ unit_hour = "hodina|hodiny|hodin"
 unit_minute = "minuta|minuty|minut"
 unit_recipient = "příjemce|příjemci|příjemců"
 unit_way = "cestu|různé cesty|různých cest"
+view_a4 = "Stránka A4"
+view_audit = "Záznam"
+view_audit_lead = "Každý krok, jak ho engine zapsal: čas, kdo mohl zasáhnout, pravidlo a podrobnosti."
+view_decided_h = "Co rozhodlo v tomto běhu"
+view_decisions = "Rozhodnutí"
+view_decisions_end = "Jak to skončí v simulaci"
+view_decisions_lead = "Co plán udělá v běžném průběhu a při výjimkách. Poslední sloupec říká, jak každý případ skutečně skončil v enginu."
+view_developer = "Pro vývojáře"
+view_end_cancelled = "Zastaveno včas, nic neodejde"
+view_flow = "Průběh"
+view_graph_json = "Graf plánu (JSON)"
+view_legal = "Právní hledisko"
+view_story = "Příběh"
+view_timeline = "Časová osa"
+view_timeline_lead = "Klikni na krok a uvidíš ho v grafu."
+views_label = "Pohled na scénář"
+views_source = "Všechny pohledy ukazují tentýž simulovaný běh, jen výjimky mají běhy vlastní. Otisk rozhodovací stopy:"
 way_chain = "blockchain"
 way_email = "e-mail"
 way_git = "Git"
@@ -799,20 +1227,41 @@ include_content = true
 truncate_content_length = 400
 
 [languages.en.translations]
+about_copied = "Copied"
+about_copy = "Copy the text"
+about_depths = "How much time do you have?"
+about_depths_lead = "The same project at five lengths. Each stands alone and leads to the next, more detailed one."
+about_facts = "The project in numbers"
+about_more = "About the project"
+about_n_invariants = "proven invariants of the model"
+about_n_rules = "rules with a page of their own"
+about_n_situations = "situations to play"
+about_n_threats = "threats described"
+about_page = "On one page"
+about_paper = "The detailed paper"
+about_paragraph = "In one paragraph"
+about_perex = "Short intro"
+about_read_paper = "Read the paper"
+about_sentence = "In one sentence"
+about_words = "words"
 academy_count = "lessons"
 academy_full = "Full simulation"
 academy_index = "All lessons"
 academy_minutes = "min read"
 academy_next = "Next lesson"
 academy_open = "Open lesson"
+academy_pick = "Choose an answer. Each one explains why it holds or does not."
 academy_play = "Play it here"
 academy_practice = "Rehearse it in the simulator"
 academy_practice_lead = "Choose a situation and walk through it step by step right here. The real engine computed its course and its end; nothing is sent."
 academy_previous = "Previous lesson"
+academy_proof = "How the engine decided it in the simulation"
+academy_proof_open = "Open this step in the simulation"
 academy_question = "Check your understanding"
 academy_related = "Related lessons"
-academy_show_answer = "Reveal explanation"
+academy_right = "Right"
 academy_start = "Start with the first lesson"
+academy_wrong = "Not this one"
 actors = "Actors"
 adr = "Decision record (ADR)"
 after_confirm = "After a valid confirmation"
@@ -824,9 +1273,26 @@ alt_nodes = "Illustration: two nodes acknowledge the same state, a third holds a
 alt_outage = "Illustration: a crossed-out signal, a question mark for the unknown state and a pause symbol instead of escalation."
 alt_partition = "Illustration: nodes split by a broken network, a question mark at the cut-off nodes and the clock of a delayed event."
 alt_successor = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
+arch_data = "Graph data (JSON)"
 arch_features = "Features built on it"
+arch_links = "How the parts connect"
 arch_more = "More technical questions"
+arch_nosource = "No source code yet."
+arch_open_source = "Open the source"
+arch_parts = "What it is made of"
 arch_rules = "Rules it enforces"
+archkind_component = "Component"
+archkind_contract = "Data contract"
+archkind_control = "Control"
+archkind_effect = "Effect"
+archkind_surface = "Surface for people"
+archkind_threat = "Threat"
+archtext_component = "Code that computes or checks something."
+archtext_contract = "Data of a fixed shape that the parts pass to each other."
+archtext_control = "A measure that refuses or limits a threat."
+archtext_effect = "What the plan would cause. Only simulated in this release."
+archtext_surface = "Where a person works with the mechanism."
+archtext_threat = "The situation the mechanism stands against."
 at_risk_text = "This version only simulates: it sends nothing, bundle encryption is not built yet, and every piece of data is made up. If you face real danger, do not rely on it. No part of it protects you or the people around you today."
 at_risk_title = "It protects no one yet."
 authority = "Who has authority"
@@ -893,21 +1359,38 @@ case_cancel-during-hold = "You stop it during the hold"
 case_cautious-policy = "A more cautious rule stops the plan"
 case_channel-outage = "A provider goes down"
 case_conflicting-attestations = "A friend contradicts themselves"
+case_early-stand-down = "You send the stand-down early, then again in time"
 case_end_cancelled = "Stopped by you"
 case_end_confirmed = "The cycle closes calmly"
 case_end_effected = "The handover happens (simulated)"
 case_end_paused = "The system stops and waits for a person"
+case_end_pending = "The cycle keeps running"
 case_family-archive-handover = "The designated recipient gets the archive"
 case_forged-and-replayed = "Someone forges your reply"
 case_forged-attestations = "Someone poses as your friends"
 case_friend-confirms-contact = "A friend reaches you"
 case_friends-disagree = "Friends disagree"
 case_late-confirmation = "You reply late"
+case_maintainer-handover = "The named successor takes over the project"
 case_malformed-and-duplicates = "A damaged message and a duplicate arrive"
 case_no-agreement = "Too few servers answer"
 case_partition-recovery = "The network splits and heals"
 case_silent-release = "Two friends cannot reach you"
 case_timely-confirmation = "You reply in time"
+catalog_consequences = "What follows"
+catalog_example = "Example"
+catalog_explained = "Explained in the guide"
+catalog_faq = "Common questions"
+catalog_guide = "Guide"
+catalog_moments = "When it happens in a run"
+catalog_moments_lead = "Choose a moment and the player opens exactly there. The real engine computed the run; nothing is sent."
+catalog_motives = "Why it matters"
+catalog_next = "Next"
+catalog_on_page = "On this page"
+catalog_prev = "Previous"
+catalog_steps = "Step by step"
+catalog_trace = "In the decision trace"
+catalog_trace_note = "The engine's trace of every run carries these records under these names."
 cengine_adapter = "adapter"
 cengine_capability = "simulator capability"
 cengine_effect = "effect type"
@@ -1097,6 +1580,14 @@ gate_released = "It went out (in the simulation only)"
 gate_shut = "No, its conditions are not met yet"
 gate_stopped = "No, the cycle ended without it"
 gate_waiting = "Not yet: it waits for the servers to agree, then the hold runs"
+glossary_cycle = "The cycle and its nodes"
+glossary_open = "The glossary explains the terms"
+glossary_other = "In Czech"
+glossary_people = "People and roles"
+glossary_plan = "The plan"
+glossary_running = "Evidence and running"
+glossary_states = "States and outcomes"
+glossary_uses = "Where the term is used"
 graph_alt = "Graph of the reference plan"
 graph_behind = "This form of the plan could not be drawn. The picture shows the previous version, the text version below is current."
 graph_edit = "Edit this step"
@@ -1132,6 +1623,7 @@ graph_text = "The graph as text"
 graph_toolbar = "Graph controls"
 graph_zoom_in = "Zoom in"
 graph_zoom_out = "Zoom out"
+guide_order = "people actions feedback activity"
 hero_alt = "Illustration: a broken connection between a phone and three friends, joined by a pre-agreed path to a sealed archive."
 home = "Home"
 how_adjusted = "The link named a situation or step that is not here. This is the nearest one."
@@ -1161,6 +1653,10 @@ how_retry = "Try again"
 how_story = "The full story of this situation"
 how_table = "Comparison table"
 how_unreached = "In this situation the plan never reaches this node. It does when:"
+icon_actions = "M13 3 4 14h7l-1 7 9-11h-7l1-7Z"
+icon_activity = "M3 12h4l3-8 4 16 3-8h4"
+icon_feedback = "M12 5.4V3m0 2.4a5.3 5.3 0 0 1 5.1 5.3v1.8c0 2.4 1.9 3 1.9 4.2 0 .6 0 1.3-.5 1.3H5.5C5 18 5 17.3 5 16.7c0-1.2 1.9-1.8 1.9-4.2v-1.8A5.3 5.3 0 0 1 12 5.4ZM8.7 18c.1.9.3 1.5.9 2.1a3.5 3.5 0 0 0 4.7 0c.6-.6 1.2-1.2 1.3-2.1H8.7Z"
+icon_people = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"
 inputs = "Inputs"
 intent_simulated_challenge = "A challenge to check in (simulated)"
 intent_simulated_escalation_notice = "Friends are asked (simulated)"
@@ -1241,18 +1737,33 @@ issue_unknown_recipient = "The plan has no such recipient."
 issue_unreachable = "No route leads to this step."
 issue_unsafe_notice_path = "A route to the safety notice skips the signal it must rest on or continues after an uncertain outcome."
 issue_unsafe_path = "A route to the effect skips one of the safeguards or continues after an uncertain outcome."
+issue_weaker_quorum = "When “{value}” is not met, the plan asks again and settles for fewer friends. So only this lower number really protects the effect."
 lang_name = "English"
 lang_switch = "Switch to Czech"
+legal_advice = "General information, not legal advice. This version hands nothing over for real, so do not rely on it. Take your own case to a lawyer or notary in your country."
+legal_lead = "What follows from this run and what does not. The people, documents and handovers are made up."
+legal_not_attestation = "A friend's confirmation is their own signed statement, not an official finding."
+legal_not_h = "What it does not"
+legal_not_native = "It does not replace the tools that services offer for this case themselves. Set those up separately."
+legal_not_silence = "A missed challenge says nothing about health, capacity or death."
+legal_not_transfer = "The run shows only a simulated handover of a file. It documents nothing about ownership or inheritance."
+legal_nothing = "No content was handed over (simulated)."
+legal_shows_h = "What the run documents"
 limits = "Limits"
 menu = "Menu"
+nav_about = "About"
 nav_academy = "Academy"
+nav_actions = "Actions"
+nav_activity = "Activity"
 nav_architecture = "Mechanisms and principles"
 nav_audiences = "Who it is for"
 nav_connectors = "Connectors"
 nav_faq = "FAQ"
 nav_features = "Features"
+nav_feedback = "Feedback"
 nav_how = "How it works"
-nav_order = "how audiences use_cases academy features connectors rules simulate architecture faq"
+nav_order = "how audiences use_cases academy features connectors rules simulate architecture faq about"
+nav_people = "People and roles"
 nav_rules = "Rules"
 nav_simulate = "Simulation"
 nav_use_cases = "Use cases"
@@ -1284,7 +1795,21 @@ og_alt = "A Grand Finale card illustrating the made-up people the page is for"
 open_simulation = "Open the simulation"
 outcome = "Expected outcome"
 outcomes = "Outcomes"
+paper_abstract = "Abstract"
+paper_cite = "How to cite"
+paper_cite_lead = "The text changes with the engine, so cite the revision too."
+paper_contents = "Contents"
+paper_figure = "Figure 1. The reference plan as a graph of one cycle"
+paper_kind = "Technical paper"
+paper_more = "For engineers: the detailed paper"
+paper_print = "Print or save as PDF"
+paper_references = "References"
+paper_revision = "Revision"
+paper_simulated = "All results come from a simulation on invented data. None of them is evidence that a real operation would be safe."
+path_about = "en/about/"
 path_academy = "en/academy/"
+path_actions = "en/actions/"
+path_activity = "en/activity/"
 path_architecture = "en/architecture/"
 path_audiences = "en/for/"
 path_connectors = "en/connectors/"
@@ -1292,8 +1817,11 @@ path_connectors_detection = "en/connectors/detection/"
 path_connectors_release = "en/connectors/release/"
 path_faq = "en/faq/"
 path_features = "en/features/"
+path_feedback = "en/feedback/"
+path_glossary = "en/glossary/"
 path_home = "en/"
 path_how = "en/how-it-works/"
+path_people = "en/people/"
 path_rules = "en/rules/"
 path_simulate = "en/simulate/"
 path_use_cases = "en/use-cases/"
@@ -1374,6 +1902,8 @@ say_unknown_stops = "Uncertainty never leads to a handover: when the plan does n
 say_when_h = "When the challenge comes"
 say_window = "You have {duration} to answer. One valid answer is enough, and {then}."
 say_window_more = "You have {duration} to answer. A valid answer has to come in {n}, and then {then}."
+scenario_connectors = "Connectors in related scenarios"
+scenario_features = "Features in related scenarios"
 search = "Search"
 search_none = "No match."
 search_placeholder = "Search situations, scenarios, rules…"
@@ -1394,6 +1924,8 @@ section_faq = "FAQ"
 section_faq_desc = "Short answers to common questions about Grand Finale: death, late replies, outages, friends and the operator."
 section_features = "Features"
 section_features_desc = "What Grand Finale can do and how far along each part is: from proposed through simulated to operationally verified."
+section_glossary = "Glossary"
+section_glossary_desc = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
 section_rules = "Rules"
 section_rules_desc = "The rules nobody can bypass: what starts them, who may step in, by when, what follows, and how each one is proven."
 section_simulate = "Simulation"
@@ -1402,6 +1934,22 @@ section_use_cases = "Use cases"
 section_use_cases_desc = "Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the simulation."
 sections = "Sections"
 shares = "Shares"
+sheet_course = "What happened"
+sheet_decision = "The deciding moment"
+sheet_else = "If it goes another way"
+sheet_helps = "How the plan helps"
+sheet_limit = "Where the guarantee ends"
+sheet_moments = "The run over time"
+sheet_print = "Print or save as PDF"
+sheet_setup = "How the plan is set"
+sheet_simulated = "simulation only"
+sheet_source = "The times, the exceptions and this digest come from the simulated run:"
+sheet_source_times = "The times and this digest come from the simulated run:"
+sheet_stakes = "What is at stake"
+sheet_steps = "Step by step"
+sidebar = "Site navigation"
+sidebar_children = "Subpages"
+sidebar_close = "Close navigation"
 sim_card_sub = "Play it step by step in your browser. Nothing is sent; everything is simulated."
 sim_controls = "Simulation controls"
 sim_digest = "Decision-trace digest"
@@ -1432,6 +1980,8 @@ sim_waiting = "Waiting for"
 sim_who = "Who receives what"
 similar_audiences = "Similar situations"
 simulation_badge = "opens the simulation"
+simulation_connectors = "Connectors related to this scenario"
+simulation_connectors_note = "The simulation plays back the plan on synthetic data. Each connector detail explains what it currently supports."
 situation = "Situation"
 skip = "Skip to content"
 source = "Source"
@@ -1478,6 +2028,7 @@ story_invalid_who = "The plan's author, by fixing and re-signing it."
 story_keys = "The ← → keys move between steps, the space bar plays and pauses, and a node in the graph takes you to its step."
 story_next = "Next story"
 story_now = "Now"
+story_open_a4 = "The whole story on one page"
 story_open_editor = "Open this plan in the editor"
 story_outcome_h = "How it ended"
 story_pause = "Pause"
@@ -1501,6 +2052,24 @@ story_verify_lead = "The command line and the browser compute with the same Rust
 story_who_can = "Who can act"
 story_why_h = "Why it ended this way"
 story_why_lead = "These rules decided. Each has its own page that explains it."
+tab_answer = "Answer"
+tab_decided = "What decided"
+tab_digest = "Trace digest"
+tab_end = "How it ended"
+tab_event = "What happened"
+tab_gap = "What is missing"
+tab_gate = "What may leave"
+tab_id = "Id"
+tab_invariant = "Invariant"
+tab_kind = "Node kind"
+tab_rule = "Engine rule"
+tab_setting = "Setting"
+tab_situation = "Situation"
+tab_status = "Status"
+tab_step = "Step"
+tab_threat = "Threat"
+tab_what = "What it does"
+tab_when = "When"
 template = "Plan template"
 template_editor = "Edit this plan in the editor"
 template_plan = "The template's plan (JSON signed with a test key)"
@@ -1519,6 +2088,23 @@ unit_hour = "hour|hours|hours"
 unit_minute = "minute|minutes|minutes"
 unit_recipient = "recipient|recipients|recipients"
 unit_way = "way|different ways|different ways"
+view_a4 = "One page (A4)"
+view_audit = "Record"
+view_audit_lead = "Every step as the engine recorded it: the time, who could intervene, the rule and the detail."
+view_decided_h = "What decided in this run"
+view_decisions = "Decisions"
+view_decisions_end = "How the simulation ends"
+view_decisions_lead = "What the plan does in the normal course and in the exceptions. The last column says how each case really ended in the engine."
+view_developer = "For developers"
+view_end_cancelled = "Stopped in time, nothing goes out"
+view_flow = "Flow"
+view_graph_json = "The plan graph (JSON)"
+view_legal = "Legal"
+view_story = "Story"
+view_timeline = "Timeline"
+view_timeline_lead = "Choose a step to see it in the graph."
+views_label = "View of the scenario"
+views_source = "All views show the same simulated run; only the exceptions have runs of their own. Digest of its decision trace:"
 way_chain = "blockchain"
 way_email = "e-mail"
 way_git = "Git"

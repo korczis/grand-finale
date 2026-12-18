@@ -1,0 +1,173 @@
+{
+  "edges": [
+    {
+      "from": "fixture",
+      "from_label": "Syntetický plán",
+      "id": "fixture->validate",
+      "outcome": "načte",
+      "to": "validate",
+      "to_label": "grand-finale validate"
+    },
+    {
+      "from": "validate",
+      "from_label": "grand-finale validate",
+      "id": "validate->sign",
+      "outcome": "platný plán",
+      "to": "sign",
+      "to_label": "grand-finale sign"
+    },
+    {
+      "from": "sign",
+      "from_label": "grand-finale sign",
+      "id": "sign->simulate",
+      "outcome": "podepsaná revize",
+      "to": "simulate",
+      "to_label": "grand-finale simulate"
+    },
+    {
+      "from": "simulate",
+      "from_label": "grand-finale simulate",
+      "id": "simulate->trace",
+      "outcome": "vydá",
+      "to": "trace",
+      "to_label": "Stopa"
+    },
+    {
+      "from": "simulate",
+      "from_label": "grand-finale simulate",
+      "id": "simulate->adapters",
+      "outcome": "jen simulované účinky",
+      "to": "adapters",
+      "to_label": "Registr adaptérů: skutečné jsou inertní"
+    },
+    {
+      "from": "scheduler",
+      "from_label": "Bezobslužný plánovač",
+      "id": "scheduler->simulate",
+      "outcome": "navrženo: spouští cykly",
+      "to": "simulate",
+      "to_label": "grand-finale simulate"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "fixture",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Syntetický plán",
+      "outcomes": [
+        "načte"
+      ],
+      "source": "fixtures/plans/journalist.plan.json",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/fixtures/plans/journalist.plan.json",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Syntetický plán",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "validate",
+      "kind": "surface",
+      "kind_name": "Povrch pro lidi",
+      "kind_text": "Místo, kde s mechanismem pracuje člověk.",
+      "label": "grand-finale validate",
+      "outcomes": [
+        "platný plán"
+      ],
+      "source": "crates/gf-cli/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "grand-finale validate",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "sign",
+      "kind": "surface",
+      "kind_name": "Povrch pro lidi",
+      "kind_text": "Místo, kde s mechanismem pracuje člověk.",
+      "label": "grand-finale sign",
+      "outcomes": [
+        "podepsaná revize"
+      ],
+      "source": "crates/gf-cli/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "grand-finale sign",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "simulate",
+      "kind": "surface",
+      "kind_name": "Povrch pro lidi",
+      "kind_text": "Místo, kde s mechanismem pracuje člověk.",
+      "label": "grand-finale simulate",
+      "outcomes": [
+        "vydá",
+        "jen simulované účinky"
+      ],
+      "source": "crates/gf-cli/src/main.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "grand-finale simulate",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "trace",
+      "kind": "contract",
+      "kind_name": "Datový kontrakt",
+      "kind_text": "Data s pevným tvarem, která si části předávají.",
+      "label": "Stopa",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Stopa",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "adapters",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Registr adaptérů: skutečné jsou inertní",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/adapters.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Registr adaptérů: skutečné jsou inertní",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "scheduler",
+      "kind": "component",
+      "kind_name": "Součást",
+      "kind_text": "Kód, který něco počítá nebo ověřuje.",
+      "label": "Bezobslužný plánovač",
+      "outcomes": [
+        "navrženo: spouští cykly"
+      ],
+      "source": "",
+      "source_url": "",
+      "status": "proposed",
+      "status_label": "navrženo",
+      "sub": "Bezobslužný plánovač",
+      "terminal": false,
+      "unwired": []
+    }
+  ],
+  "plan": "arch-self-hosted-workflows",
+  "schema": "grand-finale.graph/v1"
+}

@@ -21,10 +21,10 @@ og_alt = "When infrastructure fails and then comes back – A Grand Finale card 
 og_image = "social/en/audience-conflict-zones.png"
 path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
-situation = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 steps = ["Node C is unreachable; node B acknowledges an older state of the evidence.", "The first round fails at its deadline because the nodes each see something different.", "The network recovers; in the second round two of three nodes see the same state and agree.", "The 24-hour hold passes with no stand-down, and the simulated effect runs."]
 templates = []
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
@@ -33,14 +33,14 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.also]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
 
 [[extra.also]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
@@ -303,6 +303,17 @@ path = "en/features/simulator/"
 status = "implemented"
 title = "Simulator with virtual time"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "A stolen friend's key, a forged or replayed reply, a jammed channel: what the plan does against each, and where its limits honestly lie."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "en/people/adversary/"
+title = "Adversary: who would set the plan off early, or block it"
+
 [[extra.limits]]
 path = "en/features/self-hosting/"
 text = "No network traffic between nodes."
@@ -348,8 +359,141 @@ path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 title = "Unknown is not silence"
 
+[extra.sheet]
+else_title = "What can happen"
+lead = "Amira has not been in touch and her friends could not reach her. Then her plan's nodes lose each other and see different things. The plan gives them one more round. If two of three nodes agree in it, the plan goes on. If not, it stops."
+name = "Amira"
+source = "The times and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "A valid reply or stand-down from Amira at any time until the hold ends stops the action, even when it arrives late."
+when = "After a valid confirmation"
+
+[[extra.sheet.else]]
+then = "If the nodes do not agree even in the last round, the plan pauses."
+when = "When the state is unknown"
+
+[[extra.sheet.else]]
+then = "The effect happens only after agreement and the hold. In this scenario no message from Amira arrives. A message that arrived only after the effect would merely be recorded as late: the effect stands and history is not rewritten."
+when = "When the effect's conditions hold"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node sees a different state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+11d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+12d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["When the nodes each see something different, nothing is swept under the carpet: the round fails, the plan waits, and after recovery a new round decides over the same verifiable state."]
+title = "How the plan helps"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Node C is unreachable; node B acknowledges an older state of the evidence.", "The first round fails at its deadline because the nodes each see something different.", "The network recovers; in the second round two of three nodes see the same state and agree.", "The 24-hour hold passes with no stand-down, and the simulated effect runs."]
+title = "Step by step"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["What decides is whether at least two of Amira's three nodes agree on the same plan, cycle, effect, round, state of the evidence and deadline."]
+title = "The deciding moment"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale does not protect you in the field: it calls no help, warns no one in real time and knows nothing about your safety."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+scenario = "partition-recovery"
+
+[extra.story]
+name = "Amira"
+paragraph = "Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
+perex = "Amira has not been in touch and her friends could not reach her. Then her plan's nodes lose each other and see different things. The plan gives them one more round. If two of three nodes agree in it, the plan goes on. If not, it stops."
+sentence = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
+
 [extra.use_case]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"

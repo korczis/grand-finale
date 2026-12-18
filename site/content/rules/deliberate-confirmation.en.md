@@ -32,7 +32,7 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -49,7 +49,7 @@ n = 4
 offset = "+1d"
 
 [[extra.applied]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
@@ -90,6 +90,71 @@ path = "en/features/regular-check-ins/"
 status = "simulated"
 title = "Regular check-ins"
 
+[[extra.guide]]
+key = "people"
+title = "People and roles"
+
+[[extra.guide.items]]
+description = "You decide who should try to reach you, how long to wait and what may happen. And your signed stand-down beats everything else."
+id = "principal"
+image = "gen/person-principal.svg"
+path = "en/people/you/"
+title = "The plan's author (you): writes it and can stop any cycle"
+
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan sends you a fresh challenge with a deadline. You answer with your signature or the code and that is it. It means nothing more."
+id = "challenge-notice"
+path = "en/feedback/challenge-notice/"
+title = "Challenge notice: the plan asks whether you are well"
+
+[[extra.guide.items]]
+description = "When the plan has verified your answer and matched it to this challenge, it says so and when the next one comes. Until then, do not assume it counts."
+id = "confirmation-receipt"
+path = "en/feedback/confirmation-receipt/"
+title = "Confirmation receipt: your answer counts"
+
+[[extra.guide.items]]
+description = "At the end of a cycle the plan says how it ended (confirmed, missed or stood down) and when the next one starts. Missed never means something happened to you."
+id = "cycle-closed"
+path = "en/feedback/cycle-closed/"
+title = "Cycle closed: how it ended and what comes next"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan issues a fresh challenge bound to this plan, cycle and purpose. In the simulation it is recorded, never sent."
+id = "challenge-issued"
+path = "en/activity/challenge-issued/"
+title = "Challenge issued: the plan asks whether you are well"
+
+[[extra.guide.items]]
+description = "A signed answer to a fresh challenge that arrives inside the window confirms that window. What counts is when the plan received it, not the sender's clock."
+id = "response-received"
+path = "en/activity/response-received/"
+title = "Response received: your deliberate answer to the challenge"
+
+[[extra.guide.items]]
+description = "Being online, reading mail or pushing a commit is recorded, but the plan never takes it as an answer. An automated link fetch is rejected outright."
+id = "activity-ignored"
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
 [[extra.questions]]
 path = "en/faq/#activity"
 title = "Why doesn't my commit today count?"
@@ -105,12 +170,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/ev
 [[extra.table]]
 key = "trigger"
 label = "Trigger"
-text = "A reply delivered on a channel during the window."
+text = "A reply delivered on a [channel](/grand-finale/en/glossary/#channel) during the [window](/grand-finale/en/glossary/#window)."
 
 [[extra.table]]
 key = "conditions"
 label = "Conditions"
-text = "The channel was challenged; the verifier is the principal; cycle, nonce, purpose and expiry match; the code or Ed25519 signature verifies."
+text = "The channel was challenged; the [verifier](/grand-finale/en/glossary/#verifier) is the [principal](/grand-finale/en/glossary/#principal); [cycle](/grand-finale/en/glossary/#cycle), nonce, purpose and expiry match; the code or Ed25519 signature verifies."
 
 [[extra.table]]
 key = "authority"
@@ -120,12 +185,12 @@ text = "Only the principal (their registered key or channel)."
 [[extra.table]]
 key = "deadline"
 label = "Time boundary"
-text = "The end of the window `[start, end)`; later it only counts as a stand-down."
+text = "The end of the window `[start, end)`; later it only counts as a [stand-down](/grand-finale/en/glossary/#stand-down)."
 
 [[extra.table]]
 key = "result"
 label = "Result"
-text = "The window ends with `confirmed`; the cycle closes."
+text = "The window ends with `confirmed`; the [cycle closes](/grand-finale/en/glossary/#complete)."
 
 [[extra.table]]
 key = "exceptions"
@@ -141,21 +206,21 @@ path = "fixtures/scenarios/timely-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
 
 [[extra.use_cases]]
-description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."
+description = "Klára answers a day after the deadline, and her signature still stops everything."
 id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
 
 [[extra.use_cases]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
 [[extra.use_cases]]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"

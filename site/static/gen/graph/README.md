@@ -13,6 +13,18 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 
 | File | What it is |
 |---|---|
+| [arch-distributed-coordination.cs.json](arch-distributed-coordination.cs.json) | — |
+| [arch-distributed-coordination.en.json](arch-distributed-coordination.en.json) | — |
+| [arch-ecosystem.cs.json](arch-ecosystem.cs.json) | — |
+| [arch-ecosystem.en.json](arch-ecosystem.en.json) | — |
+| [arch-plan-model.cs.json](arch-plan-model.cs.json) | — |
+| [arch-plan-model.en.json](arch-plan-model.en.json) | — |
+| [arch-rust-rhai-wasm.cs.json](arch-rust-rhai-wasm.cs.json) | — |
+| [arch-rust-rhai-wasm.en.json](arch-rust-rhai-wasm.en.json) | — |
+| [arch-self-hosted-workflows.cs.json](arch-self-hosted-workflows.cs.json) | — |
+| [arch-self-hosted-workflows.en.json](arch-self-hosted-workflows.en.json) | — |
+| [arch-threat-model.cs.json](arch-threat-model.cs.json) | — |
+| [arch-threat-model.en.json](arch-threat-model.en.json) | — |
 | [family-legacy.cs.json](family-legacy.cs.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [family-legacy.en.json](family-legacy.en.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [journalist-cautious.cs.json](journalist-cautious.cs.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |

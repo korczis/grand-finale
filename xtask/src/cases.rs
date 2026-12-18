@@ -43,13 +43,11 @@ pub fn on_plan_of(ctx: &mut Ctx, reference: &str) -> Vec<String> {
     found.into_iter().map(|(_, _, s)| s).collect()
 }
 
-/// Every scenario a page plays: those on the reference plan and those a lesson rehearses, which
-/// may run another plan.
+/// Every scenario a page plays: those on the reference plan and those of the use cases, which the
+/// lessons and the guide rehearse and which may run another plan.
 pub fn played(ctx: &mut Ctx, reference: &str) -> BTreeSet<String> {
     let mut all: BTreeSet<String> = on_plan_of(ctx, reference).into_iter().collect();
-    for u in ctx.reg.academy.lesson.iter().flat_map(|l| &l.use_cases) {
-        all.extend(ctx.use_case(u).map(|u| u.scenario.clone()));
-    }
+    all.extend(ctx.reg.use_cases.iter().map(|u| u.scenario.clone()));
     all
 }
 
@@ -83,7 +81,7 @@ pub fn path_taken(t: &Trace) -> Value {
 }
 
 /// The result of the last cycle the trace holds.
-fn ending(t: &Trace) -> String {
+pub fn ending(t: &Trace) -> String {
     t.cycles
         .last()
         .map(|c| c.result.clone())
@@ -410,6 +408,7 @@ mod tests {
             "partition-recovery",
             "cancel-after-effect",
             "cancel-during-hold",
+            "early-stand-down",
             "no-agreement",
             "channel-outage",
             "timely-confirmation",

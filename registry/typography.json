@@ -1,0 +1,36 @@
+{
+  "$comment": "The site's one type scale and vertical rhythm. scripts/typography.mjs runs typography.js over it and writes site/styles/typography.gen.css: every Tailwind text-* size and the prose of .format take it. A step is an exponent of scaleRatio; the steps sit where typography.js gives a heading a tight line and a paragraph a full one. The print sizes are points of an A4 sheet, taken as they are. Rule: project.typography-is-derived.",
+  "baseFontSize": "16px",
+  "baseLineHeight": 1.6,
+  "scaleRatio": 2.4,
+  "headerWeight": 700,
+  "bodyWeight": 400,
+  "steps": {
+    "xs": -0.329,
+    "sm": -0.153,
+    "base": 0.0,
+    "lg": 0.135,
+    "xl": 0.255,
+    "2xl": 0.463,
+    "3xl": 0.718,
+    "4xl": 0.861,
+    "5xl": 1.216,
+    "6xl": 1.494,
+    "7xl": 1.718
+  },
+  "print": {
+    "xs": "8.5pt",
+    "sm": "9.5pt",
+    "base": "10.5pt",
+    "lg": "11pt",
+    "xl": "17pt"
+  },
+  "prose": {
+    "h1": "4xl",
+    "h2": "2xl",
+    "h3": "xl",
+    "h4": "lg",
+    "h5": "base",
+    "h6": "base"
+  }
+}

@@ -21,12 +21,67 @@ test.describe('phone', () => {
       expect(small).toEqual([]);
     });
   }
+  test('a page chosen in the phone drawer closes it, a new tab does not', async ({ page }) => {
+    await page.goto(BASE);
+    const drawer = page.locator('#sidebar');
+    await page.locator('[data-drawer-toggle=sidebar]').click();
+    await expect(drawer).toHaveAttribute('aria-modal', 'true');
+    // The click is seen by the drawer without leaving the page, which would drop its coverage.
+    await page.evaluate(() => window.addEventListener('click', (e) => e.preventDefault(), { capture: true }));
+    const link = drawer.locator('li a').first();
+    await link.click({ modifiers: ['Shift'] });
+    await expect(drawer).toHaveAttribute('aria-modal', 'true');
+    await link.click();
+    await expect(drawer).not.toHaveAttribute('aria-modal', 'true');
+    await expect(page.locator('[drawer-backdrop]')).toHaveCount(0);
+  });
+
+  test('phone drawer keeps focus inside and closes with Escape, close, backdrop and resize', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`${BASE}en/`);
+    const drawer = page.locator('#sidebar');
+    const toggle = page.locator('[data-drawer-toggle=sidebar]');
+    const close = drawer.getByRole('button', { name: 'Close navigation' });
+    await expect(drawer).toHaveJSProperty('inert', true);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(close).toBeFocused();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(drawer).toHaveAttribute('aria-modal', 'true');
+    await expect(page.locator('#main-content')).toHaveJSProperty('inert', true);
+    await page.keyboard.press('/');
+    await expect(page.locator('#site-search')).toBeHidden();
+    await page.keyboard.press('Shift+Tab');
+    await expect(drawer.locator('a').last()).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#main-content')).toHaveJSProperty('inert', false);
+
+    await toggle.click();
+    await close.click();
+    await expect(toggle).toBeFocused();
+    await toggle.click();
+    await page.locator('[drawer-backdrop]').click({ position: { x: 312, y: 120 } });
+    await expect(toggle).toBeFocused();
+    await toggle.click();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(drawer).not.toHaveAttribute('aria-modal', 'true');
+    await expect(drawer).toHaveJSProperty('inert', false);
+    await expect(page.locator('[drawer-backdrop]')).toHaveCount(0);
+    await expect(page.locator('body')).not.toHaveClass(/overflow-hidden/);
+    await page.setViewportSize({ width: 390, height: 700 });
+    await expect(drawer).toHaveJSProperty('inert', true);
+  });
+
   test('phone sidebar opens and leads on', async ({ page }) => {
     await page.goto(`${BASE}en/`);
     await expect(page.locator('#sidebar')).toHaveJSProperty('inert', true);
     await page.locator('[data-drawer-toggle=sidebar]').click();
     await expect(page.locator('#sidebar')).toHaveJSProperty('inert', false);
-    await page.locator('#sidebar a', { hasText: 'Rules' }).click();
+    await page.locator('#sidebar').getByRole('link', { name: 'Rules', exact: true }).click();
     await expect(page).toHaveURL(`${BASE}en/rules/`);
   });
 });
@@ -39,7 +94,7 @@ test('desktop: the sidebar is persistent, visible to assistive technology and in
   await expect(sidebar).not.toHaveAttribute('aria-hidden', 'true');
   await expect(sidebar).toHaveJSProperty('inert', false);
   await expect(page.locator('[data-drawer-toggle=sidebar]')).toBeHidden();
-  await sidebar.locator('a', { hasText: 'Rules' }).click();
+  await sidebar.getByRole('link', { name: 'Rules', exact: true }).click();
   await expect(page).toHaveURL(`${BASE}en/rules/`);
 });
 
@@ -188,9 +243,9 @@ test('the stories end honestly: what happens to late messages, the letter, and w
   await page.goto(`${BASE}pro-koho/digitalni-pozustalost/`);
   await expect(page.locator('[data-consequence=effect]')).toContainText('Dopis tento plán nepředá nikomu');
   await expect(page.locator('[data-own-limit]')).toContainText('není závěť');
-  // Journalists: the stakes of a false escalation are stated.
+  // Journalists: the stakes of a false alarm are stated.
   await page.goto(`${BASE}en/for/journalists/`);
-  await expect(page.locator('#story ~ p').first()).toContainText('A false escalation would mean');
+  await expect(page.locator('#story ~ p').first()).toContainText('A false alarm would mean');
   // Whistleblowers: Petra's stand-down has its motive, and the story never calls the handover a release.
   await page.goto(`${BASE}en/for/whistleblowers/`);
   await expect(page.locator('#story ~ p').first()).toContainText('wants to decide about the handover herself');

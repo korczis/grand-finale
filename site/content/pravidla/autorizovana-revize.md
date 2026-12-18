@@ -32,14 +32,14 @@ path = ".ai/repo/adrs/0006-plan-model-and-authorization.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0006-plan-model-and-authorization.md"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -67,6 +67,59 @@ path = "funkce/vizualni-editor/"
 status = "implemented"
 title = "Editor plánu"
 
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Provozovatel spouští počítač, na kterém plán běží, a vidí jeho záznam. Účinek sám nespustí: chybí mu tvůj podpis, podpisy přátel i shoda koordinátorů."
+id = "operator"
+image = "gen/person-operator.svg"
+path = "lide/provozovatel/"
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen veřejnou část a každý klíč patří k jedné roli; podpis cizím klíčem neplatí."
+id = "register-key"
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.guide.items]]
+description = "Rozhodneš, jak často přijde výzva, jak dlouho čekat, koho se ptát a za jakých podmínek se smí každý účinek stát. Nebezpečný plán se nepřijme."
+id = "set-up-plan"
+path = "akce/sestavit-plan/"
+title = "Sestavit plán: rozvrh, lidé a pravidlo pro každý účinek"
+
+[[extra.guide.items]]
+description = "Plán můžeš kdykoli změnit, ale každá změna obsahu zneplatní tvůj podpis. Dokud novou verzi nepodepíšeš, plán stojí a nic nespustí."
+id = "revise-plan"
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán nemůže bezpečně pokračovat, zastaví se a řekne proč: neznámý stav, neshoda koordinátorů, nepodepsaná změna. Rozběhne ho jen tvá podepsaná verze."
+id = "plan-paused"
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Každý cyklus začíná ve chvíli, kterou určuje tvůj plán. Zápis o jeho začátku je v rozhodovací stopě první řádek toho cyklu a od něj se odvíjí vše další."
+id = "cycle-opened"
+path = "udalosti/novy-cyklus/"
+title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
+
 [[extra.questions]]
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
@@ -83,7 +136,7 @@ text = "Každé vyhodnocení."
 [[extra.table]]
 key = "conditions"
 label = "Podmínky"
-text = "`authorization.digest` = otisk plánu a podpis klíčem autora plánu sedí."
+text = "`authorization.digest` = [otisk plánu](/grand-finale/slovnik/#plan-digest) a podpis klíčem [autora plánu](/grand-finale/slovnik/#principal) sedí."
 
 [[extra.table]]
 key = "authority"
@@ -93,24 +146,24 @@ text = "Jen autor plánu."
 [[extra.table]]
 key = "deadline"
 label = "Časová hranice"
-text = "Před prvním cyklem."
+text = "Před prvním [cyklem](/grand-finale/slovnik/#cycle)."
 
 [[extra.table]]
 key = "result"
 label = "Výsledek"
-text = "Neautorizovaná revize = pauza bez jediného záměru."
+text = "[Neautorizovaná revize](/grand-finale/slovnik/#authorization) = [pauza](/grand-finale/slovnik/#pause) bez jediného [záměru](/grand-finale/slovnik/#intent)."
 
 [[extra.table]]
 key = "exceptions"
 label = "Výjimky"
-text = "Rizikovější změny (kratší okno, nižší práh) budou vyžadovat odklad a druhý kanál: návrh."
+text = "Rizikovější změny (kratší [okno](/grand-finale/slovnik/#window), nižší práh) budou vyžadovat odklad a druhý [kanál](/grand-finale/slovnik/#channel): návrh."
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
 
 [[extra.use_cases]]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"

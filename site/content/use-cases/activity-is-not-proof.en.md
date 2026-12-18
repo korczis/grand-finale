@@ -9,21 +9,24 @@ weight = 9
 actors = ["Principal", "Bots and scanners"]
 alt = "scenare/aktivita-neni-potvrzeni/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/automated-activity.scenario.json --json"
 connectors_release = []
+editor = "en/simulate/"
 id = "activity-not-proof"
 inputs = ["A Git commit", "A scheduled post", "A chain transaction", "A link fetch by a scanner"]
 kind = "use_case"
 lang = "en"
 og_alt = "Activity is not confirmation – A Grand Finale card illustrating the made-up people the page is for: Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms…"
 og_image = "social/en/use-case-activity-not-proof.png"
-outcome = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses."
+outcome = "Activity is recorded and ignored, the scanner's link fetch is rejected; without a [friends' quorum](/grand-finale/en/glossary/#quorum) the [plan](/grand-finale/en/glossary/#plan) [pauses](/grand-finale/en/glossary/#pause)."
 path = "en/use-cases/activity-is-not-proof/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/activity-is-not-proof/"
 situation = "Routine automated activity happens during the window, but the principal does not deliberately answer."
-table = [["Normal course", "Routine automated activity happens during the window, but the principal does not deliberately answer.", "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses."], ["Exception", "A signed reply carried by a commit", "Valid when bound to the challenge"]]
+table = [["Normal course", "Routine automated activity happens during the window, but the principal does not deliberately answer.", "Activity is recorded and ignored, the scanner's link fetch is rejected; without a friends' quorum the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "A signed reply carried by a commit", "Valid when bound to the challenge", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): Activity is not confirmation"
 title_tag = "Activity is not confirmation · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -32,11 +35,11 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -165,12 +168,166 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "When the plan refuses an answer, attestation or acknowledgment, it says why: an old cycle, another challenge, a bad signature, or mere activity."
+id = "refusal-explained"
+path = "en/feedback/refusal-explained/"
+title = "Refusal explained: why a piece of evidence does not count"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Being online, reading mail or pushing a commit is recorded, but the plan never takes it as an answer. An automated link fetch is rejected outright."
+id = "activity-ignored"
+path = "en/activity/activity-ignored/"
+title = "Activity is recorded but confirms nothing"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
+nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
+
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
 id = "activity-is-not-confirmation"
 path = "en/rules/activity-is-not-confirmation/"
 status = "implemented"
 title = "Neither activity nor a link fetch is a confirmation"
+
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "New commits appear in the repository and a post has gone out. It looks as if Tomáš is fine. But all of that can run without him, so the plan waits for a deliberate answer."
+name = "Tomáš"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Valid when bound to the challenge"
+when = "A signed reply carried by a commit"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+3h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Activity recorded, confirms nothing"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Activity recorded, confirms nothing"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Activity recorded, confirms nothing"
+offset = "+4d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is not met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, a made-up character, has a lot set up in advance: backups, posts and regular payments. From outside he always seems to be at work. If the plan trusted such traces, they would calm it even when Tomáš has long been unable to answer."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The plan tells an answer from activity. An answer is deliberate, belongs to one challenge and carries a signature or a code. Activity is everything else. The plan writes it down to show that it knows about it, but it does not close the cycle. Clicking a link is not enough either, because scanners often open the links in mail."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["A scanner opened the link and the plan rejected it as a machine. The commit, the post and the transaction were written down as activity. The ways to reach Tomáš worked the whole time, so after 7 days the window ended as verified silence. The plan wrote to Ana, Ben and Cyril. None of them signed anything within 3 days. Without their agreement it cannot go on, so the plan stopped."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan does not claim that Tomáš was not behind the activity. It only does not count it. A commit that carries a signed answer to the challenge would count. And neither silence nor a pause says anything about what is happening to Tomáš."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8"
+scenario = "automated-activity"
 
 [extra.sim]
 cycles = 1
@@ -466,4 +623,10 @@ node_kind = "pause"
 offset = "+10d"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.story]
+name = "Tomáš"
+paragraph = "After 3 hours an automatic scanner opened the link in the e-mail. Then came a commit, a post prepared in advance and a transaction on a blockchain. But Tomáš himself did not answer. The plan wrote the activity down and counted it neither for him nor against him. After 7 days it asked his friends, no signature came within 3 days and the plan stopped. Nothing was handed over."
+perex = "New commits appear in the repository and a post has gone out. It looks as if Tomáš is fine. But all of that can run without him, so the plan waits for a deliberate answer."
+sentence = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
 +++

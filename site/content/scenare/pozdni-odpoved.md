@@ -9,9 +9,11 @@ weight = 7
 actors = ["Ty (autor plánu)", "Přátelé"]
 alt = "en/use-cases/late-reply/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/late-confirmation.scenario.json --json"
 connectors_release = []
+editor = "simulace/"
 id = "late-reply"
-inputs = ["Podepsaná odpověď na výzvu cyklu 0 doručená po konci okna"]
+inputs = ["Podepsaná odpověď na [výzvu](/grand-finale/slovnik/#challenge) [cyklu](/grand-finale/slovnik/#cycle) 0 doručená po konci [okna](/grand-finale/slovnik/#window)"]
 kind = "use_case"
 lang = "cs"
 og_alt = "Pozdní odpověď cyklus zastaví – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď…"
@@ -21,9 +23,10 @@ path = "scenare/pozdni-odpoved/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/pozdni-odpoved/"
 situation = "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď."
-table = [["Běžný průběh", "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď.", "Cyklus je odvolaný, předání se nespustí."], ["Výjimka", "Odpověď na výzvu jiného cyklu", "Odmítnuta"], ["Výjimka", "Odpověď až po účinku", "Zaznamenána jako pozdní"]]
+table = [["Běžný průběh", "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď.", "Cyklus je odvolaný, předání se nespustí.", ["Zastaveno včas, nic neodejde"]], ["Výjimka", "Odpověď vystavená pro jiný cyklus", "Nepočítá se", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Odpověď až po účinku", "Zaznamenána jako pozdní", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Pozdní odpověď cyklus zastaví"
 title_tag = "Pozdní odpověď cyklus zastaví · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
@@ -32,14 +35,14 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -163,6 +166,71 @@ path = "funkce/eskalace-a-ochranna-lhuta/"
 status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už nic nevrátí."
+id = "stand-down"
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.guide.items]]
+description = "Simulátor přehraje plán proti vymyšleným událostem a ukáže, co by udělal a proč. Nic se neodešle a stejný vstup dá vždy stejný výsledek."
+id = "simulate-plan"
+path = "akce/vyzkouset-plan/"
+title = "Vyzkoušet plán: celý cyklus nanečisto, krok po kroku"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Když plán ověří tvou odpověď a přiřadí ji k této výzvě, dá ti vědět, že platí a kdy přijde další výzva. Bez toho nepředpokládej, že se počítá."
+id = "confirmation-receipt"
+path = "zpetna-vazba/potvrzeni-prijeti/"
+title = "Potvrzení přijetí: tvoje odpověď platí"
+
+[[extra.guide.items]]
+description = "Když se koordinátoři shodnou, začne ochranná lhůta. Plán ti řekne, do kdy přesně platí tvé odvolání; do té doby se nic nepředá."
+id = "hold-started"
+path = "zpetna-vazba/ochranna-lhuta-bezi/"
+title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Tvé podepsané odvolání nebo platná pozdní odpověď zastaví cyklus kdykoli až do konce ochranné lhůty včetně. Po účinku už se jen zapíše."
+id = "stand-down-received"
+path = "udalosti/odvolani-prijato/"
+title = "Odvolání přijato: tvůj podpis cyklus zastaví"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", ""]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"
@@ -176,6 +244,79 @@ id = "deliberate-confirmation"
 path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
 title = "Vědomé potvrzení uzavře cyklus"
+
+[extra.sheet]
+else_title = "Když to jde jinak"
+lead = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
+name = "Klára"
+source = "Časy, výjimky a tento otisk pocházejí ze simulovaného běhu:"
+
+[[extra.sheet.else]]
+then = "Nepočítá se"
+when = "Odpověď vystavená pro jiný cyklus"
+
+[[extra.sheet.else]]
+then = "Zaznamenána jako pozdní"
+when = "Odpověď až po účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+7d2h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Pozdní platná odpověď: odvolání"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Klára, vymyšlená postava, fotí v horách a občas je pár dní mimo dosah. Kdyby se odmlčela nadlouho, mají její podklady dostat redaktor a právník. Nechce ale, aby se rozjely jen kvůli zpožděnému sestupu. A nechce kvůli tomu pořád hlídat termín."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Výzva přijde každých 14 dní a na odpověď je 7 dní. Když termín uplyne, plán se nejdřív ptá přátel a dává jim 3 dny. Po celou tu dobu i během ochranné lhůty smí Klára odpovědět pozdě. Stačí platná odpověď na stejnou výzvu. Platná pozdní odpověď má stejnou váhu jako odvolání."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Okno skončilo bez odpovědi a plán oslovil tři přátele. Ana podepsala, že Kláru nezastihla. Na druhý podpis se ještě čekalo, když přišla Klářina odpověď, 1 den po termínu. Plán ověřil její klíč i to, že patří k této výzvě. Zapsal ji jako pozdní, ale platnou, a cyklus zavřel. Servery se vůbec nezapojily."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Ověřené ticho neznamená, že Klára výzvu viděla. Znamená jen, že cesty k ní podle hlášení fungovaly. Kdo ví, že bude mimo déle, ať si nastaví delší okno. Odpověď, která přijde až po předání, se jen zapíše a nic nevrátí."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
+scenario = "late-confirmation"
 
 [extra.sim]
 cycles = 1
@@ -375,4 +516,10 @@ node_kind = "schedule"
 offset = "+8d"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.story]
+name = "Klára"
+paragraph = "Klára byla týden na hřebeni bez signálu a okno na odpověď jí uteklo. Cesty k ní přitom podle hlášení fungovaly, a plán se proto zeptal přátel. Ana už po 2 hodinách podepsala, že Kláru nezastihla. Jenže druhý den sešla Klára do údolí a podepsala odpověď na původní výzvu. Přišla pozdě, ale platila. Plán cyklus zavřel, na další přátele nečekal a nikdo nic nedostal."
+perex = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
+sentence = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
 +++

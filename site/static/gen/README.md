@@ -153,6 +153,13 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [connector-trusted-friend-attestation-cs.svg](connector-trusted-friend-attestation-cs.svg) | — |
 | [connector-trusted-friend-attestation-en.svg](connector-trusted-friend-attestation-en.svg) | — |
 | [hero.svg](hero.svg) | — |
+| [person-adversary.svg](person-adversary.svg) | — |
+| [person-coordinator.svg](person-coordinator.svg) | — |
+| [person-independent-witness.svg](person-independent-witness.svg) | — |
+| [person-operator.svg](person-operator.svg) | — |
+| [person-principal.svg](person-principal.svg) | — |
+| [person-recipient.svg](person-recipient.svg) | — |
+| [person-trusted-friend.svg](person-trusted-friend.svg) | — |
 | [persona-successor.svg](persona-successor.svg) | — |
 | [plan-challenge.svg](plan-challenge.svg) | — |
 | [plan-confirmed.svg](plan-confirmed.svg) | — |
@@ -171,6 +178,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-cautious-policy.svg](timeline-cautious-policy.svg) | — |
 | [timeline-channel-outage.svg](timeline-channel-outage.svg) | — |
 | [timeline-conflicting-attestations.svg](timeline-conflicting-attestations.svg) | — |
+| [timeline-early-stand-down.svg](timeline-early-stand-down.svg) | — |
 | [timeline-family-archive-handover.svg](timeline-family-archive-handover.svg) | — |
 | [timeline-forged-and-replayed.svg](timeline-forged-and-replayed.svg) | — |
 | [timeline-forged-attestations.svg](timeline-forged-attestations.svg) | — |

@@ -8,7 +8,6 @@ weight = 2
 [extra]
 alt = "en/academy/deliberate-check-ins/"
 alt_lang = "en"
-answer = "Ne. Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu."
 graphs = ["gen/graph/journalist.cs.json"]
 id = "confirmation-is-evidence"
 kind = "academy-lesson"
@@ -21,14 +20,14 @@ prompt = "Během čekání se na sociální síti objevil naplánovaný přísp�
 title_tag = "Odpověď je víc než aktivita na internetu · Grand Finale"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -75,7 +74,7 @@ state_label = "Čeká"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [extra.cases.use_case]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Klára odpoví na výzvu, cyklus se zavře a nikdo další se nic nedozví."
 id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
@@ -122,7 +121,7 @@ state_label = "Pozastaveno"
 title = "Aktivita není potvrzení"
 
 [extra.cases.use_case]
-description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
+description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
 id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
@@ -169,11 +168,26 @@ state_label = "Pozastaveno"
 title = "Podvržená a znovu použitá odpověď"
 
 [extra.cases.use_case]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
+
+[[extra.choices]]
+right = false
+text = "Ano, příspěvek dokazuje, že jsi v pořádku."
+why = "Příspěvek se mohl naplánovat týdny předem. O tom, kdo a kdy ho napsal, nic nedokládá."
+
+[[extra.choices]]
+right = false
+text = "Ano, ale jen když je to tvůj účet."
+why = "Ani vlastní účet nestačí. Příspěvek neodpovídá na konkrétní výzvu tohoto cyklu a mohl ho odeslat kdokoli s přístupem k účtu."
+
+[[extra.choices]]
+right = true
+text = "Ne, neodpovídá na výzvu tohoto cyklu."
+why = "Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu. Engine takovou aktivitu zapíše a pokračuje v čekání."
 
 [[extra.connectors]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
@@ -214,6 +228,71 @@ id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
 title = "Ověření důkazů"
+
+[[extra.guide]]
+key = "people"
+title = "Lidé a role"
+
+[[extra.guide.items]]
+description = "Ukradený klíč přítele, podvržená nebo přehraná odpověď, zarušený kanál: co proti nim plán dělá a kde jsou jeho poctivě přiznané hranice."
+id = "adversary"
+image = "gen/person-adversary.svg"
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.guide]]
+key = "actions"
+title = "Akce"
+
+[[extra.guide.items]]
+description = "Na výzvu odpovíš podpisem nebo kódem, dokud běží okno. Platí jen odpověď na tuto výzvu a tento cyklus; aktivita online se nepočítá."
+id = "confirm-check-in"
+path = "akce/potvrdit-vyzvu/"
+title = "Potvrdit výzvu: vědomě říct, že jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Ty, tví přátelé i koordinátoři podepisují vlastními klíči. Plán zná jen veřejnou část a každý klíč patří k jedné roli; podpis cizím klíčem neplatí."
+id = "register-key"
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.guide]]
+key = "feedback"
+title = "Zpětná vazba"
+
+[[extra.guide.items]]
+description = "Na začátku cyklu ti plán pošle čerstvou výzvu s termínem. Odpovíš podpisem nebo kódem a je hotovo. Nic víc výzva neznamená a sama nic nespouští."
+id = "challenge-notice"
+path = "zpetna-vazba/vyzva-k-potvrzeni/"
+title = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Když plán odpověď, svědectví nebo potvrzení odmítne, řekne proč: starý cyklus, cizí výzva, neplatný podpis, nebo jen aktivita. A co udělat místo toho."
+id = "refusal-explained"
+path = "zpetna-vazba/vysvetlene-odmitnuti/"
+title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.guide]]
+key = "activity"
+title = "Události"
+
+[[extra.guide.items]]
+description = "Na začátku cyklu plán vydá čerstvou výzvu vázanou na tento plán, cyklus a účel. V simulaci se nikam neposílá, jen se zapíše do stopy."
+id = "challenge-issued"
+path = "udalosti/vyzva-vydana/"
+title = "Výzva vydána: plán se ptá, jestli jsi v pořádku"
+
+[[extra.guide.items]]
+description = "Podepsaná odpověď na čerstvou výzvu, která dorazí v okně, okno potvrdí. Rozhoduje, kdy ji plán přijal, ne čas, který uvádí odesílatel."
+id = "response-received"
+path = "udalosti/odpoved-prijata/"
+title = "Odpověď přijata: tvé vědomé potvrzení výzvy"
+
+[[extra.guide.items]]
+description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam nebo záznam s nemožným časem plán odmítne a ve stopě uvede, proč."
+id = "evidence-rejected"
+path = "udalosti/dukaz-odmitnut/"
+title = "Důkaz odmítnut: záznam, který plán nepočítá"
 
 [[extra.lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -263,6 +342,14 @@ id = "plan-before-an-absence"
 minutes = 4
 path = "akademie/plan-predem/"
 title = "Nejdřív rozhodni, potom nastav plán"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+1d"
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Aktivita není potvrzení"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

@@ -59,4 +59,9 @@ path = "en/architecture/self-hosted-check-ins/"
 status = "simulated"
 status_label = "simulated"
 title = "Self-hosted check-in and escalation workflows"
+
+[[extra.more]]
+description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
+path = "en/about/paper/"
+title = "Silence Is Not Evidence: The Design of Grand Finale"
 +++

@@ -51,6 +51,15 @@ produces a trace of what it *would* do, and it executes nothing.
 
 Site: <https://korczis.github.io/grand-finale/> · Wiki: <https://github.com/korczis/grand-finale/wiki>
 
+New here? [About](https://korczis.github.io/grand-finale/en/about/) tells the project at five lengths, from one
+sentence to [a detailed paper](https://korczis.github.io/grand-finale/en/about/paper/)
+([česky](https://korczis.github.io/grand-finale/o-projektu/)).
+The guide gives every [role](https://korczis.github.io/grand-finale/en/people/),
+[action](https://korczis.github.io/grand-finale/en/actions/),
+[message](https://korczis.github.io/grand-finale/en/feedback/) and
+[event](https://korczis.github.io/grand-finale/en/activity/) of a plan a page of its own that plays
+the moment it happens, from [`registry/catalog/`](registry/catalog/README.md).
+
 ## Who it is for
 
 These are not marketing personas. Each one is a different configuration of the same engine.

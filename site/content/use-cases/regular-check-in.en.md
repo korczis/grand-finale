@@ -10,21 +10,24 @@ actors = ["Principal (synthetic)"]
 alt = "scenare/bezne-potvrzeni/"
 alt_lang = "cs"
 audiences = []
+cli = "grand-finale simulate fixtures/scenarios/timely-confirmation.scenario.json --json"
 connectors_release = []
+editor = "en/simulate/"
 id = "regular-check-in"
-inputs = ["A challenge every 14 days, a 7-day window", "A reply bound to the plan, cycle and challenge"]
+inputs = ["A [challenge](/grand-finale/en/glossary/#challenge) every 14 days, a 7-day [window](/grand-finale/en/glossary/#window)", "A reply bound to the [plan](/grand-finale/en/glossary/#plan), [cycle](/grand-finale/en/glossary/#cycle) and challenge"]
 kind = "use_case"
 lang = "en"
 og_alt = "A regular check-in: you answer and nothing happens – A Grand Finale card illustrating the made-up people the page is for: The most common path: a challenge arrives, you answer with a code or a…"
 og_image = "social/en/use-case-regular-check-in.png"
-outcome = "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."
+outcome = "The window ends confirmed, the [cycle closes](/grand-finale/en/glossary/#complete), the [friends](/grand-finale/en/glossary/#friend) hear nothing and nothing is sent."
 path = "en/use-cases/regular-check-in/"
 recipients = "Nobody receives anything; neither friends nor recipients learn about the cycle."
 sim_path = "en/simulate/regular-check-in/"
 situation = "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code."
-table = [["Normal course", "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code.", "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent."], ["Exception", "A reply to an old challenge", "Rejected; the window keeps running"], ["Exception", "Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running"]]
+table = [["Normal course", "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code.", "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent.", ["The cycle closes calmly"]], ["Exception", "A reply to an old challenge", "Not counted; the window keeps running", ["The cycle keeps running"]], ["Exception", "Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running", ["The cycle keeps running"]]]
 timeline_alt = "Timeline (derived from the simulation): A regular check-in: you answer and nothing happens"
 title_tag = "A regular check-in: you answer and nothing happens · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -262,6 +265,95 @@ path = "en/features/evidence-verification/"
 status = "implemented"
 title = "Evidence verification"
 
+[[extra.guide]]
+key = "actions"
+title = "Actions"
+
+[[extra.guide.items]]
+description = "You answer a challenge with your signature or code while the window is open. Only an answer to this challenge and cycle counts; being online does not."
+id = "confirm-check-in"
+path = "en/actions/confirm-a-check-in/"
+title = "Confirm a check-in: say deliberately that you are fine"
+
+[[extra.guide]]
+key = "feedback"
+title = "Feedback"
+
+[[extra.guide.items]]
+description = "At the start of a cycle the plan sends you a fresh challenge with a deadline. You answer with your signature or the code and that is it. It means nothing more."
+id = "challenge-notice"
+path = "en/feedback/challenge-notice/"
+title = "Challenge notice: the plan asks whether you are well"
+
+[[extra.guide.items]]
+description = "When the plan has verified your answer and matched it to this challenge, it says so and when the next one comes. Until then, do not assume it counts."
+id = "confirmation-receipt"
+path = "en/feedback/confirmation-receipt/"
+title = "Confirmation receipt: your answer counts"
+
+[[extra.guide.items]]
+description = "At the end of a cycle the plan says how it ended (confirmed, missed or stood down) and when the next one starts. Missed never means something happened to you."
+id = "cycle-closed"
+path = "en/feedback/cycle-closed/"
+title = "Cycle closed: how it ended and what comes next"
+
+[[extra.guide]]
+key = "activity"
+title = "Activity"
+
+[[extra.guide.items]]
+description = "Every cycle opens at the moment your plan sets. Its opening is that cycle's first line in the decision trace, and all else in it follows."
+id = "cycle-opened"
+path = "en/activity/cycle-opened/"
+title = "A new cycle opens: the plan checks in on schedule"
+
+[[extra.guide.items]]
+description = "A signed answer to a fresh challenge that arrives inside the window confirms that window. What counts is when the plan received it, not the sender's clock."
+id = "response-received"
+path = "en/activity/response-received/"
+title = "Response received: your deliberate answer to the challenge"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed"]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
+offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"
@@ -275,6 +367,94 @@ id = "evidence-binding"
 path = "en/rules/evidence-binding/"
 status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[extra.sheet]
+else_title = "If it goes another way"
+lead = "This is what almost every cycle looks like. Klára gets a challenge, answers it within a few days, and that is the end of it. Her friends know nothing about it and nothing is sent."
+name = "Klára"
+source = "The times, the exceptions and this digest come from the simulated run:"
+
+[[extra.sheet.else]]
+then = "Not counted; the window keeps running"
+when = "A reply to an old challenge"
+
+[[extra.sheet.else]]
+then = "Confirms nothing; the window keeps running"
+when = "Only activity (a commit without the challenge signature)"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Deliberate confirmation accepted"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The window ends confirmed"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Deliberate confirmation accepted"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The window ends confirmed"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Klára, a made-up character, wants a plan in case she is out of touch for long. But she does not want it to take more than a few seconds of her daily life. And she does not want her friends to get a message each time she is busy."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days in three ways, and Klára has 7 days to answer. One valid answer in any of the ways is enough: a signature with her key, or the code that came in the challenge. Each challenge is new, so an old answer does not fit it."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Klára answered the first challenge after 2 days with a signed commit. The plan checked the signature and closed the cycle as confirmed. The second challenge came right on schedule. This time Klára replied with the code from the SMS, within 1 day. That cycle closed as well. The next one begins at its own time again."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["An answer says only that Klára reacted to this challenge on purpose. The plan knows nothing about the other days until the next one. And since this is a simulation, no e-mail or SMS reaches anyone yet."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+scenario = "timely-confirmation"
 
 [extra.sim]
 cycles = 2
@@ -486,4 +666,10 @@ node_kind = "complete"
 offset = "+15d"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+name = "Klára"
+paragraph = "The plan sent Klára a challenge by e-mail, SMS and in a Git repository. After 2 days she answered it with a signed commit. The plan checked that the answer belonged to this challenge and closed the cycle. The next one came 14 days after the first, and within 1 day Klára answered it with the code from the SMS. The plan did not ask her friends, the nodes stayed idle and nobody received anything."
+perex = "This is what almost every cycle looks like. Klára gets a challenge, answers it within a few days, and that is the end of it. Her friends know nothing about it and nothing is sent."
+sentence = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 +++

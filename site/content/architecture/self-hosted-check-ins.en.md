@@ -8,9 +8,8 @@ weight = 6
 [extra]
 alt = "architektura/samohostovane-kontroly/"
 alt_lang = "cs"
-graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: Self-hosted check-in and escalation workflows"
-graph_src = "gen/graph/journalist.en.json"
+graph_src = "gen/graph/arch-self-hosted-workflows.en.json"
 id = "self-hosted-workflows"
 kind = "architecture"
 lang = "en"
@@ -131,4 +130,4 @@ cargo run -p gf-cli -- simulate fixtures/scenarios/silent-release.scenario.json 
 cargo run -p gf-cli -- check fixtures/scenarios
 ```
 
-The state directory holds an append-only log (`log.jsonl`), the ledger of executed effects (`executed.txt`), the outbox (`outbox.jsonl`) and the trace. A second run checks that the stored log is a prefix of the new one and executes only effects that have not run. Real channels and an outbound executor are not part of this public scaffold.
+The state directory holds an append-only log (`log.jsonl`), the ledger of executed [effects](/grand-finale/en/glossary/#action) (`executed.txt`), the outbox (`outbox.jsonl`) and the [trace](/grand-finale/en/glossary/#trace). A second run checks that the stored log is a prefix of the new one and executes only effects that have not run. Real [channels](/grand-finale/en/glossary/#channel) and an outbound executor are not part of this public scaffold.

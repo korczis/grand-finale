@@ -8,9 +8,8 @@ weight = 1
 [extra]
 alt = "architektura/model-planu/"
 alt_lang = "cs"
-graph = "gen/plan.svg"
 graph_alt = "Graph of the reference plan: What you declare, what is inferred and what the runtime enforces"
-graph_src = "gen/graph/journalist.en.json"
+graph_src = "gen/graph/arch-plan-model.en.json"
 id = "plan-model"
 kind = "architecture"
 lang = "en"
@@ -107,12 +106,12 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 path = "crates/gf-model/src/canonical.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/canonical.rs"
 +++
-**Declared** are identity and keys, channels, the schedule, deadlines, Rhai rules, recipients, action permissions, thresholds and coordination. They are fields of the `grand-finale.plan/v1` document; an unknown field is refused.
+**Declared** are identity and keys, [channels](/grand-finale/en/glossary/#channel), the [schedule](/grand-finale/en/glossary/#schedule), deadlines, Rhai rules, recipients, [action](/grand-finale/en/glossary/#action) permissions, thresholds and coordination. They are fields of the `grand-finale.plan/v1` document; an [unknown](/grand-finale/en/glossary/#unknown) field is refused.
 
-**Inferred** are the node order (Kahn's topological order from AlgoGlyph), required capabilities, implicit pauses for unhandled `unknown`, the number of paths to an action and unreachable nodes. The editor shows them; the validator computes them.
+**Inferred** are the node order (Kahn's topological order from AlgoGlyph), required capabilities, implicit [pauses](/grand-finale/en/glossary/#pause) for unhandled `unknown`, the number of paths to an action and unreachable nodes. The editor shows them; the [validator](/grand-finale/en/glossary/#validator) computes them.
 
 **Generated** are the JSON schemas, the node palette, diagrams, capability tables and this site. `cargo xtask gen` writes them and CI refuses stale output.
 
-**Enforced** are structure, references, bounds, invariant S1, the revision signature and, at runtime, invariant R1, evidence verification and the bounds of policy answers. The user interface is never the authority boundary.
+**Enforced** are structure, references, bounds, [invariant S1](/grand-finale/en/glossary/#invariants), the [revision](/grand-finale/en/glossary/#plan-revision) signature and, at runtime, invariant R1, evidence verification and the bounds of [policy](/grand-finale/en/glossary/#policy) answers. The user interface is never the authority boundary.
 
-The plan digest is SHA-256 over GF-CJ1 canonical JSON (an integers-only RFC 8785 profile) without `authorization` and without the editor layout `ui`.
+The [plan digest](/grand-finale/en/glossary/#plan-digest) is SHA-256 over [GF-CJ1 canonical JSON](/grand-finale/en/glossary/#canonical-json) (an integers-only RFC 8785 profile) without `authorization` and without the editor layout `ui`.
