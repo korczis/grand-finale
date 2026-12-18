@@ -11,7 +11,8 @@
 //   node scripts/readme-index.mjs --json     print the index: [{path, title, description, ...}]
 //   node scripts/readme-index.mjs --site D   render the README tree as Zola content into D (English
 //                                            pages, D = site/content/docs, served at /en/docs/)
-//   node scripts/readme-index.mjs --wiki D   render the README tree as GitHub wiki pages into D
+//   node scripts/readme-index.mjs --wiki D   render the folder READMEs as GitHub wiki pages into D
+//                                             (Home and _Sidebar are wiki-sync's, docs/wiki/)
 //
 // The folder set is derived from git (tracked plus untracked, minus ignored), so a folder exists
 // for the index exactly when git would see a file in it. Rule: project.every-folder-has-a-readme.
@@ -364,18 +365,19 @@ function writeSite(outDir, index) {
 
 const wikiName = (dir) => (dir ? dir.split('/').map(siteSegment).join('-') : 'Home');
 
+// The wiki's Home and _Sidebar belong to scripts/wiki-sync.sh (docs/wiki/): it writes the
+// technical map and links these folder pages under "Repository tree". This renderer writes the
+// folder pages only, so the two writers never overwrite each other (agreed 2026-12-18).
 function writeWiki(outDir, index) {
   fs.mkdirSync(outDir, { recursive: true });
-  const sidebar = ['**[Grand Finale](Home)**', ''];
   for (const e of [...index.values()].sort((a, b) => a.dir.localeCompare(b.dir))) {
-    const { fm, body } = parseReadme(render(e, index));
+    if (!e.dir) continue;
+    const { body } = parseReadme(render(e, index));
     const content = rewriteAssets(rewriteLinks(body, e.dir, index, (d) => wikiName(d)), e.dir, `${REPO_URL}/raw/main/site/static/`);
     const head = `> Generated from [\`${e.readme}\`](${REPO_URL}/blob/main/${e.readme}) by ` +
       '`scripts/readme-index.mjs --wiki`; edit the README, not this page.\n';
     fs.writeFileSync(path.join(outDir, `${wikiName(e.dir)}.md`), `${head}\n${content.replace(/^\n*/, '')}`);
-    if (e.dir) sidebar.push(`${'  '.repeat(e.dir.split('/').length - 1)}- [${fm.title}](${wikiName(e.dir)})`);
   }
-  fs.writeFileSync(path.join(outDir, '_Sidebar.md'), `${sidebar.join('\n')}\n`);
 }
 
 // --- main -----------------------------------------------------------------------------------

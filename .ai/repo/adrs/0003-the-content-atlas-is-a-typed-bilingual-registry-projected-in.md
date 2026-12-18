@@ -31,11 +31,12 @@ Zola is a projection: `xtask gen` writes the content and `--check` refuses drift
 that is a module in the sense of ADR 0001 is referenced from the atlas by its module id; the
 human-facing records (audiences, use cases, stories, applications) stay in the registry.
 
-The URL scheme is the open point of this ADR. The specification asks for `/cs/` and `/en/`
-prefixes; the current site serves Czech unprefixed at `/`. Zola 0.23.6 serves its default
-language without a prefix, so a `/cs/` prefix needs either a content-path projection or
-`/` as a language chooser. Until the owner decides, the current scheme stands and every route
-is produced by one route function, so the change is one edit.
+The URL scheme: the atlas specification asked for `/cs/` and `/en/` prefixes. The owner's Czech
+site mandate of 2026-12-17 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e) settled it with a
+route table: Czech unprefixed at `/` (`/pravidla/`, `/simulace/`, ...), English under `/en/`
+(`/en/rules/`, `/en/simulate/`, ...), and "Zachovej existující veřejné adresy" (keep existing
+public addresses). That is the scheme Zola 0.23.6 serves natively with Czech as the default
+language; every route is still produced by one route function.
 
 ## Alternatives rejected
 

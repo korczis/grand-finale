@@ -1,0 +1,190 @@
+# Grand Finale invariants INV-001 .. INV-015: the Lean theorem that proves each one over the
+# formal model, the Rust tests and scenario fixtures that exercise the engine, and an honest
+# status. formal/check.py validates this file in CI (.github/workflows/lean.yml).
+#
+# status: one of the seven labels of project.honest-status v2 (proposed, illustrated,
+#   documented, simulated, implemented, integration-tested, operationally verified). It states
+#   what the evidence supports for the invariant in the product, not for the proof. This release
+#   runs only simulated carriers, so no row is above `simulated`.
+# Refused by check.py: a proved row claiming `operationally verified` (a proof is about the
+#   model, never about production); a row with `gap` claiming more than `documented`.
+# gap: a part of the invariant that no Rust test or scenario exercises, or that the engine does
+#   not implement at all (a modelled extension). An empty rust_tests list requires a gap.
+# scenarios_note: why the scenario list is empty while Rust tests cover the invariant.
+
+[[invariant]]
+id = "INV-001"
+title = "No effect without authorization (runtime invariant R1)"
+theorem = "GrandFinale.inv001_no_effect_without_authorization"
+rust_tests = [
+  "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
+  "no_release_without_the_full_path",
+  "static_invariant_s1_refuses_unsafe_graphs",
+  "every_fixture_scenario_meets_its_expectation",
+]
+scenarios = ["silent-release", "partition-recovery", "no-agreement"]
+# simulated: gf-engine enforces R1 on synthetic plans and logs (the R1 and proptest tests, three
+# scenarios); every effect it authorizes is a simulated release.
+status = "simulated"
+
+[[invariant]]
+id = "INV-002"
+title = "A missed check-in never yields a death assertion"
+theorem = "GrandFinale.inv002_missed_checkin_never_asserts_death"
+rust_tests = ["no_release_without_the_full_path", "every_fixture_scenario_meets_its_expectation"]
+scenarios = ["automated-activity", "forged-attestations", "timely-confirmation"]
+# simulated: the engine has no death outcome at all; the scenarios show silence and automated
+# activity ending paused without valid no-contact attestations, on synthetic data only.
+status = "simulated"
+
+[[invariant]]
+id = "INV-003"
+title = "Unknown completeness never satisfies verified completeness; unknown pauses"
+theorem = "GrandFinale.inv003_unknown_completeness_pauses"
+rust_tests = [
+  "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
+  "every_fixture_scenario_meets_its_expectation",
+]
+scenarios = ["channel-outage"]
+# simulated: channel-outage drives Ev::healthy to unknown and a pause on a simulated channel;
+# no real channel health is measured in this release.
+status = "simulated"
+
+[[invariant]]
+id = "INV-004"
+title = "Replay isolation by nonce, cycle and plan digest"
+theorem = "GrandFinale.inv004_replay_isolation"
+rust_tests = ["code_is_bound_to_the_statement", "every_fixture_scenario_meets_its_expectation"]
+scenarios = ["forged-and-replayed", "cancel-after-effect"]
+# simulated: forged-and-replayed refuses wrong_cycle, wrong_nonce, bad_code and a forged
+# signature on test keys; the proof assumes signature binding and nonce injectivity.
+status = "simulated"
+
+[[invariant]]
+id = "INV-005"
+title = "Identity binding of responses, attestations and acknowledgments"
+theorem = "GrandFinale.inv005_identity_binding"
+rust_tests = [
+  "sign_and_verify_with_test_keys",
+  "code_is_bound_to_the_statement",
+  "every_fixture_scenario_meets_its_expectation",
+]
+scenarios = ["forged-attestations", "forged-and-replayed"]
+# simulated: identity is checked against public test keys only; no real key is registered.
+status = "simulated"
+
+[[invariant]]
+id = "INV-006"
+title = "An invalid or revoked proof is never accepted"
+theorem = "GrandFinale.inv006_invalid_or_revoked_proof_rejected"
+rust_tests = ["sign_and_verify_with_test_keys", "code_is_bound_to_the_statement"]
+scenarios = ["forged-attestations", "forged-and-replayed"]
+gap = "The engine has no key revocation: the revoked half is a modelled extension (Crypto.revoking in Extensions.lean) with no Rust code, test or scenario. Invalid proofs are refused and tested."
+# documented: invalid proofs are simulated, but the invariant names revocation, which exists
+# only as a written model; check.py caps a row with a gap at documented.
+status = "documented"
+
+[[invariant]]
+id = "INV-007"
+title = "Friend attestation is not node agreement"
+theorem = "GrandFinale.inv007_attestation_is_not_agreement"
+rust_tests = [
+  "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
+  "every_fixture_scenario_meets_its_expectation",
+]
+scenarios = ["conflicting-attestations", "no-agreement"]
+# simulated: no-agreement has a met quorum and no coordinator agreement, and pauses.
+status = "simulated"
+
+[[invariant]]
+id = "INV-008"
+title = "An active cycle keeps its pinned plan version"
+theorem = "GrandFinale.inv008_cycle_keeps_pinned_plan"
+rust_tests = [
+  "unauthorized_or_stale_revisions_pause",
+  "layout_does_not_change_the_digest_but_content_does",
+  "export_and_reimport_keep_semantics",
+]
+scenarios = []
+scenarios_note = "Every scenario runs one authorized plan; revisions are exercised by the Rust tests only."
+# simulated: unauthorized and stale revisions pause in gf-engine tests on synthetic plans.
+status = "simulated"
+
+[[invariant]]
+id = "INV-009"
+title = "Recipient authorization"
+theorem = "GrandFinale.inv009_recipient_authorization"
+rust_tests = []
+scenarios = []
+gap = "validate.rs refuses an undeclared recipient (unknown_recipient), but no Rust test or scenario feeds one; the scenarios only release to declared recipients."
+# documented: the check is written and proved over the model; nothing runs its refusal.
+status = "documented"
+
+[[invariant]]
+id = "INV-010"
+title = "Private-delivery authorization never implies public"
+theorem = "GrandFinale.inv010_private_never_implies_public"
+rust_tests = []
+scenarios = []
+gap = "Modelled extension: the engine has no delivery audience; Audience, Grant and permits exist only in Extensions.lean."
+# documented: a written and proved model of a mechanism the engine does not have.
+status = "documented"
+
+[[invariant]]
+id = "INV-011"
+title = "Cancel before the end of the hold wins (inclusive tie)"
+theorem = "GrandFinale.inv011_cancel_before_hold_end_wins"
+rust_tests = ["cancellation_versus_decision_ordering", "every_fixture_scenario_meets_its_expectation"]
+scenarios = ["cancel-during-hold", "cancel-after-effect", "late-confirmation"]
+# simulated: the ordering test and three scenarios exercise find_cancel's inclusive end on a
+# simulated release; the Lean witness checks the tie at exactly the end of the hold.
+status = "simulated"
+
+[[invariant]]
+id = "INV-012"
+title = "Insufficient evidence never authorizes an irreversible effect"
+theorem = "GrandFinale.inv012_insufficient_evidence_never_authorizes"
+rust_tests = [
+  "no_release_without_the_full_path",
+  "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
+  "every_fixture_scenario_meets_its_expectation",
+]
+scenarios = ["automated-activity", "channel-outage", "forged-attestations", "conflicting-attestations"]
+# simulated: four scenarios with insufficient evidence pause; no effect is real.
+status = "simulated"
+
+[[invariant]]
+id = "INV-013"
+title = "Idempotent effect intent"
+theorem = "GrandFinale.inv013_idempotent_effect_intent"
+rust_tests = [
+  "restart_replays_the_log_and_runs_each_effect_once",
+  "store_is_append_only",
+  "evaluation_is_deterministic_and_replays_from_the_log",
+]
+scenarios = ["silent-release", "partition-recovery"]
+# simulated: the outbox is the simulated sink; real adapters are inert and execute nothing.
+status = "simulated"
+
+[[invariant]]
+id = "INV-014"
+title = "Well-formed state is preserved"
+theorem = "GrandFinale.inv014_wellformed_state_preserved"
+rust_tests = [
+  "non_monotonic_and_misnumbered_entries_are_refused",
+  "event_order_in_the_input_does_not_change_decisions",
+  "unknown_fields_and_bad_inputs_are_refused",
+]
+scenarios = ["malformed-and-duplicates", "forged-and-replayed"]
+# simulated: ingest refusals are tested on synthetic logs.
+status = "simulated"
+
+[[invariant]]
+id = "INV-015"
+title = "A secret is never released through a public connector without declassification"
+theorem = "GrandFinale.inv015_secret_needs_declassification"
+rust_tests = []
+scenarios = []
+gap = "Modelled extension: the engine has no classification, connector audience or declassification (Extensions.lean). Its engine half, validate.rs refusing a real document (real_document, unknown_document), has no Rust test or scenario either."
+# documented: written and proved over the model only.
+status = "documented"

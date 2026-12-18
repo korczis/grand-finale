@@ -19,7 +19,6 @@ Tera templates of the site: the shell, the landing, one section page per folder 
 | File | What it is |
 |---|---|
 | [404.html](404.html) | Not found, in both languages, with the way back to each home and section. |
-| [base.html](base.html) | Shell of every page in both languages. |
-| [docs.html](docs.html) | One page per folder of the repository (the README tree, English, under /en/docs/): a sidebar tree, the README, its subfolders and the table of contents. |
+| [base.html](base.html) | Shell of every page in both languages: the Flowbite Pro application shell (a fixed top bar, a sidebar that is a drawer on phones and persistent from lg, the content beside it). |
 
 <!-- readme-index:end -->

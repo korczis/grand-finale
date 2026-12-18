@@ -1,0 +1,145 @@
+# Evidence and Trust: log ingestion, statement binding, signatures, and what is refused
+
+The engine decides only on evidence in an append-only log, and it is strict about what counts.
+Silence alone never confirms anything, and noise never releases anything. This page is written
+from `crates/gf-model/src/evidence.rs`, `crates/gf-model/src/crypto.rs` and
+`crates/gf-engine/src/eval.rs`; the evaluator's own documentation points here.
+
+> **Landing note.** The evidence model and evaluator land with PR #1 (`feat/engine-simulator`).
+> The decision is [ADR 0003](https://github.com/korczis/grand-finale/blob/main/docs/adr/0003-evidence-and-confirmation.md),
+> landing with PR #2. In this release every log entry comes from the simulator
+> (`source: simulator`) and is signed with the published test keys.
+> The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
+
+## Status
+
+| Part | Status |
+|---|---|
+| Ingestion, binding, signature verification, decision rules | implemented |
+| The evidence itself (responses, health reports, attestations, acknowledgments) | simulated |
+| Real channel health observation and delivery receipts | proposed (the real carriers are inert) |
+
+## The log
+
+Document `grand-finale.evidence/v1`. Each entry is `{seq, at, source, evidence}`.
+
+- **The host assigns position and time.** `seq` is the position from 0; `at` is the host's receive
+  time. A sender's claimed time never places evidence in a window.
+- **Entries after `now` do not exist yet.** Evaluation stops reading at the first entry received
+  after the caller's `now`.
+- **Refused at ingestion:** an entry without a valid receive time (`evidence.rejected.bad_time`),
+  an entry whose `seq` is not its index (`evidence.rejected.bad_position`), and an entry received
+  earlier than the one before it (`evidence.rejected.non_monotonic`).
+- **Duplicates count once.** An entry identical (in GF-CJ1) to an earlier one is ignored as
+  `evidence.duplicate`.
+- **Append-only storage.** A stored log accepts only an extension of itself; a log that would
+  rewrite a stored position is refused.
+
+## Evidence kinds
+
+| Kind | Fields | Can it confirm? |
+|---|---|---|
+| `response` | `channel`, `cycle`, `nonce`, `purpose`, `verifier`, `expires_at`, `proof` | Yes, when it answers this cycle's challenge exactly. |
+| `link_fetch` | `channel` | Never: `evidence.rejected.automated_link_fetch`. |
+| `activity` | `source` | Never: `evidence.ignored.activity_is_not_confirmation`. |
+| `channel_health` | `channel`, `from`, `to`, `status` (`healthy`, `degraded`, `down`), `complete` | No; it decides whether silence is verified. |
+| `attestation` | `friend`, `cycle`, `nonce`, `observation`, `basis_digest`, `expires_at`, `signature` | A friend's `contact` can close the cycle as confirmed. |
+| `ack` | `coordinator`, `cycle`, `action`, `round`, `evidence_position`, `deadline`, `vote`, `signature` | No; it is node agreement for an action. |
+| `cancel` | `cycle`, `signature` | No; it stands the cycle down. |
+| `malformed` | `reason` | Never: recorded, never interpreted (`evidence.rejected.malformed`). |
+
+## Statements and binding
+
+Every signed or coded statement is GF-CJ1 JSON with a domain tag, and names the plan digest and
+the cycle, so a signature cannot be reused for another plan, revision, cycle, purpose or
+challenge.
+
+| Tag | Signed by | Binds |
+|---|---|---|
+| `gf.plan/v1` | principal | plan id, revision, digest |
+| `gf.confirm/v1` | principal (or a code derived from it) | plan id, plan digest, cycle, purpose, nonce, channel, verifier, expiry |
+| `gf.attest/v1` | friend | plan digest, cycle, nonce, friend, observation, basis digest, expiry |
+| `gf.ack/v1` | coordinator | plan digest, cycle, action, round, evidence position, deadline, coordinator, vote |
+| `gf.cancel/v1` | principal | plan digest, cycle |
+
+Signatures are Ed25519 (`ed25519-dalek`, RFC 8032) with strict verification. Signature failures
+appear as `evidence.rejected.signature_mismatch`, `.bad_signature_encoding`, `.bad_public_key`
+or `.not_canonical`.
+
+## A deliberate confirmation
+
+A `response` counts only when all of these hold, checked in this order (the rejection rule id in
+brackets):
+
+1. its channel was challenged in this cycle (`evidence.rejected.channel_not_challenged`);
+2. the verifier is the principal (`evidence.rejected.not_principal`);
+3. it names this cycle (`evidence.rejected.wrong_cycle`);
+4. it carries this challenge's nonce (`evidence.rejected.wrong_nonce`);
+5. it names the challenge's purpose (`evidence.rejected.wrong_purpose`);
+6. its expiry is the window's end (`evidence.rejected.wrong_expiry`);
+7. its proof verifies: the code on a code channel (`evidence.rejected.bad_code`) or the
+   principal's signature on a signature channel.
+
+The window needs `required_confirmations` confirmations on **distinct** channels; a second
+response on the same channel counts once (`evidence.counted_once`).
+
+**What a code proves.** On code channels (e-mail, SMS) the code is the first 10 hex digits of
+SHA-256 over the challenge statement, which the challenge delivers. It shows that someone read
+the challenge and typed the code back, which a link fetch or routine activity cannot do. It does
+not authenticate the sender by a key; a signature channel does. A plan that needs authentication
+should require a signature channel.
+
+## When silence counts
+
+A window decides on evidence received in its own interval `[start, end)`. If it ends without
+enough confirmations, the engine asks how many challenged channels were reported `healthy` and
+`complete` for the **whole** window, with no gap, by `channel_health` entries received before the
+window ended. Any `degraded`, `down` or incomplete report on a channel disqualifies that channel.
+
+- At least `min_healthy_channels` verified: `elapsed` (`window.elapsed_healthy`), the verified
+  silence an escalation may follow.
+- Fewer: `unknown` (`window.unknown_observation`), which pauses.
+
+A challenge whose channels are all reported down when it is due is `unknown`
+(`challenge.no_channel`).
+
+## Friends' attestations
+
+A friend attests under their own identity for one cycle's escalation. An attestation is refused
+when the friend is not registered on the node (`evidence.rejected.not_registered_friend`), the
+cycle, nonce or expiry is wrong, or the signature fails. Then:
+
+- A second identical observation counts once (`evidence.counted_once`).
+- A friend who attests both `contact` and `no_contact` counts as an abstention and is flagged
+  (`attestation.conflicting`); any conflict makes the quorum indeterminate (`quorum.conflict`),
+  which is `unknown`.
+- `contact` attestations reaching the node's `contact_threshold` close the cycle as confirmed
+  (`attestation.contact_confirmed`).
+- The quorum counts distinct **keys** among the `no_contact` friends.
+
+The free-text basis of an attestation stays with the friend; only its SHA-256 digest is in the
+log.
+
+## Stand-down and order
+
+A valid signed `cancel` for this cycle, or a valid late `response` to this cycle's challenge, is
+a stand-down. Received at or before the end of the hold, it wins (`cancel.stand_down`,
+`evidence.accepted.late_confirmation`); a tie goes to the stand-down. Received after the effect,
+it is recorded (`cancel.after_effect`) and rewrites nothing. A cancel that does not verify is
+rejected with its code.
+
+## Proven by
+
+Fixture scenarios (PR #1), each with an expectation the CI checks: `timely-confirmation`,
+`automated-activity`, `malformed-and-duplicates`, `forged-and-replayed`, `forged-attestations`,
+`conflicting-attestations`, `friend-confirms-contact`, `channel-outage`, `late-confirmation`,
+`cancel-during-hold`, `cancel-after-effect`. Tests in `semantics.rs`:
+`event_order_in_the_input_does_not_change_decisions`,
+`non_monotonic_and_misnumbered_entries_are_refused`, `cancellation_versus_decision_ordering`,
+and the property test `no_release_without_the_full_path` over random noise.
+
+## Related
+
+[[Glossary]] · [[Threat Model]] · [[Cycle Evaluation]] ·
+[Evidence is bound to plan, cycle, purpose and challenge](https://korczis.github.io/grand-finale/en/rules/evidence-binding/) ·
+[A deliberate confirmation closes the cycle](https://korczis.github.io/grand-finale/en/rules/deliberate-confirmation/)

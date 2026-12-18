@@ -21,5 +21,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 | [readme-index.mjs](readme-index.mjs) | readme-index: every folder of the repository carries a README.md that is the signpost to its subfolders and files, with Zola-compatible front matter, kept current by this script. |
 | [site-build.mjs](site-build.mjs) | The one build of the site, run by CI (.github/workflows/pages.yml) and by hand alike, so the tested build is the deployed build. |
 | [terminal-session.json](terminal-session.json) | The terminal session the README's animated SVG and the landing's live terminal both play: real commands with their real closing lines (counts omitted so the recording stays true as the repository grows). |
+| [wiki-sync.sh](wiki-sync.sh) | Publish docs/wiki to the GitHub wiki: show each page's diff, apply only that diff, gate drift. |
+| [wiki-sync.test.sh](wiki-sync.test.sh) | Self-test of scripts/wiki-sync.sh and of `readme-index.mjs --wiki`, hermetic: a seeded local bare repository stands in for the GitHub wiki, so nothing is cloned or pushed over the network. |
 
 <!-- readme-index:end -->

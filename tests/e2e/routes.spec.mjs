@@ -34,7 +34,6 @@ test('every hreflang pair is reciprocal', () => {
   }
   let pairs = 0;
   for (const [url, alts] of heads) {
-    if (url.includes('/en/docs/')) continue;
     expect(alts.cs, url).toBeTruthy();
     expect(alts.en, url).toBeTruthy();
     expect(alts['x-default'], url).toBe(alts.cs);

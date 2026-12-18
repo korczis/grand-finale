@@ -1,0 +1,7 @@
+# The Lake package of the Grand Finale formal model: core Lean 4 only, no Mathlib.
+name = "GrandFinale"
+version = "0.1.0"
+defaultTargets = ["GrandFinale"]
+
+[[lean_lib]]
+name = "GrandFinale"

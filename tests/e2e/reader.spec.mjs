@@ -4,7 +4,7 @@
 import { BASE, expect, test } from './fixtures.mjs';
 
 const PAGES = ['', 'en/', 'pro-koho/novinari/', 'en/use-cases/friend-confirmation/', 'pravidla/vedome-potvrzeni/',
-  'en/simulate/digital-archive-handover/', 'en/features/', 'otazky/', 'en/architecture/plan-model/', 'en/docs/'];
+  'en/simulate/digital-archive-handover/', 'en/features/', 'otazky/', 'en/architecture/plan-model/'];
 
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -13,7 +13,7 @@ test.describe('phone', () => {
       expect((await page.goto(BASE + p)).status()).toBe(200);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
       expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))).toBeGreaterThanOrEqual(16);
-      await expect(page.locator('[data-collapse-toggle=navbar-main]')).toBeVisible();
+      await expect(page.locator('nav[aria-label=Main] [data-drawer-toggle=sidebar]')).toBeVisible();
       const small = await page.evaluate(() => [...document.querySelectorAll('nav[aria-label=Main] a, nav[aria-label=Main] button')]
         .filter((e) => e.offsetParent !== null)
         .map((e) => [e.textContent.trim() || e.getAttribute('aria-label'), e.getBoundingClientRect()])
@@ -21,12 +21,26 @@ test.describe('phone', () => {
       expect(small).toEqual([]);
     });
   }
-  test('phone menu opens and leads on', async ({ page }) => {
+  test('phone sidebar opens and leads on', async ({ page }) => {
     await page.goto(`${BASE}en/`);
-    await page.locator('[data-collapse-toggle=navbar-main]').click();
-    await page.locator('#navbar-main a', { hasText: 'Rules' }).click();
+    await expect(page.locator('#sidebar')).toHaveJSProperty('inert', true);
+    await page.locator('[data-drawer-toggle=sidebar]').click();
+    await expect(page.locator('#sidebar')).toHaveJSProperty('inert', false);
+    await page.locator('#sidebar a', { hasText: 'Rules' }).click();
     await expect(page).toHaveURL(`${BASE}en/rules/`);
   });
+});
+
+test('desktop: the sidebar is persistent, visible to assistive technology and in the tab order', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${BASE}en/features/`);
+  const sidebar = page.locator('#sidebar');
+  await expect(sidebar).toBeVisible();
+  await expect(sidebar).not.toHaveAttribute('aria-hidden', 'true');
+  await expect(sidebar).toHaveJSProperty('inert', false);
+  await expect(page.locator('[data-drawer-toggle=sidebar]')).toBeHidden();
+  await sidebar.locator('a', { hasText: 'Rules' }).click();
+  await expect(page).toHaveURL(`${BASE}en/rules/`);
 });
 
 test('keyboard: skip link first, simulation steps by Enter', async ({ page }) => {
@@ -104,4 +118,75 @@ test('an audience at risk is told plainly that this release protects no one yet'
     await expect(page.locator('[data-at-risk]')).toContainText('protects no one yet');
   }
   await expect(page.locator('#story ~ p').first()).toContainText('Amira');
+});
+
+test('theme toggle switches html.dark and keeps it across a reload', async ({ page }) => {
+  await page.goto(`${BASE}en/`);
+  const html = page.locator('html');
+  const dark = await html.evaluate((e) => e.classList.contains('dark'));
+  await page.locator('nav[aria-label=Main] button[x-data="theme"]').click();
+  await expect(html).toHaveClass(dark ? /^(?![\s\S]*\bdark\b)/ : /\bdark\b/);
+  expect(await page.evaluate(() => localStorage.getItem('color-theme'))).toBe(dark ? 'light' : 'dark');
+  await page.reload();
+  await expect(html).toHaveClass(dark ? /^(?![\s\S]*\bdark\b)/ : /\bdark\b/);
+});
+
+// The browser's clipboard needs a permitted, focused document; each test decides what it does.
+const clipboard = (page, ok) =>
+  page.addInitScript((ok) => {
+    Object.defineProperty(Clipboard.prototype, 'writeText', {
+      configurable: true,
+      value: async (t) => {
+        if (!ok) throw new DOMException('Write permission denied.', 'NotAllowedError');
+        window.__copied = t;
+      },
+    });
+  }, ok);
+
+test('a code window copies its code and says so', async ({ page }) => {
+  await clipboard(page, true);
+  await page.goto(`${BASE}funkce/pravidelne-vyzvy/`);
+  // The configuration sits behind the engineers' door; open it first.
+  await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
+  const copy = page.locator('main figure button').first();
+  await copy.click();
+  await expect(copy).toHaveText('Copied');
+  const code = await page.locator('main figure pre').first().innerText();
+  expect(await page.evaluate(() => window.__copied)).toBe(code);
+  await expect(copy).toHaveText('Copy', { timeout: 4000 });
+});
+
+test('a refused clipboard says so and selects the code', async ({ page }) => {
+  await clipboard(page, false);
+  await page.goto(`${BASE}funkce/pravidelne-vyzvy/`);
+  // The configuration sits behind the engineers' door; open it first.
+  await page.locator('main details[data-engineers]').evaluateAll((ds) => ds.forEach((d) => { d.open = true; }));
+  const copy = page.locator('main figure button').first();
+  await copy.click();
+  await expect(copy).toHaveText('Copy failed: selected');
+  const code = await page.locator('main figure pre').first().innerText();
+  expect((await page.evaluate(() => String(getSelection()))).trim()).toBe(code.trim());
+});
+
+test('search opens on its button and closes on Escape', async ({ page }) => {
+  await page.goto(`${BASE}en/`);
+  await page.locator('nav[aria-label=Main] button', { hasText: 'Search' }).click();
+  await expect(page.locator('#site-search')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#site-search')).toBeHidden();
+});
+
+test('desktop landing: full-bleed, the sidebar a drawer behind the menu button', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const home of ['', 'en/']) {
+    await page.goto(`${BASE}${home}`);
+    const sidebar = page.locator('#sidebar');
+    await expect(sidebar).toHaveJSProperty('inert', true);
+    expect((await page.locator('#main-content').boundingBox()).x).toBe(0);
+    const toggle = page.locator('nav[aria-label=Main] [data-drawer-toggle=sidebar]');
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+    await expect(sidebar).toHaveJSProperty('inert', false);
+    await expect(sidebar.locator('a').first()).toBeInViewport();
+  }
 });
