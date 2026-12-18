@@ -376,7 +376,7 @@ def unlessWithdrawn (vs : List Vouched) (l : List Entry) (r : Res) (s' : St) : R
 `minHealthy` challenged channels were verified healthy and complete for the whole window by the
 entries the decision read, and `unknown` otherwise. A stand-down among the entries read after the
 window's end ends the cycle. An outage in a window passed earlier pauses it at this window's end, or
-when it is read after that. An elapsed window remembers the channels it stands on. -/
+when it is read after that; a window of a missed cycle before this one is such a window too. An elapsed window remembers the channels it stands on. -/
 def windowStep (cfg : Cfg) (k : Nat) (s : St) (challenge : Ident) (dur : Span) (required : Nat)
     (minHealthy : Nat) : Res :=
   match lk challenge s.challenges with
@@ -660,9 +660,10 @@ def runCycle (cfg : Cfg) (k missed : Nat) : Nat → St → End × St
     | .stop e s' => (e, s')
     | .next s' => runCycle cfg k missed fuel s'
 
-/-- The state a cycle opens with (`run_cycle`: the schedule node, no challenges). -/
-def St.init (sched : Ident) (opn : Instant) (intents : List Intent) : St :=
-  ⟨sched, opn, [], [], [], intents, []⟩
+/-- The state a cycle opens with (`run_cycle`: the schedule node, no challenges). `vs` are the windows
+the missed cycles right before it passed as verified silence. -/
+def St.init (sched : Ident) (opn : Instant) (intents : List Intent) (vs : List Vouched := []) : St :=
+  ⟨sched, opn, [], [], [], intents, vs⟩
 
 /-- `eval.rs`, `MAX_CYCLES`. -/
 def MAX_CYCLES : Nat := 520
@@ -679,13 +680,14 @@ inductive Status
   | awaiting | paused | effected | invalid
   deriving DecidableEq, Repr
 
-/-- The cycle loop of `evaluate_with`. -/
+/-- The cycle loop of `evaluate_with`. A missed cycle hands the silence it stands on to the next one, as
+it hands on the count of misses; a confirmation or a stand-down ends both. -/
 def evalCycles (cfg : Cfg) (sched : Ident) (first every : Instant) :
-    Nat → Nat → Instant → Nat → List Intent → Status × List Intent
-  | 0, _, _, _, ints => (.paused, ints)
-  | fuel + 1, k, opn, missed, ints =>
+    Nat → Nat → Instant → Nat → List Intent → List Vouched → Status × List Intent
+  | 0, _, _, _, ints, _ => (.paused, ints)
+  | fuel + 1, k, opn, missed, ints, vs =>
     if opn > cfg.now then (.awaiting, ints) else
-    let r := runCycle cfg k missed (cfg.plan.nodes.length + 1) (St.init sched opn ints)
+    let r := runCycle cfg k missed (cfg.plan.nodes.length + 1) (St.init sched opn ints vs)
     match r.1 with
     | .pending .. => (.awaiting, r.2.intents)
     | .paused .. => (.paused, r.2.intents)
@@ -693,8 +695,10 @@ def evalCycles (cfg : Cfg) (sched : Ident) (first every : Instant) :
     | .completed res at_ =>
       evalCycles cfg sched first every fuel (k + 1) (nextOpen first every opn at_)
         (if res == .confirmed then 0 else missed + 1) r.2.intents
+        (if res == .confirmed then [] else r.2.vouched)
     | .cancelled at_ =>
       evalCycles cfg sched first every fuel (k + 1) (nextOpen first every opn at_) 0 r.2.intents
+        []
 
 /-- `validate.rs`, fn `validate`, the authorization part: `Valid` only when the authorization
 names the plan's current digest, is by the principal, and its signature verifies over the plan
@@ -725,7 +729,7 @@ def evaluate (crypto : Crypto) (pol : Policies) (hash : Hashes) (digestOf : Plan
   match p.schedule? with
   | some ⟨sched, .schedule every first⟩ =>
     if !authValid crypto p (digestOf p) then (.paused, []) else
-    evalCycles (mkCfg crypto pol hash digestOf p raw now) sched first every MAX_CYCLES 0 first 0 []
+    evalCycles (mkCfg crypto pol hash digestOf p raw now) sched first every MAX_CYCLES 0 first 0 [] []
   | _ => (.invalid, [])
 
 end GrandFinale

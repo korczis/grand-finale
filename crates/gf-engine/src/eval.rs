@@ -258,6 +258,7 @@ struct Settled {
 /// What a window's `elapsed` stands on: the channels that were vouched for, the span they were
 /// vouched for, and how many of them the plan needs. An outage reported later takes one away.
 struct Vouched {
+    cycle: u32,
     node: String,
     from: Instant,
     to: Instant,
@@ -265,6 +266,17 @@ struct Vouched {
     need: usize,
     /// The first log entry the window's decision did not read.
     read: usize,
+}
+
+impl Vouched {
+    /// The window as a step of `cycle` names it.
+    fn name(&self, cycle: u32) -> String {
+        if self.cycle == cycle {
+            self.node.clone()
+        } else {
+            format!("{} of cycle {}", self.node, self.cycle)
+        }
+    }
 }
 
 struct ChallengeInfo {
@@ -317,7 +329,8 @@ struct Ev<'p> {
     last_window: Option<(i64, i64, i64, i64)>,
     /// Challenges issued in the cycle being evaluated.
     challenges: BTreeMap<String, ChallengeInfo>,
-    /// The windows this cycle passed as verified silence.
+    /// The windows passed as verified silence, in this cycle and in the missed ones right before it:
+    /// a policy that counts misses stands on each of them.
     vouched: Vec<Vouched>,
 }
 
@@ -436,16 +449,16 @@ impl<'p> Ev<'p> {
         }
     }
 
-    /// A true report of an outage during a window this cycle passed as verified silence (I0207). It
+    /// A true report of an outage during a window passed as verified silence (I0207). It
     /// takes its channel away from that window for good: a monitor that corrects itself again gives
     /// nothing back.
-    fn note_outage(&mut self, cycle: u32, node: &str, position: usize) {
+    fn note_outage(&mut self, cycle: u32, node: Option<&str>, position: usize) {
         let (seq, at) = (self.log[position].seq, self.log[position].at);
-        for (window, channel, left, need) in self.withdraw(position) {
+        for (window, channel, left, need) in self.withdraw(cycle, position) {
             self.ev(
                 at,
                 Some(cycle),
-                Some(node),
+                node,
                 "accepted",
                 "evidence.accepted.late_outage",
                 format!("{channel} was not healthy for the whole of {window} after all: {left} verified channel(s) left, {need} needed"),
@@ -464,7 +477,7 @@ impl<'p> Ev<'p> {
         summary: &mut CycleSummary,
     ) -> Option<End> {
         let short = self.vouched.iter().find(|v| v.channels.len() < v.need)?;
-        let window = short.node.clone();
+        let window = short.name(cycle);
         self.ev(
             at,
             Some(cycle),
@@ -494,13 +507,13 @@ impl<'p> Ev<'p> {
         position: usize,
         summary: &mut CycleSummary,
     ) -> Option<End> {
-        self.note_outage(cycle, node, position);
+        self.note_outage(cycle, Some(node), position);
         self.pause_unverified(cycle, node, self.log[position].at, summary)
     }
 
     /// Take away the channels this log entry says were not healthy in a window already passed:
     /// the window, the channel, how many remain and how many the plan needs.
-    fn withdraw(&mut self, position: usize) -> Vec<(String, String, usize, usize)> {
+    fn withdraw(&mut self, cycle: u32, position: usize) -> Vec<(String, String, usize, usize)> {
         let e = &self.log[position];
         let Evidence::ChannelHealth { channel, .. } = e.ev else {
             return Vec::new();
@@ -510,7 +523,7 @@ impl<'p> Ev<'p> {
             let mut said = Observed::new(v.from, v.to);
             said.add(channel, e);
             if said.failed && v.channels.remove(channel) {
-                taken.push((v.node.clone(), channel.clone(), v.channels.len(), v.need));
+                taken.push((v.name(cycle), channel.clone(), v.channels.len(), v.need));
             }
         }
         taken
@@ -687,7 +700,6 @@ impl<'p> Ev<'p> {
         let mut t = open;
         let mut node = plan.schedule().expect("validated").id.clone();
         self.challenges.clear();
-        self.vouched.clear();
         let mut attests: BTreeMap<String, AttestResult> = BTreeMap::new();
         let mut path: Vec<(String, String, String)> = Vec::new();
         self.ev(
@@ -819,7 +831,7 @@ impl<'p> Ev<'p> {
                     for i in self.entries_in(ws, we) {
                         // While this window is open the principal may still answer or call for help,
                         // so an outage in an earlier one is noted here and acts at the end.
-                        self.note_outage(k, &node, i);
+                        self.note_outage(k, Some(&node), i);
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
                         if let Some(r) = self.cancel_valid(k, ev) {
                             if r.is_ok() {
@@ -1037,6 +1049,7 @@ impl<'p> Ev<'p> {
                             Some((healthy as i64, ch.channels.len() as i64, activity, rejected));
                         if healthy >= need {
                             self.vouched.push(Vouched {
+                                cycle: k,
                                 node: node.clone(),
                                 from: ws,
                                 to: we,
@@ -1940,7 +1953,7 @@ impl<'p> Ev<'p> {
         // So is a late outage: the effect was decided on the reports there were.
         for i in self.log.partition_point(|e| e.at <= he)..self.log.len() {
             let (seq, at) = (self.log[i].seq, self.log[i].at);
-            for (window, channel, ..) in self.withdraw(i) {
+            for (window, channel, ..) in self.withdraw(k, i) {
                 self.ev(
                     at,
                     Some(k),
@@ -2146,6 +2159,9 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
                 deadlines: BTreeMap::new(),
             };
             ev.last_window = None;
+            if missed == 0 {
+                ev.vouched.clear();
+            }
             let end = ev.run_cycle(k, open, missed, &mut summary);
             let st = match end {
                 End::Pending {
@@ -2199,6 +2215,14 @@ pub fn evaluate_with(plan: &Plan, report: &Report, log: &[LogEntry], now: Instan
                     };
                     cycles.push(summary);
                     open = ev.next_open(open, at);
+                    // No step reads what comes before the next cycle opens. An outage in a missed
+                    // cycle's window is noted here and acts where the next window ends without an
+                    // answer, so the principal is asked once more before anything stops.
+                    if missed > 0 {
+                        for i in ev.entries_in(at, open) {
+                            ev.note_outage(k, None, i);
+                        }
+                    }
                     None
                 }
                 End::Cancelled { at } => {

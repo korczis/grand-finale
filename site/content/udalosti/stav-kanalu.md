@@ -217,4 +217,4 @@ Hlášení, že kanál fungoval, nemá v rozhodovací stopě vlastní řádek. U
 
 Hlášený výpadek má ještě jeden důsledek: když v okamžiku výzvy nefunguje žádný z jejích kanálů, výzva se vůbec nevydá a výsledek je neznámý stav.
 
-Když se o výpadku v okně dozví plán až později, zapíše to a kanál přestane počítat. Zbude-li jich méně, než plán potřebuje, mlčení už není ověřené a plán se pozastaví dřív, než se něco stane. Po účinku se taková zpráva jen zaznamená.
+Když se o výpadku v okně dozví plán až později, zapíše to a kanál přestane počítat. Zbude-li jich méně, než plán potřebuje, mlčení už není ověřené a plán se pozastaví dřív, než se něco stane. Platí to i o cyklu, který už skončil jako zmeškaný a plán ho počítá. Tam se tě ale plán nejdřív zeptá znovu a zastaví se, až když neodpovíš. Po účinku se taková zpráva jen zaznamená.

@@ -76,7 +76,7 @@ pub enum Act {
     /// Routine activity: a commit, a scheduled post, a hashtag, a chain transaction.
     Activity { source: String },
     /// A channel monitor reports health for [after, after + span). It is received once it can be
-    /// true, or later: `received` after the cycle opened.
+    /// true, or later: `received` after the cycle opened. An earlier time is refused, not moved.
     Health {
         channel: String,
         span: String,
@@ -556,7 +556,14 @@ fn materialize(
                 Some(after) => open + parse_span(after).map_err(|x| x.0)?,
                 None => known,
             };
-            return Ok(vec![(said.max(known), report)]);
+            if said < known {
+                return Err(Missing::Invalid(format!(
+                    "a report on {channel} cannot be received at {}: it is true only from {} on",
+                    format_instant(said),
+                    format_instant(known)
+                )));
+            }
+            return Ok(vec![(said, report)]);
         }
         Act::Attest {
             friend,

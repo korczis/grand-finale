@@ -49,6 +49,12 @@ handed over, although the plan already held the proof that the silence was never
 9. **A correction gives nothing back.** A monitor that reports an outage and then takes it back leaves
    the channel uncounted, as inside the window. Nobody can tell which of the two reports is the mistake,
    and a pause can be undone by a new revision, an effect cannot.
+10. **A counted miss stands on its silence too.** A plan may act on the second miss in a row. The windows
+    of the missed cycles right before the current one are therefore kept with the count, and a
+    confirmation or a stand-down ends both. A report about such a window that arrives after its cycle
+    closed is noted when it is received; as in 7, it acts when the current window ends without an answer,
+    or at once when that window has already passed. One true report thus leads to the same end whether it
+    came before its cycle closed or after it.
 
 ## What a longer log may change
 
@@ -58,8 +64,12 @@ This is the sentence to test. Take a log and a longer one that begins with it.
 - **From the first new entry on, the end of an undecided cycle may change**: a cycle that waited, or that
   would have reached its effect, may be paused.
 
-One older fault breaks the first point and is not repaired here: a round that fails early writes the next
-one with its future time (I0210).
+Two older faults break the first point and are not repaired here:
+
+- A round that fails early writes the next one with its future time (I0210).
+- At the very second a hold ends, the engine already answers `effected`, although a stand-down or an
+  outage received in that same second still stops the effect. A host that acted on the first answer has
+  acted (I0213). A host that evaluates later than that second is not affected.
 
 ## Alternatives rejected
 
@@ -75,6 +85,11 @@ one with its future time (I0210).
   always could. The trace names the channel, the window and the report.
 - A scenario may say when a report is received: `received`, measured from the opening of the cycle.
   Without it the simulated monitors report as before.
+- A monitor that reports `healthy` with `complete: false` takes its channel away as an outage does, also
+  after a complete healthy report. It says that something may not have been delivered, and the window
+  reads the same pair in the same way. A monitor should report spans it has finished, not a running one.
+- A scenario that asks for a report before it can be true is told so (`unmaterialized`); the simulator no
+  longer moves the report to a later time in silence.
 - No fixture scenario changes its trace.
 
 ## Evidence
@@ -84,9 +99,15 @@ one with its future time (I0210).
   `an_outage_reported_after_the_effect_is_recorded_and_changes_nothing`,
   `a_monitor_that_takes_its_warning_back_gives_the_silence_nothing`,
   `only_an_outage_of_a_counted_channel_during_the_window_counts`,
-  `a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens`.
+  `a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens`,
+  `a_miss_that_was_an_outage_never_counts_towards_a_release`,
+  `an_answer_forgives_a_miss_that_was_an_outage`,
+  `a_report_cannot_be_received_before_it_is_true`.
+- Point 10 and the two consequences before the last come from the review of #110, which ran 6,000 random
+  logs against the engine and found the miss that still counted.
 - `registry/exceptions.toml`: `contact-outage`, rows `outage-said-late` (the friends, the rounds, the
   hold) and `outage-said-after`.
 - `formal/GrandFinale/GrandFinale/Run.lean`: `runCycle_effected_silence` proves that an effect stands on
   silence no entry received by then contradicts; INV-003 (4) states it, and `Witnesses.lean` runs the
-  late report among the friends, in a round, in the hold, at its very end and after the effect.
+  late report among the friends, in a round, in the hold, at its very end and after the effect, and the
+  late report about a missed cycle before.

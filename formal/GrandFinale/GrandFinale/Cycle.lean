@@ -60,8 +60,9 @@ def IntentsInv (cfg : Cfg) (base : List Intent) (s : St) : Prop :=
 def Inv (cfg : Cfg) (k : Nat) (base : List Intent) (s : St) : Prop :=
   CycleInv cfg k s ∧ IntentsInv cfg base s
 
-theorem inv_init (cfg : Cfg) (k : Nat) (sched : Ident) (opn : Instant) (ints : List Intent) :
-    Inv cfg k ints (St.init sched opn ints) :=
+theorem inv_init (cfg : Cfg) (k : Nat) (sched : Ident) (opn : Instant) (ints : List Intent)
+    (vs : List Vouched) :
+    Inv cfg k ints (St.init sched opn ints vs) :=
   ⟨⟨by simp [St.init], by simp [St.init], by simp [St.init]⟩, fun _ hi => Or.inl hi⟩
 
 theorem inv_advance {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {kind : Kind} {o : Outcome} {t : Instant}
@@ -396,52 +397,55 @@ theorem stepNode_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} (h : 
     · exact h
 
 /-- Every window step passed by `elapsed` left behind what its silence stands on: as many verified
-channels as that window's node needs, over a span of its duration. -/
-def VouchInv (cfg : Cfg) (s : St) : Prop :=
+channels as that window's node needs, over a span of its duration; and what the missed cycles before
+stood on (`vs`) is still held. -/
+def VouchInv (cfg : Cfg) (vs : List Vouched) (s : St) : Prop :=
+  (∀ v ∈ vs, v ∈ s.vouched) ∧
   ∀ st ∈ s.path, st.kind = .window → st.outcome = .elapsed → ∃ v ∈ s.vouched, v.node = st.node ∧
     ∃ n c d req, cfg.plan.node? st.node = some n ∧ n.spec = .window c d req v.need ∧ v.b = v.a + d
 
-theorem vouch_same {cfg : Cfg} {s s' : St} (h : VouchInv cfg s) (hp : s'.path = s.path)
-    (hv : s'.vouched = s.vouched) : VouchInv cfg s' := by
+theorem vouch_same {cfg : Cfg} {vs : List Vouched} {s s' : St} (h : VouchInv cfg vs s) (hp : s'.path = s.path)
+    (hv : s'.vouched = s.vouched) : VouchInv cfg vs s' := by
   unfold VouchInv; rw [hp, hv]; exact h
 
-theorem vouch_cons {cfg : Cfg} {s s' : St} {st : Step} (h : VouchInv cfg s)
+theorem vouch_cons {cfg : Cfg} {vs : List Vouched} {s s' : St} {st : Step} (h : VouchInv cfg vs s)
     (ho : st.kind ≠ .window ∨ st.outcome ≠ .elapsed) (hp : s'.path = st :: s.path)
-    (hv : s'.vouched = s.vouched) : VouchInv cfg s' := by
+    (hv : s'.vouched = s.vouched) : VouchInv cfg vs s' := by
   unfold VouchInv; rw [hp, hv]
+  refine ⟨h.1, ?_⟩
   intro x hx hk he
   rcases List.mem_cons.mp hx with rfl | hx
   · rcases ho with ho | ho
     · exact absurd hk ho
     · exact absurd he ho
-  · exact h x hx hk he
+  · exact h.2 x hx hk he
 
 theorem advance_vouched (cfg : Cfg) (s : St) (kind : Kind) (o : Outcome) (t : Instant) :
     (advance cfg s kind o t).state.vouched = s.vouched := by
   unfold advance; dsimp only; split <;> rfl
 
-theorem vouch_advance {cfg : Cfg} {s : St} {kind : Kind} {o : Outcome} {t : Instant}
-    (h : VouchInv cfg s) (ho : kind ≠ .window ∨ o ≠ .elapsed) :
-    VouchInv cfg (advance cfg s kind o t).state :=
+theorem vouch_advance {cfg : Cfg} {vs : List Vouched} {s : St} {kind : Kind} {o : Outcome} {t : Instant}
+    (h : VouchInv cfg vs s) (ho : kind ≠ .window ∨ o ≠ .elapsed) :
+    VouchInv cfg vs (advance cfg s kind o t).state :=
   vouch_cons h (st := ⟨s.node, kind, o⟩) ho (advance_state cfg s kind o t).1
     (advance_vouched cfg s kind o t)
 
-theorem vouch_routeUnknown {cfg : Cfg} {s : St} {kind : Kind} (h : VouchInv cfg s) :
-    VouchInv cfg (routeUnknown cfg s kind).state :=
+theorem vouch_routeUnknown {cfg : Cfg} {vs : List Vouched} {s : St} {kind : Kind} (h : VouchInv cfg vs s) :
+    VouchInv cfg vs (routeUnknown cfg s kind).state :=
   vouch_cons h (st := ⟨s.node, kind, .unknown⟩) (Or.inr (by simp)) (routeUnknown_state cfg s kind).1
     (by unfold routeUnknown; dsimp only; repeat' split
         all_goals rfl)
 
-theorem vouch_unlessWithdrawn {cfg : Cfg} {vs : List Vouched} {l : List Entry} {r : Res} {s : St}
-    (hr : VouchInv cfg r.state) (hs : VouchInv cfg s) :
-    VouchInv cfg (unlessWithdrawn vs l r s).state := by
+theorem vouch_unlessWithdrawn {cfg : Cfg} {vs ws : List Vouched} {l : List Entry} {r : Res} {s : St}
+    (hr : VouchInv cfg vs r.state) (hs : VouchInv cfg vs s) :
+    VouchInv cfg vs (unlessWithdrawn ws l r s).state := by
   unfold unlessWithdrawn; split
   · exact hr
   · exact hs
 
-theorem windowStep_vouch {cfg : Cfg} {k : Nat} {s : St} {c : Ident} {d : Span} {req mh : Nat}
+theorem windowStep_vouch {cfg : Cfg} {vs : List Vouched} {k : Nat} {s : St} {c : Ident} {d : Span} {req mh : Nat}
     {n : Node} (hn : cfg.plan.node? s.node = some n) (hsp : n.spec = .window c d req mh)
-    (h : VouchInv cfg s) : VouchInv cfg (windowStep cfg k s c d req mh).state := by
+    (h : VouchInv cfg vs s) : VouchInv cfg vs (windowStep cfg k s c d req mh).state := by
   unfold windowStep; dsimp only
   split
   · exact vouch_routeUnknown h
@@ -461,16 +465,17 @@ theorem windowStep_vouch {cfg : Cfg} {k : Nat} {s : St} {c : Ident} {d : Span} {
             · split
               · unfold VouchInv
                 rw [(advance_state ..).1, advance_vouched]
+                refine ⟨fun v hv => List.mem_cons_of_mem _ (h.1 v hv), ?_⟩
                 intro x hx hk he
                 rcases List.mem_cons.mp hx with rfl | hx
                 · exact ⟨_, List.mem_cons_self, rfl, n, c, d, req, hn, hsp, rfl⟩
-                · obtain ⟨v, hv, hrest⟩ := h x hx hk he
+                · obtain ⟨v, hv, hrest⟩ := h.2 x hx hk he
                   exact ⟨v, List.mem_cons_of_mem _ hv, hrest⟩
               · exact vouch_advance h (Or.inr (by simp))
 
 /-- The step function keeps what every elapsed window stands on. -/
-theorem stepNode_vouch {cfg : Cfg} {k m : Nat} {s : St} (h : VouchInv cfg s) :
-    VouchInv cfg (stepNode cfg k m s).state := by
+theorem stepNode_vouch {cfg : Cfg} {vs : List Vouched} {k m : Nat} {s : St} (h : VouchInv cfg vs s) :
+    VouchInv cfg vs (stepNode cfg k m s).state := by
   unfold stepNode
   split
   · exact h
@@ -489,7 +494,7 @@ theorem stepNode_vouch {cfg : Cfg} {k m : Nat} {s : St} (h : VouchInv cfg s) :
       split
       · exact vouch_routeUnknown h
       · have h1 : ∀ (b : Bool) (x : List Intent),
-            VouchInv cfg (if b = true then s else { s with intents := x }) := by
+            VouchInv cfg vs (if b = true then s else { s with intents := x }) := by
           intro b x; split
           · exact h
           · exact vouch_same h rfl rfl

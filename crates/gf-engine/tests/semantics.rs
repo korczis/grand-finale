@@ -488,6 +488,106 @@ fn only_an_outage_of_a_counted_channel_during_the_window_counts() {
     }
 }
 
+/// The plan that acts on the second miss in a row, with the friends' quorum met in the second cycle.
+fn two_misses() -> (Plan, Scenario) {
+    let mut s = scenario("cautious-policy");
+    let cyril = r#"{"cycle": 1, "after": "8d7h", "do": "attest", "friend": "friend.cyril",
+        "observation": "no_contact"}"#;
+    s.events.push(serde_json::from_str(cyril).unwrap());
+    s.until = "40d".into();
+    s.expect = None;
+    (plan("journalist-cautious"), s)
+}
+
+#[test]
+fn a_miss_that_was_an_outage_never_counts_towards_a_release() {
+    let (p, misses) = two_misses();
+    let before = run(&p, &misses).trace;
+    let effect = before
+        .intents
+        .iter()
+        .find(|i| i.kind == "simulated_release")
+        .unwrap();
+    let effect = (parse_instant(&effect.at).unwrap() - first(&p)) / HOUR;
+    let closed = before.cycles[0].closed_at.as_deref().unwrap();
+    let closed = (parse_instant(closed).unwrap() - first(&p)) / HOUR;
+    let next = parse_instant(&before.cycles[1].opened_at).unwrap();
+    let asked = (next + WEEK - first(&p)) / HOUR;
+    assert_eq!(before.cycles[0].result, "missed");
+    // Said while the first window was open, after that cycle closed, between the cycles, in the next
+    // window, among the friends and in the hold: the outage is the same, and so is what follows.
+    for h in (60..=effect).step_by(6).chain([effect]) {
+        let one = with_late_outage(&misses, "ch.sms", &format!("{h}h"));
+        let two = with_late_outage(&one, "ch.email", &format!("{h}h"));
+        let t = run(&p, &two).trace;
+        assert_eq!(
+            (t.status.state.as_str(), released(&t)),
+            ("paused", 0),
+            "+{h} h"
+        );
+        if h <= closed {
+            continue;
+        }
+        let said = t.events.iter().filter(|e| e.rule == LATE_OUTAGE);
+        let said: Vec<&str> = said.map(|e| e.at.as_str()).collect();
+        assert_eq!(said, [format_instant(first(&p) + h * HOUR); 2], "+{h} h");
+        // The principal is asked once more: the plan stops when that window ends, or at the report.
+        let stop = t.events.iter().find(|e| e.rule == WITHDRAWN).unwrap();
+        assert_eq!(stop.at, format_instant(first(&p) + h.max(asked) * HOUR));
+        assert!(stop.detail.contains("window of cycle 0"), "{}", stop.detail);
+        // One outage leaves two verified channels, which is what the plan asks for.
+        let t = run(&p, &one).trace;
+        assert_eq!(released(&t), 1, "one outage at +{h} h");
+    }
+}
+
+#[test]
+fn an_answer_forgives_a_miss_that_was_an_outage() {
+    let (p, misses) = two_misses();
+    let mut s = with_late_outage(&misses, "ch.sms", "9d");
+    s = with_late_outage(&s, "ch.email", "9d");
+    let answer = r#"{"cycle": 1, "after": "1d", "do": "confirm", "channel": "ch.sms"}"#;
+    s.events.push(serde_json::from_str(answer).unwrap());
+    s.until = "22d".into();
+    let t = run(&p, &s).trace;
+    assert!(rules(&t).contains(&LATE_OUTAGE));
+    assert!(!rules(&t).contains(&WITHDRAWN));
+    assert_eq!(t.cycles[1].result, "confirmed");
+    assert_eq!((t.status.state.as_str(), released(&t)), ("awaiting", 0));
+}
+
+#[test]
+fn a_report_cannot_be_received_before_it_is_true() {
+    let p = plan("journalist");
+    let mut s = scenario("silent-release");
+    s.events.retain(|e| !matches!(e.act, Act::Health { .. }));
+    let health = s.events.len();
+    for c in ["ch.sms", "ch.email"] {
+        let early = format!(
+            r#"{{"cycle": 0, "after": "0h", "do": "health", "channel": "{c}", "span": "7d",
+                "status": "healthy", "received": "1d"}}"#
+        );
+        s.events.push(serde_json::from_str(&early).unwrap());
+    }
+    s.expect = None;
+    let r = run(&p, &s);
+    let why: Vec<&String> = r
+        .unmaterialized
+        .iter()
+        .filter(|u| u.contains("true only from"))
+        .collect();
+    assert_eq!(why.len(), 2, "{:?}", r.unmaterialized);
+    assert!(why[0].starts_with(&format!("event {health}: a report on ch.sms")));
+    assert!(!r
+        .log
+        .iter()
+        .any(|e| matches!(e.evidence, Evidence::ChannelHealth { .. })));
+    assert_eq!(
+        (r.trace.status.state.as_str(), released(&r.trace)),
+        ("paused", 0)
+    );
+}
+
 /// The journalist plan with a second question: the first silence leads to another challenge and a
 /// window of two days, and only its silence asks the friends.
 fn two_windows() -> Plan {

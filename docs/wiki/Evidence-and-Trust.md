@@ -121,7 +121,10 @@ that a counted channel was not healthy in the window, the channel stops counting
 that moment (`pause.silence_withdrawn`), whether the friends are being asked, the servers are agreeing
 or the hold is running; a tie with the end of the hold goes to the pause. After the effect the report
 is only recorded (`evidence.late_outage.after_effect`). A monitor that takes its warning back restores
-nothing. Any other report that arrives after the decision changes nothing. See
+nothing. A miss that a policy counts stands on its window in the same way: a report about the window of a
+missed cycle is read until a confirmation or a stand-down ends the count. While a new window is open the
+principal may still answer, so the pause comes at its end. Any other report that arrives after the
+decision changes nothing. See
 [ADR 0017](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0017-a-late-outage-report-withdraws-the-silence.md).
 
 A challenge whose channels are all reported down when it is due is `unknown`

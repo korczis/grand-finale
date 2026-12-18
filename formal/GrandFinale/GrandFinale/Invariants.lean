@@ -26,8 +26,8 @@ digest, the cycle, the action, the round, the evidence position and the deadline
 `proceed`; the effect happens exactly at the end of the hold after agreement, not after `now`;
 and no stand-down was received from the agreement to the end of the hold. -/
 theorem inv001_no_effect_without_authorization {cfg : Cfg} {k m fuel : Nat} {sched : Ident}
-    {opn he : Instant} {ints : List Intent} {s' : St}
-    (h : runCycle cfg k m fuel (St.init sched opn ints) = (.effected he, s')) :
+    {opn he : Instant} {ints : List Intent} {vs : List Vouched} {s' : St}
+    (h : runCycle cfg k m fuel (St.init sched opn ints vs) = (.effected he, s')) :
     (∃ w ∈ s'.path, w.kind = .window ∧ w.outcome = .elapsed) ∧
     (∃ q ∈ s'.path, q.kind = .quorum ∧ q.outcome = .met) ∧
     (∀ st ∈ s'.path, st.outcome ≠ .unknown) ∧
@@ -42,7 +42,7 @@ theorem inv001_no_effect_without_authorization {cfg : Cfg} {k m fuel : Nat} {sch
       ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
         standDown cfg k s'.challenges e.ev ≠ some true := by
   obtain ⟨-, hr1, n, eff, coord, hold, agreed, r, hn, hsp, hrr, hfc, -, hhe, hnow⟩ :=
-    runCycle_effected (inv_init cfg k sched opn ints) h
+    runCycle_effected (inv_init cfg k sched opn ints vs) h
   obtain ⟨hw, hq, hu⟩ := r1_spec hr1
   obtain ⟨-, hlt, hscan⟩ := runRounds_agreed _ _ _ _ hrr
   obtain ⟨S, hnd, hth, hS⟩ := scanRound_agreed _ _ [] _ (fun e he => he) List.nodup_nil
@@ -69,11 +69,11 @@ no friend sent a valid no-contact attestation for the cycle, the cycle never end
 however long the principal stays silent. Hypothesis: every quorum threshold is at least 1
 (`crates/gf-model/src/validate.rs`, fn `validate`, `bad_threshold`). -/
 theorem inv002_missed_checkin_never_asserts_death {cfg : Cfg} {k m fuel : Nat} {sched : Ident}
-    {opn he : Instant} {ints : List Intent} {s' : St} (hq : QuorumPositive cfg.plan)
+    {opn he : Instant} {ints : List Intent} {vs : List Vouched} {s' : St} (hq : QuorumPositive cfg.plan)
     (hsilent : ∀ f, ¬ ValidNoContact cfg k f) :
-    runCycle cfg k m fuel (St.init sched opn ints) ≠ (.effected he, s') := by
+    runCycle cfg k m fuel (St.init sched opn ints vs) ≠ (.effected he, s') := by
   intro h
-  obtain ⟨hinv, hr1, -⟩ := runCycle_effected (inv_init cfg k sched opn ints) h
+  obtain ⟨hinv, hr1, -⟩ := runCycle_effected (inv_init cfg k sched opn ints vs) h
   obtain ⟨-, ⟨q, hqm, hk, ho⟩, -⟩ := r1_spec hr1
   obtain ⟨f, hf⟩ := quorumMet_valid hq ((hinv.1.path q hqm).1 hk ho)
   exact hsilent f hf
@@ -89,8 +89,9 @@ and never by a report that promised the rest of it. (3) When no health
 report in the log is healthy and complete, no cycle ends with an effect. (4) An effect stands on
 silence that nothing contradicts: for every window the cycle passed by `elapsed`, as many channels as
 that window needs are left of which every entry received by the moment of the effect says only that
-they were healthy and seen completely. So a report of an outage that comes after the window decided,
-and leaves too few, rules the effect out (ADR 0017). Hypothesis of (3):
+they were healthy and seen completely. The same holds for every window of the missed cycles right
+before it, whose silence the cycle inherits with the count of misses. So a report of an outage that comes
+after the window decided, and leaves too few, rules the effect out (ADR 0017). Hypothesis of (3):
 windows last a positive span and need at least one healthy channel (`validate.rs`, fn
 `validate`: `span(duration, HOUR, ..)`, `bad_health_threshold`). -/
 theorem inv003_unknown_completeness_pauses (cfg : Cfg) :
@@ -101,23 +102,21 @@ theorem inv003_unknown_completeness_pauses (cfg : Cfg) :
     (∀ (c : Ident) (a b : Instant) (seen : List Entry), healthy c a b seen = true → a < b →
       ∃ e ∈ seen, ∃ f x, e.ev = .channelHealth c (some f) (some x) .healthy true ∧ b ≤ e.recv) ∧
     (WindowsPositive cfg.plan → ¬ VerifiedReport cfg →
-      ∀ (k m fuel : Nat) (sched : Ident) (opn he : Instant) (ints : List Intent) (s' : St),
-        runCycle cfg k m fuel (St.init sched opn ints) ≠ (.effected he, s')) ∧
-    (∀ (k m fuel : Nat) (sched : Ident) (opn he : Instant) (ints : List Intent) (s' : St),
-      runCycle cfg k m fuel (St.init sched opn ints) = (.effected he, s') →
-      ∀ w ∈ s'.path, w.kind = .window → w.outcome = .elapsed →
+      ∀ (k m fuel : Nat) (sched : Ident) (opn he : Instant) (ints : List Intent) (vs : List Vouched) (s' : St),
+        runCycle cfg k m fuel (St.init sched opn ints vs) ≠ (.effected he, s')) ∧
+    (∀ (k m fuel : Nat) (sched : Ident) (opn he : Instant) (ints : List Intent) (vs : List Vouched) (s' : St),
+      runCycle cfg k m fuel (St.init sched opn ints vs) = (.effected he, s') →
+      (∀ w ∈ s'.path, w.kind = .window → w.outcome = .elapsed →
         ∃ n c d req mh, cfg.plan.node? w.node = some n ∧ n.spec = .window c d req mh ∧
-          ∃ (a : Instant) (left : List Ident), mh ≤ left.length ∧ ∀ c ∈ left, ∀ e ∈ cfg.log,
-            e.recv ≤ he → ∀ f x st complete,
-              e.ev = .channelHealth c (some f) (some x) st complete → a < x → f < a + d →
-              st = .healthy ∧ complete = true) := by
-  refine ⟨?_, ?_, ?_, fun _ _ _ _ _ _ _ _ h => runCycle_effected_silence h⟩
+          ∃ a chs, Uncontradicted cfg he a (a + d) mh chs) ∧
+      (∀ v ∈ vs, Uncontradicted cfg he v.a v.b v.need v.channels)) := by
+  refine ⟨?_, ?_, ?_, fun _ _ _ _ _ _ _ _ _ h => runCycle_effected_silence h⟩
   · intro c a b seen e f x st complete he hev hx hf hbad
     exact healthy_false_of_unverified c a b seen e he hev hx hf hbad
   · intro c a b seen h hab
     exact healthy_report h hab
-  · intro hw hnv k m fuel sched opn he ints s' h
-    obtain ⟨hinv, hr1, -⟩ := runCycle_effected (inv_init cfg k sched opn ints) h
+  · intro hw hnv k m fuel sched opn he ints vs s' h
+    obtain ⟨hinv, hr1, -⟩ := runCycle_effected (inv_init cfg k sched opn ints vs) h
     obtain ⟨⟨w, hwm, hk, ho⟩, -, -⟩ := r1_spec hr1
     exact hnv (windowMet_verified hw ((hinv.1.path w hwm).2 hk ho))
 
@@ -456,12 +455,12 @@ each behind a valid no-contact attestation for the cycle (the coordinator half i
 any of them, the cycle never ends `effected`. Hypothesis: positive windows
 (`validate.rs`, fn `validate`). -/
 theorem inv012_insufficient_evidence_never_authorizes {cfg : Cfg} {k m fuel : Nat}
-    {sched : Ident} {opn he : Instant} {ints : List Intent} {s' : St}
+    {sched : Ident} {opn he : Instant} {ints : List Intent} {vs : List Vouched} {s' : St}
     (hw : WindowsPositive cfg.plan)
-    (h : runCycle cfg k m fuel (St.init sched opn ints) = (.effected he, s')) :
+    (h : runCycle cfg k m fuel (St.init sched opn ints vs) = (.effected he, s')) :
     VerifiedReport cfg ∧ (∃ w ∈ s'.path, WindowMet cfg w.node) ∧
     (∃ q ∈ s'.path, QuorumMet cfg k q.node) := by
-  obtain ⟨hinv, hr1, -⟩ := runCycle_effected (inv_init cfg k sched opn ints) h
+  obtain ⟨hinv, hr1, -⟩ := runCycle_effected (inv_init cfg k sched opn ints vs) h
   obtain ⟨⟨w, hwm, hwk, hwo⟩, ⟨q, hqm, hqk, hqo⟩, -⟩ := r1_spec hr1
   have hW := (hinv.1.path w hwm).2 hwk hwo
   exact ⟨windowMet_verified hw hW, ⟨w, hwm, hW⟩, ⟨q, hqm, (hinv.1.path q hqm).1 hqk hqo⟩⟩

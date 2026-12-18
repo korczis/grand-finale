@@ -107,6 +107,26 @@ example : (runCycle (cfgAt (log ++ [cancelAt 212, outageAt 215]) 300) 0 0 9 (St.
 example : (runCycle (cfgAt (log ++ [outageAt 212, cancelAt 215]) 300) 0 0 9 (St.init 1 0 [])).1 =
     .paused 6 := by decide
 
+/-! The silence of a missed cycle before this one, over [-200, -100): while nothing contradicts it the
+cycle goes on; a report that arrived between the cycles pauses it when its own window ends unanswered,
+and one received in the hold pauses it there. -/
+
+/-- The window of the missed cycle before. -/
+def missedBefore : List Vouched := [⟨3, -200, -100, [20], 1⟩]
+
+/-- Channel 20 was down in the window of the missed cycle, reported at `t`. -/
+def oldOutageAt (t : Instant) : Entry := ⟨9, t, .channelHealth 20 (some (-160)) (some (-150)) .down false⟩
+
+example : (runCycle cfg 1 1 9 (St.init 1 0 [] missedBefore)).1 =
+    (runCycle cfg 1 1 9 (St.init 1 0 [])).1 := by decide
+example : (runCycle (cfgAt (log ++ [oldOutageAt 215]) 300) 0 1 9 (St.init 1 0 [])).1 = .effected 220 := by
+  decide
+example : (runCycle cfg 0 1 9 (St.init 1 0 [] missedBefore)).1 = .effected 220 := by decide
+example : (runCycle (cfgAt ([oldOutageAt (-50)] ++ log) 300) 0 1 9 (St.init 1 0 [] missedBefore)).1 =
+    .paused 3 := by decide
+example : (runCycle (cfgAt (log ++ [oldOutageAt 215]) 300) 0 1 9 (St.init 1 0 [] missedBefore)).1 =
+    .paused 6 := by decide
+
 /-! ### INV-004: a verification function satisfying `Crypto.Binding` under which a cancel for
 another digest and an acknowledgment for another digest verify; an injective nonce hash. -/
 

@@ -97,7 +97,9 @@ outage in that window can still pause the cycle until the effect (`pause.silence
 ## The miss counter
 
 `complete` closes a cycle as `confirmed` or `missed`. `confirmed` resets the count of consecutive
-missed cycles, `missed` increments it, and a stand-down resets it. A `branch` policy reads the
+missed cycles, `missed` increments it, and a stand-down resets it. The windows of the counted cycles are
+kept with the count: when a later report shows that one of them was an outage, the plan pauses
+(`pause.silence_withdrawn`) once the current window ends without an answer. A `branch` policy reads the
 count as `ctx.missed_cycles`; that is how the cautious fixture policy waits for a second miss
 before escalating.
 

@@ -217,4 +217,4 @@ A report that the channel worked has no line of its own in the decision trace. Y
 
 A reported outage has one more effect: if none of a challenge's channels works at the moment of the challenge, the challenge is not issued at all and the outcome is unknown.
 
-When the plan learns of an outage in the window only later, it writes that down and the channel stops counting. If fewer are left than the plan needs, the silence is no longer verified and the plan pauses before anything happens. After the effect such a report is only recorded.
+When the plan learns of an outage in the window only later, it writes that down and the channel stops counting. If fewer are left than the plan needs, the silence is no longer verified and the plan pauses before anything happens. The same holds for a cycle that already closed as missed and that the plan counts. There the plan asks you once more first, and stops only if you do not answer. After the effect such a report is only recorded.

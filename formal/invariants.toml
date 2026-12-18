@@ -53,6 +53,7 @@ rust_tests = [
   "an_outage_reported_at_any_hour_before_the_effect_pauses_the_cycle",
   "an_outage_reported_after_the_effect_is_recorded_and_changes_nothing",
   "a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens",
+  "a_miss_that_was_an_outage_never_counts_towards_a_release",
 ]
 scenarios = ["channel-outage"]
 # simulated: channel-outage drives Observed to unknown and a pause on a simulated channel, and the
