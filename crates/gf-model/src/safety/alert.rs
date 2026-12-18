@@ -22,6 +22,8 @@ pub const SAFETY_ALERT_SCHEMA: &str = "grand-finale.safety-alert/v1";
 
 /// A coarse location is rounded to this grid (0.01°, about 1.1 km of latitude).
 pub const COARSE_GRID_E7: i64 = 100_000;
+/// The furthest a point lies from its coarse grid point: half the cell's diagonal, rounded up.
+pub const COARSE_ERROR_M: u32 = 788;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -127,6 +129,9 @@ pub enum DeliveryState {
 pub struct AlertLocation {
     pub point: Point,
     pub precision: Precision,
+    /// Radius in whole metres the subject was in, as far as the fix and the precision tell: the
+    /// fix's accuracy, plus [`COARSE_ERROR_M`] for a coarse location.
+    pub accuracy_m: u32,
     /// When the device took the fix this location comes from.
     pub at: String,
 }
@@ -202,6 +207,7 @@ fn allowed_precision(session: &SafetySession, party: &str, event: AlertEvent) ->
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LastFix {
     pub point: Point,
+    pub accuracy_m: u32,
     pub at: Instant,
 }
 
@@ -224,15 +230,22 @@ pub fn compose(
     })?;
     let location = match (precision, last_fix) {
         (Precision::None, _) | (_, None) => None,
-        (p, Some(f)) => Some(AlertLocation {
-            point: if p == Precision::Coarse {
-                coarsen(f.point)
+        (p, Some(f)) => {
+            let (point, accuracy_m) = if p == Precision::Coarse {
+                (
+                    coarsen(f.point),
+                    f.accuracy_m.saturating_add(COARSE_ERROR_M),
+                )
             } else {
-                f.point
-            },
-            precision: p,
-            at: format_instant(f.at),
-        }),
+                (f.point, f.accuracy_m)
+            };
+            Some(AlertLocation {
+                point,
+                precision: p,
+                accuracy_m,
+                at: format_instant(f.at),
+            })
+        }
     };
     Ok(SafetyAlert {
         schema: SAFETY_ALERT_SCHEMA.into(),
@@ -296,10 +309,11 @@ impl SafetyAlert {
         let location = match &self.location {
             None => "not shared with you, or unknown".to_string(),
             Some(l) => format!(
-                "{} {}, {} (lat_e7, lon_e7), fix at {} ({})",
+                "{} {}, {} (lat_e7, lon_e7), within {} m, fix at {} ({})",
                 format!("{:?}", l.precision).to_lowercase(),
                 l.point.lat_e7,
                 l.point.lon_e7,
+                l.accuracy_m,
                 l.at,
                 age(&l.at)
             ),
@@ -347,6 +361,13 @@ pub fn check_alert(session: &SafetySession, alert: &SafetyAlert) -> Result<(), P
                 "alert_location_scope",
                 "location",
                 "the location is finer than the recipient may receive",
+            ));
+        }
+        if l.precision == Precision::Coarse && l.accuracy_m < COARSE_ERROR_M {
+            return Err(refuse(
+                "alert_location_accuracy",
+                "location.accuracy_m",
+                format!("a coarse location is at best {COARSE_ERROR_M} m accurate"),
             ));
         }
     }

@@ -1,0 +1,70 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "expiry",
+  "title": "Expiry",
+  "summary": "Nothing is confirmed. At 16:30 the session expires and stops watching; what was raised before stays recorded.",
+  "session": "walk-home-2027-03-01",
+  "steps": [
+    {
+      "at": "15:00",
+      "act": {
+        "fix": {
+          "lat_e7": 1200000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:05",
+      "act": {
+        "fix": {
+          "lat_e7": 1175000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:10",
+      "act": {
+        "fix": {
+          "lat_e7": 1150000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:15",
+      "act": {
+        "fix": {
+          "lat_e7": 1125000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:20",
+      "act": {
+        "fix": {
+          "lat_e7": 1100000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    }
+  ],
+  "now": "17:00",
+  "expect": {
+    "phase": "expired",
+    "alerts": {
+      "reminder": 1,
+      "overdue": 2
+    },
+    "rules": [
+      "session.expired"
+    ]
+  }
+}

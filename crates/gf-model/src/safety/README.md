@@ -23,6 +23,7 @@ Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence,
 | [mod.rs](mod.rs) | Safety Sessions (ADR 0015): time-bounded monitoring whose geography is evidence, decided in Rust only. |
 | [observe.rs](observe.rs) | Geo observations `grand-finale.geo-evidence/v1` (ADR 0015 decision 8), bound to one session. |
 | [point.rs](point.rs) | Integer positions and spherical distance. |
+| [scenario.rs](scenario.rs) | Safety scenarios `grand-finale.safety-scenario/v1` (I0114, I0139): a fixture session, a list of timed steps, and what the replay must show. Each step becomes a signed log entry with the fixture parties' test keys, so a scenario replays to the same trace on every machine; the recorded trace beside it is generated (`cargo xtask gen`) and checked in CI. |
 | [session.rs](session.rs) | The safety session contract `grand-finale.safety-session/v1` (ADR 0015 decision 1). |
 | [signal.rs](signal.rs) | Safety signals `grand-finale.safety-signal/v1` (I0136): a deliberate check-in, a safe completion, a device heartbeat, an SOS and an incident candidate are distinct evidence, each signed by the party who may send it and bound to one authorized session. |
 | [smooth.rs](smooth.rs) | Position fixes smoothed over time with AlgoGlyph's One Euro filter (Casiez, Roussel and Vogel, CHI 2012; `algoglyph_kernels::filter::one_euro`). |

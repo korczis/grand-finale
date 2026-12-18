@@ -205,7 +205,14 @@ export function fileSummary(rel) {
   if (ext === '.json') {
     try {
       const v = JSON.parse(text);
-      if (v && typeof v === 'object' && !Array.isArray(v)) return v.description || v.title || '';
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        // A recorded trace is named after the scenario beside it.
+        if (base.endsWith('.trace.json')) {
+          const of = fileSummary(rel.replace(/\.trace\.json$/, '.scenario.json'));
+          if (of) return `Recorded trace: ${of}`;
+        }
+        return v.description || v.title || (v.schema && v.id ? `${v.schema}: ${v.id}` : '');
+      }
     } catch {
       return '';
     }

@@ -1,0 +1,93 @@
+{
+  "schema": "grand-finale.safety-scenario/v1",
+  "id": "late-sample-after-expiry",
+  "title": "Late sample after expiry",
+  "summary": "A fix, an SOS and a completion arrive after 16:30. The session has ended: they are recorded as late and change nothing.",
+  "session": "walk-home-2027-03-01",
+  "steps": [
+    {
+      "at": "15:00",
+      "act": {
+        "fix": {
+          "lat_e7": 1200000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:05",
+      "act": {
+        "fix": {
+          "lat_e7": 1175000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:10",
+      "act": {
+        "fix": {
+          "lat_e7": 1150000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:15",
+      "act": {
+        "fix": {
+          "lat_e7": 1125000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "15:20",
+      "act": {
+        "fix": {
+          "lat_e7": 1100000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "16:45",
+      "act": {
+        "fix": {
+          "lat_e7": 1000000,
+          "lon_e7": 1000000,
+          "accuracy_m": 10
+        }
+      }
+    },
+    {
+      "at": "16:46",
+      "act": "sos"
+    },
+    {
+      "at": "16:50",
+      "act": "completion"
+    }
+  ],
+  "now": "17:30",
+  "expect": {
+    "phase": "expired",
+    "alerts": {
+      "reminder": 1,
+      "overdue": 2
+    },
+    "rules": [
+      "session.expired",
+      "evidence.after_end"
+    ],
+    "absent_rules": [
+      "sos.verified",
+      "completion.accepted"
+    ]
+  }
+}

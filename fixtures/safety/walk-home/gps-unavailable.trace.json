@@ -1,0 +1,169 @@
+{
+  "schema": "grand-finale.safety-trace/v1",
+  "session": "walk-home-2027-03-01",
+  "now": "2027-03-01T16:00:00Z",
+  "phase": "escalating",
+  "transitions": [
+    {
+      "at": "2027-03-01T15:00:00Z",
+      "from": "scheduled",
+      "to": "active",
+      "rule": "session.start"
+    },
+    {
+      "at": "2027-03-01T15:20:00Z",
+      "from": "active",
+      "to": "paused_unknown",
+      "rule": "geo.unavailable"
+    },
+    {
+      "at": "2027-03-01T15:40:00Z",
+      "from": "paused_unknown",
+      "to": "checkin_pending",
+      "rule": "deadline.open"
+    },
+    {
+      "at": "2027-03-01T15:45:00Z",
+      "from": "checkin_pending",
+      "to": "attention",
+      "rule": "deadline.reminder"
+    },
+    {
+      "at": "2027-03-01T15:50:00Z",
+      "from": "attention",
+      "to": "escalating",
+      "rule": "deadline.escalation"
+    }
+  ],
+  "events": [
+    {
+      "at": "2027-03-01T15:00:00Z",
+      "rule": "session.start"
+    },
+    {
+      "seq": 0,
+      "at": "2027-03-01T15:00:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 1,
+      "at": "2027-03-01T15:05:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 2,
+      "at": "2027-03-01T15:10:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 3,
+      "at": "2027-03-01T15:15:00Z",
+      "rule": "geo.fix"
+    },
+    {
+      "seq": 4,
+      "at": "2027-03-01T15:20:00Z",
+      "rule": "geo.unavailable"
+    },
+    {
+      "at": "2027-03-01T15:21:00Z",
+      "rule": "geo.stale"
+    },
+    {
+      "at": "2027-03-01T15:40:00Z",
+      "rule": "deadline.open"
+    },
+    {
+      "at": "2027-03-01T15:45:00Z",
+      "rule": "deadline.reminder"
+    },
+    {
+      "at": "2027-03-01T15:50:00Z",
+      "rule": "deadline.escalation"
+    }
+  ],
+  "alerts": [
+    {
+      "schema": "grand-finale.safety-alert/v1",
+      "session": "walk-home-2027-03-01",
+      "session_digest": "sha256:bc00a223ef85eb269a6e0b6d82c93559a4194308e51f5fd157b16c32786a31cd",
+      "recipient": "child",
+      "event": "reminder",
+      "certainty": "unknown",
+      "raised_at": "2027-03-01T15:45:00Z",
+      "last_observation_at": "2027-03-01T15:20:00Z",
+      "next_step": "Confirm in the app, or end the session if you have arrived.",
+      "delivery": "simulated"
+    },
+    {
+      "schema": "grand-finale.safety-alert/v1",
+      "session": "walk-home-2027-03-01",
+      "session_digest": "sha256:bc00a223ef85eb269a6e0b6d82c93559a4194308e51f5fd157b16c32786a31cd",
+      "recipient": "parent",
+      "event": "overdue",
+      "certainty": "unknown",
+      "raised_at": "2027-03-01T15:50:00Z",
+      "last_observation_at": "2027-03-01T15:20:00Z",
+      "location": {
+        "point": {
+          "lat_e7": 1125000,
+          "lon_e7": 1000000
+        },
+        "precision": "exact",
+        "accuracy_m": 10,
+        "at": "2027-03-01T15:15:00Z"
+      },
+      "next_step": "Try to reach the subject; the session stays open until it is resolved or expires.",
+      "delivery": "simulated"
+    },
+    {
+      "schema": "grand-finale.safety-alert/v1",
+      "session": "walk-home-2027-03-01",
+      "session_digest": "sha256:bc00a223ef85eb269a6e0b6d82c93559a4194308e51f5fd157b16c32786a31cd",
+      "recipient": "aunt",
+      "event": "overdue",
+      "certainty": "unknown",
+      "raised_at": "2027-03-01T15:50:00Z",
+      "last_observation_at": "2027-03-01T15:20:00Z",
+      "location": {
+        "point": {
+          "lat_e7": 1100000,
+          "lon_e7": 1000000
+        },
+        "precision": "coarse",
+        "accuracy_m": 798,
+        "at": "2027-03-01T15:15:00Z"
+      },
+      "next_step": "Try to reach the subject; the session stays open until it is resolved or expires.",
+      "delivery": "simulated"
+    }
+  ],
+  "geo": {
+    "schema": "grand-finale.geo-trace/v1",
+    "session": "walk-home-2027-03-01",
+    "now": "2027-03-01T16:00:00Z",
+    "events": [
+      {
+        "seq": 4,
+        "at": "2027-03-01T15:20:00Z",
+        "kind": "unavailable",
+        "observer": "phone"
+      },
+      {
+        "at": "2027-03-01T15:21:00Z",
+        "kind": "stale"
+      }
+    ],
+    "fences": [
+      {
+        "fence": "home",
+        "known": "outside",
+        "latest": "unknown",
+        "since": "2027-03-01T15:00:00Z",
+        "margin_m": -1359
+      }
+    ],
+    "admitted": 5
+  },
+  "last_observation_at": "2027-03-01T15:20:00Z"
+}
