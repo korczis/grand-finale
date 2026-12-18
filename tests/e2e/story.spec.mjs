@@ -55,10 +55,10 @@ test('every outcome has its own words, a pause says it is a safeguard', async ({
 
 // A plan that waits for its next cycle has closed one: somebody answered, was reached or stood the
 // plan down. Until 2026-12-18 these pages said "Waiting. Nothing has happened yet."
-test('a run whose cycle closed says how it closed, in the words of the engine', async ({ page }) => {
-  test.slow(); // walks every simulation in both languages
-  const ends = new Set();
-  for (const lang of ['cs', 'en']) {
+for (const lang of ['cs', 'en']) {
+  test(`a run whose cycle closed says how it closed, in the words of the engine (${lang})`, async ({ page }) => {
+    test.slow(); // walks every simulation of one language
+    const ends = new Set();
     const words = JSON.parse(siteText(`gen/words.${lang}.json`));
     for (const url of simulationUrls().filter((u) => u.includes('/en/') === (lang === 'en'))) {
       await page.goto(url);
@@ -73,9 +73,9 @@ test('a run whose cycle closed says how it closed, in the words of the engine', 
       for (const part of ['title', 'line', 'who']) await expect(outcome, url).toContainText(words[`story_${ending}_${part}`]);
       if (trace.cycles.at(-1).closed_at) expect(ending, url).not.toBe('awaiting');
     }
-  }
-  expect([...ends].sort()).toEqual(['cancelled', 'confirmed', 'effected', 'notified', 'paused']);
-});
+    expect([...ends].sort()).toEqual(['cancelled', 'confirmed', 'effected', 'notified', 'paused']);
+  });
+}
 
 test('no card of a run whose cycle closed says that it waits', async ({ page }) => {
   for (const [list, waits] of [['simulace/', 'Čeká'], ['scenare/', 'Čeká'], ['en/simulate/', 'Waiting'], ['en/use-cases/', 'Waiting']]) {
