@@ -61,8 +61,9 @@ The plan contract, the digest of a plan and every signed statement stay as they 
 
 ## Consequences
 
-- The simulator hands in a health report at the end of the span it covers. The log order of every
-  scenario with health reports changes, and with it the trace digests; the outcomes do not.
+- The simulator hands in a health report at the end of the span it covers. Of the 19 fixture
+  scenarios four get a new trace digest (`automated-activity`, `channel-outage`,
+  `forged-and-replayed`, `malformed-and-duplicates`); no outcome changes.
 - Safety sessions do not read health reports and keep their digests.
 - **Left open:** a true report of an outage that arrives after the window has decided does not stop
   the cycle. It did not before either. I0207 records it.
