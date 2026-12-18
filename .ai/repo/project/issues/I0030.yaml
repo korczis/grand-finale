@@ -1,23 +1,22 @@
 id: I0030
-milestone: M006
-title: "The typography rule and its documentation, so it is always used"
-slug: typography-rule
+milestone: M004
+title: "Use-case tiles with live previews, Run and Expand"
+slug: tiles-live
 priority: p0
 profile: implementation
 parallel_safe: false
-objective: "A project rule requires typography.js for every page and forbids typed type sizes outside an exemption list; README, the site README and the agent documents name it."
-why: "Owner order 2026-12-18 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): 'rovin kazdou jednu page / use typography.js + enforce it eveywhere, use best of best, propoj vse, vyuzij synergie vsech features, dokumentuj to at se to jiz pouziva vzdy'."
+objective: "Use-case and audience tiles show a live miniature of the decision trace and lead to Run and Expand."
+why: "Owner order 2026-12-18 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): the site looks like AlgoGlyph, derived through .ai, wasm + Rhai; split into small tasks."
 scope:
-  - ".ai/repo/rules/project/"
-  - "README.md"
-  - "site/README.md"
-depends_on: [I0028, I0029]
+  - "site/templates/gf/"
+  - "site/static/js/"
+depends_on: [I0029]
 acceptance_criteria:
-  - "majordomus doctor validates the rule; the gate id is listed in the rule"
+  - "Each tile is derived from its scenario"
+  - "Playwright runs one tile"
 validation:
   - "cargo xtask gen --check"
   - "node scripts/site-build.mjs"
-  - "npm run test:e2e"
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18

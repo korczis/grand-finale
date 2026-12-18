@@ -1,0 +1,24 @@
+id: I0040
+milestone: M007
+title: "Every page walked and improved against the bar, connected to its neighbours"
+slug: every-page-sweep
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "Walk every route (derived from the sitemap) at phone and desktop widths, fix what the site audit finds, and give each page its related links, live demo and guide backlinks where the data has them."
+why: "Owner order 2026-12-18 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): 'rovin kazdou jednu page / use typography.js + enforce it eveywhere, use best of best, propoj vse, vyuzij synergie vsech features, dokumentuj to at se to jiz pouziva vzdy'."
+scope:
+  - "site/"
+  - "xtask/src/"
+depends_on: [I0038]
+acceptance_criteria:
+  - "The site audit exits 0 on every route"
+  - "Each entity page links to every related entity the registry names"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

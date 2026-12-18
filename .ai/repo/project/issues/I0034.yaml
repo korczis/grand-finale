@@ -1,5 +1,5 @@
-id: I0025
-milestone: M005
+id: I0034
+milestone: M006
 title: "Each detector has an integration section: adapter, evidence, configuration, API and MCP"
 slug: detector-integration
 priority: p0

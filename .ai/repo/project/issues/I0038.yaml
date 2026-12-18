@@ -1,0 +1,22 @@
+id: I0038
+milestone: M007
+title: "A browser gate holds every route to the generated typography"
+slug: typography-gate
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "A Playwright test walks every route of the sitemap and compares the computed font size and line height of body text and h1-h4 with the generated scale, at phone and desktop widths."
+why: "Owner order 2026-12-18 (session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e): 'rovin kazdou jednu page / use typography.js + enforce it eveywhere, use best of best, propoj vse, vyuzij synergie vsech features, dokumentuj to at se to jiz pouziva vzdy'."
+scope:
+  - "tests/e2e/"
+depends_on: [I0037]
+acceptance_criteria:
+  - "A negative control (a page with a typed size) is refused"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

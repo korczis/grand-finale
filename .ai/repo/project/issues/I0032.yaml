@@ -1,5 +1,5 @@
-id: I0023
-milestone: M005
+id: I0032
+milestone: M006
 title: "Each detector shows the Lean invariants that cover it"
 slug: detector-lean
 priority: p0
