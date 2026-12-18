@@ -27,6 +27,7 @@ exactly as it is.
 |---|---|---|---|
 | AlgoGlyph `algoglyph-kernels` (`workflow`) | github.com/korczis/algoglyph, `bc0e3f06808d50fde423e8cbd1f7764503b0ffb8`, MIT | git dependency; `topo_order` checks acyclicity and gives the node order; `INPUT_NODE` (`input`) is a reserved node id | implemented |
 | AlgoGlyph `algoglyph-kernels` (`workflow::search`) | the same dependency and revision | Dijkstra's algorithm finds the least time from a due check-in to each action: `inferred.soonest`, one sentence with its route in the editor and in `grand-finale describe` (I0225) | implemented |
+| AlgoGlyph's MCP server (`algoglyph_graph_dijkstra`) | github.com/korczis/algoglyph, capability `algoglyph.graph.dijkstra` v1, MIT | optional, on the client's side: `validate_plan` gives the question as `second_opinion` (I0227) | implemented |
 | AlgoGlyph WASM pattern | same repository | raw C ABI (`gf_alloc`, `gf_free`, `gf_call`) without wasm-bindgen | implemented (pattern, no code copied) |
 | Majordomus | github.com/korczis/prismatic-majordomus, MIT | supervises the repository: `.ai/` layer, rules, task lifecycle, hooks, decision records | implemented (development process) |
 | Majordomus as a consumer of Grand Finale traces | — | Grand Finale's trace and evidence log as an evidence source for Majordomus | design |
@@ -46,9 +47,13 @@ sustainable, and widened if it proves itself. Every use passes these five condit
    digest and releases nothing.
 5. **It can be taken out.** One module per use (`gf_model::soonest`), behind the project's own types.
 
-The next use starts when the one before it is live and a reader or a peer asks for more: a shared
-graph form for AlgoGlyph's MCP tool `algoglyph_graph_dijkstra`, so that a second server can check
-the bound, and breadth-first search for the steps no effect can happen without. Two uses were
+The second use is a second opinion (I0227): `validate_plan`, the public tool, hands over the plan's
+graph as a ready question for AlgoGlyph's MCP tool `algoglyph_graph_dijkstra`. A client that has both
+servers connected asks there and compares. We call nothing, and an answer recorded from that server
+keeps the form tested.
+
+The next use starts when the one before it is live and a reader or a peer asks for more:
+breadth-first search for the steps no effect can happen without. Two uses were
 refused: a Bayesian belief that a person is gone, because silence is unknown and never a
 probability (`project.silence-is-not-death`), and a kernel for graph layout, which ELK does.
 

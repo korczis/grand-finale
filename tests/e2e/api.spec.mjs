@@ -110,7 +110,11 @@ test('a plan is checked in the browser and never enters the address', async ({ p
   await expect(box.locator('[data-issue]').first()).toBeVisible();
   await box.locator('[data-sample]').click();
   await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
-  expect(await run(page, 'validate_plan')).toMatchObject({ ok: true, authorization: 'valid' });
+  const checked = await run(page, 'validate_plan');
+  expect(checked).toMatchObject({ ok: true, authorization: 'valid' });
+  // The least time to each effect comes with a question another server can answer (I0227).
+  expect(checked.soonest.length).toBeGreaterThan(0);
+  for (const s of checked.soonest) expect(s.second_opinion).toMatchObject({ tool: 'algoglyph_graph_dijkstra', arguments: { params: { target: s.action } } });
   await expect(page).toHaveURL(/\?tool=validate_plan#tool-validate_plan$/);
   await page.reload();
   await expect(box.locator('textarea')).toHaveValue('{}');

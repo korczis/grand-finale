@@ -32,6 +32,16 @@ pub struct Soonest {
     pub route: Vec<Leg>,
 }
 
+/// One edge of the plan with the least time that passes along it, in seconds: the waiting before the
+/// outcome and, into an action, its hold. The list is the input AlgoGlyph's own tools read, so any
+/// other implementation can be asked the same question.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Wait {
+    pub from: String,
+    pub to: String,
+    pub cost: Instant,
+}
+
 /// The least time a step takes before it ends with `outcome`. The match names every kind, so a new
 /// one does not compile until its least time is decided.
 fn least(spec: &NodeSpec, outcome: &str) -> Option<Instant> {
@@ -66,26 +76,43 @@ fn least(spec: &NodeSpec, outcome: &str) -> Option<Instant> {
     parse_span(span).ok()
 }
 
+/// How long an action holds before its effect; nothing for any other step.
+fn hold(spec: &NodeSpec) -> Option<Instant> {
+    match spec {
+        NodeSpec::Action { hold, .. } => parse_span(hold).ok(),
+        _ => Some(0),
+    }
+}
+
+/// The plan's edges with their least times; nothing when a step or a span cannot be read.
+pub fn waits(plan: &Plan) -> Option<Vec<Wait>> {
+    plan.edges
+        .iter()
+        .map(|e| {
+            let (from, to) = (plan.node(&e.from)?, plan.node(&e.to)?);
+            Some(Wait {
+                from: e.from.clone(),
+                to: e.to.clone(),
+                cost: least(&from.spec, &e.on)? + hold(&to.spec)?,
+            })
+        })
+        .collect()
+}
+
 /// The bound for every action of a valid plan, the soonest first.
 pub fn soonest(plan: &Plan) -> Vec<Soonest> {
     let Some(start) = plan.schedule().map(|n| n.id.as_str()) else {
         return Vec::new();
     };
     let cost = |from: &str, on: &str| plan.node(from).and_then(|n| least(&n.spec, on));
-    let edges: Option<Vec<EdgeIn>> = plan
-        .edges
-        .iter()
-        .map(|e| {
-            Some(EdgeIn {
-                from: e.from.clone(),
-                to: e.to.clone(),
-                cost: cost(&e.from, &e.on)? as f64,
-            })
-        })
-        .collect();
-    let Some(graph) = edges.and_then(|edges| {
+    let Some(graph) = waits(plan).and_then(|waits| {
+        let edges = waits.into_iter().map(|w| EdgeIn {
+            from: w.from,
+            to: w.to,
+            cost: w.cost as f64,
+        });
         Digraph::from_typed(&TypedGraph {
-            edges,
+            edges: edges.collect(),
             coordinates: Default::default(),
         })
         .ok()
@@ -96,12 +123,12 @@ pub fn soonest(plan: &Plan) -> Vec<Soonest> {
         .nodes
         .iter()
         .filter_map(|n| {
-            let NodeSpec::Action { hold, .. } = &n.spec else {
+            if !matches!(n.spec, NodeSpec::Action { .. }) {
                 return None;
-            };
-            let hold = parse_span(hold).ok()?;
+            }
+            let hold = hold(&n.spec)?;
             let run = search(&graph, graph.index(start)?, graph.index(&n.id)?, &|_| 0.0);
-            let total = run.cost? as Instant + hold;
+            let total = run.cost? as Instant;
             let mut route: Vec<Leg> = run
                 .path
                 .windows(2)
