@@ -103,6 +103,9 @@ export function readRecords(dir) {
 
 const keyOf = ({ kind, id }) => (id ? `${kind}:${id}` : kind);
 
+// The page a relation's path opens: it may name a moment on that page (?step=4#s4).
+const pageOf = (p) => p.split(/[?#]/)[0];
+
 // Every typed relation of a record: an object with a `path` to a page, or a `*_path` field. The
 // breadcrumb trail is navigation, and an object with a `url` points out of the site.
 export function relations(extra) {
@@ -204,7 +207,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
   const { ins, outs } = graph(pages, site);
   const depth = depths(pages, site);
   const seen = new Map([...pages].map(([u, html]) => [u, measure(html)]));
-  const at = (p) => site + p.split('#')[0];
+  const at = (p) => site + pageOf(p);
   const entities = new Map();
   for (const [p, r] of records) {
     const key = keyOf(r.front.extra);
@@ -235,7 +238,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
       const html = pages.get(url);
       if (!html) { add('broken', lang, `${r.file} is not in the built sitemap`); continue; }
       const m = seen.get(url);
-      const rel = relations(extra).map((x) => ({ ...x, to: entityAt.get(x.path.split('#')[0]) ?? null }));
+      const rel = relations(extra).map((x) => ({ ...x, to: entityAt.get(pageOf(x.path)) ?? null }));
       for (const x of rel.filter((y) => !y.to)) add('broken', lang, `relation ${x.type} -> ${x.path}`);
       for (const b of brokenLinks(html, url, site, pages, exists)) add('broken', lang, b);
       if (m.og_image?.startsWith(site) && !exists(m.og_image.slice(site.length))) add('broken', lang, `social card ${m.og_image}`);
@@ -288,7 +291,7 @@ export function inventory({ records, pages, site, policy, specs, exists }) {
     return {
       entity: key, kind: any.extra.kind, id: any.extra.id ?? null, template: any.template,
       generator: 'xtask/src/site.rs', status: any.extra.status ?? null,
-      audiences: [...new Set(relations(any.extra).map((r) => entityAt.get(r.path.split('#')[0])).filter((k) => k?.startsWith('audience:')))],
+      audiences: [...new Set(relations(any.extra).map((r) => entityAt.get(pageOf(r.path))).filter((k) => k?.startsWith('audience:')))],
       purpose: any.extra.question ?? any.description,
       simulation: any.extra.sim?.scenario ?? null,
       pages: pagesOf, findings,

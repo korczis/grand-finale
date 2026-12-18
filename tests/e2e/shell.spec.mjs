@@ -4,12 +4,13 @@ import { BASE, expect, sitemapUrls, test } from './fixtures.mjs';
 
 const stories = sitemapUrls().filter((u) => /^(simulace|en\/simulate)\/[^/]+\/$/.test(u.slice(BASE.length)));
 
+// The pages nested under an entry carry their names only.
 test('every sidebar entry has an icon that draws something', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const url of [BASE, `${BASE}en/`]) {
     await page.goto(url);
     const entries = await page.locator('#sidebar li a').evaluateAll((as) =>
-      as.map((a) => ({ name: a.textContent.trim(), drawn: a.querySelectorAll('svg path').length })));
+      as.filter((a) => !a.closest('details')).map((a) => ({ name: a.textContent.trim(), drawn: a.querySelectorAll('svg path').length })));
     expect(entries.length, url).toBeGreaterThan(5);
     expect(entries.filter((e) => e.drawn === 0), url).toEqual([]);
   }

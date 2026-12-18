@@ -21,6 +21,21 @@ test.describe('phone', () => {
       expect(small).toEqual([]);
     });
   }
+  test('a page chosen in the phone drawer closes it, a new tab does not', async ({ page }) => {
+    await page.goto(BASE);
+    const drawer = page.locator('#sidebar');
+    await page.locator('[data-drawer-toggle=sidebar]').click();
+    await expect(drawer).toHaveAttribute('aria-modal', 'true');
+    // The click is seen by the drawer without leaving the page, which would drop its coverage.
+    await page.evaluate(() => window.addEventListener('click', (e) => e.preventDefault(), { capture: true }));
+    const link = drawer.locator('li a').first();
+    await link.click({ modifiers: ['Shift'] });
+    await expect(drawer).toHaveAttribute('aria-modal', 'true');
+    await link.click();
+    await expect(drawer).not.toHaveAttribute('aria-modal', 'true');
+    await expect(page.locator('[drawer-backdrop]')).toHaveCount(0);
+  });
+
   test('phone drawer keeps focus inside and closes with Escape, close, backdrop and resize', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(`${BASE}en/`);
