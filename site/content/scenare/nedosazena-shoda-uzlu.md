@@ -3,7 +3,7 @@
 description = "Dva ze tří serverů jsou v obou kolech nedostupné. Jedno potvrzení nestačí a nevratný krok se nespustí."
 template = "gf/use_case.html"
 title = "Nedosažená shoda serverů vede na pauzu"
-weight = 7
+weight = 8
 
 [extra]
 actors = ["Server A", "Nedostupné servery B a C"]

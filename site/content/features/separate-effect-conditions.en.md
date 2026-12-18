@@ -70,6 +70,13 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
@@ -148,6 +155,13 @@ id = "node-agreement"
 path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
+
+[[extra.use_cases]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

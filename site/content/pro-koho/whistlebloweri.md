@@ -3,7 +3,7 @@
 description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
 template = "gf/audience.html"
 title = "Důvěrný balík s vlastními podmínkami předání"
-weight = 5
+weight = 6
 
 [extra]
 alt = "en/for/whistleblowers/"
@@ -330,11 +330,11 @@ path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.related_audiences]]
-description = "Sdílí: Podvržená a znovu použitá odpověď"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "pro-koho/rodina-a-pratele/"
-title = "Co uvidí přítel, když ho požádáš o potvrzení"
+description = "Sdílí: Samostatné podmínky každého účinku"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

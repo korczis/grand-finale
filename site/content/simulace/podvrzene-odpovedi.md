@@ -3,7 +3,7 @@
 description = "Podvržená a znovu použitá odpověď: počet kroků 21, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Podvržená a znovu použitá odpověď"
-weight = 9
+weight = 10
 
 [extra]
 alt = "en/simulate/forged-replies/"

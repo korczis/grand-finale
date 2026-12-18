@@ -98,6 +98,13 @@ text = "Pravidlo nevidí hodiny ani nic mimo plán, takže ho nikdo neovlivní z
 title = "Eskalace a ochranná lhůta"
 
 [[extra.related_audiences]]
+description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.related_audiences]]
 description = "Sdílí: Přítel potvrzuje pod vlastní identitou · Důvěryhodné kontakty · Eskalace a ochranná lhůta"
 id = "family-friends"
 image = "gen/audience-friend.svg"
@@ -110,13 +117,6 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
-
-[[extra.related_audiences]]
-description = "Sdílí: Eskalace a ochranná lhůta"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."

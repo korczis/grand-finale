@@ -61,6 +61,16 @@ situation = "Klára, vymyšlená postava, jde na měsíc sama přes hory. V údo
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.audiences]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+image_alt = "Ilustrace: motorka na silnici, domluvený čas a dva blízcí lidé, kteří se dozvědí, že se jezdec neozval."
+path = "pro-koho/motorkari/"
+portrait = "gen/persona-ride.svg"
+situation = "Jonas, vymyšlená postava, vyráží v sobotu ráno sám na motorce. Výzva odejde v deset dopoledne a na odpověď má 3 hodiny. Když se vrátí, opíše kód ze zprávy a tím to končí. Když se neozve, nemá to hned znamenat nehodu. Může mít vybitý telefon nebo se jen zapovídal. Partnerka a kamarád se ale mají dozvědět, že je čas mu zavolat."
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"

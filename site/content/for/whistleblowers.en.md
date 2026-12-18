@@ -3,7 +3,7 @@
 description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 template = "gf/audience.html"
 title = "A confidential bundle with its own handover conditions"
-weight = 5
+weight = 6
 
 [extra]
 alt = "pro-koho/whistlebloweri/"
@@ -330,11 +330,11 @@ path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.related_audiences]]
-description = "Shares: Forged and replayed replies"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "en/for/family-and-friends/"
-title = "What a friend sees when asked to confirm"
+description = "Shares: Separate conditions per effect"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

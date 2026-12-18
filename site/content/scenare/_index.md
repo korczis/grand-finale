@@ -26,6 +26,13 @@ state_label = "Čeká na další cyklus nebo důkaz"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.items]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+path = "scenare/po-jizde-se-neozval/"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.items]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 path = "scenare/predani-digitalniho-archivu/"
 state = "effected"

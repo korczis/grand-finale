@@ -137,6 +137,13 @@ sim = "simulace/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.use_cases]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"

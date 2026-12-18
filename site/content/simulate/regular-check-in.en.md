@@ -3,7 +3,7 @@
 description = "A regular check-in: you answer and nothing happens: 10 steps, outcome “waiting”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: A regular check-in: you answer and nothing happens"
-weight = 12
+weight = 13
 
 [extra]
 alt = "simulace/bezne-potvrzeni/"

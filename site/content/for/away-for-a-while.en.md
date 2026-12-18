@@ -98,6 +98,13 @@ text = "A rule sees no clock and nothing outside the plan, so nobody can sway it
 title = "Escalation and grace periods"
 
 [[extra.related_audiences]]
+description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.related_audiences]]
 description = "Shares: A friend attests under their own identity · Trusted contacts · Escalation and grace periods"
 id = "family-friends"
 image = "gen/audience-friend.svg"
@@ -110,13 +117,6 @@ id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
-
-[[extra.related_audiences]]
-description = "Shares: Escalation and grace periods"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."

@@ -556,15 +556,15 @@ fn a_weaker_quorum_behind_a_failed_one_is_reported() {
 
 /// The promise of every page and of the README: the principal stops the plan at any moment before
 /// the hold ends, by a signed stand-down or by a valid reply, whatever the servers are doing. It is
-/// swept hour by hour over every fixture that ends in a release, and over rounds in which a server
-/// saw a different position or voted hold, because the rest of such a round once went unread.
+/// swept over every fixture that ends in an effect, a release or a safety notice alike, and over
+/// rounds in which a server saw a different position or voted hold, because the rest of such a
+/// round once went unread. The step is an hour, and shorter in a plan that takes only hours.
 #[test]
 fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
-    let releases = |t: &Trace| {
-        t.intents
-            .iter()
-            .filter(|i| i.kind == "simulated_release")
-            .count()
+    let effect = |t: &Trace| {
+        let asks = ["simulated_challenge", "simulated_escalation_notice"];
+        let mut made = t.intents.iter();
+        made.find(|i| !asks.contains(&i.kind.as_str())).cloned()
     };
     let mut runs: Vec<(String, Scenario)> = all_scenarios()
         .into_iter()
@@ -577,34 +577,41 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     }))
     .unwrap();
     runs.push(("a server votes hold in the first round".into(), hold_vote));
-    assert!(runs.len() >= 4, "the fixtures that end in a release shrank");
+    assert!(runs.len() >= 5, "the fixtures that end in an effect shrank");
+    let mut swept = std::collections::BTreeSet::new();
     let mut lost = Vec::new();
     for (name, base) in runs {
         let p = plan(&base.plan);
         let t = run(&p, &base).trace;
-        let effect = t.intents.iter().find(|i| i.kind == "simulated_release");
-        let at = parse_instant(&effect.expect("ends in a release").at).unwrap();
-        for hour in 0..=(at - first(&p)) / HOUR {
+        let made = effect(&t).expect("ends in an effect");
+        let lasts = parse_instant(&made.at).unwrap() - first(&p);
+        swept.insert(made.kind);
+        let step = HOUR.min(lasts / 24 / 60 * 60);
+        let git = p.channels.iter().find(|c| c.id == "ch.git");
+        let way = &git.or(p.channels.first()).expect("a channel").id;
+        for minute in (0..=lasts).step_by(step as usize).map(|t| t / 60) {
             for act in [
                 serde_json::json!({"do": "cancel"}),
-                serde_json::json!({"do": "confirm", "channel": "ch.git"}),
+                serde_json::json!({"do": "confirm", "channel": way}),
             ] {
                 let mut event = act.clone();
                 event["cycle"] = 0.into();
-                event["after"] = format!("{hour}h").into();
+                event["after"] = format!("{minute}m").into();
                 let mut s = base.clone();
                 // A stand-down the fixture itself holds is not what is tested here.
                 s.events.retain(|e| !matches!(e.act, Act::Cancel { .. }));
                 s.events.push(serde_json::from_value(event).unwrap());
-                if releases(&run(&p, &s).trace) > 0 {
-                    lost.push(format!("{name}: {} at +{hour}h", act["do"]));
+                if effect(&run(&p, &s).trace).is_some() {
+                    lost.push(format!("{name}: {} at +{minute}m", act["do"]));
                 }
             }
         }
     }
+    let kinds = ["simulated_release", "simulated_safety_notice"];
+    assert_eq!(swept.iter().collect::<Vec<_>>(), kinds);
     assert!(
         lost.is_empty(),
-        "released in spite of the principal:\n{}",
+        "acted in spite of the principal:\n{}",
         lost.join("\n")
     );
 }

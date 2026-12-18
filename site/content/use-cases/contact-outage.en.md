@@ -3,7 +3,7 @@
 description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
 template = "gf/use_case.html"
 title = "Contact outage: unknown, not escalation"
-weight = 4
+weight = 5
 
 [extra]
 actors = ["Principal (synthetic)", "Channel monitors (simulated)"]
@@ -45,6 +45,13 @@ id = "away-for-a-while"
 image = "gen/audience-away.svg"
 path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
+
+[[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."

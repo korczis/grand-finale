@@ -3,7 +3,7 @@
 description = "Výpadek kontaktu: neznámý stav místo eskalace: počet kroků 4, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
-weight = 4
+weight = 5
 
 [extra]
 alt = "en/simulate/contact-outage/"

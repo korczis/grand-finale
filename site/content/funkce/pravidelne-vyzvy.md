@@ -53,6 +53,13 @@ path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.audiences]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
@@ -144,6 +151,13 @@ id = "trusted-person-reaches"
 path = "scenare/ozve-se-ti-blizky-clovek/"
 sim = "simulace/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.use_cases]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

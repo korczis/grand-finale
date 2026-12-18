@@ -42,6 +42,46 @@
       }
     },
     {
+      "audience": "motorcycle-riders",
+      "fixture": "sim/ride-without-a-return.json",
+      "id": "motorcycle-ride",
+      "persona": {
+        "cs": "Jonas (vymyšlená postava) jezdí v sobotu sám na motorce. Když se do 3 hodin neozve, mají se to dozvědět dva lidé, které si vybral. Dnes jen v simulaci.",
+        "en": "Jonas (a made-up character) rides his motorcycle alone on Saturdays. If he does not check in within 3 hours, two people he chose should learn about it. Only simulated today."
+      },
+      "plan": "motorcycle-ride",
+      "steps": {
+        "challenge": {
+          "cs": "Jonasovi odejde výzva jako SMS (dnes jen v simulaci).",
+          "en": "A challenge goes out to Jonas as a text message (only simulated today)."
+        },
+        "confirmed": {
+          "cs": "Jonas odpověděl, že je zpátky: cyklus se zavře a nikdo se nic nedozví.",
+          "en": "Jonas answered that he is back: the cycle closes and nobody is told anything."
+        },
+        "notice-contact": {
+          "cs": "Jonas se neozval: po shodě dvou ze tří serverů vznikne simulované upozornění, že kontakt se ztratil a příčina není známá.",
+          "en": "Jonas did not check in: once two of three nodes agree, a simulated notice is raised that contact was lost and the cause is unknown."
+        },
+        "notice-sos": {
+          "cs": "Jonas poslal podepsané SOS: po shodě dvou ze tří serverů vznikne simulované upozornění pro partnerku a kamaráda. Na konec okna se nečeká.",
+          "en": "Jonas sent a signed SOS: once two of three nodes agree, a simulated notice is raised for his partner and a friend, without waiting for the window to end."
+        },
+        "review": {
+          "cs": "Neznámý stav je pauza: plán se zastaví a čeká na Jonase nebo novou podepsanou verzi plánu.",
+          "en": "An unknown state is a pause: the plan stops and waits for Jonas or a new signed revision of the plan."
+        },
+        "schedule": {
+          "cs": "Každou sobotu v deset dopoledne začne nový cyklus.",
+          "en": "Every Saturday at 10:00 a new cycle begins."
+        },
+        "window": {
+          "cs": "Má 3 hodiny, aby opsal kód z výzvy. Ticho se počítá, jen když cesta k němu po celou dobu prokazatelně fungovala.",
+          "en": "He has 3 hours to copy the code from the challenge. Silence counts only when the way to him verifiably worked the whole time."
+        }
+      }
+    },
+    {
       "audience": "journalists",
       "fixture": "sim/channel-outage.json",
       "id": "journalist",

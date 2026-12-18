@@ -61,6 +61,16 @@ situation = "Klára, a made-up character, is crossing the mountains alone for a 
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+image_alt = "Illustration: a motorcycle on the road, the agreed time and two people close to the rider who learn that he did not check in."
+path = "en/for/motorcycle-riders/"
+portrait = "gen/persona-ride.svg"
+situation = "Jonas, a made-up character, sets out alone on his motorcycle on Saturday morning. The challenge goes out at 10:00 and he has 3 hours to answer. Once he is back he copies the code from the message, and that is the end of it. If he is silent, that should not mean an accident at once. His battery may be empty, or he may have stayed to talk. But his partner and a friend should learn that it is time to call him."
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"

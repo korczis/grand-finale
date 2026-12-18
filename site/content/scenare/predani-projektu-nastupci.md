@@ -3,7 +3,7 @@
 description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
 template = "gf/use_case.html"
 title = "Předání projektu jmenovanému nástupci"
-weight = 13
+weight = 14
 
 [extra]
 actors = ["Marek, jediný správce (vymyšlená postava)", "Strážci: Eva (spolusprávkyně), Filip (přispěvatel), Gita (přítelkyně)", "Tři nezávislé servery (simulované)", "Příjemce: jmenovaný nástupce"]

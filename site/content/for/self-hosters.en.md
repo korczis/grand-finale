@@ -3,7 +3,7 @@
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 template = "gf/audience.html"
 title = "For integrators and self-hosters: one plan, one decision"
-weight = 7
+weight = 8
 
 [extra]
 alt = "pro-koho/integratori/"
@@ -669,11 +669,11 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
-description = "Shares: A safe path to an effect"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
+description = "Shares: Node agreement on the same state"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

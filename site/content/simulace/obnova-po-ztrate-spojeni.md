@@ -3,7 +3,7 @@
 description = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: počet kroků 20, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
-weight = 6
+weight = 7
 
 [extra]
 alt = "en/simulate/recovery-after-lost-connection/"

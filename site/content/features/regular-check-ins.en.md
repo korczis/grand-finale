@@ -53,6 +53,13 @@ path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
@@ -144,6 +151,13 @@ id = "trusted-person-reaches"
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 sim = "en/simulate/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.use_cases]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

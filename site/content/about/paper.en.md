@@ -419,7 +419,7 @@ The most serious open threat is **the operator**. The quorum and the agreement a
 
 ## 13. Simulation results {#results}
 
-The engine is checked against 20 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 20 situations this site plays. Every value comes from the engine's traces, not from the text.
+The engine is checked against 21 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 21 situations this site plays. Every value comes from the engine's traces, not from the text.
 
 | Situation | How it ended | What decided | When | Trace digest |
 |---|---|---|---|---|
@@ -440,6 +440,7 @@ The engine is checked against 20 scenarios. Each states in advance how its cycle
 | [A damaged message and a duplicate arrive](https://korczis.github.io/grand-finale/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `872a91efa657` |
 | [Too few servers answer](https://korczis.github.io/grand-finale/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `363e680e083a` |
 | [The network splits and heals](https://korczis.github.io/grand-finale/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
+| [No answer after a motorcycle ride](@/simulate/no-answer-after-a-ride.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +3h12m | `f5342bf10956` |
 | [Two friends cannot reach you](https://korczis.github.io/grand-finale/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
 | [You reply in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=timely-confirmation) | The cycle closes calmly | Deliberate confirmation accepted | +15d | `ea24defc3706` |
 | [A trusted person gets in touch](@/simulate/a-trusted-person-gets-in-touch.en.md) | The cycle closes calmly | A friend attests: contact | +8d | `f1d45f0ed935` |

@@ -3,7 +3,7 @@
 description = "Potvrzení přítelem uzavře cyklus: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Potvrzení přítelem uzavře cyklus"
-weight = 3
+weight = 4
 
 [extra]
 alt = "en/simulate/friend-confirmation/"

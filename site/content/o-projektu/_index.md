@@ -26,7 +26,7 @@ path = "pravidla/"
 
 [[extra.facts]]
 label = "situací k přehrání"
-n = 20
+n = 21
 path = "jak-to-funguje/"
 
 [[extra.facts]]

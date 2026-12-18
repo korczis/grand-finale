@@ -3,7 +3,7 @@
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 template = "gf/audience.html"
 title = "Novinář v terénu: výpadek brány není mlčení"
-weight = 4
+weight = 5
 
 [extra]
 alt = "en/for/journalists/"
@@ -531,18 +531,18 @@ path = "pro-koho/na-cas-mimo-kontakt/"
 title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.related_audiences]]
+description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.related_audiences]]
 description = "Sdílí: Ověření důkazů"
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
-
-[[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení"
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "pro-koho/konfliktni-oblasti/"
-title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

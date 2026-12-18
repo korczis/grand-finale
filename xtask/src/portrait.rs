@@ -599,7 +599,7 @@ fn wear(s: &mut String, p: &Persona) {
         }
         // A motorcycle jacket: the collar closed to the side and a bright band across the chest.
         Wear::Leathers => {
-            w!(s, "<path d=\"M170 448 Q220 486 270 448 L266 478 Q220 512 174 478 Z\" fill=\"{}\"/><path d=\"M250 486 L206 630\" stroke=\"#cbd5e1\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"3 5\"/><path d=\"M120 566 Q220 590 320 566 V590 Q220 614 120 590 Z\" fill=\"#f59e0b\"/><path d=\"M120 574 Q220 598 320 574\" fill=\"none\" stroke=\"#fde68a\" stroke-width=\"4\"/>", shade(p.cloth, 0.7));
+            w!(s, "<path d=\"M170 448 Q220 486 270 448 L266 478 Q220 512 174 478 Z\" fill=\"{}\"/><path d=\"M250 486 L206 630\" stroke=\"#cbd5e1\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"3 5\"/><path d=\"M60 556 Q220 592 380 556 V580 Q220 616 60 580 Z\" fill=\"#f59e0b\"/><path d=\"M60 564 Q220 600 380 564\" fill=\"none\" stroke=\"#fde68a\" stroke-width=\"4\"/>", shade(p.cloth, 0.7));
         }
         Wear::Hoodie => {
             w!(s, "<path d=\"M196 472 C192 500 190 530 190 560 M244 472 C248 500 250 530 250 560\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"190\" cy=\"564\" r=\"4\" fill=\"#e2e8f0\"/><circle cx=\"250\" cy=\"564\" r=\"4\" fill=\"#e2e8f0\"/>");

@@ -3,7 +3,7 @@
 description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: A late reply stops the cycle"
-weight = 8
+weight = 9
 
 [extra]
 alt = "simulace/pozdni-odpoved/"

@@ -29,10 +29,10 @@ label = "Simulace"
 path = "simulace/"
 
 [extra.next]
-path = "simulace/predani-digitalniho-archivu/"
+path = "simulace/po-jizde-se-neozval/"
 state = "effected"
 state_label = "Předáno"
-title = "Předání digitálního archivu určenému příjemci"
+title = "Po jízdě na motorce se neozval"
 
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "friends:contact"]

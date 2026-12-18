@@ -3,7 +3,7 @@
 description = "A confidential bundle and a stand-down in the hold: 17 steps, outcome “waiting”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: A confidential bundle and a stand-down in the hold"
-weight = 5
+weight = 6
 
 [extra]
 alt = "simulace/predani-duverneho-balicku/"

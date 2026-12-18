@@ -3,7 +3,7 @@
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 template = "gf/audience.html"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
-weight = 7
+weight = 8
 
 [extra]
 alt = "en/for/self-hosters/"
@@ -669,11 +669,11 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
-description = "Sdílí: Bezpečná cesta k účinku"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
+description = "Sdílí: Shoda serverů na stejném stavu"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

@@ -8,7 +8,6 @@ weight = 1
 [extra]
 alt = "en/rules/deliberate-confirmation/"
 alt_lang = "en"
-audiences = []
 engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
 id = "deliberate-confirmation"
 kind = "rule"
@@ -74,6 +73,13 @@ offset = "+15d"
 label = "Okno skončilo potvrzením"
 n = 9
 offset = "+15d"
+
+[[extra.audiences]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.crumbs]]
 label = "Domů"
@@ -204,6 +210,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 path = "fixtures/scenarios/timely-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.use_cases]]
+description = "Jonas se po jízdě na motorce neozve a plán po shodě serverů zapíše simulované upozornění pro dva blízké lidi."
+id = "ride-without-a-return"
+path = "scenare/po-jizde-se-neozval/"
+sim = "simulace/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.use_cases]]
 description = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."

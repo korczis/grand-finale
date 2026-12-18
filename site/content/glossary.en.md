@@ -60,6 +60,10 @@ path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
@@ -140,6 +144,10 @@ title = "How it works"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
@@ -444,6 +452,10 @@ other = "výzva"
 [[extra.groups.terms.uses]]
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
@@ -780,6 +792,10 @@ definition = "The result when it cannot be shown that the observation was comple
 id = "unknown"
 name = "unknown (`unknown`)"
 other = "neznámý stav"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/contact-outage/"

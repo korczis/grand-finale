@@ -563,10 +563,13 @@ pub fn motif(name: &str) -> Result<String, String> {
     Ok(s)
 }
 
+/// Draws a whole scene into an open picture.
+type Draw = fn(&mut String);
+
 /// An audience's portrait (768x480, the editorial photographs' size) for an audience that has no
 /// photograph yet: the invented person of its motif (`crate::portrait`) on the cards' backdrop.
 pub fn portrait(motif: &str) -> Result<String, String> {
-    let scene: Option<(&str, fn(&mut String))> = match motif {
+    let scene: Option<(&str, Draw)> = match motif {
         "away" => Some((
             "A hiker with a backpack, seen from behind, above the valleys",
             crate::scene::away,

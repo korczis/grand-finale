@@ -8,7 +8,6 @@ weight = 1
 [extra]
 alt = "pravidla/vedome-potvrzeni/"
 alt_lang = "cs"
-audiences = []
 engine_rules = ["evidence.accepted.deliberate_confirmation", "window.confirmed"]
 id = "deliberate-confirmation"
 kind = "rule"
@@ -74,6 +73,13 @@ offset = "+15d"
 label = "The window ends confirmed"
 n = 9
 offset = "+15d"
+
+[[extra.audiences]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.crumbs]]
 label = "Home"
@@ -204,6 +210,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 path = "fixtures/scenarios/timely-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/timely-confirmation.scenario.json"
+
+[[extra.use_cases]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+id = "ride-without-a-return"
+path = "en/use-cases/no-answer-after-a-ride/"
+sim = "en/simulate/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.use_cases]]
 description = "Klára answers a day after the deadline, and her signature still stops everything."

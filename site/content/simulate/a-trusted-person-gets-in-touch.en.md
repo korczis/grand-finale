@@ -29,10 +29,10 @@ label = "Simulation"
 path = "en/simulate/"
 
 [extra.next]
-path = "en/simulate/digital-archive-handover/"
+path = "en/simulate/no-answer-after-a-ride/"
 state = "effected"
 state_label = "Handed over"
-title = "Passing a digital archive to a designated recipient"
+title = "No answer after a motorcycle ride"
 
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "friends:contact"]

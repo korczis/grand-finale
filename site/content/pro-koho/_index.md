@@ -30,6 +30,15 @@ title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 you_if = "Tohle jsi ty, pokud budeš na čas mimo kontakt a chceš, aby se ti po zmeškané výzvě ozval někdo, komu věříš."
 
 [[extra.items]]
+description = "Jonas jezdí v sobotu sám na motorce a chce, aby se dva blízcí lidé dozvěděli, když se včas neozve."
+fiction = "vymyšlená postava"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+persona = "Motorkář · Jonas"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+you_if = "Tohle jsi ty, pokud jezdíš sám a chceš, aby se vybraní lidé dozvěděli, že ses z jízdy včas neozval."
+
+[[extra.items]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 fiction = "vymyšlená postava"
 image = "gen/audience-archive.svg"

@@ -30,6 +30,15 @@ title = "Away for a while: someone you trust gets in touch"
 you_if = "This is you if you will be out of contact for a while and want someone you trust to get in touch when you miss a check-in."
 
 [[extra.items]]
+description = "Jonas rides his motorcycle alone on Saturdays and wants two people close to him to know when he does not check in on time."
+fiction = "made-up character"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+persona = "Rider · Jonas"
+title = "Riding alone: people you chose learn you did not check in"
+you_if = "This is you if you ride alone and want people you chose to learn that you did not check in after a ride."
+
+[[extra.items]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 fiction = "made-up character"
 image = "gen/audience-archive.svg"

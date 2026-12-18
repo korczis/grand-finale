@@ -35,5 +35,7 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [journalist.en.json](journalist.en.json) | Synthetic journalist: check-in every 14 days |
 | [maintainer-founder.cs.json](maintainer-founder.cs.json) | Synthetic maintainer: the handover runbook goes to the named successor alone |
 | [maintainer-founder.en.json](maintainer-founder.en.json) | Synthetic maintainer: the handover runbook goes to the named successor alone |
+| [motorcycle-ride.cs.json](motorcycle-ride.cs.json) | Synthetic motorcycle ride: lost contact or an SOS raises only a safety notice |
+| [motorcycle-ride.en.json](motorcycle-ride.en.json) | Synthetic motorcycle ride: lost contact or an SOS raises only a safety notice |
 
 <!-- readme-index:end -->

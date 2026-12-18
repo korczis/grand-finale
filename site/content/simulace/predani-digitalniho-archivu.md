@@ -3,7 +3,7 @@
 description = "Předání digitálního archivu určenému příjemci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Předání digitálního archivu určenému příjemci"
-weight = 2
+weight = 3
 
 [extra]
 alt = "en/simulate/digital-archive-handover/"
@@ -76,10 +76,10 @@ node = "release"
 outcome = "effected"
 
 [extra.prev]
-path = "simulace/ozve-se-ti-blizky-clovek/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Ozve se ti člověk, kterému věříš"
+path = "simulace/po-jizde-se-neozval/"
+state = "effected"
+state_label = "Předáno"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

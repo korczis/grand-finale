@@ -3,7 +3,7 @@
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
 template = "gf/audience.html"
 title = "When infrastructure fails and then comes back"
-weight = 6
+weight = 7
 
 [extra]
 alt = "pro-koho/konfliktni-oblasti/"
@@ -332,18 +332,18 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.related_audiences]]
+description = "Shares: Unknown is not silence · Node agreement on the same state"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Self-hosted independent nodes"
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
-
-[[extra.related_audiences]]
-description = "Shares: Unknown is not silence"
-id = "away-for-a-while"
-image = "gen/audience-away.svg"
-path = "en/for/away-for-a-while/"
-title = "Away for a while: someone you trust gets in touch"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

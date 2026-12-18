@@ -138,6 +138,10 @@ path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.groups.terms.uses]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
@@ -460,6 +464,10 @@ other = "challenge"
 [[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.groups.terms.uses]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"

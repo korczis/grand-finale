@@ -3,7 +3,7 @@
 description = "Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Pozdní odpověď cyklus zastaví"
-weight = 8
+weight = 9
 
 [extra]
 alt = "en/simulate/late-reply/"
