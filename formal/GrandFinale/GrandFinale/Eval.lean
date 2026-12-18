@@ -207,9 +207,10 @@ def standDown (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) (ev : 
     if chs.any (fun p => checkResponse cfg k p.2 p.2.expires ev) then some true else none
   | _ => none
 
-/-- `Ev::channel_up_at`: no `down` report covering `t` was received by `t`. -/
+/-- `Ev::channel_up_at`: no `down` report covering `t` was received before `t`. One received in that
+very second comes after the request, so it takes no request back. -/
 def channelUpAt (cfg : Cfg) (c : Ident) (t : Instant) : Bool :=
-  !cfg.log.any (fun e => decide (e.recv ≤ t) &&
+  !cfg.log.any (fun e => decide (e.recv < t) &&
     match e.ev with
     | .channelHealth ch (some f) (some x) .down _ => ch == c && decide (f ≤ t) && decide (x > t)
     | _ => false)
