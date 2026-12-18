@@ -30,6 +30,7 @@ signatures; a reader understands it by driving it, not by reading a picture of i
 |---|---|---|
 | Flowbite Pro (Flowbite 4 tokens, Tailwind 4) | All markup: shell, navbar, cards, tables, forms, modals. Markup adapted, no Pro source file in this public tree. | Hand-rolled components the Pro set has. |
 | Alpine.js | Page state: toggles, search, filters, URL state, mounting visuals. | Driving the same element as a Flowbite `data-*` toggle. |
+| typography.js | Every text size and the vertical rhythm, derived into `site/styles/typography.gen.css` (rule `project.typography-is-derived`). | A size typed in a template or a stylesheet. |
 | ECharts | Charts, trees, treemaps, sankeys, timelines, graphs up to a few thousand nodes. The default. | Bespoke geometry. |
 | D3 | Bespoke layouts, force physics, scales and geometry ECharts lacks. | A chart ECharts already draws. |
 | Cytoscape.js | Network analysis: plan DAGs and trust graphs with layout algorithms, selection and graph queries. | Plain charts. |

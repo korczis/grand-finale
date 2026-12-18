@@ -1,0 +1,27 @@
+id: I0192
+title: "Every page sets its type on one scale that typography.js derives"
+slug: typography-scale
+milestone: M011
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "One registry file decides the site's type; typography.js derives every text size, line height and the prose rhythm from it, and no page, template or stylesheet sets a size beside it."
+why: "The owner's order of 2026-12-18, verbatim: 'rovin kazdou jednu page / use typography.js + enforce it eveywhere, use best of best, propoj vse, vyuzij synergie vsech features, dokumentuj to at se to jiz pouziva vzdy'. PR #12 carried it on a site that has since been rebuilt; the owner decided the same day to carry over what today's site lacks."
+scope:
+  - "site/"
+  - "scripts/"
+  - "registry/"
+  - "tests/e2e/"
+depends_on: [I0190]
+acceptance_criteria:
+  - "registry/typography.json is the only place a size is decided, and the generated stylesheet is refused when stale"
+  - "A size typed in a stylesheet, a template or a script is refused by file and line, in pre-commit and in the site build"
+  - "Every page of the sitemap holds only steps of the scale at phone and desktop width"
+  - "No page scrolls sideways at 390 px and small print stays at the 16 px base on a phone"
+validation:
+  - "node scripts/typography.mjs --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and real-browser screenshots at phone and desktop width"
+created_at: 2026-12-18
+updated_at: 2026-12-18
