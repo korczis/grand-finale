@@ -422,8 +422,14 @@ pub enum Kind {
     Connectors,
     DetectionConnectors,
     DetectionConnector,
+    /// A facet of the detection family (a section: its values with their counts).
+    DetectionFacet,
+    /// One value of a detection facet (a page: its connectors), below its facet.
+    DetectionFacetValue,
     ReleaseConnectors,
     ReleaseConnector,
+    ReleaseFacet,
+    ReleaseFacetValue,
 }
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
@@ -506,14 +512,20 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "en/connectors/"
             }
         }
-        Kind::DetectionConnectors | Kind::DetectionConnector => {
+        Kind::DetectionConnectors
+        | Kind::DetectionConnector
+        | Kind::DetectionFacet
+        | Kind::DetectionFacetValue => {
             if cs {
                 "konektory/detekce/"
             } else {
                 "en/connectors/detection/"
             }
         }
-        Kind::ReleaseConnectors | Kind::ReleaseConnector => {
+        Kind::ReleaseConnectors
+        | Kind::ReleaseConnector
+        | Kind::ReleaseFacet
+        | Kind::ReleaseFacetValue => {
             if cs {
                 "konektory/predani/"
             } else {
@@ -551,6 +563,8 @@ fn content_file(kind: Kind, path: &str, lang: &str) -> String {
             | Kind::Connectors
             | Kind::DetectionConnectors
             | Kind::ReleaseConnectors
+            | Kind::DetectionFacet
+            | Kind::ReleaseFacet
     );
     if is_section {
         if rel.is_empty() {
@@ -810,7 +824,10 @@ impl Page {
         // The card's alt text names what the card shows and what the page says, derived from
         // the page's own unique description, so no two pages share it and a short section title
         // ("Otázky") still reads as a sentence to a screen reader.
-        extra.insert("og_alt".into(), json!(card_alt_text(&card_alt, &self.description)));
+        extra.insert(
+            "og_alt".into(),
+            json!(card_alt_text(&card_alt, &self.description)),
+        );
         let mut fm = Map::new();
         fm.insert("title".into(), json!(self.title));
         fm.insert("description".into(), json!(self.description));

@@ -80,9 +80,11 @@ test('search, facets and reset filter the cards and live in the URL', async ({ p
   await expect(page).toHaveURL(DET);
 });
 
-test('a use-case facet and a group link from the atlas root filter the release family', async ({ page }) => {
+test('a use-case facet and a group page from the atlas root filter the release family', async ({ page }) => {
   await page.goto(`${BASE}en/connectors/`);
-  await page.locator('[data-family="release"] a[href$="?group=secrets"]').click();
+  await page.locator('[data-family="release"] a[href$="/release/group/secrets/"]').click();
+  await expect(page).toHaveURL(`${REL}group/secrets/`);
+  await page.locator('[data-explore]').click();
   await expect(page).toHaveURL(/release\/\?group=secrets$/);
   const secrets = family('release').filter((c) => c.group === 'secrets');
   await expect(page.locator('[data-atlas-count]')).toHaveText(String(secrets.length));

@@ -70,6 +70,30 @@ path = "en/connectors/release/"
 path = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/release/group/messages/"
+
+[extra.facet_links.reversibility]
+label = "Reversibility"
+path = "en/connectors/release/reversibility/irreversible/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/release/role/notification/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/release/sensitivity/high/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/release/status/simulated/"
+
+[extra.facet_links.visibility]
+label = "Who can see it"
+path = "en/connectors/release/visibility/recipients/"
+
 [[extra.other_family]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"

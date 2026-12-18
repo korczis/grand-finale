@@ -65,6 +65,22 @@ path = "konektory/detekce/"
 path = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/vnejsi-dukaz/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/simulovano/"
+
 [[extra.related]]
 description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
 family = "detection"

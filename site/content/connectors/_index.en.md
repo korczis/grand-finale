@@ -29,21 +29,25 @@ title = "Detection connectors"
 count = 6
 group = "channels"
 label = "Communication channels"
+path = "en/connectors/detection/group/channels/"
 
 [[extra.families.groups]]
 count = 5
 group = "crypto"
 label = "Cryptographic proof"
+path = "en/connectors/detection/group/crypto/"
 
 [[extra.families.groups]]
 count = 5
 group = "people"
 label = "People and evidence"
+path = "en/connectors/detection/group/people/"
 
 [[extra.families.groups]]
 count = 5
 group = "observation"
 label = "Technical observation"
+path = "en/connectors/detection/group/observation/"
 
 [[extra.families]]
 count = 39
@@ -56,29 +60,35 @@ title = "Release connectors"
 count = 6
 group = "messages"
 label = "Messages and notices"
+path = "en/connectors/release/group/messages/"
 
 [[extra.families.groups]]
 count = 6
 group = "documents"
 label = "Documents and media"
+path = "en/connectors/release/group/documents/"
 
 [[extra.families.groups]]
 count = 7
 group = "secrets"
 label = "Keys and credentials"
+path = "en/connectors/release/group/secrets/"
 
 [[extra.families.groups]]
 count = 8
 group = "code"
 label = "Code, repositories and infrastructure"
+path = "en/connectors/release/group/code/"
 
 [[extra.families.groups]]
 count = 7
 group = "publication"
 label = "Publication"
+path = "en/connectors/release/group/publication/"
 
 [[extra.families.groups]]
 count = 5
 group = "continuity"
 label = "Continuity and operations"
+path = "en/connectors/release/group/continuity/"
 +++

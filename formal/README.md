@@ -1,6 +1,6 @@
 ---
 title: "formal"
-description: "A Lean 4 model of the engine: 15 of the 15 safety invariants INV-001 to INV-015 carry a theorem the CI builds; 11 exercised by the engine's Rust tests and scenarios, 4 with a recorded gap (INV-006, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement."
+description: "A Lean 4 model of the engine: 15 of the 15 safety invariants INV-001 to INV-015 carry a theorem the CI builds; 10 exercised by the engine's Rust tests and scenarios, 5 with a recorded gap (INV-006, INV-008, INV-009, INV-010, INV-015) that no test exercises or the engine does not implement."
 ---
 
 # formal

@@ -18,6 +18,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [coverage-setup.mjs](coverage-setup.mjs) | Clears the previous run's coverage so the gate judges this run only. |
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
+| [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
 | [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, and per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs). |
 | [graph.spec.mjs](graph.spec.mjs) | The graph component (js/gf-graph.js, rule project.graphs-are-responsive): every node graph fits its reader's width with no sideways page scroll, reads at full size on a desktop, keeps the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag, buttons and keys; nodes never overlap; the text version and the inspector say what the drawing says; the engine's trace marks the path it took; a failure is said, never hidden. |
 | [journey.spec.mjs](journey.spec.mjs) | The reader's path in each language: home -> audience -> its use case -> a rule it rests on -> the simulation step where that rule decided. |

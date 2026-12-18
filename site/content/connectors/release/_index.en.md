@@ -26,113 +26,163 @@ path = "en/connectors/"
 [[extra.facets]]
 label = "Group"
 name = "group"
+path = "en/connectors/release/group/"
 
 [[extra.facets.values]]
+count = 6
 label = "Messages and notices"
+path = "en/connectors/release/group/messages/"
 value = "messages"
 
 [[extra.facets.values]]
+count = 6
 label = "Documents and media"
+path = "en/connectors/release/group/documents/"
 value = "documents"
 
 [[extra.facets.values]]
+count = 7
 label = "Keys and credentials"
+path = "en/connectors/release/group/secrets/"
 value = "secrets"
 
 [[extra.facets.values]]
+count = 8
 label = "Code, repositories and infrastructure"
+path = "en/connectors/release/group/code/"
 value = "code"
 
 [[extra.facets.values]]
+count = 7
 label = "Publication"
+path = "en/connectors/release/group/publication/"
 value = "publication"
 
 [[extra.facets.values]]
+count = 5
 label = "Continuity and operations"
+path = "en/connectors/release/group/continuity/"
 value = "continuity"
 
 [[extra.facets]]
 label = "What it does"
 name = "role"
+path = "en/connectors/release/role/"
 
 [[extra.facets.values]]
-label = "state change"
-value = "state-change"
+count = 7
+label = "notification"
+path = "en/connectors/release/role/notification/"
+value = "notification"
 
 [[extra.facets.values]]
-label = "controlled access"
-value = "controlled-access"
-
-[[extra.facets.values]]
-label = "public disclosure"
-value = "public-disclosure"
-
-[[extra.facets.values]]
+count = 12
 label = "private delivery"
+path = "en/connectors/release/role/private-delivery/"
 value = "private-delivery"
 
 [[extra.facets.values]]
+count = 3
+label = "controlled access"
+path = "en/connectors/release/role/controlled-access/"
+value = "controlled-access"
+
+[[extra.facets.values]]
+count = 5
 label = "delegation"
+path = "en/connectors/release/role/delegation/"
 value = "delegation"
 
 [[extra.facets.values]]
-label = "notification"
-value = "notification"
+count = 4
+label = "state change"
+path = "en/connectors/release/role/state-change/"
+value = "state-change"
+
+[[extra.facets.values]]
+count = 8
+label = "public disclosure"
+path = "en/connectors/release/role/public-disclosure/"
+value = "public-disclosure"
 
 [[extra.facets]]
 label = "Status"
 name = "status"
+path = "en/connectors/release/status/"
 
 [[extra.facets.values]]
+count = 24
 label = "proposed"
+path = "en/connectors/release/status/proposed/"
 value = "proposed"
 
 [[extra.facets.values]]
+count = 15
 label = "simulated"
+path = "en/connectors/release/status/simulated/"
 value = "simulated"
 
 [[extra.facets]]
 label = "Sensitivity"
 name = "sensitivity"
+path = "en/connectors/release/sensitivity/"
 
 [[extra.facets.values]]
+count = 5
 label = "medium sensitivity"
+path = "en/connectors/release/sensitivity/medium/"
 value = "medium"
 
 [[extra.facets.values]]
+count = 21
 label = "high sensitivity"
+path = "en/connectors/release/sensitivity/high/"
 value = "high"
 
 [[extra.facets.values]]
+count = 13
 label = "critical sensitivity"
+path = "en/connectors/release/sensitivity/critical/"
 value = "critical"
 
 [[extra.facets]]
 label = "Who can see it"
 name = "visibility"
+path = "en/connectors/release/visibility/"
 
 [[extra.facets.values]]
+count = 16
 label = "recipients only"
+path = "en/connectors/release/visibility/recipients/"
 value = "recipients"
 
 [[extra.facets.values]]
+count = 14
 label = "restricted"
+path = "en/connectors/release/visibility/restricted/"
 value = "restricted"
 
 [[extra.facets.values]]
+count = 9
 label = "public"
+path = "en/connectors/release/visibility/public/"
 value = "public"
 
 [[extra.facets]]
 label = "Reversibility"
 name = "reversibility"
+path = "en/connectors/release/reversibility/"
 
 [[extra.facets.values]]
+count = 9
 label = "revocable"
+path = "en/connectors/release/reversibility/revocable/"
 value = "revocable"
 
 [[extra.facets.values]]
+count = 30
 label = "irreversible"
+path = "en/connectors/release/reversibility/irreversible/"
 value = "irreversible"
 
 [[extra.facets]]
@@ -140,60 +190,82 @@ label = "Use case"
 name = "use_case"
 
 [[extra.facets.values]]
+count = 36
 label = "Passing a digital archive to a designated recipient"
+path = "en/use-cases/digital-archive-handover/"
 value = "archive-handover"
 
 [[extra.facets.values]]
+count = 26
 label = "A confidential bundle and a stand-down in the hold"
+path = "en/use-cases/confidential-bundle-release/"
 value = "confidential-bundle"
 
 [[extra.facets.values]]
+count = 21
 label = "The same silence, a more cautious rule"
+path = "en/use-cases/cautious-policy/"
 value = "cautious-policy"
 
 [[extra.facets.values]]
+count = 20
 label = "Missing node agreement leads to a pause"
+path = "en/use-cases/no-node-agreement/"
 value = "no-node-agreement"
 
 [[extra.facets.values]]
+count = 4
 label = "Contact outage: unknown, not escalation"
+path = "en/use-cases/contact-outage/"
 value = "contact-outage"
 
 [[extra.facets.values]]
+count = 4
 label = "A friend's confirmation closes the cycle"
+path = "en/use-cases/friend-confirmation/"
 value = "friend-confirmation"
 
 [[extra.facets.values]]
+count = 6
 label = "Recovery after a lost connection"
+path = "en/use-cases/recovery-after-lost-connection/"
 value = "recovery-after-outage"
 
 [[extra.facets.values]]
+count = 1
 label = "Forged and replayed replies"
+path = "en/use-cases/forged-replies/"
 value = "forged-replies"
 
 [[extra.groups]]
 group = "messages"
 label = "Messages and notices"
+path = "en/connectors/release/group/messages/"
 
 [[extra.groups]]
 group = "documents"
 label = "Documents and media"
+path = "en/connectors/release/group/documents/"
 
 [[extra.groups]]
 group = "secrets"
 label = "Keys and credentials"
+path = "en/connectors/release/group/secrets/"
 
 [[extra.groups]]
 group = "code"
 label = "Code, repositories and infrastructure"
+path = "en/connectors/release/group/code/"
 
 [[extra.groups]]
 group = "publication"
 label = "Publication"
+path = "en/connectors/release/group/publication/"
 
 [[extra.groups]]
 group = "continuity"
 label = "Continuity and operations"
+path = "en/connectors/release/group/continuity/"
 
 [[extra.items]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."

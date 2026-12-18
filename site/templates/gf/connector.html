@@ -7,12 +7,15 @@
 {% set t = ex.text %}{% set fam = ex.family %}
 {% include "gf/parts/crumbs.html" %}
 <header class="mb-8">
-  <p class="mb-3 flex flex-wrap items-center gap-2">{% set st = ex.status %}{% set stl = ex.status_label %}{% include "gf/parts/status.html" %}
-    <span class="rounded-base border border-default px-2 py-0.5 text-xs text-body">{{ ex.group_label }}</span>
-    <span class="rounded-base border border-default px-2 py-0.5 text-xs text-body">{{ ex.role_label }}</span>
-    <span class="rounded-base border border-default px-2 py-0.5 text-xs text-body" data-sensitivity="{{ ex.sensitivity }}">{{ ex.sensitivity_label }}</span>
-    {%- if ex.visibility_label is defined %}<span class="rounded-base border border-default px-2 py-0.5 text-xs text-body" data-visibility="{{ ex.visibility }}">{{ ex.visibility_label }}</span>{% endif %}
-    {%- if ex.reversibility_label is defined %}<span class="rounded-base border border-default px-2 py-0.5 text-xs text-body" data-reversibility="{{ ex.reversibility }}">{{ ex.reversibility_label }}</span>{% endif %}
+  {#- Each badge leads to the page of its value: the other connectors that share it. -#}
+  {%- set fl = ex.facet_links %}{% set chip = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-base focus:outline-none focus:ring-4 focus:ring-brand-medium" %}{% set tag = "rounded-base border border-default px-2 py-0.5 text-xs text-body hover:border-brand hover:text-fg-brand" %}
+  <p class="mb-3 flex flex-wrap items-center gap-x-2">
+    <a href="{{ base }}{{ fl.status.path }}" class="{{ chip }}" aria-label="{{ fl.status.label }}: {{ ex.status_label }}" data-facet-badge="status">{% set st = ex.status %}{% set stl = ex.status_label %}{% include "gf/parts/status.html" %}</a>
+    <a href="{{ base }}{{ fl.group.path }}" class="{{ chip }}" aria-label="{{ fl.group.label }}: {{ ex.group_label }}" data-facet-badge="group"><span class="{{ tag }}">{{ ex.group_label }}</span></a>
+    <a href="{{ base }}{{ fl.role.path }}" class="{{ chip }}" aria-label="{{ fl.role.label }}: {{ ex.role_label }}" data-facet-badge="role"><span class="{{ tag }}">{{ ex.role_label }}</span></a>
+    <a href="{{ base }}{{ fl.sensitivity.path }}" class="{{ chip }}" aria-label="{{ fl.sensitivity.label }}: {{ ex.sensitivity_label }}" data-facet-badge="sensitivity"><span class="{{ tag }}" data-sensitivity="{{ ex.sensitivity }}">{{ ex.sensitivity_label }}</span></a>
+    {%- if ex.visibility_label is defined %}<a href="{{ base }}{{ fl.visibility.path }}" class="{{ chip }}" aria-label="{{ fl.visibility.label }}: {{ ex.visibility_label }}" data-facet-badge="visibility"><span class="{{ tag }}" data-visibility="{{ ex.visibility }}">{{ ex.visibility_label }}</span></a>{% endif %}
+    {%- if ex.reversibility_label is defined %}<a href="{{ base }}{{ fl.reversibility.path }}" class="{{ chip }}" aria-label="{{ fl.reversibility.label }}: {{ ex.reversibility_label }}" data-facet-badge="reversibility"><span class="{{ tag }}" data-reversibility="{{ ex.reversibility }}">{{ ex.reversibility_label }}</span></a>{% endif %}
   </p>
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
@@ -26,7 +29,7 @@
   <section aria-labelledby="what">
     <h2 id="what" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_what", lang=lang) }}</h2>
     <p class="text-base text-body">{{ t.what }}</p>
-    <p class="mt-3 rounded-base border-s-4 border-brand bg-neutral-primary p-4 text-base text-body"><strong class="text-heading">{{ ex.role_label }}.</strong> {{ ex.role_text }}</p>
+    <p class="mt-3 rounded-base border-s-4 border-brand bg-neutral-primary p-4 text-base text-body"><a href="{{ base }}{{ ex.facet_links.role.path }}" class="font-bold text-heading underline decoration-dotted underline-offset-4 hover:text-fg-brand">{{ ex.role_label }}.</a> {{ ex.role_text }}</p>
   </section>
   <section aria-labelledby="who">
     <h2 id="who" class="mb-2 text-2xl font-bold text-heading">{{ trans(key="c_who_" ~ fam, lang=lang) }}</h2>

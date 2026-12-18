@@ -59,6 +59,22 @@ path = "konektory/detekce/"
 path = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/lide-a-dukazy/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/vnejsi-dukaz/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/kriticka-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
+
 [[extra.other_family]]
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
 family = "release"

@@ -52,6 +52,22 @@ path = "konektory/detekce/"
 path = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
+[extra.facet_links.group]
+label = "Skupina"
+path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
+
+[extra.facet_links.role]
+label = "Co dělá"
+path = "konektory/detekce/co-dela/overeni-identity/"
+
+[extra.facet_links.sensitivity]
+label = "Citlivost"
+path = "konektory/detekce/citlivost/stredni-citlivost/"
+
+[extra.facet_links.status]
+label = "Stav"
+path = "konektory/detekce/stav/navrzeno/"
+
 [[extra.other_family]]
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
 family = "release"

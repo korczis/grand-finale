@@ -1,0 +1,45 @@
+id: I0075
+milestone: M005
+title: "Every facet value of the connector atlas is a page of its own"
+slug: every-facet-value-is-a-route
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every value of every connector facet that is a property (group, role, status, sensitivity, and for release visibility and reversibility) is a route with its own bilingual page, and every facet has a page listing its values; the explorer's query-string filters keep working and link into these pages."
+why: "The owner's order of 2026-12-18 on /konektory/detekce/?group=channels, verbatim: \"zde by vse melo byt navigable, vlastni page, detailne vysvetleno, propojeno, sablonovane, interaktivni, zapadajici, .ai\"."
+scope:
+  - "xtask/src/connectors.rs"
+  - "xtask/src/site.rs"
+  - "xtask/src/README.md"
+  - "registry/site.toml"
+  - "registry/connectors/README.md"
+  - "site/templates/gf/"
+  - "site/content/"
+  - "site/config.toml"
+  - "site/static/data/connectors.json"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/every-facet-value-is-a-page.v1.md"
+  - ".ai/repo/project/issues/I0075.yaml"
+depends_on:
+  - "I0020"
+acceptance_criteria:
+  - "Each family has one page per facet (cs konektory/detekce/skupina/, en en/connectors/detection/group/) listing every value of the facet's domain with its derived count and explanation, a value without connectors shown as none yet"
+  - "Each value with connectors has one page per language (cs konektory/detekce/skupina/komunikacni-kanaly/, en en/connectors/detection/group/channels/) listing exactly its connectors with their derived status, its explanation, the facet's explanation, how the connectors divide along the family's other facets, the sibling values, the same value in the other family, the use cases and a link into the explorer filtered to it"
+  - "Routes, slugs, counts and lists are derived: English segments are the ids, Czech segments the Czech labels transliterated by one tested slug function; no page or URL list is typed"
+  - "Titles and descriptions of the new pages are unique and within the site's bounds; each page has canonical, hreflang, BreadcrumbList and ItemList JSON-LD, a social card and a sitemap entry"
+  - "The explorer's facet labels, its group headings, a browse section that works without JavaScript, the atlas root's groups and the connector page's badges link to the value pages; ?group=, ?status= and the other query filters behave as before"
+  - "registry/site.toml carries cfacet_<facet>_text and <prefix><value>_text in both languages, and the generator refuses a missing one (unit test proves it)"
+  - "Rule project.every-facet-value-is-a-page is in .ai and the generator refuses a query-string-only explorer facet (unit test proves it)"
+  - "site/static/data/connectors.json lists every facet and value with its count and both URLs"
+  - "Playwright: every facet URL of the inventory is in the sitemap, each value page lists its connectors and leads into the filtered explorer, explorer labels and connector badges reach the value pages, without JavaScript too; gf-atlas.js stays at 100 % line coverage"
+validation:
+  - "cargo fmt --all --check"
+  - "cargo clippy --workspace --all-targets --locked -- -D warnings"
+  - "cargo test --workspace --locked"
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

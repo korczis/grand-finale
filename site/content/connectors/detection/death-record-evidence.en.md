@@ -59,6 +59,22 @@ path = "en/connectors/detection/"
 path = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
+[extra.facet_links.group]
+label = "Group"
+path = "en/connectors/detection/group/people/"
+
+[extra.facet_links.role]
+label = "What it does"
+path = "en/connectors/detection/role/evidence/"
+
+[extra.facet_links.sensitivity]
+label = "Sensitivity"
+path = "en/connectors/detection/sensitivity/critical/"
+
+[extra.facet_links.status]
+label = "Status"
+path = "en/connectors/detection/status/proposed/"
+
 [[extra.other_family]]
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
 family = "release"

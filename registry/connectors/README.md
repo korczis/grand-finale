@@ -9,8 +9,12 @@ One file per family and group (`<family>-<group>.toml`): `detection-channels`, `
 `detection-people`, `detection-observation`, `release-messages`, `release-documents`,
 `release-secrets`, `release-code`, `release-publication`, `release-continuity`. The schema and
 every check live in `xtask/src/connectors.rs`; `cargo xtask gen` projects them into the bilingual
-pages under `/konektory/` and `/en/connectors/`, the explorer, the pipeline pictures, the social
-cards and `site/static/data/connectors.json`.
+pages under `/konektory/` and `/en/connectors/`, the explorer, a page for every facet and every
+value of it (group, role, status, sensitivity, visibility, reversibility, e.g.
+`/konektory/detekce/skupina/komunikacni-kanaly/` and `/en/connectors/detection/group/channels/`),
+the pipeline pictures, the social cards and `site/static/data/connectors.json`. The explanation of
+each facet and value lives in `registry/site.toml` (`cfacet_<facet>_text`, `<prefix><value>_text`);
+the generator refuses a value without it in both languages.
 
 A connector's status is never typed. `simulated_by` names what the simulator really has (an
 adapter capability, an evidence or effect type, a plan node) and `adapter` the real carrier in
