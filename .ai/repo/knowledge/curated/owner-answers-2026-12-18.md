@@ -207,3 +207,21 @@ at about 14:45Z, in Czech; quoted as asked.
 - Consequence: `scripts/wiki-sync.sh --apply` runs once, from main, after those four are merged, with
   the digest of a new dry run. A page that someone edited by hand by then stops it and is asked
   about again.
+
+## Build output of an ended session is deleted
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 16:07Z, in Czech; quoted as asked.
+
+- Question: "Na Macu je volných 39,7 GiB, ale buildy smějí začít až od 40 GiB, takže teď stojí moje
+  kontrola příběhu motorkáře (#112) a jízdy po minutách (#120) a za ní další dvě relace. Místo drží
+  výstupy buildů po relaci, která už skončila, ve složkách grand-finale-wt/feature/shorter-pages
+  (asi 4,0 GiB), feature/whole-plan-player (0,4 GiB) a feature/navigation-redesign (0,6 GiB). Nic
+  v nich neběží a git tyto výstupy ignoruje. Smím je smazat?"
+- Answer: "Ano, ve všech třech (Recommended)"
+- What the option said: "Smažu jen složky target, site/public, test-results a node_modules,
+  dohromady asi 5 GiB. Zdrojové soubory, větve i 6 neuložených změn v shorter-pages zůstanou. Cena:
+  kdo na těch větvích bude pokračovat, musí je znovu sestavit."
+- Consequence: deleted at 16:08Z; `df` read 39.65 GiB free before and 43.57 GiB after. The branches and
+  the six uncommitted changes in feature/shorter-pages are untouched. The answer covers these three
+  worktrees only.
