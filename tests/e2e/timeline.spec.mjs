@@ -2,7 +2,7 @@
 // cards of 250 px that repeated the same facts (2026-12-18); this keeps them from coming back.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { BASE, expect, ROOT, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, ROOT, sitemapUrls, test, wideInter } from './fixtures.mjs';
 
 // One's own keys (vlastni-klice) is a form, not a recorded run.
 const SIMS = sitemapUrls().filter((u) => /\/(simulace|en\/simulate)\/[^/]+\/$/.test(u) && !/\/(vlastni-klice|own-keys)\/$/.test(u));
@@ -37,6 +37,18 @@ for (const url of SIMS) {
     for (const h of seen.rows) expect(h, 'a step is one row').toBeLessThanOrEqual(72);
     expect(seen.height, 'the whole run is about one screen').toBeLessThanOrEqual(260 + seen.moments * 104);
     for (let i = 1; i < seen.who.length; i++) expect(seen.who[i], 'a fact is not said twice in a row').not.toBe(seen.who[i - 1]);
+  });
+}
+
+// One test per page: a walk over all of them ran out of its time on the Linux runner (I0205).
+for (const url of SIMS) {
+  test(`a moment is a line or two in a wide font: ${url.slice(BASE.length)}`, async ({ page }) => {
+    await wideInter(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(url);
+    await ready(page);
+    const high = await page.locator('[data-timeline=play] [data-when] > a').evaluateAll((as) => as.filter((a) => a.getBoundingClientRect().height > 80).map((a) => a.querySelector('strong').innerText));
+    expect(high).toEqual([]);
   });
 }
 

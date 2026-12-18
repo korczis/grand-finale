@@ -2,7 +2,7 @@
 // task groups, the finder, the catalogue tree, its filters and comparison, the links from a
 // feature or a connector to the simulation step that shows it, and the way back. Ids, routes and
 // step numbers are read from the derived files, never typed per page.
-import { BASE, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, readAhead, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const json = (file) => JSON.parse(siteText(file));
 const LANGS = ['cs', 'en'];
@@ -59,15 +59,16 @@ test('every link to a step names a step the engine recorded, and says what the r
 test('every feature and rule page draws its own diagram, and no two draw the same one', async ({ page }) => {
   // Every feature, rule, connector and guide page: its first drawing is of that page alone.
   const own = /gen\/graph\/(feature|rule|connector|guide)-/;
-  const pages = [...listed].filter((u) => own.test(siteText(`${u.slice(BASE.length)}index.html`)));
-  const count = (k) => pages.filter((u) => siteText(`${u.slice(BASE.length)}index.html`).includes(`gen/graph/${k}-`)).length;
+  const file = (u) => `${u.slice(BASE.length)}index.html`;
+  const drawn = (u) => siteText(file(u)).match(/gfGraph\('([^']+)'/)[1];
+  const pages = [...listed].filter((u) => own.test(siteText(file(u))));
+  await readAhead(pages.map(drawn));
+  const count = (k) => pages.filter((u) => siteText(file(u)).includes(`gen/graph/${k}-`)).length;
   expect([count('feature'), count('rule'), count('connector'), count('guide')].map((n) => n % 2)).toEqual([0, 0, 0, 0]);
   expect(count('connector')).toBe(2 * json('data/connectors.json').connectors.length);
   const seen = new Map();
   for (const url of pages) {
-    const html = siteText(`${url.slice(BASE.length)}index.html`);
-    const src = html.match(/gfGraph\('([^']+)'/)[1];
-    const g = json(src);
+    const g = json(drawn(url));
     const shape = JSON.stringify(g.nodes.map((n) => n.sub || n.label).sort());
     expect(seen.get(shape), `${url} repeats the diagram of ${seen.get(shape)}`).toBeUndefined();
     seen.set(shape, url);
