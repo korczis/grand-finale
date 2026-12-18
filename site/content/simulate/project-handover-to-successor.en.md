@@ -840,7 +840,7 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [extra.story]
-outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. The source archive has its own plan and its own rule."
+outcome = "The (made-up) handover runbook goes to the named successor alone, exactly once. This plan does not hand over the source archive."
 situation = "Marek does not answer the challenge. All three ways the plan tried to reach him verifiably worked the whole time. Eva and Filip confirm he did not get in touch."
 
 [extra.story.audience]

@@ -19,7 +19,7 @@
   </p>
 {%- if ex.task is defined %}<p class="gf-kicker"><a href="{{ base }}{{ ex.task.path }}" class="inline-flex min-h-11 items-center hover:underline" data-task>{{ ex.task.title }}</a></p>{% endif %}
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
+  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.lead }}</p>
   <div class="mt-5 flex flex-wrap gap-3">
     {%- set go = ex.walks | first %}
     <a href="{{ base }}{{ go.step }}" class="inline-flex min-h-11 items-center justify-center rounded-base bg-brand px-5 py-2.5 text-center text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-demo="{{ go.coverage }}">{% if go.coverage == "direct" %}{{ trans(key="walk_try_direct", lang=lang) }}{% else %}{{ trans(key="walk_try_other", lang=lang) }}{% endif %}: {{ go.title }}</a>

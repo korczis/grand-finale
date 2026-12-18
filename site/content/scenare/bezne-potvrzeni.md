@@ -247,8 +247,8 @@ title = "Podepsaný webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
-coverage = "explains"
-coverage_label = "Běh ukazuje stejné pravidlo"
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 family = "detection"
 group = "observation"
@@ -259,8 +259,8 @@ role = "evidence"
 role_label = "vnější důkaz"
 sensitivity = "low"
 sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
+status = "documented"
+status_label = "popsáno"
 title = "Pravidelný heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 

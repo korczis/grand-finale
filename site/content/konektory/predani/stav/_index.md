@@ -72,6 +72,10 @@ label = "navrženo"
 path = "konektory/predani/stav/navrzeno/"
 
 [[extra.linked]]
+label = "popsáno"
+path = "konektory/predani/stav/popsano/"
+
+[[extra.linked]]
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"
 
@@ -99,9 +103,11 @@ text = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor d
 value = "proposed"
 
 [[extra.values]]
-count = 0
+count = 12
+explore = "konektory/predani/?status=documented"
 label = "popsáno"
-text = "Rozhraní je popsané a zaregistrované: jádro ví, co by konektor potřeboval, ale odmítne ho spustit. Nic neběží."
+path = "konektory/predani/stav/popsano/"
+text = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič."
 value = "documented"
 
 [[extra.values]]
@@ -111,7 +117,7 @@ text = "Ukázáno na obrázku nebo v ukázce, ne jádrem. Pomáhá pochopit, ale
 value = "illustrated"
 
 [[extra.values]]
-count = 15
+count = 3
 explore = "konektory/predani/?status=simulated"
 label = "simulováno"
 path = "konektory/predani/stav/simulovano/"

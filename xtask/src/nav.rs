@@ -89,7 +89,8 @@ struct Question {
 #[serde(deny_unknown_fields)]
 struct StandsFor {
     id: String,
-    /// Documents of the fixture plans; empty when no plan holds anything of this kind yet.
+    /// Documents of the fixture plans, each as `<plan>/<document>`, because an id is unique only
+    /// inside its plan; empty when no plan holds anything of this kind yet.
     documents: Vec<String>,
 }
 
@@ -160,6 +161,21 @@ struct Diagram {
 pub struct Navigation {
     nav: NavFile,
     diagrams: Vec<Diagram>,
+}
+
+impl Navigation {
+    /// The documents of the fixture plans a connector stands for; none when no plan holds
+    /// anything of its kind.
+    pub fn documents(&self, connector: &str) -> &[String] {
+        let said = self.nav.stands_for.iter().find(|s| s.id == connector);
+        said.map(|s| s.documents.as_slice()).unwrap_or_default()
+    }
+
+    #[cfg(test)]
+    pub fn stand_for(&mut self, connector: &str, document: &str) {
+        let said = self.nav.stands_for.iter_mut().find(|s| s.id == connector);
+        said.unwrap().documents = vec![document.into()];
+    }
 }
 
 /// A sidebar item: its key, its overview page and the kind of the pages below it.
@@ -573,20 +589,24 @@ fn shows(reference: &str, rule: &str, detail: &str) -> bool {
 
 /// Whether an engine element is shared by connectors of one kind, so that it alone cannot tell
 /// which of them a run uses.
-fn shared_element(reference: &str) -> bool {
+pub fn shared_element(reference: &str) -> bool {
     matches!(
         reference,
         "effect.simulated_release" | "evidence.attestation" | "evidence.activity"
     )
 }
 
-/// Whether the effect of a run's plan hands over this document.
+/// Whether the effect of a run's plan hands over this document (`<plan>/<document>`).
 fn releases(sim: &Sim, document: &str) -> bool {
-    sim.plan_json["nodes"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .any(|n| n["spec"]["effect"]["document"] == json!(document))
+    let Some((plan, id)) = document.split_once('/') else {
+        return false;
+    };
+    plan == super::graph_stem(sim)
+        && sim.plan_json["nodes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|n| n["spec"]["effect"]["document"] == json!(id))
 }
 
 /// What a scenario's run has to do with an item.
@@ -1877,15 +1897,18 @@ mod tests {
             of("private-document-handover", "archive-handover"),
             (Coverage::Direct, 16)
         );
-        // The run hands one document over, so only a connector that stands for it is used: the
-        // encryption is not built, the letter has a plan of its own, the runbook another run.
+        // The run hands one document over, so only a connector that stands for it is used. The
+        // runbook is handed over by another run; what no run hands over is not built yet.
+        assert_eq!(
+            of("infrastructure-runbook", "archive-handover"),
+            (Coverage::Explains, 16)
+        );
         for (id, scenario) in [
             ("encrypted-archive", "archive-handover"),
             ("personal-letters", "archive-handover"),
-            ("infrastructure-runbook", "archive-handover"),
             ("source-archive", "maintainer-handover"),
         ] {
-            assert_eq!(of(id, scenario), (Coverage::Explains, 16), "{id}");
+            assert_eq!(of(id, scenario), (Coverage::Intended, 16), "{id}");
         }
         assert_eq!(
             of("infrastructure-runbook", "maintainer-handover"),
@@ -1898,11 +1921,11 @@ mod tests {
         );
         assert_eq!(
             of("emergency-contact", "friend-confirmation").0,
-            Coverage::Explains
+            Coverage::Intended
         );
         assert_eq!(
             of("encrypted-archive", "confidential-bundle").0,
-            Coverage::Explains
+            Coverage::Intended
         );
         assert_eq!(
             of("passkey-webauthn", "forged-replies").0,
@@ -1914,7 +1937,7 @@ mod tests {
         );
         assert_eq!(
             of("scheduled-heartbeat", "activity-not-proof"),
-            (Coverage::Explains, 4)
+            (Coverage::Intended, 4)
         );
         assert_eq!(
             of("trusted-friend-attestation", "archive-handover"),

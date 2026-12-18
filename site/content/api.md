@@ -189,7 +189,7 @@ path = "simulace/"
 title = "Simulace"
 
 [[extra.more]]
-description = "Pravidla, která nikdo neobejde: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a čím je to doloženo."
+description = "Pravidla, která engine vynucuje v simulaci: co je spouští, kdo smí zasáhnout, dokdy, jaký je výsledek a které testy to ukazují."
 path = "pravidla/"
 title = "Pravidla"
 

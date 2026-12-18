@@ -308,13 +308,13 @@ path = "en/connectors/release/status/proposed/"
 title = "Release connectors"
 
 [[extra.siblings]]
-count = 1
+count = 4
 label = "documented"
 path = "en/connectors/detection/status/documented/"
 value = "documented"
 
 [[extra.siblings]]
-count = 10
+count = 7
 label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"

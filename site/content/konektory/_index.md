@@ -51,7 +51,7 @@ path = "konektory/detekce/skupina/technicke-pozorovani/"
 
 [[extra.families]]
 count = 39
-description = "Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. Každý účinek s vlastním pravidlem."
+description = "Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. U každého vidíš, co je simulované a co jen popsané."
 family = "release"
 path = "konektory/predani/"
 title = "Konektory předání"

@@ -196,7 +196,7 @@ use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 [[extra.connectors_detection]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
+description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
 group_label = "Cryptographic proof"
@@ -232,7 +232,7 @@ use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
+description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. It is irreversible, so the rules are strict."
 family = "release"
 group = "secrets"
 group_label = "Keys and credentials"

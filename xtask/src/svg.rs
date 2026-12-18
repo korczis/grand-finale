@@ -454,18 +454,16 @@ pub fn motif(name: &str) -> Result<String, String> {
     let mut s = open(w as u32, h as u32, name);
     backdrop(&mut s, w, h);
     match name {
+        // The hold leads to one handover. The letter waits aside: it would be a plan of its own.
         "archive" => {
             phone(&mut s, 40.0, 140.0);
             pulse(&mut s, 112.0, 196.0, 140.0, 80.0);
             hourglass(&mut s, 270.0, 166.0);
-            path(
-                &mut s,
-                "M316 196 C360 196 360 110 400 110 M316 196 C360 196 360 290 400 290",
-            );
-            let _ = writeln!(s, "<rect x=\"410\" y=\"80\" width=\"70\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\"/><path d=\"M410 84 l35 26 l35 -26\" fill=\"none\" stroke=\"{INK}\" stroke-width=\"3\"/>");
-            sealed(&mut s, 410.0, 250.0);
+            path(&mut s, "M316 196 C360 196 360 110 400 110");
+            sealed(&mut s, 410.0, 70.0);
             person(&mut s, 560.0, 96.0, INK);
-            person(&mut s, 580.0, 270.0, INK);
+            let _ = writeln!(s, "<g fill=\"none\" stroke=\"{MUTED}\" stroke-width=\"3\" stroke-dasharray=\"7 6\"><rect x=\"410\" y=\"260\" width=\"70\" height=\"60\" rx=\"6\"/><path d=\"M410 264 l35 26 l35 -26\"/></g>");
+            person(&mut s, 560.0, 270.0, MUTED);
         }
         "friend" => {
             phone(&mut s, 50.0, 140.0);

@@ -58,7 +58,13 @@ path = "en/connectors/release/status/proposed/"
 value = "proposed"
 
 [[extra.breakdown.values]]
-count = 4
+count = 2
+label = "documented"
+path = "en/connectors/release/status/documented/"
+value = "documented"
+
+[[extra.breakdown.values]]
+count = 2
 label = "simulated"
 path = "en/connectors/release/status/simulated/"
 value = "simulated"
@@ -203,8 +209,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "critical"
 sensitivity_label = "critical sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Encrypted archive"
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
 visibility = "recipients"
@@ -243,8 +249,8 @@ role = "private-delivery"
 role_label = "private delivery"
 sensitivity = "high"
 sensitivity_label = "high sensitivity"
-status = "simulated"
-status_label = "simulated"
+status = "documented"
+status_label = "documented"
 title = "Personal recording"
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 visibility = "recipients"

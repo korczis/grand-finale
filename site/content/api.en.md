@@ -189,7 +189,7 @@ path = "en/simulate/"
 title = "Simulation"
 
 [[extra.more]]
-description = "The rules nobody can bypass: what starts them, who may step in, by when, what follows, and how each one is proven."
+description = "The rules the engine enforces in the simulation: what starts them, who may step in, by when, what follows, and which tests show it."
 path = "en/rules/"
 title = "Rules"
 
