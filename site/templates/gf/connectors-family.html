@@ -24,7 +24,7 @@
     <p id="tree-hint" class="hidden text-sm text-body-subtle lg:in-[.gf-js]:block">{{ trans(key="c_tree_hint", lang=lang) }}</p>
     <ul class="mt-2 grid items-start gap-x-6 sm:grid-cols-2" data-tree-root>
       {%- for t in ex.tree %}
-      <li id="{{ t.id }}" class="scroll-mt-24" data-tree-node data-alt-id="{{ t.alt }}">
+      <li id="{{ t.id }}" data-tree-node data-alt-id="{{ t.alt }}">
         <span class="gf-tree-item cursor-pointer font-medium" data-tree-item><svg class="gf-nav-chevron" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg><span class="min-w-0 flex-1">{{ t.title }}</span><span class="rounded-base bg-neutral-secondary-medium px-2 py-0.5 text-sm font-normal text-body" x-text="taskCount({{ t.ids | json_encode() }})" data-tree-count>{{ t.items | length }}</span></span>
         <ul id="{{ t.id }}-items" data-tree-leaves>
           {%- for leaf in t.items %}
@@ -103,7 +103,7 @@
   </div>
   <div class="hidden mb-10" :class="{ 'hidden': rows.length < 2 }" data-atlas-compare>
     <div class="mb-3 flex flex-wrap items-center gap-3">
-      <h2 id="cmp" tabindex="-1" class="gf-h2 scroll-mt-24">{{ trans(key="c_compare", lang=lang) }}</h2>
+      <h2 id="cmp" tabindex="-1" class="gf-h2">{{ trans(key="c_compare", lang=lang) }}</h2>
     </div>
     <div class="overflow-x-auto rounded-base border border-default" tabindex="0" role="region" aria-labelledby="cmp">
       <table class="w-full text-left text-base text-body">

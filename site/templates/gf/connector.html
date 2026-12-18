@@ -59,7 +59,7 @@
   <section aria-labelledby="payload">
     <h2 id="payload" class="gf-h2 mb-2">{{ trans(key="c_payload", lang=lang) }}</h2>
     <ul class="list-disc space-y-1 ps-6 text-base text-body">{% for p in t.payload %}<li>{{ p }}</li>{% endfor %}</ul>
-    <h3 id="visibility" class="mt-4 mb-1 scroll-mt-24 text-lg font-semibold text-heading">{{ trans(key="c_visibility", lang=lang) }}</h3>
+    <h3 id="visibility" class="mt-4 mb-1 text-lg font-semibold text-heading">{{ trans(key="c_visibility", lang=lang) }}</h3>
     <p class="text-base text-body">{{ t.visibility_note }}</p>
   </section>
   {%- endif %}

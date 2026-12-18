@@ -18,12 +18,12 @@
   <div class="min-w-0 space-y-12">
   {%- for s in a.sections %}
   <section aria-labelledby="{{ s.id }}" data-article-section>
-    <h3 id="{{ s.id }}" class="scroll-mt-24 text-xl font-bold text-heading md:text-2xl">{{ s.title }}</h3>
+    <h3 id="{{ s.id }}" class="text-xl font-bold text-heading md:text-2xl">{{ s.title }}</h3>
     <div class="format gf-article mt-3 text-body dark:format-invert">{{ s.body | markdown | safe }}</div>
   </section>
   {%- endfor %}
   <section class="gf-panel" aria-labelledby="article-checklist">
-    <h3 id="article-checklist" class="scroll-mt-24 text-xl font-bold text-heading">{{ trans(key="article_checklist", lang=lang) }}</h3>
+    <h3 id="article-checklist" class="text-xl font-bold text-heading">{{ trans(key="article_checklist", lang=lang) }}</h3>
     <ol class="mt-4 space-y-3" data-article-checklist>
       {%- for c in a.checklist %}
       <li class="flex gap-3"><span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-softer font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><span class="gf-article min-w-0 text-body">{{ c | markdown(inline=true) | safe }}</span></li>
@@ -31,7 +31,7 @@
     </ol>
   </section>
   <section aria-labelledby="article-questions">
-    <h3 id="article-questions" class="scroll-mt-24 text-xl font-bold text-heading">{{ trans(key="article_questions", lang=lang) }}</h3>
+    <h3 id="article-questions" class="text-xl font-bold text-heading">{{ trans(key="article_questions", lang=lang) }}</h3>
     <dl class="mt-4 divide-y divide-default rounded-base border border-default bg-neutral-primary" data-article-questions>
       {%- for q in a.questions %}
       <div class="p-5"><dt class="text-lg font-semibold text-heading">{{ q.q }}</dt><dd class="gf-article mt-2 text-body">{{ q.a | markdown(inline=true) | safe }}</dd></div>

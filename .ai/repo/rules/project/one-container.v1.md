@@ -47,7 +47,8 @@ Measured that day at 1920 px: paragraphs ended at 768 px, the picture at 672 px 
 # How it is checked
 
 - `node scripts/containers.mjs` (pre-commit, the site build, CI) reads templates and stylesheet:
-  widths, and boxes, corners, titles and distances put together by hand.
+  widths, and boxes, corners, titles and distances put together by hand, a second offset for a
+  link's target and a class left outside the quotes of a binding.
 - `tests/e2e/layout.spec.mjs` opens one page of every folder in both languages on a desktop and a
   phone: no nested container, one pair of edges, and every block in the flow fills its parent;
   on a desktop also that no heading touches the block above it and no box stands in a box.

@@ -150,7 +150,7 @@ main code {
    boxes and the three headings. A template takes one of these instead of putting a box together
    from utilities; a utility beside it still wins (a colour, a hover). */
 @layer components {
-  .gf-section { margin-top: 3rem; scroll-margin-top: 5rem; }
+  .gf-section { margin-top: 3rem; }
   .gf-panel { @apply rounded-base border border-default bg-neutral-primary p-5 sm:p-6; }
   .gf-card { @apply rounded-base border border-default bg-neutral-primary p-4; }
   .gf-title { @apply text-3xl font-extrabold tracking-tight text-heading md:text-4xl; }

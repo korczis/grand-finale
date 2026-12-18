@@ -42,7 +42,7 @@
 </section>
 
 <section class="gf-section" aria-labelledby="console">
-  <h2 id="console" class="gf-h2 scroll-mt-20">{{ w.console }}</h2>
+  <h2 id="console" class="gf-h2">{{ w.console }}</h2>
   <p class="mt-2 text-base text-body">{{ w.console_text }}</p>
   <noscript><p class="mt-3 text-base text-body">{{ w.no_script }}</p></noscript>
   <p class="gf-card mt-4 bg-neutral-primary-soft text-base text-heading" role="status" x-data="gfOffer" :data-webmcp="state" data-webmcp="webmcp_off">
@@ -53,7 +53,7 @@
   </p>
   <div class="mt-6 grid gap-6">
     {%- for t in ex.tools %}
-    <article id="tool-{{ t.name }}" class="{{ card }} scroll-mt-20" aria-labelledby="tool-{{ t.name }}-h" data-tool="{{ t.name }}" x-data="gfTool('{{ t.name }}', {{ t.types | json_encode() }}, {{ t.example | json_encode() }})">
+    <article id="tool-{{ t.name }}" class="{{ card }}" aria-labelledby="tool-{{ t.name }}-h" data-tool="{{ t.name }}" x-data="gfTool('{{ t.name }}', {{ t.types | json_encode() }}, {{ t.example | json_encode() }})">
       <h3 id="tool-{{ t.name }}-h" class="flex flex-wrap items-baseline gap-x-3 text-xl font-semibold text-heading">{{ t.title }} <code class="text-sm font-normal text-body-subtle">{{ t.name }}</code></h3>
       <p class="mt-2 text-base text-body">{{ t.description }}</p>
       <form class="mt-4 grid gap-4 md:grid-cols-2" @submit.prevent="run()">
@@ -105,7 +105,7 @@
 </section>
 
 <section class="gf-section" aria-labelledby="server">
-  <h2 id="server" class="gf-h2 scroll-mt-20">{{ w.server_how }}</h2>
+  <h2 id="server" class="gf-h2">{{ w.server_how }}</h2>
   <p class="mt-2 text-base text-body">{{ w.server_how_text }}</p>
   <pre tabindex="0" aria-label="{{ w.server_how }}" class="{{ code }} mt-4"><code data-config>{{ ex.config }}</code></pre>
   <p class="mt-3"><a href="{{ config.extra.repo_url }}/blob/main/scripts/mcp-server.mjs" class="inline-flex min-h-11 items-center text-base font-medium text-fg-brand underline hover:no-underline"><code>scripts/mcp-server.mjs</code></a></p>

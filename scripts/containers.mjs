@@ -38,13 +38,16 @@ const BY_HAND = [
   ['corner', (tag, has) => has(/^rounded-(?:md|lg|[2-4]?xl)$/), 'rounded-base'],
   ['title', (tag, has) => /^h[12]$/.test(tag) && !has(/^(?:gf-(?:title|h2|h2-box|heading|hero-title)|sr-only)$/), 'gf-title, gf-h2, gf-h2-box or gf-heading'],
   ['distance', (tag, has) => tag === 'section' && has(/^m[tb]-(?:8|9|1\d|20)$/), 'gf-section'],
+  ['offset', (tag, has) => has(/^scroll-mt-/), 'nothing: the root\'s scroll padding already keeps a target clear of the navbar'],
+  // A class name outside the quotes of a binding is an expression, and the page's script stops on it.
+  ['binding', (tag, has, whole) => /\s:class="gf-/.test(whole), 'a quoted class in the binding, or class='],
 ];
 
 /** Every part of a page a template puts together from utilities: `[file, part, what to use]`. */
 export const parts = (file, text) => [...comments(text).matchAll(/<([a-z][a-z0-9]*)\b(?:[^<>"]|"[^"]*")*>/g)]
   .flatMap(([tag, name]) => {
     const classes = (tag.match(/(?<![\w:-])class="([^"]*)"/)?.[1] ?? '').split(/\s+/);
-    return BY_HAND.filter(([, is]) => is(name, (re) => classes.some((c) => re.test(c)))).map(([part, , use]) => [file, part, use]);
+    return BY_HAND.filter(([, is]) => is(name, (re) => classes.some((c) => re.test(c)), tag)).map(([part, , use]) => [file, part, use]);
   });
 
 export function check(root = ROOT) {

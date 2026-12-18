@@ -32,7 +32,7 @@
   {%- if g_live is defined and g_live %}
   <div role="status" :class="asking() && 'mt-3 rounded-base border border-brand-subtle bg-brand-softer p-3'" data-graph-wiring><template x-if="asking()"><div class="gap-4 space-y-3 sm:flex sm:items-center sm:space-y-0"><p class="min-w-0 flex-1 text-base text-heading"><strong x-text="wiring.says"></strong> <code class="text-sm text-body" x-text="wiring.outcome"></code>: {{ trans(key="graph_wire_pick", lang=lang) }}</p>
     <button type="button" @click="unwire()" class="inline-flex min-h-11 items-center rounded-base border border-default-medium bg-neutral-primary px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft sm:text-sm" data-graph-unwire>{{ trans(key="graph_wire_cancel", lang=lang) }}</button></div></template></div>
-  <p role="status" :class="gf-card behind && 'mt-3 border-warning-subtle bg-warning-soft text-base text-fg-warning'" x-text="behind ? $el.dataset.say : ''" data-say="{{ trans(key='graph_behind', lang=lang) }}" data-graph-behind></p>
+  <p role="status" :class="behind && 'gf-card mt-3 border-warning-subtle bg-warning-soft text-base text-fg-warning'" x-text="behind ? $el.dataset.say : ''" data-say="{{ trans(key='graph_behind', lang=lang) }}" data-graph-behind></p>
   {%- endif %}
   {%- if g_live is defined and g_live %}
   <p class="mt-2 text-sm text-body-subtle" x-cloak x-show="state === 'ready' && !full && !asking()">{{ trans(key="graph_wire_how", lang=lang) }}</p>

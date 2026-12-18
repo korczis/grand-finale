@@ -16,7 +16,7 @@
   <h2 id="parts" class="gf-h2 mb-3">{{ trans(key="arch_parts", lang=lang) }}</h2>
   <ul class="grid gap-3 sm:grid-cols-2">
     {%- for n in g.nodes %}
-    <li id="part-{{ n.id }}" class="gf-card scroll-mt-24 bg-neutral-primary-soft target:border-brand target:ring-2 target:ring-brand" data-node="{{ n.id }}" data-kind="{{ n.kind }}">
+    <li id="part-{{ n.id }}" class="gf-card bg-neutral-primary-soft target:border-brand target:ring-2 target:ring-brand" data-node="{{ n.id }}" data-kind="{{ n.kind }}">
       <p class="mb-1">{% set st = n.status %}{% set stl = n.status_label %}{% include "gf/parts/status.html" %}</p>
       <p class="font-semibold text-heading">{{ n.label }}</p>
       {%- if n.source_url %}<a class="inline-flex min-h-11 items-center break-all font-mono text-base sm:text-sm text-fg-brand underline hover:no-underline" href="{{ n.source_url }}">{{ n.source }}</a>

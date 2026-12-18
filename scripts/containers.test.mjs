@@ -40,8 +40,8 @@ test('a max-width in the stylesheet is found, also inside a media query; 100% an
 test('a box, a corner, a title and a distance put together by hand are found, the shared ones are not', () => {
   const found = (html) => parts('a', html).map(([, part]) => part);
   assert.deepEqual(found(`<div class="rounded-base border border-default bg-neutral-primary p-5"><img class="rounded-xl"><h2 id="x" class="text-xl font-bold">
-    <section data-class="mt-10" class="mt-10"><h1>bare</h1>`), ['box', 'corner', 'title', 'distance', 'title']);
-  assert.deepEqual(found(`<section class="gf-panel gf-section"><h1 class="gf-title"><h2 class="gf-h2 mb-3"><h2 class="sr-only"><section class="mt-6"><div class="mt-8">
+    <section data-class="mt-10" class="mt-10"><h1>bare</h1><p id="t" class="scroll-mt-24"><p :class="gf-card late && 'mt-3'">`), ['box', 'corner', 'title', 'distance', 'title', 'offset', 'binding']);
+  assert.deepEqual(found(`<section class="gf-panel gf-section"><h1 class="gf-title"><h2 class="gf-h2 mb-3"><h2 class="sr-only"><section class="mt-6"><div class="mt-8"><p :class="late && 'gf-card mt-3'">
     <a class="rounded-base border border-default bg-neutral-primary px-3">{# <h2 class="x"> #}`), []);
 });
 
