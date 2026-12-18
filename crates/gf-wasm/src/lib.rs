@@ -10,7 +10,10 @@
 //! `{"op": "sign_test", "plan": {...}}`, `{"op": "simulate", "plan": {...}, "scenario": {...},
 //! "until"?: "20d"}`, `{"op": "project", "plan": {...}, "words": {...}}` (the plan's graph,
 //! worded with the site strings the caller hands over), `{"op": "describe", "plan": {...}, "words":
-//! {...}}` (the plan in plain sentences, with the same strings), `{"op": "registry"}`, `{"op": "test_public_key", "verifier": "id"}`.
+//! {...}}` (the plan in plain sentences, with the same strings), `{"op": "statement", "plan": {...},
+//! "evidence"?: {...}}` (who signs that evidence, or the plan itself, and the exact text they
+//! sign; the engine never sees their key), `{"op": "evaluate", "plan": {...}, "log": [...],
+//! "now": "..."}` (the trace of a given log, as `grand-finale evaluate`), `{"op": "registry"}`, `{"op": "test_public_key", "verifier": "id"}`.
 //!
 //! Safety Sessions (ADR 0015), the same Rust semantics the CLI runs, never re-implemented in
 //! JavaScript:
@@ -27,8 +30,10 @@
 //! Every response is `{"ok": true, "result": ...}` or `{"ok": false, "error": "..."}`.
 
 use gf_engine::adapters::REGISTRY;
+use gf_engine::eval::evaluate;
 use gf_engine::policy::LIMITS;
 use gf_engine::sim::{parse_scenario, run, run_until};
+use gf_model::canonical::to_canonical;
 use gf_model::crypto::{test_public_key, test_signing_key};
 use gf_model::describe::describe;
 use gf_model::graph::project;
@@ -40,7 +45,7 @@ use gf_model::safety::track::geo_evaluate;
 use gf_model::safety::Problem;
 use gf_model::time::{parse_instant, parse_span};
 use gf_model::validate::{authorize, parse_and_validate, plan_digest, Report};
-use gf_model::{NodeSpec, Plan, NODE_KINDS};
+use gf_model::{plan_statement, Evidence, LogEntry, NodeSpec, Plan, NODE_KINDS};
 use serde_json::{json, Value};
 use std::cell::RefCell;
 use std::collections::BTreeSet;
@@ -202,6 +207,31 @@ fn dispatch(req: &Value) -> Result<Value, String> {
             };
             Ok(serde_json::to_value(result).unwrap())
         }
+        Some("statement") => {
+            let (p, _) = plan_of(req)?;
+            let digest = plan_digest(&p);
+            let (signer, st) = match req.get("evidence") {
+                None => (
+                    p.principal.verifier.clone(),
+                    plan_statement(&p.id, p.revision, &digest),
+                ),
+                Some(_) => field!(req, "evidence", Evidence)
+                    .statement(&p, &digest)
+                    .ok_or("nobody signs this evidence")?,
+            };
+            let text = to_canonical(&st).map_err(|e| format!("statement: {e:?}"))?;
+            Ok(json!({"signer": signer, "digest": digest, "text": text}))
+        }
+        Some("evaluate") => {
+            let (p, _) = plan_of(req)?;
+            let log = field!(req, "log", Vec<LogEntry>);
+            let now = req
+                .get("now")
+                .and_then(Value::as_str)
+                .ok_or("missing now")?;
+            let now = parse_instant(now).map_err(|e| e.0)?;
+            Ok(serde_json::to_value(evaluate(&p, &log, now)).unwrap())
+        }
         Some("project") => {
             let (p, _) = plan_of(req)?;
             let source = format!("{}.plan.json", p.id);
@@ -322,6 +352,90 @@ mod tests {
         assert!(changed[0].contains("8 days"), "{changed:?}");
         let missing = ask(&plan, &json!({}));
         assert!(missing["error"].as_str().unwrap().contains("say_"));
+    }
+
+    /// A key the engine never holds signs the text `statement` gives, and `evaluate` takes the
+    /// signature; one made with another key, or over another text, is refused.
+    #[test]
+    fn a_key_the_engine_never_holds_signs_what_it_verifies() {
+        use ed25519_dalek::{Signer, SigningKey};
+        let hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
+        let ask = |req: Value| -> Value { serde_json::from_str(&call(&req.to_string())).unwrap() };
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let path = root.join("fixtures/plans/maintainer-founder.plan.json");
+        let mut plan: Value =
+            serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+        let seed = |id: &str| {
+            id.bytes()
+                .fold(0u8, |a, b| a.wrapping_mul(31).wrapping_add(b))
+        };
+        let key = |id: &str| SigningKey::from_bytes(&[seed(id); 32]);
+        for v in plan["verifiers"].as_array_mut().unwrap() {
+            let id = v["id"].as_str().unwrap().to_string();
+            v["public_key"] = json!(hex(key(&id).verifying_key().as_bytes()));
+        }
+        let state = |plan: &Value| {
+            ask(json!({"op": "validate", "plan": plan}))["result"]["authorization"]["state"].clone()
+        };
+        assert_eq!(
+            state(&plan),
+            "invalid",
+            "the test key's signature is not ours"
+        );
+        plan["authorization"] = Value::Null;
+        let st = ask(json!({"op": "statement", "plan": plan}))["result"].clone();
+        assert_eq!(st["signer"], "key.principal");
+        let sign = |id: &str, text: &Value| {
+            hex(&key(id).sign(text.as_str().unwrap().as_bytes()).to_bytes())
+        };
+        plan["authorization"] = json!({"verifier": st["signer"], "digest": st["digest"],
+            "signature": sign("key.principal", &st["text"])});
+        assert_eq!(state(&plan), "valid");
+
+        let at = "2027-01-04T10:00:00Z";
+        let trace = |log: Value| {
+            ask(json!({"op": "evaluate", "plan": plan, "log": log, "now": at}))["result"].clone()
+        };
+        let opened = trace(json!([]));
+        assert_eq!(opened["status"]["state"], "awaiting");
+        let asked = opened["requests"][0].clone();
+        let mut reply = json!({"type": "response", "channel": "ch.git", "cycle": 0,
+            "nonce": asked["nonce"], "purpose": asked["purpose"], "verifier": "key.principal",
+            "expires_at": asked["expires_at"], "proof": ""});
+        let st = ask(json!({"op": "statement", "plan": plan, "evidence": reply}))["result"].clone();
+        let result = |reply: &Value| {
+            let log = json!([{"seq": 0, "at": "2027-01-04T09:30:00Z", "source": "browser", "evidence": reply}]);
+            trace(log)["cycles"][0]["result"].clone()
+        };
+        reply["proof"] = json!(sign("friend.eva", &st["text"]));
+        assert_eq!(
+            result(&reply),
+            "pending",
+            "another key's signature is no confirmation"
+        );
+        reply["proof"] = json!(sign("key.principal", &json!("another text")));
+        assert_eq!(result(&reply), "pending");
+        reply["proof"] = json!(sign("key.principal", &st["text"]));
+        assert_eq!(result(&reply), "confirmed");
+
+        // A reply with a code has no statement to sign, and a missing field is named.
+        reply["channel"] = json!("ch.sms");
+        for (req, why) in [
+            (
+                json!({"op": "statement", "plan": plan, "evidence": reply}),
+                "nobody signs",
+            ),
+            (
+                json!({"op": "evaluate", "plan": plan, "log": []}),
+                "missing now",
+            ),
+            (
+                json!({"op": "evaluate", "plan": plan, "now": at}),
+                "missing log",
+            ),
+        ] {
+            assert!(ask(req)["error"].as_str().unwrap().contains(why), "{why}");
+        }
     }
 
     /// The drawing the editor shows is the one the site build writes: same plan, same words, same

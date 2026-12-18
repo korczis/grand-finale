@@ -237,6 +237,7 @@
   "wire_met": "Enough friends confirmed they could not reach the person",
   "wire_none_sos": "nowhere, the plan only records the call",
   "wire_none_unknown": "nowhere, the plan pauses safely",
+  "wire_refused": "This connection cannot be used.",
   "wire_sos": "A call for help arrived",
   "wire_unknown": "The state cannot be determined",
   "wire_unmet": "There are too few confirmations"

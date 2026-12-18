@@ -237,6 +237,7 @@
   "wire_met": "Dost přátel potvrdilo, že se nespojili",
   "wire_none_sos": "nikam, plán volání jen zaznamená",
   "wire_none_unknown": "nikam, plán se bezpečně pozastaví",
+  "wire_refused": "Toto spojení nejde použít.",
   "wire_sos": "Přišlo tísňové volání",
   "wire_unknown": "Stav nejde určit",
   "wire_unmet": "Potvrzení je málo"
