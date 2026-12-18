@@ -103,6 +103,10 @@ use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
 [[extra.related]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
 family = "detection"

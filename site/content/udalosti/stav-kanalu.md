@@ -105,6 +105,10 @@ id = "activity-ignored"
 path = "udalosti/aktivita-nepotvrzuje/"
 title = "Aktivita zaznamenána, ale nic nepotvrzuje"
 
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

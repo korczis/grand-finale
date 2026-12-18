@@ -209,6 +209,18 @@ use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
 [[extra.related]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 family = "detection"

@@ -353,6 +353,14 @@ title = "Stand-down received: your signature stops the cycle"
 path = "en/faq/#late"
 title = "What if I answer late?"
 
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

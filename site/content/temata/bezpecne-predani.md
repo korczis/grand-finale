@@ -512,6 +512,14 @@ description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uv
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
 
+[[extra.read_in]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
 [[extra.tags]]
 id = "handover"
 path = "temata/bezpecne-predani/"

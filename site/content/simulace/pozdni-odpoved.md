@@ -301,6 +301,10 @@ state = "paused"
 state_label = "Pozastaveno"
 title = "Nedosažená shoda serverů vede na pauzu"
 
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

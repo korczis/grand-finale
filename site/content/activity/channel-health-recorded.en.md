@@ -105,6 +105,10 @@ id = "activity-ignored"
 path = "en/activity/activity-ignored/"
 title = "Activity is recorded but confirms nothing"
 
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

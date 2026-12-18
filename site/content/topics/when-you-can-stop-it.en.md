@@ -437,6 +437,18 @@ description = "How to walk through the plan step by step before you trust it, in
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
 
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
 [[extra.tags]]
 id = "stopping"
 path = "en/topics/when-you-can-stop-it/"

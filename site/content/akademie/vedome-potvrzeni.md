@@ -354,6 +354,18 @@ path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
 timeline = "gen/timeline-automated-activity.svg"
 title = "Aktivita není potvrzení"
 
+[[extra.read_in]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
 id = "deliberate-confirmation"

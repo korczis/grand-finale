@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "en/topics/rehearsal/"
 alt_lang = "en"
-count = 8
+count = 9
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-partition-recovery.cs.json"]
 id = "rehearsal"
 kind = "topic"
@@ -246,6 +246,11 @@ description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
+[[extra.groups.items]]
+description = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
+path = "pro-koho/"
+title = "Pro koho"
+
 [[extra.groups]]
 at = "funkce/"
 title = "Funkce"
@@ -326,6 +331,14 @@ title = "Bezpečné předání"
 description = "Jak si plán upravíš, co smí tvoje pravidlo navrhnout a co nikdy nepřekročí ani po změně."
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
+
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.tags]]
 id = "rehearsal"

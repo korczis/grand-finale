@@ -157,6 +157,10 @@ id = "confirmation-receipt"
 path = "zpetna-vazba/potvrzeni-prijeti/"
 title = "Potvrzení přijetí: tvoje odpověď platí"
 
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

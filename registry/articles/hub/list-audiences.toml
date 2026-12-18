@@ -1,0 +1,206 @@
+# The list of all audiences: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Řekni jednou větou, čeho se bojíš, že se stane, až se odmlčíš.",
+  "Otevři stránku, jejíž otázka se té větě podobá nejvíc, a přečti nejdřív, co plán neudělá.",
+  "Pusť si její příběh v simulaci až do konce.",
+  "Napiš na papír jména lidí, kterých by se plán směl ptát, a zavolej prvnímu z nich.",
+  "Vyřiď bokem to, co plán nahradit neumí: tísňovou pomoc, závěť, přístup k účtům.",
+]
+en.checklist = [
+  "Say in one sentence what you fear will happen once you go quiet.",
+  "Open the page whose question is closest to that sentence, and read first what the plan will not do.",
+  "Play its story in the simulation right to the end.",
+  "Write down the people the plan might ask, and ring the first of them.",
+  "Settle separately what a plan cannot replace: emergency help, a will, access to accounts.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Nehledej svoje povolání, hledej svou otázku"
+en.title = "Look for your question, not for your job"
+cs.body = """
+Na téhle stránce je čtrnáct lidí a skoro jistě mezi nimi nenajdeš nikoho, kdo žije přesně jako ty. Nevadí. Knihařka Ester a programátor Marek by si na první pohled neměli co říct. Přitom je trápí totéž: něco důležitého ví nebo smí jen jeden člověk. Vědec Arjun zase řeší skoro stejnou věc jako novinář Tomáš. Oba se bojí, že někdo zvenku špatně přečte, co dělá technika kolem nich.
+
+Platí to i obráceně. Jsou tu dvě turistky jménem Klára a každá má jinou starost. Jedna chce, aby se jí někdo ozval. Druhou zajímá, proč nestačilo plán odvolat předem. Jméno i hory jsou stejné, a přece jde o dvě různé ženy a dvě různé odpovědi.
+
+Proto se neptej, kdo jsi. Zeptej se, co by tě na vlastním tichu mrzelo nejvíc. Že si ho nikdo nevšimne? Že si ho někdo vyloží po svém? Že se za tebe ozve cizí člověk? Nebo že zůstane ležet práce, o které víš jen ty? Každá z těch vět vede jinam. Když ti sedí dvě, začni tou, u které by omyl bolel víc. Čemu se tu vlastně říká ticho, shrnuje téma [ticho a nejistota](topic:silence).
+"""
+en.body = """
+There are fourteen people on this page, and you will almost certainly not find one who lives exactly as you do. That does not matter. Ester the bookbinder and Marek the programmer would seem to have little to talk about. Yet the same thing troubles them both: something important is known, or allowed, to one person only. Arjun the scientist, in turn, has nearly the same problem as Tomáš the journalist. Both fear that an outsider will misread what the machines around them are doing.
+
+It works the other way round too. There are two hikers called Klára here, each with a worry of her own. One wants somebody to get in touch. The other wonders why it was not enough to call the plan off beforehand. The name and the mountains are the same, and still these are two different women who need two different answers.
+
+So do not ask who you are. Ask what would bother you most about your own silence. That nobody notices it? That someone reads it their own way? That a stranger speaks up in your name? Or that work only you know about is left lying? Each of these leads somewhere else. If two of them fit, begin with the one where a mistake would hurt more. What silence means here is summed up in the topic of [silence and uncertainty](topic:silence).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Která z těch otázek je tvoje"
+en.title = "Which of these questions is yours"
+cs.body = """
+**Všimne si vůbec někdo, že se neozývám?** Tady nejde o dokumenty, ale o lidi. Stránky se liší hlavně tím, jak dlouhé ticho je ještě normální:
+
+- [Karel, který žije sám](audience:living-alone), nechce denní kontrolu, jen občasnou otázku.
+- [Klára na měsíc mimo kontakt](audience:away-for-a-while) si přeje, aby ji po zmeškané výzvě sháněl někdo blízký.
+- [Klára na túře bez doprovodu](audience:solo-travellers) zjišťuje, co zmůže odvolání podepsané předem.
+- [Mai na večerní cestě domů](audience:walking-home) počítá na minuty a dva blízcí mají dostat jen krátké upozornění.
+
+**Co když si moje ticho někdo špatně vyloží?** Vyber podle toho, co tě může zradit:
+
+- [Tomášovi v terénu](audience:journalists) vypadne brána na zprávy.
+- [Arjunovi u jezera](audience:researchers) běží přístroje dál i bez něj.
+- [Amiře s konvojem](audience:conflict-zones) se ztratí spojení mezi servery plánu.
+
+**Co když má moje slovo nahradit někdo jiný?** První stránka je o podvrhu, druhá o právu všechno ještě zastavit:
+
+- [Za právničku Lucíi](audience:human-rights-defenders) odpovídá na výzvy někdo cizí.
+- [Petra s důvěrným balíkem](audience:whistleblowers) se vrací ve chvíli, kdy už je skoro rozhodnuto.
+
+**Kdo převezme, co držím jen já?** Rozhodni se, jestli předáváš vzpomínky, provoz, nebo práva:
+
+- [Jana a rodinný archiv](audience:digital-legacy): kdo dostane fotky a proč dopis zatím nikam nejde.
+- [Ester a její dílna](audience:family-business): firma v jedné hlavě a termín, který se nestihl.
+- [Marek a jeho knihovna](audience:maintainers-founders): projekt, který potřebuje jmenovaného nástupce.
+
+**Nejde o mě, ale mám v tom roli.** Tebe se plán týká z druhé strany:
+
+- [Ana, které přišla žádost o podpis](audience:family-friends), potřebuje vědět, co tím říká.
+- [Vít, který chce vidět pod kapotu](audience:self-hosters), schválně vypíná servery.
+
+Připadají ti dvě stránky stejné? Podívej se, co by na každé bylo nejhorší. Jana i Petra chtějí něco předat vybraným lidem. Janě by ale vadilo, kdyby archiv někdo dostal omylem, jen proto, že měla plné ruce práce. Petra o předání stojí, jen si ho chce do poslední chvíle řídit sama. Podobně Lucía a Ana: obě řeší podpis, jenže Lucía hlídá ten svůj a Ana svým mluví o někom jiném.
+"""
+en.body = """
+**Will anyone even notice that I have gone quiet?** This is about people, not documents. The pages differ mainly in how long a silence is still normal:
+
+- [Karel, who lives alone](audience:living-alone), wants no daily checking, just a question now and then.
+- [Klára, out of touch for a month](audience:away-for-a-while), would like someone close to look for her after a missed check-in.
+- [Klára, hiking on her own](audience:solo-travellers), finds out what a stand-down signed in advance can do.
+- [Mai, on her way home at night](audience:walking-home), counts in minutes, and two people close to her should get no more than a short notice.
+
+**What if someone misreads my silence?** Choose by what might let you down:
+
+- [Tomáš, out in the field](audience:journalists), loses the gateway for his messages.
+- [Arjun, by the lake](audience:researchers), has instruments that carry on without him.
+- [Amira, with her convoy](audience:conflict-zones), has a plan whose servers lose touch with each other.
+
+**What if someone else's word stands in for mine?** The first page is about forgery, the second about the right to stop everything even then:
+
+- [Lucía the lawyer](audience:human-rights-defenders) has a stranger answering her check-ins.
+- [Petra, with a confidential bundle](audience:whistleblowers), comes back when nearly all is decided.
+
+**Who takes over what only I hold?** Decide whether you are passing on memories, a running business or rights:
+
+- [Jana and the family archive](audience:digital-legacy): who gets the photographs, and why the letter goes nowhere yet.
+- [Ester and her workshop](audience:family-business): a firm in one head and a deadline that was missed.
+- [Marek and his library](audience:maintainers-founders): a project that needs a named successor.
+
+**It is not about me, but I have a part in it.** You meet the plan from the other side:
+
+- [Ana, who was asked for a signature](audience:family-friends), needs to know what she is saying with it.
+- [Vít, who wants to look under the bonnet](audience:self-hosters), switches servers off on purpose.
+
+Do two pages look the same to you? See what the worst outcome would be on each. Jana and Petra both want to pass something to people they chose. But Jana would hate the archive to go to anyone by mistake, only because she had her hands full. Petra does want the handover, she just wants to steer it herself to the last moment. It is similar with Lucía and Ana: both are dealing with a signature, yet Lucía guards her own, while Ana uses hers to speak about someone else.
+"""
+
+[[section]]
+id = "shared"
+cs.title = "Co mají všechny ty plány společné"
+en.title = "What all these plans have in common"
+cs.body = """
+Lidé i lhůty se mění, kostra zůstává. Plán položí otázku a čeká na [vědomou odpověď](topic:confirmation). Nezajímá ho, že jsi byl online. Když odpověď nepřijde, nejdřív si ověří, jestli k tobě vůbec vedla cesta, která fungovala. Pokud to doložit nejde, nehádá a [zastaví se s uvedeným důvodem](guide:plan-paused). Nevědět je pro něj poctivý výsledek, ne chyba, kterou by měl něčím zalepit.
+
+Druhá společná věc je, že nic důležitého nevisí na jediném hlasu. Než by plán cokoli předal, musí se podepsat dost [lidí, kterým věříš](feature:trusted-contacts), a stejný stav musí nezávisle potvrdit i jeho servery. Výjimkou je Mai. Její plán nic nepředává, jen upozorní, a proto se přátel na podpis neptá.
+
+Třetí věc oceníš, až něco přehlédneš. Před každým předáním běží čas, ve kterém [tvůj podpis všechno zruší](rule:hold-and-stand-down). Pozdě odpovědět je tu tedy trapas, ne pohroma. Maino upozornění takový čas nemá a odejde hned, jak se servery shodnou. Jakmile ale ta lhůta skončí, zpátky už to nejde, a je dobré to vědět dřív než ve chvíli, kdy o to jde.
+
+Společná je i jedna nenápadná povinnost. Lidé se stěhují, mění čísla a rozcházejí se. Plán, který se ptá bývalého partnera, je pořád podepsaný a platný, jen už nedává smysl. Projdi proto jména pokaždé, když si v telefonu přepisuješ něčí číslo nebo když se s někým rozejdeš.
+
+A ještě jedno, možná nejdůležitější: žádný z těch plánů netvrdí, že se ti něco stalo. Řekne nanejvýš „neodpověděl a cesty fungovaly“. Co to znamená, musí posoudit člověk.
+"""
+en.body = """
+The people and the deadlines change, the frame stays the same. The plan asks a question and waits for [an answer given on purpose](topic:confirmation). It does not care that you were online. If no answer comes, it first checks whether there was a working way to you at all. If that cannot be shown, it does not guess, it [stops and gives its reason](guide:plan-paused). Not knowing is an honest result to it, not a fault to be papered over.
+
+The second thing in common is that nothing important hangs on a single voice. Before the plan would hand anything over, enough of the [people you trust](feature:trusted-contacts) must sign, and its servers must confirm the same state on their own. Mai is the exception. Her plan hands nothing over, it only sends a notice, so it asks no friends for a signature.
+
+You will be glad of the third on the day you overlook something. Before any handover there is a stretch of time in which [your signature cancels everything](rule:hold-and-stand-down). Answering late is therefore awkward there, not a disaster. Mai's notice has no such time and goes out as soon as the servers agree. But once that time is over there is no way back, and it is better to learn that before it matters.
+
+They also share one quiet duty. People move house, change numbers and part ways. A plan that asks a former partner is still signed and valid, it just no longer makes sense. So go through the names whenever you change somebody's number in your phone or part ways with someone.
+
+One more, perhaps the most important: none of these plans claims that something has happened to you. The most it will say is "no answer, and the ways worked". What that means is for a person to judge.
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Kdy ti nepomůže žádný z nich"
+en.title = "When none of them will help you"
+cs.body = """
+Když jde o minuty. Plán čeká, ověřuje a ptá se, takže je ze své podstaty pomalý, a to i v Maině případě. V nebezpečí volej [tísňovou linku 112](out:emergency-112). Nepomůže ani tam, kde tě někdo ohrožuje a má v ruce tvůj odemčený telefon. Co plán ustojí a co už ne, popisuje otevřeně [model hrozeb](architecture:threat-model).
+
+Když potřebuješ, aby to platilo před úřady. Podpis v plánu není závěť ani plná moc. O majetku, dědictví a o tom, kdo za tebe smí jednat, si promluv s notářem. Seznam má [Notářská komora](out:czech-notaries).
+
+Když chceš hlídat někoho jiného. Plán patří tomu, o koho jde, a bez jeho podpisu se nerozběhne. Neukáže ti, kde je partner ani s kým si píše dospělá dcera. Jestli o někoho máš strach, začni tím, že mu to řekneš, a nech na něm, jestli o takovou dohodu stojí.
+
+Když ti stačí něco jednoduššího. To je častější, než by se zdálo. Chceš, aby se rodina jednou dostala k fotkám na účtu Google? Nastav si tam [správce neaktivního účtu](out:google-inactive-account). Jde jen o hesla? Někteří správci hesel umějí pustit dovnitř předem vybraného člověka, třeba [nouzový přístup v Bitwardenu](out:bitwarden-emergency-access). Tyhle věci fungují už dnes. A jestli si se sestrou píšeš každý večer, nepotřebuješ nic: tvého ticha si všimne dřív než jakýkoli plán.
+
+A konečně: dnes nepomůže doopravdy nikomu. Všechno na tomhle webu je simulace. Žádná zpráva neodejde, žádný dokument se nepředá. Můžeš si tu ale bezpečně promyslet, co bys vlastně chtěl.
+"""
+en.body = """
+When it is a matter of minutes. The plan waits, checks and asks, so it is slow by nature, and that goes for Mai's plan too. In danger, ring [the emergency number 112](out:emergency-112). Nor will it help where someone threatens you and has your unlocked phone in their hand. What the plan can withstand and what it cannot is set out openly in the [threat model](architecture:threat-model).
+
+When it has to hold up before the authorities. A signature in a plan is neither a will nor a power of attorney. Talk to a notary about property, inheritance and who may act for you. In Czechia the [Chamber of Notaries](out:czech-notaries) has a list.
+
+When you want to keep an eye on someone else. A plan belongs to the person it is about, and it will not run without their signature. It will not show you where your partner is or whom your grown-up daughter writes to. If you are worried about someone, start by telling them so, and leave it to them whether they want such an arrangement.
+
+When something simpler will do. That is more common than you might think. Would you like your family to get at the photographs in your Google account one day? Set up its [Inactive Account Manager](out:google-inactive-account). Is it only about passwords? Some password managers can let in a person you chose beforehand, for example through [emergency access in Bitwarden](out:bitwarden-emergency-access). These things work today. And if you and your sister write to each other every evening, you need nothing: she will notice your silence sooner than any plan.
+
+And finally: today it really helps nobody. Everything on this site is a simulation. No message goes out, no document is handed over. But it is a safe place to think through what you would actually want.
+"""
+
+[[section]]
+id = "start"
+cs.title = "Jak začít ještě dnes večer"
+en.title = "How to make a start this evening"
+cs.body = """
+Nezačínej nastavením. Začni [rozhodnutím, které předchází plánu](lesson:plan-before-an-absence): kdo, co, komu a kdy ne. Poslední bod toho seznamu se snadno přeskočí, a přitom právě on rozliší plán od planého poplachu.
+
+Potom si přečti jednu stránku z nabídky výš. Jednu, ne čtrnáct. Vede z ní cesta k simulaci a tu si pusť dvakrát. Poprvé jen sleduj, co se děje. Podruhé si u každého kroku řekni, co bys v tu chvíli dělal ty a kdo by o tom věděl. Jestli chceš začít úplně nejjednodušším případem, zkus [cyklus, ve kterém prostě odpovíš](simulation:regular-check-in). Pak je dobré vidět i opak, třeba [výpadek cest uprostřed čekání](use_case:contact-outage).
+
+Teprve teď si sedni k [editoru plánu](feature:visual-editor). Používej vymyšlená jména a nic skutečného do něj nepiš: ani hesla, ani adresy, ani popis dokumentu, o kterém nikdo nemá vědět. Uvidíš, kde se plán sám zastaví a co mu chybí.
+
+Nejtěžší krok je až ten poslední a nepotřebuješ k němu žádný web. Zavolej člověku, kterého bys do plánu napsal, a zeptej se ho, jestli by to vzal. Z toho hovoru se často dozvíš víc než z celé simulace. Třeba že by nevěděl, kde tě hledat.
+"""
+en.body = """
+Do not begin with settings. Begin with [the decision that comes before a plan](lesson:plan-before-an-absence): who, what, to whom and when not. The last item on that list is easily skipped, yet it is the one that tells a plan from a false alarm.
+
+Then read one of the pages listed above. One, not fourteen. It leads you to a simulation, and you should play that twice. The first time, just watch what happens. The second time, say at each step what you would be doing at that moment and who would know about it. If you would like the simplest case of all, try [a cycle in which you just answer](simulation:regular-check-in). After that it is good to see the opposite, such as [the ways failing in the middle of the wait](use_case:contact-outage).
+
+Only now sit down with the [plan editor](feature:visual-editor). Use made-up names and put nothing real into it: no passwords, no addresses, no label of a document nobody should know about. You will see where the plan stops by itself and what it lacks.
+
+The hardest step comes last, and you need no website for it. Ring the person you would write into the plan and ask whether they would take it on. That call often teaches you more than the whole simulation. For instance, that they would not know where to look for you.
+"""
+
+[[question]]
+cs.q = "Co když se nepoznám v žádné z těch stránek?"
+en.q = "What if I do not recognise myself on any of these pages?"
+cs.a = "Nejspíš jsi někde mezi dvěma. Přečti je obě a všímej si, v čem se jejich plány liší: koho se ptají, jak dlouho čekají a co se má nakonec stát. Pokud ani to nesedí, pomohou [otázky a odpovědi](page:faq), nebo plán prostě nepotřebuješ."
+en.a = "You are probably somewhere between two of them. Read both and notice how their plans differ: who is asked, how long they wait and what should happen in the end. If that does not fit either, the [questions and answers](page:faq) may help, or you may simply not need a plan."
+
+[[question]]
+cs.q = "Můžu plán založit mámě nebo tátovi?"
+en.q = "Can I set a plan up for my mum or dad?"
+cs.a = "Pomoct s přípravou ano, rozhodnout za ně ne. Platí jen [verze, kterou autor sám podepsal](rule:authorized-revision), a autor je ten, o koho jde. Začni tím, že si spolu přečtete stránku o Karlovi, a pak se hlavně ptej a poslouchej."
+en.a = "You can help them prepare it, but not decide for them. Only [a version its author has signed](rule:authorized-revision) counts, and the author is the person it is about. Start by reading Karel's page together, and after that mostly ask and listen."
+
+[[question]]
+cs.q = "Stačí mi jeden plán na všechno?"
+en.q = "Is one plan enough for everything?"
+cs.a = "Spíš ne. Plán jednoho cyklu dnes vede k jedinému účinku s jednou sadou podmínek. Dopis pro dceru a hesla k firmě si ale zaslouží jiné lidi i jinou dobu na rozmyšlenou. Rozděl je a u každého si zvlášť řekni, kdy se má zastavit."
+en.a = "Probably not. Today the plan of one cycle leads to a single effect with one set of conditions. But a letter for your daughter and the passwords of your firm deserve different people and a different time to think. Keep them apart, and settle for each one when it should stop."
+
+[[question]]
+cs.q = "Jsou ti lidé skuteční?"
+en.q = "Are these people real?"
+cs.a = "Ne, všichni jsou vymyšlení a jejich dokumenty také. Skutečná jsou jen pravidla: to, co čteš v příběhu, [simulátor opravdu přehraje](feature:simulator) krok za krokem a pokaždé dojde ke stejnému konci. Můžeš si to kdykoli sám zkontrolovat."
+en.a = "No, they are all made up, and so are their documents. Only the rules are real: what you read in a story is [actually played by the simulator](feature:simulator) step by step, and it comes to the same end each time. You can check that yourself whenever you like."

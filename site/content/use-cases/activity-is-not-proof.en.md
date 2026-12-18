@@ -582,6 +582,10 @@ edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:wind
 nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
 
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
 id = "activity-is-not-confirmation"

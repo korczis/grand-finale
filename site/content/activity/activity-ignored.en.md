@@ -107,6 +107,10 @@ id = "response-received"
 path = "en/activity/response-received/"
 title = "Response received: your deliberate answer to the challenge"
 
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

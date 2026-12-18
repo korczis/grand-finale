@@ -450,6 +450,14 @@ description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uv
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
 
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
 [[extra.tags]]
 id = "server-agreement"
 path = "temata/shoda-serveru/"

@@ -240,6 +240,14 @@ edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "frie
 nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "confirmed"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+8d", "+8d", "+8d"]
 
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"

@@ -208,6 +208,10 @@ id = "quorum-evaluated"
 path = "udalosti/shoda-pratel/"
 title = "Shoda přátel vyhodnocena: splněna, nesplněna, nebo rozpor"
 
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

@@ -633,6 +633,10 @@ state = "awaiting"
 state_label = "Čeká"
 title = "Pozdní odpověď cyklus zastaví"
 
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
 id = "evidence-binding"

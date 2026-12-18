@@ -379,6 +379,10 @@ surface = "docs"
 path = "otazky/#friends"
 title = "Co přátelé vidí a co potvrzují?"
 
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"

@@ -9,6 +9,7 @@ weight = 6
 alt = "pro-koho/konfliktni-oblasti/"
 alt_lang = "cs"
 at_risk = true
+connector_groups = ["observation", "channels", "people", "messages", "continuity", "documents"]
 decision = "What decides is whether at least two of Amira's three nodes agree on the same plan, cycle, effect, round, state of the evidence and deadline."
 helps = "When the nodes each see something different, nothing is swept under the carpet: the round fails, the plan waits, and after recovery a new round decides over the same verifiable state."
 id = "conflict-zones"
@@ -45,6 +46,140 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[extra.article]
+characters = 8745
+checklist = ["Ask your organisation who watches the convoy's regular reports and what they do after the first one missed.", "Choose friends who do not travel with you and have a connection even when your region has none.", "Draw what the plan's nodes stand on: power, network, building, provider. Whatever they share is the weak spot.", "Agree with your family who will bring them news, and that a stopped plan is not news in itself.", "Go through what your field reports say about local people, and take out what could give them away.", "Play the recovery in the simulation, then settle what you will do if the nodes do not agree the second time either."]
+minutes = 9
+outside = ["https://gisf.ngo/", "https://drozd.mzv.gov.cz/", "https://www.icrc.org/en/what-we-do/reconnecting-families"]
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/features/self-hosting/"
+title = "Self-hosted independent nodes"
+
+[[extra.article.links]]
+path = "en/activity/coordination-round/"
+title = "A coordinators' round: each confirms the same state"
+
+[[extra.article.links]]
+path = "en/simulate/recovery-after-lost-connection/"
+title = "Simulation: Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/features/simulator/"
+title = "Simulator with virtual time"
+
+[[extra.article.links]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.article.links]]
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/architecture/distributed-coordination/"
+title = "Distributed coordination: what is simulated and what is a design"
+
+[[extra.article.links]]
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.article.questions]]
+a = "Because even a well-protected server cannot tell that it is cut off and has missed something. Two that agree confirm to each other that they work with the same entries. The price is that in a long outage the plan would rather stop than hand something over."
+q = "Why is one well-protected server not enough?"
+
+[[extra.article.questions]]
+a = "The plan writes the message down as late and does not take the handover back. So put nothing in it that would do harm once you return. Agree with the editor and the lawyer beforehand that they will try to contact you themselves before they take the next step."
+q = "What if I get in touch only after the handover?"
+
+[[extra.article.questions]]
+a = "No. It knows nothing about the convoy, follows no position, and its windows are far longer than the gaps between reports from the road. Today it also sends nothing real. This is a job for a dispatcher, a radio and a procedure the base has practised."
+q = "Can the plan alert the base that a convoy is missing?"
+
+[[extra.article.questions]]
+a = "It stays where it is. Only a new version with your signature starts it again, so nobody can revive it for you from afar. That is intended: no one can read your decision in their own way. So leave urgent matters to people who act without it."
+q = "What becomes of a stopped plan while I have no connection?"
+
+[[extra.article.sections]]
+body = """
+When the network in a region fails, from far away it seems to be one thing: nobody knows anything. In fact two different threads may have snapped. One leads from the [plan](/grand-finale/en/glossary/#plan) to Amira. The other joins the nodes on which the plan runs. Each means something else, and even experienced people mix them up.
+
+If the first one snaps, nobody can show that Amira had any way to answer. Here the rule is that [not knowing does not count as silence](/grand-finale/en/rules/unknown-is-not-silence/), and the plan stops. The [story of Tomáš the journalist](/grand-finale/en/for/journalists/) shows what such a day looks like. If the second one snaps, everything else may be clear, but the machines no longer share one picture of it. One has newer entries, another older ones, and the third does not respond at all.
+
+Amira travels with a humanitarian convoy, and this second case is the one her plan meets. A simple fix is tempting: let whichever node is running decide. But a machine on its own does not know what it is missing. There may be a signature somewhere that calls everything off, and it just cannot see it. That is why the plan has a rule that none of them decides alone."""
+id = "article-why"
+title = "Two different outages that look the same"
+
+[[extra.article.sections]]
+body = """
+Amira's plan has three nodes and needs [agreement on the same state](/grand-finale/en/rules/node-agreement/) from at least two. The number alone guarantees nothing. Three computers at the base are gone after one evacuation. Three servers in one town are cut off by one broken cable. When you think about where to put them, ask of every pair: what could switch both off at once? And place none where you work, because that is exactly where the connection is most likely to fail.
+
+The nodes should also differ in who looks after them. If one administrator holds the keys to all of them, it is really that person who decides. Running [independent nodes of your own](/grand-finale/en/features/self-hosting/) is still a proposal; today all three are only simulated. It pays to think about them now all the same, because it is a question of people more than of technology.
+
+Then there are the times. The sample [challenge](/grand-finale/en/glossary/#challenge) goes out once every 14 days and the [window](/grand-finale/en/glossary/#window) for an answer is 7 days. For noticing that a convoy has not turned up, that is absurdly slow. Such a plan suits another task: who gets your reports and papers when you are out of touch for a really long time. Regular reports from the road must run beside it, with people who have a radio."""
+id = "article-setup"
+title = "Three nodes are not three if they hang on one wire"
+
+[[extra.article.sections]]
+body = """
+Amira did not answer for 7 days, although the reports say the ways to her worked. Ana and Ben signed that they could not get [hold](/grand-finale/en/glossary/#hold) of her. It is the nodes' turn, and right now the network between them splits. Node A sees everything. Node B signs an older state, as if it were reading yesterday's paper. Node C is silent. A single usable vote is left.
+
+A [round of agreement](/grand-finale/en/activity/coordination-round/) has a deadline of 1 day. When it passes with no result, nothing is handed over and the second, last round opens. Meanwhile the connection comes back. The nodes fill in what they were missing, and within 1 hour two of them sign the same thing. Only now does the hold of 24 hours begin. No [stand-down](/grand-finale/en/glossary/#stand-down) comes, and a simulated handover of a made-up document to an editor and a lawyer takes place.
+
+Notice what the delay gave Amira. Throughout both rounds and the hold she could have stopped everything with one signature. The fault took none of her time to decide; if anything it added some. [Run it in the simulation](/grand-finale/en/simulate/recovery-after-lost-connection/) and watch when each node returns. The [simulator](/grand-finale/en/features/simulator/) gives the same result at every replay, so a team can discuss it like a map rather than an impression."""
+id = "article-course"
+title = "One vote is not enough, so the plan waits"
+
+[[extra.article.sections]]
+body = """
+The network may not come back in time. If the nodes do not agree in the second round either, the plan stops and does not go on by itself. In a region without a connection for long, that is a likely ending, not an exception. Then nobody gets the material, even when they should. A related case, in which two nodes stay switched off altogether, is covered by the [scenario](/grand-finale/en/glossary/#scenario) about an [agreement that cannot be had](/grand-finale/en/use-cases/no-node-agreement/). Reckon with such endings beforehand and name a person who takes over the decision at that point.
+
+The second weakness lies in how the ways are measured. Monitoring can report that an SMS gateway is running even though somebody has switched off the mobile network in a whole valley. The plan counts such a silence, because it knows nothing of the valley. What can be learned about a way, and what cannot, is described under [watching the providers](/grand-finale/en/connectors/detection/provider-health-observer/). The [friends](/grand-finale/en/glossary/#friend) have to know the rest. Someone who knows the network is off need not hurry to sign. If two signatures do not come together, the plan stops.
+
+The most common trouble, though, is no fault at all but a misunderstanding. Agreement between nodes sounds important, so people read it as news of Amira. It only says that two machines hold the same entries. What is happening to her cannot be read from them."""
+id = "article-trouble"
+title = "Where the plan fails in the field"
+
+[[extra.article.sections]]
+body = """
+The usual mistake in choosing friends is to take the closest ones, meaning the people in the same vehicle. When the convoy loses its signal, so do they, and they cannot sign anything. Amira needs someone at the base, someone at headquarters and someone outside the organisation altogether. Each will see a different piece. Go through what the plan expects of them, and what it does not, with the [lesson on the people you trust](/grand-finale/en/academy/trusted-people/).
+
+Settle the order of things with the base. When a convoy misses a report, the organisation's own security procedure applies, and at once. Nobody waits for the plan and nobody uses it as an excuse. Say it the other way round too: a quiet plan does not mean that all is quiet with Amira. Between two challenges the plan asks nothing.
+
+Talk with your family about what they will not know. Networks in the region fail all the time, and in such a week a stopped plan is a normal state. Agree which person from the organisation will call them and how often, even with nothing to report. The plan will send them nothing, not even when it stops. A regular "we have no news" is easier on a family than silence. And tell them one more thing: a [late reply](/grand-finale/en/use-cases/late-reply/) stops the plan too, as long as nothing has been handed over."""
+id = "article-people"
+title = "The base, colleagues and family"
+
+[[extra.article.sections]]
+body = """
+Today all of this is only a simulation: a made-up Amira, a made-up convoy and nodes with no real traffic between them. Do not take it on a mission. The plan does not know where you are, sends nobody to help and cannot tell that a road is dangerous. Your organisation is responsible for the safety of the trip, and that is where the first question belongs.
+
+If such rules are only taking shape, the [GISF](https://gisf.ngo/) network of aid organisations helps; it publishes guides to security in humanitarian work. Czech citizens can register a trip with the foreign ministry's [DROZD](https://drozd.mzv.gov.cz/) system, so that it knows whom to contact in a country in an emergency. Agree with your organisation first what should go into the registration. When relatives lose touch with each other in a conflict, the [Red Cross service for families](https://www.icrc.org/en/what-we-do/reconnecting-families) searches for them and puts them back in contact. Give that link to your family, not only to yourself.
+
+A narrow task is left for the plan: that no single computer cut off from the rest decides to hand over your reports. Where this stands today, and what is only a proposal, is set out on the page about [how the nodes work together](/grand-finale/en/architecture/distributed-coordination/). More cases of disagreement and recovery are gathered under the topic [servers must agree](/grand-finale/en/topics/server-agreement/)."""
+id = "article-elsewhere"
+title = "Whom to turn to when it is not about servers"
 
 [[extra.connectors_detection]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
@@ -323,6 +458,10 @@ title = "Self-hosted independent nodes"
 path = "en/features/simulator/"
 text = "Test keys are public and valid for no service."
 title = "Simulator with virtual time"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"

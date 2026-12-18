@@ -157,6 +157,10 @@ id = "confirmation-receipt"
 path = "en/feedback/confirmation-receipt/"
 title = "Confirmation receipt: your answer counts"
 
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

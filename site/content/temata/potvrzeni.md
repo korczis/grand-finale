@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 54
+count = 53
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -227,11 +227,6 @@ title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou soukromé upozornění, že kontakt chybí, a nic dalšího."
 path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
-
-[[extra.groups.items]]
-description = "Příběhy vymyšlených lidí, od rodinného archivu po cestu domů v noci. Každý ukazuje jedno rozhodnutí plánu a simulaci, kterou si projdeš."
-path = "pro-koho/"
-title = "Pro koho"
 
 [[extra.groups]]
 at = "scenare/"
@@ -569,6 +564,14 @@ title = "Tvoje pravidla a meze"
 description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uvidíš i výpadek nebo podvrh."
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
+
+[[extra.read_in]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.tags]]
 id = "confirmation"

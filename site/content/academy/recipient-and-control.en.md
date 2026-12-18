@@ -320,6 +320,10 @@ path = "en/simulate/confidential-bundle-release/?step=16#s16"
 timeline = "gen/timeline-cancel-during-hold.svg"
 title = "A confidential bundle and a stand-down in the hold"
 
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"

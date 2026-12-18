@@ -56,6 +56,58 @@ name = "přítel, důvěryhodný kontakt"
 other = "friend, trusted contact"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
@@ -136,6 +188,66 @@ other = "plan"
 [[extra.groups.terms.uses]]
 path = "jak-to-funguje/"
 title = "Jak to funguje"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/digitalni-pozustalost/"
+title = "Digitální pozůstalost, kterou máš pod kontrolou"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
@@ -246,6 +358,26 @@ definition = "Popis situace v čase (`grand-finale.scenario/v1`), kterým simul�
 id = "scenario"
 name = "scénář"
 other = "scenario"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
 
 [[extra.groups.terms.uses]]
 path = "otazky/"
@@ -374,6 +506,58 @@ path = "jak-to-funguje/"
 title = "Jak to funguje"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
 
@@ -474,6 +658,58 @@ name = "výzva"
 other = "challenge"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
+
+[[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
 title = "Ozve se ti člověk, kterému věříš"
 
@@ -552,6 +788,46 @@ name = "okno"
 other = "window"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
+[[extra.groups.terms.uses]]
 path = "scenare/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
@@ -596,6 +872,10 @@ definition = "Vědomá podepsaná odpověď principála na čerstvou výzvu doru
 id = "confirmation"
 name = "potvrzení"
 other = "confirmation"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.groups.terms.uses]]
 path = "scenare/ozve-se-ti-blizky-clovek/"
@@ -662,6 +942,10 @@ name = "atestace"
 other = "attestation"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
 title = "Důvěryhodné kontakty"
 
@@ -670,6 +954,14 @@ definition = "Předem autorizovaný krok plánu (zpráva, předání, zveřejně
 id = "action"
 name = "akce, účinek"
 other = "action, effect"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.groups.terms.uses]]
 path = "scenare/potvrzeni-pritelem/"
@@ -712,6 +1004,14 @@ definition = "Bezpečné zastavení plánu, dokud principál neautorizuje novou 
 id = "pause"
 name = "pauza"
 other = "pause"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/neznamy-stav/"
@@ -788,6 +1088,10 @@ name = "ověřené mlčení"
 other = "verified silence (`elapsed`)"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
@@ -808,6 +1112,10 @@ definition = "Výsledek, kdy nelze doložit, že pozorování bylo úplné (nebo
 id = "unknown"
 name = "neznámý stav"
 other = "unknown (`unknown`)"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.groups.terms.uses]]
 path = "scenare/vypadek-kontaktu/"
@@ -860,6 +1168,10 @@ name = "shoda přátel"
 other = "friends' quorum (`quorum`)"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
@@ -890,6 +1202,22 @@ name = "shoda uzlů (serverů)"
 other = "node agreement"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
@@ -910,6 +1238,38 @@ definition = "Čas mezi shodou a účinkem, během kterého může principál ú
 id = "hold"
 name = "ochranná lhůta"
 other = "hold (grace period)"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
@@ -956,6 +1316,34 @@ definition = "Podepsané prohlášení principála, které účinek zruší, pok
 id = "stand-down"
 name = "odvolání"
 other = "stand-down"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
@@ -1009,11 +1397,19 @@ other = "evidence log"
 path = "jak-to-funguje/"
 title = "Jak to funguje"
 
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.groups.terms]]
 definition = "Cesta, kterou chodí výzvy a odpovědi (e-mail, SMS, Git a další); v této verzi jsou všechny kanály simulované."
 id = "channel"
 name = "kanál"
 other = "channel"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.groups.terms.uses]]
 path = "funkce/pravidelne-vyzvy/"
@@ -1058,6 +1454,14 @@ name = "rozhodovací stopa"
 other = "trace"
 
 [[extra.groups.terms.uses]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.groups.terms.uses]]
 path = "funkce/samohostovani/"
 title = "Nezávislé servery, které si provozuješ sám"
 
@@ -1078,6 +1482,10 @@ other = "intent"
 [[extra.groups.terms.uses]]
 path = "jak-to-funguje/"
 title = "Jak to funguje"
+
+[[extra.groups.terms.uses]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/autorizovana-revize/"

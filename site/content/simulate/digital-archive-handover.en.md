@@ -443,6 +443,10 @@ state = "awaiting"
 state_label = "Waiting"
 title = "Someone you trust gets in touch"
 
+[[extra.read_in]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

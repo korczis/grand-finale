@@ -164,6 +164,14 @@ path = "en/"
 label = "Mechanisms and principles"
 path = "en/architecture/"
 
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
 [[extra.sources]]
 path = "crates/gf-engine/src/sim.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/sim.rs"

@@ -1149,6 +1149,10 @@ description = "How to walk through the plan step by step before you trust it, in
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
 
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
 [[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"

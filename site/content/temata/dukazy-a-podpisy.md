@@ -664,6 +664,10 @@ description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uv
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
 
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
 [[extra.tags]]
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"

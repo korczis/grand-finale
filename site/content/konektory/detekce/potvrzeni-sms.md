@@ -216,6 +216,18 @@ use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.related]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 family = "detection"

@@ -1,9 +1,8 @@
 {#- An audience: how it helps, the story, the deciding moment, three consequences, its plan
     templates, the way into the simulation and the exact rules; and the same story on one A4 sheet
     (?view=a4). -#}
-{% extends "base.html" %}
-{% block content %}
-{% include "gf/parts/crumbs.html" %}
+{% extends "gf/skeleton.html" %}
+{% block hero %}
 <header class="grid items-center gap-6 lg:grid-cols-2">
   <img src="{{ base }}{{ ex.portrait }}" alt="" width="768" height="480" class="aspect-[4/3] w-full rounded-base border border-default object-cover" fetchpriority="high">
   <div>
@@ -19,7 +18,9 @@
   <p><strong class="font-semibold">{{ trans(key="at_risk_title", lang=lang) }}</strong> {{ trans(key="at_risk_text", lang=lang) }}</p>
 </div>
 {%- endif %}
+{% endblock hero %}
 
+{% block body %}
 <div x-data="gfViews({{ ex.views | json_encode() }})" class="mt-8">
 {% include "gf/parts/views.html" %}
 <div id="view-story" data-view="story" x-show="view === 'story'" :role="'tabpanel'" aria-label="{{ trans(key='view_story', lang=lang) }}">
@@ -100,7 +101,9 @@
 </div>
 {% include "gf/parts/view_a4.html" %}
 </div>
+{% endblock body %}
 
+{% block links %}
 {% set ltitle = trans(key="full_use_case", lang=lang) %}{% set litems = [ex.use_case] %}{% set lid = "use-case" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="also_see", lang=lang) %}{% set litems = ex.also %}{% set lid = "also" %}{% include "gf/parts/links.html" %}
 {% set ltitle = trans(key="similar_audiences", lang=lang) %}{% set litems = ex.related_audiences %}{% set lid = "related-audiences" %}{% include "gf/parts/links.html" %}
@@ -108,4 +111,4 @@
 {% set ltitle = trans(key="related_features", lang=lang) %}{% set litems = ex.features %}{% set lid = "features" %}{% include "gf/parts/links.html" %}
 {% if ex.connectors_detection is defined %}{% set ltitle = trans(key="c_connectors_detection", lang=lang) %}{% set litems = ex.connectors_detection %}{% set lid = "connectors-detection" %}{% include "gf/parts/links.html" %}{% endif %}
 {% if ex.connectors_release is defined %}{% set ltitle = trans(key="c_connectors_release", lang=lang) %}{% set litems = ex.connectors_release %}{% set lid = "connectors-release" %}{% include "gf/parts/links.html" %}{% endif %}
-{% endblock content %}
+{% endblock links %}

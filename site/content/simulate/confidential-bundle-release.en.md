@@ -489,6 +489,10 @@ state = "paused"
 state_label = "Paused"
 title = "Contact outage: unknown, not escalation"
 
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"

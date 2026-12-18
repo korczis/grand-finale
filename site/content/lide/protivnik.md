@@ -166,6 +166,10 @@ image = "gen/person-operator.svg"
 path = "lide/provozovatel/"
 title = "Provozovatel: plán hostuje, ale nerozhoduje"
 
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
 [[extra.related]]
 key = "actions"
 title = "Akce"

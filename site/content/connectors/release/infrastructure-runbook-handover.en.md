@@ -319,6 +319,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
 [[extra.related]]
 description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. You can revoke it at any time; ownership stays yours."
 family = "release"

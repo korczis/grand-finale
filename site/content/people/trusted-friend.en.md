@@ -108,6 +108,10 @@ image = "gen/person-principal.svg"
 path = "en/people/you/"
 title = "The plan's author (you): writes it and can stop any cycle"
 
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

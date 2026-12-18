@@ -504,6 +504,10 @@ edges = ["", "", "challenge:window", "window:review"]
 nodes = ["challenge", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
 
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

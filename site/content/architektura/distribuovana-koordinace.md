@@ -164,6 +164,14 @@ path = ""
 label = "Mechanismy a principy"
 path = "architektura/"
 
+[[extra.read_in]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
 [[extra.sources]]
 path = "crates/gf-engine/src/sim.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/sim.rs"

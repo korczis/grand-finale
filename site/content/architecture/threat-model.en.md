@@ -61,6 +61,18 @@ path = "en/"
 label = "Mechanisms and principles"
 path = "en/architecture/"
 
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md"

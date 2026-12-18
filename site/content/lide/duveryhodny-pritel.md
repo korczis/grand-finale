@@ -108,6 +108,10 @@ image = "gen/person-principal.svg"
 path = "lide/ty/"
 title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 
+[[extra.read_in]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 54
+count = 53
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -227,11 +227,6 @@ title = "A field scientist: the station sends, but not your answer"
 description = "After an evening walk home the check-in is missing. Two people chosen in advance get a private notice that contact is lost, and nothing else."
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
-
-[[extra.groups.items]]
-description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
-path = "en/for/"
-title = "Who it is for"
 
 [[extra.groups]]
 at = "en/use-cases/"
@@ -569,6 +564,14 @@ title = "Your rules and their limits"
 description = "How to walk through the plan step by step before you trust it, including an outage or a forgery."
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
+
+[[extra.read_in]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.tags]]
 id = "confirmation"

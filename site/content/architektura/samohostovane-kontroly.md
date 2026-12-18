@@ -115,6 +115,10 @@ path = ""
 label = "Mechanismy a principy"
 path = "architektura/"
 
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
 [[extra.sources]]
 path = "crates/gf-cli/src/main.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"

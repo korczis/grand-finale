@@ -62,7 +62,50 @@
               "path": { "$ref": "#/$defs/path" }
             }
           }
-        }
+        },
+        "article": { "$ref": "#/$defs/article" }
+      },
+      "if": { "properties": { "kind": { "enum": ["audience", "list-audiences"] } } },
+      "then": { "properties": { "article": true }, "required": ["article"] }
+    },
+    "article": {
+      "description": "The long text of a \"who it is for\" page, from registry/articles/ (rule project.audience-pages-meet-the-bar). xtask/src/articles.rs judges the words; this states the shape a page must have whoever wrote it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minutes", "characters", "sections", "checklist", "questions", "links", "outside"],
+      "properties": {
+        "minutes": { "type": "integer", "minimum": 2 },
+        "characters": { "type": "integer", "minimum": 3600, "maximum": 16200 },
+        "sections": {
+          "type": "array", "minItems": 3, "maxItems": 6,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "title", "body"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^article-[a-z]+$" },
+              "title": { "type": "string", "minLength": 8, "maxLength": 80 },
+              "body": { "type": "string", "minLength": 500 }
+            }
+          }
+        },
+        "checklist": { "type": "array", "minItems": 5, "maxItems": 8, "items": { "type": "string", "minLength": 20 } },
+        "questions": {
+          "type": "array", "minItems": 3, "maxItems": 6,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["q", "a"],
+            "properties": {
+              "q": { "type": "string", "pattern": "\\?$", "minLength": 10 },
+              "a": { "type": "string", "minLength": 100 }
+            }
+          }
+        },
+        "links": {
+          "type": "array", "minItems": 8,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["path", "title"],
+            "properties": { "path": { "$ref": "#/$defs/path" }, "title": { "type": "string", "minLength": 3 } }
+          }
+        },
+        "outside": { "type": "array", "items": { "type": "string", "pattern": "^https://" } }
       }
     }
   }

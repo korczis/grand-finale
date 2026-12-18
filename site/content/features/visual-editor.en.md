@@ -386,6 +386,10 @@ surface = "docs"
 path = "en/faq/#same"
 title = "Does the browser give the same result as the command line?"
 
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
 id = "safe-path-to-action"

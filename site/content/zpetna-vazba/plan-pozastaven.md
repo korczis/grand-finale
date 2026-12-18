@@ -159,6 +159,18 @@ id = "refusal-explained"
 path = "zpetna-vazba/vysvetlene-odmitnuti/"
 title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
 
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

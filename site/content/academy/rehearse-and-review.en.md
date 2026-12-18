@@ -307,6 +307,14 @@ path = "en/simulate/recovery-after-lost-connection/?step=20#s20"
 timeline = "gen/timeline-partition-recovery.svg"
 title = "Recovery after a lost connection"
 
+[[extra.read_in]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
 [[extra.rules]]
 description = "The principal signs the plan through its GF-CJ1 digest. Any change of content (not editor layout) invalidates the signature and the runtime pauses."
 id = "authorized-revision"

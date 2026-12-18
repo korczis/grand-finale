@@ -353,6 +353,14 @@ title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 path = "otazky/#late"
 title = "Co když odpovím pozdě?"
 
+[[extra.read_in]]
+path = "pro-koho/ziju-sam/"
+title = "Žiješ sám: občas odpovíš a máš svůj klid"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs"

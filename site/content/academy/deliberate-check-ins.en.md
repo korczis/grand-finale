@@ -354,6 +354,18 @@ path = "en/simulate/activity-is-not-proof/?step=4#s4"
 timeline = "gen/timeline-automated-activity.svg"
 title = "Activity is not confirmation"
 
+[[extra.read_in]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"

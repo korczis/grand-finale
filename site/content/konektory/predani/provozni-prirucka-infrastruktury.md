@@ -319,6 +319,10 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.related]]
 description = "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s nejmenší rolí, která stačí. Přístup jde kdykoli odebrat, vlastnictví zůstává tobě."
 family = "release"

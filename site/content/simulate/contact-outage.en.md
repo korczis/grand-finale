@@ -188,6 +188,10 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A friend's confirmation closes the cycle"
 
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

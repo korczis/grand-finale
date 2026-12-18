@@ -441,6 +441,10 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A regular check-in: you answer and nothing happens"
 
+[[extra.read_in]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

@@ -444,6 +444,10 @@ state = "paused"
 state_label = "Pozastaveno"
 title = "Podvržená a znovu použitá odpověď"
 
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
 id = "activity-is-not-confirmation"

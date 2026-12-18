@@ -314,6 +314,14 @@ state = "paused"
 state_label = "Paused"
 title = "The same silence, a more cautious rule"
 
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"

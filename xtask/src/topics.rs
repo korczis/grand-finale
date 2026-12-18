@@ -48,7 +48,7 @@ impl Topic {
         }
     }
 
-    fn path(&self, lang: &str) -> String {
+    pub fn path(&self, lang: &str) -> String {
         route(
             Kind::Topic,
             lang,

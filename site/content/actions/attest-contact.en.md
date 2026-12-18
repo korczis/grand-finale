@@ -106,6 +106,14 @@ id = "attest-no-contact"
 path = "en/actions/attest-no-contact/"
 title = "Attest no contact: a friend signs that they could not reach"
 
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

@@ -437,6 +437,18 @@ description = "Jak plán projdeš krok za krokem, než mu něco svěříš, a uv
 path = "temata/zkouska-nanecisto/"
 title = "Zkouška nanečisto"
 
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
 [[extra.tags]]
 id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"

@@ -184,6 +184,10 @@ id = "channel-health-recorded"
 path = "en/activity/channel-health-recorded/"
 title = "Channel health recorded: could you be reached at all?"
 
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"

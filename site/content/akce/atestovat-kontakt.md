@@ -106,6 +106,14 @@ id = "attest-no-contact"
 path = "akce/atestovat-nezastizeni/"
 title = "Podepsat, že jsi ho nezastihl: svědectví přítele"
 
+[[extra.read_in]]
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.read_in]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

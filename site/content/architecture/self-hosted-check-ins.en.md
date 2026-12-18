@@ -115,6 +115,10 @@ path = "en/"
 label = "Mechanisms and principles"
 path = "en/architecture/"
 
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
 [[extra.sources]]
 path = "crates/gf-cli/src/main.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-cli/src/main.rs"

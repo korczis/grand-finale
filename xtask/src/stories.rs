@@ -18,7 +18,7 @@ const PEREX: (usize, usize) = (20, 50);
 const PARAGRAPH: (usize, usize) = (40, 110);
 const SHEET: (usize, usize) = (130, 270);
 /// The hardest a story may read (project.presentation-doctrine, line 10).
-const LIX_MAX: f64 = 40.0;
+pub const LIX_MAX: f64 = 40.0;
 /// Word stems that turn silence into a claim about the person's life
 /// (project.silence-is-not-death).
 const CLAIMS_ABOUT_LIFE: [&str; 21] = [
@@ -167,7 +167,7 @@ fn moments(steps: &[Value]) -> Vec<Value> {
     out
 }
 
-fn words(text: &str) -> Vec<String> {
+pub fn words(text: &str) -> Vec<String> {
     text.split(|c: char| !c.is_alphanumeric())
         .filter(|w| !w.is_empty())
         .map(str::to_lowercase)
@@ -176,7 +176,7 @@ fn words(text: &str) -> Vec<String> {
 
 /// Sentences: up to a full stop, a question or an exclamation mark before a space, a quote or the
 /// end.
-fn sentences(text: &str) -> Vec<String> {
+pub fn sentences(text: &str) -> Vec<String> {
     let c: Vec<char> = text.chars().collect();
     let mut out = vec![String::new()];
     for (i, x) in c.iter().enumerate() {
@@ -193,7 +193,7 @@ fn sentences(text: &str) -> Vec<String> {
 }
 
 /// LIX: the words of a sentence plus the share of words longer than six letters.
-fn lix(text: &str) -> f64 {
+pub fn lix(text: &str) -> f64 {
     let w = words(text);
     let long = w.iter().filter(|x| x.chars().count() > 6).count();
     let n = w.len().max(1) as f64;
@@ -373,6 +373,73 @@ impl Truth {
     }
 }
 
+impl Truth {
+    /// What a text about several runs may state: whatever one of them has.
+    pub fn any(all: impl IntoIterator<Item = Truth>) -> Truth {
+        let mut t = Truth {
+            minutes: BTreeSet::new(),
+            holds: BTreeSet::new(),
+            shares: BTreeSet::new(),
+            effect: false,
+        };
+        for x in all {
+            t.minutes.extend(x.minutes);
+            t.holds.extend(x.holds);
+            t.shares.extend(x.shares);
+            t.effect |= x.effect;
+        }
+        t
+    }
+}
+
+/// What a text claims that the plan, its run or the doctrine does not allow: a duration, a share of
+/// friends, nodes or ways, the length of the hold, a challenge said to have arrived, or a word
+/// about somebody's life. One judge for a story and for an article (`articles.rs`).
+pub fn claims(all: &str, truth: &Truth) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut no = |p: String| out.push(p);
+    for (said, minutes) in durations(all) {
+        if !truth.minutes.contains(&minutes) {
+            no(format!(
+                "says '{said}', which neither the plan nor its run has"
+            ));
+        }
+    }
+    for (said, who, k, n) in shares(all) {
+        if !truth.shares.contains(&(who, k, n)) {
+            no(format!(
+                "says '{said}', but the plan sets another share of {who}"
+            ));
+        }
+    }
+    for one in sentences(all) {
+        let w = words(&one);
+        let has = |stem: &str| w.iter().any(|x| x.starts_with(stem));
+        let long = durations(&one);
+        if (has("lhůt") || w.iter().any(|x| x == "hold"))
+            && !long.is_empty()
+            && !long.iter().any(|(_, m)| truth.holds.contains(m))
+        {
+            no(format!(
+                "gives the hold a length the plan does not: '{}'",
+                one.trim()
+            ));
+        }
+        if (has("výzv") || has("challenge")) && ARRIVED.iter().any(|x| has(x)) {
+            no(format!(
+                "says the challenge arrived; only the way to the person is checked: '{}'",
+                one.trim()
+            ));
+        }
+    }
+    for w in words(all) {
+        if w == "dead" || CLAIMS_ABOUT_LIFE.iter().any(|c| w.starts_with(c)) {
+            no(format!("says '{w}'; silence proves nothing about a life"));
+        }
+    }
+    out
+}
+
 /// What is wrong with one story, in words the author can act on.
 pub fn problems(t: &Told, truth: &Truth) -> Vec<String> {
     let mut out = Vec::new();
@@ -410,40 +477,7 @@ pub fn problems(t: &Told, truth: &Truth) -> Vec<String> {
         ));
     }
     let all = [t.sentence, &whole, &t.also.join(" ")].join(" ");
-    for (said, minutes) in durations(&all) {
-        if !truth.minutes.contains(&minutes) {
-            no(format!(
-                "says '{said}', which neither the plan nor its run has"
-            ));
-        }
-    }
-    for (said, who, k, n) in shares(&all) {
-        if !truth.shares.contains(&(who, k, n)) {
-            no(format!(
-                "says '{said}', but the plan sets another share of {who}"
-            ));
-        }
-    }
-    for one in sentences(&all) {
-        let w = words(&one);
-        let has = |stem: &str| w.iter().any(|x| x.starts_with(stem));
-        let long = durations(&one);
-        if (has("lhůt") || w.iter().any(|x| x == "hold"))
-            && !long.is_empty()
-            && !long.iter().any(|(_, m)| truth.holds.contains(m))
-        {
-            no(format!(
-                "gives the hold a length the plan does not: '{}'",
-                one.trim()
-            ));
-        }
-        if (has("výzv") || has("challenge")) && ARRIVED.iter().any(|x| has(x)) {
-            no(format!(
-                "says the challenge arrived; only the way to the person is checked: '{}'",
-                one.trim()
-            ));
-        }
-    }
+    claims(&all, truth).into_iter().for_each(&mut no);
     let got = |text: &str| {
         words(text)
             .iter()
@@ -453,11 +487,6 @@ pub fn problems(t: &Told, truth: &Truth) -> Vec<String> {
         || truth.effect && got(t.paragraph) && !t.paragraph.contains("simul")
     {
         no("tells of an effect and does not say that it was simulated".into());
-    }
-    for w in words(&all) {
-        if w == "dead" || CLAIMS_ABOUT_LIFE.iter().any(|c| w.starts_with(c)) {
-            no(format!("says '{w}'; silence proves nothing about a life"));
-        }
     }
     out
 }

@@ -237,6 +237,10 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A planned absence: a stand-down ahead is not enough"
 
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

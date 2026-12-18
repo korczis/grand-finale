@@ -450,6 +450,14 @@ description = "How to walk through the plan step by step before you trust it, in
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
 
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
 [[extra.tags]]
 id = "server-agreement"
 path = "en/topics/server-agreement/"

@@ -244,6 +244,10 @@ image = "gen/person-independent-witness.svg"
 path = "en/people/independent-witness/"
 title = "Independent witness: attests, but receives nothing"
 
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"

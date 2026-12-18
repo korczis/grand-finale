@@ -208,6 +208,10 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

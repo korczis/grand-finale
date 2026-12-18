@@ -8,7 +8,7 @@ weight = 9
 [extra]
 alt = "temata/zkouska-nanecisto/"
 alt_lang = "cs"
-count = 8
+count = 9
 graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-partition-recovery.en.json"]
 id = "rehearsal"
 kind = "topic"
@@ -246,6 +246,11 @@ description = "After an evening walk home the check-in is missing. Two people ch
 path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
+[[extra.groups.items]]
+description = "Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and a simulation to walk through."
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.groups]]
 at = "en/features/"
 title = "Features"
@@ -326,6 +331,14 @@ title = "Safe handover"
 description = "How you adapt the plan, what your own rule may propose, and what no change can ever get past."
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.tags]]
 id = "rehearsal"

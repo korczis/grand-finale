@@ -13,6 +13,8 @@
 mod about;
 #[path = "api.rs"]
 mod api;
+#[path = "articles.rs"]
+mod articles;
 #[path = "cases.rs"]
 mod cases;
 #[path = "catalog.rs"]
@@ -592,6 +594,8 @@ struct Registry {
     about: about::AboutFile,
     academy: AcademyFile,
     audiences: Vec<Audience>,
+    /// The long texts of the page families in registry/articles/skeletons.toml.
+    articles: articles::Articles,
     use_cases: Vec<UseCase>,
     exceptions: Vec<exceptions::Run>,
     stories: Vec<stories::Story>,
@@ -628,6 +632,7 @@ impl Registry {
             about: about::load(root)?,
             academy: load(root, "registry/academy.toml")?,
             audiences: load::<AudienceFile>(root, "registry/audiences.toml")?.audience,
+            articles: articles::load(root)?,
             use_cases: load::<UseCaseFile>(root, "registry/use_cases.toml")?.use_case,
             exceptions: load::<exceptions::RunFile>(root, "registry/exceptions.toml")?.run,
             stories: load::<stories::StoryFile>(root, "registry/stories.toml")?.story,
@@ -2062,6 +2067,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(templates::for_audience(ctx, &a.id, lang)),
             );
             extra.insert("at_risk".into(), json!(a.at_risk));
+            // The groups its connectors come from; they bound what its long text may link.
+            extra.insert("connector_groups".into(), json!(a.connector_groups));
             let st = steps(ctx, &uc.scenario, lang);
             let told = a.told(lang);
             let mut sheet = told.sheet(&st, ui);
@@ -3010,13 +3017,18 @@ fn link_terms(ctx: &mut Ctx, pages: &mut Vec<Page>) {
                 Kind::ArchPage => (&[], true),
                 Kind::UseCase => (&["/inputs/*", "/outcome"], false),
                 Kind::Faq => (&["/faq/*/a"], false),
-                _ => continue,
+                _ => (&[], false),
+            };
+            let long: &[&str] = if page.extra.contains_key("article") {
+                &["/article/sections/*/body", "/article/questions/*/a"]
+            } else {
+                &[]
             };
             let mut linker = glossary::Linker::new(&reg.terms, lang, &reg.site.base_url, &home);
             if body {
                 page.body = linker.link(&page.body);
             }
-            for field in fields {
+            for field in fields.iter().chain(long) {
                 let mut parts = field.trim_start_matches('/').split('/');
                 let Some(value) = parts.next().and_then(|k| page.extra.get_mut(k)) else {
                     continue;
@@ -3963,9 +3975,13 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
             page.extra.insert("academy_links".into(), json!(lessons));
         }
     }
+    articles::place(&ctx, &mut pages);
     link_terms(&mut ctx, &mut pages);
+    articles::place(&ctx, &mut pages);
+    articles::judge(&mut ctx, &pages);
     api::pages(&mut ctx, &mut pages)?;
     topics::pages(&mut ctx, &mut pages);
+    articles::backlinks(&mut pages);
     // Last: the kinds and the tools are derived from every page above.
     api::fill(&mut ctx, &mut pages)?;
     Ok((ctx, pages))
@@ -3981,6 +3997,23 @@ pub fn api(root: &Path, base_url: Option<&str>) -> Result<usize, String> {
     let (mut ctx, pages) = assemble(root, &reg)?;
     let docs = api::documents(&mut ctx, &pages)?;
     api::write(root, &docs)
+}
+
+/// What is wrong with the articles named (all of them when none is), without writing anything: an
+/// author's quick check of registry/articles/.
+pub fn articles(root: &Path, ids: &[String]) -> Result<(), String> {
+    let reg = Registry::load(root)?;
+    let (ctx, _) = assemble(root, &reg)?;
+    let mine = |p: &&String| {
+        let named = |id: &String| p.contains(&format!("registry/articles/{id}"));
+        ids.is_empty() || ids.iter().any(named)
+    };
+    let said: Vec<&String> = ctx.problems.iter().filter(mine).collect();
+    if said.is_empty() {
+        return Ok(());
+    }
+    let said: Vec<&str> = said.into_iter().map(String::as_str).collect();
+    Err(format!("articles:\n  {}", said.join("\n  ")))
 }
 
 pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
@@ -4025,6 +4058,8 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     }
     out.write(root, "site/config.toml", &config(&reg, &pages))?;
     nav::write(&mut ctx, root, &pages, out)?;
+    let contract = articles::contract(&reg.articles, &pages);
+    out.write(root, articles::CONTRACT, &json_pretty(&contract))?;
     for (lang, drawn) in &graphs {
         for (scenario, g) in drawn {
             let file = format!("site/static/{}", runs::src(scenario, lang));

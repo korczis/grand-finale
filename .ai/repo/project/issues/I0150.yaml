@@ -14,7 +14,7 @@ scope:
   - "site/content/"
   - "site/config.toml"
   - "tests/e2e/"
-  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v1.md"
+  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v2.md"
 depends_on: [I0147, I0148, I0149]
 acceptance_criteria:
   - "The registry check refuses an audience whose limit is missing or under 8 words in either language, and a unit test proves it"

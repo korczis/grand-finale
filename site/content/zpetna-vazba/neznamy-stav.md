@@ -110,6 +110,10 @@ id = "cycle-closed"
 path = "zpetna-vazba/cyklus-uzavren/"
 title = "Cyklus uzavřen: jak skončil a co bude dál"
 
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

@@ -664,6 +664,10 @@ description = "How to walk through the plan step by step before you trust it, in
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
 
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.tags]]
 id = "evidence"
 path = "en/topics/evidence-and-signatures/"

@@ -9,6 +9,7 @@ weight = 8
 alt = "en/for/maintainers-and-founders/"
 alt_lang = "en"
 at_risk = false
+connector_groups = ["people", "crypto", "code", "continuity"]
 decision = "Rozhoduje konec ochranné lhůty 72 hodin. Do té chvíle Marek vše zastaví svým podpisem: odvoláním, nebo platnou odpovědí, i když přijde pozdě."
 helps = "Ty určíš, kdo a kdy. Nástupce jmenuješ předem. Předání pak stojí na důkazech: ověřené ticho, podpis dvou ze tří strážců, shoda serverů a ochranná lhůta. Samotné ticho nic nedokazuje. Převzetí projektu může být samo cestou útoku, proto ho jeden hlas nespustí. Zastavit ho ale jeden hlas může: stačí, aby jeden strážce potvrdil, že s Markem mluvil."
 id = "maintainers-founders"
@@ -38,6 +39,168 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[extra.article]
+characters = 7727
+checklist = ["Vypiš všechna místa, kde máš práva jen ty: repozitář, registr, doména, nasazení, platby.", "Zeptej se nástupce, jestli to chce dělat, a ověř si s ním jeho účet osobně.", "Vyber strážce tak, aby tě aspoň jeden znal i mimo projekt a žádný z nich nebyl nástupce.", "Napiš předávací postup bez hesel a nech podle něj někoho připravit zkušební vydání.", "Nastav nástupce a druhého vlastníka přímo tam, kde projekt žije.", "Přidej do projektu větu o tom, že předání má pravidla a žádost v diskusi na ně nestačí."]
+minutes = 7
+outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories", "https://doc.rust-lang.org/cargo/reference/publishing.html", "https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/", "https://www.nkcr.cz/"]
+
+[[extra.article.links]]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.article.links]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.article.links]]
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/predani-projektu-nastupci/"
+title = "Simulace: Předání projektu jmenovanému nástupci"
+
+[[extra.article.links]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.article.links]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "funkce/samohostovani/"
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.article.links]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.article.links]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.article.questions]]
+a = "Ne. Ve vzoru dostane jen postup, a to pouze v simulaci. Práva dává služba, kde projekt žije, podle vlastních pravidel. Postup má nástupci říct, o co kde požádat, komu napsat a v jakém pořadí."
+q = "Dostane nástupce od plánu práva k projektu?"
+
+[[extra.article.questions]]
+a = "Odvolat plán dopředu nestačí, jak zjistila Klára ve [scénáři](/grand-finale/slovnik/#scenario) o [plánované nepřítomnosti](/grand-finale/scenare/planovana-nepritomnost/). Před cestou podepiš verzi s delším oknem a řekni strážcům, kdy se vrátíš. Když o cestě vědí, nebudou tě marně shánět."
+q = "Co když odjíždím na delší cestu bez připojení?"
+
+[[extra.article.questions]]
+a = "Ne, plán nemá žádný právní účinek. Kdo smí za firmu jednat, podepisovat a platit, určují smlouvy a úřady. Poraď se s právníkem nebo si najdi [notáře](https://www.nkcr.cz/). Do plánu si nech jen praktické věci, třeba kde co běží."
+q = "Můžu takhle předat i celou firmu?"
+
+[[extra.article.questions]]
+a = "Tolik, aby podle něj šlo vydat opravu, a nic, co by stačilo k vydání bez tebe. Piš názvy účtů a klíčů, ne jejich obsah. Dobrá zkouška: kdyby se zítra objevil na veřejnosti, bylo by to trapné, nebo nebezpečné?"
+q = "Kolik toho má předávací postup prozradit?"
+
+[[extra.article.sections]]
+body = """
+Když se Marek odmlčí, knihovna hned nepřestane fungovat. Stará verze se dál stahuje. Potíž přijde s první vážnou chybou: oprava leží hotová v diskusi a nikdo ji nemůže vydat. Uživatelé si začnou dělat vlastní kopie a za chvíli není jasné, která je ta pravá.
+
+V té chvíli se objeví někdo ochotný. Má za sebou pár dobrých oprav, píše zdvořile a nabízí, že projekt převezme. Možná to myslí poctivě. Možná chce dostat svůj kód do desítek cizích projektů. Zvenku to vypadá stejně a spěch nahrává tomu horšímu z nich.
+
+Marek proto nechce, aby se o nástupci rozhodovalo pod tlakem a bez něj. Rozhodl sám a v klidu. [Plán](/grand-finale/slovnik/#plan) nehledá vhodného člověka, jen hlídá, kdy už platí, co Marek předem podepsal. K tomu nestačí ticho ani jeden hlas, je potřeba [shoda strážců](/grand-finale/pravidla/shoda-pratel/). Kdo přijde s větou „je to opuštěné, dejte mi práva“, dostane jednoduchou odpověď: tohle už je vyřešené a tudy cesta nevede."""
+id = "article-why"
+title = "Nejtěžší není najít nástupce, ale poznat ho"
+
+[[extra.article.sections]]
+body = """
+Začni nástupcem. Musí o tom vědět, musí souhlasit a ty bys měl vědět, co s projektem udělá. Pokračovat je jen jedna z možností. Slušně ho uzavřít a napsat lidem, kam přejít, je také dobrá služba. Účet, na který má předání mířit, si ověřte při osobním setkání. Podobné jméno si založí kdokoli.
+
+Strážce vybral Marek z různých světů. Eva s ním projekt spravuje, i když sama vydávat nemůže. Filip posílá opravy. Gita je kamarádka a o knihovnách neví nic. Právě proto je v plánu. Eva a Filip by poznali, že je ticho v repozitáři, ale Gita ví, že se Marek zrovna stěhuje. Kdyby ho všichni tři znali jen z diskusí, podepsali by totéž ze stejného důvodu a jejich hlasy by měly váhu jediného. Jak plán s takovými lidmi pracuje, popisuje funkce [důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/). Nástupce mezi ně nepatří, protože by podepisoval ve vlastní prospěch. Proto se vyplatí [nezávislý svědek](/grand-finale/lide/nezavisly-svedek/).
+
+Nakonec sepiš postup, který půjde použít bez tebe:
+
+- jak vzniká vydání, krok za krokem, i s tím, co se občas pokazí;
+- kde co běží, kdo to platí a kdy končí doména;
+- které klíče existují a kdo vydá nové, nikdy ne klíče samotné;
+- co jsi lidem slíbil a které verze ještě opravuješ;
+- čeho se první týdny radši nedotýkat."""
+id = "article-setup"
+title = "Nástupce, strážci a použitelný postup"
+
+[[extra.article.sections]]
+body = """
+Plán se Marka zeptal a on 7 dní neodpověděl. Všechny tři cesty k němu přitom celou dobu fungovaly, takže se ticho počítá. Na řadu přišli strážci. Eva podepsala, že ho nezastihla, a po dalších 6 hodinách podepsal totéž Filip. Dva ze tří strážců stačí, a přesto se plán nepohnul.
+
+Čekal totiž na konec jejich [okna](/grand-finale/slovnik/#window), celé 3 dny. Gita se ještě mohla ozvat a napsat, že s Markem ráno mluvila. Tím by celý [cyklus](/grand-finale/slovnik/#cycle) skončil, i když už dva podpisy byly na stole. Plán tedy nespěchá za prvním splněným počtem. Nechává místo člověku, který ví víc než ostatní.
+
+Potom se do 1 hodiny shodly servery a začalo poslední čekání před předáním. [Ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) trvá 72 hodin. Je to čas pro Marka: vrátí se k počítači, uvidí, co se chystá, a jediným podpisem to zruší. Když o notebook s klíčem přišel, stačí mu kód z [výzvy](/grand-finale/slovnik/#challenge) poslaný e-mailem nebo přes SMS, protože i pozdní platná odpověď všechno zastaví.
+
+V [simulaci předání](/grand-finale/simulace/predani-projektu-nastupci/) se neozval. Nástupce dostal postup, jednou a jako jediný. Archiv zdrojového kódu, který v plánu leží také, nedostal nikdo."""
+id = "article-course"
+title = "Proč předání trvá déle, než by muselo"
+
+[[extra.article.sections]]
+body = """
+Dva strážci se mohou domluvit a podepsat nepravdu. Samo jim to nepomůže, dokud Marek odpovídá. Kdyby ale zrovna neodpovídal, dostali by plán až k [ochranné lhůtě](/grand-finale/slovnik/#hold), a kdyby se neozval ani v ní, postup by odešel. Proto v postupu nesmí být nic, co by samo otevíralo dveře. Když ho dostane nesprávný člověk, má mu být k ničemu.
+
+Opačně to jde snáz. Kdokoli ze strážců může cyklus uzavřít podpisem, že s Markem mluvil, třeba i z dobré vůle. Plán raději nic nepředá, než aby předal omylem. Když se to ale bude opakovat, nástupce se nedočká ničeho a nikdo nebude vědět proč.
+
+Cizí člověk, který se vydává za Marka, narazí jinde. [Podvržené odpovědi](/grand-finale/scenare/podvrzene-odpovedi/) plán odmítne a do záznamu ke každé napíše důvod. A když servery nenajdou společnou řeč, třeba protože [dva z nich neodpovídají](/grand-finale/scenare/nedosazena-shoda-uzlu/), nepředá se nic.
+
+Nejčastější chyba ale bude obyčejná: plán zestárne. Nástupce změní práci, Filip přestane přispívat, postup popisuje starý způsob vydání. Nového člověka nestačí dopsat, protože běží [jen verze, kterou jsi podepsal](/grand-finale/pravidla/autorizovana-revize/). Projdi ji po každém velkém vydání. Připomene ti to samo vydání."""
+id = "article-trouble"
+title = "Co se stane, když se někdo splete nebo lže"
+
+[[extra.article.sections]]
+body = """
+Nástupce potřebuje slyšet hlavně to, co nemá. Dnes nemá žádná práva a z Markova ticha mu žádná nevznikají. Kdyby se ho někdo v diskusi ptal, ať odkáže na domluvený postup a nic neslibuje. Řekni mu také, že smí odmítnout, a to i později. A domluvte se, čím by začal: nejdřív oznámí změnu, pak projde, kdo má kam přístup, a teprve potom vydá první opravu. [Role příjemce](/grand-finale/lide/prijemce/) je v plánu tichá: nehlasuje a nic nepodepisuje.
+
+Strážcům vysvětli jednu záludnost projektu. Markův účet umí vypadat živě i bez Marka. Robot sloučí aktualizaci, naplánovaná úloha vydá noční sestavení. Než tedy Eva podepíše „zastihla jsem ho“, měla by s ním doopravdy mluvit. Proč [stopy](/grand-finale/slovnik/#trace) na síti nestačí, ukazuje lekce o tom, že [odpověď je víc než aktivita](/grand-finale/akademie/vedome-potvrzeni/).
+
+Uživatelům stačí krátká zpráva v popisu projektu: předání má předem daná pravidla a o práva se nežádá v diskusi. Jméno nástupce tam psát nemusíš. Kdo by chtěl projekt získat, věděl by rázem, na koho tlačit.
+
+U firmy přidej společníky a účetní. Ti se nebudou ptát na kód, ale na faktury, smlouvy a přístup k bance. Dej jim vědět, že plán jim v tom nepomůže, a domluvte to zvlášť."""
+id = "article-people"
+title = "Co říct nástupci, strážcům a uživatelům"
+
+[[extra.article.sections]]
+body = """
+Tato verze jen simuluje. Postup nikomu nepošle a žádná práva nepřevede. I hotový plán by navíc zůstal stát, kdykoli by se pozastavil a ty bys nemohl podepsat novou verzi. Nejdřív proto využij to, co služby umějí samy:
+
+- **Forge.** U osobního účtu [pozveš nástupce pro repozitáře na GitHubu](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories). Musí mít účet a pozvání přijmout. Zjisti si předem, kdy a po čem se mu přístup otevře.
+- **Registr crates.io.** [Dalšího vlastníka](https://doc.rust-lang.org/cargo/reference/publishing.html) přidáš jako člověka, nebo jako tým. Člověk může odebrat i tebe, tým smí jen vydávat verze a stahovat je z oběhu. Pro začátek je tým mírnější.
+- **Registr npm.** [Přidáš dalšího správce balíčku](https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/) a sám můžeš zůstat. Balíček se jménem ve tvaru `@jméno/balíček` na jiný účet převést nejde.
+
+Stojí-li za projektem víc lidí, přesuň ho z osobního účtu pod organizaci. Práva pak náležejí lidem v ní a nevisí na jediném přihlášení.
+
+Druhý vlastník s sebou nese riziko hned, ne až jednou. Plán by mohl mírnější a tvrdší kroky oddělit: nejdřív [pozvat spolupracovníka](/grand-finale/konektory/predani/pristup-spolupracovnika/), až potom [převést repozitář](/grand-finale/konektory/predani/predani-repozitare-nastupci/). [Samostatné podmínky pro každý krok](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou ale zatím návrh, dnes má cyklus jediný [účinek](/grand-finale/slovnik/#action). Návrhem zůstává i [provoz na vlastních serverech](/grand-finale/funkce/samohostovani/). Kdo se na něj chystá, najde víc u [správce Víta](/grand-finale/pro-koho/integratori/)."""
+id = "article-elsewhere"
+title = "Práva předej tam, kde projekt žije"
 
 [[extra.connectors_detection]]
 description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
@@ -233,6 +396,10 @@ title = "Samostatné podmínky každého účinku"
 path = "funkce/samohostovani/"
 text = "Žádný síťový provoz mezi servery."
 title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
 
 [[extra.related_audiences]]
 description = "Sdílí: Podvržená a znovu použitá odpověď · Ochranná lhůta a odvolání · Běží jen autorizovaná revize plánu · Samostatné podmínky každého účinku"

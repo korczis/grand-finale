@@ -56,6 +56,8 @@ test('each kind of bad page is refused with its reason', () => {
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { og_image: 'social/cs/X.png' } }) }, /og_image must match pattern/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { tags: undefined } }) }, /must have required property 'tags'/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { tags: [{ id: 'x', title: 'Topic', path: 'Bad Path' }] } }) }, /tags\/0\/path must match pattern/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'audience' } }) }, /must have required property 'article'/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { kind: 'list-audiences' } }) }, /must have required property 'article'/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { alt_lang: 'cs' } }), 'en/_index.md': page('en', 'en/', '') }, /alt_lang equals lang/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { og_image: 'social/en/x.png' } }), 'en/_index.md': page('en', 'en/', '') }, /not in the page's language/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/', { top: { description: `${DESC} cs ` } }) }, /the same description as _index.md/],

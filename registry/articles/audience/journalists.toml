@@ -1,0 +1,159 @@
+# Journalists: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš si, jak dlouhé ticho je u tebe ještě běžné. Podle toho nastav okno, ne podle přání redakce.",
+  "Vyber tři lidi, kteří tě umějí sehnat i jinak než přes mobil, a zeptej se jich, jestli to vezmou.",
+  "Domluv se s redakcí, kdo rozhoduje, když se plán zastaví a čeká na člověka.",
+  "Sepiš, co má editor dostat, a vyškrtni všechno, co by mohlo ohrozit zdroj.",
+  "Přehraj si v simulaci výpadek brány a pak běžný cyklus, ve kterém odpověď dorazí včas.",
+  "Ulož si kontakt na pomoc pro novináře dřív, než odjedeš.",
+]
+en.checklist = [
+  "Write down how long a silence is still normal for you. Set the window by that, not by what the newsroom would like.",
+  "Choose three people who can find you by something other than your phone, and ask them whether they will do it.",
+  "Agree with the newsroom who decides when the plan stops and waits for a person.",
+  "List what the editor should receive, and cross out everything that could put a source at risk.",
+  "Play the gateway outage in the simulation, and then an ordinary cycle in which the answer arrives in time.",
+  "Save the contact for journalists in trouble before you leave.",
+]
+
+[[section]]
+id = "why"
+cs.title = "Proč ticho novináře nic neříká"
+en.title = "Why a journalist's silence says nothing"
+cs.body = """
+Když se Tomáš dva dny neozve, může to znamenat cokoli. Sedí v autobuse bez signálu. Vypnul telefon, protože jede za zdrojem. Vybil se mu. Nebo má potíže. Redakce vidí ve všech případech totéž: nic. A čím déle to nic trvá, tím víc si do něj lidé dosazují to, čeho se bojí.
+
+Proto se v praxi dělají dvě chyby. První je poplach příliš brzy. Kolegové začnou obvolávat známé a úřady, jméno zdroje padne tam, kde padnout nemělo, a příště už Tomáš raději neřekne, kam jede. Důvěra se pak staví dlouho. Druhá chyba je opačná: všichni si zvyknou, že je občas nedostupný, a nikdo si nevšimne, že tentokrát je to jiné.
+
+Grand Finale se tu nesnaží hádat. Drží se pravidla, že [neznámý stav není mlčení](rule:unknown-is-not-silence). Ticho začne něco znamenat teprve tehdy, když je doložené, že cesty k Tomášovi celou dobu fungovaly a on přesto neodpověděl. Tabulka se jmény a časy tohle nepozná, protože zapisuje jen odpovědi, ne to, jestli vůbec měly kudy přijít. Všechno ostatní je jen „nevíme“, a tak se s tím má i zacházet. Rozdíl mezi obojím vysvětluje krátká [lekce o tichu a výpadku](lesson:unknown-is-a-state).
+"""
+en.body = """
+When Tomáš has been quiet for two days, it can mean anything. He is on a bus without signal. He switched his phone off because he is on his way to a source. The battery is flat. Or he is in trouble. The newsroom sees the same thing every time: nothing. And the longer that nothing lasts, the more people fill it with what they fear.
+
+In practice this leads to two mistakes. The first is raising the alarm too early. Colleagues start calling friends and offices, the name of a source is said where it should not be, and next time Tomáš would rather not say where he is going. Trust like that takes a long time to rebuild. The second mistake is the opposite one: everybody gets used to his being out of reach, and nobody notices that this time is different.
+
+Grand Finale does not try to guess here. It keeps to the rule that [unknown is not silence](rule:unknown-is-not-silence). Silence starts to mean something only once there is proof that the ways to Tomáš worked the whole time and he still did not answer. A spreadsheet of names and times cannot show that, because it lists only the answers, not whether they had any way to come. Everything else is just "we do not know", and should be treated that way. A short [lesson on silence and outages](lesson:unknown-is-a-state) explains the difference.
+"""
+
+[[section]]
+id = "setup"
+cs.title = "Co si nastavit před cestou"
+en.title = "What to set up before you leave"
+cs.body = """
+Tomášův plán má tři cesty: e-mail, SMS a podepsanou odpověď v Git repozitáři. Nejde o to, aby jich bylo hodně. Jde o to, aby nespadly všechny najednou. Dvě aplikace ve stejném telefonu jsou ve skutečnosti cesta jediná. Když vybíráš, mysli na to, co přežije ztracený mobil, a projdi si, co umí [výzva přes SMS](connector:sms-check-in) a co [podepsaný commit](connector:git-signed-commit).
+
+Pak přijde na řadu rytmus. Ve vzorovém plánu odchází [pravidelná výzva](feature:regular-challenges) jednou za 14 dní a na odpověď je 7 dní. Pro redaktora u stolu je to dost. Kdo jede na delší cestu bez signálu, potřebuje okno delší, než je jeho nejdelší běžné ticho. Zeptej se kolegů, kdy se o tebe naposledy báli zbytečně. Aspoň tak dlouhé ticho musí okno unést. Krátké okno není přísnější, jen častěji plaší lidi kolem tebe. A kdo se jednou lekl zbytečně, bere příště výzvu méně vážně.
+
+Nakonec rozhodni, kdo a co:
+
+- **Přátelé**, kterých se plán zeptá. Mají to být lidé, kteří tě opravdu umějí sehnat, ne ti, kdo mají nejvyšší funkci.
+- **Příjemci**, tedy komu má materiál připadnout. U Tomáše je to editor a advokát. Jejich role popisuje stránka o [příjemci](guide:recipient).
+- **Materiál**, který předáš. Méně je víc: předej to, s čím umí druhý člověk hned pracovat.
+"""
+en.body = """
+Tomáš's plan has three ways to reach him: e-mail, SMS and a signed reply in a Git repository. The point is not to have many. The point is that they do not all fail at once. Two apps on the same phone are really one way. When you choose, think about what survives a lost phone, and look at what an [SMS check-in](connector:sms-check-in) can do and what a [signed commit](connector:git-signed-commit) can do.
+
+Then comes the rhythm. In the sample plan a [regular check-in](feature:regular-challenges) goes out every 14 days and there are 7 days to answer. For an editor at a desk that is plenty. Anyone going on a longer trip without signal needs a window longer than their longest normal silence. Ask your colleagues when they last worried about you for nothing. The window has to bear a silence at least that long. A short window is not stricter; it only scares the people around you more often. And whoever was frightened for nothing takes the next request less seriously.
+
+Finally, decide who and what:
+
+- **Friends** the plan will ask. They should be people who really can find you, not those with the highest title.
+- **Recipients**, the people the material should go to. For Tomáš they are an editor and a lawyer. The page about the [recipient](guide:recipient) describes their part.
+- **Material** you will hand over. Less is more: hand over what another person can work with at once.
+"""
+
+[[section]]
+id = "course"
+cs.title = "Co se stane, když spadne brána"
+en.title = "What happens when the gateway goes down"
+cs.body = """
+Výzva odejde všemi třemi cestami. Po 2 dnech přestane fungovat SMS brána a z Git repozitáře nepřicházejí žádné zprávy o tom, že by kanál běžel. Tomáš zatím pracuje a o ničem neví. Kdyby se někdo z redakce podíval do tabulky, uviděl by jen prázdné políčko u jeho jména. Plán vidí víc. Na konci okna má v ruce jediný spolehlivý údaj: e-mail fungoval.
+
+Jedna ověřená cesta ale nestačí, plán chce aspoň dvě. Nejde totiž o to, jestli Tomáš odpověděl, ale jestli vůbec měl kudy. Stav je proto neznámý a plán se zastaví. Přátel se neptá, editorovi nic nejde a advokátovi také ne. Nikde nevznikne věta „novinář se neozývá“, protože by tvrdila víc, než plán ví.
+
+Celé si to můžeš [projít krok za krokem v simulaci](simulation:contact-outage). Posouvej čas a sleduj okamžik, kdy kanál vypadne. U každého kroku uvidíš, které pravidlo rozhodlo, a tentýž výsledek dostaneš pokaždé, když běh pustíš znovu. Zprávy o stavu kanálů si plán zapisuje jako [záznam o zdraví kanálu](guide:channel-health-recorded), takže zpětně poznáš, kdy přesně přestal vědět.
+"""
+en.body = """
+The check-in goes out by all three ways. After 2 days the SMS gateway stops working, and nothing comes from the Git repository to say that the channel is running. Tomáš is working and knows none of this. Anyone in the newsroom who looked at the spreadsheet would see only an empty box beside his name. The plan sees more. At the end of the window the plan holds one reliable fact: e-mail worked.
+
+But one verified way is not enough, the plan wants at least two. The question is not whether Tomáš answered, but whether he had any way to. So the state is unknown and the plan stops. It does not ask the friends, nothing goes to the editor, and nothing goes to the lawyer. The sentence "the journalist is not responding" is never written anywhere, because it would claim more than the plan knows.
+
+You can [walk through all of it step by step in the simulation](simulation:contact-outage). Move the time and watch the moment when the channel drops. At each step you see which rule decided, and you get the same result every time you run it again. The plan keeps reports on its channels as a [channel health record](guide:channel-health-recorded), so afterwards you can tell exactly when it stopped knowing.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Kde se plán může zmýlit"
+en.title = "Where the plan can be wrong"
+cs.body = """
+Nejdůležitější mez zní takhle: plán pozná, že nefungovala brána, ale nepozná, že signál neměl Tomáš. Když brána SMS odeslala a e-mail běžel, jsou cesty ověřené, i kdyby telefon ležel v údolí bez jediné čárky. Takové ticho se počítá. Plán se pak zeptá přátel a ti jsou tu přesně proto, aby řekli, co stroj neví. Jedno „mluvila jsem s ním včera“ cyklus uzavře a nikdo další se nic nedozví.
+
+Splést se dá i opačně. Tomášovi vyjde článek, který editor naplánoval předem, a na jeho účtu se objeví příspěvek. Zvenku to vypadá, že je v pořádku. Plán to za odpověď nepovažuje, protože [aktivita není potvrzení](rule:activity-is-not-confirmation). Naplánovaný text umí vyjít i bez autora.
+
+A pak je tu podvrh. Kdo se dostane k Tomášově poště, může napsat „jsem v pohodě“. Proto se u odpovědi ověřuje podpis nebo kód a to, že patří právě k této výzvě. Jak to [ověření důkazů](feature:evidence-verification) funguje, uvidíš na příběhu právničky, za kterou někdo [posílal odpovědi jejím jménem](audience:human-rights-defenders). Proti někomu, kdo má tvůj odemčený telefon v ruce, ale žádný podpis nepomůže.
+"""
+en.body = """
+The most important limit is this: the plan can tell that the gateway was down, but it cannot tell that Tomáš had no signal. If the gateway sent the SMS and e-mail was running, the ways count as verified, even with the phone in a valley without a single bar. That silence counts. The plan then asks the friends, and they are there precisely to say what a machine does not know.
+
+It is possible to go wrong the other way too. An article that the editor scheduled in advance is published, and a post appears on Tomáš's account. From outside he seems fine. The plan does not take it as an answer, because [activity is not a confirmation](rule:activity-is-not-confirmation). A scheduled text can go out without its author.
+
+And then there is forgery. Whoever gets into Tomáš's mail can write "I am fine". That is why an answer is checked for a signature or a code, and for belonging to this very check-in. You can see how that [evidence verification](feature:evidence-verification) works in the story of a lawyer for whom somebody [kept sending answers in her name](audience:human-rights-defenders). Against someone who holds your unlocked phone, though, no signature helps.
+"""
+
+[[section]]
+id = "people"
+cs.title = "Jak o tom mluvit s redakcí a přáteli"
+en.title = "How to talk about it with the newsroom and friends"
+cs.body = """
+Plán je k ničemu, když o něm lidé uslyší poprvé ve chvíli, kdy po nich něco chce. Sedni si s nimi a řekni jim tři věci: proč jsi vybral právě je, co po nich plán bude chtít a co jim naopak nedovolí. Přítel nerozhoduje o tom, co se stalo. Podepíše jen to, jestli tě zastihl, a má na to 3 dny. Co přesně je [důvěryhodný přítel](guide:trusted-friend), si můžete přečíst spolu.
+
+Redakce se nejspíš zeptá, proč nestačí sdílená tabulka a služební telefon. Pro většinu cest stačí. Rozdíl nastane, když je kolem víc lidí a každý si ticho vyloží po svém. Dohoda předem určí, kdo co udělá, a nikdo to nemusí vymýšlet ve stresu. Navíc se dá předem vyzkoušet, což se o telefonátu uprostřed noci říct nedá.
+
+Domluvte se také na tom, co bude, když se plán zastaví. Pauza není selhání, jen znamená, že teď je na řadě člověk. Plán ji ale nikomu neoznámí, takže se do záznamu musí někdo sám pravidelně dívat. Ten si přečte záznam, zjistí, co plán ověřit nedokázal, a teprve potom zvedne telefon. U Tomáše to je vedoucí vydání, který ví, komu zavolat a komu naopak ne. Chceš-li vidět opatrnější variantu, ukazuje ji scénář, v němž [stejné ticho posoudí přísnější pravidlo](use_case:cautious-policy).
+"""
+en.body = """
+A plan is useless if people first hear of it when it wants something from them. Sit down with them and tell them three things: why you chose them, what the plan will ask of them, and what it will not let them do. A friend does not decide what happened. They sign only whether they reached you, and they have 3 days for it. You can read together what exactly a [trusted friend](guide:trusted-friend) is.
+
+The newsroom will probably ask why a shared spreadsheet and a work phone are not enough. For most trips they are. The difference shows when more people are involved and each reads the silence in their own way. An agreement made in advance settles who does what, and nobody has to invent it under stress. It can also be rehearsed, which a phone call in the middle of the night cannot.
+
+Agree as well on what happens when the plan stops. A pause is not a failure, it only means that it is now a person's turn. But the plan announces it to nobody, so someone has to look at the record regularly. That person reads it, finds out what the plan could not verify, and only then picks up the phone. For Tomáš that is the duty editor, who knows whom to call and whom not to. If you want to see a more careful version, there is a scenario in which [a stricter rule judges the same silence](use_case:cautious-policy).
+"""
+
+[[section]]
+id = "elsewhere"
+cs.title = "Co plán neudělá a kdo pomůže doopravdy"
+en.title = "What the plan will not do, and who really helps"
+cs.body = """
+Tahle verze nic neposílá. Všechno, co tu vidíš, je simulace se smyšlenými lidmi a dokumenty, takže na ni dnes žádnou skutečnou cestu nestav. A ani hotový plán by nebyl ochrana v terénu. Nešifruje tvoje hovory, neschová tvoji polohu a nikoho nezburcuje během několika minut.
+
+Na to jsou jiní. [Výbor na ochranu novinářů](out:cpj-help) pomáhá reportérům, kteří se dostali do potíží, a má i rady, jak se na cestu připravit. Zabezpečení telefonu a komunikace se zdroji dobře vykládá [příručka Surveillance Self-Defense](out:eff-self-defense). Obojí si projdi doma, ne až na hranicích, a domluv se s redakcí, kdo za bezpečnost cesty odpovídá.
+
+Plán řeší něco užšího: aby se rozhodnutí, které jsi udělal v klidu, nezměnilo v chaosu. Jestli zvažuješ i předání důvěrných podkladů, přečti si, jak to má nastavené [Petra se svým balíkem dokumentů](audience:whistleblowers). Na co si dát pozor u samotného předání, rozebírá téma [bezpečné předání](topic:handover).
+"""
+en.body = """
+This version sends nothing. Everything you see here is a simulation with made-up people and documents, so do not build any real trip on it today. And even a finished plan would not be protection in the field. It does not encrypt your calls, does not hide where you are and does not rouse anybody within minutes.
+
+Others do that. The [Committee to Protect Journalists](out:cpj-help) helps reporters who have got into trouble, and has advice on preparing for a trip. Securing your phone and your contact with sources is explained well in the [Surveillance Self-Defense guide](out:eff-self-defense). Go through both at home, not at the border, and agree with the newsroom who answers for the safety of the trip.
+
+The plan solves something narrower: that a decision you made in peace does not change in the middle of chaos. If you are also thinking of handing over confidential material, read how [Petra set up her bundle of documents](audience:whistleblowers). What to watch for in the handover itself is covered by the topic of [a safe handover](topic:handover).
+"""
+
+[[question]]
+cs.q = "Dozví se redakce, že jsem neodpověděl?"
+en.q = "Will the newsroom learn that I did not answer?"
+cs.a = "Ne sama od sebe. Plán se nejdřív zeptá jen přátel, které jsi do něj zapsal. Editor je ve vzorovém plánu příjemce, takže by se na něj dostalo až úplně na konci, po potvrzení přátel a po ochranné lhůtě, a dnes stejně jen v simulaci."
+en.a = "Not by itself. The plan first asks only the friends you named in it. In the sample plan the editor is a recipient, so their turn would come at the very end, after the friends have confirmed and the hold has passed, and today only in a simulation anyway."
+
+[[question]]
+cs.q = "Co když odpovím až po termínu?"
+en.q = "What if I answer after the deadline?"
+cs.a = "Pořád to platí. Dokud neskončí ochranná lhůta, pozdní podepsaná odpověď plán zastaví stejně spolehlivě jako odvolání. Hezky je to vidět na příběhu knihařky Ester, která [odpověděla den po termínu](audience:family-business) a nic se nestalo."
+en.a = "It still counts. Until the hold ends, a late signed answer stops the plan just as surely as a stand-down does. The story of Ester the bookbinder shows it well: she [answered a day after the deadline](audience:family-business) and nothing happened."
+
+[[question]]
+cs.q = "Mám do plánu zapsat i svůj zdroj?"
+en.q = "Should I name my source in the plan?"
+cs.a = "Ne. Do plánu patří lidé, kteří o něm vědí a souhlasili s tím. Zdroj v něm nemá co dělat ani jako přítel, ani v popisku dokumentu. Jestli si nejsi jistý, co se z plánu dá vyčíst, zkus si ho nejdřív nanečisto se smyšlenými jmény."
+en.a = "No. A plan is for people who know about it and agreed to it. A source has no place in it, neither as a friend nor in the label of a document. If you are not sure what can be read from a plan, rehearse it first with made-up names."

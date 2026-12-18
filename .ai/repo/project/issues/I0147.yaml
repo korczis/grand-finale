@@ -12,7 +12,7 @@ scope:
   - "registry/"
   - "site/templates/gf/audience.html"
   - "tests/e2e/audiences.spec.mjs"
-  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v1.md"
+  - ".ai/repo/rules/project/audience-pages-meet-the-bar.v2.md"
 depends_on: []
 acceptance_criteria:
   - "cargo xtask gen --check refuses a situation under 25 words (negative control on the old self-hosters text)"

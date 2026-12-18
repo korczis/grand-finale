@@ -56,6 +56,66 @@ name = "friend, trusted contact"
 other = "přítel, důvěryhodný kontakt"
 
 [[extra.groups.terms.uses]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.groups.terms.uses]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups.terms.uses]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.terms.uses]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.groups.terms.uses]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.groups.terms.uses]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
 
@@ -144,6 +204,66 @@ other = "plán"
 [[extra.groups.terms.uses]]
 path = "en/how-it-works/"
 title = "How it works"
+
+[[extra.groups.terms.uses]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.groups.terms.uses]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups.terms.uses]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.terms.uses]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.groups.terms.uses]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.groups.terms.uses]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
@@ -242,6 +362,26 @@ definition = "A situation described in time (`grand-finale.scenario/v1`) with wh
 id = "scenario"
 name = "scenario"
 other = "scénář"
+
+[[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.groups.terms.uses]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups.terms.uses]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
 
 [[extra.groups.terms.uses]]
 path = "en/faq/"
@@ -374,6 +514,46 @@ path = "en/how-it-works/"
 title = "How it works"
 
 [[extra.groups.terms.uses]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups.terms.uses]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.terms.uses]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.groups.terms.uses]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
@@ -448,6 +628,22 @@ name = "schedule"
 other = "plánovač"
 
 [[extra.groups.terms.uses]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.terms.uses]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
@@ -460,6 +656,18 @@ definition = "A fresh request for confirmation with its own one-time code (nonce
 id = "challenge"
 name = "challenge"
 other = "výzva"
+
+[[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.groups.terms.uses]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
@@ -526,6 +734,46 @@ definition = "The time for which the plan waits for the principal's deliberate c
 id = "window"
 name = "window"
 other = "okno"
+
+[[extra.groups.terms.uses]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.groups.terms.uses]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.terms.uses]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.groups.terms.uses]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/contact-outage/"
@@ -624,6 +872,14 @@ name = "action, effect"
 other = "akce, účinek"
 
 [[extra.groups.terms.uses]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
 
@@ -684,6 +940,22 @@ definition = "A safe stop of the plan until the principal authorizes a new revis
 id = "pause"
 name = "pause"
 other = "pauza"
+
+[[extra.groups.terms.uses]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups.terms.uses]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/contact-outage/"
@@ -748,6 +1020,42 @@ name = "complete"
 other = "uzavření cyklu"
 
 [[extra.groups.terms.uses]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.terms.uses]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.groups.terms.uses]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/a-trusted-person-gets-in-touch/"
 title = "Someone you trust gets in touch"
 
@@ -792,6 +1100,14 @@ name = "verified silence (`elapsed`)"
 other = "ověřené mlčení"
 
 [[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
@@ -812,6 +1128,10 @@ definition = "The result when it cannot be shown that the observation was comple
 id = "unknown"
 name = "unknown (`unknown`)"
 other = "neznámý stav"
+
+[[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/contact-outage/"
@@ -920,6 +1240,50 @@ name = "hold (grace period)"
 other = "ochranná lhůta"
 
 [[extra.groups.terms.uses]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.groups.terms.uses]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups.terms.uses]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.groups.terms.uses]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.groups.terms.uses]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/for/"
+title = "Who it is for"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
 
@@ -964,6 +1328,38 @@ definition = "The principal's signed statement that cancels the effect when it a
 id = "stand-down"
 name = "stand-down"
 other = "odvolání"
+
+[[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.groups.terms.uses]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
+[[extra.groups.terms.uses]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.groups.terms.uses]]
+path = "en/for/family-business/"
+title = "A family business: a late reply breaks nothing"
+
+[[extra.groups.terms.uses]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.groups.terms.uses]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/confidential-bundle-release/"
@@ -1028,6 +1424,10 @@ name = "channel"
 other = "kanál"
 
 [[extra.groups.terms.uses]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
@@ -1076,6 +1476,14 @@ definition = "The deterministic output of an evaluation: what the system would d
 id = "trace"
 name = "trace"
 other = "rozhodovací stopa"
+
+[[extra.groups.terms.uses]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.groups.terms.uses]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
 
 [[extra.groups.terms.uses]]
 path = "en/features/self-hosting/"

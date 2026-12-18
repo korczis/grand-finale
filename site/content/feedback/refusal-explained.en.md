@@ -169,6 +169,10 @@ id = "effect-simulated"
 path = "en/feedback/effect-simulated/"
 title = "Simulated effect: what would happen, but did not"
 
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

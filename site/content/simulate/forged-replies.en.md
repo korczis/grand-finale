@@ -633,6 +633,10 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A late reply stops the cycle"
 
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
 id = "evidence-binding"

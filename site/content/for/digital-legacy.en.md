@@ -9,6 +9,7 @@ weight = 2
 alt = "pro-koho/digitalni-pozustalost/"
 alt_lang = "cs"
 at_risk = false
+connector_groups = ["channels", "people", "documents", "messages", "secrets"]
 decision = "The end of the 24-hour hold decides: until then Jana stops everything with a signed stand-down or a valid, even late, reply."
 helps = "You decide in advance who gets what and what must hold before anything moves. Any valid confirmation from you closes the cycle, even a late one, until the hold ends."
 id = "digital-legacy"
@@ -43,6 +44,150 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[extra.article]
+characters = 8772
+checklist = ["Sort the archive into three piles: what you give away now, what should wait, and what nobody should get.", "Write captions for the photographs where only you still know who is in them.", "Send the recipient a small sample and check that it opens on their computer.", "Set up the legacy tools that Google and Apple offer for your accounts.", "Ask three friends who gain nothing from the archive whether they would sign.", "Play the whole handover in the simulation and look for the point where you would want to stop it.", "For anything worth money, make an appointment with a notary."]
+minutes = 9
+outside = ["https://www.nkcr.cz/", "https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631"]
+
+[[extra.article.links]]
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.article.links]]
+path = "en/connectors/release/photo-and-video-delivery/"
+title = "Family photos and videos for your people, when you no longer can"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/features/encrypted-bundle/"
+title = "Encrypted bundle handover"
+
+[[extra.article.links]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
+[[extra.article.links]]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/features/escalation-and-grace/"
+title = "Escalation and grace periods"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.article.links]]
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.article.links]]
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.article.questions]]
+a = "Yes, a handover may have more than one recipient. But they all get the same thing under the same conditions. If each person should have something different, today you need a separate plan for each thing. It is often simpler to choose one keeper and agree who gets a copy from them."
+q = "Can several people receive the archive?"
+
+[[extra.article.questions]]
+a = "The plan will not choose a replacement. So ask in advance, and ask again when their life changes: a small flat, a new family, a move abroad. If they refuse, name someone else and sign the plan again. It is an awkward conversation, but now you can still be the one to have it."
+q = "What if the recipient does not want the archive?"
+
+[[extra.article.questions]]
+a = "It is not. Anyone can be holding the phone, and photo backups run by themselves. That is why the plan waits for an answer you give on purpose, which is what the topic of [deliberate confirmation](/grand-finale/en/topics/confirmation/) is about. If you miss the deadline, you can still answer later, as long as the wait before the handover has not ended."
+q = "I use my phone every day. Is that not enough of a sign?"
+
+[[extra.article.sections]]
+body = """
+Old photographs used to lie in a box in the attic. Whoever found the box had a look. Today they sit in a phone, on a drive and in two clouds, and each of those places wants a different password. Jana also has scanned letters and recordings. If one day nobody can open them, it will be as if they had never existed.
+
+The opposite worry is easier to miss. The letters [hold](/grand-finale/en/glossary/#hold) old quarrels too. The photographs show people who never agreed to anything. An archive like that must not leave before its time, and certainly not because Jana left her phone in a coat at the cottage. Once somebody has seen a thing, you cannot make it unseen.
+
+Most advice covers only the first half: how to hand things over. The second half is harder: how not to hand them over until then. The whole [plan](/grand-finale/en/glossary/#plan) rests on that. In it, silence is only a reason to ask further, never a reason to send something. Before you set anything up, a short lesson helps you [decide first and plan afterwards](/grand-finale/en/academy/plan-ahead/)."""
+id = "article-why"
+title = "A box in the attic and a folder behind a password"
+
+[[extra.article.sections]]
+body = """
+The best handover is the one you make yourself. Go through the archive and ask of each part why it should wait. Your brother can have your parents' wedding album this Sunday. The same goes for the holiday video you are both in. Keep the plan for what truly has to wait. It will be smaller, and fewer things in it can go wrong.
+
+Captions come next. In a few years the words "Aunt Božena, on the left, in Grandma's yard" will matter more than how sharp the picture is. Nobody will go through forty shots that are almost the same. Pick one, add a name and a place, and put the others aside. It is worth reading in advance what awaits anyone [passing on family photos and videos](/grand-finale/en/connectors/release/photo-and-video-delivery/), above all because of the hidden location data.
+
+Think about what will open it all, too. A recording of Grandfather's voice in a format only an old dictaphone knows is an empty file to your brother. Convert it to ordinary audio, and keep a plain text list beside the photographs saying what is where. Whoever receives the archive will start with that list.
+
+Think about these three things separately:
+
+- **One recipient, one purpose.** In the sample plan the archive goes to the brother only. The letter for the daughter is listed there but goes nowhere. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are only a proposal so far.
+- **The lock.** An archive locked for one single person, an [encrypted bundle](/grand-finale/en/features/encrypted-bundle/), does not exist yet. So do not put real letters into the plan.
+- **Passwords.** They do not belong in the archive. They have a way of their own, such as [emergency access to a password manager](/grand-finale/en/connectors/release/password-manager-emergency-access/)."""
+id = "article-setup"
+title = "First make the archive smaller, then label it"
+
+[[extra.article.sections]]
+body = """
+Picture the way of the archive as a corridor with five doors. The first opens only when Jana has not answered for 7 days. The second opens only if the ways to her verifiably worked. [Friends](/grand-finale/en/glossary/#friend) wait behind the third: in the sample run Ana signs, and 6 hours later so does Ben. The fourth door opens when two of three servers see the same thing. The fifth matters most, because behind it the plan does nothing for 24 hours but wait for Jana.
+
+At each of the five doors Jana's signature closes the corridor. She does not have to explain anything or persuade anyone. Nor is there a side entrance: the [safe path to a handover](/grand-finale/en/rules/safe-path-to-an-effect/) is checked before the plan ever starts, and a plan that skipped the friends would not be accepted at all.
+
+You learn most when you [play the archive handover in the simulation](/grand-finale/en/simulate/digital-archive-handover/). Do not look only at the end. Stop at each door and ask what you would be doing at that moment. Would you be travelling? Would you know that the friends had already signed? If one of the waits feels short to you, you have found what to change. You decide how long to wait for the friends and how long the final delay is, as the page on [escalation and grace](/grand-finale/en/features/escalation-and-grace/) describes."""
+id = "article-course"
+title = "Five doors between silence and the brother"
+
+[[extra.article.sections]]
+body = """
+Families change. A brother moves away, gets a new address, or is not on speaking terms with Jana for a while. The photographs stay the same, but the plan now points at someone she would not give them to today. Nobody will remind her. So it pays to keep one fixed day a year, say after Christmas, for reading who gets what. Just remember that [a changed plan needs a new signature](/grand-finale/en/actions/revise-a-plan/). Until it has one, it stands still.
+
+The second weak spot is a conflict of interest. If the brother received the archive and also confirmed that he could not reach Jana, it would look odd even with an honest man. The plan cannot spot that the two are the same person. So choose at least one friend who gains nothing from it, an [independent witness](/grand-finale/en/connectors/detection/independent-witness/).
+
+And then there is the moment when it is too late. Under the rule on the [hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/), Jana's signature wins until the very last instant of the wait. If it comes afterwards, the plan writes it down but does not take the archive back. Any plan is just as weak if somebody has a second key to it. Whoever already keeps a readable copy on a drive in a drawer need not ask about conditions. So go through your old drives and shared folders too. And mark which copy is the latest. Two nearly identical folders called "family" would leave your brother with more questions than answers."""
+id = "article-trouble"
+title = "A plan ages faster than photographs"
+
+[[extra.article.sections]]
+body = """
+Receiving a family archive is not only a gift, it is also work. Say so aloud and give the other person a chance to refuse. Jana might tell her brother: "I want you to look after these pictures one day. They are not only yours. If our cousin asks for them, make her a copy." One sentence like that prevents a quarrel no program could settle. You can read together what it means to be a [recipient](/grand-finale/en/people/recipient/).
+
+With the daughter it is different. This is not about work but about a letter. Some people want the person to know about it. Others would rather keep it to themselves. Both are fine, but make that decision yourself and do not let chance reveal it. And if there is something important you want to tell her, tell her this year. A letter can wait, a conversation need not.
+
+Friends, on the other hand, should not hear what is in the archive. They need to know three things: that the plan may ask them one day, that they sign only for what they know first-hand, and that by signing they give nobody anything. Jana's friend Ana has a whole page on her part: [what a friend's plan wants from you](/grand-finale/en/for/family-and-friends/). Send it to the three you choose and ask them what was unclear."""
+id = "article-people"
+title = "What to tell the brother, the daughter and the friends"
+
+[[extra.article.sections]]
+body = """
+This is not a will, nor anything like one. The plan does not decide who owns the house, the money or the copyright in the pictures. The law and a will decide about an inheritance. In the Czech Republic, [a notary from the Chamber's public list](https://www.nkcr.cz/) can help you with one; elsewhere, ask a local notary or solicitor. If the archive is also worth money, a collection of old negatives for example, mention it there as well.
+
+For accounts, use what the services themselves offer first. Google's [Inactive Account Manager](https://support.google.com/accounts/answer/3036546) can pass chosen data to people you name after a period of inactivity that you set. Apple has a [Legacy Contact](https://support.apple.com/en-us/102631) for the same purpose, who needs an access key and an official document. You can set up both in an afternoon, and they work today.
+
+The plan differs from these tools in the question it asks. Google watches whether an account is in use. The plan asks you, and after you your friends. But so far only as a rehearsal: everything is a simulation, it sends nothing to anyone, and a made-up archive stands in for yours. Take it as an exercise in working out your rules for a [safe handover](/grand-finale/en/topics/safe-handover/). For now, the pictures themselves are protected by an ordinary backup in two places."""
+id = "article-elsewhere"
+title = "What belongs to a notary and what to the big services"
 
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -532,6 +677,18 @@ title = "Encrypted bundle handover"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.read_in]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Separate conditions per effect · Escalation and grace periods"

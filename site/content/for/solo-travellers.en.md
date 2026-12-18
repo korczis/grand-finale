@@ -9,6 +9,7 @@ weight = 13
 alt = "pro-koho/na-cestach-bez-doprovodu/"
 alt_lang = "cs"
 at_risk = true
+connector_groups = ["channels", "people", "messages"]
 decision = "What decides is when the stand-down comes. Before the cycle begins it stops nothing; from its opening to the end of the hold it stops everything."
 helps = "A stand-down stops the plan at any time from the start of a cycle to the end of the hold. For a longer trip, set a longer window beforehand."
 id = "solo-travellers"
@@ -32,6 +33,172 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[extra.article]
+characters = 8917
+checklist = ["Find out on which day of the hike the next cycle begins, and write it next to your route.", "Answer the check-in that is open now before you leave, so that nothing is pending.", "For a longer crossing, lengthen the window and sign the changed plan while you are at home.", "Test that you can stop the plan with only what you carry in your rucksack.", "Tell your friends from when to when you will have no signal, and where they can find you afterwards.", "Leave your route at home, with the hour after which somebody should call mountain rescue."]
+minutes = 9
+outside = ["https://www.horskasluzba.cz/", "https://digital-strategy.ec.europa.eu/en/policies/112"]
+
+[[extra.article.links]]
+path = "en/rules/evidence-binding/"
+title = "Evidence is bound to plan, cycle, purpose and challenge"
+
+[[extra.article.links]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/activity/cycle-opened/"
+title = "A new cycle opens: the plan checks in on schedule"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/simulate/planned-absence/"
+title = "Simulation: A planned absence: a stand-down ahead is not enough"
+
+[[extra.article.links]]
+path = "en/features/escalation-and-grace/"
+title = "Escalation and grace periods"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.article.links]]
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.links]]
+path = "en/actions/stand-down/"
+title = "Stand down: your signature stops the cycle until the hold ends"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.questions]]
+a = "Yes, but you have to send it again once that cycle is running. Klára did exactly that, and her second try counted. The plan did not throw it away as a copy of the first. What matters is when it received the stand-down, not when you wrote it."
+q = "Is a stand-down signed in advance of any use?"
+
+[[extra.article.questions]]
+a = "It has no switch with a return date. The plan runs only in a signed version, so an unsigned change stops it. But then it stays stopped after you are back, until you remember to sign. A longer window is more reliable, because nothing depends on your memory on the day you return."
+q = "Can I simply switch the plan off for the hike?"
+
+[[extra.article.questions]]
+a = "Yes. The sample plan also asks by mail, so you only need to open your mailbox and [answer with the code from the e-mail](/grand-finale/en/connectors/detection/email-check-in/). That closes the cycle even after the deadline, as long as it is still running. Check at home that you can get into your mail without a login SMS, which would not come through at the hut."
+q = "The hut has no signal but it does have wi-fi. Does that help?"
+
+[[extra.article.questions]]
+a = "No. A photo online does not count as an answer, even if your friends see it and relax. It may have uploaded by itself when the phone found signal, or someone else may have posted it. The plan waits for your signature or for the code from the check-in."
+q = "Will the plan see that I am fine from my summit photo?"
+
+[[extra.article.questions]]
+a = "No. It counts in days, not hours, and by the time it asked anybody the walk would be long forgotten. For an afternoon, one person is enough who knows where you are going and when you should be back, and who really calls at that hour."
+q = "Is such a plan any good for an afternoon walk?"
+
+[[extra.article.sections]]
+body = """
+Klára hikes alone. She always tells people at home when she will be back, and whoever hears it does not wonder until then. She treated the [plan](/grand-finale/en/glossary/#plan) the same way: before she packed, she signed that the next [cycle](/grand-finale/en/glossary/#cycle) should do nothing. To her, that settled it.
+
+But a person understands context and a plan does not. To the plan every cycle is a new matter, and a [stand-down](/grand-finale/en/glossary/#stand-down) faces one question: is the cycle it belongs to running? At that time it was not. The signature was genuine, only too early, so the plan did not count it. When the new cycle began, nothing was in its way.
+
+It looks like red tape. But imagine a signature that worked for ever and for everything. You stop something with it in spring, forget about it, and in autumn the plan stays quiet just when you need it. That is why every piece of evidence is [tied to one plan and one cycle](/grand-finale/en/rules/evidence-binding/).
+
+This page is about a plan that hands something over at its end. If you only want a sister or a [friend](/grand-finale/en/glossary/#friend) to look for you after a long silence, [another Klára and her month out of contact](/grand-finale/en/for/away-for-a-while/) will suit you better."""
+id = "article-why"
+title = "Why a signature from home stopped nothing"
+
+[[extra.article.sections]]
+body = """
+The good news is that you can prepare the plan for a hike. Just not the way Klára tried. You have three options:
+
+1. **Answer, then set off.** [Check-ins go out every 14 days](/grand-finale/en/features/regular-check-ins/). Once you have answered, you are free until the next one, and then for the whole of its [window](/grand-finale/en/glossary/#window). A shorter hike fits in with no change at all.
+2. **Set a longer window.** In the sample plan there are 7 days to answer. If you will be out longer, change it at home and [sign the new version](/grand-finale/en/actions/revise-a-plan/). An unsigned change does not count, and the plan stands still with it.
+3. **Stand down right after the start.** When [a new cycle begins](/grand-finale/en/activity/cycle-opened/) and you still have signal, a stand-down closes it before the plan asks anyone. You know the starting day in advance.
+
+It is easy to work out how much room you have. For Klára it is 7 days to answer, then 3 days for her friends, and at the end a [hold](/grand-finale/en/glossary/#hold) of 24 hours. Compare that with your longest stretch without signal, and add some bad weather. If it only just fits, it does not fit. And go mainly by the first number: once it has passed, your friends start looking for you and worrying.
+
+Then look into your rucksack. A stand-down is signed with a key. If yours is only on the computer at home, signal at the hut will not help. Luckily there is a simpler backup: a late answer with the [code from the SMS](/grand-finale/en/connectors/detection/sms-check-in/) [closes the cycle](/grand-finale/en/glossary/#complete) too, and a phone is enough for it. The [lesson on deciding before you leave](/grand-finale/en/academy/plan-ahead/) helps you settle where your key is and what you really need from the plan."""
+id = "article-setup"
+title = "What works before a hike instead of a stand-down"
+
+[[extra.article.sections]]
+body = """
+Klára answered the first check-in within 1 day. The day after, she signed a stand-down for the next cycle and went to pack. The new cycle began on [schedule](/grand-finale/en/glossary/#schedule). By then she was on a ridge, and for 7 days she did not answer. The ways to her worked all the same.
+
+The plan asked her friends. Ana signed that she had not been able to contact Klára, and Ben signed the same 6 hours later. Two signatures were enough, but the plan still let the friends' window run to its end. Only then did the nodes speak up. When two of the three nodes agreed, a hold of 24 hours began.
+
+Then Klára walked into a hut and her phone came back to life. The nodes had agreed 11 hours earlier. She sent exactly the stand-down she had signed at home. Same text, same signature. The only difference was that the cycle was now running. The plan closed it and nobody got anything. That the last word is Klára's, and not the nodes', is down to the rule on [the hold and the stand-down](/grand-finale/en/rules/hold-and-stand-down/).
+
+Find those two places in the [simulation of both stand-downs](/grand-finale/en/simulate/planned-absence/) and compare them. After the first one everything goes on just as if nobody had sent it. After the second the story stops in mid-step."""
+id = "article-course"
+title = "Two identical stand-downs, two different results"
+
+[[extra.article.sections]]
+body = """
+Klára's story ended well only because the signal came in time. Had a storm kept her on the far side of the ridge for a night longer, the hold could have ended before she got to a phone. In the simulation a handover would then have followed. A stand-down that comes afterwards is only written down and takes nothing back. So do not count on making it. Count on a window that is longer than your hike, with some to spare.
+
+The plan will not help you with that on its own. It checks gateways and servers, not weather and terrain. Your silence looks like any other, and nobody will wait longer because of it. [When to ask your friends and how long to wait](/grand-finale/en/features/escalation-and-grace/) is something you have to teach it beforehand.
+
+One more trap: one stand-down closes one cycle. From the hut Klára stopped the one that was running. Had she walked on, the next check-in would have gone out on its usual date and it would all have begun again. For a long crossing, one signed change is better than a handful of stand-downs. And if you are simply late, [an ordinary answer after the deadline](/grand-finale/en/use-cases/late-reply/) will do."""
+id = "article-trouble"
+title = "What if Klára had not made it to the hut in time"
+
+[[extra.article.sections]]
+body = """
+Ana and Ben did nothing wrong. They tried to contact Klára, failed, and signed it truthfully. Yet it was their two signatures that moved the plan on. One sentence before she left would have spared them: "I'll be up there without signal until Sunday, then I'll ring."
+
+Friends have three days to answer, and nobody makes them sign on the first evening. If they know you mean to call from the valley, they can try again. As soon as one of them really gets through to you, they [sign that](/grand-finale/en/connectors/detection/trusted-friend-attestation/) and the cycle ends. But never ask them to sign for a talk that did not take place. Next time their signature would mean nothing.
+
+Call them from the hut as well. A stand-down is a message to the plan, not to people, and Ana and Ben would otherwise be left with nothing but an unanswered call.
+
+Finally, talk to the person who would be given something at the end. They should know that the decision is yours until the last moment, and that getting nothing is a normal outcome. The [lesson on the recipient and the limits](/grand-finale/en/academy/recipient-and-control/) covers how to choose them. You may like the idea of a short note to your sister at once and the documents only later. The plan cannot do that yet: [separate conditions for each step](/grand-finale/en/features/separate-effect-conditions/) are only a proposal."""
+id = "article-people"
+title = "What to tell Ana and Ben before you switch off your phone"
+
+[[extra.article.sections]]
+body = """
+Everything that happened to Klára here was a simulation with a made-up document. Nothing was sent anywhere, so do not count on the plan for a real hike today. Even a finished one would not know which way you went, could not tell that you were lost or had a broken leg, and would not bring anybody to you.
+
+Anyone who walks alone mostly needs one person in the valley. That person should have your route on paper, the place you are heading for and the hour after which they pick up the phone. Here it is hours that count, not cycles. For the Czech mountains, conditions, advice and contacts are with the [Czech Mountain Rescue Service](https://www.horskasluzba.cz/). Elsewhere, look up the local one. Read it at home while you are online, and save the number.
+
+If something happens, call [112, the European emergency number](https://digital-strategy.ec.europa.eu/en/policies/112). It works all over the European Union, and the call may get through on another operator's network than yours.
+
+Come back to the plan when you are dry again. A good start is the overview of [when everything can be stopped](/grand-finale/en/topics/when-you-can-stop-it/) and the page on [how to sign a stand-down](/grand-finale/en/actions/stand-down/). It is nicer to find that out at the kitchen table than behind a hut with one bar of signal."""
+id = "article-elsewhere"
+title = "Who really helps you in the mountains"
 
 [[extra.connectors_detection]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
@@ -179,6 +346,14 @@ title = "Regular check-ins"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[[extra.read_in]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Separate conditions per effect · Escalation and grace periods"

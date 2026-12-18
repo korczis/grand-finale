@@ -379,6 +379,10 @@ surface = "docs"
 path = "en/faq/#friends"
 title = "What do friends see and confirm?"
 
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
 id = "friend-attestation"

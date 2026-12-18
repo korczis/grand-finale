@@ -166,6 +166,10 @@ image = "gen/person-operator.svg"
 path = "en/people/operator/"
 title = "Operator: hosts the plan but does not decide"
 
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"

@@ -127,6 +127,10 @@ title = "Začíná nový cyklus: plán se ozve podle rozvrhu"
 path = "otazky/#operator"
 title = "Může provozovatel obejít pravidla?"
 
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
 [extra.source]
 path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"

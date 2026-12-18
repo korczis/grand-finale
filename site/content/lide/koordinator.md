@@ -112,6 +112,10 @@ image = "gen/person-trusted-friend.svg"
 path = "lide/duveryhodny-pritel/"
 title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
 
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
 [[extra.related]]
 key = "actions"
 title = "Akce"

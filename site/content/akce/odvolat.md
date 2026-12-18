@@ -105,6 +105,14 @@ id = "acknowledge-round"
 path = "akce/potvrdit-kolo-shody/"
 title = "Potvrdit kolo shody: koordinátor podepíše, co vidí"
 
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

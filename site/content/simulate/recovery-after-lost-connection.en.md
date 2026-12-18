@@ -596,6 +596,10 @@ state = "awaiting"
 state_label = "Waiting"
 title = "A confidential bundle and a stand-down in the hold"
 
+[[extra.read_in]]
+path = "en/for/conflict-zones/"
+title = "When infrastructure fails and then comes back"
+
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
 id = "node-agreement"

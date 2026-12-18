@@ -112,6 +112,10 @@ image = "gen/person-trusted-friend.svg"
 path = "en/people/trusted-friend/"
 title = "Trusted friend: signs whether they reached you"
 
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"

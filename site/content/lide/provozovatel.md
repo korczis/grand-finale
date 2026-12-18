@@ -244,6 +244,10 @@ image = "gen/person-independent-witness.svg"
 path = "lide/nezavisly-svedek/"
 title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
 
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
 [[extra.related]]
 key = "actions"
 title = "Akce"

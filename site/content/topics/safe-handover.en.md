@@ -512,6 +512,14 @@ description = "How to walk through the plan step by step before you trust it, in
 path = "en/topics/rehearsal/"
 title = "Rehearsing the plan"
 
+[[extra.read_in]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.read_in]]
+path = "en/for/journalists/"
+title = "A journalist in the field: a gateway outage is not silence"
+
 [[extra.tags]]
 id = "handover"
 path = "en/topics/safe-handover/"

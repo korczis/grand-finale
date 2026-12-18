@@ -292,6 +292,14 @@ image = "gen/person-recipient.svg"
 path = "en/people/recipient/"
 title = "Recipient: the person an effect is meant for"
 
+[[extra.read_in]]
+path = "en/for/whistleblowers/"
+title = "A confidential bundle with its own handover conditions"
+
+[[extra.read_in]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

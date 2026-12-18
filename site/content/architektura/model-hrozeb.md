@@ -61,6 +61,18 @@ path = ""
 label = "Mechanismy a principy"
 path = "architektura/"
 
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
 [[extra.sources]]
 path = ".ai/repo/adrs/0009-threshold-custody.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0009-threshold-custody.md"

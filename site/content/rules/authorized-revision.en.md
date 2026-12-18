@@ -127,6 +127,10 @@ title = "A new cycle opens: the plan checks in on schedule"
 path = "en/faq/#operator"
 title = "Can the operator bypass the rules?"
 
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [extra.source]
 path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"

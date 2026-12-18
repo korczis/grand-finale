@@ -307,6 +307,14 @@ path = "simulace/obnova-po-ztrate-spojeni/?step=20#s20"
 timeline = "gen/timeline-partition-recovery.svg"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
+[[extra.read_in]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
 [[extra.rules]]
 description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."
 id = "authorized-revision"

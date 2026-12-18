@@ -159,6 +159,18 @@ id = "refusal-explained"
 path = "en/feedback/refusal-explained/"
 title = "Refusal explained: why a piece of evidence does not count"
 
+[[extra.read_in]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/for/human-rights-defenders/"
+title = "Human rights defenders: a forged answer does not pass"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

@@ -280,11 +280,6 @@ path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "server-agreement"
 path = "en/topics/server-agreement/"
 title = "Servers must agree"

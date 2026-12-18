@@ -184,6 +184,10 @@ id = "channel-health-recorded"
 path = "udalosti/stav-kanalu/"
 title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
 
+[[extra.read_in]]
+path = "pro-koho/cesta-domu-v-noci/"
+title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
+
 [[extra.related]]
 key = "actions"
 title = "Akce"

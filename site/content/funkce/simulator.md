@@ -348,6 +348,10 @@ title = "Mohu ho dnes použít k ochraně člověka v ohrožení?"
 path = "otazky/#same"
 title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
 id = "evidence-binding"

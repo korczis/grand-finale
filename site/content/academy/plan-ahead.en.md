@@ -228,6 +228,14 @@ path = "en/simulate/digital-archive-handover/?step=16#s16"
 timeline = "gen/timeline-family-archive-handover.svg"
 title = "Passing a digital archive to a designated recipient"
 
+[[extra.read_in]]
+path = "en/for/solo-travellers/"
+title = "Travelling solo: a stand-down sent ahead is not enough"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
+
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
 id = "safe-path-to-action"

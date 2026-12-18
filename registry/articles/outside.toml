@@ -1,0 +1,112 @@
+# Help and tools outside this site that the articles cite as out:<id>: the platforms' own tools
+# first, and who really helps people at risk. One no article cites is refused.
+
+[[out]]
+id = "google-inactive-account"
+url = "https://support.google.com/accounts/answer/3036546"
+checked = "2026-12-18"
+
+[[out]]
+id = "apple-legacy-contact"
+url = "https://support.apple.com/en-us/102631"
+checked = "2026-12-18"
+
+[[out]]
+id = "github-successor"
+url = "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"
+checked = "2026-12-18"
+
+[[out]]
+id = "npm-transfer"
+url = "https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/"
+checked = "2026-12-18"
+
+[[out]]
+id = "cargo-owners"
+url = "https://doc.rust-lang.org/cargo/reference/publishing.html"
+checked = "2026-12-18"
+
+[[out]]
+id = "bitwarden-emergency-access"
+url = "https://bitwarden.com/help/emergency-access/"
+checked = "2026-12-18"
+
+[[out]]
+id = "czech-notaries"
+url = "https://www.nkcr.cz/"
+checked = "2026-12-18"
+
+[[out]]
+id = "czech-whistleblower-office"
+url = "https://oznamovatel.justice.cz/"
+checked = "2026-12-18"
+
+[[out]]
+id = "transparency-cz"
+url = "https://www.transparency.cz/"
+checked = "2026-12-18"
+
+[[out]]
+id = "securedrop"
+url = "https://securedrop.org/"
+checked = "2026-12-18"
+
+[[out]]
+id = "eff-self-defense"
+url = "https://ssd.eff.org/"
+checked = "2026-12-18"
+
+[[out]]
+id = "front-line-defenders"
+url = "https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders"
+checked = "2026-12-18"
+
+[[out]]
+id = "cpj-help"
+url = "https://cpj.org/emergency-response/how-to-get-help/"
+checked = "2026-12-18"
+
+[[out]]
+id = "access-now-helpline"
+url = "https://www.accessnow.org/help/"
+checked = "2026-12-18"
+
+[[out]]
+id = "emergency-112"
+url = "https://digital-strategy.ec.europa.eu/en/policies/112"
+checked = "2026-12-18"
+
+[[out]]
+id = "czech-mountain-rescue"
+url = "https://www.horskasluzba.cz/"
+checked = "2026-12-18"
+
+[[out]]
+id = "zachranka-app"
+url = "https://www.zachrankaapp.cz/"
+checked = "2026-12-18"
+
+[[out]]
+id = "drozd"
+url = "https://drozd.mzv.gov.cz/"
+checked = "2026-12-18"
+
+[[out]]
+id = "icrc-families"
+url = "https://www.icrc.org/en/what-we-do/reconnecting-families"
+checked = "2026-12-18"
+
+[[out]]
+id = "gisf"
+url = "https://gisf.ngo/"
+checked = "2026-12-18"
+
+[[out]]
+id = "zivot90"
+url = "https://www.zivot90.cz/"
+checked = "2026-12-18"
+
+[[out]]
+id = "white-circle-of-safety"
+url = "https://www.bkb.cz/pomoc-obetem/"
+checked = "2026-12-18"

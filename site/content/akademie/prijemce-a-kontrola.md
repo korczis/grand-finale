@@ -320,6 +320,10 @@ path = "simulace/predani-duverneho-balicku/?step=16#s16"
 timeline = "gen/timeline-cancel-during-hold.svg"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"

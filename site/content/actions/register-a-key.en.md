@@ -105,6 +105,10 @@ id = "stand-down"
 path = "en/actions/stand-down/"
 title = "Stand down: your signature stops the cycle until the hold ends"
 
+[[extra.read_in]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

@@ -444,6 +444,10 @@ state = "paused"
 state_label = "Paused"
 title = "Forged and replayed replies"
 
+[[extra.read_in]]
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
 id = "activity-is-not-confirmation"

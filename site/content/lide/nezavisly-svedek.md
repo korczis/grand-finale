@@ -292,6 +292,14 @@ image = "gen/person-recipient.svg"
 path = "lide/prijemce/"
 title = "Příjemce: ten, komu je účinek určený"
 
+[[extra.read_in]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.read_in]]
+path = "pro-koho/spravci-a-zakladatele/"
+title = "Projekt, který nezůstane bez správce"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

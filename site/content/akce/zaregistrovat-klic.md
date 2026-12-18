@@ -105,6 +105,10 @@ id = "stand-down"
 path = "akce/odvolat/"
 title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
 
+[[extra.read_in]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

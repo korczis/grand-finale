@@ -228,6 +228,14 @@ path = "simulace/predani-digitalniho-archivu/?step=16#s16"
 timeline = "gen/timeline-family-archive-handover.svg"
 title = "Předání digitálního archivu určenému příjemci"
 
+[[extra.read_in]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.read_in]]
+path = "pro-koho/"
+title = "Pro koho"
+
 [[extra.rules]]
 description = "Každá cesta k akci projde ověřeným mlčením a shodou přátel a nikdy neznámým stavem. Validátor to ověří staticky, runtime znovu na skutečné cestě."
 id = "safe-path-to-action"

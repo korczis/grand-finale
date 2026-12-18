@@ -110,6 +110,10 @@ id = "cycle-closed"
 path = "en/feedback/cycle-closed/"
 title = "Cycle closed: how it ended and what comes next"
 
+[[extra.read_in]]
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

@@ -9,6 +9,7 @@ weight = 9
 alt = "pro-koho/ziju-sam/"
 alt_lang = "cs"
 at_risk = true
+connector_groups = ["channels", "people", "messages"]
 decision = "What decides is whether Karel answers on purpose within 7 days. A single signature or code is enough, whichever way it comes."
 helps = "One deliberate answer per cycle is enough, and nothing more happens. The plan does not track you. It asks your friends only once the window ends with no answer and the ways to you verifiably worked."
 id = "living-alone"
@@ -32,6 +33,154 @@ id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[extra.article]
+characters = 9197
+checklist = ["Pick a way you already use. If that is text messages, do not take up anything new for the sake of the plan.", "Tie the answer to something you like doing, such as watering the plants or making your morning tea.", "Find three people the plan may ask, at least one of them near enough to ring your doorbell.", "Give one of them a key to your home, or tell them who has it.", "Agree with the family that nobody answers for you, not even out of kindness.", "Decide what you will use after a fall or if you feel ill. The plan is not it.", "Play an ordinary cycle in the simulation and show it to your children before you explain anything."]
+minutes = 9
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.zivot90.cz/"]
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/simulate/regular-check-in/"
+title = "Simulation: A regular check-in: you answer and nothing happens"
+
+[[extra.article.links]]
+path = "en/feedback/cycle-closed/"
+title = "Cycle closed: how it ended and what comes next"
+
+[[extra.article.links]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
+[[extra.article.links]]
+path = "en/features/trusted-contacts/"
+title = "Trusted contacts"
+
+[[extra.article.links]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.article.links]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.article.links]]
+path = "en/connectors/detection/emergency-contact/"
+title = "An emergency contact in your family reports what they know"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.questions]]
+a = "No. As long as you answer, they learn nothing, not even that the plan asked. It turns to them only when the window ends without an answer and the ways to you worked. Anyone who wants to know more can ring you."
+q = "Will my children see when I answered?"
+
+[[extra.article.questions]]
+a = "The plan cannot tell where you are. Once the window ends, it asks the people you chose. It is enough if one of them visits you and signs that they reached you, and the cycle closes. That is why it helps to have a [family emergency contact](/grand-finale/en/connectors/detection/emergency-contact/) among them, someone the hospital would ring."
+q = "What if I am in hospital without my phone?"
+
+[[extra.article.questions]]
+a = "Answer all the same. A [valid late answer](/grand-finale/en/rules/hold-and-stand-down/) stops the plan as long as the [hold](/grand-finale/en/glossary/#hold) has not ended. Most likely all that happens in the meantime is a call from someone you chose yourself. Thank them for it, they took their promise seriously."
+q = "What if I remember too late?"
+
+[[extra.article.questions]]
+a = "Not for the answer itself, copying a code from a text message is enough. For the setup, get help from someone patient and have them show you everything twice. But answering, and deciding who is in the plan, is always up to you."
+q = "Do I have to be good with computers?"
+
+[[extra.article.sections]]
+body = """
+Karel's children mean well. They would like to ring every morning and hear that Dad is up. But Karel can guess how that would go. Soon he would pick up only so that nobody at the other end took fright. "How are you" would shrink to "are you there?", and a chat about his plants would turn into a roll call.
+
+He does not want to shut his children out either. Someone who lives alone can slip out of sight without anyone noticing at once. Not because nobody cares. The son thinks the daughter has spoken to him, the daughter counts on the woman next door, and she knows that the children ring. Each holds a piece of the truth and nobody has the whole.
+
+So Karel looked for an arrangement that costs him nothing while all is well. Now and then he shows that he is there, and that is that. But he has to do it himself and on purpose, says the rule of [deliberate confirmation](/grand-finale/en/rules/deliberate-confirmation/). A lit [window](/grand-finale/en/glossary/#window), a card payment at the shop or an opened e-mail is no answer. The [plan](/grand-finale/en/glossary/#plan) does not go looking for them. And that is the dignified part: nobody watches when Karel gets up, where he goes or whether he has talked to anyone today. It asks him, and waits for what he says."""
+id = "article-why"
+title = "Between being watched and being forgotten"
+
+[[extra.article.sections]]
+body = """
+Karel has 7 days to answer, and the next [regular check-in](/grand-finale/en/features/regular-check-ins/) comes round after 14 days. A window that long is not slackness. It lets you visit your sister, sit out a cold or leave your mobile in the hall for a day without alarming anyone. The trouble is more often memory. It helps to tie the answer to something you do anyway. Karel could keep his next to the watering can.
+
+Choose the way by habit, not by what is newer. An old phone with buttons can manage to [answer with the code from a text message](/grand-finale/en/connectors/detection/sms-check-in/). [Confirming by e-mail](/grand-finale/en/connectors/detection/email-check-in/) suits someone who reads their post over breakfast. Karel has a third way too, a signed reply in a Git repository. That is a store on the computer, which his granddaughter set up for him. Any one of them is enough each time.
+
+Now for something that is easy to miss. Whoever helps you set it up should not keep the key. If his granddaughter could sign for Karel, his answer would no longer say anything about him. The same goes for a daughter who kindly types in the code from his mobile on a Sunday visit. She means well, and yet she has just switched off the one thing the plan is for. Help with the device, yes. The answer itself, no."""
+id = "article-setup"
+title = "How to set it up so that it stays out of your way"
+
+[[extra.article.sections]]
+body = """
+Most stories on this site have a plot. Karel's does not, and that is why it is worth reading. The check-in goes out by three ways and Karel lets it be. He is busy repotting his plants. After 2 days he sits down at the computer and answers with a signature. The plan checks that the signature is his and belongs to this very check-in, and [closes the cycle](/grand-finale/en/glossary/#complete).
+
+The second time is shorter still. The next check-in goes out 14 days after the first. Within 1 day Karel copies the code from the text message and goes back to his tea. The code fits only this one. Next time it would not count, so he need not write it down or remember it.
+
+Now think what his children get out of this. Nothing. No notice, no chart, no green dot. [Walk through both cycles in the simulation](/grand-finale/en/simulate/regular-check-in/) and look above all for what is missing: no question to [friends](/grand-finale/en/glossary/#friend), no decision by the servers, no message to anyone. All that stays is a short note in the plan of [how the cycle ended](/grand-finale/en/feedback/cycle-closed/) and when the next begins. Nearly the whole life of such a plan should look like this. If it bores you a little, it is set up well.
+
+For comparison, look at a time when no answer comes. In Jana's story the plan asked her friends, one of them simply rang her, and [a single signature ended it all](/grand-finale/en/use-cases/friend-confirmation/)."""
+id = "article-course"
+title = "Two cycles in which nothing happens"
+
+[[extra.article.sections]]
+body = """
+The most important thing first: it is slow. Say Karel answers in the morning and by the afternoon he cannot get to the phone. The next check-in goes out only on its own date, once every 14 days. Then there are 7 days to answer. Only after that does the plan ask the friends, and they have another 3 days. For a fall in the bathroom that is no use at all. A shorter gap would not mend it: it would still be too slow for quick help, and the peace would turn into a roll call again.
+
+Nor can the plan see into your home. Only you know that your mobile is switched off in a coat pocket. The text went out, the mail was running, and so the silence counts. The friends are asked, someone rings the bell and finds Karel out on the balcony. It need not be awkward if you all agree beforehand that it will happen one day. A fault along the way is a different matter. Unless at least two of the three ways verifiably worked for the whole window, [unknown is not silence](/grand-finale/en/rules/unknown-is-not-silence/). The plan stops, does not ask the friends and waits for a person.
+
+And then there are fraudsters. Anyone can send a message that looks like a check-in. A real one wants a single thing: the code written in that same message, copied back. Never send anyone a code from your bank or another service, whoever asks for it. Nor does a check-in want your password, your card number or money. If it does, delete it and ring someone in the family. A short [lesson on answering on purpose](/grand-finale/en/academy/deliberate-check-ins/) shows what counts as an answer and what does not."""
+id = "article-trouble"
+title = "What the plan cannot tell, and when it worries people for nothing"
+
+[[extra.article.sections]]
+body = """
+"Don't ring me every morning" sounds like a door slammed shut. Try turning it round: "Ring when you feel like a chat. You need not check on me, we have an arrangement for that." You are not taking away your children's place in your life, only one duty. And Karel gains phone calls that are about something other than whether he got up on time.
+
+Then talk over whom the plan may ask. Children are the first idea, but a daughter at the other end of the country cannot ring the doorbell. A good three might be a daughter, a neighbour and a friend from the card table. Each of these [trusted contacts](/grand-finale/en/features/trusted-contacts/) has their own key, and one signature saying "I reached him" closes the cycle. Nothing more is asked of them. They are not to report what your place looks like, whether you eat or whether you have tidied up. Whoever takes on the part should read [what their signature means](/grand-finale/en/for/family-and-friends/), and above all should know that they may say no.
+
+Say one thing plainly. When the plan is quiet, that is not news that Dad is fine. It only means it has no reason to ask. Anyone who confuses the two will stop ringing at all, and that would be a poor exchange. And the granddaughter who set it all up? Let her show someone else as well. When Karel gets a new number he will have to [change the plan and sign it again](/grand-finale/en/actions/revise-a-plan/), and she may be away on holiday just then."""
+id = "article-people"
+title = "How to tell your children without hurting them"
+
+[[extra.article.sections]]
+body = """
+Today's version is only a simulation. It sends no text and asks nobody, so do not give up anything that works for you now. Even a finished plan would not watch over your health. In an emergency you ring [112, the European emergency number](https://digital-strategy.ec.europa.eu/en/policies/112). If falling worries you, look for an alarm service, meaning a button you keep on you. In Czechia one is offered by [the organisation Život 90](https://www.zivot90.cz/), which also runs a free helpline for older people, for when you simply want to talk.
+
+Ordinary things will do most of the work anyway. A spare key with someone who could find it in the dark. A sheet on the fridge with your medicines and phone numbers, because a neighbour cannot get into a locked mobile. A few words with the woman at the post office. The plan does not replace any of this, it only minds a gap that nobody else sees.
+
+One more honest note. Karel's run uses the general sample plan, and at its very end that one also hands over a made-up document. If you have nothing to hand over, a plan after which [someone you trust simply gets in touch](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/) will suit you better. And if you are wondering who should have your photographs and letters one day, read how [Jana deals with the family archive](/grand-finale/en/for/digital-legacy/). Both in one plan would more likely muddle you and your children alike."""
+id = "article-elsewhere"
+title = "What the phone, the neighbour and the button are for"
 
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
@@ -178,6 +327,10 @@ title = "Regular check-ins"
 path = "en/features/trusted-contacts/"
 text = "Rotating friends' keys mid-cycle is a design."
 title = "Trusted contacts"
+
+[[extra.read_in]]
+path = "en/for/"
+title = "Who it is for"
 
 [[extra.related_audiences]]
 description = "Shares: Unknown is not silence · Regular check-ins · Trusted contacts"

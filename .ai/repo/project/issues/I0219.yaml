@@ -1,0 +1,32 @@
+id: I0219
+milestone: M008
+title: "Every \"who it is for\" page has two to three A4 pages of its own text, with a schema and generated tests"
+slug: audience-articles
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Each of the audience pages and their hub carries a long text written for that reader, in Czech and English, linked by entity id, held to a schema the generator enforces, and tested in a browser from a contract generated out of the registry."
+why: "The owner, 2026-12-18: 'kazda stranka si zaslouzi nejmin 2-3 A4 Textu + kvalitni prolinkovani, vsechny stranky v /pro-koho/** by meli mit enforced schema, enforcuji kvalitu + generovane testy, + be part of .ai'. Measured the same day: a page had 1125 to 2491 words counting controls and cards, and its template had no place for a long text."
+scope:
+  - "registry/articles/"
+  - "registry/site.toml"
+  - "xtask/"
+  - "site/"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/"
+depends_on: [I0194]
+acceptance_criteria:
+  - "Page families are declared in registry/articles/skeletons.toml, and no family is named in xtask/src/articles.rs"
+  - "Every audience and the hub have an article in both languages that cargo xtask gen accepts, and an audience without one stops the build"
+  - "Pages with an article share one layout, site/templates/gf/skeleton.html, and a template that does not extend it is refused"
+  - "Every link of an article names an entity of the registry, and the cited page links back"
+  - "tests/e2e/articles.contract.json is generated, and the browser suite makes one test of each page in it"
+  - "site/front-matter.schema.json requires the article on every audience page"
+validation:
+  - "cargo test -p xtask"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and the browser suite on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
