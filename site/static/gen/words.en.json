@@ -36,7 +36,7 @@
   "issue_bad_label": "The name is missing or too long.",
   "issue_bad_language": "A policy must be written in Rhai.",
   "issue_bad_message": "The message is missing or too long.",
-  "issue_bad_outcome": "A connection starts here from the outcome “{value}”, which this step does not have. In a rule that decides, put it back among the routes.",
+  "issue_bad_outcome": "A connection starts here from the outcome “{value}”, which this step does not have. Remove it, or put the outcome back among the routes of the rule that decides.",
   "issue_bad_principal": "The plan must name the key of the person it belongs to.",
   "issue_bad_public_key": "The public key is not in the right form.",
   "issue_bad_purpose": "The purpose of the challenge is not in the right form.",
@@ -75,7 +75,7 @@
   "issue_too_many_nodes": "The plan has too many steps.",
   "issue_too_many_verifiers": "The plan has too many keys.",
   "issue_unauthorized": "This revision of the plan is not validly signed. Without a signature it only pauses.",
-  "issue_unhandled_outcome": "Nothing follows the outcome “{value}”. The plan cannot run until something does.",
+  "issue_unhandled_outcome": "Nothing follows the outcome “{value}”. Choose where the plan continues; until then it cannot run.",
   "issue_unknown_channel": "The plan has no channel “{value}”.",
   "issue_unknown_document": "The plan has no such document.",
   "issue_unknown_policy": "The step refers to a policy the plan does not have.",
@@ -148,5 +148,14 @@
   "unit_friend": "friend|friends|friends",
   "unit_hour": "hour|hours|hours",
   "unit_minute": "minute|minutes|minutes",
-  "unit_recipient": "recipient|recipients|recipients"
+  "unit_recipient": "recipient|recipients|recipients",
+  "wire_collected": "The friends’ answers are collected",
+  "wire_confirmed": "A valid confirmation arrived",
+  "wire_contact": "Friends confirmed contact",
+  "wire_due": "The cycle is due",
+  "wire_elapsed": "Time ran out with no confirmation on verified channels",
+  "wire_issued": "The challenge was issued",
+  "wire_met": "Enough friends confirmed they could not reach the person",
+  "wire_unknown": "The state cannot be determined",
+  "wire_unmet": "There are too few confirmations"
 }

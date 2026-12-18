@@ -36,7 +36,7 @@
   "issue_bad_label": "Název chybí nebo je příliš dlouhý.",
   "issue_bad_language": "Politika musí být napsaná v jazyce Rhai.",
   "issue_bad_message": "Zpráva chybí nebo je příliš dlouhá.",
-  "issue_bad_outcome": "Vede odsud spojení z výsledku „{value}“, který tento krok nemá. U rozhodovacího pravidla ho vrať mezi cesty.",
+  "issue_bad_outcome": "Vede odsud spojení z výsledku „{value}“, který tento krok nemá. Zruš ho, nebo výsledek vrať mezi cesty rozhodovacího pravidla.",
   "issue_bad_principal": "Plán musí uvést klíč člověka, kterému patří.",
   "issue_bad_public_key": "Veřejný klíč nemá správný tvar.",
   "issue_bad_purpose": "Účel výzvy nemá správný tvar.",
@@ -75,7 +75,7 @@
   "issue_too_many_nodes": "Plán má příliš mnoho kroků.",
   "issue_too_many_verifiers": "Plán má příliš mnoho klíčů.",
   "issue_unauthorized": "Tato verze plánu není platně podepsaná. Bez podpisu se jen pozastaví.",
-  "issue_unhandled_outcome": "Na výsledek „{value}“ nic nenavazuje. Dokud to tak je, plán nejde spustit.",
+  "issue_unhandled_outcome": "Na výsledek „{value}“ nic nenavazuje. Vyber, kam má plán pokračovat; do té doby nejde spustit.",
   "issue_unknown_channel": "Kanál „{value}“ v plánu není.",
   "issue_unknown_document": "Takový dokument v plánu není.",
   "issue_unknown_policy": "Krok odkazuje na politiku, která v plánu není.",
@@ -148,5 +148,14 @@
   "unit_friend": "přítel|přátelé|přátel",
   "unit_hour": "hodina|hodiny|hodin",
   "unit_minute": "minuta|minuty|minut",
-  "unit_recipient": "příjemce|příjemci|příjemců"
+  "unit_recipient": "příjemce|příjemci|příjemců",
+  "wire_collected": "Odpovědi přátel jsou sebrané",
+  "wire_confirmed": "Přišlo platné potvrzení",
+  "wire_contact": "Přátelé potvrdili kontakt",
+  "wire_due": "Nastal čas cyklu",
+  "wire_elapsed": "Čas uplynul bez potvrzení na ověřených kanálech",
+  "wire_issued": "Výzva odešla",
+  "wire_met": "Dost přátel potvrdilo, že se nespojili",
+  "wire_unknown": "Stav nejde určit",
+  "wire_unmet": "Potvrzení je málo"
 }

@@ -286,10 +286,10 @@ test('a route taken away or added is drawn and explained', async ({ page }) => {
 
   await put(page, 'policy.routes', 'escalate, recheck, review, extra');
   const open = page.locator('[data-issue=unhandled_outcome]');
-  await expect(open).toContainText('Nothing follows the outcome “extra”. The plan cannot run until something does.');
-  await expect(open.locator('[data-issue-go]')).toContainText('Go to the step');
+  await expect(open).toContainText('Nothing follows the outcome “extra”.');
   await open.locator('[data-issue-go]').click();
-  await expect(page.locator('[data-field="policy.routes"]')).toBeFocused();
+  await expect(page.locator('[data-field="policy.on:extra"]'), 'the closed section opens').toBeFocused();
+  await expect(page.locator('[data-field="policy.on:extra"]')).toHaveAttribute('aria-invalid', 'true');
   await expect.poll(() => canvas(page, "cy.$id('port:policy>extra').hasClass('open')")).toBe(true);
 
   await put(page, 'policy.routes', 'escalate, recheck, review');
@@ -395,4 +395,75 @@ test('without its words the editor still checks the plan', async ({ page }) => {
   await expect(page.locator('[data-editor=stale]')).toContainText('did not load');
   await put(page, 'window.duration', 'P8D');
   await expect(page.locator('[data-issue=bad_span]')).toContainText("'P8D' is not a span");
+});
+
+// The plan's own wiring: the reader leads an outcome elsewhere, the validator judges the result
+// where it goes wrong, and undoing returns the very revision that was changed.
+test('connections change, a bypassed safeguard is refused, and undo brings the signed plan back', async ({ page }) => {
+  await openGraph(page);
+  const digest = () => page.evaluate(() => window.Alpine.$data(document.getElementById('editor')).report.digest);
+  const signed = await digest();
+  const undo = page.locator('[data-editor=undo]');
+  const redo = page.locator('[data-editor=redo]');
+  await expect(undo).toBeDisabled();
+  await expect(redo).toBeDisabled();
+
+  // Silence straight to the effect: refused at the effect, and nothing can be run.
+  await page.locator('[data-wires=window] summary').click();
+  const elapsed = page.locator('[data-field="window.on:elapsed"]');
+  const before = await elapsed.inputValue();
+  await elapsed.selectOption('release');
+  const unsafe = page.locator('[data-issue=unsafe_path]');
+  await expect(unsafe).toContainText('A pre-approved effect (release)');
+  await expect(unsafe.locator('[data-issue-go]')).toContainText('Go to the step');
+  await unsafe.locator('[data-issue-go]').click();
+  await expect(page.locator('[data-field="release.hold"]')).toBeFocused();
+  await expect(page.locator('[data-editor=simulate]')).toBeDisabled();
+  await expect.poll(() => canvas(page, "cy.$id('window:elapsed').data('target')")).toBe('release');
+
+  await undo.click();
+  await expect(page.locator('[data-editor=issues]')).toBeHidden();
+  await expect(elapsed).toHaveValue(before);
+  await expect(page.locator('[data-editor=auth]'), 'the same revision, still signed').toHaveText('valid');
+  expect(await digest()).toBe(signed);
+  await redo.click();
+  await expect(elapsed).toHaveValue('release');
+  await undo.click();
+  await expect(redo).toBeEnabled();
+
+  // An outcome that leads nowhere stops the plan; `unknown` alone falls back to a safe pause.
+  await elapsed.selectOption('');
+  await expect(page.locator('[data-issue=unhandled_outcome]')).toContainText('Time ran out with no confirmation on verified channels');
+  await expect(redo, 'a new change ends the old future').toBeDisabled();
+  await elapsed.selectOption(before);
+  const unknown = page.locator('[data-field="window.on:unknown"]');
+  await unknown.selectOption('');
+  await expect(unknown.locator('option').first()).toHaveText('nowhere, the plan pauses safely');
+  await expect(page.locator('[data-editor=status]')).toContainText('The plan is valid');
+
+  // A route taken away leaves its connection, which can now be removed.
+  await page.locator('[data-editor=reset]').click();
+  await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+  await put(page, 'policy.routes', 'escalate, recheck');
+  await page.locator('[data-issue=bad_outcome] [data-issue-go]').click();
+  const gone = page.locator('[data-field="policy.on:review"]');
+  await expect(gone).toBeFocused();
+  await expect(gone.locator('option').first()).toHaveText('remove the connection');
+  await gone.selectOption('');
+  await expect(page.locator('[data-editor=issues]')).toBeHidden();
+  await expect(gone).toHaveCount(0);
+
+  // The edited wiring survives signing, a save and a reload, and runs.
+  await page.locator('[data-editor=sign]').click();
+  await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+  const rewired = await digest();
+  expect(rewired).not.toBe(signed);
+  await page.locator('[data-editor=save]').click();
+  await page.reload();
+  await page.locator('#editor').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-editor=auth]')).toHaveText('valid');
+  expect(await digest()).toBe(rewired);
+  await page.locator('[data-editor=simulate]').click();
+  await expect(page.locator('[data-editor=verdict]')).not.toBeEmpty();
+  expect(page.consoleErrors).toEqual([]);
 });

@@ -963,7 +963,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
 }
 
 /// The prefixes of the strings `gen/words.<lang>.json` carries to the plan editor.
-const EDITOR_WORDS: [&str; 8] = [
+const EDITOR_WORDS: [&str; 9] = [
     "nodename_",
     "node_",
     "graph_sub_",
@@ -972,6 +972,7 @@ const EDITOR_WORDS: [&str; 8] = [
     "issue_",
     "story_",
     "result_",
+    "wire_",
 ];
 
 /// An audience's portrait: its editorial photograph when one exists, else the invented person of
@@ -2797,6 +2798,13 @@ mod tests {
             .map(|code| format!("issue_{code}"))
             .collect();
         assert!(keys.len() > 40, "the codes are read from the validator");
+        // Every outcome a kind of step declares; a policy's own routes keep the names they have.
+        keys.extend(
+            gf_model::NODE_KINDS
+                .iter()
+                .flat_map(|k| k.outcomes)
+                .map(|o| format!("wire_{o}")),
+        );
         // The fields the editor leaves out, read from the editor itself.
         let script = read("site/static/js/gf-sim.js");
         let skip = script

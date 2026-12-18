@@ -182,6 +182,12 @@
       warnings: [],
       words: {},
       trouble: '',
+      // The plans before and after the one shown, as text: undoing a change brings back the very
+      // revision it changed, with its digest and its signature.
+      past: [],
+      future: [],
+      // The engine's last projection: it knows which outcomes each step has.
+      drawing: null,
       // The edit after which the engine could no longer read the plan: its report names no field.
       cause: null,
       all: branches,
@@ -238,6 +244,7 @@
       },
       /** A field's label: its meaning may depend on the kind of step it belongs to. */
       label(n, f) {
+        if (f.startsWith('on:')) return this.word(`wire_${f.slice(3)}`, f.slice(3));
         return this.word(`field_${n.spec.type}_${f}`, this.word(`field_${f}`, f));
       },
       /** A validator finding in the reader's words, with the value and the range it names, and the
@@ -248,9 +255,10 @@
         const cause = (e.code === 'schema' && this.cause) || {};
         const id = cause.node || (at ? item.from || item.id : e.path.replace(/^nodes\./, ''));
         const n = this.plan.nodes.find((x) => x.id === id);
-        const key = cause.field || (at && at[3]);
-        const field = n && this.fields(n).includes(key) ? key : '';
         const [, value = ''] = /'([^']*)'/.exec(e.message) || [];
+        const on = item.on || (e.code === 'unhandled_outcome' && value);
+        const key = cause.field || (on ? `on:${on}` : at && at[3]);
+        const field = n && (on || this.fields(n).includes(key)) ? key : '';
         const range = (/(\w+)\.\.=(\w+)/.exec(e.message) || []).slice(1).join('–');
         const text = this.word(`issue_${e.code}`, e.message).replace('{value}', () => value).replace('{range}', range);
         const where = n ? `${this.word(`nodename_${n.spec.type}`, n.spec.type)} (${n.id})${field ? `, ${this.label(n, field)}` : ''}` : '';
@@ -264,8 +272,11 @@
       /** Move to a node's field: the named one, else its first. */
       goTo(node, field = '') {
         const box = this.$root.querySelector(`[data-node-fields="${CSS.escape(node)}"]`);
-        const input = box && (box.querySelector(`[data-field$=".${field}"]`) || box.querySelector('input, select'));
-        if (input) input.focus();
+        const input = box && (box.querySelector(`[data-field="${CSS.escape(`${node}.${field}`)}"]`) || box.querySelector('input, select'));
+        if (!input) return;
+        // A connection's choice sits in a closed section.
+        for (const d of box.querySelectorAll('details')) d.open = d.open || d.contains(input);
+        input.focus();
       },
       /** The graph marks the node whose field the reader is in. */
       here(node) {
@@ -300,12 +311,47 @@
         this.trouble = this.report.digest ? '' : 'plan';
         if (this.trouble) return;
         try {
-          window.dispatchEvent(new CustomEvent('gf:graph', { detail: call({ op: 'project', plan: this.plan, words: this.words }) }));
+          this.drawing = call({ op: 'project', plan: this.plan, words: this.words });
+          window.dispatchEvent(new CustomEvent('gf:graph', { detail: this.drawing }));
         } catch (e) {
           this.trouble = 'load';
         }
       },
+      /** Keep the plan as it is, before a change to it. */
+      remember() {
+        this.past.push(JSON.stringify(this.plan));
+        this.future = [];
+      },
+      /** One change back or forward: `from` gives the plan, `to` takes the one shown. */
+      async travel(from, to) {
+        to.push(JSON.stringify(this.plan));
+        this.plan = JSON.parse(from.pop());
+        await this.check();
+      },
+      /** The outcomes of a step, each with the step that follows: those its kind has, then those
+       * only a leftover connection names. */
+      wires(n) {
+        const drawn = this.drawing && this.drawing.nodes.find((x) => x.id === n.id);
+        const has = drawn ? drawn.outcomes : [];
+        const own = (this.plan.edges || []).filter((e) => e.from === n.id);
+        return [...new Set([...has, ...own.map((e) => e.on)])].map((on) => ({
+          on, known: has.includes(on), to: (own.find((e) => e.on === on) || { to: '' }).to,
+        }));
+      },
+      /** The steps a connection may lead to: any other one, except the schedule that opens a cycle. */
+      followers(n) {
+        return this.plan.nodes.filter((x) => x.id !== n.id && x.spec.type !== 'schedule');
+      },
+      /** Lead an outcome to another step, or nowhere; the validator judges the plan that results. */
+      async connect(from, on, to) {
+        this.remember();
+        const at = this.plan.edges.findIndex((e) => e.from === from && e.on === on);
+        if (at >= 0) this.plan.edges.splice(at, 1);
+        if (to) this.plan.edges.splice(at >= 0 ? at : this.plan.edges.length, 0, { from, to, on });
+        await this.check();
+      },
       async edit(i, f, value) {
+        this.remember();
         const n = this.plan.nodes[i];
         if (Array.isArray(n.spec[f])) n.spec[f] = value.split(',').map((x) => x.trim()).filter(Boolean);
         else n.spec[f] = typeof n.spec[f] === 'number' ? Number(value) : value;
@@ -318,12 +364,14 @@
       async loadSaved() {
         const saved = this.read();
         if (saved) {
+          this.remember();
           this.plan = saved;
           await this.check();
         }
       },
       /** Back to the template the page was opened with, or to the reference plan. */
       async reset() {
+        if (this.plan) this.remember();
         if (this.template) {
           this.plan = (await fetchJson(`${siteBase}sim/${this.template.scenario}.json`)).plan;
           this.scenario = this.template.scenario;
@@ -334,6 +382,7 @@
       },
       async sign() {
         const call = await load();
+        this.remember();
         this.plan = call({ op: 'sign_test', plan: this.plan });
         await this.check();
       },
@@ -354,6 +403,7 @@
           const text = await file.text();
           const { digest, errors: [e] } = call({ op: 'validate', plan: text });
           if (!digest) throw new Error(`${this.word(`issue_${e.code}`, '')} (${e.code}: ${e.message})`);
+          this.remember();
           this.plan = JSON.parse(text);
         } catch (e) {
           this.errors = String(e.message || e);

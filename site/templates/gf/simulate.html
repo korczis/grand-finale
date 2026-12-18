@@ -23,6 +23,8 @@
     <div class="flex flex-wrap gap-2" role="group" aria-label="{{ trans(key='editor', lang=lang) }}">
       <button type="button" @click="save()" data-editor="save" class="inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base sm:text-sm font-medium text-white hover:bg-brand-strong">{{ trans(key="editor_save", lang=lang) }}</button>
       <button type="button" @click="loadSaved()" data-editor="load" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base sm:text-sm text-heading hover:bg-neutral-secondary-soft">{{ trans(key="editor_load", lang=lang) }}</button>
+      <button type="button" @click="travel(past, future)" :disabled="!past.length" data-editor="undo" class="disabled:opacity-50 inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base sm:text-sm text-heading hover:bg-neutral-secondary-soft">{{ trans(key="editor_undo", lang=lang) }}</button>
+      <button type="button" @click="travel(future, past)" :disabled="!future.length" data-editor="redo" class="disabled:opacity-50 inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base sm:text-sm text-heading hover:bg-neutral-secondary-soft">{{ trans(key="editor_redo", lang=lang) }}</button>
       <button type="button" @click="reset()" data-editor="reset" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base sm:text-sm text-heading hover:bg-neutral-secondary-soft">{{ trans(key="editor_reset", lang=lang) }}</button>
       <button type="button" @click="sign()" :disabled="!report || !report.digest" data-editor="sign" class="disabled:opacity-50 inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base sm:text-sm text-heading hover:bg-neutral-secondary-soft">{{ trans(key="editor_resign", lang=lang) }}</button>
       <button type="button" @click="exportJson()" data-editor="export" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 text-base sm:text-sm text-heading hover:bg-neutral-secondary-soft">{{ trans(key="editor_export", lang=lang) }}</button>
@@ -66,6 +68,17 @@
                 @change="edit(i, f, $event.target.value)"></template>
             </label>
           </template>
+          <template x-if="wires(n).length"><details class="mt-3" :data-wires="n.id">
+            <summary class="inline-flex min-h-11 cursor-pointer items-center text-base font-medium text-heading sm:text-sm">{{ trans(key="editor_wires", lang=lang) }}&nbsp;(<span x-text="wires(n).length"></span>)</summary>
+            <template x-for="w in wires(n)" :key="w.on">
+              <label class="mt-2 block text-base text-body sm:text-sm"><span x-text="label(n, `on:${w.on}`)"></span> <code class="text-xs text-body-subtle" x-text="w.on"></code>
+                <select class="mt-1 block w-full rounded-base border border-default-medium bg-neutral-secondary-medium py-2.5 pe-10 ps-2.5 text-base text-heading focus:border-brand focus:ring-brand" :data-field="`${n.id}.on:${w.on}`" :aria-invalid="!!wrong(n.id, `on:${w.on}`)" :aria-describedby="wrong(n.id, `on:${w.on}`)" @change="connect(n.id, w.on, $event.target.value)">
+                  <option value="" :selected="!w.to" x-text="!w.known ? '{{ trans(key='editor_wire_gone', lang=lang) }}' : w.on === 'unknown' ? '{{ trans(key='editor_wire_pause', lang=lang) }}' : '{{ trans(key='editor_wire_none', lang=lang) }}'"></option>
+                  <template x-for="t in followers(n)" :key="t.id"><option :value="t.id" :selected="w.to === t.id" x-text="`${word(`nodename_${t.spec.type}`, t.spec.type)} (${t.id})`"></option></template>
+                </select>
+              </label>
+            </template>
+          </details></template>
         </fieldset>
       </template>
     </div>
