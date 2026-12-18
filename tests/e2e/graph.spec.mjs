@@ -88,10 +88,10 @@ test('an outcome gets the room its words take in a wide font', async ({ page }) 
   }
 });
 
-test('left to right, no outcome\'s words run under a node: every feature and rule diagram', async ({ page }) => {
-  test.setTimeout(120000);
-  await page.setViewportSize({ width: 1440, height: 900 });
-  for (const list of ['funkce/', 'pravidla/', 'en/features/', 'en/rules/']) {
+for (const list of ['funkce/', 'pravidla/', 'en/features/', 'en/rules/']) {
+  test(`left to right, no outcome's words run under a node: every diagram under ${list}`, async ({ page }) => {
+    test.setTimeout(120000);
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(BASE + list);
     const urls = new Set(await page.locator(`main a[href^="${BASE + list}"]`).evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
     urls.delete(BASE + list);
@@ -111,8 +111,8 @@ test('left to right, no outcome\'s words run under a node: every feature and rul
       });
       expect(hidden, url).toEqual([]);
     }
-  }
-});
+  });
+}
 
 test('a part of a kind the component has no colour for is drawn like the others', async ({ page, context }) => {
   await context.route('**/gen/graph/feature-regular-challenges.en.json', async (r) => {
