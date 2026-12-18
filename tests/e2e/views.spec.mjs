@@ -107,6 +107,7 @@ test('back and forward walk the views, and an address opens its view, step or re
   expect(await page.evaluate(() => history.length)).toBe(entries);
   await open(page, `${ARCHIVE.en}?view=no-such-view`);
   expect(await shown(page)).toEqual(['story']);
+  expect(query(page, 'view'), 'a view nobody knows leaves the address').toBeNull();
   await page.goto('about:blank');
   await open(page, `${ARCHIVE.en}#s3`);
   expect(await shown(page), 'a link to a step of the record opens the record').toEqual(['audit']);
@@ -115,6 +116,72 @@ test('back and forward walk the views, and an address opens its view, step or re
   await open(page, `${ARCHIVE.en}?view=flow&step=99`);
   await expect(page.locator('[data-adjusted]')).toBeVisible();
   expect(await step(page)).toBe(await page.locator('[data-timeline] a').count());
+});
+
+test('a step without a view opens where steps are played, also when the run has no such step', async ({ page }) => {
+  await open(page, `${ARCHIVE.en}?step=5`);
+  expect(await shown(page)).toEqual(['flow']);
+  await expect(page.locator('[data-narrate="5"]')).toBeVisible();
+  await page.goto('about:blank');
+  await open(page, `${ARCHIVE.en}?step=99`);
+  expect(await shown(page)).toEqual(['flow']);
+  await expect(page.locator('[data-adjusted]')).toBeVisible();
+});
+
+test('the arrow keys and the space bar drive the flow', async ({ page }) => {
+  await open(page, `${ARCHIVE.en}?view=flow&step=3`);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('[data-narrate="4"]')).toBeVisible();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('[data-narrate="3"]')).toBeVisible();
+  await page.keyboard.press(' ');
+  await expect(page.locator('[data-play-small]')).toHaveAttribute('aria-label', 'Pause');
+});
+
+test('back brings the step of that address, not only its view', async ({ page }) => {
+  await open(page, `${ARCHIVE.en}?view=flow&step=5`);
+  await page.locator('[data-tab="timeline"]').click();
+  // The tabs own the arrows while one has focus, and the keys work where the step is in sight.
+  await page.evaluate(() => document.activeElement.blur());
+  await page.locator('[data-timeline] [aria-current=step]').scrollIntoViewIfNeeded();
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('ArrowRight');
+  expect(await step(page)).toBe(8);
+  await page.goBack();
+  await expect.poll(() => shown(page)).toEqual(['flow']);
+  await expect.poll(() => step(page)).toBe(5);
+  await expect(page.locator('[data-narrate="5"]')).toBeVisible();
+});
+
+test('a tab leaves the keys of the browser alone', async ({ page }) => {
+  await open(page, `${ARCHIVE.en}?view=flow`);
+  const left = await page.locator('[data-tab="flow"]').evaluate((el) => ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'].map((k) => el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', [k]: true, bubbles: true, cancelable: true }))));
+  expect(left, 'none of them is taken').toEqual([true, true, true, true]);
+  expect(await shown(page)).toEqual(['flow']);
+});
+
+test('an engine that cannot start is said in every view', async ({ page }) => {
+  await page.route('**/*.wasm', (r) => r.abort());
+  await open(page, ARCHIVE.en);
+  await page.getByRole('button', { name: 'Play', exact: false }).first().click();
+  await expect(page.locator('[data-view-error]')).toBeVisible();
+  await page.locator('[data-tab="audit"]').click();
+  await expect(page.locator('[data-view-error]')).toBeVisible();
+  page.consoleErrors.length = 0;
+});
+
+test('the record of every scenario is the trace of the command line, step by step', async ({ page }) => {
+  for (const url of ALL) {
+    await page.goto(BASE + url);
+    const id = (await page.locator('#view-developer [data-scenario]').textContent()).trim();
+    const { events } = JSON.parse(execFileSync(process.env.GF_CLI || 'target/debug/grand-finale',
+      ['simulate', `fixtures/scenarios/${id}.scenario.json`, '--json'], { cwd: ROOT, encoding: 'utf8' })).trace;
+    const said = await page.locator('#view-audit ol > li').evaluateAll((all) => all.map((li) => [li.dataset.rule, li.querySelector('dd').textContent.trim()]));
+    expect(said, url).toEqual(events.map((e) => [e.rule, e.at]));
+    // The timeline has the same steps at the same times, in the words of the record.
+    const line = await page.locator('[data-timeline] a').evaluateAll((all) => all.map((a) => a.textContent.replace(/\s+/g, ' ').trim()));
+    const words = await page.locator('#view-audit ol > li').evaluateAll((all) => all.map((li) => [...li.firstElementChild.children].map((x) => x.textContent.trim())));
+    words.forEach(([, at, , label], i) => expect(line[i].includes(at) && line[i].includes(label), `${url} ${i + 1}: ${line[i]}`).toBe(true));
+  }
 });
 
 test('a step keeps its place in every view, and keys move it only where a step is shown', async ({ page }) => {
@@ -145,9 +212,11 @@ test('play opens the flow and runs the engine', async ({ page }) => {
   await expect.poll(() => shown(page)).toEqual(['flow']);
   await expect(page.locator('[data-play-small]')).toHaveAttribute('aria-label', 'Pause');
   await expect.poll(() => step(page)).toBeGreaterThan(1);
-  // Asked again while it plays, it keeps playing.
-  await play.click();
-  await expect(page.locator('[data-play-small]')).toHaveAttribute('aria-label', 'Pause');
+  // The same button now says Pause, and pauses.
+  const same = page.locator('header button[data-play]').last();
+  await expect(same).toContainText('Pause');
+  await same.click();
+  await expect(page.locator('[data-play-small]')).toHaveAttribute('aria-label', 'Play');
   await expect(page.locator('body')).toHaveAttribute('data-sim-digest', /^sha256:/);
 });
 

@@ -19,7 +19,7 @@ pub struct RunFile {
 #[serde(deny_unknown_fields)]
 pub struct Run {
     pub use_case: String,
-    /// The exception's condition exactly as the English registry text says it.
+    /// The exception's id: the first field of its row in both languages.
     pub row: String,
     #[serde(default)]
     without: Vec<Map<String, Value>>,
@@ -38,7 +38,7 @@ struct Policy {
     source: String,
 }
 
-/// One use case as this module needs it: its id, its scenario and the conditions of its rows.
+/// One use case as this module needs it: its id, its scenario and the ids of its rows.
 pub struct Table<'a> {
     pub id: &'a str,
     pub scenario: &'a str,
@@ -156,9 +156,7 @@ mod tests {
     use super::*;
 
     fn run(extra: &str) -> Run {
-        let text = format!(
-            "use_case = \"archive-handover\"\nrow = \"Only one friend confirms\"\n{extra}\n"
-        );
+        let text = format!("use_case = \"archive-handover\"\nrow = \"one-friend\"\n{extra}\n");
         toml::from_str(&text).unwrap()
     }
 
@@ -168,7 +166,7 @@ mod tests {
         let table = Table {
             id: "archive-handover",
             scenario: "family-archive-handover",
-            rows: vec!["Only one friend confirms"],
+            rows: vec!["one-friend"],
         };
         replay(root, &[r], &[table]).1
     }
@@ -182,7 +180,7 @@ mod tests {
         let table = Table {
             id: "archive-handover",
             scenario: "family-archive-handover",
-            rows: vec!["Only one friend confirms"],
+            rows: vec!["one-friend"],
         };
         let (ends, problems) = replay(root, &[r.clone(), r], &[table]);
         assert_eq!(problems, Vec::<String>::new());
@@ -216,7 +214,7 @@ mod tests {
     #[test]
     fn a_row_without_a_run_and_a_run_without_a_row_are_refused() {
         let mut r = run(&format!("{ONE_FRIEND}\nexpect = {{ state = \"paused\" }}"));
-        r.row = "Nobody confirms".into();
+        r.row = "nobody".into();
         let p = refused(r.clone());
         assert!(p[0].contains("no such exception"), "{p:?}");
         assert!(
