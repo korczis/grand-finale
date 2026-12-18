@@ -42,3 +42,8 @@ arrived cut off after its section 1). Question and answer verbatim:
 - Consequence: ADR 0015 (proposed) and milestone M014 with issues I0111-I0123, sliced in the
   brief's delivery order once its full text arrived; no code before the pre-alpha journey test
   passes on production.
+- Superseded later the same day: the owner ran `/orchestrate` with the full brief and the words
+  "udelej kompoennty, layoutu, sjednot, rozvin, paramtrizuj, derived, infered, dynamic, generic
+  + poctivivy pribeh" (session 0c79eb9d-1937-449e-be67-a377694e6c2f). Building M014 starts now,
+  in the brief's order, beside the pre-alpha queue; every page states what is built and what is
+  not.

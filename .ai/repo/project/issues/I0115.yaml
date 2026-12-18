@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "Two-hour ride, route corridor, automatic heartbeat, expected return, optional check-in, motion incident candidate, device prompt, short cancellation, private alert to a chosen partner, last known location only when authorized; no manual phone interaction while riding."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
 scope:
   - "fixtures/"
   - "crates/gf-engine/"

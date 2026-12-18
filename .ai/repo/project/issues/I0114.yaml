@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "Departure 15:00, arrival 15:40, destination geofence, arrival check-in, reminder at +5, parent alert at +10, optional second contact, explicit expiry of location sharing; a child-facing view of the session, recipients, remaining time, complete and SOS."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
 scope:
   - "fixtures/"
   - "crates/gf-engine/"

@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "Both reference scenarios run through the Rust engine in the browser and the CLI, export and re-import, and replay to the same trace digest."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
 scope:
   - "crates/gf-cli/"
   - "crates/gf-wasm/"

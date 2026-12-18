@@ -1,9 +1,9 @@
 id: M014
-title: "Safety Sessions and geofencing, after the pre-alpha gate"
+title: "Safety Sessions and geofencing"
 slug: m014
 order: 140
 priority: p2
-problem: "The owner ordered time-bounded safety monitoring, delegated guardians, geofencing, check-ins, incident evidence and privacy-scoped alerts (ADR 0015, proposed) and chose to record it now and build it after the pre-alpha gate."
+problem: "The owner ordered time-bounded safety monitoring, delegated guardians, geofencing, check-ins, incident evidence and privacy-scoped alerts (ADR 0015, proposed) and ordered it built the same day."
 outcome: "Safety sessions run on the same engine and invariants: silence, a lost fix or a missed check-in is unknown, a candidate is called a candidate, alerts are scoped and simulated, and location never reaches a public surface."
 scope:
   - "crates/"

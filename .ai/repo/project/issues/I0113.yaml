@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "Private safety notice, private location disclosure, sensitive release and public disclosure enforced separately; SOS raises a notice without quorum; a missed check-in raises only a bounded notice; heartbeat distinct from confirmation; grand-finale.safety-alert/v1."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
 scope:
   - "crates/gf-model/"
   - "crates/gf-engine/"

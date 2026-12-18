@@ -14,8 +14,9 @@ provenance:
 # 15. Safety Sessions and geofencing
 
 - **Status:** proposed. Recorded on the owner's order of 2026-12-18 ("GRAND FINALE — SAFETY
-  SESSIONS & GEOFENCING", with a Czech product brief). The owner chose to record it now and to
-  build it after the pre-alpha gate (answer in `owner-answers-2026-12-18.md`).
+  SESSIONS & GEOFENCING", with a Czech product brief). The owner first chose to record it and
+  build it after the pre-alpha gate, then ordered the build to start the same day through
+  `/orchestrate` (both in `owner-answers-2026-12-18.md`).
 - **Date:** 2026-12-18
 - **Measured at:** `8796ed3` (main). `Role` has only `principal`, `friend` and `coordinator`
   (`crates/gf-model/src/plan.rs`). The contracts are `plan/v0`, `plan/v1`, `evidence/v1`,
@@ -116,6 +117,6 @@ bounded safety: a child walking home, a motorcycle ride, a hike, a solo worker. 
   independent witness are their own slices.
 - The two reference scenarios are complete before the catalogue grows to the other seven
   personas.
-- Nothing starts before the pre-alpha journey test passes on production. Real device
+- The build runs beside the pre-alpha queue, one slice per pull request. Real device
   monitoring and real notifications stay outside pre-alpha unless they are separately verified
   and authorized.

@@ -6,7 +6,7 @@ priority: p2
 profile: implementation
 parallel_safe: true
 objective: "grand-finale.geo-evidence/v1 with circle, polygon, corridor and zones in GeoJSON; enter, exit, dwell, arrival, deviation, stale, unavailable, revoked and implausible jump, with hysteresis, dwell, accuracy and deterministic ordering."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), recorded now and built after the pre-alpha gate as the owner chose the same day."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
 scope:
   - "crates/gf-model/"
   - "crates/gf-engine/"
