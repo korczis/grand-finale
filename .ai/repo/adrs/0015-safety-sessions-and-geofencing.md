@@ -132,6 +132,14 @@ bounded safety: a child walking home, a motorcycle ride, a hike, a solo worker. 
      trigonometry written in Rust, with no platform libm. The same input therefore gives the
      same bits in native code and in WASM.
    - The trace records decisions and whole-metre distances, never raw floats.
+   - **AlgoGlyph integration.** Fixes are smoothed over time with AlgoGlyph's One Euro filter
+     (`algoglyph-kernels`, feature `one-euro`, at the revision already pinned for Kahn's order),
+     in local metres, before an enter, exit or deviation is decided.
+     - The filter uses only basic IEEE operations, so native code and WASM agree.
+     - Its parameters are scaled integers in the contract.
+     - An unavailable, stale or revoked observation resets it, so smoothing never turns
+       `unknown` into a position.
+     - The site explains the smoothing by linking AlgoGlyph's One Euro page.
 
 ## Consequences
 
