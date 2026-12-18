@@ -357,6 +357,20 @@ title = "Handing a project to a named successor"
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
 coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "maintainer-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+step = "en/simulate/project-handover-to-successor/?step=16#s16"
+title = "Handing a project to a named successor"
+watch = "The simulated handover of the runbook to the named successor; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
 id = "archive-handover"
 label = "Simulated effect (nothing is sent)"
 n = 16
@@ -394,18 +408,4 @@ sim = "en/simulate/no-node-agreement/"
 step = "en/simulate/no-node-agreement/?step=17#s17"
 title = "Missing node agreement leads to a pause"
 watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
-
-[[extra.walks]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
-coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
-id = "maintainer-handover"
-label = "Simulated effect (nothing is sent)"
-n = 16
-offset = "+13d1h"
-path = "en/use-cases/project-handover-to-successor/"
-sim = "en/simulate/project-handover-to-successor/"
-step = "en/simulate/project-handover-to-successor/?step=16#s16"
-title = "Handing a project to a named successor"
-watch = "The simulated handover of the runbook to the named successor; nothing is sent."
 +++

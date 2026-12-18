@@ -357,6 +357,20 @@ title = "Předání projektu jmenovanému nástupci"
 coverage = "intended"
 coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "maintainer-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+13d1h"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+step = "simulace/predani-projektu-nastupci/?step=16#s16"
+title = "Předání projektu jmenovanému nástupci"
+watch = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
 id = "archive-handover"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
@@ -394,18 +408,4 @@ sim = "simulace/nedosazena-shoda-uzlu/"
 step = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
 title = "Nedosažená shoda serverů vede na pauzu"
 watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
-
-[[extra.walks]]
-coverage = "intended"
-coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
-coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
-id = "maintainer-handover"
-label = "Simulovaný účinek (nic se neodešle)"
-n = 16
-offset = "+13d1h"
-path = "scenare/predani-projektu-nastupci/"
-sim = "simulace/predani-projektu-nastupci/"
-step = "simulace/predani-projektu-nastupci/?step=16#s16"
-title = "Předání projektu jmenovanému nástupci"
-watch = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
 +++

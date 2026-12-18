@@ -477,6 +477,30 @@ for (const [from, to, coverage] of [
   });
 }
 
+// The main button of a page opens the run that answers its reader, not just any run that names it.
+test('the first scenario offered is the one the item is about', () => {
+  for (const [item, scenario] of [
+    ['feature:regular-challenges', 'regular-check-in'], ['feature:trusted-contacts', 'friend-confirmation'],
+    ['feature:escalation-grace', 'late-reply'], ['feature:evidence-verification', 'forged-replies'],
+    ['feature:separate-effect-conditions', 'confidential-bundle'],
+    ['connector:email-check-in', 'regular-check-in'], ['connector:provider-health-observer', 'contact-outage'],
+    ['connector:distributed-node-observation', 'no-node-agreement'], ['connector:encrypted-archive', 'archive-handover'],
+    ['connector:repository-succession', 'maintainer-handover'], ['connector:operational-handover', 'maintainer-handover'],
+    ['connector:infrastructure-runbook', 'maintainer-handover'],
+  ]) {
+    const first = relations.find((x) => x.from === item && x.to.startsWith('use_case:'));
+    expect(first.to, item).toBe(`use_case:${scenario}`);
+  }
+  for (const [page, run] of [
+    ['konektory/predani/predani-repozitare-nastupci/', 'simulace/predani-projektu-nastupci/?step='],
+    ['en/connectors/release/repository-transfer-to-successor/', 'en/simulate/project-handover-to-successor/?step='],
+  ]) {
+    const html = siteText(`${page}index.html`);
+    const main = html.slice(html.indexOf('<main'));
+    expect(main.match(/href="[^"]*\/((?:en\/simulate|simulace)\/[^"]+)"/)[1], page).toContain(run);
+  }
+});
+
 test('question to proof and back: outage → unknown state → the rule → back to the step', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(BASE);

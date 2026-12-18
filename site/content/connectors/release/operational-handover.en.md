@@ -497,6 +497,20 @@ title = "Handing a project to a named successor"
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
 coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "maintainer-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+step = "en/simulate/project-handover-to-successor/?step=16#s16"
+title = "Handing a project to a named successor"
+watch = "The simulated handover of the runbook to the named successor; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
 id = "archive-handover"
 label = "Simulated effect (nothing is sent)"
 n = 16
@@ -534,18 +548,4 @@ sim = "en/simulate/cautious-policy/"
 step = "en/simulate/cautious-policy/?step=4#s4"
 title = "The same silence, a more cautious rule"
 watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
-
-[[extra.walks]]
-coverage = "intended"
-coverage_label = "Not built yet; the run shows the decision before it"
-coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
-id = "maintainer-handover"
-label = "Simulated effect (nothing is sent)"
-n = 16
-offset = "+13d1h"
-path = "en/use-cases/project-handover-to-successor/"
-sim = "en/simulate/project-handover-to-successor/"
-step = "en/simulate/project-handover-to-successor/?step=16#s16"
-title = "Handing a project to a named successor"
-watch = "The simulated handover of the runbook to the named successor; nothing is sent."
 +++
