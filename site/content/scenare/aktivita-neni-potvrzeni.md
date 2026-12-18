@@ -49,6 +49,8 @@ path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 family = "detection"
 group = "channels"
@@ -65,6 +67,8 @@ title = "Potvrzení e-mailem"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
 family = "detection"
 group = "channels"
@@ -81,6 +85,8 @@ title = "Oznámení v telefonu"
 use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
 family = "detection"
 group = "channels"
@@ -97,6 +103,8 @@ title = "Potvrzení přes Slack nebo Discord"
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
 family = "detection"
 group = "crypto"
@@ -113,6 +121,8 @@ title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
 family = "detection"
 group = "crypto"
@@ -129,6 +139,8 @@ title = "Podepsaný webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
 family = "detection"
 group = "observation"
@@ -145,6 +157,8 @@ title = "Obecný webhook událostí"
 use_cases = ["activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 family = "detection"
 group = "observation"
@@ -205,42 +219,7 @@ id = "activity-ignored"
 path = "udalosti/aktivita-nepotvrzuje/"
 title = "Aktivita zaznamenána, ale nic nepotvrzuje"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
-offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "unmet"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4. 1. 2027, 9:00"
 first = 1
@@ -252,7 +231,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -269,7 +248,7 @@ said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Důkaz odmítnut (+3h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -286,7 +265,7 @@ said = "Výzva odeslána (simulovaně)"
 then = "Důkaz odmítnut"
 waiting = "Důkaz odmítnut (+3h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T12:00:00Z"
 date = "4. 1. 2027, 12:00"
 first = 3
@@ -298,7 +277,7 @@ offset = "+3h"
 refused = true
 waited = "3h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T12:00:00Z"
 cycle = 0
 detail = "a link fetch on ch.email is automated, not deliberate"
@@ -315,11 +294,11 @@ said = "Důkaz odmítnut"
 then = "Aktivita zaznamenána, nepotvrzuje"
 waiting = "Aktivita zaznamenána, nepotvrzuje (+1d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/aktivita-neni-potvrzeni/"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-05T09:00:00Z"
 date = "5. 1. 2027, 9:00"
 first = 4
@@ -331,7 +310,7 @@ offset = "+1d"
 refused = false
 waited = "21h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "activity (git_commit) does not answer a challenge"
@@ -348,11 +327,11 @@ said = "Aktivita zaznamenána, nepotvrzuje"
 then = "Aktivita zaznamenána, nepotvrzuje"
 waiting = "Aktivita zaznamenána, nepotvrzuje (+2d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/aktivita-neni-potvrzeni/"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-06T09:00:00Z"
 date = "6. 1. 2027, 9:00"
 first = 5
@@ -364,7 +343,7 @@ offset = "+2d"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "activity (scheduled_social_post) does not answer a challenge"
@@ -381,11 +360,11 @@ said = "Aktivita zaznamenána, nepotvrzuje"
 then = "Aktivita zaznamenána, nepotvrzuje"
 waiting = "Aktivita zaznamenána, nepotvrzuje (+4d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/aktivita-neni-potvrzeni/"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-08T09:00:00Z"
 date = "8. 1. 2027, 9:00"
 first = 6
@@ -397,7 +376,7 @@ offset = "+4d"
 refused = false
 waited = "2d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-08T09:00:00Z"
 cycle = 0
 detail = "activity (chain_transaction) does not answer a challenge"
@@ -414,11 +393,11 @@ said = "Aktivita zaznamenána, nepotvrzuje"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/aktivita-neni-potvrzeni/"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T09:00:00Z"
 date = "11. 1. 2027, 9:00"
 first = 7
@@ -430,7 +409,7 @@ offset = "+7d"
 refused = false
 waited = "3d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
@@ -447,11 +426,11 @@ said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Pravidlo vybralo další krok"
 waiting = "Okno přátel skončilo (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/neznamy-stav/"
 title = "Neznámý stav není mlčení"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 3)"
@@ -468,11 +447,11 @@ said = "Pravidlo vybralo další krok"
 then = "Pravidlo určilo, jak dlouho čekat na přátele"
 waiting = "Okno přátel skončilo (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
@@ -489,11 +468,11 @@ said = "Pravidlo určilo, jak dlouho čekat na přátele"
 then = "Požádáni registrovaní přátelé"
 waiting = "Okno přátel skončilo (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
@@ -510,7 +489,7 @@ said = "Požádáni registrovaní přátelé"
 then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T09:00:00Z"
 date = "14. 1. 2027, 9:00"
 first = 11
@@ -522,7 +501,7 @@ offset = "+10d"
 refused = false
 waited = "3d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 no-contact attestation(s), 0 conflicted"
@@ -539,7 +518,7 @@ said = "Okno přátel skončilo"
 then = "Pravidlo určilo, kolik přátel se musí shodnout"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
@@ -556,11 +535,11 @@ said = "Pravidlo určilo, kolik přátel se musí shodnout"
 then = "Shoda přátel nesplněna"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
@@ -577,11 +556,11 @@ said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/shoda-pratel/"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
@@ -597,6 +576,11 @@ offset = "+10d"
 said = "Plán pozastaven"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.player]
+edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:window", "challenge:window", "window:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
@@ -697,7 +681,7 @@ scenario = "automated-activity"
 [extra.sim]
 cycles = 1
 data = "sim/automated-activity.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-automated-activity.cs.json"
 now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

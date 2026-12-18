@@ -8,8 +8,8 @@ weight = 7
 [extra]
 alt = "temata/bezpecne-predani/"
 alt_lang = "cs"
-count = 37
-graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json", "gen/graph/maintainer-founder.en.json"]
+count = 40
+graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-partition-recovery.en.json", "gen/graph/run-maintainer-handover.en.json"]
 id = "handover"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "Safe handover · Grand Finale"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -33,7 +33,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -42,9 +42,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
@@ -85,7 +85,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-partition-recovery.en.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.en.json"
@@ -96,7 +96,7 @@ title = "The network splits and heals"
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.4:release.5"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -105,9 +105,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 20
-node = "release"
+node = "release.5"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+12d1h"
 said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
@@ -148,7 +148,7 @@ title = "Recovery after a lost connection"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/maintainer-founder.en.json"
+graph = "gen/graph/run-maintainer-handover.en.json"
 id = "maintainer-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/maintainer-handover.en.json"
@@ -159,7 +159,7 @@ title = "The named successor takes over the project"
 at = "2027-01-17T10:00:00Z"
 cycle = 0
 detail = "fx-8239ec2b24018fdb: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -168,9 +168,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+13d1h"
 said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
@@ -348,9 +348,24 @@ path = "en/connectors/detection/death-record-evidence/"
 title = "Death record evidence: a careful condition for final effects"
 
 [[extra.groups.items]]
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
-path = "en/connectors/release/multi-recipient-package/"
-title = "An encrypted package with a separate part for each recipient"
+description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.groups.items]]
+description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.groups.items]]
+description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.groups.items]]
+description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
 description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."

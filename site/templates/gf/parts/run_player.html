@@ -1,13 +1,16 @@
-{#- The player of one engine run inside a gfSim component: the plan graph, the controls and the
-    timeline of the run, all on one step. Reads `ex.record`, `ex.sim` and `total`; every fact comes
+{#- The player of one engine run inside a gfSim component: the run's own flowchart (never
+    the plan's, which many runs share), the controls and the
+    timeline of the run, all on one step. Reads `ex.moments`, `ex.sim` and `total`; every fact comes
     from the engine's trace computed when the site was built. `t_ids`: see timeline.html. -#}
   <div role="status"><template x-if="adjusted"><p class="mt-3 text-base text-body" data-adjusted>{{ trans(key="how_adjusted", lang=lang) }}</p></template></div>
   <div class="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_25rem] lg:items-start">
-    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 1 %}{% set g_player = true %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}
-      <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="graph_path", lang=lang) }}</p>
+    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 1 %}{% set g_player = true %}{% set g_label = trans(key="story_run_graph", lang=lang) %}{% include "gf/parts/graph.html" %}
+      <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="story_run_note", lang=lang) }}</p>
     </div>
-    {#- On a phone the wrapper is not there, so the bar stays at the bottom of the whole player. -#}
-    <div class="contents lg:sticky lg:top-20 lg:block lg:space-y-3">
+    {#- On a phone the wrapper is not there, so the bar stays at the bottom of the whole player;
+        beside the graph it stays at the top of the timeline. -#}
+    <div class="contents lg:block lg:space-y-3">
+    <div class="contents lg:sticky lg:top-16 lg:z-10 lg:block lg:bg-neutral-primary-soft lg:py-2">
   <div class="order-last sticky bottom-0 z-30 rounded-base border border-default bg-neutral-primary/95 p-2 backdrop-blur lg:static lg:p-3 [@media(max-height:500px)]:static" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
     <p class="truncate px-1 pb-2 text-base text-heading lg:hidden" aria-hidden="true" data-bar-now><span class="font-mono text-sm" x-text="offsets[step - 1]"></span> <strong x-text="labels[step - 1]"></strong></p>
     <div class="flex items-center gap-2 lg:flex-wrap">
@@ -19,6 +22,7 @@
       <span class="hidden shrink-0 text-right text-sm text-body sm:inline lg:ms-auto" aria-hidden="true"><strong class="text-heading" x-text="step">1</strong>/{{ total }} · <span class="font-mono" x-text="offsets[step - 1]"></span></span>
     </div>
   </div>
+    </div>
     <p class="sr-only" role="status" x-cloak x-show="ready" data-now x-text="`{{ trans(key='sim_step', lang=lang) }} ${step}/{{ total }}: ${labels[step - 1]}`"></p>
     {% set t_play = true %}{% include "gf/parts/timeline.html" %}
     </div>

@@ -7,7 +7,11 @@ import path from 'node:path';
 import { BASE, expect, ROOT, test } from './fixtures.mjs';
 
 const PAGES = [['cs', 'jak-to-funguje/'], ['en', 'en/how-it-works/']];
-const kase = (id, lang) => JSON.parse(readFileSync(path.join(ROOT, `site/static/gen/cases/${id}.${lang}.json`), 'utf8'));
+// A situation as this page shows it: on the graph of the whole plan, not on its own flowchart.
+const kase = (id, lang) => {
+  const c = JSON.parse(readFileSync(path.join(ROOT, `site/static/gen/cases/${id}.${lang}.json`), 'utf8'));
+  return { ...c, ...c.plan, steps: c.steps.map((s, i) => ({ ...s, node: c.plan.nodes[i], edge: c.plan.edges[i], node_name: c.plan.names[i] })) };
+};
 const graph = (page) => page.evaluate(() => {
   const g = document.querySelector('[data-graph-canvas]').__gf;
   return { node: g.cy.nodes('.now').map((n) => n.id()), edge: g.cy.edges('.now').map((e) => e.id()), traced: g.fig.dataset.traced || '' };

@@ -10,7 +10,9 @@ alt_lang = "cs"
 catalog_key = "people"
 consequences = ["The release of a document needs both agreements separately: the friends' quorum and the coordinators' agreement. Neither replaces the other.", 'A differing view or a "hold" vote fails the round; without agreement in the last round, the plan pauses.', "After the coordinators agree, a hold still runs, during which your stand-down stops everything."]
 example = "Ondřej, Lucie and Adam each run a coordinator, and the plan needs two matching acknowledgments out of three. In the first round Lucie's coordinator is unreachable and Adam's sees one entry fewer, so the round fails. By the second round Adam's coordinator has caught up, two acknowledgments match, and the hold begins."
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: Coordinator (a plan server): checks that everyone sees the same"
+graph_src = "gen/graph/guide-people-coordinator.en.json"
+graphs = ["gen/graph/run-no-agreement.en.json"]
 id = "coordinator"
 kind = "entry"
 kind_path = "en/people/"
@@ -29,19 +31,19 @@ title_tag = "Coordinator (a plan server): checks that everyone sees the same"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-no-agreement.en.json"
 id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
-start = 15
+start = 14
 title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
 cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
-edge = "quorum:met"
+edge = "release.3:release.4"
 engine_rule = "coordination.round_failed"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -49,13 +51,13 @@ intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
-n = 18
-node = "release"
+n = 17
+node = "release.4"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Check"
 offset = "+12d"
 said = "The round fails"
-then = "Paused: waiting for a person and a new authorized revision"
+then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.cases.decided.rule]
@@ -64,7 +66,7 @@ title = "Node agreement on the same state"
 
 [[extra.cases.hits]]
 label = "The round fails"
-n = 15
+n = 14
 offset = "+11d"
 
 [extra.cases.story]

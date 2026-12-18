@@ -38,6 +38,8 @@
   // layout still reads; below it the other orientation is tried, and the canvas grows in height
   // rather than ever scrolling sideways.
   const SIZES = { wide: { w: 188, h: 60, font: 13, gap: 64, pad: 20 }, compact: { w: 140, h: 58, font: 12, gap: 52, pad: 10 } };
+  // A run top to bottom is a column of sentences: wide cards and close layers keep it to a screen.
+  const COLUMN = { w: 250, h: 44, font: 13, gap: 44, pad: 20 };
   const READABLE = 0.85;
   // The smallest scale a player may shrink a drawing to so that it fits the screen.
   const LEAST = 0.72;
@@ -58,7 +60,7 @@
 
   /** The ELK input: a node per plan node with one input port and one output port per outcome
    * (typed ports, in the kind's outcome order), so every edge leaves from its own outcome. */
-  function elkGraph(g, dir, size) {
+  function elkGraph(g, dir, size, width) {
     const [inSide, outSide] = dir === 'RIGHT' ? ['WEST', 'EAST'] : ['NORTH', 'SOUTH'];
     // Left to right an outcome's words stand between two layers, so the longest sets the gap; top
     // to bottom they take one line, so the layers stand closer.
@@ -85,7 +87,7 @@
         // Side by side (top to bottom) each port is as wide as its label, so ELK spaces them
         // apart; stacked (left to right) each takes one line.
         const label = (o) => said(n, o).length * CHAR + 8;
-        const need = dir === 'RIGHT' ? outs * PORT + 16 : n.outcomes.reduce((sum, o) => sum + label(o) + 6, 16);
+        const need = dir === 'RIGHT' ? (outs + 1) * PORT : n.outcomes.reduce((sum, o) => sum + label(o) + 6, 16);
         const w = dir === 'RIGHT' ? size.w : Math.max(size.w, need);
         const h = Math.max(dir === 'RIGHT' ? need : 0, textHeight(n, w, size));
         return {
@@ -102,8 +104,22 @@
           ],
         };
       }),
-      edges: drawable(g).map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
+      edges: [
+        ...drawable(g).map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
+        ...rows(g, dir === 'DOWN' ? Math.max(1, Math.floor((width - 60) / (size.w + 24))) : g.nodes.length),
+      ],
     };
+  }
+
+  /** Evidence stands between the decision before it (`after`) and the one it entered, in rows of
+   * `per`, so a run reads in its own order and stays narrow. Only the layout sees these ties. */
+  function rows(g, per) {
+    const ties = [];
+    for (const from of new Set(g.nodes.map((n) => n.after).filter(Boolean))) {
+      const ids = g.nodes.filter((n) => n.after === from).map((n) => n.id);
+      ids.forEach((id, i) => ties.push({ id: `row:${id}`, sources: [ids[i - per] ?? from], targets: [id] }));
+    }
+    return ties;
   }
 
   /** The edges that have both ends. A plan being edited may wire an outcome or a step it no longer
@@ -111,7 +127,8 @@
   function drawable(g) {
     const steps = new Set(g.nodes.map((n) => n.id));
     const ports = new Set(g.nodes.flatMap((n) => n.outcomes.map((o) => `${n.id}:${o}`)));
-    return g.edges.filter((e) => steps.has(e.to) && ports.delete(`${e.from}:${e.outcome}`));
+    const seen = new Set();
+    return g.edges.filter((e) => steps.has(e.to) && ports.has(`${e.from}:${e.outcome}`) && !seen.has(e.id) && seen.add(e.id));
   }
 
   /** A finished plan without the outcomes it leads nowhere; only the editor shows those. */
@@ -170,6 +187,7 @@
     }
     for (const le of laid.edges) {
       const e = g.edges.find((x) => x.id === le.id);
+      if (!e) continue;
       const sec = (le.sections || [])[0];
       const a = centre(box.get(e.from));
       const b = centre(box.get(e.to));
@@ -219,6 +237,8 @@
         'text-valign': 'center', 'text-halign': 'center', 'line-height': 1.3,
         'background-fill': 'linear-gradient', 'background-gradient-direction': 'to-right',
         'background-gradient-stop-positions': [0, 3, 3, 100],
+        // A kind without an accent of its own still paints.
+        'background-gradient-stop-colors': [edge, edge, card, card],
       } },
       { selector: 'node.simulated', style: { 'border-style': 'dashed' } },
       { selector: 'node.port', style: {
@@ -292,6 +312,10 @@
       now: '',
       via: '',
       traced: null,
+      // What a run's own flowchart has shown so far: the steps up to the current one.
+      past: null,
+      // The reader asked for the current step and it has not been brought on the screen yet.
+      wanted: false,
       // What the validator says about the plan drawn: each finding with its step and outcome.
       found: [],
       home: 1,
@@ -320,7 +344,10 @@
           if (focus && !live) return;
           // The inspector explains the node the reader chose; a step elsewhere ends that choice.
           if (this.selected && this.selected.id !== ev.detail.node) this.select('', false);
+          this.past = ev.detail.past || null;
           this.mark(ev.detail.node, ev.detail.edge);
+          this.wanted = Boolean(ev.detail.show);
+          this.reveal();
         });
         // A player on a wide screen fits the screen's height, which changes without the width.
         let tall = innerHeight;
@@ -392,6 +419,7 @@
           this.behind = false;
           if (this.state !== 'ready') this.ro.observe(this.$refs.canvas);
           this.state = 'ready';
+          this.reveal();
         } catch (e) {
           this.behind = this.state === 'ready';
           this.error = String(e.message || e);
@@ -404,11 +432,13 @@
       async layout() {
         const run = ++this.seq;
         const width = this.$refs.canvas.clientWidth || 320;
-        const size = width < 640 ? SIZES.compact : SIZES.wide;
+        let size = width < 640 ? SIZES.compact : SIZES.wide;
         let dir = 'RIGHT';
-        let laid = await elk.layout(elkGraph(this.graph, dir, size));
+        let laid = await elk.layout(elkGraph(this.graph, dir, size, width));
         if (width / laid.width < READABLE) {
-          const down = await elk.layout(elkGraph(this.graph, 'DOWN', size));
+          const column = max && size === SIZES.wide && this.graph.nodes.every((n) => n.outcomes.length < 2);
+          if (column) size = COLUMN;
+          const down = await elk.layout(elkGraph(this.graph, 'DOWN', size, width));
           if (width / down.width > width / laid.width) {
             dir = 'DOWN';
             laid = down;
@@ -690,6 +720,7 @@
         this.via = edge;
         if (!this.cy) return;
         this.cy.elements('.now').removeClass('now');
+        if (this.past) this.light(new Set(this.past.nodes), new Set(this.past.edges), '');
         if (edge) this.cy.$id(edge).addClass('now');
         const n = node && this.cy.$id(node);
         if (!n || n.empty()) return;
@@ -714,6 +745,25 @@
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         const at = this.cy.pan();
         this.cy.animate({ pan: { x: at.x + dx, y: at.y + dy } }, { duration: reduce ? 0 : 300 });
+      },
+      /** Bring the step the reader asked for on the screen: a whole drawing can be taller than the
+       * window, so the page moves between its header and the player's bar. */
+      reveal() {
+        const n = this.wanted && this.state === 'ready' && !this.full && this.cy.$id(this.now);
+        if (!n || n.empty() || !this.$refs.canvas.clientWidth) return;
+        this.wanted = false;
+        const bar = this.bar();
+        const held = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 8 : 0;
+        const first = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const last = innerHeight - held;
+        const at = this.$refs.canvas.getBoundingClientRect().top;
+        const box = n.renderedBoundingBox();
+        // A step outside a canvas with a height limit is on its way to the middle of it.
+        const h = this.cy.height();
+        const b = box.y1 >= 0 && box.y2 <= h ? box : { y1: h / 2, y2: h / 2 };
+        if (at + b.y1 >= first && at + b.y2 <= last) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollBy({ top: at + (b.y1 + b.y2) / 2 - (first + last) / 2, behavior: reduce ? 'auto' : 'smooth' });
       },
       /** Mark what the validator found where it is: the step, and the outcome and connection it
        * names. The marks have a shape of their own, and the words are in the inspector and in the
@@ -749,11 +799,20 @@
             if (i + 1 < c.path.length) edges.add(`${s.node}:${s.outcome}`);
           });
         }
+        this.light(on, edges, 'dim');
+      },
+      /** Light these nodes, these edges and the ports they leave from; `rest` is the class of
+       * everything else. */
+      light(on, edges, rest) {
         this.cy.batch(() => {
           this.cy.elements().removeClass('on dim');
-          this.cy.nodes('.node').forEach((n) => n.addClass(on.has(n.id()) ? 'on' : 'dim'));
-          this.cy.edges().forEach((e) => e.addClass(edges.has(e.id()) ? 'on' : 'dim'));
-          this.cy.nodes('.port').forEach((p) => p.addClass(edges.has(p.data('edge')) ? 'on' : 'dim'));
+          this.cy.nodes('.node').forEach((n) => n.addClass(on.has(n.id()) ? 'on' : rest));
+          const ports = new Set();
+          this.cy.edges().forEach((e) => {
+            e.addClass(edges.has(e.id()) ? 'on' : rest);
+            if (edges.has(e.id())) ports.add(`${e.data('from')}:${e.data('outcome')}`);
+          });
+          this.cy.nodes('.port').forEach((p) => p.addClass(ports.has(p.data('edge')) ? 'on' : rest));
         });
         this.fig.dataset.traced = String(on.size);
       },

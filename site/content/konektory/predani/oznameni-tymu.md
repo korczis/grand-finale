@@ -8,9 +8,10 @@ title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/team-notification/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=team-notification,secure-messenger-notice,email-message,cloud-drive-delegation"
 family = "release"
-graph = "gen/connector-team-notification-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Povolení účinku → Zpráva do kanálu → Záznam výsledku"
+graph_src = "gen/graph/connector-team-notification.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "team-notification"
@@ -286,10 +287,9 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+[extra.task]
+path = "konektory/predani/#upozornit-cloveka-nebo-tym"
+title = "Upozornit člověka nebo tým"
 
 [extra.text]
 configure = ["Vyber kanál, který opravdu čtou ti, kdo mají převzít práci.", "Napiš zprávu: že nejsi k zastižení, kdo přebírá co a kde je postup. Bez tajemství.", "Vytvoř webhook jen pro tento kanál a ulož jeho adresu na hostitele plánu.", "Pošli zkušební zprávu a dej týmu vědět, co by jednou znamenala."]
@@ -343,4 +343,46 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "no-node-agreement"
+label = "Kolo bez shody"
+n = 17
+offset = "+12d"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+step = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+title = "Nedosažená shoda serverů vede na pauzu"
+watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "cautious-policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++

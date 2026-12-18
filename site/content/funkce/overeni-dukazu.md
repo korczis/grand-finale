@@ -35,10 +35,10 @@ config = """
 """
 config_pointer = "/channels"
 graph = "gen/plan.svg"
-graph_alt = "Graf referenčního plánu: Ověření důkazů"
-graph_focus = ""
-graph_src = "gen/graph/journalist.cs.json"
-graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
+graph_alt = "Jak to funguje: Ověření důkazů"
+graph_focus = "yes"
+graph_src = "gen/graph/feature-evidence-verification.cs.json"
+graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-friend-confirms-contact.cs.json", "gen/graph/run-channel-outage.cs.json"]
 id = "evidence-verification"
 kind = "feature"
 lang = "cs"
@@ -93,7 +93,7 @@ title = "Obhájci lidských práv: cizí odpověď neprojde"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.cs.json"
@@ -104,7 +104,7 @@ title = "Archiv převezme určený příjemce"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -113,9 +113,9 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
@@ -156,7 +156,7 @@ title = "Předání digitálního archivu určenému příjemci"
 [[extra.cases]]
 end = "confirmed"
 end_label = "Cyklus se v klidu uzavře"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-friend-confirms-contact.cs.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -168,7 +168,7 @@ title = "Přítel tě zastihne"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -177,9 +177,9 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Přítel potvrzuje: zastihl/a (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
 said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
@@ -206,7 +206,7 @@ title = "Potvrzení přítelem uzavře cyklus"
 [[extra.cases]]
 end = "paused"
 end_label = "Systém se zastaví a čeká na člověka"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-channel-outage.cs.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -218,7 +218,7 @@ title = "Vypadne poskytovatel spojení"
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -395,6 +395,10 @@ id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
+[extra.task]
+path = "funkce/#rozhodnout-kdy-zasahnout"
+title = "Rozhodnout, kdy zasáhnout"
+
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
@@ -438,5 +442,61 @@ id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "forged-replies"
+label = "Důkaz odmítnut"
+n = 11
+offset = "+17d"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+step = "simulace/podvrzene-odpovedi/?step=11#s11"
+title = "Podvržená a znovu použitá odpověď"
+watch = "Odpověď s cizím kódem výzvy je odmítnuta a nic neuzavře."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "activity-not-proof"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+offset = "+1d"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+step = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+title = "Aktivita není potvrzení"
+watch = "Pouhá aktivita se zaznamená, ale jako potvrzení neplatí."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
 +++
 Každá odpověď je podepsaná a odkazuje na jednu konkrétní [výzvu](/grand-finale/slovnik/#challenge), takže ji nikdo nezkopíruje do jiného [cyklu](/grand-finale/slovnik/#cycle) ani do cizího [plánu](/grand-finale/slovnik/#plan). U e-mailu a SMS odpovídáš kódem odvozeným z výzvy. Čas odpovědi určuje okamžik, kdy ji plán přijal; datum, které si odesílatel napíše sám, se nepočítá.

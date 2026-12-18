@@ -98,6 +98,9 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
     // An event on no node (a stand-down closing the cycle, a duplicate) happens while the plan
     // stands where the step before it left it, so the graph keeps that place.
     let (mut node, mut edge) = (String::new(), String::new());
+    let run = super::runs::of(ctx, scenario, &st, lang);
+    let (mut plan_nodes, mut plan_edges) = (Vec::new(), Vec::new());
+    let mut plan_names: Vec<String> = Vec::new();
     for (i, v) in st.iter_mut().enumerate() {
         if let Some(n) = &events[i].node {
             node = n.clone();
@@ -105,10 +108,14 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         }
         let kind = super::node_kind(&sim.plan, Some(&node)).unwrap_or("schedule");
         let gate = gate(sim, i);
-        v["node"] = json!(node);
+        plan_nodes.push(node.clone());
+        plan_edges.push(edge.clone());
+        v["node"] = json!(run.nodes[i]);
         v["node_kind"] = json!(kind);
-        v["node_name"] = json!(reg.ui(lang, &format!("nodename_{kind}")));
-        v["edge"] = json!(edge);
+        // A step names its place on the drawing it is shown on: the run's here, the plan's below.
+        v["node_name"] = json!(run.name(i));
+        plan_names.push(reg.ui(lang, &format!("nodename_{kind}")));
+        v["edge"] = json!(run.edges[i]);
         v["gate"] = json!(gate);
         let word = match gate {
             "released" if super::worded(sim, "effected") == "notified" => "notified",
@@ -125,8 +132,13 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         "end": end,
         "end_label": reg.ui(lang, &format!("case_end_{}", super::worded(sim, &end))),
         "data": summary["data"],
-        "graph": graph_src(sim, lang),
-        "path": path_taken(&sim.trace),
+        // The run's own flowchart; its steps name the nodes and edges of this one.
+        "graph": super::runs::src(scenario, lang),
+        // The same steps on the graph of the whole plan, for the page that explains the plan.
+        "plan": {
+            "graph": graph_src(sim, lang), "path": path_taken(&sim.trace),
+            "nodes": plan_nodes, "edges": plan_edges, "names": plan_names,
+        },
         "plan_digest": summary["plan_digest"],
         "trace_digest": summary["trace_digest"],
         "released": summary["released"],
@@ -159,11 +171,11 @@ fn decided(events: &[Event], end: &str) -> Option<usize> {
 }
 
 /// What the page itself carries of a case: enough to choose it, compare it and know which nodes
-/// it reaches, without its steps.
+/// of the plan it reaches, without its steps.
 pub fn summary(case: &Value, lang: &str) -> Value {
-    let steps = case["steps"].as_array().expect("project() wrote steps");
+    let on_plan = case["plan"]["nodes"].as_array();
     let mut nodes: Vec<&str> = Vec::new();
-    for n in steps.iter().filter_map(|s| s["node"].as_str()) {
+    for n in on_plan.into_iter().flatten().filter_map(Value::as_str) {
         if !n.is_empty() && !nodes.contains(&n) {
             nodes.push(n);
         }
@@ -205,7 +217,7 @@ fn gate(sim: &Sim, i: usize) -> &'static str {
     let seen = |f: &dyn Fn(&Event) -> bool| past.iter().any(|x| f(x));
     if seen(&|x| x.kind == "intent" && x.rule.starts_with("effect.")) {
         "released"
-    } else if seen(&|x| x.rule.starts_with("cycle.")) || super::paused(&sim.trace.events, &past) {
+    } else if seen(&|x| x.rule.starts_with("cycle.")) || super::paused(&past) {
         "stopped"
     } else if seen(&|x| x.rule == "coordination.agreed") {
         "holding"
@@ -262,7 +274,7 @@ fn moments(sim: &Sim, steps: &[Value]) -> Vec<Value> {
 /// The record of a run as its moments (`parts/timeline.html`): when each was, how long nothing had
 /// happened before it, who could still step in, and the steps it holds. What did not change since
 /// the moment before is not said again (`intervene` is empty), so no reader reads a fact twice.
-pub fn record(reg: &Registry, sim: &Sim, steps: &[Value], lang: &str) -> Vec<Value> {
+pub fn by_moment(reg: &Registry, sim: &Sim, steps: &[Value], lang: &str) -> Vec<Value> {
     let ui = |k: &str| reg.ui(lang, k);
     let mut said = String::new();
     let mut before = sim.opened;
@@ -444,7 +456,7 @@ mod tests {
                 .map(|i| json!({"n": i + 1, "label": "x", "intervene": super::super::who_can(&s, i)}))
                 .collect();
             for lang in ["cs", "en"] {
-                let r = record(&reg, &s, &steps, lang);
+                let r = by_moment(&reg, &s, &steps, lang);
                 let held: Vec<u64> = r
                     .iter()
                     .flat_map(|m| m["steps"].as_array().unwrap())

@@ -25,10 +25,10 @@ config = """
 """
 config_pointer = "/nodes/0"
 graph = "gen/plan-schedule.svg"
-graph_alt = "Graph of the reference plan: Regular check-ins"
-graph_focus = "schedule"
-graph_src = "gen/graph/journalist.en.json"
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "How it works: Regular check-ins"
+graph_focus = "rhythm"
+graph_src = "gen/graph/feature-regular-challenges.en.json"
+graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-timely-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "regular-challenges"
 kind = "feature"
 lang = "en"
@@ -84,7 +84,7 @@ title = "Walking home at night: a missed check-in tells your people"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -96,7 +96,7 @@ title = "Someone forges your reply"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -107,7 +107,7 @@ label = "The friends' quorum is not met"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+24d"
 said = "The friends' quorum is not met"
 then = "The plan pauses"
@@ -153,7 +153,7 @@ title = "Forged and replayed replies"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-timely-confirmation.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -165,7 +165,7 @@ title = "You reply in time"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -174,9 +174,9 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Time to reply"
+node_name = "Accepted"
 offset = "+15d"
 said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
@@ -212,7 +212,7 @@ title = "A regular check-in: you answer and nothing happens"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-early-stand-down.en.json"
 id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
@@ -224,20 +224,20 @@ title = "You send the stand-down early, then again in time"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-21:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
-node = "release"
+node = "step-21"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+24d12h"
-said = "The principal stands down: nothing happens"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -392,6 +392,10 @@ id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
+[extra.task]
+path = "en/features/#set-up-the-plan"
+title = "Set up the plan"
+
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
@@ -445,5 +449,89 @@ id = "evening-walk"
 path = "en/use-cases/evening-walk-home/"
 sim = "en/simulate/evening-walk-home/"
 title = "An evening walk home: one notice and nothing more"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "late-reply"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=8#s8"
+title = "A late reply stops the cycle"
+watch = "A late but valid answer stops the escalation already under way."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "maintainer-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+step = "en/simulate/project-handover-to-successor/?step=16#s16"
+title = "Handing a project to a named successor"
+watch = "The simulated handover of the runbook to the named successor; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "evening-walk"
+label = "Simulated effect (nothing is sent)"
+n = 8
+offset = "+1h32m"
+path = "en/use-cases/evening-walk-home/"
+sim = "en/simulate/evening-walk-home/"
+step = "en/simulate/evening-walk-home/?step=8#s8"
+title = "An evening walk home: one notice and nothing more"
+watch = "The simulated notice to two people chosen in advance that contact is lost; no document moves."
 +++
 Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one [cycle](/grand-finale/en/glossary/#cycle) and the scheduler repeats it. Each [challenge](/grand-finale/en/glossary/#challenge) has its own nonce, so a reply from an earlier cycle does not count. [Channels](/grand-finale/en/glossary/#channel) are simulated in this release; real delivery is registered as an [inert adapter](/grand-finale/en/glossary/#inert-adapter).

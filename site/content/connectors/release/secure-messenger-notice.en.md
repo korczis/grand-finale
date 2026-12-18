@@ -8,9 +8,10 @@ title = "A Matrix or Telegram message if you go silent"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/oznameni-v-messengeru/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=secure-messenger-notice,sms-retrieval-notice,email-message,encrypted-archive"
 family = "release"
-graph = "gen/connector-secure-messenger-notice-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Bot message → Outcome record"
+graph_src = "gen/graph/connector-secure-messenger-notice.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "secure-messenger-notice"
@@ -307,10 +308,9 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
+[extra.task]
+path = "en/connectors/release/#alert-a-person-or-a-team"
+title = "Alert a person or a team"
 
 [extra.text]
 configure = ["Create the bot and keep its credentials on the plan's host, nowhere else.", "Ask the recipients to start a chat with the bot or invite it to a private room; on Matrix, choose an encrypted room.", "Write a message without passwords or sensitive content; leave those to the encrypted archive or the document handover.", "Send a test message and agree how the recipients will recognise the real one."]
@@ -364,4 +364,46 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "no-node-agreement"
+label = "The round fails"
+n = 17
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=17#s17"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
 +++

@@ -63,6 +63,26 @@ path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
+family = "detection"
+group = "observation"
+group_label = "Technical observation"
+id = "monitoring-window-observer"
+path = "en/connectors/detection/check-in-window-observer/"
+role = "observer"
+role_label = "observation"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Check-in window observer"
+use_cases = ["late-reply", "contact-outage", "regular-check-in"]
+
+[[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"
 group = "channels"
@@ -79,6 +99,8 @@ title = "Email check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 family = "detection"
 group = "channels"
@@ -95,6 +117,8 @@ title = "SMS check-in"
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
 family = "detection"
 group = "crypto"
@@ -111,6 +135,8 @@ title = "Signed Git commit"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
 family = "detection"
 group = "crypto"
@@ -127,6 +153,8 @@ title = "Passkey"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
 family = "detection"
 group = "crypto"
@@ -141,22 +169,6 @@ status = "proposed"
 status_label = "proposed"
 title = "PGP-signed challenge"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
-
-[[extra.connectors_detection]]
-description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
-family = "detection"
-group = "observation"
-group_label = "Technical observation"
-id = "monitoring-window-observer"
-path = "en/connectors/detection/check-in-window-observer/"
-role = "observer"
-role_label = "observation"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Check-in window observer"
-use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.crumbs]]
 label = "Home"
@@ -222,30 +234,7 @@ id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", ""]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4 Jan 2027, 9:00"
 first = 1
@@ -257,7 +246,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -274,7 +263,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -291,7 +280,7 @@ said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T09:00:00Z"
 date = "11 Jan 2027, 9:00"
 first = 3
@@ -303,7 +292,7 @@ offset = "+7d"
 refused = false
 waited = "7d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
@@ -320,11 +309,11 @@ said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+7d2h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
@@ -341,11 +330,11 @@ said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+7d2h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
@@ -362,11 +351,11 @@ said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+7d2h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
@@ -383,7 +372,7 @@ said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+7d2h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T11:00:00Z"
 date = "11 Jan 2027, 11:00"
 first = 7
@@ -395,7 +384,7 @@ offset = "+7d2h"
 refused = false
 waited = "2h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T11:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
@@ -412,11 +401,11 @@ said = "A friend attests: no contact"
 then = "Valid late reply: stand-down"
 waiting = "Valid late reply: stand-down (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friend-attestation/"
 title = "A friend attests under their own identity"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-12T09:00:00Z"
 date = "12 Jan 2027, 9:00"
 first = 8
@@ -428,7 +417,7 @@ offset = "+8d"
 refused = false
 waited = "22h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
@@ -445,11 +434,11 @@ said = "Valid late reply: stand-down"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "cycle 0 stood down by the principal"
@@ -465,6 +454,11 @@ offset = "+8d"
 said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -556,7 +550,7 @@ scenario = "late-confirmation"
 [extra.sim]
 cycles = 1
 data = "sim/late-confirmation.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

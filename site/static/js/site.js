@@ -1,5 +1,5 @@
-// Alpine components of the site: theme toggle and search (index loaded on first open), the
-// sidebar drawer bridge and the code-window frames. Registered before Alpine starts.
+// The site's shell: the theme toggle, the finder (its index loads on first open), the sidebar
+// drawer bridge, the way back to a scenario and the code-window frames. Registered before Alpine starts.
 (() => {
   const base = () => document.body.dataset.base || '/';
 
@@ -9,7 +9,9 @@
     if (!a || (!location.search && !location.hash)) return;
     const url = new URL(a.href);
     url.search = location.search;
-    url.hash = location.hash;
+    // A section whose anchor is a word has its twin's name on it.
+    const here = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    url.hash = here && here.dataset.altId ? here.dataset.altId : location.hash;
     a.href = url.href;
   });
 
@@ -173,44 +175,200 @@
       },
     }));
 
-    Alpine.data('search', () => ({
-      shown: false,
+    Alpine.data('search', finder);
+  });
+
+  // ------------------------------------------------------------------------------------------
+  // The finder: pages and connectors from gen/nav/search.<lang>.json (derived from the same
+  // registries as the pages), grouped by kind and direction, then, when no name or word matches,
+  // the full text index. Both load on use. Nothing a reader types leaves the page.
+
+  // Lower case, no diacritics, one word per hyphenated word: "E-mailová" and "email" meet.
+  const fold = (t) => (t || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/(?<=\p{L})-(?=\p{L})/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const LIMIT = 6;
+  const starts = (hay, term) => ` ${hay}`.includes(` ${term}`);
+
+  // How well one entry answers: an exact name, then a name in the other language, a word or a
+  // provider it answers to, its name's words, its description. `need` is how many of the words
+  // must be answered.
+  function score(e, q, terms, need) {
+    if (e.name === q) return 100;
+    if (e.alias.includes(q)) return 80;
+    let sum = 0;
+    let met = 0;
+    for (const t of terms) {
+      const worth = starts(e.name, t) ? 10 : e.alias.some((a) => starts(a, t)) ? 7 : starts(e.about, t) ? 2 : 0;
+      sum += worth;
+      met += worth > 0;
+    }
+    return met < need ? 0 : sum / terms.length + (starts(e.name, q) ? 20 : 0);
+  }
+
+  const prepared = (e) => ({
+    ...e,
+    name: fold(e.title),
+    alias: `${e.names || ''} · ${e.words || ''}`.split(' · ').map(fold).filter(Boolean),
+    about: fold(`${e.text} ${e.note || ''} ${e.trail || ''}`),
+  });
+
+  function finder() {
+    const { more, ...kinds } = JSON.parse(document.querySelector('[data-find-kinds]').textContent);
+    const order = Object.keys(kinds);
+    const lang = document.documentElement.lang;
+    const load = async (file) => (await fetch(base() + file)).json();
+    return {
       ready: false,
+      failed: false,
       q: '',
       docs: [],
+      stop: [],
+      texts: null,
       async open() {
         if (document.getElementById('sidebar').getAttribute('aria-modal') === 'true') return;
-        this.shown = true;
-        this.$nextTick(() => this.$refs.q.focus());
+        if (!this.$refs.box.open) this.$refs.box.showModal();
+        this.$refs.q.focus();
         if (this.ready) return;
-        const res = await fetch(`${base()}search_index.${document.documentElement.lang || 'en'}.json`);
-        this.docs = await res.json();
-        this.ready = true;
+        this.failed = false;
+        try {
+          const index = await load(`gen/nav/search.${lang}.json`);
+          this.docs = index.entries.map(prepared);
+          this.stop = index.stop.map(fold);
+          this.ready = true;
+        } catch (e) {
+          this.failed = true;
+        }
       },
       close() {
-        this.shown = false;
+        this.$refs.box.close();
       },
-      get results() {
-        const terms = this.q.toLowerCase().split(/\s+/).filter(Boolean);
-        if (!terms.length) return [];
-        return this.docs
-          .map((d) => {
-            const title = (d.title || '').toLowerCase();
-            const body = `${d.description || ''} ${d.body || ''}`.toLowerCase();
-            let score = 0;
-            for (const t of terms) {
-              if (title.includes(t)) score += 5;
-              else if (body.includes(t)) score += 1;
-              else return null;
-            }
-            const text = `${d.description || ''} ${d.body || ''}`;
-            const at = Math.max(0, text.toLowerCase().indexOf(terms[0]) - 40);
-            return { path: d.url, title: d.title, score, snippet: text.slice(at, at + 140).trim() };
-          })
-          .filter(Boolean)
-          .sort((a, b) => b.score - a.score)
-          .slice(0, 20);
+      slash(e) {
+        if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+        e.preventDefault();
+        this.open();
       },
+      // Down and Up walk the results and come back to the field, Enter in the field opens the best
+      // one; the rest is the browser's.
+      keys(e) {
+        if (e.key === 'Enter' && e.target === this.$refs.q) {
+          e.preventDefault();
+          if (this.total) this.$refs.box.querySelector('[data-find-group] [data-hit]')?.click();
+        }
+        // A search field keeps the first Escape for itself (it clears the text): here it closes.
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          this.close();
+        }
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        const stops = [this.$refs.q, ...this.$refs.box.querySelectorAll('[data-hit], [data-ask]')].filter((x) => x.offsetParent);
+        const at = stops.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+        if (!stops[at]) return;
+        e.preventDefault();
+        stops[at].focus();
+      },
+      get groups() {
+        const q = fold(this.q);
+        if (!q || !this.ready) return [];
+        // A question is asked in whole sentences: its small words say nothing about the answer.
+        const said = q.split(' ');
+        const telling = said.filter((t) => !this.stop.includes(t));
+        const terms = telling.length ? telling : said;
+        const found = this.answers(q, terms, terms.length);
+        if (found.length) return found;
+        // Nothing answers every word: the text may, else whatever answers at least half of them.
+        const told = this.mentions(q, terms);
+        return told.length || terms.length < 2 ? told : this.answers(q, terms, Math.ceil(terms.length / 2));
+      },
+      answers(q, terms, need) {
+        const by = new Map();
+        for (const e of this.docs) {
+          const s = score(e, q, terms, need);
+          if (s) by.set(e.t, [...(by.get(e.t) || []), { ...e, s }]);
+        }
+        const found = [...by].map(([t, all]) => {
+          all.sort((a, b) => b.s - a.s);
+          const rest = all.length > LIMIT && more[t];
+          return {
+            t, label: kinds[t], n: all.length, best: all[0].s, hits: all.slice(0, LIMIT)
+              .map((h) => ({ ...h, path: base() + h.path })),
+            more: rest ? `${rest}?q=${encodeURIComponent(this.q.trim())}` : '',
+          };
+        });
+        // Catalogue filters repeat what the connectors already say, so they close the list.
+        found.sort((a, b) => (a.t === 'filter') - (b.t === 'filter') || b.best - a.best
+          || order.indexOf(a.t) - order.indexOf(b.t));
+        return found;
+      },
+      // The full text, read only when no name, word or description answers.
+      mentions(q, terms) {
+        if (!this.texts) {
+          this.texts = [];
+          load(`search_index.${lang}.json`).then((docs) => {
+            this.texts = docs.map((d) => ({ d, hay: fold(`${d.title} ${d.description} ${d.body}`) }));
+          }, () => { this.failed = true; });
+        }
+        const hits = this.texts.filter((x) => terms.every((t) => starts(x.hay, t))).slice(0, LIMIT)
+          .map(({ d }) => ({ path: d.url, title: d.title, text: d.description }));
+        return hits.length ? [{ t: 'body', label: kinds.body, n: hits.length, hits, more: '' }] : [];
+      },
+      get total() {
+        return this.groups.reduce((sum, g) => sum + g.n, 0);
+      },
+    };
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // Keeping the thread: a detail page leads back to the scenario or the simulation step it was
+  // opened from. Only the address of that page of this site is kept, for this tab.
+  const THREAD = 'gf:thread';
+  const ask = (f) => { try { return f(); } catch (e) { return null; } };
+
+  // A link to a step the simulation does not have opens its start and says so (before the player
+  // reads the address).
+  const story = document.querySelector('[data-story]');
+  const wanted = new URLSearchParams(location.search).get('step');
+  if (story && wanted !== null && !story.querySelector(`[data-step="${CSS.escape(wanted)}"]`)) {
+    history.replaceState(null, '', location.pathname);
+    document.querySelector('[data-step-missing]').hidden = false;
+  } else if (story && wanted !== null && location.hash === `#s${wanted}`) {
+    // Without a script the anchor leads to the step's record; with one the player opens on it, and
+    // the anchor would scroll the page past the player: it returns once the page stands.
+    const whole = location.href;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    addEventListener('load', () => setTimeout(() => {
+      if (location.href === whole.split('#')[0]) history.replaceState(history.state, '', whole);
     }));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const find = document.querySelector('[data-find]');
+    find.hidden = false;
+    find.addEventListener('click', () => {
+      window.FlowbiteInstances.getInstance('Drawer', 'sidebar').hide();
+      // The drawer gives the page back first; the finder then takes the focus.
+      setTimeout(() => window.dispatchEvent(new CustomEvent('gf:find')));
+    });
+
+    const scenario = document.querySelector('[data-thread]');
+    if (scenario) {
+      addEventListener('pagehide', () => ask(() => sessionStorage.setItem(THREAD, JSON.stringify({
+        path: location.pathname + location.search,
+        lang: document.documentElement.lang,
+        title: scenario.dataset.thread,
+        step: new URLSearchParams(location.search).get('step'),
+      }))));
+      return;
+    }
+    const bar = document.querySelector('[data-back]');
+    // A page that explains no part of a scenario ends the journey.
+    if (!bar) ask(() => sessionStorage.removeItem(THREAD));
+    const from = bar && ask(() => JSON.parse(sessionStorage.getItem(THREAD)));
+    if (!from || from.lang !== document.documentElement.lang) return;
+    const home = new URL(base(), location.href);
+    if (!from.path.startsWith(home.pathname)) return;
+    const link = bar.querySelector('a');
+    link.href = from.path;
+    link.textContent = `← ${from.step ? bar.dataset.backStep.replace('{n}', from.step) : bar.dataset.back}: ${from.title}`;
+    bar.hidden = false;
   });
 })();

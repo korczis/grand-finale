@@ -41,6 +41,8 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 family = "detection"
 group = "people"
@@ -57,6 +59,8 @@ title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
 family = "detection"
 group = "people"
@@ -73,6 +77,8 @@ title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
 family = "detection"
 group = "people"
@@ -89,6 +95,8 @@ title = "Legal document verification"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
 family = "detection"
 group = "people"
@@ -105,6 +113,8 @@ title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
 family = "release"
 group = "code"
@@ -125,6 +135,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
 family = "release"
 group = "code"
@@ -145,6 +157,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
 family = "release"
 group = "code"
@@ -165,6 +179,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
 family = "release"
 group = "code"
@@ -185,6 +201,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
 family = "release"
 group = "code"
@@ -205,6 +223,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
 family = "release"
 group = "continuity"
@@ -220,11 +240,13 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
 family = "release"
 group = "continuity"
@@ -245,6 +267,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
 family = "release"
 group = "continuity"
@@ -265,6 +289,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
 family = "release"
 group = "documents"
@@ -285,6 +311,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 family = "release"
 group = "messages"
@@ -305,6 +333,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 family = "release"
 group = "messages"
@@ -325,6 +355,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
 family = "release"
 group = "publication"
@@ -345,6 +377,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
 family = "release"
 group = "publication"
@@ -365,6 +399,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
 family = "release"
 group = "publication"
@@ -385,6 +421,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
 family = "release"
 group = "publication"
@@ -405,6 +443,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
 family = "release"
 group = "publication"
@@ -425,6 +465,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
 family = "release"
 group = "secrets"
@@ -445,6 +487,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
 family = "release"
 group = "secrets"
@@ -465,6 +509,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
 family = "release"
 group = "secrets"
@@ -485,6 +531,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
 family = "release"
 group = "secrets"
@@ -505,6 +553,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
 family = "release"
 group = "secrets"
@@ -545,6 +595,13 @@ id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
 title = "Plan editor"
+
+[[extra.features]]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+id = "separate-effect-conditions"
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+title = "Separate conditions per effect"
 
 [[extra.guide]]
 key = "actions"
@@ -588,64 +645,7 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:recheck", "", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "recheck"
-
-[[extra.player.path.cycles.path]]
-node = "missed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "unmet"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4 Jan 2027, 9:00"
 first = 1
@@ -657,7 +657,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -674,7 +674,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -691,7 +691,7 @@ said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T09:00:00Z"
 date = "11 Jan 2027, 9:00"
 first = 3
@@ -703,7 +703,7 @@ offset = "+7d"
 refused = false
 waited = "7d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
@@ -720,11 +720,11 @@ said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A new cycle opens (+14d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'recheck' (missed cycles 0, activity 0)"
@@ -741,11 +741,11 @@ said = "The policy chose the next step"
 then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "cycle 0 closed as missed"
@@ -762,7 +762,7 @@ said = "The cycle closes"
 then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-18T09:00:00Z"
 date = "18 Jan 2027, 9:00"
 first = 6
@@ -774,7 +774,7 @@ offset = "+14d"
 refused = false
 waited = "7d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
@@ -791,7 +791,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
@@ -808,7 +808,7 @@ said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-25T09:00:00Z"
 date = "25 Jan 2027, 9:00"
 first = 8
@@ -820,7 +820,7 @@ offset = "+21d"
 refused = false
 waited = "7d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
@@ -837,11 +837,11 @@ said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+22d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "policy chose route 'escalate' (missed cycles 1, activity 0)"
@@ -858,11 +858,11 @@ said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+22d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "grace period 5d (bounds 1d..7d)"
@@ -879,11 +879,11 @@ said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+22d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-25T09:00:00Z"
 cycle = 1
 detail = "registered friends asked to attest until 2027-01-30T09:00:00Z"
@@ -900,7 +900,7 @@ said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+22d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-26T09:00:00Z"
 date = "26 Jan 2027, 9:00"
 first = 12
@@ -912,7 +912,7 @@ offset = "+22d"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-26T09:00:00Z"
 cycle = 1
 detail = "friend.ana attests no contact (basis recorded as digest only)"
@@ -929,11 +929,11 @@ said = "A friend attests: no contact"
 then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+22d6h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friend-attestation/"
 title = "A friend attests under their own identity"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-26T15:00:00Z"
 date = "26 Jan 2027, 15:00"
 first = 13
@@ -945,7 +945,7 @@ offset = "+22d6h"
 refused = false
 waited = "6h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-26T15:00:00Z"
 cycle = 1
 detail = "friend.ben attests no contact (basis recorded as digest only)"
@@ -962,11 +962,11 @@ said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+26d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friend-attestation/"
 title = "A friend attests under their own identity"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-30T09:00:00Z"
 date = "30 Jan 2027, 9:00"
 first = 14
@@ -978,7 +978,7 @@ offset = "+26d"
 refused = false
 waited = "3d18h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 no-contact attestation(s), 0 conflicted"
@@ -995,7 +995,7 @@ said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "threshold 3 of 3"
@@ -1012,11 +1012,11 @@ said = "The policy set how many friends must agree"
 then = "The friends' quorum is not met"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
@@ -1033,11 +1033,11 @@ said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friends-quorum/"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-30T09:00:00Z"
 cycle = 1
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
@@ -1053,6 +1053,11 @@ offset = "+26d"
 said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:missed", "missed:challenge.2", "missed:challenge.2", "challenge.2:window.2", "window.2:policy.2", "policy.2:friends", "policy.2:friends", "step-12:friends.2", "step-13:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "window", "policy", "missed", "challenge.2", "challenge.2", "window.2", "policy.2", "friends", "friends", "step-12", "step-13", "friends.2", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
 
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
@@ -1170,7 +1175,7 @@ scenario = "cautious-policy"
 [extra.sim]
 cycles = 2
 data = "sim/cautious-policy.json"
-graph = "gen/graph/journalist-cautious.en.json"
+graph = "gen/graph/run-cautious-policy.en.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist-cautious"
 plan_digest = "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73"

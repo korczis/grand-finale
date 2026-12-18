@@ -63,42 +63,7 @@ path = ""
 label = "Simulace"
 path = "simulace/"
 
-[extra.next]
-path = "simulace/podvrzene-odpovedi/"
-state = "paused"
-state_label = "Pozastaveno"
-title = "Podvržená a znovu použitá odpověď"
-
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", ""]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", ""]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[extra.prev]
-path = "simulace/nedosazena-shoda-uzlu/"
-state = "paused"
-state_label = "Pozastaveno"
-title = "Nedosažená shoda serverů vede na pauzu"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4. 1. 2027, 9:00"
 first = 1
@@ -110,7 +75,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -127,7 +92,7 @@ said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -144,7 +109,7 @@ said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T09:00:00Z"
 date = "11. 1. 2027, 9:00"
 first = 3
@@ -156,7 +121,7 @@ offset = "+7d"
 refused = false
 waited = "7d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
@@ -173,11 +138,11 @@ said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Pravidlo vybralo další krok"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/neznamy-stav/"
 title = "Neznámý stav není mlčení"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
@@ -194,11 +159,11 @@ said = "Pravidlo vybralo další krok"
 then = "Pravidlo určilo, jak dlouho čekat na přátele"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
@@ -215,11 +180,11 @@ said = "Pravidlo určilo, jak dlouho čekat na přátele"
 then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
@@ -236,7 +201,7 @@ said = "Požádáni registrovaní přátelé"
 then = "Přítel potvrzuje: nezastihl/a (Ana)"
 waiting = "Přítel potvrzuje: nezastihl/a (+7d2h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T11:00:00Z"
 date = "11. 1. 2027, 11:00"
 first = 7
@@ -248,7 +213,7 @@ offset = "+7d2h"
 refused = false
 waited = "2h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T11:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
@@ -265,11 +230,11 @@ said = "Přítel potvrzuje: nezastihl/a"
 then = "Pozdní platná odpověď: odvolání"
 waiting = "Pozdní platná odpověď: odvolání (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/atestace-pritele/"
 title = "Přítel potvrzuje pod vlastní identitou"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-12T09:00:00Z"
 date = "12. 1. 2027, 9:00"
 first = 8
@@ -281,7 +246,7 @@ offset = "+8d"
 refused = false
 waited = "22h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
@@ -298,11 +263,11 @@ said = "Pozdní platná odpověď: odvolání"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "cycle 0 stood down by the principal"
@@ -318,6 +283,23 @@ offset = "+8d"
 said = "Cyklus uzavřen"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.next]
+path = "simulace/podvrzene-odpovedi/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Podvržená a znovu použitá odpověď"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+7d2h", "+8d", "+8d"]
+
+[extra.prev]
+path = "simulace/nedosazena-shoda-uzlu/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Nedosažená shoda serverů vede na pauzu"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -336,7 +318,7 @@ title = "Vědomé potvrzení uzavře cyklus"
 [extra.sim]
 cycles = 1
 data = "sim/late-confirmation.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-late-confirmation.cs.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

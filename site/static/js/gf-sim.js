@@ -29,11 +29,13 @@
     const Alpine = window.Alpine;
 
     // The player both pages share: the step (kept in the URL), play, pause, keys and the engine
-    // run. Every step change says which plan node it is on and which edge led there (`gf:step`),
-    // so the graph marks them; `nodes`, `edges` and `offsets` come from the trace computed when
-    // the site was built.
+    // run. Every step change says which node it is on and which edge led there (`gf:step`), so the
+    // graph marks them; `nodes`, `edges` and `offsets` come from the trace computed when the site
+    // was built. The graph is the run's own flowchart (`own`), so a step also says what has
+    // happened so far; only the page about the plan draws the whole plan instead.
     const player = (data, total, nodes = [], offsets = []) => ({
       ready: true,
+      own: true,
       data,
       total,
       nodes,
@@ -54,10 +56,12 @@
       match: false,
       events: 0,
       runs: 0,
-      /** Tell the graph which node the current step is on and which edge led to it. */
-      mark() {
+      /** Tell the graph which node the current step is on and which edge led to it; `show` when the
+       * reader asked for this step, so the page brings it on the screen. */
+      mark(show = false) {
         const i = this.step - 1;
-        window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: this.step, node: this.nodes[i] || '', edge: this.edges[i] || '' } }));
+        const past = this.own ? { nodes: this.nodes.slice(0, i + 1), edges: this.edges.slice(0, i + 1) } : null;
+        window.dispatchEvent(new CustomEvent('gf:step', { detail: { n: this.step, node: this.nodes[i] || '', edge: this.edges[i] || '', past, show } }));
       },
       /** The step's place in the URL. */
       address(url, n) {
@@ -91,8 +95,20 @@
         this.adjusted = false;
         this.copied = '';
         this.write();
-        this.mark();
+        this.mark(true);
         this.focus(true);
+        this.$nextTick(() => this.follow());
+      },
+      /** Beside a graph, bring the current moment of the timeline on the screen, under the
+       * controls: a long run is taller than the window. A phone follows the graph alone. */
+      follow() {
+        const line = document.querySelector('[data-timeline=play] [aria-current=step]');
+        if (!line || innerWidth < 1024) return;
+        const r = line.closest('[data-when]').getBoundingClientRect();
+        const top = document.querySelector('#player [data-scrubber]').getBoundingClientRect().bottom + 16;
+        const by = r.top < top ? r.top - top : Math.max(0, r.bottom + 16 - innerHeight);
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (by) window.scrollBy({ top: by, behavior: reduce ? 'auto' : 'smooth' });
       },
       /** The next step on `node` after the current one (wrapping to the start); a node the
        * trace never reached moves nothing. */
@@ -179,7 +195,8 @@
           this.match = this.digest === fixture.expect.trace_digest && r.trace.status.state === fixture.expect.state;
           document.body.dataset.simDigest = this.digest;
           document.body.dataset.simMatch = String(this.match);
-          window.dispatchEvent(new CustomEvent('gf:trace', { detail: r.trace }));
+          // The engine names the plan's nodes: its path belongs on the drawing of the whole plan.
+          if (!this.own) window.dispatchEvent(new CustomEvent('gf:trace', { detail: r.trace }));
         } catch (e) {
           if (run === this.runs) this.error = String(e.message || e);
         } finally {
@@ -188,9 +205,8 @@
       },
     });
 
-    // One simulation page: its own trace, its steps static in the markup. The graph shows the path
-    // this run took from the start (`path`), so two simulations of one plan never look the same.
-    Alpine.data('gfSim', (data, total, nodes, offsets, edges, path) => ({
+    // One simulation page: its own trace, its steps static in the markup and its own flowchart.
+    Alpine.data('gfSim', (data, total, nodes, offsets, edges) => ({
       ...player(data, total, nodes, offsets),
       edges,
       init() {
@@ -207,8 +223,7 @@
         // Both ways: a node chosen in the graph moves to the next step on it.
         window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
         this.$nextTick(() => {
-          window.dispatchEvent(new CustomEvent('gf:trace', { detail: path }));
-          this.mark();
+          this.mark(Boolean(asked()));
           // A link to a step opens on the player, wherever the browser put the anchor.
           if (asked()) this.focus(false, true);
         });
@@ -270,11 +285,13 @@
       },
     }));
 
-    // How it works (one plan, many situations) and a lesson's practice. A situation brings its own steps (a
-    // grand-finale.case/v1 file derived from the engine's trace); the chosen one and the step are
+    // How it works (one plan, many situations) and a lesson's practice. A situation brings its own
+    // steps and its own flowchart (a grand-finale.case/v1 file derived from the engine's trace);
+    // `whole` shows them on the graph of the whole plan instead. The chosen one and the step are
     // kept in the URL (?case=<scenario>&step=N), and back and forward move between situations.
-    Alpine.data('gfCases', (cases, first) => ({
+    Alpine.data('gfCases', (cases, first, whole = false) => ({
       ...player('', 0),
+      own: !whole,
       ready: false,
       cases,
       id: first,
@@ -345,16 +362,16 @@
           this.chosen = c;
           this.data = base() + c.data;
           this.total = c.steps.length;
-          this.nodes = c.steps.map((s) => s.node);
-          this.edges = c.steps.map((s) => s.edge);
+          this.nodes = whole ? c.plan.nodes : c.steps.map((s) => s.node);
+          this.edges = whole ? c.plan.edges : c.steps.map((s) => s.edge);
           this.offsets = c.steps.map((s) => s.offset);
           this.labels = c.steps.map((s) => s.label);
           this.loading = false;
           this.ready = true;
           this.ask(step);
-          // The path this situation took, from the same trace the steps come from.
-          window.dispatchEvent(new CustomEvent('gf:trace', { detail: c.path }));
-          this.mark();
+          // The path this situation took through the plan, from the same trace as the steps.
+          if (whole) window.dispatchEvent(new CustomEvent('gf:trace', { detail: c.plan.path }));
+          this.mark(show);
           if (show) this.$nextTick(() => this.focus(false, true));
         } catch (e) {
           if (this.id !== id) return;
@@ -382,10 +399,11 @@
       },
       /** The step shown now; an empty one until the situation is loaded. */
       get now() {
-        return this.chosen ? this.chosen.steps[this.step - 1] : {};
+        if (!this.chosen) return {};
+        const s = this.chosen.steps[this.step - 1];
+        return whole ? { ...s, node_name: this.chosen.plan.names[this.step - 1] } : s;
       },
-      /** The graph projection of the chosen situation's plan: a page whose situations run on
-       * several plans shows this one. */
+      /** The flowchart of the chosen situation: the page shows this one of its drawings. */
       get graph() {
         return this.cases.find((c) => c.id === this.id).graph;
       },

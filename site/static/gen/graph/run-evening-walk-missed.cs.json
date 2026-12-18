@@ -1,0 +1,176 @@
+{
+  "edges": [
+    {
+      "from": "challenge",
+      "from_label": "Večerní cesta domů: Výzva odeslána (simulovaně)",
+      "id": "challenge:window",
+      "outcome": "+1h30m",
+      "to": "window",
+      "to_label": "Ověřené mlčení: kanály zdravé po celé okno"
+    },
+    {
+      "from": "window",
+      "from_label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "id": "window:notice-contact",
+      "outcome": "+1h30m",
+      "to": "notice-contact",
+      "to_label": "Začíná kolo shody serverů"
+    },
+    {
+      "from": "step-5",
+      "from_label": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "id": "step-5:notice-contact.2",
+      "outcome": "+1h31m",
+      "to": "notice-contact.2",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "step-6",
+      "from_label": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "id": "step-6:notice-contact.2",
+      "outcome": "+1h32m",
+      "to": "notice-contact.2",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "notice-contact",
+      "from_label": "Začíná kolo shody serverů",
+      "id": "notice-contact:notice-contact.2",
+      "outcome": "+1h32m",
+      "to": "notice-contact.2",
+      "to_label": "Servery plánu se shodly, běží ochranná lhůta"
+    },
+    {
+      "from": "notice-contact.2",
+      "from_label": "Servery plánu se shodly, běží ochranná lhůta",
+      "id": "notice-contact.2:notice-contact.3",
+      "outcome": "+1h32m",
+      "to": "notice-contact.3",
+      "to_label": "Bezpečnostní upozornění (simulovaně): sestra, spolubydlící"
+    }
+  ],
+  "lang": "cs",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "Výzva k ozvání",
+      "kind_text": "Vydá čerstvou výzvu vázanou na cyklus na zvolených kanálech.",
+      "label": "Večerní cesta domů: Výzva odeslána (simulovaně)",
+      "outcomes": [
+        "+1h30m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Večerní cesta domů: Výzva odeslána (simulovaně)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Čas na odpověď",
+      "kind_text": "Čeká na vědomé potvrzení; mlčení se počítá jen při ověřeném zdraví kanálů po celé okno.",
+      "label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "outcomes": [
+        "+1h30m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Ověřené mlčení: kanály zdravé po celé okno",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact",
+      "kind": "component",
+      "kind_name": "Dotaz na servery",
+      "kind_text": "Servery plánu potvrdí, jestli vidí stejný stav. Bez jejich shody se nic nestane.",
+      "label": "Začíná kolo shody serverů",
+      "outcomes": [
+        "+1h32m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Začíná kolo shody serverů",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-contact",
+      "id": "step-5",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "outcomes": [
+        "+1h31m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Server A: Server plánu potvrzuje stejný stav (server A)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "notice-contact",
+      "id": "step-6",
+      "kind": "complete",
+      "kind_name": "Přijato",
+      "kind_text": "Důkaz, který při příchodu prošel kontrolou.",
+      "label": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "outcomes": [
+        "+1h32m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Server B: Server plánu potvrzuje stejný stav (server B)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact.2",
+      "kind": "branch",
+      "kind_name": "Kontrola",
+      "kind_text": "Otázka, na kterou plán odpoví, než jde dál.",
+      "label": "Servery plánu se shodly, běží ochranná lhůta",
+      "outcomes": [
+        "+1h32m"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implementováno v simulovaném jádře",
+      "sub": "Servery plánu se shodly, běží ochranná lhůta",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "notice-contact.3",
+      "kind": "effect",
+      "kind_name": "Účinek",
+      "kind_text": "Co by plán způsobil. V tomto vydání jen simulace.",
+      "label": "Bezpečnostní upozornění (simulovaně): sestra, spolubydlící",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "simulated",
+      "status_label": "simulováno",
+      "sub": "Bezpečnostní upozornění (simulovaně): sestra, spolubydlící",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-evening-walk-missed",
+  "schema": "grand-finale.graph/v1"
+}

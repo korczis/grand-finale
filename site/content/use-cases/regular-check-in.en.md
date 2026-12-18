@@ -49,22 +49,8 @@ path = "en/for/walking-home-at-night/"
 title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.connectors_detection]]
-description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "email-check-in"
-path = "en/connectors/detection/email-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "Email check-in"
-use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
 family = "detection"
 group = "channels"
@@ -81,70 +67,8 @@ title = "SMS check-in"
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_detection]]
-description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "mobile-push"
-path = "en/connectors/detection/mobile-push-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Phone notification"
-use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
-
-[[extra.connectors_detection]]
-description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "telegram-bot"
-path = "en/connectors/detection/telegram-bot-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Telegram bot"
-use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
-
-[[extra.connectors_detection]]
-description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "matrix-check-in"
-path = "en/connectors/detection/matrix-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Matrix check-in"
-use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
-
-[[extra.connectors_detection]]
-description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "team-chat-check-in"
-path = "en/connectors/detection/slack-discord-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Slack or Discord check-in"
-use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
 family = "detection"
 group = "crypto"
@@ -161,6 +85,98 @@ title = "Signed Git commit"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "email-check-in"
+path = "en/connectors/detection/email-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "Email check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "mobile-push"
+path = "en/connectors/detection/mobile-push-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Phone notification"
+use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "telegram-bot"
+path = "en/connectors/detection/telegram-bot-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Telegram bot"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "matrix-check-in"
+path = "en/connectors/detection/matrix-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Matrix check-in"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "team-chat-check-in"
+path = "en/connectors/detection/slack-discord-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Slack or Discord check-in"
+use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
 family = "detection"
 group = "crypto"
@@ -177,6 +193,8 @@ title = "Passkey"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
 family = "detection"
 group = "crypto"
@@ -193,6 +211,8 @@ title = "PGP-signed challenge"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
@@ -209,6 +229,8 @@ title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
 family = "detection"
 group = "crypto"
@@ -225,6 +247,8 @@ title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 family = "detection"
 group = "observation"
@@ -241,6 +265,8 @@ title = "Scheduled heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
 family = "detection"
 group = "observation"
@@ -326,48 +352,7 @@ id = "response-received"
 path = "en/activity/response-received/"
 title = "Response received: your deliberate answer to the challenge"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed"]
-nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
-offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4 Jan 2027, 9:00"
 first = 1
@@ -379,7 +364,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -396,7 +381,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+2d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -413,7 +398,7 @@ said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+2d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-06T09:00:00Z"
 date = "6 Jan 2027, 9:00"
 first = 3
@@ -425,7 +410,7 @@ offset = "+2d"
 refused = false
 waited = "2d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
@@ -442,11 +427,11 @@ said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/deliberate-confirmation/"
 title = "A deliberate confirmation closes the cycle"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
@@ -463,11 +448,11 @@ said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/deliberate-confirmation/"
 title = "A deliberate confirmation closes the cycle"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "cycle 0 closed as confirmed"
@@ -484,7 +469,7 @@ said = "The cycle closes"
 then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-18T09:00:00Z"
 date = "18 Jan 2027, 9:00"
 first = 6
@@ -496,7 +481,7 @@ offset = "+14d"
 refused = false
 waited = "12d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
@@ -513,7 +498,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+15d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
@@ -530,7 +515,7 @@ said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+15d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-19T09:00:00Z"
 date = "19 Jan 2027, 9:00"
 first = 8
@@ -542,7 +527,7 @@ offset = "+15d"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
@@ -559,11 +544,11 @@ said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/deliberate-confirmation/"
 title = "A deliberate confirmation closes the cycle"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "1 valid confirmation(s), 1 required"
@@ -580,11 +565,11 @@ said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/deliberate-confirmation/"
 title = "A deliberate confirmation closes the cycle"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "cycle 1 closed as confirmed"
@@ -600,6 +585,11 @@ offset = "+15d"
 said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.player]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "challenge.2:window.2", "window.2:confirmed.2"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "window.2", "confirmed.2"]
+offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
@@ -706,7 +696,7 @@ scenario = "timely-confirmation"
 [extra.sim]
 cycles = 2
 data = "sim/timely-confirmation.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-timely-confirmation.en.json"
 now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

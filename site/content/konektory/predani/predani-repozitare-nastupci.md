@@ -8,9 +8,10 @@ title = "Převod repozitáře na nástupce podle pravidel forge"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/repository-transfer-to-successor/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=repository-succession,collaborator-access,source-archive,repository-visibility"
 family = "release"
-graph = "gen/connector-repository-succession-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Autorizace převodu → Žádost u forge a přijetí → Záznam výsledku"
+graph_src = "gen/graph/connector-repository-succession.cs.json"
 group = "code"
 group_label = "Kód, repozitáře a infrastruktura"
 id = "repository-succession"
@@ -204,7 +205,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -284,7 +285,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -299,9 +300,13 @@ path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[extra.task]
+path = "konektory/predani/#predat-spravu-nebo-spustit-postup"
+title = "Předat správu nebo spustit postup"
 
 [extra.text]
 configure = ["Vyber repozitáře a pro každý jednoho nástupce.", "Ověř účet nástupce přímo s ním, ne podle jména na profilu.", "Pokud forge nabízí vlastní nastavení nástupce účtu, použij ho; plán ho jen doplní.", "Domluv se s nástupcem, že převod přijme, a jak dlouho na to podle forge má.", "Vyzkoušej v simulaci, co se stane, když se koordinátoři neshodnou."]
@@ -355,4 +360,67 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.use_cases]]
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
+id = "maintainer-handover"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "maintainer-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+13d1h"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+step = "simulace/predani-projektu-nastupci/?step=16#s16"
+title = "Předání projektu jmenovanému nástupci"
+watch = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "no-node-agreement"
+label = "Kolo bez shody"
+n = 17
+offset = "+12d"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+step = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+title = "Nedosažená shoda serverů vede na pauzu"
+watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
 +++

@@ -8,9 +8,10 @@ title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/sms-retrieval-notice/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=sms-retrieval-notice,email-message,private-document-handover,encrypted-archive"
 family = "release"
-graph = "gen/connector-sms-retrieval-notice-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Povolení účinku → Odeslání SMS → Záznam výsledku"
+graph_src = "gen/graph/connector-sms-retrieval-notice.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "sms-retrieval-notice"
@@ -357,6 +358,10 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
+[extra.task]
+path = "konektory/predani/#upozornit-cloveka-nebo-tym"
+title = "Upozornit člověka nebo tým"
+
 [extra.text]
 configure = ["S každým příjemcem se předem domluv, kde si případnou zprávu vyzvedne a čím se tam prokáže.", "Napiš krátký text bez obsahu a bez tajemství: kdo píše, že něco čeká a kde.", "Ověř čísla zkušební SMS a domluvte se, jak pravou zprávu pozná.", "Připoj SMS k účinku, na který upozorňuje, aby odešla jen spolu s ním."]
 demo = "Simulace předání archivu ukáže, kdy plán smí účinek spustit a že proběhne jednou. Oznámení SMS je samostatný účinek, který jde stejným řetězcem jako předání, na které upozorňuje."
@@ -409,4 +414,46 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "no-node-agreement"
+label = "Kolo bez shody"
+n = 17
+offset = "+12d"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+step = "simulace/nedosazena-shoda-uzlu/?step=17#s17"
+title = "Nedosažená shoda serverů vede na pauzu"
+watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
 +++

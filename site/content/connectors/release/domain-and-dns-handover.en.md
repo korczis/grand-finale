@@ -8,9 +8,10 @@ title = "Handing a domain and its DNS to a successor, registrar's way"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/predani-domeny-a-dns/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=domain-dns-handover,pages-publication,static-website,infrastructure-runbook"
 family = "release"
-graph = "gen/connector-domain-dns-handover-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Handover authorization → Registrar's process → Outcome record"
+graph_src = "gen/graph/connector-domain-dns-handover.en.json"
 group = "code"
 group_label = "Code, repositories and infrastructure"
 id = "domain-dns-handover"
@@ -233,7 +234,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -253,7 +254,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Repository transfer to a successor"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -291,6 +292,10 @@ title = "People you trust"
 id = "server-agreement"
 path = "en/topics/server-agreement/"
 title = "Servers must agree"
+
+[extra.task]
+path = "en/connectors/release/#hand-over-control-or-run-a-procedure"
+title = "Hand over control or run a procedure"
 
 [extra.text]
 configure = ["List your domains, where they are registered and where their DNS is hosted.", "Find out what the registrar offers: adding a user, a contact change, a registrant change, and their deadlines.", "Pay for the domain well ahead and turn on auto-renewal.", "Verify the successor's registrar account with them directly.", "Give this effect strict conditions and check in the simulation that nothing happens without coordinator agreement."]
@@ -344,4 +349,46 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "no-node-agreement"
+label = "The round fails"
+n = 17
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=17#s17"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++

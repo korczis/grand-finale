@@ -8,9 +8,10 @@ title = "A signed event that triggers someone else's system or workflow"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/webhook-externiho-workflow/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=external-workflow-webhook,public-document,static-website,authorized-workflow"
 family = "release"
-graph = "gen/connector-external-workflow-webhook-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Signed event to the receiver → Outcome record"
+graph_src = "gen/graph/connector-external-workflow-webhook.en.json"
 group = "publication"
 group_label = "Publication"
 id = "external-workflow-webhook"
@@ -231,15 +232,9 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
+[extra.task]
+path = "en/connectors/release/#hand-over-control-or-run-a-procedure"
+title = "Hand over control or run a procedure"
 
 [extra.text]
 configure = ["Agree with the receiving system's operator what the event triggers and who approves it.", "Give them the plan's public key and check that they really verify the signature and the one-time number.", "Make sure the event carries nothing beyond the plan fingerprint, cycle, effect and one-time number.", "Decide what should happen when the receiver does not answer or refuses the event.", "Check in the simulation that nothing is sent without coordinator agreement."]
@@ -293,4 +288,46 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "no-node-agreement"
+label = "The round fails"
+n = 17
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=17#s17"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
 +++

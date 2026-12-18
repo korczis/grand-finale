@@ -6,7 +6,7 @@
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
 {%- set total = ex.steps | length %}
-<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }}, {{ ex.player.path | json_encode() }})" @keydown.window="key($event)">
+<div x-data="gfSim('{{ base }}{{ ex.sim.data }}', {{ total }}, {{ ex.player.nodes | json_encode() }}, {{ ex.player.offsets | json_encode() }}, {{ ex.player.edges | json_encode() }})" @keydown.window="key($event)">
 <div x-data="gfViews({{ ex.views | json_encode() }})" data-scenario-views>
 <header class="mb-6">
   <p class="mb-3 flex flex-wrap items-center gap-2">{% set sv = ex.sim.state %}{% set svl = ex.sim.state_label %}{% include "gf/parts/state.html" %}<span class="inline-flex items-center gap-2 rounded-base bg-neutral-secondary-medium px-3 py-1 text-sm font-medium text-heading" data-ribbon><span aria-hidden="true">◇</span>{{ trans(key="story_ribbon", lang=lang) }}</span></p>
@@ -75,6 +75,7 @@
 <section id="view-audit" data-view="audit" x-show="view === 'audit'" x-cloak :role="'tabpanel'" aria-labelledby="view-audit-h" class="mt-6">
   <h2 id="view-audit-h" class="text-2xl font-bold text-heading">{{ trans(key="view_audit", lang=lang) }}</h2>
   <p class="mt-3 max-w-3xl text-base text-body">{{ trans(key="view_audit_lead", lang=lang) }}</p>
+  {%- if ex.record is defined %}<p class="mt-2 max-w-3xl text-base text-body" data-record-note>{{ trans(key="view_audit_order", lang=lang) }}</p>{% endif %}
   <div class="mt-4">{% set r_ids = true %}{% include "gf/parts/record_table.html" %}</div>
 </section>
 

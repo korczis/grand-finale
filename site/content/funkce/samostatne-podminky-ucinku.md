@@ -42,10 +42,10 @@ config = """
 """
 config_pointer = "/nodes/6"
 graph = "gen/plan-release.svg"
-graph_alt = "Graf referenčního plánu: Samostatné podmínky každého účinku"
-graph_focus = "release"
-graph_src = "gen/graph/journalist.cs.json"
-graphs = ["gen/graph/family-legacy.cs.json", "gen/graph/journalist.cs.json"]
+graph_alt = "Jak to funguje: Samostatné podmínky každého účinku"
+graph_focus = "quiet"
+graph_src = "gen/graph/feature-separate-effect-conditions.cs.json"
+graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-partition-recovery.cs.json"]
 id = "separate-effect-conditions"
 kind = "feature"
 lang = "cs"
@@ -101,7 +101,7 @@ title = "Sólo na cestách: odvolání poslané předem nestačí"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/family-legacy.cs.json"
+graph = "gen/graph/run-family-archive-handover.cs.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.cs.json"
@@ -112,7 +112,7 @@ title = "Archiv převezme určený příjemce"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -121,9 +121,9 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+11d1h"
 said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
@@ -169,7 +169,7 @@ title = "Předání digitálního archivu určenému příjemci"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-cancel-during-hold.cs.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -181,7 +181,7 @@ title = "Zastavíš to v ochranné lhůtě"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -190,9 +190,9 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Přijato"
 offset = "+10d12h"
 said = "Tvoje odvolání: nic se nestane"
 then = "Cyklus uzavřen"
@@ -223,7 +223,7 @@ title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 [[extra.cases]]
 end = "effected"
 end_label = "Dojde k předání (simulace)"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-partition-recovery.cs.json"
 id = "partition-recovery"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/partition-recovery.cs.json"
@@ -234,7 +234,7 @@ title = "Síť se rozdělí a zase spojí"
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.4:release.5"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "Předání proběhlo (jen v simulaci)"
@@ -243,9 +243,9 @@ kind = "intent"
 kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 20
-node = "release"
+node = "release.5"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Účinek"
 offset = "+12d1h"
 said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
@@ -349,7 +349,7 @@ href = "funkce/samostatne-podminky-ucinku/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 4
+count = 5
 href = "funkce/samostatne-podminky-ucinku/#use-cases"
 surface = "situations"
 
@@ -402,6 +402,10 @@ id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
 
+[extra.task]
+path = "funkce/#urcit-co-se-stane"
+title = "Určit, co se stane"
+
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs"
@@ -429,6 +433,13 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
+description = "Tomáš si nastaví přísnější pravidlo: dva podpisy, které by jinde stačily, tu nestačí a plán se zastaví."
+id = "cautious-policy"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.use_cases]]
 description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
@@ -441,5 +452,75 @@ id = "planned-absence"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=15#s15"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "cautious-policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "maintainer-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+13d1h"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+step = "simulace/predani-projektu-nastupci/?step=16#s16"
+title = "Předání projektu jmenovanému nástupci"
+watch = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "planned-absence"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 20
+offset = "+24d1h"
+path = "scenare/planovana-nepritomnost/"
+sim = "simulace/planovana-nepritomnost/"
+step = "simulace/planovana-nepritomnost/?step=20#s20"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++
 Uzel `action` nese [účinek](/grand-finale/slovnik/#action), vlastní práh [shody serverů](/grand-finale/slovnik/#node-agreement), počet kol a [ochrannou lhůtu](/grand-finale/slovnik/#hold). Graf jednoho [cyklu](/grand-finale/slovnik/#cycle) dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v [plánu](/grand-finale/slovnik/#plan) práce.

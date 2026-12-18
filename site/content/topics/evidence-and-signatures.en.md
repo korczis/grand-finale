@@ -8,8 +8,8 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 73
-graphs = ["gen/graph/journalist.en.json"]
+count = 70
+graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "Evidence and signatures · Grand Finale"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-forged-and-replayed.en.json"
 id = "forged-and-replayed"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "review"]
 released = []
@@ -34,7 +34,7 @@ title = "Someone forges your reply"
 at = "2027-01-28T09:00:00Z"
 cycle = 1
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -45,7 +45,7 @@ label = "The friends' quorum is not met"
 n = 20
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+24d"
 said = "The friends' quorum is not met"
 then = "The plan pauses"
@@ -91,7 +91,7 @@ title = "Forged and replayed replies"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-automated-activity.en.json"
 id = "automated-activity"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "review"]
 released = []
@@ -103,7 +103,7 @@ title = "Only automation is active"
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
-edge = "friends:collected"
+edge = "friends.2:quorum"
 engine_rule = "quorum.unmet"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -114,7 +114,7 @@ label = "The friends' quorum is not met"
 n = 13
 node = "quorum"
 node_kind = "quorum"
-node_name = "Friends agree"
+node_name = "Did enough friends confirm?"
 offset = "+10d"
 said = "The friends' quorum is not met"
 then = "The plan pauses"
@@ -150,7 +150,7 @@ title = "Activity is not confirmation"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-timely-confirmation.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
 released = []
@@ -162,7 +162,7 @@ title = "You reply in time"
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
-edge = "challenge:issued"
+edge = "step-8:window.2"
 engine_rule = "evidence.accepted.deliberate_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -171,9 +171,9 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"
 n = 8
-node = "window"
+node = "step-8"
 node_kind = "window"
-node_name = "Time to reply"
+node_name = "Accepted"
 offset = "+15d"
 said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
@@ -456,6 +456,11 @@ path = "en/connectors/detection/email-check-in/"
 title = "Email check-in: answer the challenge, not just open it"
 
 [[extra.groups.items]]
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.groups.items]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
 path = "en/connectors/detection/mobile-push-check-in/"
 title = "Check in from a phone notification with one tap"
@@ -509,26 +514,6 @@ title = "An event webhook: what happens around you, not proof it is you"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 path = "en/connectors/detection/scheduled-heartbeat/"
 title = "A scheduled heartbeat, and why automation cannot confirm you"
-
-[[extra.groups.items]]
-description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
-path = "en/connectors/release/encrypted-archive/"
-title = "An encrypted evidence archive for an editor or a lawyer"
-
-[[extra.groups.items]]
-description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
-path = "en/connectors/release/secure-messenger-notice/"
-title = "A Matrix or Telegram message if you go silent"
-
-[[extra.groups.items]]
-description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
-path = "en/connectors/release/public-evidence-archive/"
-title = "A public evidence archive with fingerprints, under strict rules"
-
-[[extra.groups.items]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
-path = "en/connectors/release/content-addressed-storage/"
-title = "Publishing to IPFS-like storage, where nothing can be deleted"
 
 [[extra.groups]]
 at = "en/about/"

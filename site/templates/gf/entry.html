@@ -10,7 +10,7 @@
   <img src="{{ base }}{{ ex.portrait }}" alt="" width="768" height="480" class="aspect-[16/10] w-full rounded-base object-cover md:w-80" data-portrait>
   {%- endif %}
   <div class="max-w-3xl">
-    <a href="{{ base }}{{ ex.kind_path }}" class="mb-3 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand-softer px-3 text-sm font-medium text-fg-brand hover:underline">{{ ex.kind_singular }}</a>
+    <a href="{{ base }}{{ ex.kind_path }}" class="mb-3 inline-flex min-h-11 items-center gap-2 rounded-base bg-brand-softer px-3 text-sm font-medium text-fg-brand hover:underline dark:bg-brand-soft dark:text-white">{{ ex.kind_singular }}</a>
     <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
     <p class="mt-4 text-lg leading-relaxed text-body md:text-xl">{{ ex.lead }}</p>
   </div>
@@ -43,11 +43,15 @@
       <h2 id="steps-h" class="mb-4 text-xl font-bold text-heading">{{ trans(key="catalog_steps", lang=lang) }}</h2>
       <ol class="relative space-y-6 border-s border-default ms-4">
         {%- for s in ex.steps %}
-        <li class="ms-8"><span class="absolute -start-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-softer text-sm font-bold text-fg-brand ring-4 ring-neutral-primary">{{ loop.index }}</span><p class="pt-1 text-body">{{ s }}</p></li>
+        <li class="ms-8"><span class="absolute -start-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-softer text-sm font-bold text-fg-brand ring-4 ring-neutral-primary dark:bg-brand-soft dark:text-white">{{ loop.index }}</span><p class="pt-1 text-body">{{ s }}</p></li>
         {%- endfor %}
       </ol>
     </section>
     {%- endif %}
+    <section id="context" class="mt-10 scroll-mt-20" aria-labelledby="context-h">
+      <h2 id="context-h" class="mb-4 text-xl font-bold text-heading">{{ trans(key="diagram_moment", lang=lang) }}</h2>
+      {% set g_src = ex.graph_src %}{% set g_max = 620 %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
+    </section>
   </div>
   <aside class="hidden lg:block" aria-labelledby="onpage">
     <nav class="sticky top-24 rounded-base border border-default bg-neutral-primary p-4">
@@ -57,6 +61,7 @@
         <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#consequences">{{ trans(key="catalog_consequences", lang=lang) }}</a></li>
         {%- if ex.example %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#example">{{ trans(key="catalog_example", lang=lang) }}</a></li>{% endif %}
         {%- if ex.steps | length > 0 %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#steps">{{ trans(key="catalog_steps", lang=lang) }}</a></li>{% endif %}
+        <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#context">{{ trans(key="diagram_moment", lang=lang) }}</a></li>
         <li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#moments">{{ trans(key="catalog_moments", lang=lang) }}</a></li>
         {%- if ex.trace | length > 0 %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#trace">{{ trans(key="catalog_trace", lang=lang) }}</a></li>{% endif %}
         {%- if ex.faq | length > 0 %}<li><a class="flex min-h-11 items-center text-body hover:text-fg-brand" href="#faq">{{ trans(key="catalog_faq", lang=lang) }}</a></li>{% endif %}

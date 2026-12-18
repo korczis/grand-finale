@@ -75,42 +75,7 @@ path = "en/"
 label = "Simulation"
 path = "en/simulate/"
 
-[extra.next]
-path = "en/simulate/confidential-bundle-release/"
-state = "awaiting"
-state_label = "Waiting"
-title = "A confidential bundle and a stand-down in the hold"
-
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
-nodes = ["schedule", "challenge", "window", "review"]
-offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "unknown"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
-
-[extra.prev]
-path = "en/simulate/friend-confirmation/"
-state = "awaiting"
-state_label = "Waiting"
-title = "A friend's confirmation closes the cycle"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4 Jan 2027, 9:00"
 first = 1
@@ -122,7 +87,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -139,7 +104,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Unknown: the observation is incomplete (+7d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -156,7 +121,7 @@ said = "Challenge issued (simulated)"
 then = "Unknown: the observation is incomplete"
 waiting = "Unknown: the observation is incomplete (+7d1h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T10:00:00Z"
 date = "11 Jan 2027, 10:00"
 first = 3
@@ -168,7 +133,7 @@ offset = "+7d1h"
 refused = false
 waited = "7d1h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
@@ -185,11 +150,11 @@ said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
@@ -206,6 +171,23 @@ said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
+[extra.next]
+path = "en/simulate/confidential-bundle-release/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A confidential bundle and a stand-down in the hold"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:review"]
+nodes = ["challenge", "challenge", "window", "review"]
+offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
+
+[extra.prev]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"
@@ -216,7 +198,7 @@ title = "Unknown is not silence"
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-channel-outage.en.json"
 now = "2027-01-12T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

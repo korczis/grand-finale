@@ -49,6 +49,8 @@ path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
 family = "release"
 group = "code"
@@ -69,6 +71,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
 family = "release"
 group = "code"
@@ -84,11 +88,13 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání repozitáře nástupci"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s nejmenší rolí, která stačí. Přístup jde kdykoli odebrat, vlastnictví zůstává tobě."
 family = "release"
 group = "code"
@@ -109,6 +115,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní vydání, které sis připravil a zkontroloval: poslední verzi, poznámky a informaci, kdo projekt převzal. Jakmile je venku, kopie zůstanou."
 family = "release"
 group = "code"
@@ -129,6 +137,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
 family = "release"
 group = "code"
@@ -144,11 +154,13 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
 family = "release"
 group = "code"
@@ -169,6 +181,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
 family = "release"
 group = "code"
@@ -184,11 +198,13 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
 family = "release"
 group = "continuity"
@@ -209,6 +225,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
 family = "release"
 group = "continuity"
@@ -229,6 +247,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
 family = "release"
 group = "documents"
@@ -249,6 +269,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
 family = "release"
 group = "documents"
@@ -269,6 +291,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
 family = "release"
 group = "documents"
@@ -289,6 +313,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
 family = "release"
 group = "messages"
@@ -309,6 +335,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
 family = "release"
 group = "messages"
@@ -329,6 +357,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
 family = "release"
 group = "messages"
@@ -349,6 +379,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
@@ -369,6 +401,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
 family = "release"
 group = "publication"
@@ -389,6 +423,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní článek, který sis předem připravil a schválil, na tvém blogu nebo v redakčním systému. Čtečky a agregátory si ho stáhnou okamžitě."
 family = "release"
 group = "publication"
@@ -409,6 +445,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
 family = "release"
 group = "publication"
@@ -429,6 +467,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
 family = "release"
 group = "publication"
@@ -449,6 +489,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
 family = "release"
 group = "publication"
@@ -469,6 +511,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují."
 family = "release"
 group = "publication"
@@ -489,6 +533,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
 family = "release"
 group = "secrets"
@@ -509,6 +555,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
 family = "release"
 group = "secrets"
@@ -529,6 +577,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
 family = "release"
 group = "secrets"
@@ -549,6 +599,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno pravidlo, jedno předání, pak změna všech tajemství."
 family = "release"
 group = "secrets"
@@ -637,38 +689,7 @@ id = "stand-down-received"
 path = "udalosti/odvolani-prijato/"
 title = "Odvolání přijato: tvůj podpis cyklus zastaví"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4. 1. 2027, 9:00"
 first = 1
@@ -680,7 +701,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -697,7 +718,7 @@ said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -714,7 +735,7 @@ said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T09:00:00Z"
 date = "11. 1. 2027, 9:00"
 first = 3
@@ -726,7 +747,7 @@ offset = "+7d"
 refused = false
 waited = "7d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
@@ -743,11 +764,11 @@ said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Pravidlo vybralo další krok"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/neznamy-stav/"
 title = "Neznámý stav není mlčení"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
@@ -764,11 +785,11 @@ said = "Pravidlo vybralo další krok"
 then = "Pravidlo určilo, jak dlouho čekat na přátele"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
@@ -785,11 +806,11 @@ said = "Pravidlo určilo, jak dlouho čekat na přátele"
 then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
@@ -806,7 +827,7 @@ said = "Požádáni registrovaní přátelé"
 then = "Přítel potvrzuje: nezastihl/a (Ana)"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-12T09:00:00Z"
 date = "12. 1. 2027, 9:00"
 first = 7
@@ -818,7 +839,7 @@ offset = "+8d"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
@@ -835,11 +856,11 @@ said = "Přítel potvrzuje: nezastihl/a"
 then = "Přítel potvrzuje: nezastihl/a (Ben)"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/atestace-pritele/"
 title = "Přítel potvrzuje pod vlastní identitou"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-12T15:00:00Z"
 date = "12. 1. 2027, 15:00"
 first = 8
@@ -851,7 +872,7 @@ offset = "+8d6h"
 refused = false
 waited = "6h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
@@ -868,11 +889,11 @@ said = "Přítel potvrzuje: nezastihl/a"
 then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/atestace-pritele/"
 title = "Přítel potvrzuje pod vlastní identitou"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T09:00:00Z"
 date = "14. 1. 2027, 9:00"
 first = 9
@@ -884,7 +905,7 @@ offset = "+10d"
 refused = false
 waited = "1d18h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
@@ -901,7 +922,7 @@ said = "Okno přátel skončilo"
 then = "Pravidlo určilo, kolik přátel se musí shodnout"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
@@ -918,11 +939,11 @@ said = "Pravidlo určilo, kolik přátel se musí shodnout"
 then = "Shoda přátel splněna"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/politika-navrhuje/"
 title = "Politika navrhuje, hostitel rozhoduje"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
@@ -939,11 +960,11 @@ said = "Shoda přátel splněna"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/shoda-pratel/"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
@@ -960,7 +981,7 @@ said = "Začíná kolo shody serverů"
 then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T10:00:00Z"
 date = "14. 1. 2027, 10:00"
 first = 13
@@ -972,7 +993,7 @@ offset = "+10d1h"
 refused = false
 waited = "1h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
@@ -989,7 +1010,7 @@ said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu potvrzuje stejný stav (server B)"
 waiting = "Tvoje odvolání: nic se nestane (+10d12h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
@@ -1006,7 +1027,7 @@ said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Tvoje odvolání: nic se nestane (+10d12h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
@@ -1023,11 +1044,11 @@ said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Tvoje odvolání: nic se nestane"
 waiting = "Tvoje odvolání: nic se nestane (+10d12h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T21:00:00Z"
 date = "14. 1. 2027, 21:00"
 first = 16
@@ -1039,7 +1060,7 @@ offset = "+10d12h"
 refused = false
 waited = "11h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
@@ -1056,11 +1077,11 @@ said = "Tvoje odvolání: nic se nestane"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/ochranna-lhuta-a-odvolani/"
 title = "Ochranná lhůta a odvolání"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "cycle 0 stood down by the principal"
@@ -1076,6 +1097,11 @@ offset = "+10d12h"
 said = "Cyklus uzavřen"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "step-16:release.3", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -1204,7 +1230,7 @@ scenario = "cancel-during-hold"
 [extra.sim]
 cycles = 1
 data = "sim/cancel-during-hold.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-cancel-during-hold.cs.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

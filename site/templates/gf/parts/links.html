@@ -10,7 +10,7 @@
     {%- set it = item %}{% if lindex is defined and lindex %}{% set it = lindex[item] %}{% endif %}
     <li{% if lid == "use-cases" and it.sim %} class="flex flex-wrap items-center justify-between gap-x-3 pe-4"{% endif %}>
       <a href="{{ base }}{{ it.path }}" class="flex min-h-11 min-w-0 flex-col gap-1 bg-neutral-primary p-4 hover:bg-neutral-secondary-soft">
-      <span class="flex flex-wrap items-center gap-2 font-medium text-fg-brand">{{ it.title }}</span>
+      <span class="flex flex-wrap items-center gap-2 font-medium text-fg-brand">{{ it.title }}{% if it.coverage_label %}<span class="rounded-base border border-default px-2 py-0.5 text-xs font-normal text-body" data-coverage="{{ it.coverage }}">{{ it.coverage_label }}</span>{% endif %}</span>
       {%- if it.description %}<span class="text-base sm:text-sm text-body">{{ it.description }}</span>{% endif %}
       </a>
       {%- if lid == "use-cases" and it.sim %}

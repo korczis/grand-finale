@@ -8,8 +8,8 @@ weight = 5
 [extra]
 alt = "en/topics/when-you-can-stop-it/"
 alt_lang = "en"
-count = 36
-graphs = ["gen/graph/journalist.cs.json"]
+count = 32
+graphs = ["gen/graph/run-cancel-during-hold.cs.json", "gen/graph/run-late-confirmation.cs.json", "gen/graph/run-early-stand-down.cs.json"]
 id = "stopping"
 kind = "topic"
 lang = "cs"
@@ -22,7 +22,7 @@ title_tag = "Kdy jde vše zastavit · Grand Finale"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-cancel-during-hold.cs.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -34,7 +34,7 @@ title = "Zastavíš to v ochranné lhůtě"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -43,9 +43,9 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Přijato"
 offset = "+10d12h"
 said = "Tvoje odvolání: nic se nestane"
 then = "Cyklus uzavřen"
@@ -76,7 +76,7 @@ title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-late-confirmation.cs.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -88,7 +88,7 @@ title = "Odpovíš pozdě"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -97,9 +97,9 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Pozdní platná odpověď: odvolání"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Dotaz na přátele"
+node_name = "Přijato"
 offset = "+8d"
 said = "Pozdní platná odpověď: odvolání"
 then = "Cyklus uzavřen"
@@ -130,7 +130,7 @@ title = "Pozdní odpověď cyklus zastaví"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Zastaveno tebou"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-early-stand-down.cs.json"
 id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
@@ -142,7 +142,7 @@ title = "Odvolání pošleš předem a pak znovu včas"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-21:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "Ne, cyklus skončil bez předání"
@@ -151,9 +151,9 @@ kind = "accepted"
 kind_label = "přijato"
 label = "Tvoje odvolání: nic se nestane"
 n = 21
-node = "release"
+node = "step-21"
 node_kind = "action"
-node_name = "Předem schválený účinek"
+node_name = "Přijato"
 offset = "+24d12h"
 said = "Tvoje odvolání: nic se nestane"
 then = "Cyklus uzavřen"
@@ -307,29 +307,9 @@ path = "konektory/detekce/potvrzeni-sms/"
 title = "Potvrzení přes SMS: odpověz kódem z výzvy"
 
 [[extra.groups.items]]
-description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
-path = "konektory/detekce/oznameni-v-telefonu/"
-title = "Potvrzení přes oznámení v mobilu jedním dotykem"
-
-[[extra.groups.items]]
-description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
-path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
-title = "Když se neozveš: potvrzení od přátel, kterým věříš"
-
-[[extra.groups.items]]
-description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
-path = "konektory/predani/provozni-prirucka-infrastruktury/"
-title = "Provozní příručka k serverům pro toho, kdo je převezme"
-
-[[extra.groups.items]]
-description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
-path = "konektory/predani/balicek-pro-vice-prijemcu/"
-title = "Šifrovaný balíček s jinou částí pro každého příjemce"
-
-[[extra.groups.items]]
-description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
-path = "konektory/predani/predani-soukromych-dokumentu/"
-title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
 
 [[extra.groups.items]]
 description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."

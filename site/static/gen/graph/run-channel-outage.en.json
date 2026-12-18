@@ -1,0 +1,74 @@
+{
+  "edges": [
+    {
+      "from": "challenge",
+      "from_label": "A journalist on assignment: Challenge issued (simulated)",
+      "id": "challenge:window",
+      "outcome": "+7d1h",
+      "to": "window",
+      "to_label": "Unknown: the observation is incomplete"
+    },
+    {
+      "from": "window",
+      "from_label": "Unknown: the observation is incomplete",
+      "id": "window:review",
+      "outcome": "+7d1h",
+      "to": "review",
+      "to_label": "The plan pauses"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A journalist on assignment: Challenge issued (simulated)",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A journalist on assignment: Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "Unknown: the observation is incomplete",
+      "outcomes": [
+        "+7d1h"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Unknown: the observation is incomplete",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "The plan pauses",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The plan pauses",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-channel-outage",
+  "schema": "grand-finale.graph/v1"
+}

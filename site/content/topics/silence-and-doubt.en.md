@@ -8,8 +8,8 @@ weight = 2
 [extra]
 alt = "temata/ticho-a-nejistota/"
 alt_lang = "cs"
-count = 108
-graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
+count = 102
+graphs = ["gen/graph/run-family-archive-handover.en.json", "gen/graph/run-friend-confirms-contact.en.json", "gen/graph/run-channel-outage.en.json"]
 id = "silence"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "Silence and doubt · Grand Finale"
 [[extra.cases]]
 end = "effected"
 end_label = "The handover happens (simulated)"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 id = "family-archive-handover"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 src = "gen/cases/family-archive-handover.en.json"
@@ -33,7 +33,7 @@ title = "The designated recipient gets the archive"
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
-edge = "quorum:met"
+edge = "release.2:release.3"
 engine_rule = "effect.simulated_release"
 gate = "released"
 gate_label = "It went out (in the simulation only)"
@@ -42,9 +42,9 @@ kind = "intent"
 kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
-node = "release"
+node = "release.3"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Effect"
 offset = "+11d1h"
 said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
@@ -85,7 +85,7 @@ title = "Passing a digital archive to a designated recipient"
 [[extra.cases]]
 end = "confirmed"
 end_label = "The cycle closes calmly"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-friend-confirms-contact.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
 released = []
@@ -97,7 +97,7 @@ title = "A friend reaches you"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
-edge = "policy:escalate"
+edge = "step-7:friends.2"
 engine_rule = "attestation.contact"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -106,9 +106,9 @@ kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: contact (Ana)"
 n = 7
-node = "friends"
+node = "step-7"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
@@ -135,7 +135,7 @@ title = "A friend's confirmation closes the cycle"
 [[extra.cases]]
 end = "paused"
 end_label = "The system stops and waits for a person"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-channel-outage.en.json"
 id = "channel-outage"
 nodes = ["schedule", "challenge", "window", "review"]
 released = []
@@ -147,7 +147,7 @@ title = "A provider goes down"
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
-edge = "challenge:issued"
+edge = "challenge:window"
 engine_rule = "window.unknown_observation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -645,6 +645,11 @@ path = "en/connectors/detection/independent-witness/"
 title = "An independent witness with nothing to gain"
 
 [[extra.groups.items]]
+description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.groups.items]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
 path = "en/connectors/release/infrastructure-runbook-handover/"
 title = "A server runbook for whoever takes your infrastructure over"
@@ -655,9 +660,9 @@ path = "en/connectors/release/operational-handover/"
 title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
-description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
-path = "en/connectors/release/private-document-handover/"
-title = "Handing your will, contracts and instructions to named people"
+description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
 
 [[extra.groups.items]]
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
@@ -665,44 +670,9 @@ path = "en/connectors/release/object-storage-delivery/"
 title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.groups.items]]
-description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
-path = "en/connectors/release/team-notification/"
-title = "A Slack or Discord notice to your team when you drop out"
-
-[[extra.groups.items]]
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 path = "en/connectors/release/emergency-escalation/"
 title = "Alerting your emergency contact when you stop answering"
-
-[[extra.groups.items]]
-description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
-path = "en/connectors/release/static-website-publication/"
-title = "A web page that goes live only when your plan allows it"
-
-[[extra.groups.items]]
-description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
-path = "en/connectors/release/blog-post-publication/"
-title = "A prepared blog or CMS post, published by your plan"
-
-[[extra.groups.items]]
-description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
-path = "en/connectors/release/social-media-post/"
-title = "A prepared social media post, published by your plan"
-
-[[extra.groups.items]]
-description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
-path = "en/connectors/release/public-evidence-archive/"
-title = "A public evidence archive with fingerprints, under strict rules"
-
-[[extra.groups.items]]
-description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
-path = "en/connectors/release/content-addressed-storage/"
-title = "Publishing to IPFS-like storage, where nothing can be deleted"
-
-[[extra.groups.items]]
-description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
-path = "en/connectors/release/external-workflow-webhook/"
-title = "A signed event that triggers someone else's system or workflow"
 
 [[extra.groups.items]]
 description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."

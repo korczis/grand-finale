@@ -3,7 +3,7 @@
 // the page's own scrolling, and zooms and pans by two fingers, Ctrl/Cmd + wheel, a mouse drag,
 // buttons and keys; nodes never overlap; the text version and the inspector say what the drawing
 // says; the engine's trace marks the path it took; a failure is said, never hidden.
-import { BASE, expect, test } from './fixtures.mjs';
+import { BASE, expect, siteText, test } from './fixtures.mjs';
 
 const ready = async (page) => {
   await page.locator('[data-graph]').first().scrollIntoViewIfNeeded();
@@ -56,6 +56,48 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
     });
   }
 }
+
+test('left to right, no outcome\'s words run under a node: every feature and rule diagram', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const list of ['funkce/', 'pravidla/', 'en/features/', 'en/rules/']) {
+    await page.goto(BASE + list);
+    const urls = new Set(await page.locator(`main a[href^="${BASE + list}"]`).evaluateAll((as) => as.map((a) => a.href.split('#')[0])));
+    urls.delete(BASE + list);
+    expect(urls.size, list).toBeGreaterThan(5);
+    for (const url of urls) {
+      await page.goto(url);
+      await ready(page);
+      const hidden = await page.evaluate(() => {
+        const { cy, dir } = document.querySelector('[data-graph-canvas]').__gf;
+        if (dir !== 'RIGHT') return [];
+        const nodes = cy.nodes('.node').map((n) => n.boundingBox({ includeLabels: false }));
+        return cy.nodes('.port').filter((p) => {
+          const l = p.boundingBox({ includeNodes: false, includeLabels: true });
+          // Its own node ends where the port stands; only the nodes after it can hide the words.
+          return nodes.some((n) => n.x1 > p.position('x') && l.x2 - 4 > n.x1 && l.x1 + 4 < n.x2 && l.y2 - 4 > n.y1 && l.y1 + 4 < n.y2);
+        }).map((p) => p.data('text'));
+      });
+      expect(hidden, url).toEqual([]);
+    }
+  }
+});
+
+test('a part of a kind the component has no colour for is drawn like the others', async ({ page, context }) => {
+  await context.route('**/gen/graph/feature-regular-challenges.en.json', async (r) => {
+    const g = JSON.parse(siteText('gen/graph/feature-regular-challenges.en.json'));
+    g.nodes[0].kind = 'novelty';
+    await r.fulfill({ contentType: 'application/json', body: JSON.stringify(g) });
+  });
+  await page.goto(`${BASE}en/features/regular-check-ins/`);
+  await ready(page);
+  const accents = await page.evaluate(() => {
+    const { cy } = document.querySelector('[data-graph-canvas]').__gf;
+    return cy.nodes('.node').map((n) => n.style('background-gradient-stop-colors').split(' ').length);
+  });
+  expect(new Set(accents)).toEqual(new Set([4]));
+  expect(page.consoleErrors).toEqual([]);
+});
 
 test('the page keeps its wheel; Ctrl + wheel, buttons, keys and a drag zoom and pan', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -121,6 +163,7 @@ test('full screen frees every gesture, lays out for the screen and closes on Esc
   await page.locator('[data-graph-full]').click();
   await expect(page.locator('[data-graph]')).toHaveAttribute('data-dir', 'RIGHT');
   expect((await view(page)).full).toBe(true);
+  await expect(page.locator('[data-graph]')).toHaveAttribute('aria-label', await page.locator('[data-graph] figcaption').textContent());
   const box = await page.locator('[data-graph-canvas]').boundingBox();
   const z = (await view(page)).zoom;
   await page.locator('[data-graph-canvas]').dispatchEvent('wheel', { deltaY: 200, clientX: box.x + 100, clientY: box.y + 100 });
@@ -155,7 +198,7 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
   await expect(inspector).toBeHidden();
 });
 
-test('a feature page opens with its node selected', async ({ page }) => {
+test('a feature page opens with the part the engine decides selected', async ({ page }) => {
   await page.goto(`${BASE}en/features/`);
   const links = page.locator('main a[href*="/en/features/"]');
   for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
@@ -178,7 +221,7 @@ test('a feature page opens with its node selected', async ({ page }) => {
 
 test('the engine trace marks the path it took and survives a re-layout', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${BASE}simulace/predani-digitalniho-archivu/`);
+  await page.goto(`${BASE}jak-to-funguje/`);
   await ready(page);
   await page.locator('[data-run]').click();
   await expect(page.locator('[data-graph]')).toHaveAttribute('data-traced', /\d+/);

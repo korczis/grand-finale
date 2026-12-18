@@ -1,5 +1,6 @@
 {#- The engine's own record of a run, for engineers: each step with its exact time, kind, rule id and
-    detail, as one table that never scrolls sideways. `r_ids`: the rows carry the page's anchors
+    detail, as one table that never scrolls sideways. `ex.record` is there only when the pages tell
+    the steps in another order than the engine recorded them. `r_ids`: the rows carry the page's anchors
     (#sN), so a page sets it only when no timeline does. Inside a gfSim component. -#}
 <table class="w-full table-fixed text-left text-base sm:text-sm text-body" data-record>
   <caption class="sr-only">{{ trans(key="story_record", lang=lang) }}</caption>
@@ -9,7 +10,7 @@
     <th scope="col" class="px-2 py-2 font-medium">{{ trans(key="record_event", lang=lang) }}</th>
   </tr></thead>
   <tbody class="divide-y divide-default">
-    {%- for s in ex.steps %}
+    {%- for s in ex.record | default(value=ex.steps) %}
     <tr{% if r_ids %} id="s{{ s.n }}"{% endif %} class="align-top" data-record-step="{{ s.n }}" data-rule="{{ s.engine_rule }}" :aria-current="step === {{ s.n }} ? 'step' : false" :class="step === {{ s.n }} && 'bg-neutral-secondary-medium ring-2 ring-inset ring-brand'">
       <td class="py-2 pe-2 text-end font-mono text-heading">{{ s.n }}</td>
       <td class="px-2 py-2 font-mono text-sm"><time class="break-words" datetime="{{ s.at }}" data-at>{{ s.at }}</time></td>

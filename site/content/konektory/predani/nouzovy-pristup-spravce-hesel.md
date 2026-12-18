@@ -8,9 +8,10 @@ title = "Nouzový přístup ke správci hesel bez předání hesla"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/password-manager-emergency-access/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=password-manager-emergency-access,credential-handover,recovery-codes,recovery-package"
 family = "release"
-graph = "gen/connector-password-manager-emergency-access-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Povolení efektu → Výzva nouzovému kontaktu → Záznam výsledku"
+graph_src = "gen/graph/connector-password-manager-emergency-access.cs.json"
 group = "secrets"
 group_label = "Klíče a přístupy"
 id = "password-manager-emergency-access"
@@ -273,6 +274,10 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
+[extra.task]
+path = "konektory/predani/#predat-pristup-nebo-obnovu"
+title = "Předat přístup nebo obnovu"
+
 [extra.text]
 configure = ["Ve svém správci hesel nastav nouzový kontakt a čekací lhůtu, třeba týden.", "V plánu zaregistruj tentýž kontakt a krátkou zprávu, co má udělat.", "Nastav pravidlo efektu tak, aby zpráva odešla až po potvrzení přátel a ochranné lhůtě.", "Vyzkoušej si v simulaci, že opatrná politika plán při nejistotě raději pozastaví."]
 demo = "Simulace opatrné politiky ukáže, jak plán v nejasné situaci zvolí opatrnou cestu a kontakt nevyzve."
@@ -325,4 +330,46 @@ id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "cautious-policy"
+label = "Pravidlo vybralo další krok"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "friend-confirmation"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 8
+offset = "+8d"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+step = "simulace/potvrzeni-pritelem/?step=8#s8"
+title = "Potvrzení přítelem uzavře cyklus"
+watch = "Přítel pod vlastní identitou potvrdí, že tě zastihl, a cyklus končí."
 +++

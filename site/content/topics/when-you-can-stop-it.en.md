@@ -8,8 +8,8 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 36
-graphs = ["gen/graph/journalist.en.json"]
+count = 32
+graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "When you can stop it · Grand Finale"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -34,20 +34,20 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
-said = "The principal stands down: nothing happens"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -56,7 +56,7 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 offset = "+10d12h"
 
@@ -76,7 +76,7 @@ title = "A confidential bundle and a stand-down in the hold"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -88,7 +88,7 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -97,9 +97,9 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 said = "Valid late reply: stand-down"
 then = "The cycle closes"
@@ -130,7 +130,7 @@ title = "A late reply stops the cycle"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-early-stand-down.en.json"
 id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
@@ -142,20 +142,20 @@ title = "You send the stand-down early, then again in time"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-21:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
-node = "release"
+node = "step-21"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+24d12h"
-said = "The principal stands down: nothing happens"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -164,7 +164,7 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
 offset = "+24d12h"
 
@@ -307,29 +307,9 @@ path = "en/connectors/detection/sms-check-in/"
 title = "SMS check-in: reply with the code from the challenge"
 
 [[extra.groups.items]]
-description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
-path = "en/connectors/detection/mobile-push-check-in/"
-title = "Check in from a phone notification with one tap"
-
-[[extra.groups.items]]
-description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
-path = "en/connectors/detection/trusted-friend-attestation/"
-title = "Friends you trust confirm whether they reached you"
-
-[[extra.groups.items]]
-description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
-path = "en/connectors/release/infrastructure-runbook-handover/"
-title = "A server runbook for whoever takes your infrastructure over"
-
-[[extra.groups.items]]
-description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
-path = "en/connectors/release/multi-recipient-package/"
-title = "An encrypted package with a separate part for each recipient"
-
-[[extra.groups.items]]
-description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
-path = "en/connectors/release/private-document-handover/"
-title = "Handing your will, contracts and instructions to named people"
+description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
+path = "en/connectors/release/encrypted-archive/"
+title = "An encrypted evidence archive for an editor or a lawyer"
 
 [[extra.groups.items]]
 description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."

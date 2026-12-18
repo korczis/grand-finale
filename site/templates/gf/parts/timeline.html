@@ -1,4 +1,4 @@
-{#- The record of one run as one timeline (rule project.a-run-is-one-timeline): `ex.record`, its
+{#- The record of one run as one timeline (rule project.a-run-is-one-timeline): `ex.moments`, its
     moments in order, each with the steps it holds. The silent time between two moments is said on
     the rail, not drawn to scale; a fact that did not change is not said again. Inside a gfSim
     component. `t_play`: stands beside the graph, so with JavaScript only the current moment is
@@ -6,7 +6,7 @@
     one timeline of a page sets it. Without JavaScript every moment is open in both.
     Markup: Flowbite's timeline (semantic tokens). -#}
 <ol class="relative ms-1.5 border-s border-default" aria-label="{{ trans(key='timeline', lang=lang) }}" data-timeline{% if t_play %}="play"{% endif %}>
-  {%- for m in ex.record %}
+  {%- for m in ex.moments %}
   {%- set many = m.steps | length > 1 %}
   <li class="relative ps-5{% if not loop.last %} pb-2{% endif %}" data-when="{{ m.first }}">
     {%- if m.gap %}<p class="pb-1 text-sm text-body-subtle" data-gap>{{ m.gap }}</p>{% endif %}

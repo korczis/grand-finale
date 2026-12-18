@@ -75,42 +75,7 @@ path = ""
 label = "Simulace"
 path = "simulace/"
 
-[extra.next]
-path = "simulace/predani-duverneho-balicku/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
-nodes = ["schedule", "challenge", "window", "review"]
-offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "unknown"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
-
-[extra.prev]
-path = "simulace/potvrzeni-pritelem/"
-state = "awaiting"
-state_label = "Čeká"
-title = "Potvrzení přítelem uzavře cyklus"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4. 1. 2027, 9:00"
 first = 1
@@ -122,7 +87,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -139,7 +104,7 @@ said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -156,7 +121,7 @@ said = "Výzva odeslána (simulovaně)"
 then = "Neznámý stav: pozorování neúplné"
 waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T10:00:00Z"
 date = "11. 1. 2027, 10:00"
 first = 3
@@ -168,7 +133,7 @@ offset = "+7d1h"
 refused = false
 waited = "7d1h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
@@ -185,11 +150,11 @@ said = "Neznámý stav: pozorování neúplné"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/neznamy-stav/"
 title = "Neznámý stav není mlčení"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T10:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
@@ -206,6 +171,23 @@ said = "Plán pozastaven"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
+[extra.next]
+path = "simulace/predani-duverneho-balicku/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:review"]
+nodes = ["challenge", "challenge", "window", "review"]
+offsets = ["+0m", "+0m", "+7d1h", "+7d1h"]
+
+[extra.prev]
+path = "simulace/potvrzeni-pritelem/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Potvrzení přítelem uzavře cyklus"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
@@ -216,7 +198,7 @@ title = "Neznámý stav není mlčení"
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-channel-outage.cs.json"
 now = "2027-01-12T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

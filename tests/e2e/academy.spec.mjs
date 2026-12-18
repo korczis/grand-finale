@@ -13,7 +13,7 @@ const drawn = (page) => page.evaluate(() => {
   if (!g || !fig.dataset.dir) return null;
   return { src: fig.parentElement.dataset.caseGraph, on: g.cy.nodes('.node.on').map((n) => n.id()).sort(), now: g.cy.nodes('.now').map((n) => n.id()) };
 });
-const taken = (c) => [...new Set(c.path.cycles.flatMap((x) => x.path.map((p) => p.node)))].sort();
+const taken = (c, n = 1) => [...new Set(c.steps.slice(0, n).map((s) => s.node))].sort();
 
 for (const [lang, index, first, simulation, counterpart] of [
   ['cs', 'akademie/', 'akademie/plan-predem/', 'simulace/predani-digitalniho-archivu/', 'en/academy/plan-ahead/'],
@@ -90,6 +90,9 @@ for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
         await card.locator('[data-academy-play]').click();
         await expect(page.locator('[data-case-title]')).toHaveText(c.title);
         await expect(page.locator('[data-now]')).toHaveText(c.steps[0].label);
+        // The panel names the place by a node of this drawing, not by the plan's word for it.
+        const drawing = JSON.parse(readFileSync(path.join(ROOT, 'site/static', c.graph), 'utf8'));
+        await expect(page.locator('[data-now-node]')).toHaveText(drawing.nodes.find((n) => n.id === c.steps[0].node).kind_name);
         expect(new URL(page.url()).searchParams.get('case')).toBe(id);
         await expect.poll(() => drawn(page), `${url} ${id}`).toEqual({ src: c.graph, on: taken(c), now: [c.steps[0].node] });
         await page.keyboard.press('ArrowRight');
@@ -133,9 +136,12 @@ test('a full simulation shows the path of its own run before anything is pressed
     await page.locator('[data-graph]').scrollIntoViewIfNeeded();
     await expect.poll(async () => (await drawn(page))?.on, url).toEqual(taken(kase(id, 'cs')));
     await expect(page.locator('[data-path-note]')).toBeVisible();
-    seen.add(JSON.stringify((await drawn(page)).on));
+    seen.add(await page.evaluate(() => {
+      const { cy } = document.querySelector('[data-graph-canvas]').__gf;
+      return cy.nodes('.node').map((n) => n.data('text')).join('|');
+    }));
   }
-  expect(seen.size).toBeGreaterThan(1);
+  expect(seen.size, 'three simulations, three drawings').toBe(3);
 });
 
 test.describe('a lesson on a phone', () => {

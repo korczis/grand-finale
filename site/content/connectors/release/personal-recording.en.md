@@ -8,9 +8,10 @@ title = "A voice or video message for your people, for later"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/osobni-nahravka/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=personal-recording,personal-letters,photo-video-delivery,sms-retrieval-notice"
 family = "release"
-graph = "gen/connector-personal-recording-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Recording delivery → Outcome record"
+graph_src = "gen/graph/connector-personal-recording.en.json"
 group = "documents"
 group_label = "Documents and media"
 id = "personal-recording"
@@ -273,6 +274,10 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
+[extra.task]
+path = "en/connectors/release/#deliver-content-privately"
+title = "Deliver content privately"
+
 [extra.text]
 configure = ["Record a message for each recipient separately, calmly, as many takes as you like.", "Choose how the recipient learns about the message and where they collect it.", "Set the conditions and the hold; stricter than for practical messages if you like.", "Replace older recordings over time; the plan hands over the latest approved version."]
 demo = "The archive handover simulation shows the whole path: verified silence, the friends' quorum, node agreement, the hold and one simulated handover. A synthetic document stands in for the recording."
@@ -325,4 +330,46 @@ id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "recovery-after-outage"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+11d1h"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+title = "Recovery after a lost connection"
+watch = "After a disagreement a new round runs and the servers agree."
 +++

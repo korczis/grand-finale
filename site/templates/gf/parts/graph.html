@@ -7,7 +7,7 @@
     rendered from the same projection at build time: every node and edge, readable without
     JavaScript and by keyboard, and each entry selects its node in the drawing. -#}
 {%- set g = load_data(path="static/" ~ g_src) %}
-<figure x-data="gfGraph('{{ g_src }}', '{{ g_focus | default(value='') }}', {{ g_max | default(value=0) }}, {{ g_live | default(value=false) }})" data-graph="{{ g.plan }}" :role="full && 'dialog'" :aria-modal="full && 'true'" :aria-label="full && '{{ g_label }}'" class="not-format relative" :class="full ? 'fixed! inset-0 z-50 flex flex-col bg-neutral-primary p-3' : 'relative'" @keydown.escape.window="wiring ? unwire() : full && toggleFull()">
+<figure x-data="gfGraph('{{ g_src }}', '{{ g_focus | default(value='') }}', {{ g_max | default(value=0) }}, {{ g_live | default(value=false) }})" data-graph="{{ g.plan }}" :role="full && 'dialog'" :aria-modal="full && 'true'" data-name="{{ g_label }}" :aria-label="full && $el.dataset.name" class="not-format relative" :class="full ? 'fixed! inset-0 z-50 flex flex-col bg-neutral-primary p-3' : 'relative'" @keydown.escape.window="wiring ? unwire() : full && toggleFull()">
   {%- set_global g_tool = "" %}{% set_global g_word = "sr-only sm:not-sr-only" %}
   {%- if g_player is defined and g_player %}{% set_global g_tool = " lg:px-0 lg:w-11 xl:bg-neutral-primary" %}{% set_global g_word = "sr-only sm:not-sr-only lg:sr-only" %}{% endif %}
   <div class="mb-2 flex flex-wrap items-center gap-2" {% if g_player is defined and g_player %}:class="!full && 'xl:absolute xl:start-2 xl:top-2 xl:z-10 xl:mb-0 xl:flex-col'" {% endif %}role="toolbar" aria-label="{{ trans(key='graph_toolbar', lang=lang) }}" x-cloak x-show="state === 'ready'">

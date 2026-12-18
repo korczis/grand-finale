@@ -49,6 +49,8 @@ path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"
 group = "channels"
@@ -65,6 +67,8 @@ title = "Email check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
 family = "detection"
 group = "channels"
@@ -81,6 +85,8 @@ title = "Phone notification"
 use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
 family = "detection"
 group = "channels"
@@ -97,6 +103,8 @@ title = "Slack or Discord check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
@@ -113,6 +121,8 @@ title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
 family = "detection"
 group = "crypto"
@@ -129,6 +139,8 @@ title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
 family = "detection"
 group = "observation"
@@ -145,6 +157,8 @@ title = "Generic event webhook"
 use_cases = ["activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 family = "detection"
 group = "observation"
@@ -205,42 +219,7 @@ id = "activity-ignored"
 path = "en/activity/activity-ignored/"
 title = "Activity is recorded but confirms nothing"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
-nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
-offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "unmet"
-
-[[extra.player.path.cycles.path]]
-node = "review"
-outcome = "paused"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4 Jan 2027, 9:00"
 first = 1
@@ -252,7 +231,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -269,7 +248,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Evidence rejected (+3h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -286,7 +265,7 @@ said = "Challenge issued (simulated)"
 then = "Evidence rejected"
 waiting = "Evidence rejected (+3h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T12:00:00Z"
 date = "4 Jan 2027, 12:00"
 first = 3
@@ -298,7 +277,7 @@ offset = "+3h"
 refused = true
 waited = "3h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T12:00:00Z"
 cycle = 0
 detail = "a link fetch on ch.email is automated, not deliberate"
@@ -315,11 +294,11 @@ said = "Evidence rejected"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+1d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/activity-is-not-confirmation/"
 title = "Neither activity nor a link fetch is a confirmation"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-05T09:00:00Z"
 date = "5 Jan 2027, 9:00"
 first = 4
@@ -331,7 +310,7 @@ offset = "+1d"
 refused = false
 waited = "21h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-05T09:00:00Z"
 cycle = 0
 detail = "activity (git_commit) does not answer a challenge"
@@ -348,11 +327,11 @@ said = "Activity recorded, confirms nothing"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+2d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/activity-is-not-confirmation/"
 title = "Neither activity nor a link fetch is a confirmation"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-06T09:00:00Z"
 date = "6 Jan 2027, 9:00"
 first = 5
@@ -364,7 +343,7 @@ offset = "+2d"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "activity (scheduled_social_post) does not answer a challenge"
@@ -381,11 +360,11 @@ said = "Activity recorded, confirms nothing"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+4d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/activity-is-not-confirmation/"
 title = "Neither activity nor a link fetch is a confirmation"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-08T09:00:00Z"
 date = "8 Jan 2027, 9:00"
 first = 6
@@ -397,7 +376,7 @@ offset = "+4d"
 refused = false
 waited = "2d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-08T09:00:00Z"
 cycle = 0
 detail = "activity (chain_transaction) does not answer a challenge"
@@ -414,11 +393,11 @@ said = "Activity recorded, confirms nothing"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/activity-is-not-confirmation/"
 title = "Neither activity nor a link fetch is a confirmation"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T09:00:00Z"
 date = "11 Jan 2027, 9:00"
 first = 7
@@ -430,7 +409,7 @@ offset = "+7d"
 refused = false
 waited = "3d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 3, rejected 1"
@@ -447,11 +426,11 @@ said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "The friends' window ends (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 3)"
@@ -468,11 +447,11 @@ said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "The friends' window ends (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
@@ -489,11 +468,11 @@ said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "The friends' window ends (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
@@ -510,7 +489,7 @@ said = "Registered friends asked"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T09:00:00Z"
 date = "14 Jan 2027, 9:00"
 first = 11
@@ -522,7 +501,7 @@ offset = "+10d"
 refused = false
 waited = "3d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 no-contact attestation(s), 0 conflicted"
@@ -539,7 +518,7 @@ said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
@@ -556,11 +535,11 @@ said = "The policy set how many friends must agree"
 then = "The friends' quorum is not met"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "0 of 2 required; a missing quorum never authorizes"
@@ -577,11 +556,11 @@ said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friends-quorum/"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "Uncertain observation: wait for the principal or a new authorized revision"
@@ -597,6 +576,11 @@ offset = "+10d"
 said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.player]
+edges = ["", "", "step-3:window", "step-4:window", "step-5:window", "step-6:window", "challenge:window", "window:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
+nodes = ["challenge", "challenge", "step-3", "step-4", "step-5", "step-6", "window", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
 
 [[extra.rules]]
 description = "A commit, a scheduled post, a hashtag, a transaction or a mail scanner never confirms the cycle; they are recorded and ignored."
@@ -697,7 +681,7 @@ scenario = "automated-activity"
 [extra.sim]
 cycles = 1
 data = "sim/automated-activity.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-automated-activity.en.json"
 now = "2027-01-16T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

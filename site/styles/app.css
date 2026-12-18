@@ -94,6 +94,40 @@
   }
 }
 
+/* The sidebar (adapted from the Flowbite Pro admin shell's collapsible sidebar). The current page is
+   told by a bar, weight and surface, not by colour alone; the way to it by weight. Phone rows are
+   44 px; with a mouse on a desktop the branches are denser. */
+.gf-nav-area { margin-top: 1.25rem; padding: 0 .5rem .25rem; font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 650; color: var(--color-body-subtle); }
+.gf-nav-area:first-of-type { margin-top: 0; }
+.gf-nav-link, .gf-nav-leaf { position: relative; display: flex; min-height: 2.75rem; align-items: center; gap: .75rem; border-radius: var(--radius-base); padding: .25rem .75rem; color: var(--color-body); overflow-wrap: anywhere; cursor: pointer; list-style: none; }
+.gf-nav-link { gap: .625rem; padding-inline-start: .5rem; }
+.gf-nav-link.pe-12, .gf-nav-leaf.pe-12 { padding-inline-end: 2.5rem; }
+.gf-nav-link:hover, .gf-nav-leaf:hover, .gf-nav-toggle:hover { background: var(--color-neutral-secondary-soft); color: var(--color-heading); }
+.gf-nav-link:focus-visible, .gf-nav-leaf:focus-visible, .gf-nav-toggle:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -2px; }
+.gf-nav-link[data-trail], .gf-nav-leaf[data-trail] { color: var(--color-heading); font-weight: 600; }
+#sidebar [aria-current='page'] { background: var(--color-neutral-secondary-medium); color: var(--color-heading); font-weight: 650; }
+#sidebar [aria-current='page']::before { content: ''; position: absolute; inset-block: .375rem; inset-inline-start: 0; width: 3px; border-radius: 3px; background: var(--color-fg-brand); }
+.gf-nav-icon { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: var(--color-body-subtle); }
+[data-trail] > .gf-nav-icon, [aria-current='page'] > .gf-nav-icon { color: var(--color-fg-brand); }
+.gf-nav-toggle { position: absolute; inset-inline-end: 0; top: 0; display: flex; width: 2.75rem; height: 2.75rem; cursor: pointer; list-style: none; align-items: center; justify-content: center; border-radius: var(--radius-base); color: var(--color-body); }
+.gf-nav-link::-webkit-details-marker, .gf-nav-toggle::-webkit-details-marker { display: none; }
+.gf-nav-chevron { width: 1rem; height: 1rem; flex-shrink: 0; }
+details[open] > summary > .gf-nav-chevron { transform: rotate(90deg); }
+.gf-nav-leaves { margin: .125rem 0 .375rem 1.25rem; border-inline-start: 1px solid var(--color-default); padding-inline-start: .5rem; }
+.gf-nav-leaves .gf-nav-leaves { margin-inline-start: .5rem; }
+@media (min-width: 1024px) and (pointer: fine) {
+  .gf-nav-leaf { min-height: 2.25rem; font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+  .gf-nav-leaf ~ details > .gf-nav-toggle { height: 2.25rem; }
+}
+
+/* The catalogue tree: the script gives it the roles and keys of a tree, so it folds only then. */
+.gf-tree-item { display: flex; min-height: 2.75rem; align-items: center; gap: .5rem; border-radius: var(--radius-base); padding: .25rem .5rem; color: var(--color-heading); }
+.gf-tree-item:hover { background: var(--color-neutral-secondary-soft); }
+.gf-tree-item:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -2px; }
+[aria-expanded='true'] > .gf-nav-chevron { transform: rotate(90deg); }
+[data-tree] [data-tree-leaves] { margin-inline-start: .9rem; border-inline-start: 1px solid var(--color-default); padding-inline-start: .5rem; }
+.gf-js [data-tree] [data-tree-node]:not([data-open]) > [data-tree-leaves] { display: none; }
+
 /* A long inline token (a path, an identifier) breaks rather than widening a 320 px page. */
 main code {
   overflow-wrap: anywhere;

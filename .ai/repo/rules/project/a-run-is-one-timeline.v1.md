@@ -4,7 +4,7 @@ version: 1
 kind: rule
 title: "The steps of a run are shown by one timeline component, grouped by moment, with nothing said twice"
 description: "Every page that shows the steps of an engine run mounts site/templates/gf/parts/timeline.html: one entry per moment, the time between moments in words, the steps as rows, and a fact only where it changed; the engine's ids and exact times stand in one table for engineers (record_table.html)."
-statement: "A page shows the steps of a run through parts/timeline.html from `ex.record`, and the engine's own record through parts/record_table.html, never as a card per step or a second renderer; beside a graph only the current moment is open, a row is at most 72 px and a moment's heading at most 80 px at 1440 px, no fact repeats the moment before, and tests/e2e/timeline.spec.mjs refuses a build that breaks this on any simulation."
+statement: "A page shows the steps of a run through parts/timeline.html from `ex.moments`, and the engine's own record through parts/record_table.html, never as a card per step or a second renderer; beside a graph only the current moment is open, a row is at most 72 px and a moment's heading at most 80 px at 1440 px, no fact repeats the moment before, and tests/e2e/timeline.spec.mjs refuses a build that breaks this on any simulation."
 status: active
 class: blocking
 depends_on: [project.visual-stack@1, project.graphs-are-responsive@1, project.every-page-meets-the-bar@1]

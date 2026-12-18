@@ -8,9 +8,10 @@ title = "A Slack or Discord notice to your team when you drop out"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/oznameni-tymu/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=team-notification,secure-messenger-notice,email-message,cloud-drive-delegation"
 family = "release"
-graph = "gen/connector-team-notification-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Channel post → Outcome record"
+graph_src = "gen/graph/connector-team-notification.en.json"
 group = "messages"
 group_label = "Messages and notices"
 id = "team-notification"
@@ -286,10 +287,9 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+[extra.task]
+path = "en/connectors/release/#alert-a-person-or-a-team"
+title = "Alert a person or a team"
 
 [extra.text]
 configure = ["Pick a channel that the people who must take over actually read.", "Write the message: that you are unreachable, who takes over what, and where the runbook is. No secrets.", "Create a webhook for this channel only and keep its address on the plan's host.", "Post a test message and tell the team what it would one day mean."]
@@ -343,4 +343,46 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "no-node-agreement"
+label = "The round fails"
+n = 17
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=17#s17"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "cautious-policy"
+label = "The policy chose the next step"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++

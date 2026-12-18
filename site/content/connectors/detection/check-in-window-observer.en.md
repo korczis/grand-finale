@@ -8,9 +8,10 @@ title = "A window observer: when silence is a miss, and when it is unknown"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/pozorovatel-okna/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=monitoring-window-observer,provider-health-observer,scheduled-heartbeat,distributed-node-observation"
 family = "detection"
-graph = "gen/connector-monitoring-window-observer-en.svg"
 graph_alt = "Signal path: Challenge and window → Channels and their health → Times of receipt → Window outcome decision → The plan's rule"
+graph_src = "gen/graph/connector-monitoring-window-observer.en.json"
 group = "observation"
 group_label = "Technical observation"
 id = "monitoring-window-observer"
@@ -103,7 +104,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -123,7 +124,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -233,9 +234,13 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
+[extra.task]
+path = "en/connectors/detection/#watch-systems-and-availability"
+title = "Watch systems and availability"
+
 [extra.text]
 configure = ["Pick a window length you can meet even in a bad week.", "Decide which channels the challenge uses and who watches their health.", "Try a timely answer, a late answer and a channel outage in the simulation."]
-demo = "The late reply simulation shows an answer received a minute after the window closed being labelled late and not confirming the cycle, although it is otherwise fine."
+demo = "The late reply simulation shows an answer received a day after the window closed being labelled late and not confirming the cycle, although it is otherwise fine."
 failure = "When channel health reports are missing or show an outage, the window ends as unknown and the plan stops. It never turns that into a miss."
 inputs = ["the window opening and closing", "answers the host received", "channel health reports"]
 interacts = "It relies on the provider health observer. Its outcome decides whether the plan turns to your friends at all: only a miss leads on, unknown stops."
@@ -284,4 +289,46 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "late-reply"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=3#s3"
+title = "A late reply stops the cycle"
+watch = "Verified silence: channels healthy all window"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d1h"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
 +++

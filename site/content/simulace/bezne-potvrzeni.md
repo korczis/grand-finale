@@ -63,60 +63,7 @@ path = ""
 label = "Simulace"
 path = "simulace/"
 
-[extra.next]
-path = "simulace/predani-projektu-nastupci/"
-state = "effected"
-state_label = "Předáno"
-title = "Předání projektu jmenovanému nástupci"
-
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed"]
-nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "window", "confirmed"]
-offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[extra.prev]
-path = "simulace/opatrna-politika/"
-state = "paused"
-state_label = "Pozastaveno"
-title = "Stejné mlčení, opatrnější pravidlo"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4. 1. 2027, 9:00"
 first = 1
@@ -128,7 +75,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -145,7 +92,7 @@ said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -162,7 +109,7 @@ said = "Výzva odeslána (simulovaně)"
 then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-06T09:00:00Z"
 date = "6. 1. 2027, 9:00"
 first = 3
@@ -174,7 +121,7 @@ offset = "+2d"
 refused = false
 waited = "2d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "deliberate response on ch.git answers this cycle's challenge"
@@ -191,11 +138,11 @@ said = "Vědomé potvrzení přijato"
 then = "Okno skončilo potvrzením"
 waiting = "Začíná nový cyklus (+14d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/vedome-potvrzeni/"
 title = "Vědomé potvrzení uzavře cyklus"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "1 valid confirmation(s), 1 required"
@@ -212,11 +159,11 @@ said = "Okno skončilo potvrzením"
 then = "Cyklus uzavřen"
 waiting = "Začíná nový cyklus (+14d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/vedome-potvrzeni/"
 title = "Vědomé potvrzení uzavře cyklus"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-06T09:00:00Z"
 cycle = 0
 detail = "cycle 0 closed as confirmed"
@@ -233,7 +180,7 @@ said = "Cyklus uzavřen"
 then = "Začíná nový cyklus"
 waiting = "Začíná nový cyklus (+14d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-18T09:00:00Z"
 date = "18. 1. 2027, 9:00"
 first = 6
@@ -245,7 +192,7 @@ offset = "+14d"
 refused = false
 waited = "12d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "cycle 1 opened"
@@ -262,7 +209,7 @@ said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-18T09:00:00Z"
 cycle = 1
 detail = "fresh nonce bound to plan, cycle 1 and purpose liveness"
@@ -279,7 +226,7 @@ said = "Výzva odeslána (simulovaně)"
 then = "Vědomé potvrzení přijato"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-19T09:00:00Z"
 date = "19. 1. 2027, 9:00"
 first = 8
@@ -291,7 +238,7 @@ offset = "+15d"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
@@ -308,11 +255,11 @@ said = "Vědomé potvrzení přijato"
 then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/vedome-potvrzeni/"
 title = "Vědomé potvrzení uzavře cyklus"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "1 valid confirmation(s), 1 required"
@@ -329,11 +276,11 @@ said = "Okno skončilo potvrzením"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/vedome-potvrzeni/"
 title = "Vědomé potvrzení uzavře cyklus"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-19T09:00:00Z"
 cycle = 1
 detail = "cycle 1 closed as confirmed"
@@ -349,6 +296,23 @@ offset = "+15d"
 said = "Cyklus uzavřen"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.next]
+path = "simulace/predani-projektu-nastupci/"
+state = "effected"
+state_label = "Předáno"
+title = "Předání projektu jmenovanému nástupci"
+
+[extra.player]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "challenge.2:window.2", "window.2:confirmed.2"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "window.2", "confirmed.2"]
+offsets = ["+0m", "+0m", "+2d", "+2d", "+2d", "+14d", "+14d", "+15d", "+15d", "+15d"]
+
+[extra.prev]
+path = "simulace/opatrna-politika/"
+state = "paused"
+state_label = "Pozastaveno"
+title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."
@@ -367,7 +331,7 @@ title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
 [extra.sim]
 cycles = 2
 data = "sim/timely-confirmation.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-timely-confirmation.cs.json"
 now = "2027-01-24T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

@@ -8,9 +8,10 @@ title = "Potvrzení podepsaným webhookem z vlastního nástroje"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/signed-webhook/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=signed-webhook,event-webhook,scheduled-heartbeat,git-signed-commit"
 family = "detection"
-graph = "gen/connector-signed-webhook-cs.svg"
 graph_alt = "Cesta signálu: Ty a tvůj nástroj → Webhook → Ověření podpisu → Kontrola výzvy a okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-signed-webhook.cs.json"
 group = "crypto"
 group_label = "Kryptografické potvrzení"
 id = "signed-webhook"
@@ -162,10 +163,9 @@ id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
 
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+[extra.task]
+path = "konektory/detekce/#potvrdit-podepsanou-odpovedi"
+title = "Potvrdit podepsanou odpovědí"
 
 [extra.text]
 configure = ["Vytvoř nástroji vlastní klíč a zaregistruj jeho veřejnou část.", "Nastav nástroj tak, aby výzvu stáhl a odpověď poslal jen po tvém ručním spuštění.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Vyzkoušej jednu platnou, jednu zopakovanou a jednu nepodepsanou odpověď."]
@@ -218,4 +218,46 @@ id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "forged-replies"
+label = "Důkaz odmítnut"
+n = 11
+offset = "+17d"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+step = "simulace/podvrzene-odpovedi/?step=11#s11"
+title = "Podvržená a znovu použitá odpověď"
+watch = "Odpověď s cizím kódem výzvy je odmítnuta a nic neuzavře."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "activity-not-proof"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+offset = "+1d"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+step = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+title = "Aktivita není potvrzení"
+watch = "Pouhá aktivita se zaznamená, ale jako potvrzení neplatí."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
 +++

@@ -11,7 +11,9 @@ catalog_key = "activity"
 consequences = ["The cycle closes as stood down and no effect happens.", "The count of missed cycles resets.", "After the effect a stand-down undoes nothing; only the record remains."]
 example = "Ondřej misses a challenge and his friends have already been asked to attest. The next day he is back and answers the original challenge. The trace records a valid late reply, the cycle closes as stood down, and his friends need not sign anything."
 faq = []
-graphs = ["gen/graph/journalist.en.json"]
+graph_alt = "What comes before and after: Stand-down received: your signature stops the cycle"
+graph_src = "gen/graph/guide-activity-stand-down-received.en.json"
+graphs = ["gen/graph/run-late-confirmation.en.json", "gen/graph/run-cancel-during-hold.en.json"]
 id = "stand-down-received"
 kind = "entry"
 kind_path = "en/activity/"
@@ -29,7 +31,7 @@ title_tag = "Stand-down received: your signature stops the cycle"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -41,7 +43,7 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -50,9 +52,9 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 said = "Valid late reply: stand-down"
 then = "The cycle closes"
@@ -88,7 +90,7 @@ title = "A late reply stops the cycle"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -100,20 +102,20 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
-said = "The principal stands down: nothing happens"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -122,7 +124,7 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 offset = "+10d12h"
 
@@ -268,7 +270,7 @@ label = "Stand-down after the effect: recorded only"
 
 [[extra.trace]]
 id = "cancel.stand_down"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 
 [[extra.trace]]
 id = "cycle."

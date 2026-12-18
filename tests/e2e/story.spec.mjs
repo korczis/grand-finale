@@ -192,7 +192,7 @@ test('the graph keeps a step or a trace that comes before it is drawn, and clear
   expect((await state(page)).now).toEqual([]);
   await page.evaluate(() => {
     const g = document.querySelector('[data-graph-canvas]').__gf;
-    g.cy.zoom(3);
+    g.cy.zoom(2);
     g.cy.pan({ x: 5000, y: 5000 });
     g.mark('release');
   });

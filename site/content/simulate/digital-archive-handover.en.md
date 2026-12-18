@@ -34,54 +34,7 @@ path = "en/"
 label = "Simulation"
 path = "en/simulate/"
 
-[extra.next]
-path = "en/simulate/friend-confirmation/"
-state = "awaiting"
-state_label = "Waiting"
-title = "A friend's confirmation closes the cycle"
-
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release"]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "effected"
-
-[extra.prev]
-path = "en/simulate/evening-walk-home/"
-state = "effected"
-state_label = "People told"
-title = "An evening walk home: one notice and nothing more"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4 Jan 2027, 9:00"
 first = 1
@@ -93,7 +46,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -110,7 +63,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -127,7 +80,7 @@ said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T09:00:00Z"
 date = "11 Jan 2027, 9:00"
 first = 3
@@ -139,7 +92,7 @@ offset = "+7d"
 refused = false
 waited = "7d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
@@ -156,11 +109,11 @@ said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
@@ -177,11 +130,11 @@ said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
@@ -198,11 +151,11 @@ said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
@@ -219,7 +172,7 @@ said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+8d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-12T09:00:00Z"
 date = "12 Jan 2027, 9:00"
 first = 7
@@ -231,7 +184,7 @@ offset = "+8d"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
@@ -248,11 +201,11 @@ said = "A friend attests: no contact"
 then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+8d6h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friend-attestation/"
 title = "A friend attests under their own identity"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-12T15:00:00Z"
 date = "12 Jan 2027, 15:00"
 first = 8
@@ -264,7 +217,7 @@ offset = "+8d6h"
 refused = false
 waited = "6h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
@@ -281,11 +234,11 @@ said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friend-attestation/"
 title = "A friend attests under their own identity"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T09:00:00Z"
 date = "14 Jan 2027, 9:00"
 first = 9
@@ -297,7 +250,7 @@ offset = "+10d"
 refused = false
 waited = "1d18h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
@@ -314,7 +267,7 @@ said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "A node acknowledges the same state (+10d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
@@ -331,11 +284,11 @@ said = "The policy set how many friends must agree"
 then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
@@ -352,11 +305,11 @@ said = "The friends' quorum is met"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friends-quorum/"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
@@ -373,7 +326,7 @@ said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+10d1h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T10:00:00Z"
 date = "14 Jan 2027, 10:00"
 first = 13
@@ -385,7 +338,7 @@ offset = "+10d1h"
 refused = false
 waited = "1h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
@@ -402,7 +355,7 @@ said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
@@ -419,7 +372,7 @@ said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
@@ -436,11 +389,11 @@ said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/node-agreement/"
 title = "Node agreement on the same state"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-15T10:00:00Z"
 date = "15 Jan 2027, 10:00"
 first = 16
@@ -452,7 +405,7 @@ offset = "+11d1h"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "fx-d90dde66cdd789a9: simulated effect (inert)"
@@ -469,9 +422,26 @@ said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.next]
+path = "en/simulate/friend-confirmation/"
+state = "awaiting"
+state_label = "Waiting"
+title = "A friend's confirmation closes the cycle"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
+
+[extra.prev]
+path = "en/simulate/evening-walk-home/"
+state = "effected"
+state_label = "People told"
+title = "An evening walk home: one notice and nothing more"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -511,7 +481,7 @@ title = "A safe path to an effect"
 [extra.sim]
 cycles = 1
 data = "sim/family-archive-handover.json"
-graph = "gen/graph/family-legacy.en.json"
+graph = "gen/graph/run-family-archive-handover.en.json"
 now = "2027-01-16T09:00:00Z"
 plan = "family-legacy"
 plan_digest = "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c"

@@ -10,6 +10,7 @@ alt_lang = "en"
 family = "release"
 kind = "connectors-release"
 lang = "cs"
+nav_name = "Výstupní konektory"
 og_alt = "Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co se smí stát, až jsou splněny tvé podmínky: dopis, archiv, přístup, předání repozitáře, zveřejnění. Každý…"
 og_image = "social/cs/page-connectors_release.png"
 path = "konektory/predani/"
@@ -215,6 +216,12 @@ value = "no-node-agreement"
 
 [[extra.facets.values]]
 count = 4
+label = "Předání projektu jmenovanému nástupci"
+path = "scenare/predani-projektu-nastupci/"
+value = "maintainer-handover"
+
+[[extra.facets.values]]
+count = 4
 label = "Výpadek kontaktu: neznámý stav místo eskalace"
 path = "scenare/vypadek-kontaktu/"
 value = "contact-outage"
@@ -293,9 +300,12 @@ status_label = "navrženo"
 title = "Zveřejnění repozitáře"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech, jejichž zdraví je prokázané, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Pro zveřejnění si nastav přísnější podmínky než pro soukromé předání, třeba víc přátel a delší zadržení. Ticho na kanálu, o jehož zdraví nic nevíme, je neznámo a plán počká."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Plán přepne vybraný soukromý repozitář na veřejný, třeba aby tvůj projekt mohl žít dál i bez tebe. Neudělá to hned: repozitář musí nejdřív projít kontrolou, kterou sis připravil předem, a splnit přísnější a nezávislé podmínky než soukromé předání. Samotnou změnu provede forge podle svých pravidel; plán o ni jen požádá s oprávněním, které mu dáš."
+who = "Kdokoli. Jakmile je repozitář veřejný, může ho číst, klonovat a kopírovat celý svět, i s celou historií commitů. Typicky komunita, uživatelé tvého kódu a lidé, kteří ho budou dál udržovat."
+words = "Zveřejnění repozitáře Repository visibility change Zveřejnění repozitáře · Zveřejnění soukromého repozitáře, když se neozveš · Repository visibility change · Making a private repository public if you go silent · GitHub · GitLab · repo Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
@@ -315,11 +325,14 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání repozitáře nástupci"
-use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu", "Předání projektu jmenovanému nástupci"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Převod je stav, který vrátit nemůžeš, proto pro něj nastav přísnější podmínky než pro pouhé upozornění."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Plán požádá forge, aby vybrané repozitáře převedla na člověka nebo organizaci, kterou jsi určil předem. Vlastnictví, issues a nastavení pak spravuje nástupce. Plán neslibuje nic, co forge nedovolí: převod se řídí jejími pravidly, nástupce ho musí přijmout a forge může mít vlastní nastavení nástupce účtu, které má přednost."
+who = "Jeden nástupce, kterého jsi jmenoval: kolega, spoluautor projektu nebo organizace. Viditelnost repozitáře se převodem nemění; soukromý zůstane soukromý."
+words = "Předání repozitáře nástupci Repository transfer to a successor Předání repozitáře nástupci · Převod repozitáře na nástupce podle pravidel forge · Repository transfer to a successor · Transferring a repository to a successor under forge rules · GitHub · GitLab · repo Výstupní konektory Předat správu nebo spustit postup"
 
 [[extra.items]]
 description = "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s nejmenší rolí, která stačí. Přístup jde kdykoli odebrat, vlastnictví zůstává tobě."
@@ -341,9 +354,12 @@ status_label = "navrženo"
 title = "Přístup spolupracovníka"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Protože jde přístup vrátit, můžeš pro něj zvolit mírnější podmínky než pro převod nebo zveřejnění."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Plán pozve vybraného člověka jako spolupracovníka do zvolených repozitářů nebo do týmu v organizaci, s nejmenší rolí, která na údržbu stačí. Vlastnictví zůstává tobě, takže když se vrátíš, přístup jednoduše odebereš. Je to mírnější krok než převod a hodí se jako první."
+who = "Jeden nebo několik lidí, které jsi určil předem: spoluautor, kolega z redakce, správce, který zná tvé servery. Nikdo jiný přístup nedostane a viditelnost repozitářů se nemění."
+words = "Přístup spolupracovníka Collaborator access Přístup spolupracovníka · Přístup k repozitářům pro důvěryhodného spolupracovníka · Collaborator access · Repository access for a trusted collaborator · GitHub · GitLab · repo Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Plán zveřejní vydání, které sis připravil a zkontroloval: poslední verzi, poznámky a informaci, kdo projekt převzal. Jakmile je venku, kopie zůstanou."
@@ -365,9 +381,12 @@ status_label = "navrženo"
 title = "Vydání na GitHubu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé předání."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Plán zveřejní ve veřejném repozitáři vydání, které sis připravil předem: značku verze, poznámky k vydání a přiložené soubory. Typicky poslední stabilní verzi a vzkaz uživatelům, jestli projekt někdo převzal a kde hledat dál. Plán nic nepíše za tebe; zveřejní jen to, co jsi schválil."
+who = "Kdokoli. Vydání ve veřejném repozitáři vidí každý, upozornění dostanou sledující repozitáře a balíčkovací nástroje si ho mohou hned stáhnout."
+words = "Vydání na GitHubu GitHub release Vydání na GitHubu · Poslední vydání projektu na GitHubu, připravené předem · GitHub release · A final GitHub release of your project, prepared in advance Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
@@ -387,11 +406,14 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu", "Předání projektu jmenovanému nástupci"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Podepsané odvolání během zadržení vyhraje."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Předem připravíš úplnou kopii vybraných repozitářů: všechny větve, celou historii a export issues. Kopie se zašifruje pro lidi, které jsi jmenoval, a když plán rozhodne, doručí se jen jim. Na forge nezávisí, takže nástupci dostanou kód, i když převod repozitáře selže nebo forge mezitím účet zruší."
+who = "Jen jmenovaní nástupci: kolega, spoluautor, správce. Každý z nich archiv otevře svým klíčem; nikdo jiný, ani hostitel plánu, obsah nepřečte."
+words = "Archiv zdrojového kódu Source code archive Archiv zdrojového kódu · Šifrovaný archiv zdrojového kódu pro jmenované nástupce · Source code archive · An encrypted source code archive for named successors Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
 description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
@@ -413,9 +435,12 @@ status_label = "navrženo"
 title = "Zveřejnění na GitHub Pages"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé předání."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Předem si připravíš stránku, třeba oznámení o stavu projektu, kdo ho převzal a kam se obrátit, a uložíš ji do repozitáře tak, aby zatím nebyla zveřejněná. Když plán rozhodne, požádá forge o zveřejnění přes GitHub Pages. Zveřejní se přesně ta verze, kterou jsi schválil."
+who = "Kdokoli. Stránka na GitHub Pages je veřejná pro celý internet, vyhledávače ji zaindexují a archivy si ji mohou uložit."
+words = "Zveřejnění na GitHub Pages GitHub Pages publication Zveřejnění na GitHub Pages · Stránka projektu na GitHub Pages, zveřejněná plánem · GitHub Pages publication · A project page on GitHub Pages, published by your plan Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Plán připraví a zahájí předání domény nebo správy DNS nástupci podle pravidel registrátora. Rozhoduje registrátor; nic se nepředává mimo jeho postup."
@@ -437,9 +462,12 @@ status_label = "navrženo"
 title = "Předání domény a DNS"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Stejné mlčení, opatrnější pravidlo", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Kdo ovládá doménu, ovládá i e-mail a obnovu hesel ke všemu ostatnímu, proto si pro tento efekt nastav přísné podmínky."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Doména je adresa tvého webu, e-mailu i služeb a když vyprší nebo ji nikdo nespravuje, všechno na ní přestane fungovat. Plán podle pravidel registrátora předá nástupci správu: nejlépe přes vlastní nástroje registrátora (přidání kontaktu nebo uživatele s rolí), u změny držitele přes jeho postup. Rozhoduje registrátor; plán neslibuje nic, co jeho pravidla nedovolí."
+who = "Jeden nástupce, kterého jsi jmenoval, s ověřeným účtem u registrátora nebo u poskytovatele DNS. Nikdo jiný správu nedostane; doména dál funguje pro všechny, kdo ji používají."
+words = "Předání domény a DNS Domain and DNS handover Předání domény a DNS · Předání domény a správy DNS nástupci podle registrátora · Domain and DNS handover · Handing a domain and its DNS to a successor, registrar's way Výstupní konektory Předat správu nebo spustit postup"
 
 [[extra.items]]
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
@@ -459,11 +487,14 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Výpadek kontaktu: neznámý stav místo eskalace"]
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Výpadek kontaktu: neznámý stav místo eskalace", "Předání projektu jmenovanému nástupci"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Podepsané odvolání během zadržení vyhraje. Je to soukromé doručení, takže podmínky mohou být mírnější než u zveřejnění."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Sepíšeš, co kde běží, na čem to závisí, jak to bezpečně vypnout nebo předat, co a kdy prodloužit a kdo platí účty. Příručka se zašifruje pro lidi, které jsi jmenoval, a když plán rozhodne, doručí se jen jim. Hesla ani klíče v ní nejsou: odkazuje na ně jménem a předávají se zvlášť, přes nouzový přístup ve správci hesel nebo šifrovaný balíček obnovy."
+who = "Jen jmenovaní lidé: kolega správce, technicky zdatný příbuzný, nástupce v organizaci. Každý ji otevře svým klíčem; hostitel plánu obsah nevidí."
+words = "Provozní příručka infrastruktury Infrastructure runbook Provozní příručka infrastruktury · Provozní příručka k serverům pro toho, kdo je převezme · Infrastructure runbook · A server runbook for whoever takes your infrastructure over Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
 description = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
@@ -483,11 +514,14 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_case_titles = ["Předání digitálního archivu určenému příjemci", "Výpadek kontaktu: neznámý stav místo eskalace", "Stejné mlčení, opatrnější pravidlo"]
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_case_titles = ["Předání digitálního archivu určenému příjemci", "Výpadek kontaktu: neznámý stav místo eskalace", "Stejné mlčení, opatrnější pravidlo", "Předání projektu jmenovanému nástupci"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
+valid = "Pravidlo tohoto efektu: prokázané ticho na funkčních kanálech, potvrzení přátel nebo kolegů, souhlas koordinátorů a ochranná lhůta. Výpadek kanálu dá neznámý stav a plán čeká."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Provozní předání řekne nástupci, co všechno po tobě zůstalo běžet a jak to převzít: servery, domény, zálohy, platby, kontakty na dodavatele. Plán mu doručí připravený přehled a aktivuje role, které jsi pro něj u jednotlivých služeb nachystal. Sám nic nevypíná ani nemění; o provozu dál rozhoduje člověk."
+who = "Jmenovaný technický nástupce, případně jeho zástupce. Může to být kolega, společník nebo externí správce, se kterým máš dohodu."
+words = "Provozní předání Operational handover Provozní předání · Provozní předání: kdo převezme servery a služby · Operational handover · Operational handover: who takes over your servers and services Výstupní konektory Předat správu nebo spustit postup"
 
 [[extra.items]]
 description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
@@ -509,9 +543,12 @@ status_label = "simulováno"
 title = "Upozornění týmu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Potvrzení přítelem uzavře cyklus", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+valid = "Pravidlo tohoto efektu, obvykle mírnější než u předání: prokázané ticho, souhlas koordinátorů a krátká ochranná lhůta. Tým může dostat zprávu dřív než nástupce, protože upozornění samo nic nevydá."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Redakce, malá firma nebo humanitární tým potřebuje vědět, že se člen odmlčel, dřív, než začne hádat. Plán týmu pošle zprávu, kterou jsi napsal předem: co se ví, co se neví a kdo je teď kontaktní osoba. Zpráva nic neprozradí, nic nepředává a nic nespouští."
+who = "Jmenovaní lidé z tvého týmu nebo celá předem určená skupina: editor, vedoucí směny, krizový koordinátor."
+words = "Upozornění týmu Team escalation Upozornění týmu · Upozornění týmu, když se člen přestane ozývat · Upozornění vybraných lidí v týmu · Team escalation · Alerting your team when a member stops checking in · Alert to named teammates Výstupní konektory Upozornit člověka nebo tým"
 
 [[extra.items]]
 description = "Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
@@ -533,9 +570,12 @@ status_label = "navrženo"
 title = "Spuštění schváleného postupu"
 use_case_titles = ["Stejné mlčení, opatrnější pravidlo", "Nedosažená shoda serverů vede na pauzu", "Předání důvěrného balíku a odvolání v ochranné lhůtě"]
 use_cases = ["cautious-policy", "no-node-agreement", "confidential-bundle"]
+valid = "Pravidlo tohoto efektu musí být přísnější než u zprávy i předání: prokázané ticho, potvrzení více nezávislých přátel, souhlas koordinátorů s vyšším prahem a delší ochranná lhůta. Neznámý stav plán zastaví a postup se nespustí."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Některé věci má udělat stroj, ne člověk: bezpečně vypnout službu, zmrazit nasazování, archivovat projekt, spustit postup v tvém vlastním systému. Plán takový postup spustí jen jednou, jen v podobě, kterou jsi schválil, a s údaji, které jsi zapsal předem. Postup sám nic nerozhoduje: dělá přesně jeden schválený krok."
+who = "Žádný člověk nic nedostává; mění se stav tvého systému. Výsledek vidí ti, kdo k systému mají přístup, a nástupce dostane záznam o tom, co proběhlo."
+words = "Spuštění schváleného postupu Authorized workflow execution Spuštění schváleného postupu · Spuštění předem schváleného automatického postupu · Authorized workflow execution · Running one pre-authorized automated workflow Výstupní konektory Předat správu nebo spustit postup"
 
 [[extra.items]]
 description = "Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
@@ -557,9 +597,12 @@ status_label = "navrženo"
 title = "Spuštění postupu obnovy"
 use_case_titles = ["Stejné mlčení, opatrnější pravidlo", "Obnova po ztrátě spojení: neshoda serverů a nové kolo", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
+valid = "Pravidlo přísnější než u zpráv a předání: prokázané ticho, potvrzení více nezávislých přátel, souhlas koordinátorů s vyšším prahem a delší ochranná lhůta. Neznámý stav plán zastaví."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Když správce zmizí, systém může být v ohrožení: jeho přístupy zůstávají platné a nikdo nehlídá zálohy. Postup obnovy, který připravíš předem, třeba odvolá tvé přihlašovací relace a klíče, přepne provoz na zálohu nebo uzamkne citlivá data. Plán ho spustí jen podle přísného pravidla a jen v podobě, kterou jsi schválil."
+who = "Nikdo nic nedostává; mění se stav tvých systémů. Nástupce a tým dostanou záznam o tom, co postup udělal."
+words = "Spuštění postupu obnovy Recovery procedure activation Spuštění postupu obnovy · Spuštění postupu obnovy, když správce chybí · Recovery procedure activation · Starting a recovery procedure when the administrator is gone Výstupní konektory Předat správu nebo spustit postup"
 
 [[extra.items]]
 description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
@@ -581,9 +624,12 @@ status_label = "simulováno"
 title = "Balíček pro více příjemců"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Části s citlivějším obsahem můžeš dát pod přísnější vlastní pravidlo."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Pokyny pro různé lidi se často liší a nemají se míchat. Balíček pro více příjemců rozdělí, co kdo dostane, a každou část zašifruje na tvém zařízení zvlášť pro jejího příjemce. Plán rozhodne jednou, ale každý uvidí jen svou část; nikdo nečte cizí."
+who = "Několik jmenovaných lidí, každý s vlastním klíčem: rodina, společník, právník, editor. Každý dostane jen to, co je určené jemu."
+words = "Balíček pro více příjemců Multi-recipient package Balíček pro více příjemců · Šifrovaný balíček s jinou částí pro každého příjemce · Multi-recipient package · An encrypted package with a separate part for each recipient Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
@@ -605,9 +651,12 @@ status_label = "simulováno"
 title = "Předání soukromých dokumentů"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Obnova po ztrátě spojení: neshoda serverů a nové kolo", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "recovery-after-outage", "no-node-agreement"]
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda nezávislých serverů a ochranná lhůta bez odvolání. Neshoda serverů znamená, že se nic nestane."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Ke každému určíš příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou, každému jen to, co je pro něj."
+who = "Lidé, které v plánu jmenuješ u konkrétních dokumentů: partner, dospělé dítě, právník, redaktor. Dostanou soubory nebo přístup k nim podle toho, jak předání nastavíš, a nic, co patří někomu jinému."
+words = "Předání soukromých dokumentů Private document handover Předání soukromých dokumentů · Předání závěti, smluv a pokynů jmenovaným lidem · Private document handover · Handing your will, contracts and instructions to named people Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
 description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
@@ -629,9 +678,12 @@ status_label = "simulováno"
 title = "Šifrovaný archiv"
 use_case_titles = ["Předání důvěrného balíku a odvolání v ochranné lhůtě", "Předání digitálního archivu určenému příjemci", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
+valid = "Uvolnění klíče spustí jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda nezávislých serverů a ochranná lhůta bez odvolání. Podepsané odvolání během lhůty vyhraje. Zveřejnění archivu je jiný účinek s přísnějšími podmínkami; tento konektor nic nezveřejňuje."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Materiál, který nesmí uniknout předčasně, třeba důkazy nebo zdroje, se zašifruje tak, aby ho otevřeli jen jmenovaní příjemci. Archiv může ležet u nich nebo na úložišti už dnes, protože bez klíče je k ničemu. Plán uvolní klíč, teprve až projde všemi podmínkami a ochrannou lhůtou. Tak to je navržené; postavené to zatím není."
+who = "Redaktor, právník nebo nezávislý správce, kterého jmenuješ. Každý potřebuje vlastní klíčový pár, který si vytvoří sám a jehož veřejnou část ti předá. Bez svého soukromého klíče archiv neotevře nikdo, ani ten, kdo ho drží."
+words = "Šifrovaný archiv Encrypted archive Šifrovaný archiv · Šifrovaný archiv důkazů pro novináře nebo právníka · Encrypted archive · An encrypted evidence archive for an editor or a lawyer Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
 description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
@@ -653,9 +705,12 @@ status_label = "simulováno"
 title = "Předání fotek a videí"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Obnova po ztrátě spojení: neshoda serverů a nové kolo", "Předání důvěrného balíku a odvolání v ochranné lhůtě"]
 use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Ke každému výběru určíš příjemce. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta."
+who = "Rodina a přátelé, které jmenuješ u konkrétních alb. Dostanou kopii vybraných fotek a videí nebo časově omezený přístup k nim; nic dalšího z tvého úložiště neuvidí."
+words = "Předání fotek a videí Photo and video delivery Předání fotek a videí · Rodinné fotky a videa pro blízké, až nebudeš moct · Photo and video delivery · Family photos and videos for your people, when you no longer can Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
 description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
@@ -677,9 +732,12 @@ status_label = "simulováno"
 title = "Osobní nahrávka"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Obnova po ztrátě spojení: neshoda serverů a nové kolo"]
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
+who = "Lidé, pro které vzkaz nahraješ: děti, partner, rodiče, přátelé. Každý dostane jen svou nahrávku. Dobré je, když o ní nejdřív dostanou oznámení, ne rovnou přehrávání."
+words = "Osobní nahrávka Personal recording Osobní nahrávka · Zvukový nebo video vzkaz pro blízké na později · Personal recording · A voice or video message for your people, for later Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
 description = "Místo kopírování dostanou jmenovaní lidé časově omezený přístup jen ke čtení k vybrané složce. Přístup jde odvolat. Zatím jen návrh."
@@ -701,9 +759,12 @@ status_label = "navrženo"
 title = "Delegace cloudového disku"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Nedosažená shoda serverů vede na pauzu", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání. Opatrnější plán může přístup udělit až po druhém zmeškaném cyklu."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Místo kopírování souborů plán udělí jmenovaným lidem přístup k vybrané složce na tvém cloudovém disku: jen ke čtení, s omezenou platností a s možností ho odvolat. Jestli tvůj disk má vlastní funkci pro neaktivní účet nebo nouzový přístup, použij radši ji; je to cesta, kterou služba sama podporuje."
+who = "Lidé, které jmenuješ: partner, dítě, kolega. Dostanou pozvánku ke sdílené složce na svůj vlastní účet u téže služby a uvidí jen ji, ne zbytek tvého disku ani tvůj účet."
+words = "Delegace cloudového disku Cloud drive delegation Delegace cloudového disku · Přístup blízkých ke složce na cloudovém disku · Cloud drive delegation · Giving your people access to a cloud drive folder Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
@@ -725,9 +786,12 @@ status_label = "navrženo"
 title = "Přístup k objektovému úložišti"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Nedosažená shoda serverů vede na pauzu", "Obnova po ztrátě spojení: neshoda serverů a nové kolo"]
 use_cases = ["archive-handover", "no-node-agreement", "recovery-after-outage"]
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Soubory zůstanou tam, kde jsou: v tvém úložišti kompatibilním s S3. Plán jmenovaným lidem vydá podepsané odkazy k vybraným souborům, které platí jen omezenou dobu a pak přestanou fungovat. Nic se nekopíruje a úložiště zůstává tvoje."
+who = "Lidé, které jmenuješ, často technicky zdatnější: kolega, který převezme zálohy, nebo redaktor, který si stáhne velký archiv. Dostanou odkaz, který otevřou v prohlížeči, a stáhnou soubor, dokud odkaz platí. Žádný účet u úložiště nepotřebují."
+words = "Přístup k objektovému úložišti Object storage access Přístup k objektovému úložišti · Časově omezené odkazy k souborům v úložišti typu S3 · Object storage access · Time-limited links to files in S3-compatible storage · S3 · MinIO Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
@@ -749,9 +813,12 @@ status_label = "simulováno"
 title = "E-mailová zpráva"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé servery a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Každý příjemce dostane svou zprávu jednou."
+who = "Dostanou ji lidé, které v plánu jmenuješ: partner, sestra, redaktor, právník. Každý dostane jen text určený jemu. Kdo v plánu není, nedostane nic, ani kopii. Příjemci uvidí obyčejný e-mail z adresy, kterou plán používá, ne z tvé schránky."
+words = "E-mailová zpráva Email message E-mailová zpráva · Automatický e-mail blízkým, když se přestaneš ozývat · Email message · An automatic email to your people if you stop checking in · e-mail · email · mail · pošta Výstupní konektory Upozornit člověka nebo tým"
 
 [[extra.items]]
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
@@ -773,9 +840,12 @@ status_label = "simulováno"
 title = "SMS s oznámením o vyzvednutí"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku, obvykle spolu s předáním, na které upozorňuje: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "SMS je jen zvonek u dveří. Řekne příjemci, že pro něj něco čeká, a připomene mu, kde a jak si to vyzvedne: na místě, které zná z dřívější domluvy, a s něčím, co má jen on. Samotná zpráva, dopis ani dokument v SMS nikdy nejsou."
+who = "Lidé, kteří e-mail čtou málo nebo vůbec, ale telefon mají pořád u sebe: rodiče, sourozenci, kamarádi. Každý dostane jednu krátkou zprávu na číslo, které je v plánu u jeho jména."
+words = "SMS s oznámením o vyzvednutí SMS retrieval notice SMS s oznámením o vyzvednutí · SMS, která řekne, kde si zprávu bezpečně vyzvednout · SMS retrieval notice · An SMS that says where to collect a message securely Výstupní konektory Upozornit člověka nebo tým"
 
 [[extra.items]]
 description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
@@ -797,9 +867,12 @@ status_label = "simulováno"
 title = "Oznámení v messengeru"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Že tě někdo v messengeru vidí online nebo že si zprávu přečetl, nic nepotvrzuje."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Plán pošle tvou předem napsanou zprávu přes bota do soukromé konverzace s konkrétním člověkem nebo do malé uzavřené místnosti. Hodí se pro lidi, kteří žijí v messengeru víc než v e-mailu, a pro oznámení, že pro ně něco čeká jinde."
+who = "Kolegové z redakce, zdroje, přátelé v jiné zemi: lidé, které v plánu jmenuješ a kteří s botem předem navázali kontakt. Na Telegramu bot nesmí napsat nikomu, kdo s ním konverzaci sám nezačal; v Matrixu musí být bot pozvaný do místnosti."
+words = "Oznámení v messengeru Messenger notice Oznámení v messengeru · Zpráva přes Matrix nebo Telegram, když se neozveš · Messenger notice · A Matrix or Telegram message if you go silent · Matrix · Telegram Výstupní konektory Upozornit člověka nebo tým"
 
 [[extra.items]]
 description = "Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
@@ -821,9 +894,12 @@ status_label = "simulováno"
 title = "Oznámení týmu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Nedosažená shoda serverů vede na pauzu", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku. Pro tým bývá podmínka mírnější než pro předání osobních věcí, ale pořád platí: ověřené mlčení na zdravých kanálech a ochranná lhůta. Tvoje neaktivita ve Slacku sama nic nespouští."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Plán pošle do kanálu tvého týmu předem připravenou zprávu: že nejsi k zastižení, kdo teď co přebírá a kde je postup pro předání služeb. Tým tak neztratí dny hádáním, proč neodpovídáš."
+who = "Členové konkrétního kanálu ve Slacku nebo na Discordu, typicky malý tým, který spravuje servery nebo redakční systém s tebou. Vidí to každý, kdo v kanálu je, i ten, kdo do něj přibude později."
+words = "Oznámení týmu Team notification Oznámení týmu · Oznámení týmu ve Slacku nebo Discordu, když vypadneš · Zpráva do týmového kanálu · Team notification · A Slack or Discord notice to your team when you drop out · Message to a team channel · Slack · Discord Výstupní konektory Upozornit člověka nebo tým"
 
 [[extra.items]]
 description = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
@@ -845,9 +921,12 @@ status_label = "simulováno"
 title = "Nouzová eskalace"
 use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Výpadek kontaktu: neznámý stav místo eskalace", "Stejné mlčení, opatrnější pravidlo", "Večerní cesta domů: jedno upozornění a nic víc"]
 use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
+valid = "Spustí ji jen ověřené mlčení: výzva vypršela bez odpovědi a kanály byly po celé okno prokazatelně zdravé. Když je stav kanálů neznámý, plán se pozastaví a nikoho neburcuje. Opatrnější plán počká i na druhý zmeškaný cyklus."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Dřív než se cokoli předá, plán napíše člověku, kterého jsi určil jako nouzový kontakt: neozýváš se, zkus ho zastihnout. Je to prosba o pomoc, ne oznámení, že se ti něco stalo. Mlčení neznamená nedosažitelnost a nedosažitelnost neznamená neštěstí."
+who = "Jeden nebo dva lidé, kteří tě znají a mohou tě rychle zkontrolovat: partner, soused, sourozenec. Dostanou krátkou zprávu, kterou jsi jim napsal předem, a návod, co dělat dál."
+words = "Nouzová eskalace Emergency escalation Nouzová eskalace · Upozornění nouzovému kontaktu, že se neozýváš · Emergency escalation · Alerting your emergency contact when you stop answering Výstupní konektory Upozornit člověka nebo tým"
 
 [[extra.items]]
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
@@ -869,9 +948,12 @@ status_label = "simulováno"
 title = "Osobní dopisy"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Obnova po ztrátě spojení: neshoda serverů a nové kolo"]
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+valid = "Spustí je jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Pro dopisy si můžeš nastavit přísnější podmínky než pro praktické vzkazy."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Napíšeš dopisy lidem, na kterých ti záleží, každý zvlášť. Plán je drží zavřené a předá je, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Každý dopis dostane jen jeho adresát, jednou."
+who = "Děti, partner, rodiče, přátelé: každý adresát dostane svůj dopis a nic víc. O dopisech ostatních se nedozví, pokud mu to sám nenapíšeš."
+words = "Osobní dopisy Personal letters Osobní dopisy · Dopisy na rozloučenou, které dostane jen ten, komu patří · Personal letters · Farewell letters that reach only the person they are for Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
 description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
@@ -893,9 +975,12 @@ status_label = "navrženo"
 title = "Zveřejnění webové stránky"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé doručení. Ticho na kanálu s neověřeným zdravím je neznámo a plán počká."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Předem si připravíš stránku nebo malý web: vzpomínku, rozloučení, prohlášení, vysvětlení, co se stalo s tvými projekty. Plán ho nenapíše ani neupraví; když rozhodne, zveřejní přesně verzi, kterou jsi schválil, na hostingu, který sis vybral."
+who = "Kdokoli. Stránku najde každý, kdo zná adresu, a vyhledávače ji zaindexují. Typicky rodina, přátelé, známí a lidé, kteří tě znali jen z internetu."
+words = "Zveřejnění webové stránky Static website publication Zveřejnění webové stránky · Webová stránka, která vyjde, až to plán dovolí · Static website publication · A web page that goes live only when your plan allows it Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Plán zveřejní článek, který sis předem připravil a schválil, na tvém blogu nebo v redakčním systému. Čtečky a agregátory si ho stáhnou okamžitě."
@@ -917,9 +1002,12 @@ status_label = "navrženo"
 title = "Článek na blogu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé doručení."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Předem napíšeš článek: poslední text, vysvětlení, nedokončenou reportáž, poděkování. Plán ho zveřejní na tvém blogu nebo v redakčním systému přesně ve verzi, kterou jsi schválil. Sám nic nepíše a nic neupravuje."
+who = "Kdokoli. Článek vidí čtenáři blogu, odběratelé čteček a agregátory, které ho během minut převezmou a rozešlou dál."
+words = "Článek na blogu Blog post Článek na blogu · Připravený článek na blogu nebo v CMS, zveřejněný plánem · Blog post · A prepared blog or CMS post, published by your plan Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
@@ -941,9 +1029,12 @@ status_label = "navrženo"
 title = "Příspěvek na sociální síti"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Je to zveřejnění, takže potřebuje přísnější a nezávislé podmínky než soukromé doručení."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Předem napíšeš krátký příspěvek pro lidi, kteří tě sledují: rozloučení, vysvětlení, odkaz na připravenou stránku nebo článek. Plán ho zveřejní na síti, kterou jsi vybral, přesně tak, jak jsi ho schválil. Pokud síť nabízí vlastní správu účtu po smrti nebo kontakt pro pozůstalost, má ta přednost."
+who = "Kdokoli, kdo tě sleduje nebo na příspěvek narazí. Sdílení ho během minut ponese k lidem, které neznáš."
+words = "Příspěvek na sociální síti Social media post Příspěvek na sociální síti · Připravený příspěvek na sociální síti, zveřejněný plánem · Social media post · A prepared social media post, published by your plan Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
@@ -965,9 +1056,12 @@ status_label = "navrženo"
 title = "Zveřejnění dokumentu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Pro zveřejnění si nastav přísnější a nezávislé podmínky, třeba potvrzení od editora, který materiál už soukromě dostal."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Předem připravíš dokument: prohlášení, otevřený dopis, zprávu, vysvětlení. Plán ho zveřejní na místě, které jsi vybral, přesně ve schválené verzi a s otiskem, podle kterého si kdokoli ověří, že je pravý. Neměl by to být první krok: nejdřív obvykle dostane materiál soukromě editor nebo právník."
+who = "Kdokoli. Dokument si může stáhnout, citovat a dál šířit každý, kdo na něj narazí."
+words = "Zveřejnění dokumentu Public document release Zveřejnění dokumentu · Zveřejnění připraveného prohlášení nebo dokumentu · Public document release · Releasing a prepared statement or document to the public Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
@@ -989,9 +1083,12 @@ status_label = "navrženo"
 title = "Veřejný archiv důkazů"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů, uplynulé zadržení a navíc nezávislé potvrzení od někoho, kdo archiv dostal soukromě. Když se koordinátoři neshodnou, nic se nestane."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Předem připravíš soubor důkazů: dokumenty, fotky, záznamy, každý s otiskem, aby si kdokoli mohl ověřit, že se nic nezměnilo. Plán ho zveřejní jen za nejpřísnějších podmínek, obvykle až když ho soukromě dostal právník nebo redakce a nezávisle potvrdí, že zveřejnění je na místě. Sám nic nevybírá ani neupravuje."
+who = "Kdokoli: novináři, vyšetřovatelé, soudy, veřejnost. Jakmile je archiv venku, nikdo neurčuje, kdo si ho stáhne."
+words = "Veřejný archiv důkazů Public evidence archive Veřejný archiv důkazů · Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek · Public evidence archive · A public evidence archive with fingerprints, under strict rules Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká z obsahu, třeba IPFS. Je to nejtrvalejší zveřejnění: z podstaty věci ho nejde smazat."
@@ -1013,9 +1110,12 @@ status_label = "navrženo"
 title = "Obsahově adresované úložiště"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Nedosažená shoda serverů vede na pauzu", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Protože jde o nejtrvalejší zveřejnění, nastav pro něj nejpřísnější podmínky ze všech efektů v plánu."
 visibility = "public"
 visibility_label = "veřejné"
 what = "Obsahově adresované úložiště, jako je IPFS, dává každému souboru adresu spočítanou z jeho obsahu. Kdo adresu zná, stáhne soubor z kteréhokoli počítače v síti, který ho drží, a ověří si, že je přesně ten. Plán sem zveřejní obsah, který jsi připravil, aby přežil i zánik jednoho webu nebo poskytovatele."
+who = "Kdokoli, kdo zná adresu. Počítače v síti, které si obsah stáhnou, ho mohou dál nabízet komukoli, bez tvého vědomí."
+words = "Obsahově adresované úložiště Content-addressed storage Obsahově adresované úložiště · Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš · Content-addressed storage · Publishing to IPFS-like storage, where nothing can be deleted · IPFS Výstupní konektory Zveřejnit připravený obsah"
 
 [[extra.items]]
 description = "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují."
@@ -1037,9 +1137,12 @@ status_label = "navrženo"
 title = "Webhook pro externí workflow"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Nedosažená shoda serverů vede na pauzu", "Předání důvěrného balíku a odvolání v ochranné lhůtě"]
 use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
+valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Podepsané odvolání během zadržení vyhraje."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Plán nespouští cizí systém sám. Pošle do něj krátkou podepsanou zprávu, že efekt, který jsi předem schválil, nastal: otisk plánu, číslo cyklu, který efekt a jednorázové číslo. Přijímající systém, třeba krizový protokol organizace nebo automatizace tvého týmu, si podpis ověří a sám rozhodne, co udělá."
+who = "Jeden systém, který jsi určil, a lidé, kteří ho provozují. Zpráva není veřejná, ale co s ní příjemce udělá, už plán neovlivní."
+words = "Webhook pro externí workflow External workflow webhook Webhook pro externí workflow · Podepsaná událost, která spustí cizí systém nebo workflow · External workflow webhook · A signed event that triggers someone else's system or workflow · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem · webhook · http callback Výstupní konektory Předat správu nebo spustit postup"
 
 [[extra.items]]
 description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
@@ -1061,9 +1164,12 @@ status_label = "navrženo"
 title = "Předání přihlašovacích údajů"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Předání spustí jen pravidlo tohoto efektu: ticho na kanálech, o kterých je prokázáno, že fungují, potvrzení přátel v potřebném počtu, souhlas koordinátorů a uplynulá ochranná lhůta. Samotné zmeškané potvrzení nestačí a neznámý stav plán zastaví."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Některé účty nemají žádný nouzový ani dědický přístup. Pro ně připravíš přihlašovací údaje předem a zašifruješ je na svém vlastním zařízení pro konkrétního člověka; plán pak uchovává jen šifrovaný balíček, který bez jeho klíče nikdo nepřečte. Je to poslední možnost: kde služba nabízí nouzový přístup nebo delegaci, použij radši ji."
+who = "Jeden nebo dva lidé, které jmenovitě určíš a kteří mají vlastní klíč: partner, sourozenec, společník. Nikdo jiný, ani provozovatel plánu, balíček neotevře."
+words = "Předání přihlašovacích údajů Credential handover Předání přihlašovacích údajů · Předání hesla a přihlášení důvěryhodné osobě · Credential handover · Handing over a password to someone you trust · heslo · password · hesel · hesla · přihlašovací údaje Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Nástupce dostane vlastní omezený token k API, ne ten tvůj. Kde to služba neumí, jde mu tvůj token zašifrovaný jen pro něj a po předání se mění."
@@ -1085,9 +1191,12 @@ status_label = "navrženo"
 title = "Předání API tokenu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Stejné mlčení, opatrnější pravidlo", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
+valid = "Spustí ho jen pravidlo tohoto efektu: prokázané ticho, potvrzení přátel nebo kolegů, souhlas koordinátorů a ochranná lhůta. Neznámý stav kanálů plán pozastaví a bez shody koordinátorů se nevydá nic."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Automatizace, platby nebo nasazení často stojí na tokenech k API. Bezpečná cesta je, aby nástupce dostal vlastní token s co nejmenšími oprávněními, vydaný přes správu týmu nebo organizace dané služby. Jen kde to služba neumí, připravíš svůj token zašifrovaný na svém zařízení pro jmenovaného nástupce."
+who = "Technický nástupce, kterého předem jmenuješ: kolega, společník, správce, který po tobě převezme provoz. Musí mít u služby vlastní účet nebo vlastní klíč."
+words = "Předání API tokenu API token handover Předání API tokenu · Přístup k API pro nástupce: nový token místo tvého · API token handover · API access for your successor: a new token, not yours Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Na tvé servery se dostane nástupce vlastním klíčem: plán přidá jeho veřejný klíč, tvůj soukromý klíč nikam neputuje. Po převzetí se tvůj klíč odebere."
@@ -1109,9 +1218,12 @@ status_label = "navrženo"
 title = "Předání SSH přístupu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Výpadek kontaktu: neznámý stav místo eskalace", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+valid = "Spustí ho jen pravidlo tohoto efektu: ticho na prokazatelně funkčních kanálech, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Výpadek kanálu dá neznámý stav a ten plán pozastaví."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Servery, které spravuješ, by bez tebe nikdo neotevřel. Místo předávání tvého soukromého klíče plán připraví, aby se na servery mohl přihlásit nástupce svým vlastním klíčem. Jeho veřejný klíč máš zaregistrovaný předem a po rozhodnutí plánu se přidá mezi povolené. Tvůj soukromý klíč zůstává jen u tebe."
+who = "Správce nebo kolega, kterého jmenuješ a jehož veřejný klíč jsi s ním ověřil osobně. Případně dva lidé, z nichž každý má vlastní klíč."
+words = "Předání SSH přístupu SSH access handover Předání SSH přístupu · SSH přístup k serverům pro nástupce bez sdílení klíče · SSH access handover · SSH access to your servers without sharing your key Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
@@ -1133,9 +1245,12 @@ status_label = "navrženo"
 title = "Předání kryptografických klíčů"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Podvržená a znovu použitá odpověď"]
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
+valid = "Spustí ho jen pravidlo tohoto efektu, a protože jde o nevratné předání, má být přísnější než u zprávy: prokázané ticho, potvrzení více přátel, souhlas koordinátorů a delší ochranná lhůta. Neznámý stav plán zastaví."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Šifrovaná pošta, archivy nebo podpisy stojí na soukromých klíčích, bez kterých se k obsahu nikdo nedostane. Plán umí klíč předat jmenovanému příjemci, ale vždy zašifrovaný pro něj na tvém zařízení. Kde to jde, je lepší cesta nepředávat klíč vůbec: archiv zašifrovat rovnou i pro příjemce a pro tvůj klíč mít připravený odvolací certifikát."
+who = "Člověk, kterému věříš s celým obsahem, který klíč otevírá: partner, právník, editor. Má vlastní klíč, pro který se balíček šifruje."
+words = "Předání kryptografických klíčů Cryptographic key handover Předání kryptografických klíčů · Předání PGP a kryptografických klíčů nástupci · Cryptographic key handover · Handing over PGP and cryptographic keys to a successor Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
@@ -1157,9 +1272,12 @@ status_label = "navrženo"
 title = "Kódy pro obnovu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Potvrzení přítelem uzavře cyklus"]
 use_cases = ["archive-handover", "confidential-bundle", "friend-confirmation"]
+valid = "Jen pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Když přítel potvrdí, že s tebou mluvil, cyklus se uzavře a nic se nepředá."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Když účet chrání druhý faktor, samotné heslo nestačí. Služby k tomu dávají jednorázové kódy pro obnovu. Plán je umí předat jmenovanému člověku, zašifrované pro něj na tvém zařízení. Lepší je ale vlastní dědický nebo obnovovací kontakt služby, pokud ho nabízí: pak se nepředává nic."
+who = "Blízký člověk, který má přístup k účtu opravdu dostat: partner, dospělé dítě, sourozenec. Má vlastní klíč, pro který se kódy šifrují."
+words = "Kódy pro obnovu Recovery codes Kódy pro obnovu · Kódy pro obnovu a záložní klíče pro blízké · Recovery codes · Recovery codes and backup keys for the people close to you Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
@@ -1181,9 +1299,12 @@ status_label = "navrženo"
 title = "Nouzový přístup ke správci hesel"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Stejné mlčení, opatrnější pravidlo", "Potvrzení přítelem uzavře cyklus"]
 use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
+valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Teprve pak plán kontaktu napíše. Samotný přístup pak ještě hlídá čekací lhůta správce hesel."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Řada správců hesel umí nouzový přístup: určíš důvěryhodnou osobu, ta může o přístup k trezoru požádat a po čekací lhůtě, kterou jsi nastavil, ho dostane, pokud žádost mezitím neodmítneš. Plán tu nic nepředává. Jen jmenované osobě ve správný chvíli řekne, že je čas o přístup požádat, a správce hesel pak rozhodne podle vlastních pravidel."
+who = "Nouzový kontakt, kterého jsi nastavil přímo ve správci hesel a který má u téže služby vlastní účet."
+words = "Nouzový přístup ke správci hesel Password manager emergency access Nouzový přístup ke správci hesel · Nouzový přístup ke správci hesel bez předání hesla · Password manager emergency access · Password manager emergency access, with no password handed over · heslo · password · hesel · hesla · přihlašovací údaje Výstupní konektory Předat přístup nebo obnovu"
 
 [[extra.items]]
 description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno pravidlo, jedno předání, pak změna všech tajemství."
@@ -1205,9 +1326,12 @@ status_label = "simulováno"
 title = "Balíček pro obnovu"
 use_case_titles = ["Předání důvěrného balíku a odvolání v ochranné lhůtě", "Předání digitálního archivu určenému příjemci", "Nedosažená shoda serverů vede na pauzu", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
+valid = "Pravidlo tohoto efektu, přísnější než u zpráv: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Neznámý stav plán zastaví."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "Hesla bez nouzového přístupu, kódy pro obnovu, klíče a návod k nim svážeš do jednoho balíčku. Zašifruješ ho na svém zařízení pro jmenovaného příjemce a plán drží jen výsledek, který bez jeho klíče nikdo nepřečte. Předání jde pod jedno pravidlo, takže nástupce dostane všechno najednou, nebo nic."
+who = "Jmenovaný nástupce s vlastním klíčem: partner, společník, právník. Balíček může mít i dva příjemce, každý dostane svou šifrovanou kopii."
+words = "Balíček pro obnovu Recovery package Balíček pro obnovu · Šifrovaný balíček pro obnovu přístupů · Recovery package · An encrypted recovery package for your accounts Výstupní konektory Předat přístup nebo obnovu"
 
 [extra.other_family]
 path = "konektory/detekce/"
@@ -1228,8 +1352,267 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
+[[extra.tree]]
+alt = "alert-a-person-or-a-team"
+id = "upozornit-cloveka-nebo-tym"
+ids = ["email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "emergency-escalation", "team-escalation"]
+title = "Upozornit člověka nebo tým"
+
+[[extra.tree.items]]
+id = "email-message"
+path = "konektory/predani/e-mailova-zprava/"
+role = "upozornění"
+title = "E-mailová zpráva"
+
+[[extra.tree.items]]
+id = "sms-retrieval-notice"
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+role = "upozornění"
+title = "SMS s oznámením o vyzvednutí"
+
+[[extra.tree.items]]
+id = "secure-messenger-notice"
+path = "konektory/predani/oznameni-v-messengeru/"
+role = "upozornění"
+title = "Oznámení v messengeru"
+
+[[extra.tree.items]]
+id = "team-notification"
+path = "konektory/predani/oznameni-tymu/"
+role = "upozornění"
+title = "Zpráva do týmového kanálu"
+
+[[extra.tree.items]]
+id = "emergency-escalation"
+path = "konektory/predani/nouzova-eskalace/"
+role = "upozornění"
+title = "Nouzová eskalace"
+
+[[extra.tree.items]]
+id = "team-escalation"
+path = "konektory/predani/upozorneni-tymu/"
+role = "upozornění"
+title = "Upozornění vybraných lidí v týmu"
+
+[[extra.tree]]
+alt = "deliver-content-privately"
+id = "soukrome-dorucit-obsah"
+ids = ["personal-letters", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "source-archive", "infrastructure-runbook", "multi-recipient-package"]
+title = "Soukromě doručit obsah"
+
+[[extra.tree.items]]
+id = "personal-letters"
+path = "konektory/predani/osobni-dopisy/"
+role = "soukromé doručení"
+title = "Osobní dopisy"
+
+[[extra.tree.items]]
+id = "private-document-handover"
+path = "konektory/predani/predani-soukromych-dokumentu/"
+role = "soukromé doručení"
+title = "Předání soukromých dokumentů"
+
+[[extra.tree.items]]
+id = "encrypted-archive"
+path = "konektory/predani/sifrovany-archiv/"
+role = "soukromé doručení"
+title = "Šifrovaný archiv"
+
+[[extra.tree.items]]
+id = "photo-video-delivery"
+path = "konektory/predani/predani-fotek-a-videi/"
+role = "soukromé doručení"
+title = "Předání fotek a videí"
+
+[[extra.tree.items]]
+id = "personal-recording"
+path = "konektory/predani/osobni-nahravka/"
+role = "soukromé doručení"
+title = "Osobní nahrávka"
+
+[[extra.tree.items]]
+id = "source-archive"
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+role = "soukromé doručení"
+title = "Archiv zdrojového kódu"
+
+[[extra.tree.items]]
+id = "infrastructure-runbook"
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+role = "soukromé doručení"
+title = "Provozní příručka infrastruktury"
+
+[[extra.tree.items]]
+id = "multi-recipient-package"
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+role = "soukromé doručení"
+title = "Balíček pro více příjemců"
+
+[[extra.tree]]
+alt = "hand-over-access-or-recovery"
+id = "predat-pristup-nebo-obnovu"
+ids = ["cloud-drive-delegation", "object-storage-delivery", "collaborator-access", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
+title = "Předat přístup nebo obnovu"
+
+[[extra.tree.items]]
+id = "cloud-drive-delegation"
+path = "konektory/predani/delegace-cloudoveho-disku/"
+role = "delegování"
+title = "Delegace cloudového disku"
+
+[[extra.tree.items]]
+id = "object-storage-delivery"
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+role = "řízený přístup"
+title = "Přístup k objektovému úložišti"
+
+[[extra.tree.items]]
+id = "collaborator-access"
+path = "konektory/predani/pristup-spolupracovnika/"
+role = "řízený přístup"
+title = "Přístup spolupracovníka"
+
+[[extra.tree.items]]
+id = "credential-handover"
+path = "konektory/predani/predani-prihlasovacich-udaju/"
+role = "soukromé doručení"
+title = "Předání přihlašovacích údajů"
+
+[[extra.tree.items]]
+id = "api-token-handover"
+path = "konektory/predani/predani-api-tokenu/"
+role = "řízený přístup"
+title = "Předání API tokenu"
+
+[[extra.tree.items]]
+id = "ssh-key-handover"
+path = "konektory/predani/predani-ssh-pristupu/"
+role = "delegování"
+title = "Předání SSH přístupu"
+
+[[extra.tree.items]]
+id = "crypto-key-handover"
+path = "konektory/predani/predani-kryptografickych-klicu/"
+role = "soukromé doručení"
+title = "Předání kryptografických klíčů"
+
+[[extra.tree.items]]
+id = "recovery-codes"
+path = "konektory/predani/kody-pro-obnovu/"
+role = "soukromé doručení"
+title = "Kódy pro obnovu"
+
+[[extra.tree.items]]
+id = "password-manager-emergency-access"
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+role = "delegování"
+title = "Nouzový přístup ke správci hesel"
+
+[[extra.tree.items]]
+id = "recovery-package"
+path = "konektory/predani/balicek-pro-obnovu/"
+role = "soukromé doručení"
+title = "Balíček pro obnovu"
+
+[[extra.tree]]
+alt = "hand-over-control-or-run-a-procedure"
+id = "predat-spravu-nebo-spustit-postup"
+ids = ["repository-succession", "domain-dns-handover", "operational-handover", "authorized-workflow", "recovery-procedure", "external-workflow-webhook"]
+title = "Předat správu nebo spustit postup"
+
+[[extra.tree.items]]
+id = "repository-succession"
+path = "konektory/predani/predani-repozitare-nastupci/"
+role = "změna stavu"
+title = "Předání repozitáře nástupci"
+
+[[extra.tree.items]]
+id = "domain-dns-handover"
+path = "konektory/predani/predani-domeny-a-dns/"
+role = "delegování"
+title = "Předání domény a DNS"
+
+[[extra.tree.items]]
+id = "operational-handover"
+path = "konektory/predani/provozni-predani/"
+role = "delegování"
+title = "Provozní předání"
+
+[[extra.tree.items]]
+id = "authorized-workflow"
+path = "konektory/predani/spusteni-schvaleneho-postupu/"
+role = "změna stavu"
+title = "Spuštění schváleného postupu"
+
+[[extra.tree.items]]
+id = "recovery-procedure"
+path = "konektory/predani/spusteni-postupu-obnovy/"
+role = "změna stavu"
+title = "Spuštění postupu obnovy"
+
+[[extra.tree.items]]
+id = "external-workflow-webhook"
+path = "konektory/predani/webhook-externiho-workflow/"
+role = "upozornění"
+title = "Webhook pro externí workflow"
+
+[[extra.tree]]
+alt = "publish-prepared-content"
+id = "zverejnit-pripraveny-obsah"
+ids = ["static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "repository-visibility", "github-release", "pages-publication"]
+title = "Zveřejnit připravený obsah"
+
+[[extra.tree.items]]
+id = "static-website"
+path = "konektory/predani/zverejneni-webove-stranky/"
+role = "zveřejnění"
+title = "Zveřejnění webové stránky"
+
+[[extra.tree.items]]
+id = "blog-post"
+path = "konektory/predani/clanek-na-blogu/"
+role = "zveřejnění"
+title = "Článek na blogu"
+
+[[extra.tree.items]]
+id = "social-post"
+path = "konektory/predani/prispevek-na-socialni-siti/"
+role = "zveřejnění"
+title = "Příspěvek na sociální síti"
+
+[[extra.tree.items]]
+id = "public-document"
+path = "konektory/predani/zverejneni-dokumentu/"
+role = "zveřejnění"
+title = "Zveřejnění dokumentu"
+
+[[extra.tree.items]]
+id = "public-evidence-archive"
+path = "konektory/predani/verejny-archiv-dukazu/"
+role = "zveřejnění"
+title = "Veřejný archiv důkazů"
+
+[[extra.tree.items]]
+id = "content-addressed-storage"
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+role = "zveřejnění"
+title = "Obsahově adresované úložiště"
+
+[[extra.tree.items]]
+id = "repository-visibility"
+path = "konektory/predani/zverejneni-repozitare/"
+role = "změna stavu"
+title = "Zveřejnění repozitáře"
+
+[[extra.tree.items]]
+id = "github-release"
+path = "konektory/predani/vydani-na-githubu/"
+role = "zveřejnění"
+title = "Vydání na GitHubu"
+
+[[extra.tree.items]]
+id = "pages-publication"
+path = "konektory/predani/zverejneni-github-pages/"
+role = "zveřejnění"
+title = "Zveřejnění na GitHub Pages"
 +++

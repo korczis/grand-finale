@@ -180,8 +180,19 @@ for (const url of ALL) {
     expect(said, url).toEqual(events.map((e) => [e.rule, e.at]));
     // The timeline has the same steps at the same times, in the words of the record.
     const line = await page.locator('#view-timeline [data-step]').evaluateAll((all) => all.map((li) => [li.closest('[data-when]').querySelector('time').dateTime, li.querySelector('[data-step-label]').textContent.trim()]));
-    const words = await page.locator('#view-audit [data-record-step]').evaluateAll((all) => all.map((tr) => [tr.querySelector('[data-at]').dateTime, tr.querySelector('[data-record-label]').textContent.trim()]));
-    expect(line, url).toEqual(words);
+    const words = await page.locator('#view-audit [data-record-step]').evaluateAll((all) => all.map((tr) => [Number(tr.dataset.recordStep), tr.querySelector('[data-at]').dateTime, tr.querySelector('[data-record-label]').textContent.trim()]));
+    // Only the pause after failed rounds is told later than it was recorded, and the page says so.
+    const told = words.map(([n]) => n);
+    const moved = told.some((n, i) => n !== i + 1);
+    expect([...told].sort((a, b) => a - b), url).toEqual(words.map((_, i) => i + 1));
+    expect(moved, url).toBe(events.some((e, i) => e.rule === 'coordination.pause' && i < events.length - 1));
+    await expect(page.locator('[data-record-note]')).toHaveCount(moved ? 1 : 0);
+    words.forEach(([n, at, label], i) => {
+      const late = events[i].rule === 'coordination.pause';
+      expect(line[n - 1][1], `${url} ${n}`).toBe(label);
+      if (late) expect(n, `${url}: the pause ends the run`).toBe(line.length);
+      else expect(line[n - 1][0], `${url} ${n}`).toBe(at);
+    });
   });
 }
 
@@ -207,18 +218,18 @@ test('a step keeps its place in every view, and keys move it only where a step i
 });
 
 for (const url of ALL) {
-  test(`the flow draws the path its own run took: ${url}`, async ({ page }) => {
+  test(`the flow draws its own run, and the step marks what has happened: ${url}`, async ({ page }) => {
     await open(page, `${url}?view=flow`);
-    const { path: run } = await page.evaluate(() => {
+    const run = await page.evaluate(() => {
       const el = document.querySelector('[data-scenario-views]').parentElement;
-      const [, , , , , p] = new Function('gfSim', `return ${el.getAttribute('x-data')}`)((...a) => a);
-      return { path: p };
+      const [, total, nodes] = new Function('gfSim', `return ${el.getAttribute('x-data')}`)((...a) => a);
+      return { total, nodes };
     });
-    const want = [...new Set(run.cycles.flatMap((c) => c.path.map((x) => x.node)))].sort();
-    await expect.poll(() => page.evaluate(() => {
-      const g = document.querySelector('[data-graph-canvas]').__gf;
-      return g && g.cy.nodes('.node.on').map((n) => n.id()).sort();
-    }), url).toEqual(want);
+    const on = () => page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf?.cy.nodes('.node.on').map((n) => n.id()).sort());
+    await expect.poll(on, url).toEqual([run.nodes[0]]);
+    await page.locator('[data-scrub]').fill(String(run.total));
+    await expect.poll(on, url).toEqual([...new Set(run.nodes)].sort());
+    expect(await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.node').length), url).toBe(new Set(run.nodes).size);
     await expect(page.locator('[data-path-note]'), url).toBeVisible();
   });
 }

@@ -263,11 +263,15 @@ impl Writer<'_, '_> {
             "run" => {
                 let run = cases::project(self.ctx, REFERENCE, lang);
                 let steps = run["steps"].as_array().cloned().unwrap_or_default();
-                let rows = steps.iter().map(|s| {
+                // The article explains the plan, so a step is named by its place in the plan.
+                let rows = steps.iter().enumerate().map(|(i, s)| {
                     let text = |k: &str| s[k].as_str().unwrap_or_default().to_string();
                     vec![
                         text("offset"),
-                        text("node_name"),
+                        run["plan"]["names"][i]
+                            .as_str()
+                            .unwrap_or_default()
+                            .to_string(),
                         text("label"),
                         format!("`{}`", text("engine_rule")),
                         text("gate_label"),

@@ -35,6 +35,8 @@ path = "pro-koho/cesta-domu-v-noci/"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
 family = "detection"
 group = "channels"
@@ -51,6 +53,8 @@ title = "Potvrzení přes SMS"
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
 family = "release"
 group = "messages"
@@ -92,30 +96,7 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed", "window:elapsed"]
-nodes = ["schedule", "challenge", "window", "notice-contact", "notice-contact", "notice-contact", "notice-contact", "notice-contact"]
-offsets = ["+0m", "+0m", "+1h30m", "+1h30m", "+1h31m", "+1h32m", "+1h32m", "+1h32m"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "notice-contact"
-outcome = "effected"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-03-05T22:30:00Z"
 date = "5. 3. 2027, 22:30"
 first = 1
@@ -127,7 +108,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-03-05T22:30:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -144,7 +125,7 @@ said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-03-05T22:30:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose arrival"
@@ -161,7 +142,7 @@ said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-03-06T00:00:00Z"
 date = "6. 3. 2027, 0:00"
 first = 3
@@ -173,7 +154,7 @@ offset = "+1h30m"
 refused = false
 waited = "1h30m"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-03-06T00:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/1 (1 needed); activity 0, rejected 0"
@@ -190,11 +171,11 @@ said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+1h31m)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/neznamy-stav/"
 title = "Neznámý stav není mlčení"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-03-06T00:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 1 by 2027-03-06T01:00:00Z"
@@ -211,7 +192,7 @@ said = "Začíná kolo shody serverů"
 then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+1h31m)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-03-06T00:01:00Z"
 date = "6. 3. 2027, 0:01"
 first = 5
@@ -223,7 +204,7 @@ offset = "+1h31m"
 refused = false
 waited = "1m"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-03-06T00:01:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
@@ -240,7 +221,7 @@ said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu potvrzuje stejný stav (server B)"
 waiting = "Server plánu potvrzuje stejný stav (+1h32m)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-03-06T00:02:00Z"
 date = "6. 3. 2027, 0:02"
 first = 6
@@ -252,7 +233,7 @@ offset = "+1h32m"
 refused = false
 waited = "1m"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-03-06T00:02:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
@@ -269,7 +250,7 @@ said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-03-06T00:02:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-03-06T00:02:00Z"
@@ -286,11 +267,11 @@ said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-03-06T00:02:00Z"
 cycle = 0
 detail = "fx-3789076d2ba42d13: simulated effect (inert)"
@@ -306,6 +287,11 @@ offset = "+1h32m"
 said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]
+nodes = ["challenge", "challenge", "window", "notice-contact", "step-5", "step-6", "notice-contact.2", "notice-contact.3"]
+offsets = ["+0m", "+0m", "+1h30m", "+1h30m", "+1h31m", "+1h32m", "+1h32m", "+1h32m"]
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
@@ -406,7 +392,7 @@ scenario = "evening-walk-missed"
 [extra.sim]
 cycles = 1
 data = "sim/evening-walk-missed.json"
-graph = "gen/graph/evening-walk.cs.json"
+graph = "gen/graph/run-evening-walk-missed.cs.json"
 now = "2027-03-06T22:30:00Z"
 plan = "evening-walk"
 plan_digest = "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd6077f0"

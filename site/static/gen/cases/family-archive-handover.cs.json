@@ -4,7 +4,7 @@
     "at": "2027-01-15T10:00:00Z",
     "cycle": 0,
     "detail": "fx-d90dde66cdd789a9: simulated effect (inert)",
-    "edge": "quorum:met",
+    "edge": "release.2:release.3",
     "engine_rule": "effect.simulated_release",
     "gate": "released",
     "gate_label": "Předání proběhlo (jen v simulaci)",
@@ -13,9 +13,9 @@
     "kind_label": "záměr účinku",
     "label": "Simulovaný účinek (nic se neodešle)",
     "n": 16,
-    "node": "release",
+    "node": "release.3",
     "node_kind": "action",
-    "node_name": "Předem schválený účinek",
+    "node_name": "Účinek",
     "offset": "+11d1h",
     "rule": {
       "path": "pravidla/bezpecna-cesta-k-ucinku/",
@@ -27,7 +27,7 @@
   },
   "end": "effected",
   "end_label": "Dojde k předání (simulace)",
-  "graph": "gen/graph/family-legacy.cs.json",
+  "graph": "gen/graph/run-family-archive-handover.cs.json",
   "id": "family-archive-handover",
   "moments": [
     {
@@ -94,41 +94,98 @@
       "waited": "1d"
     }
   ],
-  "path": {
-    "cycles": [
-      {
-        "path": [
-          {
-            "node": "schedule",
-            "outcome": "due"
-          },
-          {
-            "node": "challenge",
-            "outcome": "issued"
-          },
-          {
-            "node": "window",
-            "outcome": "elapsed"
-          },
-          {
-            "node": "policy",
-            "outcome": "escalate"
-          },
-          {
-            "node": "friends",
-            "outcome": "collected"
-          },
-          {
-            "node": "quorum",
-            "outcome": "met"
-          },
-          {
-            "node": "release",
-            "outcome": "effected"
-          }
-        ]
-      }
-    ]
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "policy:escalate",
+      "friends:collected",
+      "friends:collected",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met",
+      "quorum:met"
+    ],
+    "graph": "gen/graph/family-legacy.cs.json",
+    "names": [
+      "Plán kontrol",
+      "Výzva k ozvání",
+      "Čas na odpověď",
+      "Rozhodné pravidlo",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Dotaz na přátele",
+      "Shoda přátel",
+      "Shoda přátel",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek",
+      "Předem schválený účinek"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "policy",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "friends",
+      "quorum",
+      "quorum",
+      "release",
+      "release",
+      "release",
+      "release",
+      "release"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "policy",
+              "outcome": "escalate"
+            },
+            {
+              "node": "friends",
+              "outcome": "collected"
+            },
+            {
+              "node": "quorum",
+              "outcome": "met"
+            },
+            {
+              "node": "release",
+              "outcome": "effected"
+            }
+          ]
+        }
+      ]
+    }
   },
   "plan_digest": "sha256:a12deee37eef8298f40a3967cca3acfd8fcb57818a867464da2fb227b401df3c",
   "released": [
@@ -162,9 +219,9 @@
       "kind_label": "cyklus",
       "label": "Začíná nový cyklus",
       "n": 1,
-      "node": "schedule",
+      "node": "challenge",
       "node_kind": "schedule",
-      "node_name": "Plán kontrol",
+      "node_name": "Výzva k ozvání",
       "offset": "+0m",
       "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
@@ -174,7 +231,7 @@
       "at": "2027-01-04T09:00:00Z",
       "cycle": 0,
       "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
-      "edge": "schedule:due",
+      "edge": "",
       "engine_rule": "challenge.issued",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -195,7 +252,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0",
-      "edge": "challenge:issued",
+      "edge": "challenge:window",
       "engine_rule": "window.elapsed_healthy",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -220,7 +277,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "policy chose route 'escalate' (missed cycles 0, activity 0)",
-      "edge": "window:elapsed",
+      "edge": "window:policy",
       "engine_rule": "rhai.policy.escalate.route",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -245,7 +302,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "grace period 3d (bounds 1d..7d)",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "rhai.policy.escalate.grace_hours",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -270,7 +327,7 @@
       "at": "2027-01-11T09:00:00Z",
       "cycle": 0,
       "detail": "registered friends asked to attest until 2027-01-14T09:00:00Z",
-      "edge": "policy:escalate",
+      "edge": "policy:friends",
       "engine_rule": "attestation.escalated",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -291,7 +348,7 @@
       "at": "2027-01-12T09:00:00Z",
       "cycle": 0,
       "detail": "friend.ana attests no contact (basis recorded as digest only)",
-      "edge": "policy:escalate",
+      "edge": "step-7:friends.2",
       "engine_rule": "attestation.no_contact",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -300,9 +357,9 @@
       "kind_label": "přijato",
       "label": "Přítel potvrzuje: nezastihl/a (Ana)",
       "n": 7,
-      "node": "friends",
+      "node": "step-7",
       "node_kind": "attestation",
-      "node_name": "Dotaz na přátele",
+      "node_name": "Přijato",
       "offset": "+8d",
       "rule": {
         "path": "pravidla/atestace-pritele/",
@@ -316,7 +373,7 @@
       "at": "2027-01-12T15:00:00Z",
       "cycle": 0,
       "detail": "friend.ben attests no contact (basis recorded as digest only)",
-      "edge": "policy:escalate",
+      "edge": "step-8:friends.2",
       "engine_rule": "attestation.no_contact",
       "gate": "shut",
       "gate_label": "Ne, podmínky zatím nejsou splněné",
@@ -325,9 +382,9 @@
       "kind_label": "přijato",
       "label": "Přítel potvrzuje: nezastihl/a (Ben)",
       "n": 8,
-      "node": "friends",
+      "node": "step-8",
       "node_kind": "attestation",
-      "node_name": "Dotaz na přátele",
+      "node_name": "Přijato",
       "offset": "+8d6h",
       "rule": {
         "path": "pravidla/atestace-pritele/",
@@ -341,7 +398,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "2 no-contact attestation(s), 0 conflicted",
-      "edge": "policy:escalate",
+      "edge": "friends:friends.2",
       "engine_rule": "attestation.collected",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -350,9 +407,9 @@
       "kind_label": "výsledek",
       "label": "Okno přátel skončilo",
       "n": 9,
-      "node": "friends",
+      "node": "friends.2",
       "node_kind": "attestation",
-      "node_name": "Dotaz na přátele",
+      "node_name": "Odpovědi přátel",
       "offset": "+10d",
       "said": "Okno přátel skončilo",
       "then": "Pravidlo určilo, kolik přátel se musí shodnout",
@@ -362,7 +419,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "threshold 2 of 3",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "rhai.policy.escalate.threshold",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -373,7 +430,7 @@
       "n": 10,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Shoda přátel",
+      "node_name": "Potvrdil dost přátel?",
       "offset": "+10d",
       "rule": {
         "path": "pravidla/politika-navrhuje/",
@@ -387,7 +444,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "2 distinct friends of 2 required attest no contact",
-      "edge": "friends:collected",
+      "edge": "friends.2:quorum",
       "engine_rule": "quorum.met",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -398,7 +455,7 @@
       "n": 11,
       "node": "quorum",
       "node_kind": "quorum",
-      "node_name": "Shoda přátel",
+      "node_name": "Potvrdil dost přátel?",
       "offset": "+10d",
       "rule": {
         "path": "pravidla/shoda-pratel/",
@@ -412,7 +469,7 @@
       "at": "2027-01-14T09:00:00Z",
       "cycle": 0,
       "detail": "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z",
-      "edge": "quorum:met",
+      "edge": "quorum:release",
       "engine_rule": "coordination.round_opened",
       "gate": "waiting",
       "gate_label": "Ještě ne: čeká na shodu serverů, pak poběží ochranná lhůta",
@@ -423,7 +480,7 @@
       "n": 12,
       "node": "release",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Dotaz na servery",
       "offset": "+10d",
       "said": "Začíná kolo shody serverů",
       "then": "Server plánu potvrzuje stejný stav (server A)",
@@ -433,7 +490,7 @@
       "at": "2027-01-14T10:00:00Z",
       "cycle": 0,
       "detail": "coord.a acknowledges (1/2)",
-      "edge": "quorum:met",
+      "edge": "step-13:release.2",
       "engine_rule": "coordination.ack",
       "gate": "holding",
       "gate_label": "Ještě ne: servery se shodly, běží ochranná lhůta",
@@ -442,9 +499,9 @@
       "kind_label": "přijato",
       "label": "Server plánu potvrzuje stejný stav (server A)",
       "n": 13,
-      "node": "release",
+      "node": "step-13",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Přijato",
       "offset": "+10d1h",
       "said": "Server plánu potvrzuje stejný stav",
       "then": "Server plánu potvrzuje stejný stav (server B)",
@@ -454,7 +511,7 @@
       "at": "2027-01-14T10:00:00Z",
       "cycle": 0,
       "detail": "coord.b acknowledges (2/2)",
-      "edge": "quorum:met",
+      "edge": "step-14:release.2",
       "engine_rule": "coordination.ack",
       "gate": "holding",
       "gate_label": "Ještě ne: servery se shodly, běží ochranná lhůta",
@@ -463,9 +520,9 @@
       "kind_label": "přijato",
       "label": "Server plánu potvrzuje stejný stav (server B)",
       "n": 14,
-      "node": "release",
+      "node": "step-14",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Přijato",
       "offset": "+10d1h",
       "said": "Server plánu potvrzuje stejný stav",
       "then": "Servery plánu se shodly, běží ochranná lhůta",
@@ -475,7 +532,7 @@
       "at": "2027-01-14T10:00:00Z",
       "cycle": 0,
       "detail": "coordinators agree; hold until 2027-01-15T10:00:00Z",
-      "edge": "quorum:met",
+      "edge": "release:release.2",
       "engine_rule": "coordination.agreed",
       "gate": "holding",
       "gate_label": "Ještě ne: servery se shodly, běží ochranná lhůta",
@@ -484,9 +541,9 @@
       "kind_label": "výsledek",
       "label": "Servery plánu se shodly, běží ochranná lhůta",
       "n": 15,
-      "node": "release",
+      "node": "release.2",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Kontrola",
       "offset": "+10d1h",
       "rule": {
         "path": "pravidla/shoda-uzlu/",
@@ -500,7 +557,7 @@
       "at": "2027-01-15T10:00:00Z",
       "cycle": 0,
       "detail": "fx-d90dde66cdd789a9: simulated effect (inert)",
-      "edge": "quorum:met",
+      "edge": "release.2:release.3",
       "engine_rule": "effect.simulated_release",
       "gate": "released",
       "gate_label": "Předání proběhlo (jen v simulaci)",
@@ -509,9 +566,9 @@
       "kind_label": "záměr účinku",
       "label": "Simulovaný účinek (nic se neodešle)",
       "n": 16,
-      "node": "release",
+      "node": "release.3",
       "node_kind": "action",
-      "node_name": "Předem schválený účinek",
+      "node_name": "Účinek",
       "offset": "+11d1h",
       "rule": {
         "path": "pravidla/bezpecna-cesta-k-ucinku/",

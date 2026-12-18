@@ -41,22 +41,8 @@ path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.connectors_detection]]
-description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "matrix-check-in"
-path = "en/connectors/detection/matrix-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "proposed"
-status_label = "proposed"
-title = "Matrix check-in"
-use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
 family = "detection"
 group = "observation"
@@ -73,6 +59,8 @@ title = "Provider health observer"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
 family = "detection"
 group = "observation"
@@ -88,27 +76,27 @@ status_label = "simulated"
 title = "Distributed node agreement"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
-[[extra.connectors_release]]
-description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
-family = "release"
-group = "continuity"
-group_label = "Continuity and operations"
-id = "recovery-procedure"
-path = "en/connectors/release/recovery-procedure-activation/"
-reversibility = "irreversible"
-reversibility_label = "irreversible"
-role = "state-change"
-role_label = "state change"
-sensitivity = "critical"
-sensitivity_label = "critical sensitivity"
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "matrix-check-in"
+path = "en/connectors/detection/matrix-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
 status = "proposed"
 status_label = "proposed"
-title = "Recovery procedure activation"
-use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
-visibility = "restricted"
-visibility_label = "restricted"
+title = "Matrix check-in"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
 
 [[extra.connectors_release]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
 family = "release"
 group = "documents"
@@ -129,6 +117,30 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
+family = "release"
+group = "continuity"
+group_label = "Continuity and operations"
+id = "recovery-procedure"
+path = "en/connectors/release/recovery-procedure-activation/"
+reversibility = "irreversible"
+reversibility_label = "irreversible"
+role = "state-change"
+role_label = "state change"
+sensitivity = "critical"
+sensitivity_label = "critical sensitivity"
+status = "proposed"
+status_label = "proposed"
+title = "Recovery procedure activation"
+use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
+visibility = "restricted"
+visibility_label = "restricted"
+
+[[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
 family = "release"
 group = "documents"
@@ -149,6 +161,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
 family = "release"
 group = "documents"
@@ -169,6 +183,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 family = "release"
 group = "documents"
@@ -189,6 +205,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
 family = "release"
 group = "messages"
@@ -272,42 +290,7 @@ id = "coordination-round"
 path = "en/activity/coordination-round/"
 title = "A coordinators' round: each confirms the same state"
 
-[extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "effected"
-
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-04T09:00:00Z"
 date = "4 Jan 2027, 9:00"
 first = 1
@@ -319,7 +302,7 @@ offset = "+0m"
 refused = false
 waited = ""
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "cycle 0 opened"
@@ -336,7 +319,7 @@ said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-04T09:00:00Z"
 cycle = 0
 detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
@@ -353,7 +336,7 @@ said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-11T09:00:00Z"
 date = "11 Jan 2027, 9:00"
 first = 3
@@ -365,7 +348,7 @@ offset = "+7d"
 refused = false
 waited = "7d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
@@ -382,11 +365,11 @@ said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/unknown-is-not-silence/"
 title = "Unknown is not silence"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
@@ -403,11 +386,11 @@ said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "grace period 3d (bounds 1d..7d)"
@@ -424,11 +407,11 @@ said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-11T09:00:00Z"
 cycle = 0
 detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
@@ -445,7 +428,7 @@ said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+8d)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-12T09:00:00Z"
 date = "12 Jan 2027, 9:00"
 first = 7
@@ -457,7 +440,7 @@ offset = "+8d"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "friend.ana attests no contact (basis recorded as digest only)"
@@ -474,11 +457,11 @@ said = "A friend attests: no contact"
 then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+8d6h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friend-attestation/"
 title = "A friend attests under their own identity"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-12T15:00:00Z"
 date = "12 Jan 2027, 15:00"
 first = 8
@@ -490,7 +473,7 @@ offset = "+8d6h"
 refused = false
 waited = "6h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-12T15:00:00Z"
 cycle = 0
 detail = "friend.ben attests no contact (basis recorded as digest only)"
@@ -507,11 +490,11 @@ said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friend-attestation/"
 title = "A friend attests under their own identity"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T09:00:00Z"
 date = "14 Jan 2027, 9:00"
 first = 9
@@ -523,7 +506,7 @@ offset = "+10d"
 refused = false
 waited = "1d18h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 no-contact attestation(s), 0 conflicted"
@@ -540,7 +523,7 @@ said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "A node acknowledges the same state (+10d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "threshold 2 of 3"
@@ -557,11 +540,11 @@ said = "The policy set how many friends must agree"
 then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/policy-proposes-host-enforces/"
 title = "The policy proposes, the host enforces"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "2 distinct friends of 2 required attest no contact"
@@ -578,11 +561,11 @@ said = "The friends' quorum is met"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/friends-quorum/"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T09:00:00Z"
 cycle = 0
 detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
@@ -599,7 +582,7 @@ said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+10d1h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-14T10:00:00Z"
 date = "14 Jan 2027, 10:00"
 first = 13
@@ -611,7 +594,7 @@ offset = "+10d1h"
 refused = true
 waited = "1h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
@@ -628,7 +611,7 @@ said = "A node acknowledges the same state"
 then = "A node sees a different state (server B)"
 waiting = "The round fails (+11d)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-14T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledged position 4, the host holds 5: views differ"
@@ -645,11 +628,11 @@ said = "A node sees a different state"
 then = "The round fails (server B)"
 waiting = "The round fails (+11d)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/node-agreement/"
 title = "Node agreement on the same state"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-15T09:00:00Z"
 date = "15 Jan 2027, 9:00"
 first = 15
@@ -661,7 +644,7 @@ offset = "+11d"
 refused = false
 waited = "23h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-15T09:00:00Z"
 cycle = 0
 detail = "round 0 failed: coord.b saw a different evidence position"
@@ -678,11 +661,11 @@ said = "The round fails"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+11d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/node-agreement/"
 title = "Node agreement on the same state"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-15T09:00:00Z"
 cycle = 0
 detail = "round 1: coordinators must acknowledge evidence position 7 by 2027-01-16T09:00:00Z"
@@ -699,7 +682,7 @@ said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+11d1h)"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-15T10:00:00Z"
 date = "15 Jan 2027, 10:00"
 first = 17
@@ -711,7 +694,7 @@ offset = "+11d1h"
 refused = false
 waited = "1h"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coord.a acknowledges (1/2)"
@@ -728,7 +711,7 @@ said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
 waiting = "Simulated effect (nothing is sent) (+12d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coord.b acknowledges (2/2)"
@@ -745,7 +728,7 @@ said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+12d1h)"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-15T10:00:00Z"
 cycle = 0
 detail = "coordinators agree; hold until 2027-01-16T10:00:00Z"
@@ -762,11 +745,11 @@ said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
 waiting = "Simulated effect (nothing is sent) (+12d1h)"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/node-agreement/"
 title = "Node agreement on the same state"
 
-[[extra.record]]
+[[extra.moments]]
 at = "2027-01-16T10:00:00Z"
 date = "16 Jan 2027, 10:00"
 first = 20
@@ -778,7 +761,7 @@ offset = "+12d1h"
 refused = false
 waited = "1d"
 
-[[extra.record.steps]]
+[[extra.moments.steps]]
 at = "2027-01-16T10:00:00Z"
 cycle = 0
 detail = "fx-49137fa79de930ac: simulated effect (inert)"
@@ -795,9 +778,14 @@ said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
-[extra.record.steps.rule]
+[extra.moments.steps.rule]
 path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
+
+[extra.player]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3", "step-17:release.4", "step-18:release.4", "release.3:release.4", "release.4:release.5"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3", "step-17", "step-18", "release.4", "release.5"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -934,7 +922,7 @@ scenario = "partition-recovery"
 [extra.sim]
 cycles = 1
 data = "sim/partition-recovery.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-partition-recovery.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
