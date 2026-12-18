@@ -8,9 +8,10 @@ title = "SSH access to your servers without sharing your key"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/predani-ssh-pristupu/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=ssh-key-handover,api-token-handover,operational-handover,recovery-procedure"
 family = "release"
-graph = "gen/connector-ssh-key-handover-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Successor key activated → Outcome record"
+graph_src = "gen/graph/connector-ssh-key-handover.en.json"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "ssh-key-handover"
@@ -357,7 +358,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -380,6 +381,10 @@ title = "Recovery procedure activation"
 use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "restricted"
+
+[extra.task]
+path = "en/connectors/release/#hand-over-access-or-recovery"
+title = "Hand over access or recovery"
 
 [extra.text]
 configure = ["List the servers your successor will take over and the rights they will need there.", "Check the fingerprint of their public key with them and register it in the plan.", "Prepare an account or entry on the servers that the plan only activates.", "In the channel outage simulation, confirm that silence on a broken channel starts nothing."]
@@ -433,4 +438,46 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++

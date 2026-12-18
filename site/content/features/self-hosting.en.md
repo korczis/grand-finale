@@ -22,9 +22,9 @@ config = """
 """
 config_pointer = "/nodes/6/spec/coordination"
 graph = "gen/plan-release.svg"
-graph_alt = "Graph of the reference plan: Self-hosted independent nodes"
-graph_focus = "release"
-graph_src = "gen/graph/journalist.en.json"
+graph_alt = "How it works: Self-hosted independent nodes"
+graph_focus = "agree"
+graph_src = "gen/graph/feature-self-hosting.en.json"
 id = "self-hosting"
 kind = "feature"
 lang = "en"
@@ -118,6 +118,10 @@ path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
 
+[extra.task]
+path = "en/features/#try-it-and-run-it"
+title = "Try it and run it"
+
 [[extra.use_cases]]
 description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
 id = "recovery-after-outage"
@@ -131,5 +135,33 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "no-node-agreement"
+label = "The round fails"
+n = 18
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=18#s18"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "recovery-after-outage"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+11d1h"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+title = "Recovery after a lost connection"
+watch = "After a disagreement a new round runs and the servers agree."
 +++
 The `grand-finale` CLI validates, signs and replays a plan locally and stores the log, trace and effect outbox in a directory. Agreement protocol, distributed time, witness storage and key custody are in ADRs and milestones.

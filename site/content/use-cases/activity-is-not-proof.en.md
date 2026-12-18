@@ -39,6 +39,8 @@ path = "en/for/journalists/"
 title = "A journalist off the grid: an outage is not silence"
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"
 group = "channels"
@@ -55,6 +57,8 @@ title = "Email check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
 family = "detection"
 group = "channels"
@@ -71,6 +75,8 @@ title = "Phone notification"
 use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
 family = "detection"
 group = "channels"
@@ -87,6 +93,8 @@ title = "Slack or Discord check-in"
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
 family = "detection"
 group = "crypto"
@@ -103,6 +111,8 @@ title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
 family = "detection"
 group = "crypto"
@@ -119,6 +129,8 @@ title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
 family = "detection"
 group = "observation"
@@ -135,6 +147,8 @@ title = "Generic event webhook"
 use_cases = ["activity-not-proof", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
 family = "detection"
 group = "observation"

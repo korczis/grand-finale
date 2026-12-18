@@ -8,9 +8,10 @@ title = "Friends you trust confirm whether they reached you"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=trusted-friend-attestation,emergency-contact,independent-witness,distributed-node-observation"
 family = "detection"
-graph = "gen/connector-trusted-friend-attestation-en.svg"
 graph_alt = "Signal path: Your friends → Their channel → Signature check → Challenge and threshold check → The plan's rule"
+graph_src = "gen/graph/connector-trusted-friend-attestation.en.json"
 group = "people"
 group_label = "People and evidence"
 id = "trusted-friend-attestation"
@@ -137,7 +138,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Repository transfer to a successor"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -197,7 +198,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Source code archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -257,7 +258,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -277,7 +278,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -917,6 +918,10 @@ ref = "evidence.attestation"
 kind = "plan node"
 ref = "node.quorum"
 
+[extra.task]
+path = "en/connectors/detection/#a-person-or-a-document"
+title = "A person or a document vouches"
+
 [extra.text]
 configure = ["Choose your friends and agree with them on what you expect.", "Register their public keys.", "Set how many of them must agree before the plan moves on.", "Try in the simulation how a friend confirms they reached you."]
 demo = "The friend confirmation simulation shows Jana signing that she spoke with you, and the cycle closing even though you missed the challenge yourself."
@@ -973,4 +978,46 @@ id = "contact-outage"
 path = "en/use-cases/contact-outage/"
 sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "friend-confirmation"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=8#s8"
+title = "A friend's confirmation closes the cycle"
+watch = "A friend confirms, under their own identity, that they reached you, and the cycle ends."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "archive-handover"
+label = "A friend attests: no contact"
+n = 7
+offset = "+8d"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=7#s7"
+title = "Passing a digital archive to a designated recipient"
+watch = "A friend attests: no contact"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
 +++

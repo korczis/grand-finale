@@ -55,6 +55,9 @@
    * (typed ports, in the kind's outcome order), so every edge leaves from its own outcome. */
   function elkGraph(g, dir, size) {
     const [inSide, outSide] = dir === 'RIGHT' ? ['WEST', 'EAST'] : ['NORTH', 'SOUTH'];
+    // Left to right an outcome's words stand between two layers, so the longest sets the gap.
+    const longest = Math.max(0, ...g.nodes.flatMap((n) => n.outcomes.map((o) => o.length)));
+    const gap = dir === 'RIGHT' ? Math.max(size.gap, longest * CHAR + 18) : size.gap;
     return {
       id: 'root',
       layoutOptions: {
@@ -67,7 +70,7 @@
         'elk.spacing.nodeNode': '24',
         'elk.spacing.edgeNode': '14',
         'elk.spacing.edgeEdge': '10',
-        'elk.layered.spacing.nodeNodeBetweenLayers': String(size.gap),
+        'elk.layered.spacing.nodeNodeBetweenLayers': String(gap),
         'elk.layered.spacing.edgeNodeBetweenLayers': '16',
         'elk.padding': '[top=20,left=20,bottom=20,right=20]',
       },
@@ -195,6 +198,8 @@
         'text-valign': 'center', 'text-halign': 'center', 'line-height': 1.3,
         'background-fill': 'linear-gradient', 'background-gradient-direction': 'to-right',
         'background-gradient-stop-positions': [0, 3, 3, 100],
+        // A kind without an accent of its own still paints.
+        'background-gradient-stop-colors': [edge, edge, card, card],
       } },
       { selector: 'node.simulated', style: { 'border-style': 'dashed' } },
       { selector: 'node.port', style: {

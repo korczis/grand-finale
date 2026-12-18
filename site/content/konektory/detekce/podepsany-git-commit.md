@@ -8,9 +8,10 @@ title = "Potvrzení podepsaným Git commitem"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/signed-git-commit/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=git-signed-commit,pgp-signed-challenge,passkey-webauthn,signed-webhook"
 family = "detection"
-graph = "gen/connector-git-signed-commit-cs.svg"
 graph_alt = "Cesta signálu: Ty, tvůj klíč → Forge a repozitář → Ověření podpisu → Kontrola výzvy a okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-git-signed-commit.cs.json"
 group = "crypto"
 group_label = "Kryptografické potvrzení"
 id = "git-signed-commit"
@@ -217,6 +218,10 @@ ref = "channel.git.simulated"
 kind = "typ důkazu"
 ref = "evidence.response"
 
+[extra.task]
+path = "konektory/detekce/#potvrdit-podepsanou-odpovedi"
+title = "Potvrdit podepsanou odpovědí"
+
 [extra.text]
 configure = ["V plánu vyber repozitář a větev, kam budeš odpovídat.", "Zaregistruj veřejnou část klíče, kterým commity podepisuješ.", "Zvol, jak často přijde výzva a jak dlouho je okno na odpověď.", "Vyzkoušej si v simulaci jednu odpověď včas, jednu pozdě a jednu podvrženou."]
 demo = "Simulace podvržených a zopakovaných odpovědí ukáže, jak hostitel odmítne odpověď s cizím podpisem i starou odpověď na minulou výzvu, a proč cyklus zůstane otevřený."
@@ -268,4 +273,46 @@ id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "forged-replies"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+1d"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+step = "simulace/podvrzene-odpovedi/?step=3#s3"
+title = "Podvržená a znovu použitá odpověď"
+watch = "Vědomé potvrzení přijato"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "late-reply"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+offset = "+8d"
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+step = "simulace/pozdni-odpoved/?step=8#s8"
+title = "Pozdní odpověď cyklus zastaví"
+watch = "Pozdní, ale platná odpověď zastaví už zahájenou eskalaci."
 +++

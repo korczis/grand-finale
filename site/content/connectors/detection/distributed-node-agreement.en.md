@@ -8,9 +8,10 @@ title = "Independent node agreement: one failed server decides nothing"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/shoda-nezavislych-uzlu/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=distributed-node-observation,monitoring-window-observer,provider-health-observer,trusted-friend-attestation"
 family = "detection"
-graph = "gen/connector-distributed-node-observation-en.svg"
 graph_alt = "Signal path: Independent coordinators → Acknowledgment delivery → Signature check → Binding and threshold check → The plan's rule"
+graph_src = "gen/graph/connector-distributed-node-observation.en.json"
 group = "observation"
 group_label = "Technical observation"
 id = "distributed-node-observation"
@@ -123,7 +124,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Repository transfer to a successor"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -183,7 +184,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Source code archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -243,7 +244,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -263,7 +264,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -919,6 +920,10 @@ ref = "coordination.simulated"
 kind = "evidence type"
 ref = "evidence.ack"
 
+[extra.task]
+path = "en/connectors/detection/#check-that-servers-agree"
+title = "Check that servers agree"
+
 [extra.text]
 configure = ["Pick coordinators with different people, different providers and, if possible, in different countries.", "Register their keys.", "Set how many of them must agree.", "Try in the simulation what happens when they do not agree."]
 demo = "The no node agreement simulation shows two of three coordinators staying silent, the threshold unmet, and the plan doing nothing even though friends have already signed."
@@ -970,4 +975,46 @@ id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "no-node-agreement"
+label = "The round fails"
+n = 18
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=18#s18"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "recovery-after-outage"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+11d1h"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+title = "Recovery after a lost connection"
+watch = "After a disagreement a new round runs and the servers agree."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "archive-handover"
+label = "A node-agreement round opens"
+n = 12
+offset = "+10d"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=12#s12"
+title = "Passing a digital archive to a designated recipient"
+watch = "A node-agreement round opens"
 +++

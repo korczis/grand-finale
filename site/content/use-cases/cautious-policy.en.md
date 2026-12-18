@@ -38,6 +38,8 @@ path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
 family = "detection"
 group = "people"
@@ -54,6 +56,8 @@ title = "Family emergency contact"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
 family = "detection"
 group = "people"
@@ -70,6 +74,8 @@ title = "Independent witness"
 use_cases = ["archive-handover", "cautious-policy"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
 family = "detection"
 group = "people"
@@ -86,6 +92,8 @@ title = "Legal document verification"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
 family = "detection"
 group = "people"
@@ -102,6 +110,8 @@ title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A private repository goes public only when the plan allows it and it passes review: no secrets in its history, no third-party personal data. It cannot be undone."
 family = "release"
 group = "code"
@@ -122,6 +132,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
 family = "release"
 group = "code"
@@ -142,6 +154,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
 family = "release"
 group = "code"
@@ -162,6 +176,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
 family = "release"
 group = "code"
@@ -182,6 +198,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
 family = "release"
 group = "code"
@@ -202,6 +220,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
 family = "release"
 group = "continuity"
@@ -217,11 +237,13 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
 family = "release"
 group = "continuity"
@@ -242,6 +264,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
 family = "release"
 group = "continuity"
@@ -262,6 +286,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
 family = "release"
 group = "documents"
@@ -282,6 +308,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 family = "release"
 group = "messages"
@@ -302,6 +330,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
 family = "release"
 group = "messages"
@@ -322,6 +352,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
 family = "release"
 group = "publication"
@@ -342,6 +374,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
 family = "release"
 group = "publication"
@@ -362,6 +396,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
 family = "release"
 group = "publication"
@@ -382,6 +418,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
 family = "release"
 group = "publication"
@@ -402,6 +440,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
 family = "release"
 group = "publication"
@@ -422,6 +462,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
 family = "release"
 group = "secrets"
@@ -442,6 +484,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
 family = "release"
 group = "secrets"
@@ -462,6 +506,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
 family = "release"
 group = "secrets"
@@ -482,6 +528,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
 family = "release"
 group = "secrets"
@@ -502,6 +550,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
 family = "release"
 group = "secrets"
@@ -542,6 +592,13 @@ id = "visual-editor"
 path = "en/features/visual-editor/"
 status = "implemented"
 title = "Plan editor"
+
+[[extra.features]]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+id = "separate-effect-conditions"
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+title = "Separate conditions per effect"
 
 [[extra.guide]]
 key = "actions"

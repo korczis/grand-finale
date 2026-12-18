@@ -18,9 +18,9 @@ config = '''
 '''
 config_pointer = "/policies/1"
 graph = "gen/plan.svg"
-graph_alt = "Graf referenčního plánu: Vlastní pravidla plánu"
-graph_focus = ""
-graph_src = "gen/graph/journalist.cs.json"
+graph_alt = "Jak to funguje: Vlastní pravidla plánu"
+graph_focus = "calm"
+graph_src = "gen/graph/feature-rhai-policies.cs.json"
 id = "rhai-policies"
 kind = "feature"
 lang = "cs"
@@ -88,11 +88,29 @@ path = "pravidla/politika-navrhuje/"
 status = "implemented"
 title = "Politika navrhuje, hostitel rozhoduje"
 
+[extra.task]
+path = "funkce/#rozhodnout-kdy-zasahnout"
+title = "Rozhodnout, kdy zasáhnout"
+
 [[extra.use_cases]]
 description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++
 Tvoje pravidlo jen navrhuje, co dál; o tom, co se smí stát, rozhoduje plán. Pravidlo nemůže nic poslat, nic číst z internetu ani sáhnout na hodiny, a když selže, plán to bere jako neznámý stav a počká. Pravidlo je součástí podepsaného plánu, takže ho nikdo potichu nevymění.

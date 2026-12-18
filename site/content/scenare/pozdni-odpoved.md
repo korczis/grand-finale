@@ -46,6 +46,26 @@ path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
+family = "detection"
+group = "observation"
+group_label = "Technické pozorování"
+id = "monitoring-window-observer"
+path = "konektory/detekce/pozorovatel-okna/"
+role = "observer"
+role_label = "pozorování"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Pozorovatel okna"
+use_cases = ["late-reply", "contact-outage", "regular-check-in"]
+
+[[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 family = "detection"
 group = "channels"
@@ -62,6 +82,8 @@ title = "Potvrzení e-mailem"
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
 family = "detection"
 group = "channels"
@@ -78,6 +100,8 @@ title = "Potvrzení přes SMS"
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
 family = "detection"
 group = "crypto"
@@ -94,6 +118,8 @@ title = "Podepsaný Git commit"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
 family = "detection"
 group = "crypto"
@@ -110,6 +136,8 @@ title = "Přístupový klíč (passkey)"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
 family = "detection"
 group = "crypto"
@@ -124,22 +152,6 @@ status = "proposed"
 status_label = "navrženo"
 title = "Výzva podepsaná PGP"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
-
-[[extra.connectors_detection]]
-description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
-family = "detection"
-group = "observation"
-group_label = "Technické pozorování"
-id = "monitoring-window-observer"
-path = "konektory/detekce/pozorovatel-okna/"
-role = "observer"
-role_label = "pozorování"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Pozorovatel okna"
-use_cases = ["late-reply", "contact-outage", "regular-check-in"]
 
 [[extra.crumbs]]
 label = "Domů"

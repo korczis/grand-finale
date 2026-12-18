@@ -8,9 +8,10 @@ title = "When mail or the SMS gateway is down, silence does not count"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=provider-health-observer,monitoring-window-observer,distributed-node-observation,event-webhook"
 family = "detection"
-graph = "gen/connector-provider-health-observer-en.svg"
 graph_alt = "Signal path: Service provider → Test message → Observer signature check → Window coverage check → The plan's rule"
+graph_src = "gen/graph/connector-provider-health-observer.en.json"
 group = "observation"
 group_label = "Technical observation"
 id = "provider-health-observer"
@@ -109,7 +110,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -129,7 +130,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -393,6 +394,10 @@ use_cases = ["activity-not-proof", "regular-check-in"]
 kind = "evidence type"
 ref = "evidence.channel_health"
 
+[extra.task]
+path = "en/connectors/detection/#watch-systems-and-availability"
+title = "Watch systems and availability"
+
 [extra.text]
 configure = ["For each challenge channel, choose how its health is verified.", "Register the observer and its key.", "Set how often the tests run.", "Try a channel outage and the recovery after it in the simulation."]
 demo = "The contact outage simulation shows a channel going down, the window turning unknown, and the plan stopping instead of turning to your friends."
@@ -437,4 +442,32 @@ id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "recovery-after-outage"
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=3#s3"
+title = "Recovery after a lost connection"
+watch = "Verified silence: channels healthy all window"
 +++

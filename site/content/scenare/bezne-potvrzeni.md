@@ -33,22 +33,8 @@ path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
 [[extra.connectors_detection]]
-description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "email-check-in"
-path = "konektory/detekce/potvrzeni-e-mailem/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Potvrzení e-mailem"
-use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
 family = "detection"
 group = "channels"
@@ -65,70 +51,8 @@ title = "Potvrzení přes SMS"
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
 
 [[extra.connectors_detection]]
-description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "mobile-push"
-path = "konektory/detekce/oznameni-v-telefonu/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Oznámení v telefonu"
-use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
-
-[[extra.connectors_detection]]
-description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "telegram-bot"
-path = "konektory/detekce/telegram-bot/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Telegram bot"
-use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
-
-[[extra.connectors_detection]]
-description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "matrix-check-in"
-path = "konektory/detekce/potvrzeni-pres-matrix/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Potvrzení přes Matrix"
-use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
-
-[[extra.connectors_detection]]
-description = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "team-chat-check-in"
-path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Potvrzení přes Slack nebo Discord"
-use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
 family = "detection"
 group = "crypto"
@@ -145,6 +69,98 @@ title = "Podepsaný Git commit"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "email-check-in"
+path = "konektory/detekce/potvrzeni-e-mailem/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení e-mailem"
+use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "mobile-push"
+path = "konektory/detekce/oznameni-v-telefonu/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Oznámení v telefonu"
+use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "telegram-bot"
+path = "konektory/detekce/telegram-bot/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Telegram bot"
+use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "matrix-check-in"
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Potvrzení přes Matrix"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "team-chat-check-in"
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Potvrzení přes Slack nebo Discord"
+use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
 family = "detection"
 group = "crypto"
@@ -161,6 +177,8 @@ title = "Přístupový klíč (passkey)"
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
 family = "detection"
 group = "crypto"
@@ -177,6 +195,8 @@ title = "Výzva podepsaná PGP"
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
 family = "detection"
 group = "crypto"
@@ -193,6 +213,8 @@ title = "Podepsaná zpráva na blockchainu"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
 family = "detection"
 group = "crypto"
@@ -209,6 +231,8 @@ title = "Podepsaný webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 family = "detection"
 group = "observation"
@@ -225,6 +249,8 @@ title = "Pravidelný heartbeat"
 use_cases = ["activity-not-proof", "regular-check-in"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
 family = "detection"
 group = "observation"

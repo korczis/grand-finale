@@ -13,9 +13,9 @@ The site's Alpine components: theme toggle, search loaded on first open, the rep
 
 | File | What it is |
 |---|---|
-| [gf-atlas.js](gf-atlas.js) | The connector explorer: text search, facet filters and a side-by-side comparison over the items the generator wrote into #atlas-data. |
+| [gf-atlas.js](gf-atlas.js) | The connector explorer: a tree to browse by task, text search, facet filters, sorting and a side-by-side comparison over the items the generator wrote into #atlas-data. |
 | [gf-graph.js](gf-graph.js) | The one node-graph component of the site (rule project.graphs-are-responsive). |
 | [gf-sim.js](gf-sim.js) | The simulation pages' Alpine components. |
-| [site.js](site.js) | Alpine components of the site: theme toggle and search (index loaded on first open), the sidebar drawer bridge and the code-window frames. |
+| [site.js](site.js) | The site's shell: the theme toggle, the finder (its index loads on first open), the sidebar drawer bridge, the way back to a scenario and the code-window frames. |
 
 <!-- readme-index:end -->

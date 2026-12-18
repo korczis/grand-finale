@@ -25,9 +25,9 @@ config = """
 """
 config_pointer = "/nodes/0"
 graph = "gen/plan-schedule.svg"
-graph_alt = "Graph of the reference plan: Regular check-ins"
-graph_focus = "schedule"
-graph_src = "gen/graph/journalist.en.json"
+graph_alt = "How it works: Regular check-ins"
+graph_focus = "rhythm"
+graph_src = "gen/graph/feature-regular-challenges.en.json"
 id = "regular-challenges"
 kind = "feature"
 lang = "en"
@@ -131,6 +131,10 @@ path = "en/rules/evidence-binding/"
 status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
+[extra.task]
+path = "en/features/#set-up-the-plan"
+title = "Set up the plan"
+
 [[extra.use_cases]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
@@ -165,5 +169,75 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "late-reply"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=8#s8"
+title = "A late reply stops the cycle"
+watch = "A late but valid answer stops the escalation already under way."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "maintainer-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+13d1h"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+step = "en/simulate/project-handover-to-successor/?step=16#s16"
+title = "Handing a project to a named successor"
+watch = "The simulated handover of the runbook to the named successor; nothing is sent."
 +++
 Recurrence lives in the `schedule` node, not in a graph edge: one graph describes one cycle and the scheduler repeats it. Each challenge has its own nonce, so a reply from an earlier cycle does not count. Channels are simulated in this release; real delivery is registered as an inert adapter.

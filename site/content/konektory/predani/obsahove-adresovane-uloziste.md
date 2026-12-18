@@ -8,9 +8,10 @@ title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/content-addressed-storage/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=content-addressed-storage,public-evidence-archive,public-document,static-website"
 family = "release"
-graph = "gen/connector-content-addressed-storage-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Nejpřísnější autorizace → Nahrání do sítě → Záznam výsledku"
+graph_src = "gen/graph/connector-content-addressed-storage.cs.json"
 group = "publication"
 group_label = "Zveřejnění"
 id = "content-addressed-storage"
@@ -244,6 +245,10 @@ use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "public"
 visibility_label = "veřejné"
 
+[extra.task]
+path = "konektory/predani/#zverejnit-pripraveny-obsah"
+title = "Zveřejnit připravený obsah"
+
 [extra.text]
 configure = ["Připrav obsah a projdi ho tak přísně, jako by měl být veřejný navždy, protože bude.", "Odstraň metadata a všechno, co by mohlo ohrozit zdroje nebo jiné lidi.", "Nic nenahrávej předem; plán nahraje obsah až při zveřejnění.", "Nastav pro tento efekt nejpřísnější kvorum a nejdelší zadržení v celém plánu.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukazuje pravidlo, na kterém tu záleží nejvíc: bez shody se nic nezveřejní. Samotné nahrání do sítě simulace zatím nemodeluje."
@@ -296,4 +301,46 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "no-node-agreement"
+label = "Kolo bez shody"
+n = 18
+offset = "+12d"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+step = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+title = "Nedosažená shoda serverů vede na pauzu"
+watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++

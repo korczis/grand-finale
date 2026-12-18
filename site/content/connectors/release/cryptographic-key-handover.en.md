@@ -8,9 +8,10 @@ title = "Handing over PGP and cryptographic keys to a successor"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/predani-kryptografickych-klicu/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=crypto-key-handover,recovery-package,recovery-codes,credential-handover"
 family = "release"
-graph = "gen/connector-crypto-key-handover-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Encrypted key delivery → Outcome record"
+graph_src = "gen/graph/connector-crypto-key-handover.en.json"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "crypto-key-handover"
@@ -397,6 +398,10 @@ status_label = "documented"
 title = "Signed blockchain message"
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
 
+[extra.task]
+path = "en/connectors/release/#hand-over-access-or-recovery"
+title = "Hand over access or recovery"
+
 [extra.text]
 configure = ["Consider whether encrypting the archives for the recipient as well is enough; then the key need not move.", "Prepare a revocation certificate and store it separately.", "Encrypt the private key on your own device for the named recipient and store only the bundle in the plan.", "Make the rule stricter than for messages: more attestations and a longer hold."]
 demo = "The confidential bundle simulation shows your signed stand-down during the hold stopping the handover before it becomes irreversible. The document is synthetic and holds no real key."
@@ -449,4 +454,46 @@ id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "The principal stands down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "forged-replies"
+label = "Evidence rejected"
+n = 11
+offset = "+17d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=11#s11"
+title = "Forged and replayed replies"
+watch = "A reply carrying another challenge's code is rejected and closes nothing."
 +++

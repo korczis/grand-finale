@@ -42,9 +42,9 @@ config = """
 """
 config_pointer = "/nodes/6"
 graph = "gen/plan-release.svg"
-graph_alt = "Graf referenčního plánu: Samostatné podmínky každého účinku"
-graph_focus = "release"
-graph_src = "gen/graph/journalist.cs.json"
+graph_alt = "Jak to funguje: Samostatné podmínky každého účinku"
+graph_focus = "quiet"
+graph_src = "gen/graph/feature-separate-effect-conditions.cs.json"
 id = "separate-effect-conditions"
 kind = "feature"
 lang = "cs"
@@ -149,6 +149,10 @@ path = "pravidla/shoda-uzlu/"
 status = "simulated"
 title = "Shoda serverů na stejném stavu"
 
+[extra.task]
+path = "funkce/#urcit-co-se-stane"
+title = "Určit, co se stane"
+
 [[extra.use_cases]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
@@ -164,10 +168,73 @@ sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [[extra.use_cases]]
+description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
+id = "cautious-policy"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.use_cases]]
 description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
 id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 15
+offset = "+10d1h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=15#s15"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Servery plánu se shodly, běží ochranná lhůta"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "maintainer-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+13d1h"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+step = "simulace/predani-projektu-nastupci/?step=16#s16"
+title = "Předání projektu jmenovanému nástupci"
+watch = "Simulované předání provozní příručky jmenovanému nástupci; nic se neodešle."
 +++
 Uzel `action` nese účinek, vlastní práh shody serverů, počet kol a ochrannou lhůtu. Graf jednoho cyklu dnes končí jednou akcí; rozvětvení na víc účinků s různými podmínkami je v plánu práce.

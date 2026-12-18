@@ -8,9 +8,10 @@ title = "Když se neozveš: potvrzení od přátel, kterým věříš"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/trusted-friend-attestation/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=trusted-friend-attestation,emergency-contact,independent-witness,distributed-node-observation"
 family = "detection"
-graph = "gen/connector-trusted-friend-attestation-cs.svg"
 graph_alt = "Cesta signálu: Tvoji přátelé → Jejich kanál → Ověření podpisu → Kontrola výzvy a prahu → Pravidlo plánu"
+graph_src = "gen/graph/connector-trusted-friend-attestation.cs.json"
 group = "people"
 group_label = "Lidé a důkazy"
 id = "trusted-friend-attestation"
@@ -137,7 +138,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání repozitáře nástupci"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -197,7 +198,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -257,7 +258,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -277,7 +278,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -917,6 +918,10 @@ ref = "evidence.attestation"
 kind = "uzel plánu"
 ref = "node.quorum"
 
+[extra.task]
+path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"
+title = "Doložit stav člověkem nebo dokumentem"
+
 [extra.text]
 configure = ["Vyber přátele a domluv se s nimi, co od nich čekáš.", "Zaregistruj jejich veřejné klíče.", "Stanov, kolik z nich se musí shodnout, než plán pokročí.", "Vyzkoušej v simulaci, jak přítel potvrdí, že tě zastihl."]
 demo = "Simulace potvrzení od přítele ukáže, jak Jana podepíše, že s tebou mluvila, a cyklus se uzavře, i když jsi sám na výzvu nestihl odpovědět."
@@ -973,4 +978,46 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "friend-confirmation"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 8
+offset = "+8d"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+step = "simulace/potvrzeni-pritelem/?step=8#s8"
+title = "Potvrzení přítelem uzavře cyklus"
+watch = "Přítel pod vlastní identitou potvrdí, že tě zastihl, a cyklus končí."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "archive-handover"
+label = "Přítel potvrzuje: nezastihl/a"
+n = 7
+offset = "+8d"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=7#s7"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Přítel potvrzuje: nezastihl/a"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
 +++

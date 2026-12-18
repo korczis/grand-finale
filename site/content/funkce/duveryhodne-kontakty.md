@@ -36,9 +36,9 @@ config = """
 """
 config_pointer = "/nodes/4"
 graph = "gen/plan-friends.svg"
-graph_alt = "Graf referenčního plánu: Důvěryhodné kontakty"
-graph_focus = "friends"
-graph_src = "gen/graph/journalist.cs.json"
+graph_alt = "Jak to funguje: Důvěryhodné kontakty"
+graph_focus = "asked"
+graph_src = "gen/graph/feature-trusted-contacts.cs.json"
 id = "trusted-contacts"
 kind = "feature"
 lang = "cs"
@@ -156,6 +156,10 @@ path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
+[extra.task]
+path = "funkce/#nastavit-plan"
+title = "Nastavit plán"
+
 [[extra.use_cases]]
 description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
 id = "friend-confirmation"
@@ -169,5 +173,33 @@ id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "friend-confirmation"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 8
+offset = "+8d"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+step = "simulace/potvrzeni-pritelem/?step=8#s8"
+title = "Potvrzení přítelem uzavře cyklus"
+watch = "Přítel pod vlastní identitou potvrdí, že tě zastihl, a cyklus končí."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "maintainer-handover"
+label = "Přítel potvrzuje: nezastihl/a"
+n = 7
+offset = "+8d"
+path = "scenare/predani-projektu-nastupci/"
+sim = "simulace/predani-projektu-nastupci/"
+step = "simulace/predani-projektu-nastupci/?step=7#s7"
+title = "Předání projektu jmenovanému nástupci"
+watch = "Přítel potvrzuje: nezastihl/a"
 +++
 Každý přítel je ověřovatel s rolí `friend` a vlastním veřejným klíčem Ed25519. Plán se dvěma přáteli se stejným klíčem neprojde. Potvrzení nese otisk důvodu pozorování; text důvodu zůstává u přítele. Svědectví lidí je oddělené od shody serverů.

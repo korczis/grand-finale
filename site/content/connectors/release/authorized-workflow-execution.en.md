@@ -8,9 +8,10 @@ title = "Running one pre-authorized automated workflow"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/spusteni-schvaleneho-postupu/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=authorized-workflow,recovery-procedure,external-workflow-webhook,operational-handover"
 family = "release"
-graph = "gen/connector-authorized-workflow-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Step started → Outcome record"
+graph_src = "gen/graph/connector-authorized-workflow.en.json"
 group = "continuity"
 group_label = "Continuity and operations"
 id = "authorized-workflow"
@@ -224,9 +225,13 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
+
+[extra.task]
+path = "en/connectors/release/#hand-over-control-or-run-a-procedure"
+title = "Hand over control or run a procedure"
 
 [extra.text]
 configure = ["Describe the one step the workflow takes, and what about it is irreversible.", "Grant permission in your system for that step only.", "Make the rule stricter: a higher threshold of attestations and coordinators, a longer hold.", "In the simulation, see that nothing starts without the coordinators' agreement."]
@@ -280,4 +285,46 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "no-node-agreement"
+label = "The round fails"
+n = 18
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=18#s18"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "The principal stands down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
 +++

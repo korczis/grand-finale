@@ -39,6 +39,8 @@ path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Soukromý repozitář se zveřejní, jen když to plán povolí a repozitář projde kontrolou: žádná tajemství v historii, žádné cizí osobní údaje. Vzít zpět to nejde."
 family = "release"
 group = "code"
@@ -59,6 +61,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
 family = "release"
 group = "code"
@@ -74,11 +78,13 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Předání repozitáře nástupci"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s nejmenší rolí, která stačí. Přístup jde kdykoli odebrat, vlastnictví zůstává tobě."
 family = "release"
 group = "code"
@@ -99,6 +105,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní vydání, které sis připravil a zkontroloval: poslední verzi, poznámky a informaci, kdo projekt převzal. Jakmile je venku, kopie zůstanou."
 family = "release"
 group = "code"
@@ -119,6 +127,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
 family = "release"
 group = "code"
@@ -134,11 +144,13 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Archiv zdrojového kódu"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní připravenou stránku na GitHub Pages: stav projektu, kdo ho převzal, vzkaz uživatelům. Jen tu verzi, kterou jsi schválil, a až po přísné kontrole."
 family = "release"
 group = "code"
@@ -159,6 +171,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
 family = "release"
 group = "code"
@@ -174,11 +188,13 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí služby. Protože ho nejde vrátit, potřebuje přísnější podmínky než zpráva nebo předání."
 family = "release"
 group = "continuity"
@@ -199,6 +215,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Každý příjemce dostane jen svou část, zašifrovanou pro něj: rodina dopisy, společník provoz, právník dokumenty. Jedno rozhodnutí, oddělené doručení."
 family = "release"
 group = "continuity"
@@ -219,6 +237,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Citlivý materiál zašifrovaný pro jmenované příjemce, jehož klíč se uvolní jen po splnění podmínek. Šifrování je zatím návrh, ne hotová věc."
 family = "release"
 group = "documents"
@@ -239,6 +259,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
 family = "release"
 group = "documents"
@@ -259,6 +281,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
 family = "release"
 group = "documents"
@@ -279,6 +303,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
 family = "release"
 group = "messages"
@@ -299,6 +325,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Krátká SMS jmenovanému člověku oznámí, že pro něj něco čeká a jak si to bezpečně vyzvedne. Obsah samotný SMS nikdy nenese."
 family = "release"
 group = "messages"
@@ -319,6 +347,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Předem napsaná zpráva přijde jmenovaným lidem do Matrixu nebo Telegramu, až plán rozhodne. Šifrovaná je jen tam, kde to messenger opravdu umí."
 family = "release"
 group = "messages"
@@ -339,6 +369,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
@@ -359,6 +391,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo prohlášení, vyjde až po přísných podmínkách plánu. Co je jednou venku, zpět nevezmeš."
 family = "release"
 group = "publication"
@@ -379,6 +413,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní článek, který sis předem připravil a schválil, na tvém blogu nebo v redakčním systému. Čtečky a agregátory si ho stáhnou okamžitě."
 family = "release"
 group = "publication"
@@ -399,6 +435,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
 family = "release"
 group = "publication"
@@ -419,6 +457,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
 family = "release"
 group = "publication"
@@ -439,6 +479,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněný až po soukromém předání a nezávislém potvrzení. Nejcitlivější efekt: může ohrozit zdroje."
 family = "release"
 group = "publication"
@@ -459,6 +501,8 @@ visibility = "public"
 visibility_label = "veřejné"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Plán pošle podepsanou, minimální událost do systému, který jsi určil. O tom, co se stane dál, rozhoduje příjemce. Žádná tajemství v ní necestují."
 family = "release"
 group = "publication"
@@ -479,6 +523,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
 family = "release"
 group = "secrets"
@@ -499,6 +545,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
 family = "release"
 group = "secrets"
@@ -519,6 +567,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
 family = "release"
 group = "secrets"
@@ -539,6 +589,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném pro něj na tvém zařízení. Jedno pravidlo, jedno předání, pak změna všech tajemství."
 family = "release"
 group = "secrets"

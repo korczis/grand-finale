@@ -46,8 +46,9 @@ test('the step follows the URL, the controls and the language switch', async ({ 
   await expect(page.locator('#s3')).toHaveClass(/ring/);
   await page.goto(`${BASE}en/simulate/friend-confirmation/#s2`);
   await expect(page.locator('#s2')).toHaveClass(/ring/);
-  await page.goto(`${BASE}en/simulate/friend-confirmation/?step=999`);
+  // A step past the end opens the start (tests/e2e/nav.spec.mjs); the last step ends the story.
   const total = await page.locator('li[id^=s]').count();
+  await page.goto(`${BASE}en/simulate/friend-confirmation/?step=${total}`);
   await expect(page.locator(`#s${total}`)).toHaveClass(/ring/);
   await expect(page.getByRole('button', { name: /Next step/ })).toBeDisabled();
   await expect(page.locator(`#s${total}`)).toHaveClass(/ring/);

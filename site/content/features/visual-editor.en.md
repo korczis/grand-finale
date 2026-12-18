@@ -94,9 +94,9 @@ config = """
 """
 config_pointer = "/edges"
 graph = "gen/plan.svg"
-graph_alt = "Graph of the reference plan: Plan editor"
-graph_focus = ""
-graph_src = "gen/graph/journalist.en.json"
+graph_alt = "How it works: Plan editor"
+graph_focus = "void"
+graph_src = "gen/graph/feature-visual-editor.en.json"
 id = "visual-editor"
 kind = "feature"
 lang = "en"
@@ -175,11 +175,29 @@ path = "en/rules/authorized-revision/"
 status = "implemented"
 title = "Only an authorized plan revision runs"
 
+[extra.task]
+path = "en/features/#set-up-the-plan"
+title = "Set up the plan"
+
 [[extra.use_cases]]
 description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++
 The editor shows what follows from your plan: the order things happen in, what they need, and where the plan stops by itself. It enforces nothing; the plan does that when it runs. Any change to the content voids the old signature, so a changed plan counts only once you approve it again.

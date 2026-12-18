@@ -10,6 +10,7 @@ alt_lang = "en"
 family = "detection"
 kind = "connectors-detection"
 lang = "cs"
+nav_name = "Vstupní konektory"
 og_alt = "Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je…"
 og_image = "social/cs/page-connectors_detection.png"
 path = "konektory/detekce/"
@@ -247,7 +248,10 @@ status_label = "simulováno"
 title = "Potvrzení e-mailem"
 use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Aktivita není potvrzení", "Pozdní odpověď cyklus zastaví", "Podvržená a znovu použitá odpověď", "Výpadek kontaktu: neznámý stav místo eskalace"]
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+valid = "Platí jen odpověď, která nese kód této výzvy (otisk plánu, číslo cyklu a nonce) a kterou hostitel plánu přijal, dokud bylo okno otevřené. Plán může navíc chtít podpis tvým klíčem. Otevření e-mailu, načtení obrázků, potvrzení o přečtení ani kliknutí na odkaz se nepočítají: to všechno zvládne poštovní program nebo bezpečnostní skener i bez tebe. Datum v hlavičce si nastavuje odesílatel, proto rozhoduje čas přijetí."
 what = "Když začne nový cyklus, přijde ti e-mail s výzvou. Odpovíš na něj zprávou, která nese jednorázový kód právě z této výzvy. Plán z odpovědi pozná, že ses ozval ty a že reaguješ na aktuální výzvu, ne na nějakou starší."
+who = "Pro každého, kdo e-mail čte denně a nechce instalovat nic nového: rodiče, přátelé, lidé, kteří chtějí mít jistotu, že jejich blízcí nezůstanou bez informací. Kdo poštu otevírá jednou za týden, sáhne radši po SMS."
+words = "Potvrzení e-mailem Email check-in Potvrzení e-mailem · Pravidelné potvrzení e-mailem: odpověď na výzvu · Email check-in · Email check-in: answer the challenge, not just open it · e-mail · email · mail · pošta Vstupní konektory Odpovědět na výzvu"
 
 [[extra.items]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
@@ -267,7 +271,10 @@ status_label = "simulováno"
 title = "Potvrzení přes SMS"
 use_case_titles = ["Výpadek kontaktu: neznámý stav místo eskalace", "Běžné potvrzení: odpovíš a nic se neděje", "Pozdní odpověď cyklus zastaví", "Podvržená a znovu použitá odpověď"]
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+valid = "Platí jen odpověď, která nese kód aktuální výzvy a kterou hostitel plánu přijal během otevřeného okna. Doručenka od operátora říká jen to, že zpráva dorazila do telefonu, ne že ji někdo četl, natož že jsi v pořádku: nepočítá se. Čas, který ukazuje telefon odesílatele, nehraje roli; rozhoduje čas přijetí."
 what = "Na začátku cyklu ti přijde krátká SMS s jednorázovým kódem. Odpovíš na ni zprávou s tímto kódem. Kód patří jen k této výzvě, takže plán pozná, že reaguješ teď, a ne zopakovanou starou zprávou."
+who = "Lidé, kteří mají telefon pořád u sebe, ale nechtějí další aplikaci, a starší členové rodiny. Hodí se i tam, kde mobilní data nefungují, ale obyčejná síť ano."
+words = "Potvrzení přes SMS SMS check-in Potvrzení přes SMS · Potvrzení přes SMS: odpověz kódem z výzvy · SMS check-in · SMS check-in: reply with the code from the challenge Vstupní konektory Odpovědět na výzvu"
 
 [[extra.items]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -287,7 +294,10 @@ status_label = "navrženo"
 title = "Oznámení v telefonu"
 use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Výpadek kontaktu: neznámý stav místo eskalace", "Aktivita není potvrzení"]
 use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+valid = "Platí jen podpis klíčem zaregistrovaného telefonu nad výzvou s otiskem plánu, číslem cyklu a nonce, který hostitel přijal během okna. Že se oznámení doručilo, zobrazilo nebo že jsi aplikaci otevřel, se nepočítá: to je jen aktivita. Čas z telefonu nerozhoduje, rozhoduje čas přijetí."
 what = "Plán ti pošle oznámení do aplikace v telefonu. Ťukneš na něj, odemkneš ho otiskem prstu nebo obličejem a aplikace podepíše odpověď na tuto výzvu klíčem, který nikdy neopustí bezpečný čip telefonu. Pro tebe je to pár vteřin, pro plán podepsaný důkaz."
+who = "Pro ty, kdo nosí telefon pořád u sebe a chtějí co nejmenší námahu. Kdo telefon často mění nebo ho nemá u sebe, doplní ho e-mailem nebo SMS."
+words = "Oznámení v telefonu Phone notification Oznámení v telefonu · Potvrzení přes oznámení v mobilu jedním dotykem · Phone notification · Check in from a phone notification with one tap · push · mobil · notification Vstupní konektory Odpovědět na výzvu"
 
 [[extra.items]]
 description = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav online nic nepotvrzují; platí jen odpověď na výzvu."
@@ -307,7 +317,10 @@ status_label = "navrženo"
 title = "Telegram bot"
 use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Podvržená a znovu použitá odpověď", "Výpadek kontaktu: neznámý stav místo eskalace"]
 use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+valid = "Platí jen zpráva z tvého zaregistrovaného účtu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Dvě fajfky, stav naposledy online ani reakce na zprávu se nepočítají. Čas, který zprávě přiřadí Telegram nebo tvůj telefon, nerozhoduje; rozhoduje čas, kdy ji přijal hostitel plánu."
 what = "Plán má v Telegramu svého bota. Na začátku cyklu ti napíše výzvu s kódem a ty mu odpovíš zprávou s tímto kódem. Píšeš tam, kde stejně trávíš čas, a nepotřebuješ další aplikaci."
+who = "Lidé, pro které je Telegram hlavní komunikační nástroj, včetně těch v místech, kde jiné služby padají nebo jsou blokované. Kdo potřebuje důvěrnost, zvolí radši Matrix nebo podpis klíčem."
+words = "Telegram bot Telegram bot Telegram bot · Potvrzení přes Telegram bota · Telegram bot · Check in through a Telegram bot Vstupní konektory Odpovědět na výzvu"
 
 [[extra.items]]
 description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
@@ -327,7 +340,10 @@ status_label = "navrženo"
 title = "Potvrzení přes Matrix"
 use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Obnova po ztrátě spojení: neshoda serverů a nové kolo", "Výpadek kontaktu: neznámý stav místo eskalace", "Podvržená a znovu použitá odpověď"]
 use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+valid = "Platí jen zpráva z tvého ověřeného zařízení v místnosti plánu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Potvrzení o přečtení, indikátor psaní ani stav přítomnosti se nepočítají. Časové razítko, které zprávě přidělí server odesílatele, nerozhoduje; rozhoduje čas přijetí u hostitele plánu."
 what = "Plán má v Matrixu svého bota a s tebou soukromou místnost šifrovanou od konce ke konci. Na začátku cyklu do ní pošle výzvu a ty odpovíš zprávou s jejím kódem ze zařízení, které jsi předem ověřil. Klidně ze svého vlastního serveru."
+who = "Lidé, kteří chtějí mít komunikaci pod vlastní kontrolou: správci vlastních serverů, novináři a zdroje, kteří nechtějí, aby kdokoli třetí četl jejich zprávy. Kdo Matrix nepoužívá, zvolí e-mail nebo podepsanou výzvu."
+words = "Potvrzení přes Matrix Matrix check-in Potvrzení přes Matrix · Potvrzení přes Matrix v šifrované místnosti · Matrix check-in · Check in over Matrix in an encrypted room Vstupní konektory Odpovědět na výzvu"
 
 [[extra.items]]
 description = "Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
@@ -347,7 +363,10 @@ status_label = "navrženo"
 title = "Potvrzení přes Slack nebo Discord"
 use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Aktivita není potvrzení", "Výpadek kontaktu: neznámý stav místo eskalace"]
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+valid = "Platí jen odpověď z tvého zaregistrovaného účtu, která nese kód aktuální výzvy a kterou hostitel přijal během okna. Platforma svůj požadavek botovi podepisuje, takže hostitel ví, že odpověď opravdu prošla přes ni. Zelená tečka, reakce emoji, přečtení zprávy ani tvoje běžné psaní v kanálech se nepočítají. Čas zprávy uvedený platformou nerozhoduje, rozhoduje čas přijetí."
 what = "Plán má bota v pracovním prostoru Slacku nebo na serveru Discordu. Na začátku cyklu ti pošle soukromou zprávu s výzvou a ty mu odpovíš krátkým příkazem s jejím kódem. Ozveš se tam, kde stejně trávíš pracovní den."
+who = "Lidé, kteří tráví den ve Slacku s týmem nebo večery na Discordu s komunitou. Kdo pracovní prostor jednou opustí, přijde i o tento kanál, proto se hodí jako doplněk, ne jako jediná cesta."
+words = "Potvrzení přes Slack nebo Discord Slack or Discord check-in Potvrzení přes Slack nebo Discord · Potvrzení přes Slack nebo Discord · Slack or Discord check-in · Check in from Slack or Discord Vstupní konektory Odpovědět na výzvu"
 
 [[extra.items]]
 description = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
@@ -367,7 +386,10 @@ status_label = "simulováno"
 title = "Podepsaný Git commit"
 use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Podvržená a znovu použitá odpověď", "Pozdní odpověď cyklus zastaví"]
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+valid = "Platí jen commit, jehož podpis ověří klíč, který jsi do plánu zaregistroval předem, a jehož zpráva nese otisk plánu, číslo cyklu a čerstvou výzvu. Rozhoduje čas, kdy odpověď přijal hostitel plánu, ne datum zapsané v commitu: to si odesílatel může nastavit libovolně."
 what = "Když ti přijde výzva, odpovíš commitem podepsaným tvým klíčem do repozitáře, který plán sleduje. Commit nese odpověď na tuto jednu výzvu. Plán z něj pozná, že jsi to byl ty, a že jsi to udělal teď, ne před měsícem."
+who = "Vývojáři, správci infrastruktury a novináři, kteří podepisují commity každý den a nechtějí další aplikaci. Kdo Git nepoužívá, sáhne radši po e-mailu nebo SMS."
+words = "Podepsaný Git commit Signed Git commit Podepsaný Git commit · Potvrzení podepsaným Git commitem · Signed Git commit · Checking in with a signed Git commit · GitHub · GitLab · GPG · SSH · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem Vstupní konektory Potvrdit podepsanou odpovědí"
 
 [[extra.items]]
 description = "Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
@@ -387,7 +409,10 @@ status_label = "navrženo"
 title = "Přístupový klíč (passkey)"
 use_case_titles = ["Běžné potvrzení: odpovíš a nic se neděje", "Podvržená a znovu použitá odpověď", "Pozdní odpověď cyklus zastaví"]
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+valid = "Platí jen podpis klíčem, který jsi do plánu zaregistroval předem, nad výzvou s otiskem plánu, číslem cyklu a nonce, s ověřením uživatele (otisk, obličej nebo PIN) a pro adresu stránky plánu. Rozhoduje čas, kdy podpis přijal hostitel. Pouhé otevření stránky nebo přihlášení bez výzvy nic nepotvrzuje."
 what = "Otevřeš stránku plánu a potvrdíš výzvu přístupovým klíčem, stejně jako se přihlašuješ do banky nebo k e-mailu. Zařízení podepíše čerstvou výzvu a adresu stránky klíčem, který z něj nikdy neodejde. Plán z podpisu pozná, že jsi to byl ty, teď a na správné stránce."
+who = "Pro každého, kdo už přístupové klíče používá nebo nechce řešit hesla: rodiny, lidé bez technického zázemí i novináři, kteří chtějí ochranu proti phishingu. Kdo se nechce spoléhat na jedno zařízení, zaregistruje dva klíče."
+words = "Přístupový klíč (passkey) Passkey Přístupový klíč (passkey) · Potvrzení přístupovým klíčem bez hesla · Passkey · Checking in with a passkey, no password · heslo · password · hesel · hesla · přihlašovací údaje · passkey · webauthn · přístupový klíč Vstupní konektory Potvrdit podepsanou odpovědí"
 
 [[extra.items]]
 description = "Podepíšeš text výzvy svým OpenPGP klíčem a pošleš podpis kterýmkoli kanálem. Plán ověří, že je to tvůj klíč a že podpis patří k této výzvě."
@@ -407,7 +432,10 @@ status_label = "navrženo"
 title = "Výzva podepsaná PGP"
 use_case_titles = ["Podvržená a znovu použitá odpověď", "Běžné potvrzení: odpovíš a nic se neděje", "Pozdní odpověď cyklus zastaví"]
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
+valid = "Platí jen podpis klíčem, jehož otisk jsi do plánu zaregistroval předem, nad přesným textem aktuální výzvy (otisk plánu, číslo cyklu a nonce), který hostitel přijal během okna. Čas vytvoření zapsaný v podpisu si nastavuje podepisující, proto se nepočítá; rozhoduje čas přijetí. Podpis klíčem, který mezitím vypršel nebo byl odvolán, se nepřijme."
 what = "Výzva přijde jako krátký text. Podepíšeš ho svým OpenPGP klíčem, třeba v poštovním klientu nebo na příkazové řádce, a podepsaný text pošleš e-mailem nebo vložíš na stránku plánu. Podpis dokazuje, že ho vytvořil držitel tvého klíče, a text výzvy, že vznikl teď."
+who = "Novináři, zdroje a správci systémů, kteří PGP klíč mají a používají. Kdo s PGP nepracuje, zvolí přístupový klíč, který dá stejnou jistotu s menší námahou."
+words = "Výzva podepsaná PGP PGP-signed challenge Výzva podepsaná PGP · Potvrzení výzvy podpisem PGP klíčem · PGP-signed challenge · Signing the challenge with your PGP key · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem Vstupní konektory Potvrdit podepsanou odpovědí"
 
 [[extra.items]]
 description = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
@@ -427,7 +455,10 @@ status_label = "popsáno"
 title = "Podepsaná zpráva na blockchainu"
 use_case_titles = ["Aktivita není potvrzení", "Podvržená a znovu použitá odpověď", "Běžné potvrzení: odpovíš a nic se neděje"]
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
+valid = "Platí jen zpráva podepsaná klíčem adresy, kterou jsi do plánu zaregistroval předem, nesoucí otisk plánu, číslo cyklu a nonce, kterou hostitel přijal během okna. Běžná transakce, příchozí platba ani pohyb na účtu se nepočítají: to je jen aktivita a umí ji provést i automat. Čas bloku určuje síť, ne hostitel, proto rozhoduje čas, kdy zprávu přijal hostitel plánu."
 what = "Na výzvu odpovíš zprávou, kterou podepíšeš klíčem své kryptoměnové peněženky a která nese kód výzvy. Zprávu může nést blockchain, takže nezávisí na žádném jednom provozovateli. Plán z podpisu pozná, že ji poslal držitel zaregistrovaného klíče a že odpovídá na tuto výzvu."
+who = "Lidé, kteří peněženku a její klíče běžně spravují a chtějí kanál, který nikdo jednoduše nevypne. Kdo s kryptoměnami nepracuje, nic tu nezíská a zvolí přístupový klíč nebo e-mail."
+words = "Podepsaná zpráva na blockchainu Signed blockchain message Podepsaná zpráva na blockchainu · Potvrzení zprávou podepsanou klíčem peněženky · Signed blockchain message · Checking in with a message signed by your wallet key · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem Vstupní konektory Potvrdit podepsanou odpovědí"
 
 [[extra.items]]
 description = "Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
@@ -447,7 +478,10 @@ status_label = "navrženo"
 title = "Podepsaný webhook"
 use_case_titles = ["Podvržená a znovu použitá odpověď", "Aktivita není potvrzení", "Běžné potvrzení: odpovíš a nic se neděje"]
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
+valid = "Platí jen požadavek podepsaný klíčem, který jsi do plánu zaregistroval předem, nesoucí otisk plánu, číslo cyklu a nonce, který hostitel přijal během okna. Časové razítko v hlavičce požadavku si nastavuje odesílatel, proto se nepočítá. Pozor: když nástroj nastavíš tak, aby odpovídal sám, potvrzuje jen to, že běží stroj, ne že jsi v pořádku. Plán to nepozná, proto tak nástroj nenastavuj; pravidelný signál ze stroje patří pozorovateli, ne potvrzení."
 what = "Máš vlastní nástroj: zkratku v telefonu, tlačítko na stole nebo krátký příkaz. Když ho spustíš, stáhne aktuální výzvu, podepíše odpověď klíčem, který má jen on, a pošle ji plánu jako webhook. Plán z podpisu pozná, že odpověď přišla z tvého nástroje a patří k této výzvě."
+who = "Správci vlastních systémů a lidé, kteří si rádi zapojí věci po svém. Kdo nechce nic stavět, zvolí přístupový klíč nebo e-mail."
+words = "Podepsaný webhook Signed webhook Podepsaný webhook · Potvrzení podepsaným webhookem z vlastního nástroje · Signed webhook · Checking in with a signed webhook from your own tool · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem · webhook · http callback Vstupní konektory Potvrdit podepsanou odpovědí"
 
 [[extra.items]]
 description = "Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
@@ -467,7 +501,10 @@ status_label = "navrženo"
 title = "Obecný webhook událostí"
 use_case_titles = ["Aktivita není potvrzení", "Výpadek kontaktu: neznámý stav místo eskalace"]
 use_cases = ["activity-not-proof", "contact-outage"]
+valid = "Událost by se zapsala jen tehdy, když přijde na adresu, kterou jsi v plánu zaregistroval, a projde kontrolou formátu. Rozhoduje čas, kdy ji přijal hostitel plánu, ne čas uvedený v události. Ani platná událost ale nic nepotvrzuje: je to činnost, ne tvé rozhodnutí."
 what = "Webhook je adresa, na kterou ti jiné systémy pošlou krátkou zprávu, když se něco stane: proběhla záloha, někdo se přihlásil, doma se otevřely dveře. Plán takovou událost zapíše do deníku, aby bylo vidět, co se kolem tebe děje. Potvrzení, že jsi v pořádku, z ní ale nikdy nevyvodí; to umí jen tvá podepsaná odpověď na výzvu."
+who = "Pro lidi, kteří provozují vlastní servery nebo chytrou domácnost a chtějí mít v deníku plánu souvislosti. Kdo chce, aby událost něco potvrzovala, potřebuje podepsaný webhook s odpovědí na výzvu."
+words = "Obecný webhook událostí Generic event webhook Obecný webhook událostí · Webhook událostí: co se děje kolem tebe, ne že jsi to ty · Generic event webhook · An event webhook: what happens around you, not proof it is you · webhook · http callback Vstupní konektory Sledovat systémy a dostupnost"
 
 [[extra.items]]
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
@@ -487,7 +524,10 @@ status_label = "simulováno"
 title = "Pravidelný heartbeat"
 use_case_titles = ["Aktivita není potvrzení", "Běžné potvrzení: odpovíš a nic se neděje"]
 use_cases = ["activity-not-proof", "regular-check-in"]
+valid = "Heartbeat se zapíše jako činnost, pokud přijde od zaregistrovaného zdroje. Rozhoduje čas přijetí na hostiteli. Za potvrzení cyklu se nepočítá nikdy, ani když přijde přesně v okně."
 what = "Heartbeat je pravidelný signál od zařízení nebo skriptu: telefon, server nebo plánovaná úloha se ozve každou hodinu. Je to lákavé, protože nevyžaduje žádnou práci. Právě proto to není potvrzení. Plán heartbeat zapíše jako automatickou činnost, ukáže ho v časové ose a cyklus potvrdí jen tvá podepsaná odpověď."
+who = "Pro každého, kdo by si přál, aby se plán potvrzoval sám. Tento konektor existuje hlavně proto, aby bylo vidět, proč to nejde, a co heartbeat naopak říct umí."
+words = "Pravidelný heartbeat Scheduled heartbeat Pravidelný heartbeat · Pravidelný heartbeat: proč automat nepotvrdí, že žiješ · Scheduled heartbeat · A scheduled heartbeat, and why automation cannot confirm you Vstupní konektory Sledovat systémy a dostupnost"
 
 [[extra.items]]
 description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
@@ -507,7 +547,10 @@ status_label = "simulováno"
 title = "Pozorovatel okna"
 use_case_titles = ["Pozdní odpověď cyklus zastaví", "Výpadek kontaktu: neznámý stav místo eskalace", "Běžné potvrzení: odpovíš a nic se neděje"]
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
+valid = "Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením. Zmeškání platí jen tehdy, když zdraví každého kanálu výzvy bylo ověřené po celé okno. Odpověď přijatá po zavření se zapíše jako pozdní a okno už nepotvrdí."
 what = "Každá výzva otevře okno, ve kterém můžeš odpovědět. Pozorovatel okna hlídá, kdy se otevřelo a kdy zavřelo, co v něm přišlo a jestli byly kanály po celou dobu prokazatelně zdravé. Z toho plyne jeden ze tří výsledků: potvrzeno, zmeškáno, nebo neznámo. Zmeškáno je jen ticho na kanálech, které po celé okno fungovaly; všechno ostatní je neznámo a plán počká."
+who = "Pro každého, kdo nechce, aby výpadek pošty nebo sítě vypadal jako jeho mlčení. Zvlášť pro lidi s nespolehlivým připojením: novináře na cestách, lidi v oblastech konfliktu."
+words = "Pozorovatel okna Check-in window observer Pozorovatel okna · Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo · Check-in window observer · A window observer: when silence is a miss, and when it is unknown Vstupní konektory Sledovat systémy a dostupnost"
 
 [[extra.items]]
 description = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
@@ -527,7 +570,10 @@ status_label = "simulováno"
 title = "Pozorovatel zdraví poskytovatele"
 use_case_titles = ["Výpadek kontaktu: neznámý stav místo eskalace", "Obnova po ztrátě spojení: neshoda serverů a nové kolo"]
 use_cases = ["contact-outage", "recovery-after-outage"]
+valid = "Kanál je zdravý jen tehdy, když zkušební zprávy prošly po celé okno. Rozhoduje čas, kdy hostitel zkoušku přijal. Stránka se stavem služby od poskytovatele je jen nápověda: poskytovatel ji píše o sobě a výpadek u tebe doma nevidí."
 what = "Výzva k tobě jde přes cizí služby: poštovního poskytovatele, SMS bránu, messenger. Ty občas vypadnou. Pozorovatel zdraví si každou službu po celé okno ověřuje vlastními zkušebními zprávami a zapisuje, kdy fungovala a kdy ne. Když služba vypadne, plán ví, že tvé ticho nic neznamená."
+who = "Pro každého, kdo spoléhá na cizí služby, tedy prakticky pro všechny. Nejvíc pro lidi v místech, kde se síť vypíná nebo filtruje."
+words = "Pozorovatel zdraví poskytovatele Provider health observer Pozorovatel zdraví poskytovatele · Když spadne pošta nebo SMS brána: ticho se nepočítá · Provider health observer · When mail or the SMS gateway is down, silence does not count · výpadek · outage · SMTP · e-mail · email · mail · pošta · spadne · nedostupnost · downtime Vstupní konektory Sledovat systémy a dostupnost"
 
 [[extra.items]]
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
@@ -547,7 +593,10 @@ status_label = "simulováno"
 title = "Shoda nezávislých serverů"
 use_case_titles = ["Nedosažená shoda serverů vede na pauzu", "Obnova po ztrátě spojení: neshoda serverů a nové kolo", "Předání digitálního archivu určenému příjemci"]
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
+valid = "Platí jen potvrzení koordinátora zaregistrovaného v plánu, vázané na otisk plánu, cyklus, účinek, kolo, pozici v deníku a lhůtu. Musí se jich sejít aspoň tolik, kolik plán vyžaduje. Potvrzení k jinému cyklu nebo jinému účinku se nepočítá."
 what = "Plán nemusí běžet jen na jednom počítači. Několik nezávislých koordinátorů, třeba tvůj server, server přítele a jeden v jiné zemi, sleduje tytéž důkazy a každý zvlášť potvrdí, k čemu dospěl. Plán pokročí k účinku teprve tehdy, když se na tomtéž kroku shodne předem stanovený počet z nich. Jeden spadlý nebo napadený server tak nic nerozhodne."
+who = "Pro lidi, kteří nechtějí, aby o nich rozhodoval jeden stroj: správce vlastních serverů, oznamovatele, lidi v oblastech, kde lze jeden server snadno zabavit nebo vypnout."
+words = "Shoda nezávislých serverů Distributed node agreement Shoda nezávislých serverů · Shoda nezávislých serverů: jeden spadlý server nerozhoduje · Distributed node agreement · Independent node agreement: one failed server decides nothing · kvórum · quorum · uzly · nodes Vstupní konektory Ověřit shodu serverů"
 
 [[extra.items]]
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
@@ -567,7 +616,10 @@ status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
 use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Předání digitálního archivu určenému příjemci", "Výpadek kontaktu: neznámý stav místo eskalace"]
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+valid = "Platí jen odpověď podepsaná klíčem přítele, kterého jsi zaregistroval předem, a vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas, kdy ji přijal hostitel plánu. Na tom, že tě nezastihli, se musí shodnout aspoň tolik přátel, kolik plán vyžaduje; jedno potvrzení, že jsi v pořádku, stačí k uzavření cyklu."
 what = "Když se v okně neozveš, plán se zeptá přátel, které sis do něj sám zapsal. Každý z nich podepíše jednoduchou odpověď: zastihl jsem ho, nebo jsem ho nezastihl. Jedno potvrzení, že jsi v pořádku, cyklus uzavře. Aby plán pokračoval dál, musí se na tom, že tě nikdo nezastihl, shodnout předem stanovený počet přátel."
+who = "Pro každého, kdo má pár lidí, kteří by si všimli, že zmizel: rodinu, blízké kamarády, kolegy z redakce. Hodí se i tam, kde ti technika může vypadnout, ale lidé kolem tebe zůstávají."
+words = "Potvrzení od důvěryhodných přátel Trusted friend attestation Potvrzení od důvěryhodných přátel · Když se neozveš: potvrzení od přátel, kterým věříš · Trusted friend attestation · Friends you trust confirm whether they reached you · přítel · přátel · přátelé · friend · friends Vstupní konektory Doložit stav člověkem nebo dokumentem"
 
 [[extra.items]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
@@ -587,7 +639,10 @@ status_label = "simulováno"
 title = "Nouzový kontakt z rodiny"
 use_case_titles = ["Potvrzení přítelem uzavře cyklus", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["friend-confirmation", "cautious-policy"]
+valid = "Platí jen odpověď podepsaná klíčem kontaktu, kterého jsi zaregistroval předem, vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas přijetí na hostiteli. Zpráva, že jsi v pořádku nebo se ozval, může cyklus uzavřít; zpráva o nemoci nebo nehodě může plán jen zpozdit nebo zpřísnit, nikdy nic spustit."
 what = "Nouzový kontakt je člověk, který o tobě ví nejdřív: partner, sourozenec, rodič. Zaregistruješ ho v plánu jako svědka a on může na výzvu podepsat, co ví. Třeba že jsi v nemocnici a nemůžeš odpovídat, nebo že ses mu včera ozval. Plán to zapíše jako důkaz a podle svých pravidel může zpomalit nebo cyklus uzavřít."
+who = "Pro každého, kdo má doma člověka, který by se o nemoci nebo nehodě dozvěděl jako první. Hodí se zvlášť tam, kde plán chrání rodinné dokumenty nebo vzpomínky."
+words = "Nouzový kontakt z rodiny Family emergency contact Nouzový kontakt z rodiny · Nouzový kontakt: rodina potvrdí, co se s tebou děje · Family emergency contact · An emergency contact in your family reports what they know Vstupní konektory Doložit stav člověkem nebo dokumentem"
 
 [[extra.items]]
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
@@ -607,7 +662,10 @@ status_label = "simulováno"
 title = "Nezávislý svědek"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "cautious-policy"]
+valid = "Platí jen odpověď podepsaná klíčem svědka zaregistrovaného předem a označeného jako nezávislý, vázaná na aktuální cyklus a čerstvou výzvu. Rozhoduje čas přijetí na hostiteli. Nezávislost jsi určil ty při sestavení plánu; plán ji sám neověřuje."
 what = "Nezávislý svědek je člověk, kterého jsi vybral právě proto, že z plánu nic nemá: starý kolega, advokát, kterému věříš, přítel z jiného města. Plán se ho zeptá stejně jako ostatních, jestli tě zastihl. Pravidlo plánu může vyžadovat, aby mezi shodnými hlasy byl aspoň jeden nezávislý, než se pohne k citlivým účinkům."
+who = "Pro oznamovatele, novináře a každého, jehož plán by mohl někomu prospět nebo uškodit. Tam, kde by obdarovaní mohli mít zájem tvé ticho uspěchat, nebo naopak zamést pod koberec."
+words = "Nezávislý svědek Independent witness Nezávislý svědek · Nezávislý svědek, který na výsledku nic nezíská · Independent witness · An independent witness with nothing to gain Vstupní konektory Doložit stav člověkem nebo dokumentem"
 
 [[extra.items]]
 description = "Plná moc, rozhodnutí soudu nebo opatrovnictví mohou podmínky plánu zpřísnit nebo být u některých účinků vyžadovány. Samy nikdy nic nepovolí."
@@ -627,7 +685,10 @@ status_label = "navrženo"
 title = "Ověření právního dokumentu"
 use_case_titles = ["Stejné mlčení, opatrnější pravidlo", "Předání digitálního archivu určenému příjemci"]
 use_cases = ["cautious-policy", "archive-handover"]
+valid = "Počítal by se jen dokument předložený určeným člověkem, posouzený určeným posuzovatelem a vázaný na aktuální cyklus. Výsledek posouzení je jedna podmínka vedle ostatních; plán ho může vyžadovat pro konkrétní účinek, ale nikdy ho nepovažuje za povolení."
 what = "Některé účinky jsou tak vážné, že nestačí ticho a shoda přátel. Plán může u nich vyžadovat i dokument zvenčí: plnou moc, rozhodnutí soudu, listinu o opatrovnictví. Dokument předloží člověk, kterého jsi k tomu určil, posoudí ho člověk, kterého jsi k tomu určil, a plán zapíše výsledek jako další důkaz. Dokument nikdy nic nespustí sám; jen doplní podmínky, které musí platit zároveň."
+who = "Pro plány, které předávají přístup k firmě, k majetku nebo k účtům, kde rozhoduje právní postavení člověka, ne jen to, že se neozýváš."
+words = "Ověření právního dokumentu Legal document verification Ověření právního dokumentu · Právní dokument jako podmínka plánu, nikdy jako povolení · Legal document verification · A legal document as a plan condition, never authorization Vstupní konektory Doložit stav člověkem nebo dokumentem"
 
 [[extra.items]]
 description = "Úmrtní list může být podmínkou pro účinky, které nelze vzít zpět. Je to důkaz, ne povolení, a pohřešovaný člověk není mrtvý člověk."
@@ -647,9 +708,168 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_case_titles = ["Stejné mlčení, opatrnější pravidlo", "Předání digitálního archivu určenému příjemci"]
 use_cases = ["cautious-policy", "archive-handover"]
+valid = "Počítal by se jen doklad předložený určeným člověkem a posouzený určeným posuzovatelem, vázaný na aktuální cyklus. Výsledek je jedna podmínka vedle ostatních. Zpráva o pohřešování, o nehodě nebo o nezpůsobilosti se za doklad o úmrtí nikdy nepovažuje."
 what = "Pro to nejvážnější, co plán může udělat, třeba zveřejnění nebo předání klíčů, si můžeš přát víc než ticho a shodu přátel. Plán může vyžadovat doklad o úmrtí, který předloží člověk, kterého jsi určil, a posoudí člověk, kterého jsi určil. Doklad nic nespustí sám. Jen dovolí, aby pravidlo konkrétního účinku mohlo být splněno, a i potom běží ochranná lhůta."
+who = "Pro plány, které chrání rodinné dědictví, vzpomínky nebo citlivé archivy a které nechceš otevřít jen proto, že ses dlouho neozval. A pro rodiny, kterým má plán ulehčit těžké dny, ne je přidat."
+words = "Doklad o úmrtí Death record evidence Doklad o úmrtí · Doklad o úmrtí: citlivá podmínka pro nevratné účinky · Death record evidence · Death record evidence: a careful condition for final effects Vstupní konektory Doložit stav člověkem nebo dokumentem"
 
 [extra.other_family]
 path = "konektory/predani/"
 title = "Konektory předání"
+
+[[extra.tree]]
+alt = "answer-the-challenge"
+id = "odpovedet-na-vyzvu"
+ids = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in"]
+title = "Odpovědět na výzvu"
+
+[[extra.tree.items]]
+id = "email-check-in"
+path = "konektory/detekce/potvrzeni-e-mailem/"
+role = "přenos"
+title = "Potvrzení e-mailem"
+
+[[extra.tree.items]]
+id = "sms-check-in"
+path = "konektory/detekce/potvrzeni-sms/"
+role = "přenos"
+title = "Potvrzení přes SMS"
+
+[[extra.tree.items]]
+id = "mobile-push"
+path = "konektory/detekce/oznameni-v-telefonu/"
+role = "přenos"
+title = "Oznámení v telefonu"
+
+[[extra.tree.items]]
+id = "telegram-bot"
+path = "konektory/detekce/telegram-bot/"
+role = "přenos"
+title = "Telegram bot"
+
+[[extra.tree.items]]
+id = "matrix-check-in"
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+role = "přenos"
+title = "Potvrzení přes Matrix"
+
+[[extra.tree.items]]
+id = "team-chat-check-in"
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+role = "přenos"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.tree]]
+alt = "confirm-with-a-signature"
+id = "potvrdit-podepsanou-odpovedi"
+ids = ["git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook"]
+title = "Potvrdit podepsanou odpovědí"
+
+[[extra.tree.items]]
+id = "git-signed-commit"
+path = "konektory/detekce/podepsany-git-commit/"
+role = "ověření identity"
+title = "Podepsaný Git commit"
+
+[[extra.tree.items]]
+id = "passkey-webauthn"
+path = "konektory/detekce/pristupovy-klic/"
+role = "ověření identity"
+title = "Přístupový klíč (passkey)"
+
+[[extra.tree.items]]
+id = "pgp-signed-challenge"
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+role = "ověření identity"
+title = "Výzva podepsaná PGP"
+
+[[extra.tree.items]]
+id = "blockchain-signed-message"
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+role = "ověření identity"
+title = "Podepsaná zpráva na blockchainu"
+
+[[extra.tree.items]]
+id = "signed-webhook"
+path = "konektory/detekce/podepsany-webhook/"
+role = "ověření identity"
+title = "Podepsaný webhook"
+
+[[extra.tree]]
+alt = "a-person-or-a-document"
+id = "dolozit-stav-clovekem-nebo-dokumentem"
+ids = ["trusted-friend-attestation", "emergency-contact", "independent-witness", "legal-document-verification", "death-record-evidence"]
+title = "Doložit stav člověkem nebo dokumentem"
+
+[[extra.tree.items]]
+id = "trusted-friend-attestation"
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+role = "svědectví člověka"
+title = "Potvrzení od důvěryhodných přátel"
+
+[[extra.tree.items]]
+id = "emergency-contact"
+path = "konektory/detekce/nouzovy-kontakt/"
+role = "svědectví člověka"
+title = "Nouzový kontakt z rodiny"
+
+[[extra.tree.items]]
+id = "independent-witness"
+path = "konektory/detekce/nezavisly-svedek/"
+role = "svědectví člověka"
+title = "Nezávislý svědek"
+
+[[extra.tree.items]]
+id = "legal-document-verification"
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+role = "vnější důkaz"
+title = "Ověření právního dokumentu"
+
+[[extra.tree.items]]
+id = "death-record-evidence"
+path = "konektory/detekce/doklad-o-umrti/"
+role = "vnější důkaz"
+title = "Doklad o úmrtí"
+
+[[extra.tree]]
+alt = "watch-systems-and-availability"
+id = "sledovat-systemy-a-dostupnost"
+ids = ["event-webhook", "scheduled-heartbeat", "monitoring-window-observer", "provider-health-observer"]
+title = "Sledovat systémy a dostupnost"
+
+[[extra.tree.items]]
+id = "event-webhook"
+path = "konektory/detekce/obecny-webhook-udalosti/"
+role = "přenos"
+title = "Obecný webhook událostí"
+
+[[extra.tree.items]]
+id = "scheduled-heartbeat"
+path = "konektory/detekce/pravidelny-heartbeat/"
+role = "vnější důkaz"
+title = "Pravidelný heartbeat"
+
+[[extra.tree.items]]
+id = "monitoring-window-observer"
+path = "konektory/detekce/pozorovatel-okna/"
+role = "pozorování"
+title = "Pozorovatel okna"
+
+[[extra.tree.items]]
+id = "provider-health-observer"
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+role = "pozorování"
+title = "Pozorovatel zdraví poskytovatele"
+
+[[extra.tree]]
+alt = "check-that-servers-agree"
+id = "overit-shodu-serveru"
+ids = ["distributed-node-observation"]
+title = "Ověřit shodu serverů"
+
+[[extra.tree.items]]
+id = "distributed-node-observation"
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+role = "shoda serverů"
+title = "Shoda nezávislých serverů"
 +++

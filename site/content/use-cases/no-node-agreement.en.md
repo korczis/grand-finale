@@ -52,6 +52,8 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
 family = "detection"
 group = "observation"
@@ -68,6 +70,8 @@ title = "Distributed node agreement"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
 family = "release"
 group = "code"
@@ -83,11 +87,13 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Repository transfer to a successor"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
 family = "release"
 group = "code"
@@ -103,11 +109,13 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Source code archive"
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
 family = "release"
 group = "code"
@@ -128,6 +136,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
 family = "release"
 group = "continuity"
@@ -148,6 +158,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
 family = "release"
 group = "continuity"
@@ -168,6 +180,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
 family = "release"
 group = "continuity"
@@ -188,6 +202,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
 family = "release"
 group = "continuity"
@@ -208,6 +224,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
 family = "release"
 group = "documents"
@@ -228,6 +246,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
 family = "release"
 group = "documents"
@@ -248,6 +268,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
 family = "release"
 group = "documents"
@@ -268,6 +290,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
 family = "release"
 group = "documents"
@@ -288,6 +312,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
 family = "release"
 group = "messages"
@@ -308,6 +334,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
 family = "release"
 group = "messages"
@@ -328,6 +356,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
 family = "release"
 group = "messages"
@@ -348,6 +378,8 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
 family = "release"
 group = "messages"
@@ -368,6 +400,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
 family = "release"
 group = "publication"
@@ -388,6 +422,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
 family = "release"
 group = "publication"
@@ -408,6 +444,8 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
 family = "release"
 group = "publication"
@@ -428,6 +466,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
 description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
 family = "release"
 group = "secrets"
@@ -448,6 +488,8 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
 family = "release"
 group = "secrets"

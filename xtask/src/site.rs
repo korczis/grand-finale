@@ -17,6 +17,8 @@ mod cases;
 mod catalog;
 #[path = "connectors.rs"]
 mod connectors;
+#[path = "nav.rs"]
+mod nav;
 #[path = "templates.rs"]
 pub mod templates;
 
@@ -309,7 +311,7 @@ struct Arch {
     edge: Vec<ArchEdge>,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct ArchNode {
     id: String,
@@ -322,7 +324,7 @@ struct ArchNode {
     en: String,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 struct ArchEdge {
     from: String,
@@ -342,62 +344,77 @@ impl Arch {
         gh: impl Fn(&str) -> String,
         label: impl Fn(&str) -> String,
     ) -> Value {
-        let pick = |cs: &str, en: &str| if lang == "en" { en } else { cs }.to_string();
-        let end = |id: &str| {
-            self.node
-                .iter()
-                .find(|n| n.id == id)
-                .map(|n| pick(&n.cs, &n.en))
-                .unwrap_or_default()
-        };
-        let nodes: Vec<Value> = self
-            .node
-            .iter()
-            .map(|n| {
-                let mut outcomes: Vec<String> = Vec::new();
-                for e in self.edge.iter().filter(|e| e.from == n.id) {
-                    let words = pick(&e.cs, &e.en);
-                    if !outcomes.contains(&words) {
-                        outcomes.push(words);
-                    }
-                }
-                let text = pick(&n.cs, &n.en);
-                json!({
-                    "id": n.id,
-                    "kind": n.kind,
-                    "kind_name": ui(&format!("archkind_{}", n.kind)),
-                    "kind_text": ui(&format!("archtext_{}", n.kind)),
-                    "label": text,
-                    "sub": text,
-                    "status": n.status,
-                    "status_label": label(&n.status),
-                    "terminal": outcomes.is_empty(),
-                    "outcomes": outcomes,
-                    "unwired": [],
-                    "source": n.source,
-                    "source_url": if n.source.is_empty() { String::new() } else { gh(&n.source) },
-                })
-            })
-            .collect();
-        let edges: Vec<Value> = self
-            .edge
-            .iter()
-            .map(|e| {
-                json!({
-                    "id": format!("{}->{}", e.from, e.to), "from": e.from, "to": e.to,
-                    "outcome": pick(&e.cs, &e.en),
-                    "from_label": end(&e.from), "to_label": end(&e.to),
-                })
-            })
-            .collect();
-        json!({
-            "schema": "grand-finale.graph/v1",
-            "plan": format!("arch-{}", self.id),
-            "lang": lang,
-            "nodes": nodes,
-            "edges": edges,
-        })
+        let plan = format!("arch-{}", self.id);
+        topology(&plan, &self.node, &self.edge, lang, ui, gh, label)
     }
+}
+
+/// Parts and edges as the graph component reads them (grand-finale.graph/v1): an architecture
+/// page's topology and the diagrams of features and rules. Edges with the same words leave one
+/// port of their part.
+fn topology(
+    plan: &str,
+    nodes: &[ArchNode],
+    edges: &[ArchEdge],
+    lang: &str,
+    ui: impl Fn(&str) -> String,
+    gh: impl Fn(&str) -> String,
+    label: impl Fn(&str) -> String,
+) -> Value {
+    let pick = |cs: &str, en: &str| if lang == "en" { en } else { cs }.to_string();
+    let end = |id: &str| {
+        nodes
+            .iter()
+            .find(|n| n.id == id)
+            .map(|n| pick(&n.cs, &n.en))
+            .unwrap_or_default()
+    };
+    let drawn: Vec<Value> = nodes
+        .iter()
+        .map(|n| {
+            let mut outcomes: Vec<String> = Vec::new();
+            for e in edges.iter().filter(|e| e.from == n.id) {
+                let words = pick(&e.cs, &e.en);
+                if !outcomes.contains(&words) {
+                    outcomes.push(words);
+                }
+            }
+            let text = pick(&n.cs, &n.en);
+            let [name, about] = nav::kind_keys(&n.kind);
+            json!({
+                "id": n.id,
+                "kind": nav::accent(&n.kind),
+                "kind_name": ui(&name),
+                "kind_text": ui(&about),
+                "label": text,
+                "sub": text,
+                "status": n.status,
+                "status_label": label(&n.status),
+                "terminal": outcomes.is_empty(),
+                "outcomes": outcomes,
+                "unwired": [],
+                "source": n.source,
+                "source_url": if n.source.is_empty() { String::new() } else { gh(&n.source) },
+            })
+        })
+        .collect();
+    let wires: Vec<Value> = edges
+        .iter()
+        .map(|e| {
+            json!({
+                "id": format!("{}->{}", e.from, e.to), "from": e.from, "to": e.to,
+                "outcome": pick(&e.cs, &e.en),
+                "from_label": end(&e.from), "to_label": end(&e.to),
+            })
+        })
+        .collect();
+    json!({
+        "schema": "grand-finale.graph/v1",
+        "plan": plan,
+        "lang": lang,
+        "nodes": drawn,
+        "edges": wires,
+    })
 }
 
 #[derive(Deserialize)]
@@ -471,6 +488,8 @@ struct Registry {
     connectors: Vec<connectors::Connector>,
     /// The guide: every kind and entry of registry/catalog/.
     catalog: catalog::Catalog,
+    /// The sidebar, the task groups, the search words, the moments and the diagrams.
+    nav: nav::Navigation,
     /// The engine capabilities the fixture corpus runs (I0054): a connector is `simulated` only
     /// when one of these runs what it names.
     exercised: std::collections::BTreeSet<String>,
@@ -497,6 +516,7 @@ impl Registry {
             labels: load::<TraceFile>(root, "registry/trace.toml")?.label,
             connectors: connectors::load(root)?,
             catalog: catalog::Catalog::load(root)?,
+            nav: nav::load(root)?,
             exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
         })
@@ -1048,6 +1068,17 @@ struct Page {
     social: Option<(String, String)>,
     extra: Map<String, Value>,
     body: String,
+}
+
+impl Page {
+    /// The overview a detail page belongs to.
+    fn kind_overview(&self) -> Kind {
+        match self.kind {
+            Kind::DetectionConnector => Kind::DetectionConnectors,
+            Kind::ReleaseConnector => Kind::ReleaseConnectors,
+            other => other,
+        }
+    }
 }
 
 /// TOML has no null: an absent optional value is left out of the front matter (a template
@@ -2863,39 +2894,6 @@ fn check_pages(ctx: &mut Ctx, pages: &[Page], rendered: &BTreeMap<String, String
 // Config: the Zola configuration with the translation strings, derived.
 
 // Only page titles and routes go into the shell. The same localized pages also power the hubs.
-fn sidebar(pages: &[Page], lang: &str) -> Value {
-    let in_language = |kind| {
-        pages
-            .iter()
-            .filter(move |p| p.lang == lang && p.kind == kind)
-    };
-    let entries = |kind| {
-        in_language(kind)
-            .map(|p| json!({"title": p.title, "path": p.path}))
-            .collect::<Vec<_>>()
-    };
-    let families: Vec<Value> = [
-        (Kind::DetectionConnectors, Kind::DetectionConnector),
-        (Kind::ReleaseConnectors, Kind::ReleaseConnector),
-    ]
-    .into_iter()
-    .flat_map(|(family, detail)| {
-        in_language(family)
-            .map(move |p| json!({"title": p.title, "path": p.path, "children": entries(detail)}))
-    })
-    .collect();
-    json!({
-        "audiences": entries(Kind::Audience),
-        "use_cases": entries(Kind::UseCase),
-        "academy": entries(Kind::AcademyLesson),
-        "features": entries(Kind::Feature),
-        "connectors": families,
-        "rules": entries(Kind::Rule),
-        "simulate": entries(Kind::Simulation),
-        "architecture": entries(Kind::ArchPage),
-    })
-}
-
 // The use cases declare features and the connectors declare use cases. Project both
 // directions once; the templates resolve each id against its localized title and route.
 fn atlas_links(reg: &Registry, pages: &[Page]) -> BTreeMap<String, Value> {
@@ -3011,14 +3009,6 @@ fn config(reg: &Registry, pages: &[Page]) -> String {
         esc(&reg.site.repo),
         esc(SITE_NAME)
     ));
-    for lang in LANGS {
-        s.push_str(&format!("[extra.sidebar.{lang}]\n"));
-        let entries = toml::Value::try_from(sidebar(pages, lang)).expect("sidebar is TOML");
-        for (key, links) in entries.as_table().expect("sidebar is a table") {
-            s.push_str(&format!("{key} = {links}\n"));
-        }
-        s.push('\n');
-    }
     for (name, links) in atlas_links(reg, pages) {
         s.push_str(&format!("[extra.atlas.{name}]\n"));
         let entries = toml::Value::try_from(links).expect("atlas links are TOML");
@@ -3151,6 +3141,9 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     connectors::check(&mut ctx);
     catalog::check(&mut ctx);
     templates::check(&mut ctx)?;
+    for p in nav::problems(&reg.nav, &reg, &ctx.sims) {
+        ctx.problem(p);
+    }
     if !ctx.problems.is_empty() {
         return Err(format!("site registry:\n  {}", ctx.problems.join("\n  ")));
     }
@@ -3158,6 +3151,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     connectors::pages(&mut ctx, &mut pages);
     about::pages(&mut ctx, &mut pages)?;
     pages.extend(catalog::pages(&mut ctx));
+    nav::enrich(&mut ctx, &mut pages);
     catalog::backlinks(&ctx, &mut pages);
     // Reverse the typed Academy links into the source entities, including their simulations.
     for page in &mut pages {
@@ -3204,6 +3198,7 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         expected.insert(file.clone());
     }
     out.write(root, "site/config.toml", &config(&reg, &pages))?;
+    nav::write(&mut ctx, root, &pages, out)?;
     for scenario in cases::played(&mut ctx, "silent-release") {
         for lang in LANGS {
             let case = cases::project(&mut ctx, &scenario, lang);

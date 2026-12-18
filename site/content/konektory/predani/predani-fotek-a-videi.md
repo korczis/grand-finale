@@ -8,9 +8,10 @@ title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/photo-and-video-delivery/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=photo-video-delivery,personal-recording,cloud-drive-delegation,object-storage-delivery"
 family = "release"
-graph = "gen/connector-photo-video-delivery-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Povolení účinku → Předání alb → Záznam výsledku"
+graph_src = "gen/graph/connector-photo-video-delivery.cs.json"
 group = "documents"
 group_label = "Dokumenty a média"
 id = "photo-video-delivery"
@@ -269,6 +270,10 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[extra.task]
+path = "konektory/predani/#soukrome-dorucit-obsah"
+title = "Soukromě doručit obsah"
+
 [extra.text]
 configure = ["Vyber alba a videa a ke každému výběru urči příjemce.", "Zvaž, jestli z fotek odstranit polohu a jiná skrytá data.", "U velkých sbírek zvol předání přístupem k úložišti s omezenou platností.", "Jednou za čas výběr aktualizuj; plán předá poslední verzi, kterou jsi schválil."]
 demo = "Simulace předání archivu ukáže cestu, kterou musí projít každé předání fotek: ověřené mlčení, shodu přátel, shodu serverů a ochrannou lhůtu, a pak jedno simulované předání syntetického dokumentu."
@@ -321,4 +326,46 @@ id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "recovery-after-outage"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+11d1h"
+path = "scenare/obnova-po-ztrate-spojeni/"
+sim = "simulace/obnova-po-ztrate-spojeni/"
+step = "simulace/obnova-po-ztrate-spojeni/?step=19#s19"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+watch = "Po neshodě proběhne nové kolo a servery se shodnou."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
 +++

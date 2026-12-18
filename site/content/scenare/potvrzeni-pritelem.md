@@ -38,6 +38,8 @@ path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 family = "detection"
 group = "people"
@@ -54,6 +56,8 @@ title = "Potvrzení od důvěryhodných přátel"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
 
 [[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
 family = "detection"
 group = "people"
@@ -70,6 +74,8 @@ title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Když se odmlčíš, tvůj tým dostane krátké, předem napsané upozornění a postup, co dělat. Žádná poloha ani tajemství, jen to, co tým potřebuje vědět."
 family = "release"
 group = "continuity"
@@ -90,6 +96,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Když mlčíš na zdravých kanálech, plán požádá tvůj nouzový kontakt, ať tě zkusí zastihnout. Je to prosba o pomoc, ne zpráva o neštěstí."
 family = "release"
 group = "messages"
@@ -110,6 +118,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Záložní kódy k druhému faktoru dostane jen jmenovaný člověk, zašifrované pro něj na tvém zařízení. Po použití si služba vygeneruje nové a staré přestanou platit."
 family = "release"
 group = "secrets"
@@ -130,6 +140,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Nejbezpečnější cesta k tvým heslům: nouzový přístup přímo ve správci hesel. Plán jen dá jmenované osobě vědět, kdy o něj požádat; sám žádné heslo nedrží."
 family = "release"
 group = "secrets"

@@ -38,22 +38,8 @@ path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.connectors_detection]]
-description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "matrix-check-in"
-path = "konektory/detekce/potvrzeni-pres-matrix/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "proposed"
-status_label = "navrženo"
-title = "Potvrzení přes Matrix"
-use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
 family = "detection"
 group = "observation"
@@ -70,6 +56,8 @@ title = "Pozorovatel zdraví poskytovatele"
 use_cases = ["contact-outage", "recovery-after-outage"]
 
 [[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Několik nezávislých koordinátorů musí potvrdit totéž, než plán pokročí. Shoda strojů ale není svědectví lidí: říká, co servery viděly, ne co se stalo tobě."
 family = "detection"
 group = "observation"
@@ -85,27 +73,27 @@ status_label = "simulováno"
 title = "Shoda nezávislých serverů"
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
 
-[[extra.connectors_release]]
-description = "Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
-family = "release"
-group = "continuity"
-group_label = "Kontinuita a provoz"
-id = "recovery-procedure"
-path = "konektory/predani/spusteni-postupu-obnovy/"
-reversibility = "irreversible"
-reversibility_label = "nevratné"
-role = "state-change"
-role_label = "změna stavu"
-sensitivity = "critical"
-sensitivity_label = "kritická citlivost"
+[[extra.connectors_detection]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "matrix-check-in"
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
 status = "proposed"
 status_label = "navrženo"
-title = "Spuštění postupu obnovy"
-use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
-visibility = "restricted"
-visibility_label = "omezený okruh"
+title = "Potvrzení přes Matrix"
+use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
 
 [[extra.connectors_release]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Pokyny, smlouvy nebo kopie závěti předá plán jen lidem, které určíš, a jen když projde ověřeným mlčením, shodou přátel i serverů a ochrannou lhůtou."
 family = "release"
 group = "documents"
@@ -126,6 +114,30 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+description = "Plán spustí předem připravený postup obnovy: odvolá tvé přístupy a předá provoz záloze. Část kroků nejde vrátit, proto platí přísnější pravidlo."
+family = "release"
+group = "continuity"
+group_label = "Kontinuita a provoz"
+id = "recovery-procedure"
+path = "konektory/predani/spusteni-postupu-obnovy/"
+reversibility = "irreversible"
+reversibility_label = "nevratné"
+role = "state-change"
+role_label = "změna stavu"
+sensitivity = "critical"
+sensitivity_label = "kritická citlivost"
+status = "proposed"
+status_label = "navrženo"
+title = "Spuštění postupu obnovy"
+use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
+visibility = "restricted"
+visibility_label = "omezený okruh"
+
+[[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
 family = "release"
 group = "documents"
@@ -146,6 +158,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Nahraj vzkaz hlasem nebo na video pro konkrétního člověka. Dostane ho, až plán projde všemi podmínkami, a pustí si ho, až bude připravený."
 family = "release"
 group = "documents"
@@ -166,6 +180,8 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 description = "Jmenovaní lidé dostanou podepsané odkazy k vybraným souborům v úložišti kompatibilním s S3, které po čase samy vyprší. Zatím jen návrh."
 family = "release"
 group = "documents"
@@ -186,6 +202,8 @@ visibility = "restricted"
 visibility_label = "omezený okruh"
 
 [[extra.connectors_release]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
 description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"

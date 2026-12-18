@@ -8,9 +8,10 @@ title = "Family photos and videos for your people, when you no longer can"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/predani-fotek-a-videi/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=photo-video-delivery,personal-recording,cloud-drive-delegation,object-storage-delivery"
 family = "release"
-graph = "gen/connector-photo-video-delivery-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Album delivery → Outcome record"
+graph_src = "gen/graph/connector-photo-video-delivery.en.json"
 group = "documents"
 group_label = "Documents and media"
 id = "photo-video-delivery"
@@ -269,6 +270,10 @@ visibility_label = "restricted"
 kind = "effect type"
 ref = "effect.simulated_release"
 
+[extra.task]
+path = "en/connectors/release/#deliver-content-privately"
+title = "Deliver content privately"
+
 [extra.text]
 configure = ["Choose the albums and videos and name the recipients of each selection.", "Consider stripping location and other hidden data from the photos.", "For large collections, choose delivery through storage access with a limited lifetime.", "Update the selection now and then; the plan hands over the latest version you approved."]
 demo = "The archive handover simulation shows the path every photo delivery must take: verified silence, the friends' quorum, node agreement and the hold, then one simulated handover of a synthetic document."
@@ -321,4 +326,46 @@ id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "recovery-after-outage"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+11d1h"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+title = "Recovery after a lost connection"
+watch = "After a disagreement a new round runs and the servers agree."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "confidential-bundle"
+label = "The principal stands down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
 +++

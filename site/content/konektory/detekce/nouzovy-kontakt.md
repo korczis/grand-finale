@@ -8,9 +8,10 @@ title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/emergency-contact/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=emergency-contact,trusted-friend-attestation,independent-witness,death-record-evidence"
 family = "detection"
-graph = "gen/connector-emergency-contact-cs.svg"
 graph_alt = "Cesta signálu: Tvůj nouzový kontakt → Jeho kanál → Ověření podpisu → Kontrola výzvy a role → Pravidlo plánu"
+graph_src = "gen/graph/connector-emergency-contact.cs.json"
 group = "people"
 group_label = "Lidé a důkazy"
 id = "emergency-contact"
@@ -190,7 +191,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -622,6 +623,10 @@ use_cases = ["cautious-policy", "archive-handover"]
 kind = "typ důkazu"
 ref = "evidence.attestation"
 
+[extra.task]
+path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"
+title = "Doložit stav člověkem nebo dokumentem"
+
 [extra.text]
 configure = ["Domluv se s kontaktem, co od něj čekáš a co ne.", "Zaregistruj jeho veřejný klíč.", "Rozhodni, co plán udělá, když kontakt nahlásí nemoc nebo nehodu: počkat, prodloužit lhůtu, zeptat se dalších.", "Vyzkoušej v simulaci, jak kontakt potvrdí, že se ti ozval."]
 demo = "Simulace potvrzení od přítele ukáže, jak podepsané sdělení „ozval se mi“ cyklus uzavře. Stejnou cestou jde zpráva nouzového kontaktu."
@@ -666,4 +671,32 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "friend-confirmation"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 8
+offset = "+8d"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+step = "simulace/potvrzeni-pritelem/?step=8#s8"
+title = "Potvrzení přítelem uzavře cyklus"
+watch = "Přítel pod vlastní identitou potvrdí, že tě zastihl, a cyklus končí."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++

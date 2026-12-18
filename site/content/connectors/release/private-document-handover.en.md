@@ -8,9 +8,10 @@ title = "Handing your will, contracts and instructions to named people"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/predani-soukromych-dokumentu/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=private-document-handover,encrypted-archive,sms-retrieval-notice,email-message"
 family = "release"
-graph = "gen/connector-private-document-handover-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Document handover → Outcome record"
+graph_src = "gen/graph/connector-private-document-handover.en.json"
 group = "documents"
 group_label = "Documents and media"
 id = "private-document-handover"
@@ -296,6 +297,10 @@ visibility_label = "restricted"
 kind = "effect type"
 ref = "effect.simulated_release"
 
+[extra.task]
+path = "en/connectors/release/#deliver-content-privately"
+title = "Deliver content privately"
+
 [extra.text]
 configure = ["List which documents belong to which recipient, and upload their current versions.", "For legal documents, write where the original is; the plan hands over a copy and information, not a legal act.", "Choose how each recipient learns about the documents: email, an SMS retrieval notice, a messenger.", "Walk through the whole handover in the simulation, and once with a stand-down during the hold."]
 demo = "The archive handover simulation walks the whole path: verified silence, the friends' quorum, node agreement, the hold and a simulated handover of a synthetic document to an editor and a lawyer, once, under a stable effect id."
@@ -348,4 +353,46 @@ id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"
 title = "Missing node agreement leads to a pause"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "recovery-after-outage"
+label = "Simulated effect (nothing is sent)"
+n = 20
+offset = "+12d1h"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=20#s20"
+title = "Recovery after a lost connection"
+watch = "Simulated effect (nothing is sent)"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "no-node-agreement"
+label = "The round fails"
+n = 18
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=18#s18"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
 +++

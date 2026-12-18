@@ -32,9 +32,9 @@ config = """
 """
 config_pointer = "/nodes/3"
 graph = "gen/plan-policy.svg"
-graph_alt = "Graf referenčního plánu: Eskalace a ochranná lhůta"
-graph_focus = "policy"
-graph_src = "gen/graph/journalist.cs.json"
+graph_alt = "Jak to funguje: Eskalace a ochranná lhůta"
+graph_focus = "quiet"
+graph_src = "gen/graph/feature-escalation-grace.cs.json"
 id = "escalation-grace"
 kind = "feature"
 lang = "cs"
@@ -145,6 +145,10 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
 title = "Ochranná lhůta a odvolání"
 
+[extra.task]
+path = "funkce/#rozhodnout-kdy-zasahnout"
+title = "Rozhodnout, kdy zasáhnout"
+
 [[extra.use_cases]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 id = "archive-handover"
@@ -165,5 +169,47 @@ id = "late-reply"
 path = "scenare/pozdni-odpoved/"
 sim = "simulace/pozdni-odpoved/"
 title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "late-reply"
+label = "Pozdní platná odpověď: odvolání"
+n = 8
+offset = "+8d"
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+step = "simulace/pozdni-odpoved/?step=8#s8"
+title = "Pozdní odpověď cyklus zastaví"
+watch = "Pozdní, ale platná odpověď zastaví už zahájenou eskalaci."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "archive-handover"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=4#s4"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Pravidlo navrhuje, hostitel ověřil meze"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "friend-confirmation"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+step = "simulace/potvrzeni-pritelem/?step=4#s4"
+title = "Potvrzení přítelem uzavře cyklus"
+watch = "Pravidlo navrhuje, hostitel ověřil meze"
 +++
 Když se neozveš, plán se nejdřív zeptá lidí, kterým věříš. Jak dlouho na ně čeká, si určíš sám, vždy v mezích, které jsi předem schválil. Než se cokoli stane, běží ochranná lhůta: tvoje podepsané „stop“ v ní vyhraje nad vším ostatním.

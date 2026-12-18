@@ -35,9 +35,9 @@ config = """
 """
 config_pointer = "/channels"
 graph = "gen/plan.svg"
-graph_alt = "Graph of the reference plan: Evidence verification"
-graph_focus = ""
-graph_src = "gen/graph/journalist.en.json"
+graph_alt = "How it works: Evidence verification"
+graph_focus = "yes"
+graph_src = "gen/graph/feature-evidence-verification.en.json"
 id = "evidence-verification"
 kind = "feature"
 lang = "en"
@@ -173,6 +173,10 @@ path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 title = "Unknown is not silence"
 
+[extra.task]
+path = "en/features/#decide-when-to-act"
+title = "Decide when to act"
+
 [[extra.use_cases]]
 description = "What happens when check-in status is unknown: the SMS gateway fails, the Git monitor is silent and the window ends as unknown."
 id = "contact-outage"
@@ -200,5 +204,61 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "forged-replies"
+label = "Evidence rejected"
+n = 11
+offset = "+17d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=11#s11"
+title = "Forged and replayed replies"
+watch = "A reply carrying another challenge's code is rejected and closes nothing."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "contact-outage"
+label = "Unknown: the observation is incomplete"
+n = 3
+offset = "+7d"
+path = "en/use-cases/contact-outage/"
+sim = "en/simulate/contact-outage/"
+step = "en/simulate/contact-outage/?step=3#s3"
+title = "Contact outage: unknown, not escalation"
+watch = "Only one of three channels was proven healthy and two are needed: the state is unknown, so the plan pauses instead of acting."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "activity-not-proof"
+label = "Activity recorded, confirms nothing"
+n = 4
+offset = "+1d"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+step = "en/simulate/activity-is-not-proof/?step=4#s4"
+title = "Activity is not confirmation"
+watch = "Mere activity is recorded, and does not count as a confirmation."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
 +++
 Every reply is signed and points at one specific challenge, so nobody can copy it into another cycle or someone else's plan. By email or SMS you answer with a code derived from the challenge. A reply's time is the moment the plan received it; a date the sender writes is never used.

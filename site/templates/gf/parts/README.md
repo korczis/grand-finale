@@ -23,5 +23,6 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |
 | [step.html](step.html) | One simulation step `s`: number (stable anchor #sN), offset, label, time, what is pending, who can intervene and the rule, in plain words; the engine rule id and its raw detail sit behind the "For engineers" disclosure. |
+| [walks.html](walks.html) | Where the simulation shows this feature or connector: every scenario that names it, opened on the step that shows it, with what that run really covers (xtask/src/nav.rs: direct, explains or intended). |
 
 <!-- readme-index:end -->

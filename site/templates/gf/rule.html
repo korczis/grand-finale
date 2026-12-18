@@ -1,4 +1,4 @@
-{#- A rule: trigger, conditions, authority, time boundary, result and exceptions as a table; the
+{#- A rule: how it decides, drawn (registry/diagrams.toml); trigger, conditions, authority, time boundary, result and exceptions as a table; the
     engine's rule ids; source, tests and ADR; every simulation step where it decided. -#}
 {% extends "base.html" %}
 {% block content %}
@@ -8,6 +8,10 @@
   <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
   <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
 </header>
+<section class="mb-8" aria-labelledby="diagram" data-diagram>
+  <h2 id="diagram" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="diagram_rule", lang=lang) }}</h2>
+  {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
+</section>
 <div class="overflow-x-auto rounded-base border border-default">
   <table class="w-full text-left text-base sm:text-sm text-body">
     <tbody>

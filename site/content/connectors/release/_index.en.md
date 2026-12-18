@@ -10,6 +10,7 @@ alt_lang = "cs"
 family = "release"
 kind = "connectors-release"
 lang = "en"
+nav_name = "Output connectors"
 og_alt = "Release connectors – A Grand Finale card illustrating the made-up people the page is for: What may happen once your conditions hold: a letter, an archive, access, a repository handover, a…"
 og_image = "social/en/page-connectors_release.png"
 path = "en/connectors/release/"
@@ -215,6 +216,12 @@ value = "no-node-agreement"
 
 [[extra.facets.values]]
 count = 4
+label = "Handing a project to a named successor"
+path = "en/use-cases/project-handover-to-successor/"
+value = "maintainer-handover"
+
+[[extra.facets.values]]
+count = 4
 label = "Contact outage: unknown, not escalation"
 path = "en/use-cases/contact-outage/"
 value = "contact-outage"
@@ -287,9 +294,12 @@ status_label = "proposed"
 title = "Repository visibility change"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publishing stricter conditions than a private delivery, such as more friends and a longer hold. Silence on a channel whose health is not known is unknown, and the plan waits."
 visibility = "public"
 visibility_label = "public"
 what = "The plan switches a chosen private repository to public, for example so your project can live on without you. It does not do so at once: the repository first passes a review you prepared in advance and meets stricter, independent conditions than a private delivery. The forge makes the change under its own rules; the plan only asks for it with the permission you gave it."
+who = "Anyone. Once the repository is public, the whole world can read, clone and copy it, with its entire commit history. Typically the community, the people who use your code and whoever maintains it next."
+words = "Zveřejnění repozitáře Repository visibility change Zveřejnění repozitáře · Zveřejnění soukromého repozitáře, když se neozveš · Repository visibility change · Making a private repository public if you go silent · GitHub · GitLab · repo Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
@@ -309,11 +319,14 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Repository transfer to a successor"
-use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause", "Handing a project to a named successor"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A transfer is a state you cannot take back, so give it stricter conditions than a mere notification."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "The plan asks the forge to transfer chosen repositories to a person or organisation you named in advance. Ownership, issues and settings then belong to the successor. The plan promises nothing the forge does not allow: the transfer follows its rules, the successor must accept it, and the forge may have its own account successor setting, which comes first."
+who = "One successor you named: a colleague, a co-author of the project or an organisation. The transfer does not change the repository's visibility; a private one stays private."
+words = "Předání repozitáře nástupci Repository transfer to a successor Předání repozitáře nástupci · Převod repozitáře na nástupce podle pravidel forge · Repository transfer to a successor · Transferring a repository to a successor under forge rules · GitHub · GitLab · repo Output connectors Hand over control or run a procedure"
 
 [[extra.items]]
 description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
@@ -335,9 +348,12 @@ status_label = "proposed"
 title = "Collaborator access"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Since access can be taken back, you may give it milder conditions than a transfer or a publication."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "The plan invites a chosen person as a collaborator on selected repositories or into a team in your organisation, with the smallest role that is enough for maintenance. Ownership stays with you, so when you come back you simply remove the access. It is a gentler step than a transfer and makes a good first one."
+who = "One or a few people you named in advance: a co-author, a newsroom colleague, an administrator who knows your servers. Nobody else gets access, and the repositories' visibility does not change."
+words = "Přístup spolupracovníka Collaborator access Přístup spolupracovníka · Přístup k repozitářům pro důvěryhodného spolupracovníka · Collaborator access · Repository access for a trusted collaborator · GitHub · GitLab · repo Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "The plan publishes a release you prepared and reviewed: the last version, its notes and who took the project over. Once it is out, copies remain."
@@ -359,9 +375,12 @@ status_label = "proposed"
 title = "GitHub release"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
 visibility = "public"
 visibility_label = "public"
 what = "The plan publishes a release you prepared in advance in a public repository: a version tag, release notes and attached files. Typically the last stable version and a note to users on whether someone took the project over and where to look next. The plan writes nothing for you; it publishes only what you approved."
+who = "Anyone. A release in a public repository is visible to everyone, watchers are notified and package tools can fetch it at once."
+words = "Vydání na GitHubu GitHub release Vydání na GitHubu · Poslední vydání projektu na GitHubu, připravené předem · GitHub release · A final GitHub release of your project, prepared in advance Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "A full copy of chosen repositories, encrypted for the people you named and delivered to them only. Successors get the code even if a forge transfer fails."
@@ -381,11 +400,14 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Source code archive"
-use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
-use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause", "Handing a project to a named successor"]
+use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement", "maintainer-handover"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A signed stand-down during the hold wins."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "You prepare a full copy of chosen repositories in advance: every branch, the whole history and an export of the issues. The copy is encrypted for the people you named and, when the plan decides, delivered to them only. It does not depend on the forge, so your successors get the code even if a repository transfer fails or the forge closes the account in the meantime."
+who = "Only the named successors: a colleague, a co-author, an administrator. Each opens the archive with their own key; nobody else, not even the plan's host, can read it."
+words = "Archiv zdrojového kódu Source code archive Archiv zdrojového kódu · Šifrovaný archiv zdrojového kódu pro jmenované nástupce · Source code archive · An encrypted source code archive for named successors Output connectors Deliver content privately"
 
 [[extra.items]]
 description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only the version you approved, and only after a strict check."
@@ -407,9 +429,12 @@ status_label = "proposed"
 title = "GitHub Pages publication"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
 visibility = "public"
 visibility_label = "public"
 what = "You prepare a page in advance, such as a notice on the project's status, who took it over and whom to contact, and keep it in the repository so that it is not published yet. When the plan decides, it asks the forge to publish it through GitHub Pages. Exactly the version you approved goes out."
+who = "Anyone. A GitHub Pages site is public to the whole internet; search engines index it and archives may store it."
+words = "Zveřejnění na GitHub Pages GitHub Pages publication Zveřejnění na GitHub Pages · Stránka projektu na GitHub Pages, zveřejněná plánem · GitHub Pages publication · A project page on GitHub Pages, published by your plan Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "The plan prepares and starts handing a domain or its DNS management to a successor under the registrar's rules. The registrar decides; nothing bypasses its process."
@@ -431,9 +456,12 @@ status_label = "proposed"
 title = "Domain and DNS handover"
 use_case_titles = ["Passing a digital archive to a designated recipient", "The same silence, a more cautious rule", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Whoever controls the domain controls its email and the password resets for everything else, so give this effect strict conditions."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "A domain is the address of your website, email and services, and if it expires or nobody manages it, everything on it stops. Following the registrar's rules, the plan hands management to a successor: preferably through the registrar's own tools (adding a contact or a user with a role), and for a change of registrant through its process. The registrar decides; the plan promises nothing its rules do not allow."
+who = "One successor you named, with a verified account at the registrar or the DNS provider. Nobody else gets management rights; the domain keeps working for everyone who uses it."
+words = "Předání domény a DNS Domain and DNS handover Předání domény a DNS · Předání domény a správy DNS nástupci podle registrátora · Domain and DNS handover · Handing a domain and its DNS to a successor, registrar's way Output connectors Hand over control or run a procedure"
 
 [[extra.items]]
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
@@ -453,11 +481,14 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Infrastructure runbook"
-use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Contact outage: unknown, not escalation"]
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Contact outage: unknown, not escalation", "Handing a project to a named successor"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A signed stand-down during the hold wins. It is a private delivery, so its conditions may be milder than a publication's."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "You write down what runs where, what it depends on, how to shut it down or hand it over safely, what to renew and when, and who pays the bills. The runbook is encrypted for the people you named and, when the plan decides, delivered to them only. It holds no passwords or keys: it names them, and they travel separately, through a password manager's emergency access or an encrypted recovery package."
+who = "Only the people you named: a fellow administrator, a technically minded relative, a successor in the organisation. Each opens it with their own key; the plan's host cannot see its content."
+words = "Provozní příručka infrastruktury Infrastructure runbook Provozní příručka infrastruktury · Provozní příručka k serverům pro toho, kdo je převezme · Infrastructure runbook · A server runbook for whoever takes your infrastructure over Output connectors Deliver content privately"
 
 [[extra.items]]
 description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
@@ -477,11 +508,14 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_case_titles = ["Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation", "The same silence, a more cautious rule"]
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_case_titles = ["Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation", "The same silence, a more cautious rule", "Handing a project to a named successor"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
+valid = "This effect's own rule: proven silence on working channels, attestations from friends or colleagues, the coordinators' agreement and a hold. A channel outage gives an unknown outcome and the plan waits."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "An operational handover tells your successor everything you leave running and how to take it over: servers, domains, backups, payments, supplier contacts. The plan delivers the prepared map and activates the roles you set up for them at each service. It switches nothing off and changes nothing itself; a person keeps deciding about operations."
+who = "A named technical successor, or their deputy. A colleague, a business partner or an outside administrator you have an agreement with."
+words = "Provozní předání Operational handover Provozní předání · Provozní předání: kdo převezme servery a služby · Operational handover · Operational handover: who takes over your servers and services Output connectors Hand over control or run a procedure"
 
 [[extra.items]]
 description = "When you fall silent, your team gets a short alert you wrote in advance and a procedure to follow. No location, no secret, only what the team needs to know."
@@ -503,9 +537,12 @@ status_label = "simulated"
 title = "Team escalation"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A friend's confirmation closes the cycle", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
+valid = "This effect's own rule, usually milder than for a handover: proven silence, the coordinators' agreement and a short hold. The team can hear before a successor does, because an alert releases nothing by itself."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "A newsroom, a small company or a humanitarian team needs to know that a member has gone quiet, before it starts guessing. The plan sends the team a message you wrote in advance: what is known, what is not, and who the contact person is now. The message reveals nothing, hands nothing over and starts nothing."
+who = "Named people in your team, or a group set in advance: an editor, a shift lead, a crisis coordinator."
+words = "Upozornění týmu Team escalation Upozornění týmu · Upozornění týmu, když se člen přestane ozývat · Upozornění vybraných lidí v týmu · Team escalation · Alerting your team when a member stops checking in · Alert to named teammates Output connectors Alert a person or a team"
 
 [[extra.items]]
 description = "The plan starts one workflow you authorized in advance, such as safely shutting a service down. It cannot be undone, so it needs stricter conditions than a message."
@@ -527,9 +564,12 @@ status_label = "proposed"
 title = "Authorized workflow execution"
 use_case_titles = ["The same silence, a more cautious rule", "Missing node agreement leads to a pause", "A confidential bundle and a stand-down in the hold"]
 use_cases = ["cautious-policy", "no-node-agreement", "confidential-bundle"]
+valid = "This effect's rule must be stricter than for a message or a handover: proven silence, attestations from more independent friends, the coordinators' agreement at a higher threshold and a longer hold. An unknown outcome pauses the plan and the workflow does not start."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "Some things should be done by a machine, not a person: shutting a service down safely, freezing deployments, archiving a project, starting a procedure in your own system. The plan starts such a workflow once, only in the form you authorized, with the inputs you wrote down in advance. The workflow decides nothing: it takes exactly one authorized step."
+who = "Nobody receives anything; the state of your system changes. Whoever has access to the system sees the result, and your successor receives a record of what happened."
+words = "Spuštění schváleného postupu Authorized workflow execution Spuštění schváleného postupu · Spuštění předem schváleného automatického postupu · Authorized workflow execution · Running one pre-authorized automated workflow Output connectors Hand over control or run a procedure"
 
 [[extra.items]]
 description = "The plan starts a recovery procedure you prepared: it revokes your access and hands operations to a standby. Some steps cannot be undone, so a stricter rule applies."
@@ -551,9 +591,12 @@ status_label = "proposed"
 title = "Recovery procedure activation"
 use_case_titles = ["The same silence, a more cautious rule", "Recovery after a lost connection", "Missing node agreement leads to a pause"]
 use_cases = ["cautious-policy", "recovery-after-outage", "no-node-agreement"]
+valid = "A rule stricter than for messages and handovers: proven silence, attestations from more independent friends, the coordinators' agreement at a higher threshold and a longer hold. An unknown outcome pauses the plan."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "When an administrator disappears, a system can be at risk: their access stays valid and nobody watches the backups. A recovery procedure you prepare in advance might revoke your sessions and keys, switch operations to a standby, or lock sensitive data. The plan starts it only under a strict rule and only in the form you authorized."
+who = "Nobody receives anything; the state of your systems changes. Your successor and team receive a record of what the procedure did."
+words = "Spuštění postupu obnovy Recovery procedure activation Spuštění postupu obnovy · Spuštění postupu obnovy, když správce chybí · Recovery procedure activation · Starting a recovery procedure when the administrator is gone Output connectors Hand over control or run a procedure"
 
 [[extra.items]]
 description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
@@ -575,9 +618,12 @@ status_label = "simulated"
 title = "Multi-recipient package"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. Parts with more sensitive content can go under a stricter rule of their own."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Instructions for different people often differ and should not mix. A multi-recipient package splits who gets what, and encrypts each part on your own device for its recipient alone. The plan decides once, but each person sees only their own part; nobody reads anyone else's."
+who = "Several named people, each with their own key: family, a business partner, a lawyer, an editor. Each gets only what is meant for them."
+words = "Balíček pro více příjemců Multi-recipient package Balíček pro více příjemců · Šifrovaný balíček s jinou částí pro každého příjemce · Multi-recipient package · An encrypted package with a separate part for each recipient Output connectors Deliver content privately"
 
 [[extra.items]]
 description = "The plan hands instructions, contracts or a copy of your will only to people you choose, after verified silence, friends' and node agreement and a hold."
@@ -599,9 +645,12 @@ status_label = "simulated"
 title = "Private document handover"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Recovery after a lost connection", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "recovery-after-outage", "no-node-agreement"]
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, agreement of independent nodes and a hold with no stand-down. If the nodes disagree, nothing happens."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "You choose the documents your people should have at hand: where the will is, insurance policies, contracts, practical instructions for the household or for newsroom material. For each one you name its recipients. The plan hands them over only after every condition and the hold, each person getting only what is meant for them."
+who = "The people you name for specific documents: a partner, an adult child, a lawyer, an editor. They receive the files, or access to them, as you set it up, and nothing that belongs to someone else."
+words = "Předání soukromých dokumentů Private document handover Předání soukromých dokumentů · Předání závěti, smluv a pokynů jmenovaným lidem · Private document handover · Handing your will, contracts and instructions to named people Output connectors Deliver content privately"
 
 [[extra.items]]
 description = "Sensitive material encrypted for named recipients, whose key is released only once the conditions hold. The encryption is a design, not built yet."
@@ -623,9 +672,12 @@ status_label = "simulated"
 title = "Encrypted archive"
 use_case_titles = ["A confidential bundle and a stand-down in the hold", "Passing a digital archive to a designated recipient", "Missing node agreement leads to a pause"]
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement"]
+valid = "Only the plan's decision under this effect's own rule releases the key: verified silence, the friends' quorum, agreement of independent nodes and a hold with no stand-down. A signed stand-down during the hold wins. Publishing the archive is a different effect with stricter conditions; this connector publishes nothing."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Material that must not leak early, such as evidence or sources, is encrypted so that only the named recipients can open it. The archive can sit with them or in storage today, because without the key it is useless. The plan releases the key only after every condition and the hold. That is the design; it is not built yet."
+who = "An editor, a lawyer or an independent custodian you name. Each needs their own key pair, which they create themselves and whose public half they give you. Without their private key nobody opens the archive, not even whoever holds it."
+words = "Šifrovaný archiv Encrypted archive Šifrovaný archiv · Šifrovaný archiv důkazů pro novináře nebo právníka · Encrypted archive · An encrypted evidence archive for an editor or a lawyer Output connectors Deliver content privately"
 
 [[extra.items]]
 description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
@@ -647,9 +699,12 @@ status_label = "simulated"
 title = "Photo and video delivery"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Recovery after a lost connection", "A confidential bundle and a stand-down in the hold"]
 use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "You choose the albums and videos that should stay with the people you love: the children growing up, a wedding, trips. For each selection you name its recipients. The plan hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed."
+who = "Family and friends you name for specific albums. They receive a copy of the chosen photos and videos, or time-limited access to them; they see nothing else in your storage."
+words = "Předání fotek a videí Photo and video delivery Předání fotek a videí · Rodinné fotky a videa pro blízké, až nebudeš moct · Photo and video delivery · Family photos and videos for your people, when you no longer can Output connectors Deliver content privately"
 
 [[extra.items]]
 description = "Record a voice or video message for one person. They receive it once the plan passes every condition, and play it when they are ready."
@@ -671,9 +726,12 @@ status_label = "simulated"
 title = "Personal recording"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Recovery after a lost connection"]
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Sometimes a voice says more than a letter. You record a message for one person and the plan keeps it sealed. It hands it over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. The recipient first gets a notice that a message is waiting, and plays it when they choose."
+who = "The people you record for: children, a partner, parents, friends. Each gets only their own recording. It is better when they first get a notice about it, rather than playback straight away."
+words = "Osobní nahrávka Personal recording Osobní nahrávka · Zvukový nebo video vzkaz pro blízké na později · Personal recording · A voice or video message for your people, for later Output connectors Deliver content privately"
 
 [[extra.items]]
 description = "Instead of copying, named people get time-limited, read-only access to one chosen folder. The access can be revoked. A proposal for now."
@@ -695,9 +753,12 @@ status_label = "proposed"
 title = "Cloud drive delegation"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Missing node agreement leads to a pause", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down. A more cautious plan can grant access only after a second missed cycle."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "Instead of copying files, the plan grants named people access to a chosen folder on your cloud drive: read-only, with a limited lifetime and revocable. If your drive has its own inactive-account or emergency access feature, prefer it; that is the path the service itself supports."
+who = "The people you name: a partner, a child, a colleague. They get an invitation to the shared folder on their own account with the same service and see only that folder, not the rest of your drive or your account."
+words = "Delegace cloudového disku Cloud drive delegation Delegace cloudového disku · Přístup blízkých ke složce na cloudovém disku · Cloud drive delegation · Giving your people access to a cloud drive folder Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "Named people receive signed links to chosen files in S3-compatible storage that expire by themselves. A proposal for now."
@@ -719,9 +780,12 @@ status_label = "proposed"
 title = "Object storage access"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Missing node agreement leads to a pause", "Recovery after a lost connection"]
 use_cases = ["archive-handover", "no-node-agreement", "recovery-after-outage"]
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold with no stand-down."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "The files stay where they are: in your S3-compatible storage. The plan issues the named people signed links to chosen files that work only for a limited time and then stop. Nothing is copied, and the storage stays yours."
+who = "The people you name, often more technical ones: a colleague taking over backups, or an editor downloading a large archive. They get a link they open in a browser and download the file while it is valid. They need no storage account."
+words = "Přístup k objektovému úložišti Object storage access Přístup k objektovému úložišti · Časově omezené odkazy k souborům v úložišti typu S3 · Object storage access · Time-limited links to files in S3-compatible storage · S3 · MinIO Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "A prewritten email goes to the people you name once the plan meets every condition and the hold has passed. Never earlier, and only once each."
@@ -743,9 +807,12 @@ status_label = "simulated"
 title = "Email message"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. Activity on your accounts, a clicked link or a read receipt starts nothing and confirms nothing."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "You write the message now, calmly, and decide who it is for. The plan sends it only after it has verified your silence, your friends and independent nodes agree, and a hold has passed during which a signed stand-down stops everything. Each recipient gets their message once."
+who = "The people you name in the plan: a partner, a sister, an editor, a lawyer. Each gets only the text written for them. Anyone not in the plan gets nothing, not even a copy. Recipients see an ordinary email from the address the plan uses, not from your mailbox."
+words = "E-mailová zpráva Email message E-mailová zpráva · Automatický e-mail blízkým, když se přestaneš ozývat · Email message · An automatic email to your people if you stop checking in · e-mail · email · mail · pošta Output connectors Alert a person or a team"
 
 [[extra.items]]
 description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
@@ -767,9 +834,12 @@ status_label = "simulated"
 title = "SMS retrieval notice"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Only the plan's decision under this effect's own rule, usually together with the handover it announces: verified silence, the friends' quorum, node agreement and a hold with no stand-down. A carrier's delivery report does not mean the recipient read it, and it confirms nothing."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "The SMS is only a doorbell. It tells the recipient that something is waiting and reminds them where and how to collect it: at a place they know from an earlier agreement, with something only they hold. The message, letter or document itself is never in the SMS."
+who = "People who rarely read email but always have their phone: parents, siblings, friends. Each gets one short message to the number listed under their name in the plan."
+words = "SMS s oznámením o vyzvednutí SMS retrieval notice SMS s oznámením o vyzvednutí · SMS, která řekne, kde si zprávu bezpečně vyzvednout · SMS retrieval notice · An SMS that says where to collect a message securely Output connectors Alert a person or a team"
 
 [[extra.items]]
 description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
@@ -791,9 +861,12 @@ status_label = "simulated"
 title = "Messenger notice"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Only the plan's decision under this effect's own rule: verified silence, the friends' quorum, node agreement and a hold with no stand-down. Being seen online in a messenger, or a message being read, confirms nothing."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "The plan sends your prewritten message through a bot into a private conversation with one person or into a small closed room. It suits people who live in a messenger more than in email, and notices that something is waiting for them elsewhere."
+who = "Newsroom colleagues, sources, friends abroad: people you name in the plan who have opened contact with the bot beforehand. On Telegram a bot may not write to anyone who has not started a chat with it; on Matrix the bot must be invited to the room."
+words = "Oznámení v messengeru Messenger notice Oznámení v messengeru · Zpráva přes Matrix nebo Telegram, když se neozveš · Messenger notice · A Matrix or Telegram message if you go silent · Matrix · Telegram Output connectors Alert a person or a team"
 
 [[extra.items]]
 description = "When the plan can no longer reach you, it tells your team on Slack or Discord what needs taking over and where the runbook is. No secrets."
@@ -815,9 +888,12 @@ status_label = "simulated"
 title = "Team notification"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Missing node agreement leads to a pause", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+valid = "Only the plan's decision under this effect's own rule. For a team the condition is often milder than for handing over personal things, but it still requires verified silence on healthy channels and a hold. Your inactivity on Slack starts nothing on its own."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "The plan posts a prepared message to your team's channel: that you cannot be reached, who now takes over what, and where the runbook for handing over services lives. The team does not lose days guessing why you are not answering."
+who = "Members of one Slack or Discord channel, typically a small team that runs servers or a newsroom system with you. Everyone in the channel sees it, including anyone who joins later."
+words = "Oznámení týmu Team notification Oznámení týmu · Oznámení týmu ve Slacku nebo Discordu, když vypadneš · Zpráva do týmového kanálu · Team notification · A Slack or Discord notice to your team when you drop out · Message to a team channel · Slack · Discord Output connectors Alert a person or a team"
 
 [[extra.items]]
 description = "When you are silent on healthy channels, the plan asks your emergency contact to try to reach you. It is a request for help, not news of a tragedy."
@@ -839,9 +915,12 @@ status_label = "simulated"
 title = "Emergency escalation"
 use_case_titles = ["A friend's confirmation closes the cycle", "Contact outage: unknown, not escalation", "The same silence, a more cautious rule"]
 use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+valid = "Only verified silence starts it: the challenge expired with no reply and the channels were provably healthy for the whole window. When channel health is unknown, the plan pauses and alarms nobody. A more cautious plan also waits for a second missed cycle."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Before anything is handed over, the plan writes to the person you chose as your emergency contact: you are not answering, please try to reach them. It is a request for help, not an announcement that something happened. Silence is not unreachability, and unreachability is not tragedy."
+who = "One or two people who know you and can check on you quickly: a partner, a neighbour, a sibling. They get a short message you wrote for them beforehand, with what to do next."
+words = "Nouzová eskalace Emergency escalation Nouzová eskalace · Upozornění nouzovému kontaktu, že se neozýváš · Emergency escalation · Alerting your emergency contact when you stop answering Output connectors Alert a person or a team"
 
 [[extra.items]]
 description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
@@ -863,9 +942,12 @@ status_label = "simulated"
 title = "Personal letters"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Recovery after a lost connection"]
 use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. You can set stricter conditions for letters than for practical messages."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "You write letters to the people who matter to you, one each. The plan keeps them sealed and hands them over only after it has verified your silence, your friends and the nodes agree, and the hold has passed. Each letter reaches only its addressee, once."
+who = "Children, a partner, parents, friends: each addressee gets their own letter and nothing more. They do not learn about the others' letters unless you tell them yourself."
+words = "Osobní dopisy Personal letters Osobní dopisy · Dopisy na rozloučenou, které dostane jen ten, komu patří · Personal letters · Farewell letters that reach only the person they are for Output connectors Deliver content privately"
 
 [[extra.items]]
 description = "A prepared page or small site, such as a memorial, a farewell or a statement, goes live only after the plan's strict conditions. Once it is out, you cannot take it back."
@@ -887,9 +969,12 @@ status_label = "proposed"
 title = "Static website publication"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery. Silence on a channel whose health is not proven is unknown, and the plan waits."
 visibility = "public"
 visibility_label = "public"
 what = "You prepare a page or a small site in advance: a memorial, a farewell, a statement, an explanation of what happened to your projects. The plan neither writes nor edits it; when it decides, it publishes exactly the version you approved, on the hosting you chose."
+who = "Anyone. Anyone who knows the address can find the page, and search engines index it. Typically family, friends, acquaintances and people who knew you only online."
+words = "Zveřejnění webové stránky Static website publication Zveřejnění webové stránky · Webová stránka, která vyjde, až to plán dovolí · Static website publication · A web page that goes live only when your plan allows it Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "The plan publishes a post you prepared and approved in advance on your blog or in a content management system. Feed readers and aggregators pick it up at once."
@@ -911,9 +996,12 @@ status_label = "proposed"
 title = "Blog post"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
 visibility = "public"
 visibility_label = "public"
 what = "You write a post in advance: a last piece, an explanation, an unfinished investigation, a thank-you. The plan publishes it on your blog or in a content management system exactly as you approved it. It writes nothing and edits nothing."
+who = "Anyone. The post reaches the blog's readers, feed subscribers and aggregators, which pick it up within minutes and pass it on."
+words = "Článek na blogu Blog post Článek na blogu · Připravený článek na blogu nebo v CMS, zveřejněný plánem · Blog post · A prepared blog or CMS post, published by your plan Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "The plan publishes a short post you prepared on the network where people follow you. Shares and screenshots spread faster than you could delete it."
@@ -935,9 +1023,12 @@ status_label = "proposed"
 title = "Social media post"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. It is a publication, so it needs stricter, independent conditions than a private delivery."
 visibility = "public"
 visibility_label = "public"
 what = "You write a short post in advance for the people who follow you: a farewell, an explanation, a link to a prepared page or article. The plan publishes it on the network you chose, exactly as you approved it. If the network offers its own legacy contact or memorialisation, that comes first."
+who = "Anyone who follows you or comes across the post. Shares carry it to people you do not know within minutes."
+words = "Příspěvek na sociální síti Social media post Příspěvek na sociální síti · Připravený příspěvek na sociální síti, zveřejněný plánem · Social media post · A prepared social media post, published by your plan Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "The plan publishes a statement, open letter or report you prepared and stripped of metadata. Only after a private handover and under stricter conditions."
@@ -959,9 +1050,12 @@ status_label = "proposed"
 title = "Public document release"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. Give publication stricter, independent conditions, such as a confirmation from an editor who already received the material privately."
 visibility = "public"
 visibility_label = "public"
 what = "You prepare a document in advance: a statement, an open letter, a report, an explanation. The plan publishes it where you chose, exactly in the approved version and with a fingerprint anyone can use to check it is genuine. It should not be the first step: usually an editor or a lawyer receives the material privately first."
+who = "Anyone. Anyone who comes across the document can download, quote and spread it."
+words = "Zveřejnění dokumentu Public document release Zveřejnění dokumentu · Zveřejnění připraveného prohlášení nebo dokumentu · Public document release · Releasing a prepared statement or document to the public Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "A cleaned set of evidence with a fingerprint for every file, published only after a private handover and an independent confirmation. It can endanger sources."
@@ -983,9 +1077,12 @@ status_label = "proposed"
 title = "Public evidence archive"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators, an elapsed hold, and on top an independent confirmation from someone who received the archive privately. When the coordinators do not agree, nothing happens."
 visibility = "public"
 visibility_label = "public"
 what = "You prepare a set of evidence in advance: documents, photos, recordings, each with a fingerprint so anyone can check nothing changed. The plan publishes it only under the strictest conditions, usually once a lawyer or a newsroom has received it privately and independently confirms that publication is warranted. It selects and edits nothing on its own."
+who = "Anyone: journalists, investigators, courts, the public. Once the archive is out, nobody decides who downloads it."
+words = "Veřejný archiv důkazů Public evidence archive Veřejný archiv důkazů · Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek · Public evidence archive · A public evidence archive with fingerprints, under strict rules Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "The plan publishes prepared content to storage where the address comes from the content, such as IPFS. It is the most lasting publication: by design it cannot be deleted."
@@ -1007,9 +1104,12 @@ status_label = "proposed"
 title = "Content-addressed storage"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Missing node agreement leads to a pause", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. As the most lasting publication, it deserves the strictest conditions of any effect in the plan."
 visibility = "public"
 visibility_label = "public"
 what = "Content-addressed storage such as IPFS gives each file an address computed from its content. Anyone who knows the address can fetch the file from any node that holds it and check it is exactly that file. The plan publishes the content you prepared there, so it survives the end of any single website or provider."
+who = "Anyone who knows the address. Network nodes that fetch the content can keep offering it to anyone, without your knowledge."
+words = "Obsahově adresované úložiště Content-addressed storage Obsahově adresované úložiště · Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš · Content-addressed storage · Publishing to IPFS-like storage, where nothing can be deleted · IPFS Output connectors Publish prepared content"
 
 [[extra.items]]
 description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
@@ -1031,9 +1131,12 @@ status_label = "proposed"
 title = "External workflow webhook"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Missing node agreement leads to a pause", "A confidential bundle and a stand-down in the hold"]
 use_cases = ["archive-handover", "no-node-agreement", "confidential-bundle"]
+valid = "Only an authorized plan starts it, when its rule for this effect says yes: silence on channels proven healthy, friends' attestations meeting the quorum, agreement of independent coordinators and an elapsed hold. A signed stand-down during the hold wins."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "The plan does not run another system itself. It sends it a short signed message saying that an effect you approved in advance has happened: the plan fingerprint, the cycle number, which effect and a one-time number. The receiving system, such as an organisation's crisis protocol or your team's automation, checks the signature and decides on its own what to do."
+who = "One system you named, and the people who run it. The message is not public, but what the receiver does with it is beyond the plan."
+words = "Webhook pro externí workflow External workflow webhook Webhook pro externí workflow · Podepsaná událost, která spustí cizí systém nebo workflow · External workflow webhook · A signed event that triggers someone else's system or workflow · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem · webhook · http callback Output connectors Hand over control or run a procedure"
 
 [[extra.items]]
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
@@ -1055,9 +1158,12 @@ status_label = "proposed"
 title = "Credential handover"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
+valid = "Only this effect's own rule starts the handover: silence on channels proven to be working, the required number of friends' attestations, the coordinators' agreement and a hold that has run out. A missed check-in alone is not enough, and an unknown outcome pauses the plan."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Some accounts have no emergency or legacy access at all. For those you prepare the login in advance and encrypt it on your own device for one specific person; the plan keeps only the encrypted bundle, which nobody can read without that person's key. It is the last resort: where a service offers emergency access or delegation, use that instead."
+who = "One or two people you name, each with their own key: a partner, a sibling, a business partner. Nobody else, not even whoever runs the plan, can open the bundle."
+words = "Předání přihlašovacích údajů Credential handover Předání přihlašovacích údajů · Předání hesla a přihlášení důvěryhodné osobě · Credential handover · Handing over a password to someone you trust · heslo · password · hesel · hesla · přihlašovací údaje Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "Your successor gets a scoped API token of their own, not yours. Where a service cannot do that, your token goes encrypted for them alone and is rotated after."
@@ -1079,9 +1185,12 @@ status_label = "proposed"
 title = "API token handover"
 use_case_titles = ["Passing a digital archive to a designated recipient", "The same silence, a more cautious rule", "Missing node agreement leads to a pause"]
 use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
+valid = "Only this effect's own rule starts it: proven silence, attestations from friends or colleagues, the coordinators' agreement and a hold. An unknown channel state pauses the plan, and without the coordinators' agreement nothing is issued."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "Automation, payments and deployments often rest on API tokens. The safe route is for your successor to get their own token with the least permissions needed, issued through the service's own team or organisation settings. Only where the service cannot do that do you prepare your token, encrypted on your own device for the named successor."
+who = "A technical successor you name in advance: a colleague, a business partner, an administrator who takes over operations. They need an account or a key of their own at the service."
+words = "Předání API tokenu API token handover Předání API tokenu · Přístup k API pro nástupce: nový token místo tvého · API token handover · API access for your successor: a new token, not yours Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "Your successor reaches your servers with their own key: the plan adds their public key and your private key goes nowhere. Yours is removed after takeover."
@@ -1103,9 +1212,12 @@ status_label = "proposed"
 title = "SSH access handover"
 use_case_titles = ["Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+valid = "Only this effect's own rule starts it: silence on channels proven to be working, friends' attestations, the coordinators' agreement and a hold. A channel outage gives an unknown outcome, and unknown pauses the plan."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "Nobody could get into the servers you run without you. Instead of handing over your private key, the plan arranges for your successor to sign in with a key of their own. You register their public key in advance, and once the plan decides, it is added to the allowed keys. Your private key stays with you."
+who = "An administrator or colleague you name, whose public key you checked with them in person. Or two people, each with a key of their own."
+words = "Předání SSH přístupu SSH access handover Předání SSH přístupu · SSH přístup k serverům pro nástupce bez sdílení klíče · SSH access handover · SSH access to your servers without sharing your key Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "A private PGP or other cryptographic key goes only to a named recipient, encrypted for them on your device. The handover is irreversible, so the rules are strict."
@@ -1127,9 +1239,12 @@ status_label = "proposed"
 title = "Cryptographic key handover"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "Forged and replayed replies"]
 use_cases = ["archive-handover", "confidential-bundle", "forged-replies"]
+valid = "Only this effect's own rule starts it, and since the handover is irreversible, that rule should be stricter than for a message: proven silence, attestations from more friends, the coordinators' agreement and a longer hold. An unknown outcome pauses the plan."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Encrypted mail, archives and signatures rest on private keys, and without them nobody reaches the content. The plan can hand a key to a named recipient, always encrypted for them on your own device. Where possible, the better route is not to hand the key over at all: encrypt the archive for the recipient as well, and keep a revocation certificate ready for your key."
+who = "Someone you trust with everything the key opens: a partner, a lawyer, an editor. They have their own key, which the bundle is encrypted for."
+words = "Předání kryptografických klíčů Cryptographic key handover Předání kryptografických klíčů · Předání PGP a kryptografických klíčů nástupci · Cryptographic key handover · Handing over PGP and cryptographic keys to a successor Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
@@ -1151,9 +1266,12 @@ status_label = "proposed"
 title = "Recovery codes"
 use_case_titles = ["Passing a digital archive to a designated recipient", "A confidential bundle and a stand-down in the hold", "A friend's confirmation closes the cycle"]
 use_cases = ["archive-handover", "confidential-bundle", "friend-confirmation"]
+valid = "Only this effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold. When a friend attests that they spoke with you, the cycle closes and nothing is handed over."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "When an account is protected by a second factor, the password alone is not enough. Services give you one-time recovery codes for that. The plan can hand them to a named person, encrypted for them on your own device. Better still is the service's own legacy or recovery contact, where one exists: then nothing is handed over at all."
+who = "Someone close who should really get into the account: a partner, a grown-up child, a sibling. They have their own key, which the codes are encrypted for."
+words = "Kódy pro obnovu Recovery codes Kódy pro obnovu · Kódy pro obnovu a záložní klíče pro blízké · Recovery codes · Recovery codes and backup keys for the people close to you Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
@@ -1175,9 +1293,12 @@ status_label = "proposed"
 title = "Password manager emergency access"
 use_case_titles = ["Passing a digital archive to a designated recipient", "The same silence, a more cautious rule", "A friend's confirmation closes the cycle"]
 use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
+valid = "This effect's own rule: proven silence, friends' attestations, the coordinators' agreement and a hold. Only then does the plan write to your contact. The access itself is still guarded by the password manager's waiting period."
 visibility = "restricted"
 visibility_label = "restricted"
 what = "Many password managers offer emergency access: you name a trusted person, they can request access to your vault, and after a waiting period you set they get it, unless you deny the request first. The plan hands nothing over here. It only tells your named contact, at the right moment, that it is time to ask, and the password manager decides by its own rules."
+who = "The emergency contact you set up in the password manager itself, who has their own account with the same service."
+words = "Nouzový přístup ke správci hesel Password manager emergency access Nouzový přístup ke správci hesel · Nouzový přístup ke správci hesel bez předání hesla · Password manager emergency access · Password manager emergency access, with no password handed over · heslo · password · hesel · hesla · přihlašovací údaje Output connectors Hand over access or recovery"
 
 [[extra.items]]
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."
@@ -1199,11 +1320,278 @@ status_label = "simulated"
 title = "Recovery package"
 use_case_titles = ["A confidential bundle and a stand-down in the hold", "Passing a digital archive to a designated recipient", "Missing node agreement leads to a pause", "The same silence, a more cautious rule"]
 use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "cautious-policy"]
+valid = "This effect's own rule, stricter than for messages: proven silence, friends' attestations, the coordinators' agreement and a hold during which your signed stand-down wins. An unknown outcome pauses the plan."
 visibility = "recipients"
 visibility_label = "recipients only"
 what = "Passwords with no emergency access, recovery codes, keys and the instructions for them go into one bundle. You encrypt it on your own device for a named recipient, and the plan holds only the result, which nobody reads without their key. The handover goes under one rule, so your successor gets everything at once, or nothing."
+who = "A named successor with their own key: a partner, a business partner, a lawyer. A package can have two recipients, each getting their own encrypted copy."
+words = "Balíček pro obnovu Recovery package Balíček pro obnovu · Šifrovaný balíček pro obnovu přístupů · Recovery package · An encrypted recovery package for your accounts Output connectors Hand over access or recovery"
 
 [extra.other_family]
 path = "en/connectors/detection/"
 title = "Detection connectors"
+
+[[extra.tree]]
+alt = "upozornit-cloveka-nebo-tym"
+id = "alert-a-person-or-a-team"
+ids = ["email-message", "sms-retrieval-notice", "secure-messenger-notice", "team-notification", "emergency-escalation", "team-escalation"]
+title = "Alert a person or a team"
+
+[[extra.tree.items]]
+id = "email-message"
+path = "en/connectors/release/email-message/"
+role = "notification"
+title = "Email message"
+
+[[extra.tree.items]]
+id = "sms-retrieval-notice"
+path = "en/connectors/release/sms-retrieval-notice/"
+role = "notification"
+title = "SMS retrieval notice"
+
+[[extra.tree.items]]
+id = "secure-messenger-notice"
+path = "en/connectors/release/secure-messenger-notice/"
+role = "notification"
+title = "Messenger notice"
+
+[[extra.tree.items]]
+id = "team-notification"
+path = "en/connectors/release/team-notification/"
+role = "notification"
+title = "Message to a team channel"
+
+[[extra.tree.items]]
+id = "emergency-escalation"
+path = "en/connectors/release/emergency-escalation/"
+role = "notification"
+title = "Emergency escalation"
+
+[[extra.tree.items]]
+id = "team-escalation"
+path = "en/connectors/release/team-escalation/"
+role = "notification"
+title = "Alert to named teammates"
+
+[[extra.tree]]
+alt = "soukrome-dorucit-obsah"
+id = "deliver-content-privately"
+ids = ["personal-letters", "private-document-handover", "encrypted-archive", "photo-video-delivery", "personal-recording", "source-archive", "infrastructure-runbook", "multi-recipient-package"]
+title = "Deliver content privately"
+
+[[extra.tree.items]]
+id = "personal-letters"
+path = "en/connectors/release/personal-letters/"
+role = "private delivery"
+title = "Personal letters"
+
+[[extra.tree.items]]
+id = "private-document-handover"
+path = "en/connectors/release/private-document-handover/"
+role = "private delivery"
+title = "Private document handover"
+
+[[extra.tree.items]]
+id = "encrypted-archive"
+path = "en/connectors/release/encrypted-archive/"
+role = "private delivery"
+title = "Encrypted archive"
+
+[[extra.tree.items]]
+id = "photo-video-delivery"
+path = "en/connectors/release/photo-and-video-delivery/"
+role = "private delivery"
+title = "Photo and video delivery"
+
+[[extra.tree.items]]
+id = "personal-recording"
+path = "en/connectors/release/personal-recording/"
+role = "private delivery"
+title = "Personal recording"
+
+[[extra.tree.items]]
+id = "source-archive"
+path = "en/connectors/release/source-code-archive/"
+role = "private delivery"
+title = "Source code archive"
+
+[[extra.tree.items]]
+id = "infrastructure-runbook"
+path = "en/connectors/release/infrastructure-runbook-handover/"
+role = "private delivery"
+title = "Infrastructure runbook"
+
+[[extra.tree.items]]
+id = "multi-recipient-package"
+path = "en/connectors/release/multi-recipient-package/"
+role = "private delivery"
+title = "Multi-recipient package"
+
+[[extra.tree]]
+alt = "predat-pristup-nebo-obnovu"
+id = "hand-over-access-or-recovery"
+ids = ["cloud-drive-delegation", "object-storage-delivery", "collaborator-access", "credential-handover", "api-token-handover", "ssh-key-handover", "crypto-key-handover", "recovery-codes", "password-manager-emergency-access", "recovery-package"]
+title = "Hand over access or recovery"
+
+[[extra.tree.items]]
+id = "cloud-drive-delegation"
+path = "en/connectors/release/cloud-drive-delegation/"
+role = "delegation"
+title = "Cloud drive delegation"
+
+[[extra.tree.items]]
+id = "object-storage-delivery"
+path = "en/connectors/release/object-storage-delivery/"
+role = "controlled access"
+title = "Object storage access"
+
+[[extra.tree.items]]
+id = "collaborator-access"
+path = "en/connectors/release/collaborator-access-grant/"
+role = "controlled access"
+title = "Collaborator access"
+
+[[extra.tree.items]]
+id = "credential-handover"
+path = "en/connectors/release/credential-handover/"
+role = "private delivery"
+title = "Credential handover"
+
+[[extra.tree.items]]
+id = "api-token-handover"
+path = "en/connectors/release/api-token-handover/"
+role = "controlled access"
+title = "API token handover"
+
+[[extra.tree.items]]
+id = "ssh-key-handover"
+path = "en/connectors/release/ssh-key-handover/"
+role = "delegation"
+title = "SSH access handover"
+
+[[extra.tree.items]]
+id = "crypto-key-handover"
+path = "en/connectors/release/cryptographic-key-handover/"
+role = "private delivery"
+title = "Cryptographic key handover"
+
+[[extra.tree.items]]
+id = "recovery-codes"
+path = "en/connectors/release/recovery-codes/"
+role = "private delivery"
+title = "Recovery codes"
+
+[[extra.tree.items]]
+id = "password-manager-emergency-access"
+path = "en/connectors/release/password-manager-emergency-access/"
+role = "delegation"
+title = "Password manager emergency access"
+
+[[extra.tree.items]]
+id = "recovery-package"
+path = "en/connectors/release/recovery-package/"
+role = "private delivery"
+title = "Recovery package"
+
+[[extra.tree]]
+alt = "predat-spravu-nebo-spustit-postup"
+id = "hand-over-control-or-run-a-procedure"
+ids = ["repository-succession", "domain-dns-handover", "operational-handover", "authorized-workflow", "recovery-procedure", "external-workflow-webhook"]
+title = "Hand over control or run a procedure"
+
+[[extra.tree.items]]
+id = "repository-succession"
+path = "en/connectors/release/repository-transfer-to-successor/"
+role = "state change"
+title = "Repository transfer to a successor"
+
+[[extra.tree.items]]
+id = "domain-dns-handover"
+path = "en/connectors/release/domain-and-dns-handover/"
+role = "delegation"
+title = "Domain and DNS handover"
+
+[[extra.tree.items]]
+id = "operational-handover"
+path = "en/connectors/release/operational-handover/"
+role = "delegation"
+title = "Operational handover"
+
+[[extra.tree.items]]
+id = "authorized-workflow"
+path = "en/connectors/release/authorized-workflow-execution/"
+role = "state change"
+title = "Authorized workflow execution"
+
+[[extra.tree.items]]
+id = "recovery-procedure"
+path = "en/connectors/release/recovery-procedure-activation/"
+role = "state change"
+title = "Recovery procedure activation"
+
+[[extra.tree.items]]
+id = "external-workflow-webhook"
+path = "en/connectors/release/external-workflow-webhook/"
+role = "notification"
+title = "External workflow webhook"
+
+[[extra.tree]]
+alt = "zverejnit-pripraveny-obsah"
+id = "publish-prepared-content"
+ids = ["static-website", "blog-post", "social-post", "public-document", "public-evidence-archive", "content-addressed-storage", "repository-visibility", "github-release", "pages-publication"]
+title = "Publish prepared content"
+
+[[extra.tree.items]]
+id = "static-website"
+path = "en/connectors/release/static-website-publication/"
+role = "public disclosure"
+title = "Static website publication"
+
+[[extra.tree.items]]
+id = "blog-post"
+path = "en/connectors/release/blog-post-publication/"
+role = "public disclosure"
+title = "Blog post"
+
+[[extra.tree.items]]
+id = "social-post"
+path = "en/connectors/release/social-media-post/"
+role = "public disclosure"
+title = "Social media post"
+
+[[extra.tree.items]]
+id = "public-document"
+path = "en/connectors/release/public-document-release/"
+role = "public disclosure"
+title = "Public document release"
+
+[[extra.tree.items]]
+id = "public-evidence-archive"
+path = "en/connectors/release/public-evidence-archive/"
+role = "public disclosure"
+title = "Public evidence archive"
+
+[[extra.tree.items]]
+id = "content-addressed-storage"
+path = "en/connectors/release/content-addressed-storage/"
+role = "public disclosure"
+title = "Content-addressed storage"
+
+[[extra.tree.items]]
+id = "repository-visibility"
+path = "en/connectors/release/repository-visibility-change/"
+role = "state change"
+title = "Repository visibility change"
+
+[[extra.tree.items]]
+id = "github-release"
+path = "en/connectors/release/github-release-publication/"
+role = "public disclosure"
+title = "GitHub release"
+
+[[extra.tree.items]]
+id = "pages-publication"
+path = "en/connectors/release/github-pages-publication/"
+role = "public disclosure"
+title = "GitHub Pages publication"
 +++

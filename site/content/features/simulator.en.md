@@ -18,9 +18,9 @@ config = '''
 '''
 config_pointer = "/policies/0"
 graph = "gen/plan.svg"
-graph_alt = "Graph of the reference plan: Simulator with virtual time"
+graph_alt = "How it works: Simulator with virtual time"
 graph_focus = ""
-graph_src = "gen/graph/journalist.en.json"
+graph_src = "gen/graph/feature-simulator.en.json"
 id = "simulator"
 kind = "feature"
 lang = "en"
@@ -129,6 +129,10 @@ path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
 
+[extra.task]
+path = "en/features/#try-it-and-run-it"
+title = "Try it and run it"
+
 [[extra.use_cases]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
@@ -156,5 +160,61 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "recovery-after-outage"
+label = "The plan's nodes agree; the hold runs"
+n = 19
+offset = "+11d1h"
+path = "en/use-cases/recovery-after-lost-connection/"
+sim = "en/simulate/recovery-after-lost-connection/"
+step = "en/simulate/recovery-after-lost-connection/?step=19#s19"
+title = "Recovery after a lost connection"
+watch = "After a disagreement a new round runs and the servers agree."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "archive-handover"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=15#s15"
+title = "Passing a digital archive to a designated recipient"
+watch = "The plan's nodes agree; the hold runs"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "no-node-agreement"
+label = "The round fails"
+n = 18
+offset = "+12d"
+path = "en/use-cases/no-node-agreement/"
+sim = "en/simulate/no-node-agreement/"
+step = "en/simulate/no-node-agreement/?step=18#s18"
+title = "Missing node agreement leads to a pause"
+watch = "The last round fails too: one of the two needed servers answered, so the plan pauses."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "maintainer-handover"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+offset = "+10d1h"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+step = "en/simulate/project-handover-to-successor/?step=15#s15"
+title = "Handing a project to a named successor"
+watch = "The plan's nodes agree; the hold runs"
 +++
 The simulator answers only what the runtime actually published (challenges, escalations, rounds), signs with the published test keys and orders entries by receive time. The evaluator is a pure function `evaluate(plan, log, now)`.

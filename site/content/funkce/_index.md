@@ -18,6 +18,96 @@ title_tag = "Funkce · Grand Finale"
 label = "Domů"
 path = ""
 
+[[extra.groups]]
+alt = "set-up-the-plan"
+id = "nastavit-plan"
+title = "Nastavit plán"
+
+[[extra.groups.items]]
+description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
+path = "funkce/vizualni-editor/"
+status = "implemented"
+status_label = "implementováno v simulovaném jádře"
+title = "Editor plánu"
+
+[[extra.groups.items]]
+description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
+path = "funkce/pravidelne-vyzvy/"
+status = "simulated"
+status_label = "simulováno"
+title = "Pravidelné výzvy"
+
+[[extra.groups.items]]
+description = "Registrovaní přátelé pod vlastním klíčem potvrdí, zda tě zastihli. Jedno potvrzené setkání může cyklus uzavřít."
+path = "funkce/duveryhodne-kontakty/"
+status = "implemented"
+status_label = "implementováno v simulovaném jádře"
+title = "Důvěryhodné kontakty"
+
+[[extra.groups]]
+alt = "decide-when-to-act"
+id = "rozhodnout-kdy-zasahnout"
+title = "Rozhodnout, kdy zasáhnout"
+
+[[extra.groups.items]]
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+path = "funkce/overeni-dukazu/"
+status = "implemented"
+status_label = "implementováno v simulovaném jádře"
+title = "Ověření důkazů"
+
+[[extra.groups.items]]
+description = "Ty rozhodneš, kdy se mají ptát přátelé a jak dlouho čekat. Před každým účinkem běží ochranná lhůta, během níž můžeš všechno zastavit."
+path = "funkce/eskalace-a-ochranna-lhuta/"
+status = "implemented"
+status_label = "implementováno v simulovaném jádře"
+title = "Eskalace a ochranná lhůta"
+
+[[extra.groups.items]]
+description = "Kdy eskalovat, jak dlouho čekat, kolik přátel musí souhlasit: to si nastavíš sám. Základní pojistky ale žádné pravidlo neobejde."
+path = "funkce/rhai-politiky/"
+status = "implemented"
+status_label = "implementováno v simulovaném jádře"
+title = "Vlastní pravidla plánu"
+
+[[extra.groups]]
+alt = "choose-what-happens"
+id = "urcit-co-se-stane"
+title = "Určit, co se stane"
+
+[[extra.groups.items]]
+description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
+path = "funkce/samostatne-podminky-ucinku/"
+status = "proposed"
+status_label = "navrženo"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.groups.items]]
+description = "Balík šifrovaný pro konkrétního příjemce a klíč uvolněný až prahovou shodou: návrh, který řeší, proč jeden provozovatel s čitelným obsahem obchází logickou shodu."
+path = "funkce/sifrovany-balik/"
+status = "proposed"
+status_label = "navrženo"
+title = "Předání šifrovaného balíku"
+
+[[extra.groups]]
+alt = "try-it-and-run-it"
+id = "vyzkouset-a-provozovat"
+title = "Vyzkoušet a provozovat"
+
+[[extra.groups.items]]
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+path = "funkce/simulator/"
+status = "implemented"
+status_label = "implementováno v simulovaném jádře"
+title = "Simulátor s virtuálním časem"
+
+[[extra.groups.items]]
+description = "Cílem jsou nezávislé servery, které si provozuješ sám, bez jednoho centrálního. Dnes běží místní CLI a simulované servery; skutečný protokol je zatím návrh."
+path = "funkce/samohostovani/"
+status = "proposed"
+status_label = "navrženo"
+title = "Nezávislé servery, které si provozuješ sám"
+
 [[extra.items]]
 description = "Plán vydá každých N dní čerstvou výzvu vázanou na plán, cyklus a účel, a to e-mailem, SMS nebo do Git repozitáře."
 path = "funkce/pravidelne-vyzvy/"

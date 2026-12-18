@@ -19,9 +19,9 @@ config = """
 """
 config_pointer = "/documents"
 graph = "gen/plan.svg"
-graph_alt = "Graph of the reference plan: Encrypted bundle handover"
-graph_focus = ""
-graph_src = "gen/graph/journalist.en.json"
+graph_alt = "How it works: Encrypted bundle handover"
+graph_focus = "today"
+graph_src = "gen/graph/feature-encrypted-bundle.en.json"
 id = "encrypted-bundle"
 kind = "feature"
 lang = "en"
@@ -101,11 +101,29 @@ path = "en/rules/authorized-revision/"
 status = "implemented"
 title = "Only an authorized plan revision runs"
 
+[extra.task]
+path = "en/features/#choose-what-happens"
+title = "Choose what happens"
+
 [[extra.use_cases]]
 description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"
 title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "The principal stands down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
 +++
 A k-of-n quorum exists only as a check inside software the operator runs. Whoever holds plaintext and a publishing credential publishes without it. Design: client-side encryption per recipient, the content key split among friends or independent nodes, an operator without a publishing credential (ADR 0009).

@@ -8,9 +8,10 @@ title = "Password manager emergency access, with no password handed over"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/nouzovy-pristup-spravce-hesel/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=password-manager-emergency-access,credential-handover,recovery-codes,recovery-package"
 family = "release"
-graph = "gen/connector-password-manager-emergency-access-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Effect authorization → Emergency contact prompted → Outcome record"
+graph_src = "gen/graph/connector-password-manager-emergency-access.en.json"
 group = "secrets"
 group_label = "Keys and credentials"
 id = "password-manager-emergency-access"
@@ -251,6 +252,10 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[extra.task]
+path = "en/connectors/release/#hand-over-access-or-recovery"
+title = "Hand over access or recovery"
+
 [extra.text]
 configure = ["In your password manager, set an emergency contact and a waiting period, say one week.", "In the plan, register the same contact and a short message on what to do.", "Set the effect's rule so the message goes only after friends' attestations and the hold.", "In the simulation, see a cautious policy pause the plan when things are unclear."]
 demo = "The cautious policy simulation shows the plan choosing the cautious route in an unclear situation and not prompting your contact."
@@ -303,4 +308,46 @@ id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 title = "A friend's confirmation closes the cycle"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "friend-confirmation"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=8#s8"
+title = "A friend's confirmation closes the cycle"
+watch = "A friend confirms, under their own identity, that they reached you, and the cycle ends."
 +++

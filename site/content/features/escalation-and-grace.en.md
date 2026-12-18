@@ -32,9 +32,9 @@ config = """
 """
 config_pointer = "/nodes/3"
 graph = "gen/plan-policy.svg"
-graph_alt = "Graph of the reference plan: Escalation and grace periods"
-graph_focus = "policy"
-graph_src = "gen/graph/journalist.en.json"
+graph_alt = "How it works: Escalation and grace periods"
+graph_focus = "quiet"
+graph_src = "gen/graph/feature-escalation-grace.en.json"
 id = "escalation-grace"
 kind = "feature"
 lang = "en"
@@ -145,6 +145,10 @@ path = "en/rules/hold-and-stand-down/"
 status = "implemented"
 title = "The hold and the stand-down"
 
+[extra.task]
+path = "en/features/#decide-when-to-act"
+title = "Decide when to act"
+
 [[extra.use_cases]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 id = "archive-handover"
@@ -165,5 +169,47 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "late-reply"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=8#s8"
+title = "A late reply stops the cycle"
+watch = "A late but valid answer stops the escalation already under way."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "archive-handover"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=4#s4"
+title = "Passing a digital archive to a designated recipient"
+watch = "The policy proposes, the host checked bounds"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "friend-confirmation"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=4#s4"
+title = "A friend's confirmation closes the cycle"
+watch = "The policy proposes, the host checked bounds"
 +++
 When you go quiet, the plan first asks the people you trust. You set how long it waits for them, always within bounds you approved in advance. Before anything happens a hold runs, and your signed stop during it wins over everything else.

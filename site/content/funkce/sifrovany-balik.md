@@ -19,9 +19,9 @@ config = """
 """
 config_pointer = "/documents"
 graph = "gen/plan.svg"
-graph_alt = "Graf referenčního plánu: Předání šifrovaného balíku"
-graph_focus = ""
-graph_src = "gen/graph/journalist.cs.json"
+graph_alt = "Jak to funguje: Předání šifrovaného balíku"
+graph_focus = "today"
+graph_src = "gen/graph/feature-encrypted-bundle.cs.json"
 id = "encrypted-bundle"
 kind = "feature"
 lang = "cs"
@@ -101,11 +101,29 @@ path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
+[extra.task]
+path = "funkce/#urcit-co-se-stane"
+title = "Určit, co se stane"
+
 [[extra.use_cases]]
 description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
 +++
 Shoda k z n existuje jen jako kontrola v softwaru, který provozovatel spouští. Kdo drží čitelný obsah a publikační oprávnění, publikuje bez ní. Návrh: šifrování na straně uživatele pro každého příjemce, klíč obsahu rozdělený mezi přátele nebo nezávislé servery, provozovatel bez publikačního oprávnění (ADR 0009).

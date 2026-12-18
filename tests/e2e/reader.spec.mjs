@@ -122,12 +122,12 @@ for (const [name, size] of [['phone', { width: 390, height: 844 }], ['desktop', 
   });
 }
 
-for (const [home, word, label] of [['', 'přítel', 'Hledat'], ['en/', 'quorum', 'Search']]) {
+for (const [home, word, label] of [['', 'přítel', 'Najít stránku nebo konektor'], ['en/', 'quorum', 'Find a page or connector']]) {
   test(`search finds pages in its own language: ${home || 'cs'}`, async ({ page }) => {
     await page.goto(BASE + home);
     await page.getByRole('button', { name: label, exact: true }).click();
     await page.locator('#site-search').fill(word);
-    const hit = page.locator('[role=dialog] ul a').first();
+    const hit = page.locator('[data-finder] [data-hit]').first();
     await expect(hit).toBeVisible();
     const href = await hit.getAttribute('href');
     expect(href.startsWith(`${BASE}en/`)).toBe(home === 'en/');
@@ -289,7 +289,7 @@ test('a refused clipboard says so and selects the code', async ({ page }) => {
 
 test('search opens on its button and closes on Escape', async ({ page }) => {
   await page.goto(`${BASE}en/`);
-  await page.locator('nav[aria-label=Main] button', { hasText: 'Search' }).click();
+  await page.locator('nav[aria-label=Main] button', { hasText: 'Find a page' }).click();
   await expect(page.locator('#site-search')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#site-search')).toBeHidden();

@@ -8,9 +8,10 @@ title = "Předání závěti, smluv a pokynů jmenovaným lidem"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/private-document-handover/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=private-document-handover,encrypted-archive,sms-retrieval-notice,email-message"
 family = "release"
-graph = "gen/connector-private-document-handover-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Povolení účinku → Předání dokumentů → Záznam výsledku"
+graph_src = "gen/graph/connector-private-document-handover.cs.json"
 group = "documents"
 group_label = "Dokumenty a média"
 id = "private-document-handover"
@@ -296,6 +297,10 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[extra.task]
+path = "konektory/predani/#soukrome-dorucit-obsah"
+title = "Soukromě doručit obsah"
+
 [extra.text]
 configure = ["Sepiš, které dokumenty patří kterému příjemci, a nahraj jejich aktuální verze.", "U právních dokumentů napiš, kde je originál; plán předává kopii a informaci, ne právní úkon.", "Zvol, jak se příjemce o dokumentech dozví: e-mail, SMS s oznámením o vyzvednutí, messenger.", "Projdi si v simulaci celé předání a jednou i odvolání během ochranné lhůty."]
 demo = "Simulace předání archivu projde celou cestu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a simulované předání syntetického dokumentu redaktorovi a právníkovi, jednou, se stálým identifikátorem účinku."
@@ -348,4 +353,46 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "recovery-after-outage"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 20
+offset = "+12d1h"
+path = "scenare/obnova-po-ztrate-spojeni/"
+sim = "simulace/obnova-po-ztrate-spojeni/"
+step = "simulace/obnova-po-ztrate-spojeni/?step=20#s20"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+watch = "Simulovaný účinek (nic se neodešle)"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "no-node-agreement"
+label = "Kolo bez shody"
+n = 18
+offset = "+12d"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+step = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+title = "Nedosažená shoda serverů vede na pauzu"
+watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
 +++

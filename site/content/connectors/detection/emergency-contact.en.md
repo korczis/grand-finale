@@ -8,9 +8,10 @@ title = "An emergency contact in your family reports what they know"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/nouzovy-kontakt/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=emergency-contact,trusted-friend-attestation,independent-witness,death-record-evidence"
 family = "detection"
-graph = "gen/connector-emergency-contact-en.svg"
 graph_alt = "Signal path: Your emergency contact → Their channel → Signature check → Challenge and role check → The plan's rule"
+graph_src = "gen/graph/connector-emergency-contact.en.json"
 group = "people"
 group_label = "People and evidence"
 id = "emergency-contact"
@@ -190,7 +191,7 @@ sensitivity_label = "high sensitivity"
 status = "proposed"
 status_label = "proposed"
 title = "Operational handover"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "restricted"
 
@@ -622,6 +623,10 @@ use_cases = ["cautious-policy", "archive-handover"]
 kind = "evidence type"
 ref = "evidence.attestation"
 
+[extra.task]
+path = "en/connectors/detection/#a-person-or-a-document"
+title = "A person or a document vouches"
+
 [extra.text]
 configure = ["Agree with your contact on what you expect of them, and what you do not.", "Register their public key.", "Decide what the plan does when the contact reports illness or an accident: wait, extend the deadline, ask others.", "Try in the simulation how the contact confirms that you got in touch."]
 demo = "The friend confirmation simulation shows how a signed statement that you got in touch closes the cycle. An emergency contact's report travels the same way."
@@ -666,4 +671,32 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "friend-confirmation"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=8#s8"
+title = "A friend's confirmation closes the cycle"
+watch = "A friend confirms, under their own identity, that they reached you, and the cycle ends."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++

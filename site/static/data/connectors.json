@@ -947,7 +947,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "no-node-agreement"
+        "no-node-agreement",
+        "maintainer-handover"
       ],
       "visibility": "restricted"
     },
@@ -1071,7 +1072,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "no-node-agreement"
+        "no-node-agreement",
+        "maintainer-handover"
       ],
       "visibility": "recipients"
     },
@@ -1194,7 +1196,8 @@
       "use_cases": [
         "archive-handover",
         "confidential-bundle",
-        "contact-outage"
+        "contact-outage",
+        "maintainer-handover"
       ],
       "visibility": "recipients"
     },
@@ -1234,7 +1237,8 @@
       "use_cases": [
         "archive-handover",
         "contact-outage",
-        "cautious-policy"
+        "cautious-policy",
+        "maintainer-handover"
       ],
       "visibility": "restricted"
     },

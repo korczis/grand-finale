@@ -19,7 +19,7 @@ test('journey 2: home → release → password handover → security → recipie
   // The story, then the simulation it leads to.
   await expect(page.locator('#story')).toBeVisible();
   await page.locator('[data-demo]').click();
-  await expect(page).toHaveURL(/\/en\/simulate\/[^/]+\/$/);
+  await expect(page).toHaveURL(/\/en\/simulate\/[^/]+\/\?step=\d+#s\d+$/);
   await page.locator('[data-run]').click();
   await expect(page.locator('[data-match=true]')).toBeVisible();
   expect(page.consoleErrors).toEqual([]);

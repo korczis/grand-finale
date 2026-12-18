@@ -18,9 +18,9 @@ config = '''
 '''
 config_pointer = "/policies/1"
 graph = "gen/plan.svg"
-graph_alt = "Graph of the reference plan: Your own plan rules"
-graph_focus = ""
-graph_src = "gen/graph/journalist.en.json"
+graph_alt = "How it works: Your own plan rules"
+graph_focus = "calm"
+graph_src = "gen/graph/feature-rhai-policies.en.json"
 id = "rhai-policies"
 kind = "feature"
 lang = "en"
@@ -88,11 +88,29 @@ path = "en/rules/policy-proposes-host-enforces/"
 status = "implemented"
 title = "The policy proposes, the host enforces"
 
+[extra.task]
+path = "en/features/#decide-when-to-act"
+title = "Decide when to act"
+
 [[extra.use_cases]]
 description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++
 Your rule only proposes what comes next; the plan decides what may happen. A rule cannot send anything, read from the internet or look at a clock, and when it fails the plan treats that as unknown and waits. The rule is part of the signed plan, so nobody can swap it quietly.

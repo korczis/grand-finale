@@ -8,9 +8,10 @@ title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/check-in-window-observer/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=monitoring-window-observer,provider-health-observer,scheduled-heartbeat,distributed-node-observation"
 family = "detection"
-graph = "gen/connector-monitoring-window-observer-cs.svg"
 graph_alt = "Cesta signálu: Výzva a okno → Kanály a jejich zdraví → Časy přijetí → Rozhodnutí o výsledku okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-monitoring-window-observer.cs.json"
 group = "observation"
 group_label = "Technické pozorování"
 id = "monitoring-window-observer"
@@ -103,7 +104,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -123,7 +124,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -223,9 +224,13 @@ ref = "evidence.channel_health"
 kind = "uzel plánu"
 ref = "node.window"
 
+[extra.task]
+path = "konektory/detekce/#sledovat-systemy-a-dostupnost"
+title = "Sledovat systémy a dostupnost"
+
 [extra.text]
 configure = ["Zvol délku okna tak, aby ses do něj vešel i ve špatném týdnu.", "Rozhodni, kterými kanály výzva přijde a kdo hlídá jejich zdraví.", "Vyzkoušej v simulaci odpověď včas, odpověď pozdě a výpadek kanálu."]
-demo = "Simulace pozdní odpovědi ukáže, jak odpověď přijatá minutu po zavření okna dostane štítek pozdní a cyklus nepotvrdí, i když je jinak v pořádku."
+demo = "Simulace pozdní odpovědi ukáže, jak odpověď přijatá den po zavření okna dostane štítek pozdní a cyklus nepotvrdí, i když je jinak v pořádku."
 failure = "Když zprávy o zdraví kanálu chybějí nebo ukazují výpadek, okno skončí jako neznámo a plán se zastaví. Nikdy z toho neudělá zmeškání."
 inputs = ["otevření a zavření okna", "odpovědi přijaté hostitelem", "zprávy o zdraví kanálů"]
 interacts = "Opírá se o pozorovatele zdraví poskytovatele. Jeho výsledek rozhoduje, jestli se plán vůbec obrátí na přátele: jen zmeškání vede dál, neznámo zastaví."
@@ -274,4 +279,46 @@ id = "regular-check-in"
 path = "scenare/bezne-potvrzeni/"
 sim = "simulace/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "late-reply"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+offset = "+7d"
+path = "scenare/pozdni-odpoved/"
+sim = "simulace/pozdni-odpoved/"
+step = "simulace/pozdni-odpoved/?step=3#s3"
+title = "Pozdní odpověď cyklus zastaví"
+watch = "Ověřené mlčení: kanály zdravé po celé okno"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
+coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
 +++

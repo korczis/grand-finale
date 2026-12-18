@@ -22,9 +22,9 @@ config = """
 """
 config_pointer = "/nodes/6/spec/coordination"
 graph = "gen/plan-release.svg"
-graph_alt = "Graf referenčního plánu: Nezávislé servery, které si provozuješ sám"
-graph_focus = "release"
-graph_src = "gen/graph/journalist.cs.json"
+graph_alt = "Jak to funguje: Nezávislé servery, které si provozuješ sám"
+graph_focus = "agree"
+graph_src = "gen/graph/feature-self-hosting.cs.json"
 id = "self-hosting"
 kind = "feature"
 lang = "cs"
@@ -118,6 +118,10 @@ path = "pravidla/shoda-uzlu/"
 status = "simulated"
 title = "Shoda serverů na stejném stavu"
 
+[extra.task]
+path = "funkce/#vyzkouset-a-provozovat"
+title = "Vyzkoušet a provozovat"
+
 [[extra.use_cases]]
 description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 id = "recovery-after-outage"
@@ -131,5 +135,33 @@ id = "no-node-agreement"
 path = "scenare/nedosazena-shoda-uzlu/"
 sim = "simulace/nedosazena-shoda-uzlu/"
 title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "no-node-agreement"
+label = "Kolo bez shody"
+n = 18
+offset = "+12d"
+path = "scenare/nedosazena-shoda-uzlu/"
+sim = "simulace/nedosazena-shoda-uzlu/"
+step = "simulace/nedosazena-shoda-uzlu/?step=18#s18"
+title = "Nedosažená shoda serverů vede na pauzu"
+watch = "Selže i poslední kolo: ozval se jeden ze dvou potřebných serverů, a plán se proto pozastaví."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
+coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
+id = "recovery-after-outage"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+11d1h"
+path = "scenare/obnova-po-ztrate-spojeni/"
+sim = "simulace/obnova-po-ztrate-spojeni/"
+step = "simulace/obnova-po-ztrate-spojeni/?step=19#s19"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+watch = "Po neshodě proběhne nové kolo a servery se shodnou."
 +++
 CLI `grand-finale` ověří, podepíše a přehraje plán lokálně a ukládá log, stopu a schránku účinků do adresáře. Výběr protokolu shody, distribuovaný čas, úložiště svědků a správa klíčů jsou v ADR a milnících.

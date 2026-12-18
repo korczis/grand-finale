@@ -8,9 +8,10 @@ title = "Signing the challenge with your PGP key"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/vyzva-podepsana-pgp/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=pgp-signed-challenge,git-signed-commit,email-check-in,passkey-webauthn"
 family = "detection"
-graph = "gen/connector-pgp-signed-challenge-en.svg"
 graph_alt = "Signal path: You and your key → Any channel → Signature check → Challenge and window check → The plan's rule"
+graph_src = "gen/graph/connector-pgp-signed-challenge.en.json"
 group = "crypto"
 group_label = "Cryptographic proof"
 id = "pgp-signed-challenge"
@@ -202,6 +203,10 @@ status_label = "proposed"
 title = "Signed webhook"
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 
+[extra.task]
+path = "en/connectors/detection/#confirm-with-a-signature"
+title = "Confirm with a signature"
+
 [extra.text]
 configure = ["Register your key's fingerprint and prove it by signing a test challenge.", "Pick the channel you will send signatures on, such as email or the plan's page.", "Choose how often a challenge comes and how long you have to answer.", "Note when your key expires and renew it in time."]
 demo = "No simulation covers this connector yet. How the host refuses a foreign signature and a replayed old reply is shown by the forged and replayed replies simulation on simulated email, SMS and Git."
@@ -253,4 +258,46 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "forged-replies"
+label = "Evidence rejected"
+n = 11
+offset = "+17d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=11#s11"
+title = "Forged and replayed replies"
+watch = "A reply carrying another challenge's code is rejected and closes nothing."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "late-reply"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=8#s8"
+title = "A late reply stops the cycle"
+watch = "A late but valid answer stops the escalation already under way."
 +++

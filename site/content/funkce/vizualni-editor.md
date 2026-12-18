@@ -94,9 +94,9 @@ config = """
 """
 config_pointer = "/edges"
 graph = "gen/plan.svg"
-graph_alt = "Graf referenčního plánu: Editor plánu"
-graph_focus = ""
-graph_src = "gen/graph/journalist.cs.json"
+graph_alt = "Jak to funguje: Editor plánu"
+graph_focus = "void"
+graph_src = "gen/graph/feature-visual-editor.cs.json"
 id = "visual-editor"
 kind = "feature"
 lang = "cs"
@@ -175,11 +175,29 @@ path = "pravidla/autorizovana-revize/"
 status = "implemented"
 title = "Běží jen autorizovaná revize plánu"
 
+[extra.task]
+path = "funkce/#nastavit-plan"
+title = "Nastavit plán"
+
 [[extra.use_cases]]
 description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++
 Editor ti ukáže, co z plánu plyne: v jakém pořadí se věci stanou, co je k tomu potřeba a kde se plán sám zastaví. Nic ale nevynucuje; to dělá plán při běhu. Každá změna obsahu zruší původní podpis, takže změněný plán platí, až ho znovu schválíš.

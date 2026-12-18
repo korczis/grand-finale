@@ -10,6 +10,7 @@ alt_lang = "cs"
 family = "detection"
 kind = "connectors-detection"
 lang = "en"
+nav_name = "Input connectors"
 og_alt = "Detection connectors – A Grand Finale card illustrating the made-up people the page is for: How the plan learns you are fine: an email reply, a signed commit, a friend's word, a healthy channel. What…"
 og_image = "social/en/page-connectors_detection.png"
 path = "en/connectors/detection/"
@@ -247,7 +248,10 @@ status_label = "simulated"
 title = "Email check-in"
 use_case_titles = ["A regular check-in: you answer and nothing happens", "Activity is not confirmation", "A late reply stops the cycle", "Forged and replayed replies", "Contact outage: unknown, not escalation"]
 use_cases = ["regular-check-in", "activity-not-proof", "late-reply", "forged-replies", "contact-outage"]
+valid = "Only a reply that carries this challenge's code (the plan's fingerprint, the cycle number and a nonce) and that the plan's host received while the window was open. The plan can also require your key's signature. Opening the email, loading its images, a read receipt or a click on a link do not count: a mail program or a security scanner does all of that without you. The date in the header is set by the sender, so the time of receipt decides."
 what = "When a new cycle starts, an email with a challenge reaches you. You answer it with a reply that carries the one-time code from this very challenge. From the reply the plan learns that it was you, and that you are answering the current challenge, not an older one."
+who = "Anyone who reads email every day and does not want to install anything new: parents, friends, people who want to be sure their family is not left in the dark. Anyone who checks their mail once a week is better served by SMS."
+words = "Potvrzení e-mailem Email check-in Potvrzení e-mailem · Pravidelné potvrzení e-mailem: odpověď na výzvu · Email check-in · Email check-in: answer the challenge, not just open it · e-mail · email · mail · pošta Input connectors Answer the challenge"
 
 [[extra.items]]
 description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
@@ -267,7 +271,10 @@ status_label = "simulated"
 title = "SMS check-in"
 use_case_titles = ["Contact outage: unknown, not escalation", "A regular check-in: you answer and nothing happens", "A late reply stops the cycle", "Forged and replayed replies"]
 use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies"]
+valid = "Only a reply that carries the current challenge's code and that the plan's host received while the window was open. The operator's delivery report only says the message reached the phone, not that anyone read it, let alone that you are fine: it does not count. The time shown on the sender's phone plays no role; the time of receipt decides."
 what = "At the start of a cycle a short text with a one-time code reaches you. You reply with that code. The code belongs to this challenge only, so the plan knows you are answering now, not replaying an old message."
+who = "People who always have their phone with them but want no extra app, and older family members. It also works where mobile data does not but the ordinary network does."
+words = "Potvrzení přes SMS SMS check-in Potvrzení přes SMS · Potvrzení přes SMS: odpověz kódem z výzvy · SMS check-in · SMS check-in: reply with the code from the challenge Input connectors Answer the challenge"
 
 [[extra.items]]
 description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
@@ -287,7 +294,10 @@ status_label = "proposed"
 title = "Phone notification"
 use_case_titles = ["A regular check-in: you answer and nothing happens", "Contact outage: unknown, not escalation", "Activity is not confirmation"]
 use_cases = ["regular-check-in", "contact-outage", "activity-not-proof"]
+valid = "Only a signature by the registered phone's key over a challenge with the plan's fingerprint, the cycle number and a nonce, received by the host while the window was open. That the notification was delivered, displayed, or that you opened the app does not count: that is only activity. The phone's clock does not decide; the time of receipt does."
 what = "The plan sends a notification to an app on your phone. You tap it, unlock with your fingerprint or face, and the app signs the answer to this challenge with a key that never leaves the phone's secure chip. For you it takes seconds; for the plan it is signed evidence."
+who = "People who always carry their phone and want the least effort. Anyone who changes phones often or leaves it behind adds email or SMS."
+words = "Oznámení v telefonu Phone notification Oznámení v telefonu · Potvrzení přes oznámení v mobilu jedním dotykem · Phone notification · Check in from a phone notification with one tap · push · mobil · notification Input connectors Answer the challenge"
 
 [[extra.items]]
 description = "A bot sends you a challenge on Telegram and you reply with its code. Read ticks or your online status confirm nothing; only a reply to the challenge does."
@@ -307,7 +317,10 @@ status_label = "proposed"
 title = "Telegram bot"
 use_case_titles = ["A regular check-in: you answer and nothing happens", "Forged and replayed replies", "Contact outage: unknown, not escalation"]
 use_cases = ["regular-check-in", "forged-replies", "contact-outage"]
+valid = "Only a message from your registered account that carries the current challenge's code and that the host received while the window was open. Two ticks, a last-seen status or a reaction do not count. The time Telegram or your phone assigns to the message does not decide; the time the plan's host received it does."
 what = "The plan has its own Telegram bot. At the start of a cycle it sends you a challenge with a code, and you reply with that code. You answer where you already spend your time, with no extra app."
+who = "People for whom Telegram is the main way to talk, including those in places where other services fail or are blocked. Anyone who needs confidentiality is better served by Matrix or a key signature."
+words = "Telegram bot Telegram bot Telegram bot · Potvrzení přes Telegram bota · Telegram bot · Check in through a Telegram bot Input connectors Answer the challenge"
 
 [[extra.items]]
 description = "The challenge arrives in an encrypted Matrix room and you answer from a verified device. Read receipts and your presence do not count."
@@ -327,7 +340,10 @@ status_label = "proposed"
 title = "Matrix check-in"
 use_case_titles = ["A regular check-in: you answer and nothing happens", "Recovery after a lost connection", "Contact outage: unknown, not escalation", "Forged and replayed replies"]
 use_cases = ["regular-check-in", "recovery-after-outage", "contact-outage", "forged-replies"]
+valid = "Only a message from your verified device in the plan's room that carries the current challenge's code and that the host received while the window was open. Read receipts, typing indicators and presence do not count. The timestamp the sender's server assigns does not decide; the time of receipt at the plan's host does."
 what = "The plan has a Matrix bot and a private room with you, encrypted end to end. At the start of a cycle it posts a challenge there, and you reply with its code from a device you verified beforehand. Your own server works too."
+who = "People who want their communication under their own control: self-hosters, journalists and sources who do not want any third party reading their messages. Anyone who does not use Matrix picks email or a signed challenge."
+words = "Potvrzení přes Matrix Matrix check-in Potvrzení přes Matrix · Potvrzení přes Matrix v šifrované místnosti · Matrix check-in · Check in over Matrix in an encrypted room Input connectors Answer the challenge"
 
 [[extra.items]]
 description = "A Slack or Discord bot sends you a challenge and you reply with its code. A green dot, a reaction or chatting in channels confirms nothing."
@@ -347,7 +363,10 @@ status_label = "proposed"
 title = "Slack or Discord check-in"
 use_case_titles = ["A regular check-in: you answer and nothing happens", "Activity is not confirmation", "Contact outage: unknown, not escalation"]
 use_cases = ["regular-check-in", "activity-not-proof", "contact-outage"]
+valid = "Only a reply from your registered account that carries the current challenge's code and that the host received while the window was open. The platform signs its request to the bot, so the host knows the reply really came through it. A green dot, an emoji reaction, reading the message or your ordinary chatting in channels do not count. The time the platform gives the message does not decide; the time of receipt does."
 what = "The plan has a bot in a Slack workspace or on a Discord server. At the start of a cycle it sends you a direct message with a challenge, and you answer with a short command carrying its code. You check in where you already spend your working day."
+who = "People who spend the day in Slack with their team or evenings on Discord with their community. Anyone who leaves the workspace loses this channel too, so it works as an addition, not as the only way."
+words = "Potvrzení přes Slack nebo Discord Slack or Discord check-in Potvrzení přes Slack nebo Discord · Potvrzení přes Slack nebo Discord · Slack or Discord check-in · Check in from Slack or Discord Input connectors Answer the challenge"
 
 [[extra.items]]
 description = "Check in the way you already work: a signed commit that answers one specific challenge. A forgery or a replayed old signature does not pass."
@@ -367,7 +386,10 @@ status_label = "simulated"
 title = "Signed Git commit"
 use_case_titles = ["A regular check-in: you answer and nothing happens", "Forged and replayed replies", "A late reply stops the cycle"]
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+valid = "Only a commit whose signature verifies against a key you registered in the plan beforehand, and whose message carries the plan's fingerprint, the cycle number and the fresh challenge. What counts is when the plan's host received the reply, not the date written in the commit: a sender can set that to anything."
 what = "When a challenge arrives, you answer with a commit signed by your key in a repository the plan watches. The commit carries the answer to this one challenge. The plan learns that it was you, and that you did it now, not a month ago."
+who = "Developers, infrastructure owners and journalists who sign commits every day and do not want another app. Anyone who does not use Git is better served by email or SMS."
+words = "Podepsaný Git commit Signed Git commit Podepsaný Git commit · Potvrzení podepsaným Git commitem · Signed Git commit · Checking in with a signed Git commit · GitHub · GitLab · GPG · SSH · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem Input connectors Confirm with a signature"
 
 [[extra.items]]
 description = "Check in on the plan's page with a passkey: your fingerprint, face or a security key. The signature belongs to this challenge and this page only."
@@ -387,7 +409,10 @@ status_label = "proposed"
 title = "Passkey"
 use_case_titles = ["A regular check-in: you answer and nothing happens", "Forged and replayed replies", "A late reply stops the cycle"]
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
+valid = "Only a signature by a key you registered in the plan beforehand, over a challenge with the plan's fingerprint, the cycle number and a nonce, with user verification (fingerprint, face or PIN) and for the plan page's address. The time the host received the signature decides. Merely opening the page or signing in without the challenge confirms nothing."
 what = "You open the plan's page and confirm the challenge with a passkey, the same way you sign in to your bank or email. Your device signs the fresh challenge and the page's address with a key that never leaves it. From the signature the plan learns it was you, now, and on the right page."
+who = "Anyone who already uses passkeys or wants no passwords: families, people without a technical background, and journalists who want protection against phishing. Anyone who does not want to rely on one device registers two keys."
+words = "Přístupový klíč (passkey) Passkey Přístupový klíč (passkey) · Potvrzení přístupovým klíčem bez hesla · Passkey · Checking in with a passkey, no password · heslo · password · hesel · hesla · přihlašovací údaje · passkey · webauthn · přístupový klíč Input connectors Confirm with a signature"
 
 [[extra.items]]
 description = "Sign the challenge text with your OpenPGP key and send the signature on any channel. The plan checks it is your key and that it signs this challenge."
@@ -407,7 +432,10 @@ status_label = "proposed"
 title = "PGP-signed challenge"
 use_case_titles = ["Forged and replayed replies", "A regular check-in: you answer and nothing happens", "A late reply stops the cycle"]
 use_cases = ["forged-replies", "regular-check-in", "late-reply"]
+valid = "Only a signature by a key whose fingerprint you registered in the plan beforehand, over the exact text of the current challenge (the plan's fingerprint, the cycle number and a nonce), received by the host while the window was open. The creation time inside the signature is set by the signer, so it does not count; the time of receipt decides. A signature by a key that has since expired or been revoked is not accepted."
 what = "The challenge arrives as a short text. You sign it with your OpenPGP key, in your mail client or on the command line, and send the signed text by email or paste it into the plan's page. The signature proves the holder of your key made it, and the challenge text proves it was made now."
+who = "Journalists, sources and system administrators who have and use a PGP key. Anyone who does not work with PGP chooses a passkey, which gives the same assurance with less effort."
+words = "Výzva podepsaná PGP PGP-signed challenge Výzva podepsaná PGP · Potvrzení výzvy podpisem PGP klíčem · PGP-signed challenge · Signing the challenge with your PGP key · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem Input connectors Confirm with a signature"
 
 [[extra.items]]
 description = "Answer the challenge with a message signed by your wallet's key. An ordinary transaction from the wallet confirms nothing; only a signature over this challenge counts."
@@ -427,7 +455,10 @@ status_label = "documented"
 title = "Signed blockchain message"
 use_case_titles = ["Activity is not confirmation", "Forged and replayed replies", "A regular check-in: you answer and nothing happens"]
 use_cases = ["activity-not-proof", "forged-replies", "regular-check-in"]
+valid = "Only a message signed by the key of an address you registered in the plan beforehand, carrying the plan's fingerprint, the cycle number and a nonce, and received by the host while the window was open. An ordinary transaction, an incoming payment or any movement on the account does not count: that is only activity, and automation can do it. Block time is set by the network, not the host, so the time the plan's host received the message decides."
 what = "You answer the challenge with a message signed by your crypto wallet's key and carrying the challenge's code. A blockchain can carry the message, so it depends on no single operator. From the signature the plan learns that the holder of the registered key sent it and that it answers this challenge."
+who = "People who manage a wallet and its keys routinely and want a channel nobody can simply switch off. Anyone who does not work with crypto gains nothing here and chooses a passkey or email."
+words = "Podepsaná zpráva na blockchainu Signed blockchain message Podepsaná zpráva na blockchainu · Potvrzení zprávou podepsanou klíčem peněženky · Signed blockchain message · Checking in with a message signed by your wallet key · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem Input connectors Confirm with a signature"
 
 [[extra.items]]
 description = "Your own tool sends the answer to the challenge as a signed webhook when you trigger it. An automation that answers by itself confirms nothing."
@@ -447,7 +478,10 @@ status_label = "proposed"
 title = "Signed webhook"
 use_case_titles = ["Forged and replayed replies", "Activity is not confirmation", "A regular check-in: you answer and nothing happens"]
 use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
+valid = "Only a request signed by a key you registered in the plan beforehand, carrying the plan's fingerprint, the cycle number and a nonce, and received by the host while the window was open. The timestamp in the request header is set by the sender, so it does not count. Careful: if you set the tool to answer by itself, it only confirms that a machine runs, not that you are well. The plan cannot tell, so do not set it up that way; a regular signal from a machine belongs to an observer, not to confirmation."
 what = "You have a tool of your own: a phone shortcut, a button on your desk or a short command. When you trigger it, it fetches the current challenge, signs the answer with a key only it holds and sends it to the plan as a webhook. From the signature the plan learns that the answer came from your tool and belongs to this challenge."
+who = "People who run their own systems and like to wire things up their own way. Anyone who does not want to build anything chooses a passkey or email."
+words = "Podepsaný webhook Signed webhook Podepsaný webhook · Potvrzení podepsaným webhookem z vlastního nástroje · Signed webhook · Checking in with a signed webhook from your own tool · podpis · podepsaný · podepsaná · podepsanou · signature · signed · podpisem · webhook · http callback Input connectors Confirm with a signature"
 
 [[extra.items]]
 description = "Your systems can send the plan events: a login, a backup, a home automation message. The plan records them, but never treats them as confirmation."
@@ -467,7 +501,10 @@ status_label = "proposed"
 title = "Generic event webhook"
 use_case_titles = ["Activity is not confirmation", "Contact outage: unknown, not escalation"]
 use_cases = ["activity-not-proof", "contact-outage"]
+valid = "An event would be recorded only when it arrives at the address you registered in the plan and passes a format check. What counts is when the plan's host received it, not the time the event states. Even a valid event confirms nothing: it is activity, not your decision."
 what = "A webhook is an address your other systems send a short message to when something happens: a backup ran, someone logged in, a door opened at home. The plan records the event in its log, so it is clear what is going on around you. It never infers that you are fine from it; only your signed answer to a challenge can do that."
+who = "People who run their own servers or a smart home and want context in the plan's log. Anyone who wants an event to confirm something needs a signed webhook that answers a challenge."
+words = "Obecný webhook událostí Generic event webhook Obecný webhook událostí · Webhook událostí: co se děje kolem tebe, ne že jsi to ty · Generic event webhook · An event webhook: what happens around you, not proof it is you · webhook · http callback Input connectors Watch systems and availability"
 
 [[extra.items]]
 description = "A script that pings every hour proves only that the script runs. The plan records a heartbeat as activity and never treats it as your confirmation."
@@ -487,7 +524,10 @@ status_label = "simulated"
 title = "Scheduled heartbeat"
 use_case_titles = ["Activity is not confirmation", "A regular check-in: you answer and nothing happens"]
 use_cases = ["activity-not-proof", "regular-check-in"]
+valid = "A heartbeat is recorded as activity when it comes from a registered source. The host's time of receipt counts. It never confirms a cycle, not even when it arrives right inside the window."
 what = "A heartbeat is a regular signal from a device or script: a phone, a server or a scheduled job pings every hour. It is tempting because it takes no effort. That is exactly why it is not confirmation. The plan records a heartbeat as automated activity, shows it on the timeline, and only your signed answer confirms the cycle."
+who = "Anyone who wishes the plan would confirm itself. This connector exists mostly to show why that cannot work, and what a heartbeat can tell you instead."
+words = "Pravidelný heartbeat Scheduled heartbeat Pravidelný heartbeat · Pravidelný heartbeat: proč automat nepotvrdí, že žiješ · Scheduled heartbeat · A scheduled heartbeat, and why automation cannot confirm you Input connectors Watch systems and availability"
 
 [[extra.items]]
 description = "It watches every window from challenge to close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
@@ -507,7 +547,10 @@ status_label = "simulated"
 title = "Check-in window observer"
 use_case_titles = ["A late reply stops the cycle", "Contact outage: unknown, not escalation", "A regular check-in: you answer and nothing happens"]
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
+valid = "Only an answer the host received between opening and closing belongs to the window. A miss counts only when the health of every challenge channel was verified for the whole window. An answer received after closing is recorded as late and no longer confirms the window."
 what = "Every challenge opens a window in which you can answer. The window observer watches when it opened and closed, what arrived in it, and whether the channels were provably healthy throughout. That gives one of three outcomes: confirmed, missed or unknown. Missed is only silence on channels that worked for the whole window; everything else is unknown, and the plan waits."
+who = "Anyone who does not want a mail or network outage to look like their silence. Especially people with unreliable connections: journalists on the road, people in conflict zones."
+words = "Pozorovatel okna Check-in window observer Pozorovatel okna · Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo · Check-in window observer · A window observer: when silence is a miss, and when it is unknown Input connectors Watch systems and availability"
 
 [[extra.items]]
 description = "It checks whether email, SMS or a messenger really delivers. When a provider goes down, your silence does not count: the outcome is unknown, and the plan waits."
@@ -527,7 +570,10 @@ status_label = "simulated"
 title = "Provider health observer"
 use_case_titles = ["Contact outage: unknown, not escalation", "Recovery after a lost connection"]
 use_cases = ["contact-outage", "recovery-after-outage"]
+valid = "A channel is healthy only when the test messages went through for the whole window. What counts is when the host received each test. A provider's own status page is only a hint: the provider writes it about itself, and it does not see an outage at your home."
 what = "A challenge reaches you through other people's services: a mail provider, an SMS gateway, a messenger. Sometimes they go down. The health observer checks each service for the whole window with its own test messages, and records when it worked and when it did not. When a service fails, the plan knows your silence means nothing."
+who = "Anyone who relies on other people's services, which is practically everyone. Most of all people in places where the network is switched off or filtered."
+words = "Pozorovatel zdraví poskytovatele Provider health observer Pozorovatel zdraví poskytovatele · Když spadne pošta nebo SMS brána: ticho se nepočítá · Provider health observer · When mail or the SMS gateway is down, silence does not count · výpadek · outage · SMTP · e-mail · email · mail · pošta · spadne · nedostupnost · downtime Input connectors Watch systems and availability"
 
 [[extra.items]]
 description = "Several independent coordinators must confirm the same step before the plan moves on. Machines agreeing is not people attesting: it says what the nodes saw."
@@ -547,7 +593,10 @@ status_label = "simulated"
 title = "Distributed node agreement"
 use_case_titles = ["Missing node agreement leads to a pause", "Recovery after a lost connection", "Passing a digital archive to a designated recipient"]
 use_cases = ["no-node-agreement", "recovery-after-outage", "archive-handover"]
+valid = "Only an acknowledgment from a coordinator registered in the plan, bound to the plan fingerprint, cycle, effect, round, log position and deadline. At least as many must arrive as the plan requires. An acknowledgment for another cycle or another effect does not count."
 what = "A plan need not run on one computer. Several independent coordinators, say your server, a friend's server and one in another country, follow the same evidence and each confirms separately what it concluded. The plan moves towards an effect only when an agreed number of them confirm the same step. One failed or compromised server decides nothing."
+who = "People who do not want one machine to decide about them: self-hosters, whistleblowers, people in places where a single server can easily be seized or switched off."
+words = "Shoda nezávislých serverů Distributed node agreement Shoda nezávislých serverů · Shoda nezávislých serverů: jeden spadlý server nerozhoduje · Distributed node agreement · Independent node agreement: one failed server decides nothing · kvórum · quorum · uzly · nodes Input connectors Check that servers agree"
 
 [[extra.items]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -567,7 +616,10 @@ status_label = "simulated"
 title = "Trusted friend attestation"
 use_case_titles = ["A friend's confirmation closes the cycle", "Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation"]
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; one confirmation that you are fine is enough to close the cycle."
 what = "When you miss a window, the plan asks the friends you put in it yourself. Each signs a simple answer: I reached them, or I did not. One confirmation that you are fine closes the cycle. For the plan to go further, an agreed number of friends must all say they could not reach you."
+who = "Anyone with a few people who would notice they had gone quiet: family, close friends, colleagues in a newsroom. It also suits places where technology may fail you while the people around you remain."
+words = "Potvrzení od důvěryhodných přátel Trusted friend attestation Potvrzení od důvěryhodných přátel · Když se neozveš: potvrzení od přátel, kterým věříš · Trusted friend attestation · Friends you trust confirm whether they reached you · přítel · přátel · přátelé · friend · friends Input connectors A person or a document vouches"
 
 [[extra.items]]
 description = "A family member you named as emergency contact can sign what they know: they are in hospital, they called me. Their word is evidence, not authorization."
@@ -587,7 +639,10 @@ status_label = "simulated"
 title = "Family emergency contact"
 use_case_titles = ["A friend's confirmation closes the cycle", "The same silence, a more cautious rule"]
 use_cases = ["friend-confirmation", "cautious-policy"]
+valid = "Only an answer signed by the key of a contact you registered beforehand, bound to the current cycle and a fresh challenge. The host's time of receipt counts. A report that you are fine or got in touch can close the cycle; a report of illness or an accident can only delay or tighten the plan, never start anything."
 what = "An emergency contact is the person who hears about you first: a partner, a sibling, a parent. You register them in the plan as an attester, and when challenged they can sign what they know. Perhaps that you are in hospital and cannot answer, or that you called them yesterday. The plan records it as evidence and, under its rules, may slow down or close the cycle."
+who = "Anyone with someone at home who would be first to hear of an illness or an accident. It matters most where the plan protects family documents or memories."
+words = "Nouzový kontakt z rodiny Family emergency contact Nouzový kontakt z rodiny · Nouzový kontakt: rodina potvrdí, co se s tebou děje · Family emergency contact · An emergency contact in your family reports what they know Input connectors A person or a document vouches"
 
 [[extra.items]]
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
@@ -607,7 +662,10 @@ status_label = "simulated"
 title = "Independent witness"
 use_case_titles = ["Passing a digital archive to a designated recipient", "The same silence, a more cautious rule"]
 use_cases = ["archive-handover", "cautious-policy"]
+valid = "Only an answer signed by the key of a witness registered beforehand and marked independent, bound to the current cycle and a fresh challenge. The host's time of receipt counts. You decided the independence when you built the plan; the plan does not check it."
 what = "An independent witness is someone you chose precisely because they gain nothing from the plan: an old colleague, a lawyer you trust, a friend in another city. The plan asks them, like the others, whether they reached you. The plan's rule can require at least one independent voice among the agreeing ones before it moves towards sensitive effects."
+who = "Whistleblowers, journalists and anyone whose plan could benefit or harm someone. Wherever beneficiaries might want to hurry your silence along, or bury it."
+words = "Nezávislý svědek Independent witness Nezávislý svědek · Nezávislý svědek, který na výsledku nic nezíská · Independent witness · An independent witness with nothing to gain Input connectors A person or a document vouches"
 
 [[extra.items]]
 description = "A power of attorney, a court decision or a guardianship order can tighten a plan's conditions or be required for some effects. It never authorizes anything."
@@ -627,7 +685,10 @@ status_label = "proposed"
 title = "Legal document verification"
 use_case_titles = ["The same silence, a more cautious rule", "Passing a digital archive to a designated recipient"]
 use_cases = ["cautious-policy", "archive-handover"]
+valid = "Only a document presented by the named person, reviewed by the named reviewer and bound to the current cycle would count. The review's outcome is one condition among others; the plan can require it for a specific effect, but never treats it as authorization."
 what = "Some effects are serious enough that silence and agreement among friends are not enough. For those, the plan can require a document from outside as well: a power of attorney, a court decision, a guardianship order. A person you named presents it, a person you named reviews it, and the plan records the outcome as one more piece of evidence. A document never starts anything on its own; it only adds conditions that must hold together."
+who = "Plans that hand over access to a business, to property or to accounts, where a person's legal standing matters and not only that you have gone quiet."
+words = "Ověření právního dokumentu Legal document verification Ověření právního dokumentu · Právní dokument jako podmínka plánu, nikdy jako povolení · Legal document verification · A legal document as a plan condition, never authorization Input connectors A person or a document vouches"
 
 [[extra.items]]
 description = "A death certificate can be a condition for effects that cannot be undone. It is evidence, not authorization, and a missing person is not a dead person."
@@ -647,9 +708,168 @@ status_label = "proposed"
 title = "Death record evidence"
 use_case_titles = ["The same silence, a more cautious rule", "Passing a digital archive to a designated recipient"]
 use_cases = ["cautious-policy", "archive-handover"]
+valid = "Only a record presented by the named person and reviewed by the named reviewer, bound to the current cycle, would count. The outcome is one condition among others. A missing-person report, an accident report or an incapacity finding is never taken for a death record."
 what = "For the most serious things a plan can do, such as a publication or a key handover, you may want more than silence and friends agreeing. The plan can require a death record, presented by a person you named and reviewed by a person you named. The record starts nothing on its own. It only allows a specific effect's rule to be met, and even then the hold runs."
+who = "Plans that protect a family legacy, memories or sensitive archives, which you do not want opened just because you went quiet for a long time. And families the plan should spare in difficult days, not burden."
+words = "Doklad o úmrtí Death record evidence Doklad o úmrtí · Doklad o úmrtí: citlivá podmínka pro nevratné účinky · Death record evidence · Death record evidence: a careful condition for final effects Input connectors A person or a document vouches"
 
 [extra.other_family]
 path = "en/connectors/release/"
 title = "Release connectors"
+
+[[extra.tree]]
+alt = "odpovedet-na-vyzvu"
+id = "answer-the-challenge"
+ids = ["email-check-in", "sms-check-in", "mobile-push", "telegram-bot", "matrix-check-in", "team-chat-check-in"]
+title = "Answer the challenge"
+
+[[extra.tree.items]]
+id = "email-check-in"
+path = "en/connectors/detection/email-check-in/"
+role = "transport"
+title = "Email check-in"
+
+[[extra.tree.items]]
+id = "sms-check-in"
+path = "en/connectors/detection/sms-check-in/"
+role = "transport"
+title = "SMS check-in"
+
+[[extra.tree.items]]
+id = "mobile-push"
+path = "en/connectors/detection/mobile-push-check-in/"
+role = "transport"
+title = "Phone notification"
+
+[[extra.tree.items]]
+id = "telegram-bot"
+path = "en/connectors/detection/telegram-bot-check-in/"
+role = "transport"
+title = "Telegram bot"
+
+[[extra.tree.items]]
+id = "matrix-check-in"
+path = "en/connectors/detection/matrix-check-in/"
+role = "transport"
+title = "Matrix check-in"
+
+[[extra.tree.items]]
+id = "team-chat-check-in"
+path = "en/connectors/detection/slack-discord-check-in/"
+role = "transport"
+title = "Slack or Discord check-in"
+
+[[extra.tree]]
+alt = "potvrdit-podepsanou-odpovedi"
+id = "confirm-with-a-signature"
+ids = ["git-signed-commit", "passkey-webauthn", "pgp-signed-challenge", "blockchain-signed-message", "signed-webhook"]
+title = "Confirm with a signature"
+
+[[extra.tree.items]]
+id = "git-signed-commit"
+path = "en/connectors/detection/signed-git-commit/"
+role = "authentication"
+title = "Signed Git commit"
+
+[[extra.tree.items]]
+id = "passkey-webauthn"
+path = "en/connectors/detection/passkey-check-in/"
+role = "authentication"
+title = "Passkey"
+
+[[extra.tree.items]]
+id = "pgp-signed-challenge"
+path = "en/connectors/detection/pgp-signed-challenge/"
+role = "authentication"
+title = "PGP-signed challenge"
+
+[[extra.tree.items]]
+id = "blockchain-signed-message"
+path = "en/connectors/detection/blockchain-signed-message/"
+role = "authentication"
+title = "Signed blockchain message"
+
+[[extra.tree.items]]
+id = "signed-webhook"
+path = "en/connectors/detection/signed-webhook/"
+role = "authentication"
+title = "Signed webhook"
+
+[[extra.tree]]
+alt = "dolozit-stav-clovekem-nebo-dokumentem"
+id = "a-person-or-a-document"
+ids = ["trusted-friend-attestation", "emergency-contact", "independent-witness", "legal-document-verification", "death-record-evidence"]
+title = "A person or a document vouches"
+
+[[extra.tree.items]]
+id = "trusted-friend-attestation"
+path = "en/connectors/detection/trusted-friend-attestation/"
+role = "a person's attestation"
+title = "Trusted friend attestation"
+
+[[extra.tree.items]]
+id = "emergency-contact"
+path = "en/connectors/detection/emergency-contact/"
+role = "a person's attestation"
+title = "Family emergency contact"
+
+[[extra.tree.items]]
+id = "independent-witness"
+path = "en/connectors/detection/independent-witness/"
+role = "a person's attestation"
+title = "Independent witness"
+
+[[extra.tree.items]]
+id = "legal-document-verification"
+path = "en/connectors/detection/legal-document-verification/"
+role = "external evidence"
+title = "Legal document verification"
+
+[[extra.tree.items]]
+id = "death-record-evidence"
+path = "en/connectors/detection/death-record-evidence/"
+role = "external evidence"
+title = "Death record evidence"
+
+[[extra.tree]]
+alt = "sledovat-systemy-a-dostupnost"
+id = "watch-systems-and-availability"
+ids = ["event-webhook", "scheduled-heartbeat", "monitoring-window-observer", "provider-health-observer"]
+title = "Watch systems and availability"
+
+[[extra.tree.items]]
+id = "event-webhook"
+path = "en/connectors/detection/generic-event-webhook/"
+role = "transport"
+title = "Generic event webhook"
+
+[[extra.tree.items]]
+id = "scheduled-heartbeat"
+path = "en/connectors/detection/scheduled-heartbeat/"
+role = "external evidence"
+title = "Scheduled heartbeat"
+
+[[extra.tree.items]]
+id = "monitoring-window-observer"
+path = "en/connectors/detection/check-in-window-observer/"
+role = "observation"
+title = "Check-in window observer"
+
+[[extra.tree.items]]
+id = "provider-health-observer"
+path = "en/connectors/detection/provider-health-observer/"
+role = "observation"
+title = "Provider health observer"
+
+[[extra.tree]]
+alt = "overit-shodu-serveru"
+id = "check-that-servers-agree"
+ids = ["distributed-node-observation"]
+title = "Check that servers agree"
+
+[[extra.tree.items]]
+id = "distributed-node-observation"
+path = "en/connectors/detection/distributed-node-agreement/"
+role = "node agreement"
+title = "Distributed node agreement"
 +++

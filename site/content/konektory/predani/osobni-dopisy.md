@@ -8,9 +8,10 @@ title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/personal-letters/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=personal-letters,personal-recording,email-message,sms-retrieval-notice"
 family = "release"
-graph = "gen/connector-personal-letters-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Vyhodnocení důkazů → Povolení účinku → Předání dopisu → Záznam výsledku"
+graph_src = "gen/graph/connector-personal-letters.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "personal-letters"
@@ -309,6 +310,10 @@ visibility_label = "jen příjemci"
 kind = "typ účinku"
 ref = "effect.simulated_release"
 
+[extra.task]
+path = "konektory/predani/#soukrome-dorucit-obsah"
+title = "Soukromě doručit obsah"
+
 [extra.text]
 configure = ["Napiš dopis pro každého adresáta zvlášť a ulož ho do plánu.", "U každého zvol, jak se k němu dopis dostane a jak se adresát dozví, že na něj čeká.", "Nastav pro dopisy podmínky a ochrannou lhůtu; klidně přísnější než pro ostatní účinky.", "Jednou za čas dopisy přečti a uprav; plán vždy předá poslední verzi, kterou jsi schválil."]
 demo = "Simulace předání archivu ukáže celou cestu dopisu: ověřené mlčení, shodu přátel, shodu serverů, ochrannou lhůtu a simulované předání jmenovaným příjemcům, jednou, se stálým identifikátorem účinku."
@@ -361,4 +366,46 @@ id = "recovery-after-outage"
 path = "scenare/obnova-po-ztrate-spojeni/"
 sim = "simulace/obnova-po-ztrate-spojeni/"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "archive-handover"
+label = "Simulovaný účinek (nic se neodešle)"
+n = 16
+offset = "+11d1h"
+path = "scenare/predani-digitalniho-archivu/"
+sim = "simulace/predani-digitalniho-archivu/"
+step = "simulace/predani-digitalniho-archivu/?step=16#s16"
+title = "Předání digitálního archivu určenému příjemci"
+watch = "Simulované předání archivu jmenovanému příjemci; nic se neodešle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "confidential-bundle"
+label = "Tvoje odvolání: nic se nestane"
+n = 16
+offset = "+10d12h"
+path = "scenare/predani-duverneho-balicku/"
+sim = "simulace/predani-duverneho-balicku/"
+step = "simulace/predani-duverneho-balicku/?step=16#s16"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+watch = "Autor během ochranné lhůty plán odvolá a nic se nepředá."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "recovery-after-outage"
+label = "Servery plánu se shodly, běží ochranná lhůta"
+n = 19
+offset = "+11d1h"
+path = "scenare/obnova-po-ztrate-spojeni/"
+sim = "simulace/obnova-po-ztrate-spojeni/"
+step = "simulace/obnova-po-ztrate-spojeni/?step=19#s19"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+watch = "Po neshodě proběhne nové kolo a servery se shodnou."
 +++

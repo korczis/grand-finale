@@ -36,9 +36,9 @@ config = """
 """
 config_pointer = "/nodes/4"
 graph = "gen/plan-friends.svg"
-graph_alt = "Graph of the reference plan: Trusted contacts"
-graph_focus = "friends"
-graph_src = "gen/graph/journalist.en.json"
+graph_alt = "How it works: Trusted contacts"
+graph_focus = "asked"
+graph_src = "gen/graph/feature-trusted-contacts.en.json"
 id = "trusted-contacts"
 kind = "feature"
 lang = "en"
@@ -156,6 +156,10 @@ path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
 
+[extra.task]
+path = "en/features/#set-up-the-plan"
+title = "Set up the plan"
+
 [[extra.use_cases]]
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
 id = "friend-confirmation"
@@ -169,5 +173,33 @@ id = "maintainer-handover"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 title = "Handing a project to a named successor"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "friend-confirmation"
+label = "A friend confirmed contact; the cycle closes"
+n = 8
+offset = "+8d"
+path = "en/use-cases/friend-confirmation/"
+sim = "en/simulate/friend-confirmation/"
+step = "en/simulate/friend-confirmation/?step=8#s8"
+title = "A friend's confirmation closes the cycle"
+watch = "A friend confirms, under their own identity, that they reached you, and the cycle ends."
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "maintainer-handover"
+label = "A friend attests: no contact"
+n = 7
+offset = "+8d"
+path = "en/use-cases/project-handover-to-successor/"
+sim = "en/simulate/project-handover-to-successor/"
+step = "en/simulate/project-handover-to-successor/?step=7#s7"
+title = "Handing a project to a named successor"
+watch = "A friend attests: no contact"
 +++
 Each friend is a verifier with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An attestation carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from node agreement.

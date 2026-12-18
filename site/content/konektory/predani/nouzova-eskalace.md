@@ -8,9 +8,10 @@ title = "Upozornění nouzovému kontaktu, že se neozýváš"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/release/emergency-escalation/"
 alt_lang = "en"
+compare = "konektory/predani/?cmp=emergency-escalation,sms-retrieval-notice,email-message,personal-letters"
 family = "release"
-graph = "gen/connector-emergency-escalation-cs.svg"
 graph_alt = "Cesta signálu: Schválený plán → Ověřené mlčení → Povolení eskalace → Zpráva kontaktu → Záznam výsledku"
+graph_src = "gen/graph/connector-emergency-escalation.cs.json"
 group = "messages"
 group_label = "Zprávy a upozornění"
 id = "emergency-escalation"
@@ -418,6 +419,10 @@ visibility_label = "omezený okruh"
 kind = "typ účinku"
 ref = "effect.simulated_notify"
 
+[extra.task]
+path = "konektory/predani/#upozornit-cloveka-nebo-tym"
+title = "Upozornit člověka nebo tým"
+
 [extra.text]
 configure = ["Zeptej se kontaktu, jestli roli přijímá, a vysvětli mu, co zpráva znamená a co ne.", "Napiš klidnou zprávu: že se neozýváš, jak tě zkusit zastihnout a jak dát plánu vědět výsledek.", "Zvol, po kolika zmeškaných cyklech se má eskalovat a jak dlouhou má kontakt lhůtu.", "Vyzkoušej si v simulaci, jak potvrzení přítele cyklus uzavře."]
 demo = "Simulace potvrzení přítelem ukáže eskalaci: okno vyprší na zdravých kanálech, přítelkyně Ana podepíše, že tě zastihla, a cyklus se uzavře bez jakéhokoli předání. Simulace výpadku kontaktu ukáže, že bez ověřeného mlčení se nikdo neburcuje."
@@ -470,4 +475,46 @@ id = "cautious-policy"
 path = "scenare/opatrna-politika/"
 sim = "simulace/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "friend-confirmation"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 8
+offset = "+8d"
+path = "scenare/potvrzeni-pritelem/"
+sim = "simulace/potvrzeni-pritelem/"
+step = "simulace/potvrzeni-pritelem/?step=8#s8"
+title = "Potvrzení přítelem uzavře cyklus"
+watch = "Přítel pod vlastní identitou potvrdí, že tě zastihl, a cyklus končí."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "cautious-policy"
+label = "Pravidlo navrhuje, hostitel ověřil meze"
+n = 4
+offset = "+7d"
+path = "scenare/opatrna-politika/"
+sim = "simulace/opatrna-politika/"
+step = "simulace/opatrna-politika/?step=4#s4"
+title = "Stejné mlčení, opatrnější pravidlo"
+watch = "Opatrnější pravidlo nechá první zmeškaný cyklus být a počká na další."
 +++
