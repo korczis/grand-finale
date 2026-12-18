@@ -343,7 +343,9 @@
     // The plan editor: edit, validate, re-sign with the public test key, save, reload, export,
     // import and simulate, all through the same engine.
     const KEY = 'grand-finale.editor.plan/v1';
-    const SKIP = new Set(['type', 'challenge', 'attestation', 'purpose', 'first']);
+    const SKIP = new Set(['type', 'purpose', 'first']);
+    // Fields that name another step; each is called after the kind of step it names.
+    const REFS = new Set(['challenge', 'attestation']);
     Alpine.data('gfEditor', (siteBase, branches) => ({
       plan: null,
       report: null,
@@ -408,7 +410,16 @@
       fields(n) {
         const v = (k) => n.spec[k];
         const listOfText = (k) => Array.isArray(v(k)) && v(k).every((x) => typeof x === 'string');
-        return Object.keys(n.spec).filter((k) => !SKIP.has(k) && (['string', 'number'].includes(typeof v(k)) || listOfText(k)));
+        return Object.keys(n.spec).filter((k) => !SKIP.has(k) && (['string', 'number'].includes(typeof v(k)) || listOfText(k)))
+          // The step's own values come first, the steps it relies on after them.
+          .sort((a, b) => REFS.has(a) - REFS.has(b));
+      },
+      /** The steps a field may name, and the one it does name when that is gone; null for a field
+       * that names no step. */
+      named(n, f) {
+        if (!REFS.has(f)) return null;
+        const ids = this.plan.nodes.filter((x) => x.spec.type === f).map((x) => x.id);
+        return [...new Set([n.spec[f], ...ids])].map((id) => ({ id, gone: !ids.includes(id) }));
       },
       shown(n, f) {
         return Array.isArray(n.spec[f]) ? n.spec[f].join(', ') : n.spec[f];
@@ -484,9 +495,19 @@
         const a = this.report.authorization;
         this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state;
         this.trouble = this.report.digest ? '' : 'plan';
+        // The same findings in the drawing, at the step and the outcome they are about.
+        const at = (kind) => (e) => ({ kind, node: e.node, outcome: e.field.startsWith('on:') ? e.field.slice(3) : '', text: e.text });
+        window.dispatchEvent(new CustomEvent('gf:found', {
+          detail: [...this.warnings.map(at('warn')), ...this.issues.map(at('bad'))].filter((f) => f.node),
+        }));
         if (this.trouble) return;
         try {
-          this.drawing = call({ op: 'project', plan: this.plan, words: this.words });
+          const drawing = call({ op: 'project', plan: this.plan, words: this.words });
+          // Two steps that read the same, such as a step and its copy, are told apart by their ids.
+          const read = (n) => `${n.kind}: ${n.sub}`;
+          const all = drawing.nodes.map(read);
+          drawing.nodes.filter((n, i) => all.indexOf(all[i]) !== all.lastIndexOf(all[i])).forEach((n) => { n.sub += ` (${n.id})`; });
+          this.drawing = drawing;
           window.dispatchEvent(new CustomEvent('gf:graph', { detail: this.drawing }));
         } catch (e) {
           this.trouble = 'load';
@@ -501,6 +522,9 @@
       async travel(from, to) {
         to.push(JSON.stringify(this.plan));
         this.plan = JSON.parse(from.pop());
+        // A button with nothing left to do loses the focus; the one that takes it back has it then.
+        const back = this.$root.querySelector(`[data-editor=${from === this.past ? 'redo' : 'undo'}]`);
+        if (!from.length) this.$nextTick(() => back.focus());
         await this.check();
       },
       /** The outcomes of a step, each with the step that follows: those its kind has, then those
@@ -537,8 +561,9 @@
         const id = `${stem}-${k}`;
         nodes.splice(i + 1, 0, { ...JSON.parse(JSON.stringify(nodes[i])), id });
         edges.push(...edges.filter((e) => e.from === from).map((e) => ({ ...e, from: id })));
-        await this.check();
+        // The focus moves now: the reader may be in another field by the time the engine answers.
         this.$nextTick(() => this.goTo(id));
+        await this.check();
       },
       /** Take a step away with every connection from it and to it; what the plan then lacks, the
        * validator says. The way back is at hand: the focus goes to undo. */
@@ -548,8 +573,8 @@
         this.remember();
         const [{ id }] = this.plan.nodes.splice(i, 1);
         this.plan.edges = this.plan.edges.filter((e) => e.from !== id && e.to !== id);
-        await this.check();
         this.$nextTick(() => undo.focus());
+        await this.check();
       },
       async edit(i, f, value) {
         this.remember();
