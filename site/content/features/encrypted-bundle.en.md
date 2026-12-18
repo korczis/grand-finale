@@ -41,14 +41,14 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"

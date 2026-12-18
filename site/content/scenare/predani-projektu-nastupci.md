@@ -30,7 +30,7 @@ title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -110,6 +110,106 @@ id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
+
+[extra.sheet]
+lead = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
+name = "Marek"
+
+[[extra.sheet.else]]
+then = "Cyklus se uzavře, nic se nepředá"
+when = "Marek se ozve kdykoli před koncem ochranné lhůty"
+
+[[extra.sheet.else]]
+then = "Odmítnuto, nic se nezapočítá"
+when = "Někdo pošle podvrženou odpověď nebo potvrzení"
+
+[[extra.sheet.else]]
+then = "Kvórum nevzniklo, plán počká"
+when = "Potvrdí jen jeden strážce"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+13d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Marek, vymyšlená postava, sám spravuje knihovnu, kterou používají desítky projektů. Jen on má práva k repozitáři, registru balíčků i nasazení. Když se odmlčí, vydání se zastaví. A hrozí i něco horšího: o převzetí si řekne někdo, kdo se za nástupce jen vydává."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Marek předem určil jednoho nástupce a tři strážce: Evu, Filipa a Gitu. Plán čeká na 7 dní ověřeného ticha, na podpisy dvou strážců a na shodu dvou ze tří serverů. Ochranná lhůta trvá 72 hodin, protože předání projektu zasáhne mnoho lidí a zaslouží si víc času na rozmyšlenou."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Eva podepsala, že Marka nezastihla, a po 6 hodinách totéž podepsal Filip. Gita se neozvala a nebylo to potřeba. Když okno strážců skončilo, servery se do 1 hodiny shodly. Uplynulo 72 hodin bez odvolání a předávací postup dostal jen jmenovaný nástupce, právě jednou. Nikdo jiný nic nedostal."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Plán předá postup, ne práva. Převod repozitáře, práva v registru a klíče k nasazení jsou samostatné kroky a tato verze je neprovede. Řídí se pravidly služeb, kde projekt žije. Jak dobrý postup bude, záleží na tom, co do něj Marek napíše."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:396c72eba151cbcbd0b704a49319c5d46324632ebcb0d7465e3efaf4849497bf"
+scenario = "maintainer-handover"
 
 [extra.sim]
 cycles = 1
@@ -458,72 +558,8 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [extra.story]
-course = "Eva podepsala, že Marka nezastihla, a po 6 hodinách totéž podepsal Filip. Gita se neozvala a nebylo to potřeba. Když okno strážců skončilo, servery se do 1 hodiny shodly. Uplynulo 72 hodin bez odvolání a předávací postup dostal jen jmenovaný nástupce, právě jednou. Nikdo jiný nic nedostal."
-limit = "Plán předá postup, ne práva. Převod repozitáře, práva v registru a klíče k nasazení jsou samostatné kroky a tato verze je neprovede. Řídí se pravidly služeb, kde projekt žije. Jak dobrý postup bude, záleží na tom, co do něj Marek napíše."
 name = "Marek"
 paragraph = "Marek 7 dní neodpověděl a cesty k němu fungovaly. Plán se zeptal Evy, Filipa a Gity. Eva a Filip podepsali, že ho nezastihli. Dva ze tří serverů se shodly a začala ochranná lhůta, tady delší: 72 hodin. Marek mohl po celou dobu všechno zastavit. Neozval se, a tak nástupce dostal předávací postup, který Marek napsal předem. Repozitář, registr balíčků i nasazení zůstaly beze změny."
 perex = "Na Markově knihovně stojí desítky dalších projektů a jen on ji umí vydat. Když se odmlčí, má ji převzít člověk, kterého vybral sám. Plán mu předá postup, ale až po ověření a po 3 dnech na odvolání."
 sentence = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
-setup = "Marek předem určil jednoho nástupce a tři strážce: Evu, Filipa a Gitu. Plán čeká na 7 dní ověřeného ticha, na podpisy dvou strážců a na shodu dvou ze tří serverů. Ochranná lhůta trvá 72 hodin, protože předání projektu zasáhne mnoho lidí a zaslouží si víc času na rozmyšlenou."
-stakes = "Marek, vymyšlená postava, sám spravuje knihovnu, kterou používají desítky projektů. Jen on má práva k repozitáři, registru balíčků i nasazení. Když se odmlčí, vydání se zastaví. A hrozí i něco horšího: o převzetí si řekne někdo, kdo se za nástupce jen vydává."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno přátel skončilo"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Shoda přátel splněna"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná kolo shody serverů"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Server plánu potvrzuje stejný stav"
-offset = "+10d1h"
-times = 2
-
-[[extra.story.moments]]
-label = "Servery plánu se shodly, běží ochranná lhůta"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Simulovaný účinek (nic se neodešle)"
-offset = "+13d1h"
-times = 1
 +++

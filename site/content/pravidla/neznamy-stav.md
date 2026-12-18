@@ -168,14 +168,14 @@ n = 3
 offset = "+7d"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš pracuje tam, kde vypadává signál, a nechce, aby si někdo výpadek vyložil jako jeho mlčení."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 title = "Novinář bez signálu: výpadek není mlčení"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"

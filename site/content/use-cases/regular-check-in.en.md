@@ -283,6 +283,92 @@ path = "en/rules/evidence-binding/"
 status = "implemented"
 title = "Evidence is bound to plan, cycle, purpose and challenge"
 
+[extra.sheet]
+lead = "This is what almost every cycle looks like. Klára gets a challenge, answers it within a few days, and that is the end of it. Her friends know nothing about it and nothing is sent."
+name = "Klára"
+
+[[extra.sheet.else]]
+then = "Not counted; the window keeps running"
+when = "A reply to an old challenge"
+
+[[extra.sheet.else]]
+then = "Confirms nothing; the window keeps running"
+when = "Only activity (a commit without the challenge signature)"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Deliberate confirmation accepted"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The window ends confirmed"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Deliberate confirmation accepted"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The window ends confirmed"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Klára, a made-up character, wants a plan in case she is out of touch for long. But she does not want it to take more than a few seconds of her daily life. And she does not want her friends to get a message each time she is busy."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days in three ways, and Klára has 7 days to answer. One valid answer in any of the ways is enough: a signature with her key, or the code that came in the challenge. Each challenge is new, so an old answer does not fit it."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Klára answered the first challenge after 2 days with a signed commit. The plan checked the signature and closed the cycle as confirmed. The second challenge came right on schedule. This time Klára replied with the code from the SMS, within 1 day. That cycle closed as well. The next one begins at its own time again."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["An answer says only that Klára reacted to this challenge on purpose. The plan knows nothing about the other days until the next one. And since this is a simulation, no e-mail or SMS reaches anyone yet."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d"
+scenario = "timely-confirmation"
+
 [extra.sim]
 cycles = 2
 data = "sim/timely-confirmation.json"
@@ -495,62 +581,8 @@ then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.story]
-course = "Klára answered the first challenge after 2 days with a signed commit. The plan checked the signature and closed the cycle as confirmed. The second challenge came right on schedule. This time Klára replied with the code from the SMS, within 1 day. That cycle closed as well. The next one begins at its own time again."
-limit = "An answer says only that Klára reacted to this challenge on purpose. The plan knows nothing about the other days until the next one. And since this is a simulation, no e-mail or SMS reaches anyone yet."
 name = "Klára"
 paragraph = "A challenge reached Klára by e-mail, SMS and in a Git repository. After 2 days she answered it with a signed commit. The plan checked that the answer belonged to this challenge and closed the cycle. The next one came 14 days after the first, and within 1 day Klára answered it with the code from the SMS. The plan did not ask her friends, the nodes stayed idle and nobody received anything."
 perex = "This is what almost every cycle looks like. Klára gets a challenge, answers it within a few days, and that is the end of it. Her friends know nothing about it and nothing is sent."
 sentence = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
-setup = "A challenge comes every 14 days in three ways, and Klára has 7 days to answer. One valid answer in any of the ways is enough: a signature with her key, or the code that came in the challenge. Each challenge is new, so an old answer does not fit it."
-stakes = "Klára, a made-up character, wants a plan in case she is out of touch for long. But she does not want it to take more than a few seconds of her daily life. And she does not want her friends to get a message each time she is busy."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Deliberate confirmation accepted"
-offset = "+2d"
-times = 1
-
-[[extra.story.moments]]
-label = "The window ends confirmed"
-offset = "+2d"
-times = 1
-
-[[extra.story.moments]]
-label = "The cycle closes"
-offset = "+2d"
-times = 1
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Deliberate confirmation accepted"
-offset = "+15d"
-times = 1
-
-[[extra.story.moments]]
-label = "The window ends confirmed"
-offset = "+15d"
-times = 1
-
-[[extra.story.moments]]
-label = "The cycle closes"
-offset = "+15d"
-times = 1
 +++

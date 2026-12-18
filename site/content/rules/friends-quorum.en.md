@@ -127,14 +127,14 @@ n = 11
 offset = "+10d"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"

@@ -454,7 +454,7 @@ outcome = "Obě kola selžou po termínu; plán se pozastaví."
 situation = "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole."
 
 [extra.story.audience]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"

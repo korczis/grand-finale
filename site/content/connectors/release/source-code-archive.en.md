@@ -40,14 +40,14 @@ status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"

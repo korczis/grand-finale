@@ -34,21 +34,21 @@ path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"
@@ -503,6 +503,113 @@ path = "en/rules/node-agreement/"
 status = "simulated"
 title = "Node agreement on the same state"
 
+[extra.sheet]
+lead = "Vít wants to run the plan on his own machines and tries out what a serious fault does. He turns off two nodes of three. Every other condition is met, but the plan stops and hands nothing over."
+name = "Vít"
+
+[[extra.sheet.else]]
+then = "Agreement 2 of 3, it continues"
+when = "One node returns in round 1"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "No node agreement: pause"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Vít, a made-up character, looks after the servers of a small company. Before he trusts the plan with anything real, he wants to know how it behaves in a fault. One question matters most to him: what does a machine do when it is left alone? If it decided for the others, an attacker would only have to cut off two."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The plan runs on three nodes and needs two of them to agree before a step that cannot be undone. Each round takes 1 day and there are two rounds. Vít let every other condition be met and turned off two nodes for both rounds. So he tests exactly one spot: an agreement that cannot be reached."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The time to answer ended, and his friends Ana and Ben signed that they could not reach Vít. The first round began. One node confirmed the state within 1 hour and the other two were silent. After 1 day the round ended, and the second one went the same way. That used up the rounds. The plan stayed stopped, the hold never began and there was no handover."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["A pause protects against a wrong step, not against an outage. If the nodes stay down, the plan hands over nothing, even when it should. Backups, monitoring and repairs are up to Vít. And a new run needs a newly signed version of the plan."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+scenario = "no-agreement"
+
 [extra.sim]
 cycles = 1
 data = "sim/no-agreement.json"
@@ -867,87 +974,8 @@ path = "en/rules/node-agreement/"
 title = "Node agreement on the same state"
 
 [extra.story]
-course = "The time to answer ended, and his friends Ana and Ben signed that they could not reach Vít. The first round began. One node confirmed the state within 1 hour and the other two were silent. After 1 day the round ended, and the second one went the same way. That used up the rounds. The plan stayed stopped, the hold never began and there was no handover."
-limit = "A pause protects against a wrong step, not against an outage. If the nodes stay down, the plan hands over nothing, even when it should. Backups, monitoring and repairs are up to Vít. And a new run needs a newly signed version of the plan."
 name = "Vít"
 paragraph = "Vít set up a bad day in the simulation. The window passed, the ways to reach him worked and two friends signed that they could not reach him. Then he turned off two of the three nodes. The last one confirmed the state in both rounds, but its vote alone is not enough. After 2 days both rounds had ended with no agreement. The plan stopped and waits for a person. Nobody received anything, and the last node could not change that."
 perex = "Vít wants to run the plan on his own machines and tries out what a serious fault does. He turns off two nodes of three. Every other condition is met, but the plan stops and hands nothing over."
 sentence = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
-setup = "The plan runs on three nodes and needs two of them to agree before a step that cannot be undone. Each round takes 1 day and there are two rounds. Vít let every other condition be met and turned off two nodes for both rounds. So he tests exactly one spot: an agreement that cannot be reached."
-stakes = "Vít, a made-up character, looks after the servers of a small company. Before he trusts the plan with anything real, he wants to know how it behaves in a fault. One question matters most to him: what does a machine do when it is left alone? If it decided for the others, an attacker would only have to cut off two."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' window ends"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' quorum is met"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node-agreement round opens"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node acknowledges the same state"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "The round fails"
-offset = "+11d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node-agreement round opens"
-offset = "+11d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node acknowledges the same state"
-offset = "+11d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "The round fails"
-offset = "+12d"
-times = 1
-
-[[extra.story.moments]]
-label = "No node agreement: pause"
-offset = "+12d"
-times = 1
 +++

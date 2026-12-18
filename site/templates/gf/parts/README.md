@@ -21,9 +21,11 @@ Tera 2 has no macros here, so each partial reads variables its caller sets just 
 | [links.html](links.html) | A titled list of links: `ltitle`, `litems`, `lid`. |
 | [proof.html](proof.html) | Check one run yourself, inside a gfSim component: the browser's engine runs the fixture and compares its digest with the build's, and the same command for the CLI (`ex.cli`). |
 | [run_player.html](run_player.html) | The player of one engine run inside a gfSim component: the plan graph, the narration of the current step and the scrubber, all on one step. |
-| [sheet.html](sheet.html) | A scenario's story on one A4 sheet (I0193). |
+| [sheet.html](sheet.html) | A story on one A4 sheet (I0193, I0194), of a scenario or of an audience: `ex.sheet`. |
 | [state.html](state.html) | A simulated end state: `sv` and its label `svl`, with a glyph so it never rests on colour. |
 | [status.html](status.html) | A status badge: `st` (the ladder of project.honest-status v2: proposed, documented, illustrated, simulated, implemented, integration-tested, verified) and its label `stl`; text and icon, never colour alone. |
 | [step.html](step.html) | One simulation step `s`: number (stable anchor #sN), offset, label, time, what is pending, who can intervene and the rule, in plain words; the engine rule id and its raw detail sit behind the "For engineers" disclosure. |
+| [view_a4.html](view_a4.html) | The view `?view=a4`: the story on one printable sheet, with the button that prints it. |
+| [views.html](views.html) | The switch between the views of a page (`ex.views`), inside a gfViews component: tabs, and one select on a phone. |
 
 <!-- readme-index:end -->

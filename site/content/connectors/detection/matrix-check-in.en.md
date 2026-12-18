@@ -30,14 +30,14 @@ status_label = "proposed"
 title_tag = "Check in over Matrix in an encrypted room · Grand Finale"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"

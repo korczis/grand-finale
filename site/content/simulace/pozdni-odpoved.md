@@ -297,7 +297,7 @@ outcome = "Cyklus je odvolaný, předání se nespustí."
 situation = "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď."
 
 [extra.story.audience]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"

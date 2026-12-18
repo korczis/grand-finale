@@ -30,21 +30,21 @@ status_label = "proposed"
 title_tag = "Check in through a Telegram bot · Grand Finale"
 
 [[extra.audiences]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"

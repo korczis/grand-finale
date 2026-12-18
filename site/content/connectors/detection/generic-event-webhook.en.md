@@ -30,7 +30,7 @@ status_label = "proposed"
 title_tag = "An event webhook: what happens around you, not proof it is you"
 
 [[extra.audiences]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"

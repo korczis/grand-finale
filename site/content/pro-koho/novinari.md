@@ -21,9 +21,9 @@ og_alt = "Novinář bez signálu: výpadek není mlčení – Karta Grand Finale
 og_image = "social/cs/audience-journalists.png"
 path = "pro-koho/novinari/"
 portrait = "img/persona-journalists.webp"
-situation = "Tomáš, vymyšlená postava, je na reportáži v místě se slabým signálem. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešná eskalace by pro něj znamenala, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, zatímco on jen nemá signál."
 steps = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví, přátelé se neosloví a nic se nepředá."]
 title_tag = "Novinář bez signálu: výpadek není mlčení · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -532,6 +532,77 @@ id = "activity-is-not-confirmation"
 path = "pravidla/aktivita-neni-potvrzeni/"
 status = "implemented"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[extra.sheet]
+lead = "Tomáš je na reportáži a signál je slabý. Když spadne spojení, z ticha se nepozná, jestli mlčí on, nebo síť. Plán to nehádá: zastaví se, přátel se neptá a nic nepředá."
+name = "Tomáš"
+
+[[extra.sheet.else]]
+then = "Platná odpověď kterýmkoli kanálem cyklus uzavře."
+when = "Po platném potvrzení"
+
+[[extra.sheet.else]]
+then = "Neznámé pozorování vede na pozastavení a lidskou kontrolu, nikdy na účinek."
+when = "Při neznámém stavu"
+
+[[extra.sheet.else]]
+then = "K účinku by vedlo jen ověřené mlčení, shoda přátel, shoda serverů plánu a ochranná lhůta."
+when = "Když jsou splněné podmínky účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Neznámý stav: pozorování neúplné"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Plán pozastaven"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, vymyšlená postava, je na reportáži v místě se slabým signálem. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešná eskalace by pro něj znamenala, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, zatímco on jen nemá signál."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Samotné ticho nic nedokazuje. Mlčení se počítá jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a nevratný krok se nespustí."]
+title = "Jak plán pomáhá"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví, přátelé se neosloví a nic se nepředá."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["Rozhoduje, kolik kanálů bylo po celé sedmidenní okno ověřeně zdravých: plán chce aspoň dva ze tří, tady je jen jeden."]
+title = "Rozhodující okamžik"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale nechrání tebe ani tvé zdroje: nešifruje komunikaci, neskrývá polohu a nikoho nevaruje v reálném čase."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+scenario = "channel-outage"
+
+[extra.story]
+name = "Tomáš"
+paragraph = "Tomáš, vymyšlená postava, je na reportáži v místě se slabým signálem. Uprostřed týdne padne SMS brána a monitor Git kanálu nic nehlásí. Falešná eskalace by pro něj znamenala, že ho přátelé začnou hledat a jeho podklady dostanou editor a právník, zatímco on jen nemá signál."
+perex = "Tomáš je na reportáži a signál je slabý. Když spadne spojení, z ticha se nepozná, jestli mlčí on, nebo síť. Plán to nehádá: zastaví se, přátel se neptá a nic nepředá."
+sentence = "Tomáš pracuje tam, kde vypadává signál, a nechce, aby si někdo výpadek vyložil jako jeho mlčení."
 
 [[extra.templates]]
 id = "journalist"

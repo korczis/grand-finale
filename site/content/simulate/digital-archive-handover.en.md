@@ -436,7 +436,7 @@ outcome = "The (made-up) family archive goes to Jana's brother alone, exactly on
 situation = "Jana does not answer the challenge. All three ways the plan tried to reach her verifiably worked the whole time, and two of her three friends confirm they could not reach her."
 
 [extra.story.audience]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"

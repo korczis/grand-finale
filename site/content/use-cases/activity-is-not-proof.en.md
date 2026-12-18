@@ -35,7 +35,7 @@ path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
@@ -178,6 +178,93 @@ id = "activity-is-not-confirmation"
 path = "en/rules/activity-is-not-confirmation/"
 status = "implemented"
 title = "Neither activity nor a link fetch is a confirmation"
+
+[extra.sheet]
+lead = "New commits appear in the repository and a post has gone out. It looks as if Tomáš is fine. But all of that can run without him, so the plan waits for a deliberate answer."
+name = "Tomáš"
+
+[[extra.sheet.else]]
+then = "Valid when bound to the challenge"
+when = "A signed reply carried by a commit"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Evidence rejected"
+offset = "+3h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Activity recorded, confirms nothing"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Activity recorded, confirms nothing"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Activity recorded, confirms nothing"
+offset = "+4d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is not met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, a made-up character, has a lot set up in advance: backups, posts and regular payments. From outside he always seems to be at work. If the plan trusted such traces, they would calm it even when Tomáš has long been unable to answer."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The plan tells an answer from activity. An answer is deliberate, belongs to one challenge and carries a signature or a code. Activity is everything else. The plan writes it down to show that it knows about it, but it does not close the cycle. Clicking a link is not enough either, because scanners often open the links in mail."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["A scanner opened the link and the plan rejected it as a machine. The commit, the post and the transaction were written down as activity. The ways to reach Tomáš worked the whole time, so after 7 days the window ended as verified silence. The plan wrote to Ana, Ben and Cyril. None of them signed anything within 3 days. Without their agreement it cannot go on, so the plan stopped."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan does not claim that Tomáš was not behind the activity. It only does not count it. A commit that carries a signed answer to the challenge would count. And neither silence nor a pause says anything about what is happening to Tomáš."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8"
+scenario = "automated-activity"
 
 [extra.sim]
 cycles = 1
@@ -475,67 +562,8 @@ then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.story]
-course = "A scanner opened the link and the plan rejected it as a machine. The commit, the post and the transaction were written down as activity. The ways to reach Tomáš worked the whole time, so after 7 days the window ended as verified silence. The plan wrote to Ana, Ben and Cyril. None of them signed anything within 3 days. Without their agreement it cannot go on, so the plan stopped."
-limit = "The plan does not claim that Tomáš was not behind the activity. It only does not count it. A commit that carries a signed answer to the challenge would count. And neither silence nor a pause says anything about what is happening to Tomáš."
 name = "Tomáš"
 paragraph = "After 3 hours an automatic scanner opened the link in the e-mail. Then came a commit, a post prepared in advance and a transaction on a blockchain. But Tomáš himself did not answer. The plan wrote the activity down and counted it neither for him nor against him. After 7 days it asked his friends, no signature came within 3 days and the plan stopped. Nothing was handed over."
 perex = "New commits appear in the repository and a post has gone out. It looks as if Tomáš is fine. But all of that can run without him, so the plan waits for a deliberate answer."
 sentence = "Automatic jobs keep running for Tomáš, but the plan does not take their activity for an answer."
-setup = "The plan tells an answer from activity. An answer is deliberate, belongs to one challenge and carries a signature or a code. Activity is everything else. The plan writes it down to show that it knows about it, but it does not close the cycle. Clicking a link is not enough either, because scanners often open the links in mail."
-stakes = "Tomáš, a made-up character, has a lot set up in advance: backups, posts and regular payments. From outside he always seems to be at work. If the plan trusted such traces, they would calm it even when Tomáš has long been unable to answer."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Evidence rejected"
-offset = "+3h"
-times = 1
-
-[[extra.story.moments]]
-label = "Activity recorded, confirms nothing"
-offset = "+1d"
-times = 1
-
-[[extra.story.moments]]
-label = "Activity recorded, confirms nothing"
-offset = "+2d"
-times = 1
-
-[[extra.story.moments]]
-label = "Activity recorded, confirms nothing"
-offset = "+4d"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' window ends"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' quorum is not met"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "The plan pauses"
-offset = "+10d"
-times = 1
 +++

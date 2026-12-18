@@ -20,14 +20,14 @@ prompt = "Jeden scénář prošel. Dokládá to, že jsou produkční kanály a 
 title_tag = "Procvič plán dřív, než mu začneš věřit · Grand Finale"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít chce plán provozovat na vlastních strojích a každé jeho pravidlo si nejdřív přečíst a vyzkoušet."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"

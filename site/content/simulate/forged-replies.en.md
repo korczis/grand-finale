@@ -537,7 +537,7 @@ outcome = "Every forgery is rejected with a specific reason; cycle 1 ends as sil
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
 
 [extra.story.audience]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"

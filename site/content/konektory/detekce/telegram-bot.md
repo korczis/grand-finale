@@ -30,21 +30,21 @@ status_label = "navrženo"
 title_tag = "Potvrzení přes Telegram bota · Grand Finale"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš pracuje tam, kde vypadává signál, a nechce, aby si někdo výpadek vyložil jako jeho mlčení."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"

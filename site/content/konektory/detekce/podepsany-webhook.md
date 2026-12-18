@@ -30,7 +30,7 @@ status_label = "navrženo"
 title_tag = "Potvrzení podepsaným webhookem z vlastního nástroje"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít chce plán provozovat na vlastních strojích a každé jeho pravidlo si nejdřív přečíst a vyzkoušet."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"

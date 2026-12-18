@@ -21,10 +21,10 @@ og_alt = "Co uvidí přítel, když ho požádáš o potvrzení – Karta Grand 
 og_image = "social/cs/audience-family-friends.png"
 path = "pro-koho/rodina-a-pratele/"
 portrait = "img/persona-family-friends.webp"
-situation = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
 steps = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
 templates = []
 title_tag = "Co uvidí přítel, když ho požádáš o potvrzení · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
@@ -520,6 +520,92 @@ id = "quorum-of-friends"
 path = "pravidla/shoda-pratel/"
 status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[extra.sheet]
+lead = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana s ní včera mluvila, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
+name = "Ana"
+
+[[extra.sheet.else]]
+then = "Jedno potvrzené setkání (podle plánu) cyklus uzavře."
+when = "Po platném potvrzení"
+
+[[extra.sheet.else]]
+then = "Rozporné potvrzení téhož přítele se počítá jako zdržení a označí se; shoda přátel je neurčitá a plán se pozastaví."
+when = "Při neznámém stavu"
+
+[[extra.sheet.else]]
+then = "Teprve když dva ze tří přátel potvrdí, že Janu nezastihli, může plán pokračovat ke shodě serverů plánu."
+when = "Když jsou splněné podmínky účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: zastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Přátelé nemusí hádat. Každý potvrzuje pod svou registrovanou identitou a se svým důvodem, a jediné potvrzené setkání cyklus uzavře."]
+title = "Jak plán pomáhá"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Janino okno vypršelo a kanály prokazatelně fungovaly.", "Ana, Ben a Cyril dostanou žádost s platností tři dny.", "Ana podepíše: zastihla jsem ji (důvod zůstává u ní, ukládá se jen otisk).", "Cyklus se uzavře jako potvrzený; další výzva přijde podle plánu."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["Rozhoduje platné potvrzení přítele, podepsané jeho klíčem v okně přátel. Potvrzení pro jiný plán, jiný cyklus nebo od neregistrované osoby se odmítne."]
+title = "Rozhodující okamžik"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Tvůj podpis nepotvrzuje, že je Jana v pořádku, jen to, zda jsi ji zastihla. Za tebe to Grand Finale neověří."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+scenario = "friend-confirms-contact"
+
+[extra.story]
+name = "Ana"
+paragraph = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
+perex = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana s ní včera mluvila, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
+sentence = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
 
 [extra.use_case]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."

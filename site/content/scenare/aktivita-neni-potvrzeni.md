@@ -35,7 +35,7 @@ path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
 [[extra.audiences]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš pracuje tam, kde vypadává signál, a nechce, aby si někdo výpadek vyložil jako jeho mlčení."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
@@ -178,6 +178,93 @@ id = "activity-is-not-confirmation"
 path = "pravidla/aktivita-neni-potvrzeni/"
 status = "implemented"
 title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[extra.sheet]
+lead = "V repozitáři přibývají commity a na síti vyšel příspěvek. Vypadá to, že je Tomáš v pořádku. Jenže to všechno umí běžet i bez něj, a plán proto čeká na vědomou odpověď."
+name = "Tomáš"
+
+[[extra.sheet.else]]
+then = "Platná, pokud je vázaná na výzvu"
+when = "Podepsaná odpověď nesená commitem"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+3h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+4d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel nesplněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Plán pozastaven"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, vymyšlená postava, má spoustu věcí nastavených dopředu: zálohy, příspěvky i pravidelné platby. Zvenku to vypadá, že pořád pracuje. Kdyby plán věřil takovým stopám, uklidnily by ho i ve chvíli, kdy Tomáš už dávno odpovědět nemůže."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Plán rozlišuje odpověď a aktivitu. Odpověď je vědomá, patří k jedné výzvě a nese podpis nebo kód. Aktivita je všechno ostatní. Tu plán zapíše, aby bylo vidět, že o ní ví, ale cyklus jí nezavře. Kliknutí na odkaz také nestačí, protože odkazy v poště běžně otevírají skenery."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Skener otevřel odkaz a plán to odmítl jako automat. Commit, příspěvek a transakce se zapsaly jako aktivita. Cesty k Tomášovi po celou dobu fungovaly, a tak okno po 7 dnech skončilo jako ověřené ticho. Plán oslovil Anu, Bena a Cyrila. Ani jeden během 3 dnů nic nepodepsal. Bez jejich shody nejde pokračovat, a plán se proto zastavil."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Plán netvrdí, že za aktivitou Tomáš nestál. Jen ji nepočítá. Commit, který nese podepsanou odpověď na výzvu, by naopak platil. A ani ticho, ani pauza neříkají nic o tom, co se s Tomášem děje."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:34dcc6fd707db14d8a4789a9a2f4cd0629838c915f016568829d0ac489e343a8"
+scenario = "automated-activity"
 
 [extra.sim]
 cycles = 1
@@ -475,67 +562,8 @@ then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.story]
-course = "Skener otevřel odkaz a plán to odmítl jako automat. Commit, příspěvek a transakce se zapsaly jako aktivita. Cesty k Tomášovi po celou dobu fungovaly, a tak okno po 7 dnech skončilo jako ověřené ticho. Plán oslovil Anu, Bena a Cyrila. Ani jeden během 3 dnů nic nepodepsal. Bez jejich shody nejde pokračovat, a plán se proto zastavil."
-limit = "Plán netvrdí, že za aktivitou Tomáš nestál. Jen ji nepočítá. Commit, který nese podepsanou odpověď na výzvu, by naopak platil. A ani ticho, ani pauza neříkají nic o tom, co se s Tomášem děje."
 name = "Tomáš"
 paragraph = "Po 3 hodinách otevřel odkaz v e-mailu automatický skener. Pak přibyl commit, vyšel předem připravený příspěvek a proběhla transakce na blockchainu. Tomáš sám ale neodpověděl. Plán aktivitu zapsal a nepočítal ji ani pro něj, ani proti němu. Po 7 dnech se zeptal přátel, žádný podpis během 3 dnů nepřišel a plán se zastavil. Nic se nepředalo."
 perex = "V repozitáři přibývají commity a na síti vyšel příspěvek. Vypadá to, že je Tomáš v pořádku. Jenže to všechno umí běžet i bez něj, a plán proto čeká na vědomou odpověď."
 sentence = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
-setup = "Plán rozlišuje odpověď a aktivitu. Odpověď je vědomá, patří k jedné výzvě a nese podpis nebo kód. Aktivita je všechno ostatní. Tu plán zapíše, aby bylo vidět, že o ní ví, ale cyklus jí nezavře. Kliknutí na odkaz také nestačí, protože odkazy v poště běžně otevírají skenery."
-stakes = "Tomáš, vymyšlená postava, má spoustu věcí nastavených dopředu: zálohy, příspěvky i pravidelné platby. Zvenku to vypadá, že pořád pracuje. Kdyby plán věřil takovým stopám, uklidnily by ho i ve chvíli, kdy Tomáš už dávno odpovědět nemůže."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Důkaz odmítnut"
-offset = "+3h"
-times = 1
-
-[[extra.story.moments]]
-label = "Aktivita zaznamenána, nepotvrzuje"
-offset = "+1d"
-times = 1
-
-[[extra.story.moments]]
-label = "Aktivita zaznamenána, nepotvrzuje"
-offset = "+2d"
-times = 1
-
-[[extra.story.moments]]
-label = "Aktivita zaznamenána, nepotvrzuje"
-offset = "+4d"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno přátel skončilo"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Shoda přátel nesplněna"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Plán pozastaven"
-offset = "+10d"
-times = 1
 +++

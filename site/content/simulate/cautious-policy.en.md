@@ -422,7 +422,7 @@ outcome = "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not 
 situation = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
 
 [extra.story.audience]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"

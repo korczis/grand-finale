@@ -34,7 +34,7 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
@@ -191,6 +191,85 @@ id = "unknown-is-not-silence"
 path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
+
+[extra.sheet]
+lead = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana s ní ale před chvílí mluvila. Stačí její jediný podpis a nic dalšího se nestane."
+name = "Ana"
+
+[[extra.sheet.else]]
+then = "Odmítnuto"
+when = "Potvrzení pro jinou revizi plánu"
+
+[[extra.sheet.else]]
+then = "Nepočítá se"
+when = "Potvrzení po konci okna přátel"
+
+[[extra.sheet.else]]
+then = "Zdržení a označení, pauza"
+when = "Stejný přítel podepíše „nezastihla“ a pak „zastihla“"
+
+[[extra.sheet.else]]
+then = "Cyklus je potvrzený hned, druhý podpis nic nezmění"
+when = "Stejný přítel podepíše „zastihla“ a pak „nezastihla“"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: zastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Ana, vymyšlená postava, je Janina kamarádka. Jednoho dne jí přijde žádost, aby potvrdila, jestli Janu zastihla. Nechce hádat a nechce nic pokazit. Potřebuje vědět, co přesně podepisuje, za koho mluví a co se stane potom. Janě zase záleží na tom, aby obyčejné zpoždění nespustilo víc, než je nutné."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Jana si vybrala tři přátele a každý má vlastní klíč. Plán se jich smí zeptat až po 7 dnech ověřeného ticha a na odpověď jim dává 3 dny. Jediný podpis „zastihla jsem ji“ cyklus zavře. K pokračování by naopak musely přijít dva podpisy, že ji nezastihli. Ana tak sama nic nespustí, ale sama může všechno zastavit."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Okno na odpověď skončilo a plán oslovil všechny tři přátele. Ana Janě zavolala a druhý den podepsala, že ji zastihla. Plán její podpis ověřil: patřil registrované přítelkyni, tomuto plánu a této žádosti. Cyklus se proto zavřel jako potvrzený. Servery se už na nic neptaly, ochranná lhůta se nespustila a nikdo nic nedostal."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Podpis říká jen to, že Ana Janu zastihla. Neříká, jak se Janě daří, a plán to z něj nevyvozuje. Platí pro jediný cyklus a jedinou žádost. A jestli Ana mluví pravdu, to za ni žádný program neověří."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:cca47b75173a09e2d8c95f25ba796741040a3b9bf53fd900edfd8f4eac48d0e8"
+scenario = "friend-confirms-contact"
 
 [extra.sim]
 cycles = 1
@@ -388,47 +467,8 @@ then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.story]
-course = "Okno na odpověď skončilo a plán oslovil všechny tři přátele. Ana Janě zavolala a druhý den podepsala, že ji zastihla. Plán její podpis ověřil: patřil registrované přítelkyni, tomuto plánu a této žádosti. Cyklus se proto zavřel jako potvrzený. Servery se už na nic neptaly, ochranná lhůta se nespustila a nikdo nic nedostal."
-limit = "Podpis říká jen to, že Ana Janu zastihla. Neříká, jak se Janě daří, a plán to z něj nevyvozuje. Platí pro jediný cyklus a jedinou žádost. A jestli Ana mluví pravdu, to za ni žádný program neověří."
 name = "Ana"
 paragraph = "Jana nestihla odpovědět do 7 dní a cesty k ní přitom fungovaly. Plán proto požádal o potvrzení Anu, Bena a Cyrila. Ana se s Janou spojila a druhý den podepsala, že ji zastihla. Důvod si nechala pro sebe, plán drží jen jeho otisk. Cyklus se hned zavřel. Ben a Cyril už odpovídat nemuseli, nikdo nic nedostal a další výzva přijde podle plánu."
 perex = "Jana neodpověděla na výzvu, a tak se plán obrátil na její přátele. Ana s ní ale před chvílí mluvila. Stačí její jediný podpis a nic dalšího se nestane."
 sentence = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
-setup = "Jana si vybrala tři přátele a každý má vlastní klíč. Plán se jich smí zeptat až po 7 dnech ověřeného ticha a na odpověď jim dává 3 dny. Jediný podpis „zastihla jsem ji“ cyklus zavře. K pokračování by naopak musely přijít dva podpisy, že ji nezastihli. Ana tak sama nic nespustí, ale sama může všechno zastavit."
-stakes = "Ana, vymyšlená postava, je Janina kamarádka. Jednoho dne jí přijde žádost, aby potvrdila, jestli Janu zastihla. Nechce hádat a nechce nic pokazit. Potřebuje vědět, co přesně podepisuje, za koho mluví a co se stane potom. Janě zase záleží na tom, aby obyčejné zpoždění nespustilo víc, než je nutné."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: zastihl/a"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrdil kontakt, cyklus uzavřen"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "Cyklus uzavřen"
-offset = "+8d"
-times = 1
 +++

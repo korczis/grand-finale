@@ -21,10 +21,10 @@ og_alt = "Když vypadne infrastruktura a pak se obnoví – Karta Grand Finale s
 og_image = "social/cs/audience-conflict-zones.png"
 path = "pro-koho/konfliktni-oblasti/"
 portrait = "img/persona-conflict-zones.webp"
-situation = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
 steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
 templates = []
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
+views = ["story", "a4"]
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
@@ -347,6 +347,137 @@ id = "unknown-is-not-silence"
 path = "pravidla/neznamy-stav/"
 status = "implemented"
 title = "Neznámý stav není mlčení"
+
+[extra.sheet]
+lead = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned. Počká na nové kolo, ve kterém se dva ze tří serverů shodnou."
+name = "Amira"
+
+[[extra.sheet.else]]
+then = "Platná odpověď od Amiry nebo její odvolání kdykoli do konce ochranné lhůty akci zastaví, i když dorazí pozdě."
+when = "Po platném potvrzení"
+
+[[extra.sheet.else]]
+then = "Když se servery neshodnou ani v posledním kole, plán se pozastaví."
+when = "Při neznámém stavu"
+
+[[extra.sheet.else]]
+then = "Účinek nastane až po shodě a ochranné lhůtě. V tomto scénáři od Amiry žádná zpráva nepřijde. Zpráva, která by dorazila až po účinku, se jen zaznamená jako pozdní: účinek platí a historie se nepřepisuje."
+when = "Když jsou splněné podmínky účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu vidí jiný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Kolo bez shody"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+11d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+12d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Když servery vidí každý něco jiného, nic se nezamete pod koberec: kolo selže, plán čeká a po obnově rozhodne nové kolo nad stejným, ověřitelným stavem."]
+title = "Jak plán pomáhá"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "decision"
+text = ["Rozhoduje, zda se aspoň dva ze tří Amiřiných serverů shodnou na stejném plánu, cyklu, účinku, kole, stavu důkazů a termínu."]
+title = "Rozhodující okamžik"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Grand Finale tě v terénu nechrání: nevolá pomoc, nikoho nevaruje v reálném čase a o tvé bezpečnosti nic neví."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+scenario = "partition-recovery"
+
+[extra.story]
+name = "Amira"
+paragraph = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
+perex = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned. Počká na nové kolo, ve kterém se dva ze tří serverů shodnou."
+sentence = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
 
 [extra.use_case]
 description = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto počká, až se dva ze tří shodnou."

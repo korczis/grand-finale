@@ -21,7 +21,7 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
 fiction = "made-up character"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
@@ -30,7 +30,7 @@ title = "A digital legacy you stay in control of"
 you_if = "This is you if you want to decide in advance who receives the family photographs and letters, and never by mistake."
 
 [[extra.items]]
-description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
+description = "Ana is asked by Jana's plan for a signature and wants to know exactly what she confirms."
 fiction = "made-up character"
 image = "gen/audience-friend.svg"
 path = "en/for/family-and-friends/"
@@ -39,7 +39,7 @@ title = "What a friend sees when asked to confirm"
 you_if = "This is you if someone close asked you to confirm, and you want to know what your signature means and what it does not."
 
 [[extra.items]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
 fiction = "made-up character"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
@@ -48,7 +48,7 @@ title = "A journalist off the grid: an outage is not silence"
 you_if = "This is you if you work where the signal drops out, and you do not want an outage read as your silence."
 
 [[extra.items]]
-description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
+description = "Petra wants only the people she chose to get her confidential documents, and to be able to stop it until the last moment."
 fiction = "made-up character"
 image = "gen/audience-bundle.svg"
 path = "en/for/whistleblowers/"
@@ -57,7 +57,7 @@ title = "A confidential bundle with its own handover conditions"
 you_if = "This is you if you want confidential documents to reach only the people you choose, and only under the conditions you set."
 
 [[extra.items]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
 fiction = "made-up character"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -66,7 +66,7 @@ title = "When infrastructure fails and then comes back"
 you_if = "This is you if you work in an unstable region and want to know what the plan does when its nodes lose each other for a while."
 
 [[extra.items]]
-description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
+description = "Vít wants to run the plan on his own machines, and to read and try every rule of it first."
 fiction = "made-up character"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
@@ -75,7 +75,7 @@ title = "For integrators and self-hosters: one plan, one decision"
 you_if = "This is you if you want to run the plan on your own machines and read every rule first."
 
 [[extra.items]]
-description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
+description = "Marek holds the whole project alone and wants to name in advance who takes over if he goes quiet."
 fiction = "made-up character"
 image = "gen/audience-successor.svg"
 path = "en/for/maintainers-and-founders/"

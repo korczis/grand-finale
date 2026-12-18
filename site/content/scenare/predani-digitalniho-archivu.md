@@ -34,7 +34,7 @@ path = "akademie/plan-predem/"
 title = "Nejdřív rozhodni, potom nastav plán"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
@@ -915,6 +915,106 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
 
+[extra.sheet]
+lead = "Jana chce, aby rodinné fotografie dostal jednou její bratr a nikdo jiný. Samotné ticho ale nic neznamená. Plán proto nejdřív ověří, že cesty k ní fungovaly, zeptá se přátel a ještě den počká."
+name = "Jana"
+
+[[extra.sheet.else]]
+then = "Cyklus se uzavře, nic se nepředá"
+when = "Jana se ozve kdykoli před koncem ochranné lhůty"
+
+[[extra.sheet.else]]
+then = "Neznámý stav, plán počká"
+when = "U dvou ze tří cest nejde ověřit, že fungovaly"
+
+[[extra.sheet.else]]
+then = "Potvrzení je málo, plán počká"
+when = "Potvrdí jen jeden přítel"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Jana, vymyšlená postava, roky třídí rodinné fotografie, nahrávky a dopisy. Ví přesně, kdo je má jednou dostat: její bratr a nikdo jiný. Bojí se dvou věcí. Že archiv skončí zamčený za heslem, které nikdo nezná. A že se vydá na cestu omylem, jen proto, že byla chvíli bez signálu."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Výzva přijde každých 14 dní třemi cestami a Jana má 7 dní na odpověď. Když se neozve, smí se plán zeptat tří přátel. Dál pokračuje, jen když dva z nich podepíšou, že ji nezastihli, a když se na stejném stavu shodnou dva ze tří serverů. Nakonec běží ochranná lhůta 24 hodin. Dokud neskončí, má Jana poslední slovo."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Výzva odešla a 7 dní na ni nikdo neodpověděl. Cesty k Janě po celou dobu fungovaly, takže šlo o ověřené ticho, ne o výpadek. Ana podepsala, že Janu nezastihla, a po 6 hodinách totéž podepsal Ben. Cyril se neozval a nebylo to potřeba. Když okno přátel skončilo, dva servery se shodly. Uplynulo 24 hodin bez odvolání a archiv dostal Janin bratr, právě jednou."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Plán neví, proč Jana mlčí, a nic o tom netvrdí. Není to závěť: nepřevádí majetek ani dědická práva. Osobní dopis pro dceru v plánu je, ale žádný jeho krok ho nepředává."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+scenario = "family-archive-handover"
+
 [extra.sim]
 cycles = 1
 data = "sim/family-archive-handover.json"
@@ -1262,72 +1362,8 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [extra.story]
-course = "Výzva odešla a 7 dní na ni nikdo neodpověděl. Cesty k Janě po celou dobu fungovaly, takže šlo o ověřené ticho, ne o výpadek. Ana podepsala, že Janu nezastihla, a po 6 hodinách totéž podepsal Ben. Cyril se neozval a nebylo to potřeba. Když okno přátel skončilo, dva servery se shodly. Uplynulo 24 hodin bez odvolání a archiv dostal Janin bratr, právě jednou."
-limit = "Plán neví, proč Jana mlčí, a nic o tom netvrdí. Není to závěť: nepřevádí majetek ani dědická práva. Osobní dopis pro dceru v plánu je, ale žádný jeho krok ho nepředává."
 name = "Jana"
 paragraph = "Janě přišla výzva e-mailem, SMS a do Git repozitáře. Sedm dní neodpověděla, i když všechny tři cesty fungovaly. Plán se proto zeptal Any, Bena a Cyrila. Ana a Ben podepsali, že Janu nezastihli. Po třech dnech se okno přátel zavřelo a dva ze tří serverů potvrdily stejný stav. Pak běžela ochranná lhůta 24 hodin, ve které by Jana všechno zastavila jedním podpisem. Neozvala se, a tak archiv dostal její bratr. Archiv je vymyšlený a nic se doopravdy neodeslalo."
 perex = "Jana chce, aby rodinné fotografie dostal jednou její bratr a nikdo jiný. Samotné ticho ale nic neznamená. Plán proto nejdřív ověří, že cesty k ní fungovaly, zeptá se přátel a ještě den počká."
 sentence = "Jana se neozve a rodinný archiv dostane její bratr, ale až po hlasu dvou přátel, shodě serverů a ochranné lhůtě."
-setup = "Výzva přijde každých 14 dní třemi cestami a Jana má 7 dní na odpověď. Když se neozve, smí se plán zeptat tří přátel. Dál pokračuje, jen když dva z nich podepíšou, že ji nezastihli, a když se na stejném stavu shodnou dva ze tří serverů. Nakonec běží ochranná lhůta 24 hodin. Dokud neskončí, má Jana poslední slovo."
-stakes = "Jana, vymyšlená postava, roky třídí rodinné fotografie, nahrávky a dopisy. Ví přesně, kdo je má jednou dostat: její bratr a nikdo jiný. Bojí se dvou věcí. Že archiv skončí zamčený za heslem, které nikdo nezná. A že se vydá na cestu omylem, jen proto, že byla chvíli bez signálu."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno přátel skončilo"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Shoda přátel splněna"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná kolo shody serverů"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Server plánu potvrzuje stejný stav"
-offset = "+10d1h"
-times = 2
-
-[[extra.story.moments]]
-label = "Servery plánu se shodly, běží ochranná lhůta"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Simulovaný účinek (nic se neodešle)"
-offset = "+11d1h"
-times = 1
 +++

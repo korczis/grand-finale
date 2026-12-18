@@ -35,14 +35,14 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -183,6 +183,77 @@ id = "deliberate-confirmation"
 path = "en/rules/deliberate-confirmation/"
 status = "implemented"
 title = "A deliberate confirmation closes the cycle"
+
+[extra.sheet]
+lead = "Klára takes photographs in the mountains and answers the challenge late. Meanwhile the plan has begun to ask her friends. That is all right: until something is handed over, a late answer counts too."
+name = "Klára"
+
+[[extra.sheet.else]]
+then = "Not counted"
+when = "A reply made out for another cycle"
+
+[[extra.sheet.else]]
+then = "Recorded as late"
+when = "A reply after the effect"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+7d2h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Valid late reply: stand-down"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Klára, a made-up character, takes photographs in the mountains and is sometimes out of reach for a few days. If she fell silent for long, an editor and a lawyer should receive her material. But she does not want it to set off only because her way down took longer. And she does not want to watch the clock every week."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days and there are 7 days to answer. When the time is up, the plan first asks her friends and gives them 3 days. All that time, and during the hold as well, Klára may answer late. A valid answer to the same challenge is enough. A valid late answer weighs as much as a stand-down."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The window ended with no answer and the plan wrote to three friends. Ana signed that she could not reach Klára. The plan was still waiting for a second signature when Klára's answer came, 1 day after the deadline. The plan checked her key and that the answer belonged to this challenge. It wrote it down as late but valid and closed the cycle. The nodes never took part."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Verified silence does not mean that Klára saw the challenge. It means only that the ways to reach her worked, as reported. If you know you will be away longer, set a longer window. An answer that comes after the handover is only written down and takes nothing back."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
+scenario = "late-confirmation"
 
 [extra.sim]
 cycles = 1
@@ -384,47 +455,8 @@ then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.story]
-course = "The window ended with no answer and the plan wrote to three friends. Ana signed that she could not reach Klára. The plan was still waiting for a second signature when Klára's answer came, 1 day after the deadline. The plan checked her key and that the answer belonged to this challenge. It wrote it down as late but valid and closed the cycle. The nodes never took part."
-limit = "Verified silence does not mean that Klára saw the challenge. It means only that the ways to reach her worked, as reported. If you know you will be away longer, set a longer window. An answer that comes after the handover is only written down and takes nothing back."
 name = "Klára"
 paragraph = "Klára spent a week on a ridge with no signal and missed the time to answer. The reports said the ways to reach her worked, so the plan asked her friends. After only 2 hours Ana signed that she could not reach Klára. But the next day Klára came down to the valley and signed an answer to the first challenge. It was late, but it was valid. The plan closed the cycle, did not wait for the other friends, and nobody received anything."
 perex = "Klára takes photographs in the mountains and answers the challenge late. Meanwhile the plan has begun to ask her friends. That is all right: until something is handed over, a late answer counts too."
 sentence = "Klára answers a day after the deadline, and her signature still stops everything."
-setup = "A challenge comes every 14 days and there are 7 days to answer. When the time is up, the plan first asks her friends and gives them 3 days. All that time, and during the hold as well, Klára may answer late. A valid answer to the same challenge is enough. A valid late answer weighs as much as a stand-down."
-stakes = "Klára, a made-up character, takes photographs in the mountains and is sometimes out of reach for a few days. If she fell silent for long, an editor and a lawyer should receive her material. But she does not want it to set off only because her way down took longer. And she does not want to watch the clock every week."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+7d2h"
-times = 1
-
-[[extra.story.moments]]
-label = "Valid late reply: stand-down"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "The cycle closes"
-offset = "+8d"
-times = 1
 +++

@@ -35,14 +35,14 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -183,6 +183,77 @@ id = "deliberate-confirmation"
 path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
 title = "Vědomé potvrzení uzavře cyklus"
+
+[extra.sheet]
+lead = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
+name = "Klára"
+
+[[extra.sheet.else]]
+then = "Nepočítá se"
+when = "Odpověď vystavená pro jiný cyklus"
+
+[[extra.sheet.else]]
+then = "Zaznamenána jako pozdní"
+when = "Odpověď až po účinku"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+7d2h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Pozdní platná odpověď: odvolání"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Klára, vymyšlená postava, fotí v horách a občas je pár dní mimo dosah. Kdyby se odmlčela nadlouho, mají její podklady dostat redaktor a právník. Nechce ale, aby se rozjely jen kvůli zpožděnému sestupu. A nechce kvůli tomu každý týden hlídat hodiny."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Výzva přijde každých 14 dní a na odpověď je 7 dní. Když termín uplyne, plán se nejdřív ptá přátel a dává jim 3 dny. Po celou tu dobu i během ochranné lhůty smí Klára odpovědět pozdě. Stačí platná odpověď na stejnou výzvu. Platná pozdní odpověď má stejnou váhu jako odvolání."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Okno skončilo bez odpovědi a plán oslovil tři přátele. Ana podepsala, že Kláru nezastihla. Na druhý podpis se ještě čekalo, když přišla Klářina odpověď, 1 den po termínu. Plán ověřil její klíč i to, že patří k této výzvě. Zapsal ji jako pozdní, ale platnou, a cyklus zavřel. Servery se vůbec nezapojily."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Ověřené ticho neznamená, že Klára výzvu viděla. Znamená jen, že cesty k ní podle hlášení fungovaly. Kdo ví, že bude mimo déle, ať si nastaví delší okno. Odpověď, která přijde až po předání, se jen zapíše a nic nevrátí."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:659da8acd88c743da46ee42c4c2ce66c7a708f12971991c895a759a2350fa3d2"
+scenario = "late-confirmation"
 
 [extra.sim]
 cycles = 1
@@ -384,47 +455,8 @@ then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.story]
-course = "Okno skončilo bez odpovědi a plán oslovil tři přátele. Ana podepsala, že Kláru nezastihla. Na druhý podpis se ještě čekalo, když přišla Klářina odpověď, 1 den po termínu. Plán ověřil její klíč i to, že patří k této výzvě. Zapsal ji jako pozdní, ale platnou, a cyklus zavřel. Servery se vůbec nezapojily."
-limit = "Ověřené ticho neznamená, že Klára výzvu viděla. Znamená jen, že cesty k ní podle hlášení fungovaly. Kdo ví, že bude mimo déle, ať si nastaví delší okno. Odpověď, která přijde až po předání, se jen zapíše a nic nevrátí."
 name = "Klára"
 paragraph = "Klára byla týden na hřebeni bez signálu a okno na odpověď jí uteklo. Cesty k ní přitom podle hlášení fungovaly, a plán se proto zeptal přátel. Ana už po 2 hodinách podepsala, že Kláru nezastihla. Jenže druhý den sešla Klára do údolí a podepsala odpověď na původní výzvu. Přišla pozdě, ale platila. Plán cyklus zavřel, na další přátele nečekal a nikdo nic nedostal."
 perex = "Klára fotí v horách a na výzvu odpoví pozdě. Plán se mezitím začal ptát přátel. Nevadí: dokud se nic nepředalo, platí i pozdní odpověď."
 sentence = "Klára odpoví až den po termínu a její podpis přesto všechno zastaví."
-setup = "Výzva přijde každých 14 dní a na odpověď je 7 dní. Když termín uplyne, plán se nejdřív ptá přátel a dává jim 3 dny. Po celou tu dobu i během ochranné lhůty smí Klára odpovědět pozdě. Stačí platná odpověď na stejnou výzvu. Platná pozdní odpověď má stejnou váhu jako odvolání."
-stakes = "Klára, vymyšlená postava, fotí v horách a občas je pár dní mimo dosah. Kdyby se odmlčela nadlouho, mají její podklady dostat redaktor a právník. Nechce ale, aby se rozjely jen kvůli zpožděnému sestupu. A nechce kvůli tomu každý týden hlídat hodiny."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+7d2h"
-times = 1
-
-[[extra.story.moments]]
-label = "Pozdní platná odpověď: odvolání"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "Cyklus uzavřen"
-offset = "+8d"
-times = 1
 +++

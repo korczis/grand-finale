@@ -21,7 +21,7 @@ label = "Domů"
 path = ""
 
 [[extra.items]]
-description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
+description = "Jana chce předem určit, kdo jednou dostane rodinné fotografie a dopisy, a nechce, aby se to stalo omylem."
 fiction = "vymyšlená postava"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
@@ -30,7 +30,7 @@ title = "Digitální pozůstalost, kterou máš pod kontrolou"
 you_if = "Tohle jsi ty, pokud chceš předem určit, kdo dostane rodinné fotografie a dopisy, a nechceš, aby se to stalo omylem."
 
 [[extra.items]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
 fiction = "vymyšlená postava"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
@@ -39,7 +39,7 @@ title = "Co uvidí přítel, když ho požádáš o potvrzení"
 you_if = "Tohle jsi ty, pokud tě někdo blízký požádal o potvrzení a chceš vědět, co tvůj podpis znamená a co ne."
 
 [[extra.items]]
-description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
+description = "Tomáš pracuje tam, kde vypadává signál, a nechce, aby si někdo výpadek vyložil jako jeho mlčení."
 fiction = "vymyšlená postava"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
@@ -48,7 +48,7 @@ title = "Novinář bez signálu: výpadek není mlčení"
 you_if = "Tohle jsi ty, pokud pracuješ tam, kde signál vypadává, a nechceš, aby výpadek někdo vykládal jako tvé mlčení."
 
 [[extra.items]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra chce, aby její důvěrné dokumenty dostali jen lidé, které si vybrala, a aby to mohla do poslední chvíle zastavit."
 fiction = "vymyšlená postava"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
@@ -57,7 +57,7 @@ title = "Důvěrný balík s vlastními podmínkami předání"
 you_if = "Tohle jsi ty, pokud chceš, aby důvěrné dokumenty dostali jen lidé, které vybereš, a jen za podmínek, které určíš."
 
 [[extra.items]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
 fiction = "vymyšlená postava"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -66,7 +66,7 @@ title = "Když vypadne infrastruktura a pak se obnoví"
 you_if = "Tohle jsi ty, pokud pracuješ v nejisté oblasti a chceš vědět, co plán udělá, když se jeho servery na čas ztratí."
 
 [[extra.items]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít chce plán provozovat na vlastních strojích a každé jeho pravidlo si nejdřív přečíst a vyzkoušet."
 fiction = "vymyšlená postava"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
@@ -75,7 +75,7 @@ title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 you_if = "Tohle jsi ty, pokud chceš plán provozovat na vlastních strojích a každé pravidlo si nejdřív přečíst."
 
 [[extra.items]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
 fiction = "vymyšlená postava"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"

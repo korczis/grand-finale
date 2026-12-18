@@ -34,21 +34,21 @@ path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
 [[extra.audiences]]
-description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
+description = "Vít chce plán provozovat na vlastních strojích a každé jeho pravidlo si nejdřív přečíst a vyzkoušet."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -503,6 +503,113 @@ path = "pravidla/shoda-uzlu/"
 status = "simulated"
 title = "Shoda serverů na stejném stavu"
 
+[extra.sheet]
+lead = "Vít chce plán provozovat na vlastních strojích a zkouší, co se stane při vážné poruše. Vypne dva servery ze tří. Všechno ostatní je splněné, ale plán se zastaví a nic nepředá."
+name = "Vít"
+
+[[extra.sheet.else]]
+then = "Shoda 2 ze 3, pokračuje se"
+when = "Jeden server se vrátí v kole 1"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Kolo bez shody"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Kolo bez shody"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Servery se neshodly: pauza"
+offset = "+12d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Vít, vymyšlená postava, spravuje servery malé firmy. Než plánu svěří cokoli skutečného, chce znát jeho chování při poruše. Nejvíc ho zajímá jediná otázka: co udělá stroj, který zůstane sám? Kdyby rozhodl za ostatní, stačilo by útočníkovi dva odpojit."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Plán běží na třech serverech a k nevratnému kroku potřebuje souhlas dvou. Každé kolo trvá 1 den a kola jsou dvě. Vít nechal všechny ostatní podmínky splnit a pro obě kola vypnul dva servery. Zkouší tak přesně jedno místo: shodu, které nejde dosáhnout."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Okno na odpověď skončilo a přátelé Ana a Ben podepsali, že Víta nezastihli. Začalo první kolo. Jeden server potvrdil stav do 1 hodiny, další dva mlčely. Po 1 dni kolo skončilo a druhé dopadlo stejně. Tím byla kola vyčerpaná. Plán zůstal zastavený, ochranná lhůta se vůbec nespustila a k předání nedošlo."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Pauza chrání před chybným krokem, ne před výpadkem. Když servery zůstanou dole, plán nepředá nic ani tehdy, kdy by měl. O zálohy, dohled a opravu strojů se musí postarat Vít. A k novému běhu je potřeba nově podepsaná verze plánu."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba"
+scenario = "no-agreement"
+
 [extra.sim]
 cycles = 1
 data = "sim/no-agreement.json"
@@ -867,87 +974,8 @@ path = "pravidla/shoda-uzlu/"
 title = "Shoda serverů na stejném stavu"
 
 [extra.story]
-course = "Okno na odpověď skončilo a přátelé Ana a Ben podepsali, že Víta nezastihli. Začalo první kolo. Jeden server potvrdil stav do 1 hodiny, další dva mlčely. Po 1 dni kolo skončilo a druhé dopadlo stejně. Tím byla kola vyčerpaná. Plán zůstal zastavený, ochranná lhůta se vůbec nespustila a k předání nedošlo."
-limit = "Pauza chrání před chybným krokem, ne před výpadkem. Když servery zůstanou dole, plán nepředá nic ani tehdy, kdy by měl. O zálohy, dohled a opravu strojů se musí postarat Vít. A k novému běhu je potřeba nově podepsaná verze plánu."
 name = "Vít"
 paragraph = "Vít si v simulaci připravil zlý den. Okno uplynulo, cesty fungovaly a dva přátelé podepsali, že ho nezastihli. Pak vypnul dva ze tří serverů. Ten poslední potvrdil stav v prvním i druhém kole, jenže jeho hlas sám nestačí. Po 2 dnech skončila obě kola bez shody. Plán se zastavil a čeká na člověka. Nikdo nic nedostal a poslední server na tom sám nic nezměnil."
 perex = "Vít chce plán provozovat na vlastních strojích a zkouší, co se stane při vážné poruše. Vypne dva servery ze tří. Všechno ostatní je splněné, ale plán se zastaví a nic nepředá."
 sentence = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."
-setup = "Plán běží na třech serverech a k nevratnému kroku potřebuje souhlas dvou. Každé kolo trvá 1 den a kola jsou dvě. Vít nechal všechny ostatní podmínky splnit a pro obě kola vypnul dva servery. Zkouší tak přesně jedno místo: shodu, které nejde dosáhnout."
-stakes = "Vít, vymyšlená postava, spravuje servery malé firmy. Než plánu svěří cokoli skutečného, chce znát jeho chování při poruše. Nejvíc ho zajímá jediná otázka: co udělá stroj, který zůstane sám? Kdyby rozhodl za ostatní, stačilo by útočníkovi dva odpojit."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno přátel skončilo"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Shoda přátel splněna"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná kolo shody serverů"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Server plánu potvrzuje stejný stav"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Kolo bez shody"
-offset = "+11d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná kolo shody serverů"
-offset = "+11d"
-times = 1
-
-[[extra.story.moments]]
-label = "Server plánu potvrzuje stejný stav"
-offset = "+11d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Kolo bez shody"
-offset = "+12d"
-times = 1
-
-[[extra.story.moments]]
-label = "Servery se neshodly: pauza"
-offset = "+12d"
-times = 1
 +++

@@ -34,7 +34,7 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
-description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
+description = "Amira travels with a convoy where networks fall apart, and she does not want one isolated node to decide about her."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "en/for/conflict-zones/"
@@ -247,6 +247,122 @@ id = "safe-path-to-action"
 path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
+
+[extra.sheet]
+lead = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
+name = "Amira"
+
+[[extra.sheet.else]]
+then = "Pause"
+when = "Disagreement in the last round too"
+
+[[extra.sheet.else]]
+then = "Action cancelled"
+when = "A stand-down during the rounds, also after the servers disagreed"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node sees a different state"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The round fails"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+11d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+12d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Amira, a made-up character, travels with an aid convoy. If she were out of touch for long, an editor and a lawyer should get her reports. But where power and links keep failing, something this serious must not be decided by one node that sees only a part of the truth."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["The plan has three independent nodes. Each works out for itself what happened and signs what it sees. They agree only when two signatures speak of the same state of the evidence. Each round has 1 day and there are two rounds. If the nodes did not agree the second time either, the plan would stop and wait for a person."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["After 7 days of silence Ana and Ben signed that they could not reach Amira. In the first round only one node confirmed the state. The second showed an older view and the third did not answer. The round ended with no agreement and nothing happened. In the second round two nodes agreed within 1 hour. The hold of 24 hours passed and the simulated effect took place, exactly once."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Nodes that agree say only that they see the same evidence. They say nothing about how Amira is. The plan does not protect her in the field, does not call for help and warns nobody. A message that came after the handover would be written down as late and would take nothing back."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+scenario = "partition-recovery"
 
 [extra.sim]
 cycles = 1
@@ -667,92 +783,8 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [extra.story]
-course = "After 7 days of silence Ana and Ben signed that they could not reach Amira. In the first round only one node confirmed the state. The second showed an older view and the third did not answer. The round ended with no agreement and nothing happened. In the second round two nodes agreed within 1 hour. The hold of 24 hours passed and the simulated effect took place, exactly once."
-limit = "Nodes that agree say only that they see the same evidence. They say nothing about how Amira is. The plan does not protect her in the field, does not call for help and warns nobody. A message that came after the handover would be written down as late and would take nothing back."
 name = "Amira"
 paragraph = "Amira's plan runs on three nodes and may go on only when two of them see the same thing. In the first round one node was silent and another worked with an older state of the evidence. One valid vote was left, and that is not enough. The round ended after 1 day and a new one began. The network was back, two nodes agreed and a hold of 24 hours started. No stand-down came, so the editor and the lawyer received a made-up document, once each."
 perex = "Amira has not been in touch and her friends could not reach her. But right now the network between the nodes of her plan has split. The first round ends with no agreement. Only the second decides, once the link is back."
 sentence = "After a network outage the nodes of Amira's plan each see something else, so the plan waits until two of three agree."
-setup = "The plan has three independent nodes. Each works out for itself what happened and signs what it sees. They agree only when two signatures speak of the same state of the evidence. Each round has 1 day and there are two rounds. If the nodes did not agree the second time either, the plan would stop and wait for a person."
-stakes = "Amira, a made-up character, travels with an aid convoy. If she were out of touch for long, an editor and a lawyer should get her reports. But where power and links keep failing, something this serious must not be decided by one node that sees only a part of the truth."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' window ends"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' quorum is met"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node-agreement round opens"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node acknowledges the same state"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "A node sees a different state"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "The round fails"
-offset = "+11d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node-agreement round opens"
-offset = "+11d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node acknowledges the same state"
-offset = "+11d1h"
-times = 2
-
-[[extra.story.moments]]
-label = "The plan's nodes agree; the hold runs"
-offset = "+11d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Simulated effect (nothing is sent)"
-offset = "+12d1h"
-times = 1
 +++

@@ -537,7 +537,7 @@ outcome = "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí
 situation = "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy."
 
 [extra.story.audience]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"

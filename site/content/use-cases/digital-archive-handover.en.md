@@ -34,7 +34,7 @@ path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
 
 [[extra.audiences]]
-description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
+description = "Jana wants to decide in advance who will one day receive the family photographs and letters, and never by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
@@ -915,6 +915,106 @@ path = "en/rules/safe-path-to-an-effect/"
 status = "implemented"
 title = "A safe path to an effect"
 
+[extra.sheet]
+lead = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
+name = "Jana"
+
+[[extra.sheet.else]]
+then = "The cycle closes, nothing is released"
+when = "Jana answers any time before the hold ends"
+
+[[extra.sheet.else]]
+then = "Unknown, the plan waits"
+when = "Two of the three channels cannot be shown to have worked"
+
+[[extra.sheet.else]]
+then = "Too few confirmations, the plan waits"
+when = "Only one friend confirms"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulated effect (nothing is sent)"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Jana, a made-up character, has spent years sorting family photographs, recordings and letters. She knows who should have them one day: her brother and nobody else. She fears two things. That the archive ends up locked behind a password nobody knows. And that it sets off by mistake, only because she had no signal for a while."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days in three ways, and Jana has 7 days to answer. If she does not, the plan may ask three friends. It goes on only if two of them sign that they could not reach her, and if two of the three nodes agree on the same state. Last comes a hold of 24 hours. Until it ends, Jana has the final word."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["The challenge went out and nobody answered it for 7 days. The ways to reach Jana worked the whole time, so this was verified silence and not an outage. Ana signed that she could not reach Jana, and 6 hours later Ben signed the same. Cyril did not reply and did not have to. When the friends' window closed, two nodes agreed. Then 24 hours passed with no stand-down, and Jana's brother received the archive, exactly once."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["The plan does not know why Jana is silent and claims nothing about it. It is not a will: it moves no property and no right to inherit. A letter for her daughter is in the plan, but no step of it hands the letter over."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+scenario = "family-archive-handover"
+
 [extra.sim]
 cycles = 1
 data = "sim/family-archive-handover.json"
@@ -1262,72 +1362,8 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [extra.story]
-course = "The challenge went out and nobody answered it for 7 days. The ways to reach Jana worked the whole time, so this was verified silence and not an outage. Ana signed that she could not reach Jana, and 6 hours later Ben signed the same. Cyril did not reply and did not have to. When the friends' window closed, two nodes agreed. Then 24 hours passed with no stand-down, and Jana's brother received the archive, exactly once."
-limit = "The plan does not know why Jana is silent and claims nothing about it. It is not a will: it moves no property and no right to inherit. A letter for her daughter is in the plan, but no step of it hands the letter over."
 name = "Jana"
 paragraph = "A challenge reached Jana by e-mail, SMS and in a Git repository. She did not answer for seven days, although all three ways worked. So the plan asked Ana, Ben and Cyril. Ana and Ben signed that they could not reach her. After three days the friends' window closed and two of the three nodes confirmed the same state. Then a hold of 24 hours ran, in which one signature from Jana would have stopped everything. She did not write, so her brother received the archive. The archive is made up and nothing was really sent."
 perex = "Jana wants her brother, and nobody else, to have the family photographs one day. But silence alone means nothing. So the plan first checks that the ways to reach her worked, asks her friends and then waits one more day."
 sentence = "Jana does not answer and her brother receives the family archive, but only after two friends, the nodes and the hold."
-setup = "A challenge comes every 14 days in three ways, and Jana has 7 days to answer. If she does not, the plan may ask three friends. It goes on only if two of them sign that they could not reach her, and if two of the three nodes agree on the same state. Last comes a hold of 24 hours. Until it ends, Jana has the final word."
-stakes = "Jana, a made-up character, has spent years sorting family photographs, recordings and letters. She knows who should have them one day: her brother and nobody else. She fears two things. That the archive ends up locked behind a password nobody knows. And that it sets off by mistake, only because she had no signal for a while."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Verified silence: channels healthy all window"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Registered friends asked"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "A friend attests: no contact"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' window ends"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "The friends' quorum is met"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node-agreement round opens"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "A node acknowledges the same state"
-offset = "+10d1h"
-times = 2
-
-[[extra.story.moments]]
-label = "The plan's nodes agree; the hold runs"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Simulated effect (nothing is sent)"
-offset = "+11d1h"
-times = 1
 +++

@@ -32,6 +32,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 pub const LANGS: [&str; 2] = ["cs", "en"];
+/// The views of an audience page: the story as it reads on screen and its A4 sheet.
+const AUDIENCE_VIEWS: [&str; 2] = ["story", "a4"];
 /// The switchable views of a scenario page, in order; the first is the default
 /// (project.presentation-doctrine, line 2). `gf/use_case.html` renders one panel for each.
 const SCENARIO_VIEWS: [&str; 8] = [
@@ -167,6 +169,9 @@ struct Audience {
 struct AudienceText {
     title: String,
     description: String,
+    /// The story as a sentence and as a lead; the situation is its paragraph.
+    sentence: String,
+    perex: String,
     situation: String,
     helps: String,
     steps: Vec<String>,
@@ -183,6 +188,30 @@ struct AudienceText {
     /// one. The page opens its "not yet" section with it.
     #[serde(default)]
     limit: String,
+}
+
+impl Audience {
+    /// The story this page tells: its sheet is composed from the fields the page already has.
+    fn told<'a>(&'a self, lang: &'a str) -> stories::Told<'a> {
+        let t = self.get(lang);
+        let part = |key, title, text| stories::Part { key, title, text };
+        let one = std::slice::from_ref::<String>;
+        stories::Told {
+            at: format!("registry/audiences.toml: {} ({lang})", self.id),
+            lang,
+            name: &self.name,
+            sentence: &t.sentence,
+            perex: &t.perex,
+            paragraph: &t.situation,
+            parts: vec![
+                part("stakes", "stakes", one(&t.situation)),
+                part("setup", "helps", one(&t.helps)),
+                part("course", "course", &t.steps),
+                part("decision", "decision", one(&t.decision)),
+                part("limit", "limit", one(&t.limit)),
+            ],
+        }
+    }
 }
 
 /// The fewest words an audience's `limit` may have in each language.
@@ -817,7 +846,7 @@ impl Ctx<'_> {
     }
     fn link_audience(&self, id: &str, lang: &str) -> Value {
         let a = self.audience(id).expect("checked");
-        json!({"id": a.id, "title": a.get(lang).title, "description": a.get(lang).description,
+        json!({"id": a.id, "title": a.get(lang).title, "description": a.get(lang).sentence,
                "path": route(Kind::Audience, lang, Some(slug(lang, &a.slug_cs, &a.slug_en))),
                "image": format!("gen/audience-{}.svg", a.motif)})
     }
@@ -1552,7 +1581,8 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         let mut items = Vec::new();
         for (w, a) in reg.audiences.iter().enumerate() {
             let t = a.get(lang);
-            let uc = ctx.use_case(&a.use_case).expect("checked");
+            let played = reg.use_cases.iter().find(|u| u.id == a.use_case);
+            let uc = played.expect("checked");
             let s = slug(lang, &a.slug_cs, &a.slug_en);
             let path = route(Kind::Audience, lang, Some(s));
             let mut extra = Map::new();
@@ -1564,7 +1594,19 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(templates::for_audience(ctx, &a.id, lang)),
             );
             extra.insert("at_risk".into(), json!(a.at_risk));
-            extra.insert("situation".into(), json!(t.situation));
+            let st = steps(ctx, &uc.scenario, lang);
+            let told = a.told(lang);
+            let mut sheet = told.sheet(&st, ui);
+            sheet["else"] = json!([
+                {"when": ui("after_confirm"), "then": t.on_confirm},
+                {"when": ui("when_unknown"), "then": t.on_unknown},
+                {"when": ui("when_effect"), "then": t.on_effect},
+            ]);
+            let digest = &ctx.sims[&uc.scenario].trace.trace_digest;
+            sheet["run"] = json!({"scenario": uc.scenario, "digest": digest});
+            extra.insert("story".into(), told.page());
+            extra.insert("sheet".into(), sheet);
+            extra.insert("views".into(), json!(AUDIENCE_VIEWS));
             extra.insert("helps".into(), json!(t.helps));
             extra.insert("steps".into(), json!(t.steps));
             extra.insert("decision".into(), json!(t.decision));
@@ -1627,7 +1669,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             );
             extra.insert("image_alt".into(), json!(ui(&format!("alt_{}", a.motif))));
             items.push(
-                json!({"title": t.title, "description": t.description, "path": path,
+                json!({"title": t.title, "description": t.sentence, "path": path,
                               "image": format!("gen/audience-{}.svg", a.motif),
                               "persona": format!("{} · {}", t.persona, a.name),
                               "fiction": ui("fictional"), "you_if": t.you_if}),
@@ -1713,8 +1755,13 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             let mut extra = Map::new();
             extra.insert("kind".into(), json!("use_case"));
             extra.insert("id".into(), json!(u.id));
-            let told = ctx.story(&u.id);
-            extra.insert("story".into(), told.page(lang, &st));
+            let told = ctx.story(&u.id).told(lang);
+            let mut sheet = told.sheet(&st, ui);
+            let rows = t.exceptions.iter();
+            sheet["else"] = rows.map(|e| json!({"when": e[1], "then": e[2]})).collect();
+            sheet["run"] = json!({"scenario": u.scenario, "digest": summary["trace_digest"]});
+            extra.insert("story".into(), told.page());
+            extra.insert("sheet".into(), sheet);
             extra.insert("situation".into(), json!(t.situation));
             extra.insert("outcome".into(), json!(t.outcome));
             extra.insert("actors".into(), json!(t.actors));
@@ -1752,7 +1799,7 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(format!("{}: {}", ui("timeline"), t.title)),
             );
             items.push(
-                json!({"title": t.title, "description": told.get(lang).sentence, "path": path,
+                json!({"title": t.title, "description": told.sentence, "path": path,
                               "state": summary["state"], "state_label": summary["state_label"]}),
             );
             sim_items.push(
@@ -2574,7 +2621,13 @@ fn check_registry(ctx: &mut Ctx) {
             ([one], Some(sim)) => {
                 let truth =
                     stories::true_durations(&sim.plan, &sim.scenario_json, &sim.trace.events);
-                probs.extend(stories::problems(one, &truth));
+                let said = LANGS.map(|l| stories::problems(&one.told(l), &truth));
+                probs.extend(said.concat());
+                // An audience tells its own story of the same run.
+                for a in reg.audiences.iter().filter(|a| a.use_case == u.id) {
+                    let said = LANGS.map(|l| stories::problems(&a.told(l), &truth));
+                    probs.extend(said.concat());
+                }
             }
             (all, _) => probs.push(format!(
                 "registry/stories.toml: {} has {} stories, not one",
@@ -3322,6 +3375,24 @@ mod tests {
                 )]
             );
         }
+    }
+
+    #[test]
+    fn an_audience_story_is_judged_like_any_other_and_named_by_its_file() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        let sim = simulate(root, "family-archive-handover").unwrap();
+        let truth = stories::true_durations(&sim.plan, &sim.scenario_json, &sim.trace.events);
+        let mut a = audiences(&audiences_toml()).remove(0);
+        for l in LANGS {
+            assert_eq!(stories::problems(&a.told(l), &truth), Vec::<String>::new());
+        }
+        a.cs.perex = "Jana čeká 5 dní.".into();
+        let p = stories::problems(&a.told("cs"), &truth).join("\n");
+        assert!(
+            p.contains("registry/audiences.toml: digital-legacy (cs): the perex has 4 words")
+                && p.contains("says '5 dní'"),
+            "{p}"
+        );
     }
 
     #[test]

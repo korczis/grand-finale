@@ -34,7 +34,7 @@ path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.audiences]]
-description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
+description = "Amira jezdí s konvojem tam, kde se síť rozpadá, a nechce, aby o ní rozhodl jeden osamocený server."
 id = "conflict-zones"
 image = "gen/audience-partition.svg"
 path = "pro-koho/konfliktni-oblasti/"
@@ -247,6 +247,122 @@ id = "safe-path-to-action"
 path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
+
+[extra.sheet]
+lead = "Amira se neozvala a přátelé ji nezastihli. Jenže právě teď se rozpadla síť mezi servery jejího plánu. První kolo skončí bez shody. Rozhodne až druhé, když se spojení obnoví."
+name = "Amira"
+
+[[extra.sheet.else]]
+then = "Pauza"
+when = "Neshoda i v posledním kole"
+
+[[extra.sheet.else]]
+then = "Akce zrušena"
+when = "Odvolání během kol, i po neshodě serverů"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Přítel potvrzuje: nezastihl/a"
+offset = "+8d6h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel splněna"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+10d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu vidí jiný stav"
+offset = "+10d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Kolo bez shody"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná kolo shody serverů"
+offset = "+11d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Server plánu potvrzuje stejný stav"
+offset = "+11d1h"
+times = 2
+
+[[extra.sheet.moments]]
+label = "Servery plánu se shodly, běží ochranná lhůta"
+offset = "+11d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+12d1h"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Amira, vymyšlená postava, jezdí s humanitárním konvojem. Její zprávy mají dostat redaktor a právník, kdyby se dlouho neozvala. V kraji, kde padá proud i spojení, ale nesmí o tak vážné věci rozhodnout jeden server, který zrovna vidí jen část pravdy."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Plán má tři nezávislé servery. Každý sám přepočítá, co se stalo, a podepíše, co vidí. Shoda platí, jen když dva podpisy mluví o stejném stavu důkazů. Na každé kolo je 1 den a kola jsou dvě. Kdyby se servery neshodly ani podruhé, plán se zastaví a počká na člověka."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Po 7 dnech ticha podepsali Ana a Ben, že Amiru nezastihli. V prvním kole potvrdil stav jen jeden server. Druhý ukázal starší pohled, třetí neodpověděl. Kolo skončilo bez shody a nic se nestalo. Ve druhém kole se do 1 hodiny shodly dva servery. Uplynula ochranná lhůta 24 hodin a proběhl simulovaný účinek, právě jednou."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Shoda serverů říká jen to, že vidí stejné důkazy. Neříká nic o tom, jak se má Amira. Plán ji v terénu nechrání, nevolá pomoc a nikoho nevaruje. Zpráva, která by přišla až po předání, se zapíše jako pozdní a nic nevrátí."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7"
+scenario = "partition-recovery"
 
 [extra.sim]
 cycles = 1
@@ -667,92 +783,8 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [extra.story]
-course = "Po 7 dnech ticha podepsali Ana a Ben, že Amiru nezastihli. V prvním kole potvrdil stav jen jeden server. Druhý ukázal starší pohled, třetí neodpověděl. Kolo skončilo bez shody a nic se nestalo. Ve druhém kole se do 1 hodiny shodly dva servery. Uplynula ochranná lhůta 24 hodin a proběhl simulovaný účinek, právě jednou."
-limit = "Shoda serverů říká jen to, že vidí stejné důkazy. Neříká nic o tom, jak se má Amira. Plán ji v terénu nechrání, nevolá pomoc a nikoho nevaruje. Zpráva, která by přišla až po předání, se zapíše jako pozdní a nic nevrátí."
 name = "Amira"
 paragraph = "Amiřin plán běží na třech serverech a pokračovat smí, jen když dva vidí totéž. V prvním kole jeden server mlčel a druhý pracoval se starším stavem důkazů. Zbyl jediný platný hlas, a to nestačí. Kolo po 1 dni skončilo a začalo nové. Síť už fungovala, dva servery se shodly a začala ochranná lhůta 24 hodin. Odvolání nepřišlo, a tak redaktor a právník dostali vymyšlený dokument, každý jednou."
 perex = "Amira se neozvala a přátelé ji nezastihli. Jenže právě teď se rozpadla síť mezi servery jejího plánu. První kolo skončí bez shody. Rozhodne až druhé, když se spojení obnoví."
 sentence = "Servery Amiřina plánu vidí po výpadku sítě každý něco jiného, a plán proto počká, až se dva ze tří shodnou."
-setup = "Plán má tři nezávislé servery. Každý sám přepočítá, co se stalo, a podepíše, co vidí. Shoda platí, jen když dva podpisy mluví o stejném stavu důkazů. Na každé kolo je 1 den a kola jsou dvě. Kdyby se servery neshodly ani podruhé, plán se zastaví a počká na člověka."
-stakes = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Její zprávy mají dostat redaktor a právník, kdyby se dlouho neozvala. V kraji, kde padá proud i spojení, ale nesmí o tak vážné věci rozhodnout jeden server, který zrovna vidí jen část pravdy."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d"
-times = 1
-
-[[extra.story.moments]]
-label = "Přítel potvrzuje: nezastihl/a"
-offset = "+8d6h"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno přátel skončilo"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Shoda přátel splněna"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná kolo shody serverů"
-offset = "+10d"
-times = 1
-
-[[extra.story.moments]]
-label = "Server plánu potvrzuje stejný stav"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Server plánu vidí jiný stav"
-offset = "+10d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Kolo bez shody"
-offset = "+11d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná kolo shody serverů"
-offset = "+11d"
-times = 1
-
-[[extra.story.moments]]
-label = "Server plánu potvrzuje stejný stav"
-offset = "+11d1h"
-times = 2
-
-[[extra.story.moments]]
-label = "Servery plánu se shodly, běží ochranná lhůta"
-offset = "+11d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Simulovaný účinek (nic se neodešle)"
-offset = "+12d1h"
-times = 1
 +++

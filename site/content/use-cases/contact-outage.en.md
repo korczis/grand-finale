@@ -40,7 +40,7 @@ path = "en/academy/rehearse-and-review/"
 title = "Rehearse your plan before you trust it"
 
 [[extra.audiences]]
-description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
+description = "Tomáš works where the signal drops out, and he does not want an outage to be read as his silence."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
@@ -319,6 +319,62 @@ path = "en/rules/unknown-is-not-silence/"
 status = "implemented"
 title = "Unknown is not silence"
 
+[extra.sheet]
+lead = "Tomáš is on assignment and does not answer. But the SMS gateway went down and nobody knows anything about the Git channel. So the plan does not say that Tomáš is silent. It says that it does not know."
+name = "Tomáš"
+
+[[extra.sheet.else]]
+then = "Confirmed"
+when = "The principal answers by e-mail"
+
+[[extra.sheet.else]]
+then = "Verified silence, escalation"
+when = "All channels healthy, no answer"
+
+[[extra.sheet.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Unknown: the observation is incomplete"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "The plan pauses"
+offset = "+7d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Tomáš, a made-up character, is reporting from a region with a weak signal. For a serious case he has material ready for an editor and a lawyer. A false alarm would hurt him: his friends would start to look for him, and his work would leave before it is finished. And all that only because a gateway broke."]
+title = "What is at stake"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["A challenge comes every 14 days and there are 7 days to answer. Silence counts only when at least two of the three ways verifiably worked the whole time. Otherwise the plan must not go on. It does not ask the friends, it does not look for another reason and it hands nothing over. It stops instead."]
+title = "How the plan is set"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["For the first 2 days all was well. Then the SMS gateway went down. The monitor of the Git channel said nothing the whole time, and a missing report does not count as good news. When the window ended, only e-mail was verified. The plan wrote down an unknown state and stopped. The friends got no request and the material stayed where it was."]
+title = "What happened"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["A pause is not protection. The plan does not look for Tomáš, warns nobody and knows nothing about his safety. It does not start again by itself: it waits for a person and a newly signed version of the plan. Anyone who needs help in the field needs another tool."]
+title = "Where the guarantee ends"
+
+[extra.sheet.run]
+digest = "sha256:5af73f77a1cc066c03c4395b7b5c42c763aff5af5f8fc831302b8446ac5643e7"
+scenario = "channel-outage"
+
 [extra.sim]
 cycles = 1
 data = "sim/channel-outage.json"
@@ -413,32 +469,8 @@ then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
 [extra.story]
-course = "For the first 2 days all was well. Then the SMS gateway went down. The monitor of the Git channel said nothing the whole time, and a missing report does not count as good news. When the window ended, only e-mail was verified. The plan wrote down an unknown state and stopped. The friends got no request and the material stayed where it was."
-limit = "A pause is not protection. The plan does not look for Tomáš, warns nobody and knows nothing about his safety. It does not start again by itself: it waits for a person and a newly signed version of the plan. Anyone who needs help in the field needs another tool."
 name = "Tomáš"
 paragraph = "The challenge went to Tomáš in three ways. E-mail worked for all 7 days. The SMS gateway went down after 2 days, and not one report came about the Git channel. The plan wants at least two verified ways, and here there was only one. No answer came, but nobody can say whether the challenge could be read at all. So the state is unknown. The plan stopped, did not ask his friends and handed nothing to anyone."
 perex = "Tomáš is on assignment and does not answer. But the SMS gateway went down and nobody knows anything about the Git channel. So the plan does not say that Tomáš is silent. It says that it does not know."
 sentence = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."
-setup = "A challenge comes every 14 days and there are 7 days to answer. Silence counts only when at least two of the three ways verifiably worked the whole time. Otherwise the plan must not go on. It does not ask the friends, it does not look for another reason and it hands nothing over. It stops instead."
-stakes = "Tomáš, a made-up character, is reporting from a region with a weak signal. For a serious case he has material ready for an editor and a lawyer. A false alarm would hurt him: his friends would start to look for him, and his work would leave before it is finished. And all that only because a gateway broke."
-
-[[extra.story.moments]]
-label = "A new cycle opens"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Challenge issued (simulated)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Unknown: the observation is incomplete"
-offset = "+7d"
-times = 1
-
-[[extra.story.moments]]
-label = "The plan pauses"
-offset = "+7d"
-times = 1
 +++

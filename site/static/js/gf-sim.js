@@ -238,13 +238,17 @@
         window.addEventListener('popstate', () => this.restore());
         // A link to a step opens on it. The simulation around this component looked for it before
         // any view was chosen, so it is done here once the view is on the page.
-        if (new URLSearchParams(location.search).has('step')) this.$nextTick(() => this.focus(false));
+        if (this.stepped()) this.$nextTick(() => this.focus(false));
+      },
+      /** The address names a step, and this page has the view that plays steps. */
+      stepped() {
+        return views.includes('flow') && new URLSearchParams(location.search).has('step');
       },
       restore() {
         const url = new URL(location.href);
         const asked = url.searchParams.get('view');
         // A step with no view is shown where steps are played; a view nobody knows leaves the address.
-        const start = url.searchParams.has('step') ? 'flow' : views[0];
+        const start = this.stepped() ? 'flow' : views[0];
         const at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
         const holder = at && at.closest('[data-view]');
         this.view = views.includes(asked) ? asked : holder && start !== 'flow' ? holder.dataset.view : start;

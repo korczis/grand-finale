@@ -40,21 +40,21 @@ path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
 [[extra.audiences]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
+description = "Ana dostane od Janina plánu žádost o podpis a chce vědět, co přesně potvrzuje."
 id = "family-friends"
 image = "gen/audience-friend.svg"
 path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [[extra.audiences]]
-description = "Kdo má k důvěrnému balíku přístup, kdo smí rozhodnout o předání a jak se odvolání a pozdní události projeví."
+description = "Petra chce, aby její důvěrné dokumenty dostali jen lidé, které si vybrala, a aby to mohla do poslední chvíle zastavit."
 id = "whistleblowers"
 image = "gen/audience-bundle.svg"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [[extra.audiences]]
-description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
+description = "Marek drží celý projekt sám a chce předem určit, kdo ho převezme, kdyby se odmlčel."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 path = "pro-koho/spravci-a-zakladatele/"
@@ -256,6 +256,128 @@ id = "deliberate-confirmation"
 path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
 title = "Vědomé potvrzení uzavře cyklus"
+
+[extra.sheet]
+lead = "Petra nedávno odpověděla správně. V dalším cyklu už ale přicházejí jen podvrhy: stará odpověď, cizí podpis, uhodnutý kód. Plán je jeden po druhém vyřadí a u každého zapíše proč."
+name = "Petra"
+
+[[extra.sheet.else]]
+then = "Počítá se jednou"
+when = "Duplicitní doručení stejné odpovědi"
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Vědomé potvrzení přijato"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno skončilo potvrzením"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Cyklus uzavřen"
+offset = "+1d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Začíná nový cyklus"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+14d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Duplicitní záznam započten jednou"
+offset = "+15d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+15d1h"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+16d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+17d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+18d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Důkaz odmítnut"
+offset = "+19d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+21d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Okno přátel skončilo"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Shoda přátel nesplněna"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.moments]]
+label = "Plán pozastaven"
+offset = "+24d"
+times = 1
+
+[[extra.sheet.parts]]
+key = "stakes"
+text = ["Petra, vymyšlená postava, ví, že by se za ni mohl někdo vydávat. Falešná odpověď „jsem v pořádku“ by umlčela celý plán právě ve chvíli, kdy ho potřebuje. Proto chce vědět, podle čeho plán pozná její odpověď od cizí."]
+title = "O co jde"
+
+[[extra.sheet.parts]]
+key = "setup"
+text = ["Každá výzva je jiná. Platná odpověď musí patřit právě k ní, k tomuto cyklu a k této verzi plánu. A musí nést podpis Petřiným klíčem, nebo správný kód z výzvy. Jméno odesílatele ani tón zprávy nehrají roli. Kopie staré odpovědi se počítá jen jednou, a to tam, kam patří."]
+title = "Jak je plán nastavený"
+
+[[extra.sheet.parts]]
+key = "course"
+text = ["Podvrhy chodily během 5 dnů. Zopakovanou odpověď plán poznal jako dvojí doručení. Dalších pět pokusů odmítl, každý z jiného důvodu: cizí klíč, špatný kód, jiná výzva, jiný cyklus, jiná verze plánu. Okno proto skončilo bez platné odpovědi. Přátelé dostali 3 dny a nepodepsal nikdo. Bez shody přátel se plán zastavil."]
+title = "Co se stalo"
+
+[[extra.sheet.parts]]
+key = "limit"
+text = ["Plán posuzuje podpis a kód, ne člověka. Neví, kdo podvrhy poslal, a nikoho nestíhá. Kdyby někdo získal Petřin klíč, uměl by odpovědět místo ní. O klíč se proto musí starat ona a při podezření vydat novou verzi plánu."]
+title = "Kde záruka končí"
+
+[extra.sheet.run]
+digest = "sha256:3e4538d52f467874e74d292760612a4a47ba3cb3476f4ca33a8a08838daceeaf"
+scenario = "forged-and-replayed"
 
 [extra.sim]
 cycles = 2
@@ -691,102 +813,8 @@ then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.story]
-course = "Podvrhy chodily během 5 dnů. Zopakovanou odpověď plán poznal jako dvojí doručení. Dalších pět pokusů odmítl, každý z jiného důvodu: cizí klíč, špatný kód, jiná výzva, jiný cyklus, jiná verze plánu. Okno proto skončilo bez platné odpovědi. Přátelé dostali 3 dny a nepodepsal nikdo. Bez shody přátel se plán zastavil."
-limit = "Plán posuzuje podpis a kód, ne člověka. Neví, kdo podvrhy poslal, a nikoho nestíhá. Kdyby někdo získal Petřin klíč, uměl by odpovědět místo ní. O klíč se proto musí starat ona a při podezření vydat novou verzi plánu."
 name = "Petra"
 paragraph = "První výzvu Petra potvrdila podpisem už po 1 dni. Další cyklus začal po 14 dnech a tentokrát se ozval někdo jiný. Zopakoval její starou odpověď, podepsal se cizím klíčem, hádal kód a mířil na jinou výzvu, jiný cyklus i jinou verzi plánu. Nic z toho neprošlo. Okno skončilo jako ticho, přátelé během 3 dnů nic nepodepsali a plán se zastavil. Nikdo nic nedostal."
 perex = "Petra nedávno odpověděla správně. V dalším cyklu už ale přicházejí jen podvrhy: stará odpověď, cizí podpis, uhodnutý kód. Plán je jeden po druhém vyřadí a u každého zapíše proč."
 sentence = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
-setup = "Každá výzva je jiná. Platná odpověď musí patřit právě k ní, k tomuto cyklu a k této verzi plánu. A musí nést podpis Petřiným klíčem, nebo správný kód z výzvy. Jméno odesílatele ani tón zprávy nehrají roli. Kopie staré odpovědi se počítá jen jednou, a to tam, kam patří."
-stakes = "Petra, vymyšlená postava, ví, že by se za ni mohl někdo vydávat. Falešná odpověď „jsem v pořádku“ by umlčela celý plán právě ve chvíli, kdy ho potřebuje. Proto chce vědět, podle čeho plán pozná její odpověď od cizí."
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+0m"
-times = 1
-
-[[extra.story.moments]]
-label = "Vědomé potvrzení přijato"
-offset = "+1d"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno skončilo potvrzením"
-offset = "+1d"
-times = 1
-
-[[extra.story.moments]]
-label = "Cyklus uzavřen"
-offset = "+1d"
-times = 1
-
-[[extra.story.moments]]
-label = "Začíná nový cyklus"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Výzva odeslána (simulovaně)"
-offset = "+14d"
-times = 1
-
-[[extra.story.moments]]
-label = "Duplicitní záznam započten jednou"
-offset = "+15d"
-times = 1
-
-[[extra.story.moments]]
-label = "Důkaz odmítnut"
-offset = "+15d1h"
-times = 1
-
-[[extra.story.moments]]
-label = "Důkaz odmítnut"
-offset = "+16d"
-times = 1
-
-[[extra.story.moments]]
-label = "Důkaz odmítnut"
-offset = "+17d"
-times = 1
-
-[[extra.story.moments]]
-label = "Důkaz odmítnut"
-offset = "+18d"
-times = 1
-
-[[extra.story.moments]]
-label = "Důkaz odmítnut"
-offset = "+19d"
-times = 1
-
-[[extra.story.moments]]
-label = "Ověřené mlčení: kanály zdravé po celé okno"
-offset = "+21d"
-times = 1
-
-[[extra.story.moments]]
-label = "Požádáni registrovaní přátelé"
-offset = "+21d"
-times = 1
-
-[[extra.story.moments]]
-label = "Okno přátel skončilo"
-offset = "+24d"
-times = 1
-
-[[extra.story.moments]]
-label = "Shoda přátel nesplněna"
-offset = "+24d"
-times = 1
-
-[[extra.story.moments]]
-label = "Plán pozastaven"
-offset = "+24d"
-times = 1
 +++
