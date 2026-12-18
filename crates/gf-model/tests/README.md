@@ -14,6 +14,7 @@ I0125: the engine's own trigonometry and haversine distance.
 | File | What it is |
 |---|---|
 | [safety_fences.rs](safety_fences.rs) | Geofence shapes and their validation (I0126): a test per refusal, each message checked. |
+| [safety_session.rs](safety_session.rs) | The safety session contract and its validation (I0111): every invalid session is refused, a changed session needs a new signature, and every plan/v1 fixture keeps its digest. |
 | [safety_trig.rs](safety_trig.rs) | Safety Sessions tests of gf-model, one file per slice; this one: the engine's own trigonometry and haversine distance (I0125). |
 
 <!-- readme-index:end -->
