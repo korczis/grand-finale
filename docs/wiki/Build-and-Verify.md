@@ -4,9 +4,7 @@ This page takes you from a clone to a simulated scenario and its trace. Everythi
 your machine. **No command here has an external effect:** simulated effects are written to a
 local outbox, and every signature uses the published test keys.
 
-> **Landing note.** The crates, fixtures and the `grand-finale` command line land with PR #1
-> (`feat/engine-simulator`). Until it merges, check out that branch. There are no release
-> binaries; you build from source.
+> There are no release binaries; you build from source.
 > The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
@@ -22,8 +20,6 @@ local outbox, and every signature uses the published test keys.
 ```sh
 git clone https://github.com/korczis/grand-finale.git
 cd grand-finale
-git fetch origin feat/engine-simulator
-git switch feat/engine-simulator        # until PR #1 is merged
 ```
 
 The toolchain is pinned in `rust-toolchain.toml` (Rust 1.98.1 with the `wasm32-unknown-unknown`
@@ -32,7 +28,7 @@ checks use the same compiler.
 
 ## 2. Build and test
 
-These are the commands CI runs (`.github/workflows/ci.yml` on PR #1):
+These are the commands CI runs (`.github/workflows/ci.yml`):
 
 ```sh
 cargo fmt --all --check
@@ -54,6 +50,8 @@ The binary is `grand-finale` (crate `gf-cli`). Its usage text, from `crates/gf-c
 grand-finale <command>
 
   validate <plan.json>                    validate; print the report (exit 1 when invalid)
+  describe <plan.json> [--lang cs|en]     say in plain sentences what the plan will do (exit 1 when
+                                          it is invalid)
   digest <plan.json>                      print the plan digest (GF-CJ1, SHA-256)
   sign --test-key <plan.json> [--write]   authorize with the published TEST key of the principal
   simulate <scenario.json> [--plan <plan.json>] [--until <span>] [--json] [--state <dir>]
@@ -72,6 +70,13 @@ Use `cargo run -q -p gf-cli -- <command>` or build once and call `target/debug/g
 ```sh
 cargo run -q -p gf-cli -- validate fixtures/plans/journalist.plan.json
 cargo run -q -p gf-cli -- digest fixtures/plans/journalist.plan.json
+```
+
+To read the plan instead of checking it, ask for it in plain sentences. They are the same
+sentences the editor shows above its Simulate button, written by the same function:
+
+```sh
+cargo run -q -p gf-cli -- describe fixtures/plans/journalist.plan.json --lang en
 ```
 
 `validate` prints the report described in [[Plan Schema]]: `ok`, the `digest`, the
@@ -138,7 +143,7 @@ exist: `journalist` and `journalist-cautious`, the same graph under a stricter p
 
 `cargo build -p gf-wasm --profile wasm --target wasm32-unknown-unknown` builds
 `target/wasm32-unknown-unknown/wasm/gf_wasm.wasm`, the module the site loads for its simulations
-and the editor. Its interface is on [[WASM and Browser Editor]]; the site's copy lands with PR #2
+and the editor. Its interface is on [[WASM and Browser Editor]]; the site's copy runs
 at <https://korczis.github.io/grand-finale/en/simulate/>.
 
 ## Next

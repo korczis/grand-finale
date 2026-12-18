@@ -23,6 +23,8 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [coverage.mjs](coverage.mjs) | The coverage gate for the site's own scripts. |
 | [editor.spec.mjs](editor.spec.mjs) | The plan editor: load the reference plan, save, reload, edit (the signature goes stale), re-sign with the public test key, simulate, export and import; bad input is reported. |
 | [facets.spec.mjs](facets.spec.mjs) | Every facet value of the connector atlas is a page (rule project.every-facet-value-is-a-page). |
+| [findings.spec.mjs](findings.spec.mjs) | A finding in the editor says where it is, what follows from it and how to repair it (I0211). |
+| [first-person.spec.mjs](first-person.spec.mjs) | The first person (I0201): someone who will be out of contact for a while and wants a person they trust to get in touch. |
 | [fixtures.mjs](fixtures.mjs) | Shared fixtures: the site's base URL, the interception that serves the build under it, and per-test V8 coverage of the site's scripts (collected across navigations, written for the coverage gate in coverage.mjs). |
 | [glossary.spec.mjs](glossary.spec.mjs) | The glossary: a term opens at its own address from its first use on a technical page and leads back to the pages that use it. |
 | [golden-path.spec.mjs](golden-path.spec.mjs) | The golden path, whole, in each language: the founder of a project walks from the home page to their own situation, its simulated story, the same plan in the editor, a mistake and its repair, an edit that changes the plan's graph and one that changes how it ends, the export, a clean browser that imports it, and the command line that reaches the same digests. |
@@ -41,6 +43,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [relations.spec.mjs](relations.spec.mjs) | Relations derived from the registry, walked both ways: a FAQ answer links the rules and features that answer it and each of those pages links the question back; an architecture page links the rules it enforces and the other technical questions. |
 | [routes.spec.mjs](routes.spec.mjs) | Every page the sitemap lists answers, renders one H1, logs no error, names itself canonical and carries its Open Graph card; every hreflang pair is reciprocal; the 404 speaks both languages. |
 | [runs.spec.mjs](runs.spec.mjs) | Every simulation is its own (rule project.every-simulation-is-its-own): it draws the flowchart of its own run, whole, and no other page draws the same one. |
+| [safety.spec.mjs](safety.spec.mjs) | Safety sessions (I0119): a motorcycle ride and a walk home are replayed by the engine in the browser. |
 | [shell.spec.mjs](shell.spec.mjs) | The shell every page shares, seen as a reader sees it: each section of the sidebar draws its icon, and a dark page shows the dark twin of every generated illustration. |
 | [simulation.spec.mjs](simulation.spec.mjs) | The browser runs the same engine as the command line: every simulation page replays its fixture through the WASM build and must reach the trace digest the native engine computed when the site was built, and (with GF_CLI naming the grand-finale binary) the one the CLI computes now. |
 | [social.spec.mjs](social.spec.mjs) | Every page the sitemap lists shares well on Facebook, X, LinkedIn and messengers: the full Open Graph and Twitter set, a card of its own (no two pages share one), and that card is a real 1200x630 PNG whose declared size and type match the file. |
@@ -51,5 +54,6 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [topics.spec.mjs](topics.spec.mjs) | The site's tags (registry/topics.toml, xtask/src/topics.rs): every page names its topics and leads to them, each topic lists exactly the pages that name it and plays the moments its rules decided, and its search narrows the list. |
 | [typography.spec.mjs](typography.spec.mjs) | The type scale is derived and held (rule project.typography-is-derived): typography.js over registry/typography.json gives every size (scripts/typography.mjs), and every page of the sitemap is read at phone and desktop width: a text size outside that scale is refused. |
 | [views.spec.mjs](views.spec.mjs) | A scenario page shows one engine run in eight views (I0046, I0193). |
+| [words.spec.mjs](words.spec.mjs) | What a plan will do, in plain sentences (I0200): the editor's preview before the simulation. |
 
 <!-- readme-index:end -->

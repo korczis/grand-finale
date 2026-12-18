@@ -3,7 +3,7 @@
 description = "A stand-down signed before its cycle begins stops nothing. The same stand-down sent again during the hold closes the cycle."
 template = "gf/use_case.html"
 title = "A planned absence: a stand-down ahead is not enough"
-weight = 13
+weight = 14
 
 [extra]
 actors = ["Klára (a made-up character)", "Her friends Ana and Ben", "Nodes A, B, C (simulated)"]

@@ -440,6 +440,10 @@
       future: [],
       // The engine's last projection: it knows which outcomes each step has.
       drawing: null,
+      // The plan in plain sentences, written by the same engine; null while it cannot read the
+      // plan. `heard` holds the sentences before the last edit, so the changed ones are marked.
+      said: null,
+      heard: null,
       // The edit after which the engine could no longer read the plan: its report names no field.
       cause: null,
       // The last connection made and the refusals it brought, so it is marked where it was drawn.
@@ -513,7 +517,7 @@
       },
       /** A validator finding in the reader's words, with the value and the range it names, and the
        * step and field its path leads to: `nodes[<n>].spec.<field>`, `nodes.<id>` or `edges[<n>]`. */
-      explain(e) {
+      explain(e, grave) {
         const at = /^(nodes|edges)\[(\d+)\](?:\.spec\.([\w.]+))?/.exec(e.path);
         const item = at ? this.plan[at[1]][Number(at[2])] : {};
         const cause = (e.code === 'schema' && this.cause) || {};
@@ -524,9 +528,12 @@
         const key = cause.field || (on ? `on:${on}` : at && at[3]);
         const field = n && (on || this.fields(n).includes(key)) ? key : '';
         const range = (/(\w+)\.\.=(\w+)/.exec(e.message) || []).slice(1).join('–');
-        const text = this.word(`issue_${e.code}`, e.message).replace('{value}', () => value).replace('{range}', range);
+        const say = (t) => t.replace('{value}', () => value).replace('{range}', range);
+        const text = say(this.word(`issue_${e.code}`, e.message));
+        const harm = say(this.word(`harm_${e.code}`, grave ? this.word('harm_error', '') : ''));
+        const fix = say(this.word(`fix_${e.code}`, ''));
         const where = n ? `${this.word(`nodename_${n.spec.type}`, n.spec.type)} (${n.id})${field ? `, ${this.label(n, field)}` : ''}` : '';
-        return { ...e, text, where, node: n ? n.id : '', field };
+        return { ...e, text, harm, fix, where, node: n ? n.id : '', field };
       },
       /** The id of the message that explains what is wrong with a field, or nothing. */
       wrong(node, field) {
@@ -541,6 +548,15 @@
         // A connection's choice sits in a closed section.
         for (const d of box.querySelectorAll('details')) d.open = d.open || d.contains(input);
         input.focus();
+      },
+      /** What the plan will do, in sentences. A plan the engine cannot read has none, and neither
+       * has a page whose words did not load: a gap in a sentence would be worse than no sentence. */
+      say(call) {
+        if (this.said) this.heard = new Set(this.said.sections.flatMap((s) => s.lines.map((l) => l.text)));
+        this.said = this.report.digest && this.words.say_h ? call({ op: 'describe', plan: this.plan, words: this.words }) : null;
+      },
+      changed(text) {
+        return this.heard !== null && !this.heard.has(text);
       },
       /** The graph marks the node whose field the reader is in. */
       here(node) {
@@ -561,20 +577,21 @@
           call = await load();
         } catch (e) {
           // Nothing was checked, so nothing is said about the plan.
-          Object.assign(this, { report: null, issues: [], warnings: [], auth: '', trouble: 'load', errors: String(e.message || e) });
+          Object.assign(this, { report: null, issues: [], warnings: [], auth: '', said: null, trouble: 'load', errors: String(e.message || e) });
           return;
         }
         // Without the site's words the plan is still checked, in the engine's own.
         if (!this.words.issue_bad_span) this.words = await fetchJson(`${siteBase}gen/words.${document.documentElement.lang}.json`).catch(() => ({}));
         this.report = call({ op: 'validate', plan: this.plan });
         const before = this.issues.map(this.same);
-        this.issues = this.report.errors.map((e) => this.explain(e));
+        this.issues = this.report.errors.map((e) => this.explain(e, true));
         if (this.made && !this.made.brought) this.made.brought = this.issues.map(this.same).filter((k) => !before.includes(k));
-        this.warnings = this.report.warnings.map((e) => this.explain(e));
+        this.warnings = this.report.warnings.map((e) => this.explain(e, false));
         this.errors = this.issues.map((e) => `${e.where ? `${e.where}: ` : ''}${e.text} (${e.code})`).join(' ');
         const a = this.report.authorization;
         this.auth = a.reason ? `${a.state}: ${a.reason}` : a.state;
         this.trouble = this.report.digest ? '' : 'plan';
+        this.say(call);
         // The same findings in the drawing, at the step and the outcome they are about.
         const at = (kind) => (e) => ({ kind, node: e.node, outcome: e.field.startsWith('on:') ? e.field.slice(3) : '', text: e.text });
         window.dispatchEvent(new CustomEvent('gf:found', {

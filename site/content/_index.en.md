@@ -51,6 +51,16 @@ path = "en/academy/silence-and-uncertainty/"
 title = "Silence is not proof: what if contact fails?"
 
 [[extra.audiences]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+image_alt = "Illustration: mountains, a phone with no signal and someone close who gets in touch after a while."
+path = "en/for/away-for-a-while/"
+portrait = "gen/persona-away.svg"
+situation = "Klára, a made-up character, is crossing the mountains alone for a month. There is signal in the valleys but not on the ridges. She set up something simple: a challenge goes out every 14 days and she has 7 days to answer. Missing it should raise no alarm. Someone she trusts should just get in touch: her sister Lenka, her friend Ondra or her neighbour Hana."
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"

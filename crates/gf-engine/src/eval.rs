@@ -25,7 +25,9 @@
 use crate::policy::{Ctx, CtxValue, Policy, PolicyError};
 use gf_model::canonical::{hex, sha256_tagged, to_canonical};
 use gf_model::crypto::{response_code, verify_statement};
-use gf_model::time::{format_instant, format_span, parse_instant, parse_span, Instant, HOUR};
+use gf_model::time::{
+    format_instant, format_span, parse_instant, parse_span, Instant, HEALTH_SETTLE, HOUR,
+};
 use gf_model::validate::{path_refusal, validate, AuthState, Report};
 use gf_model::*;
 use serde::Serialize;
@@ -283,10 +285,6 @@ pub fn effect_id(digest: &str, cycle: u32, node: &str, kind: &str) -> String {
         ))[..16]
     )
 }
-
-/// How long after its end a window waits for the reports that cover its whole span. A true report
-/// about the whole window cannot arrive before the window ends.
-const HEALTH_SETTLE: Instant = HOUR;
 
 struct Ev<'p> {
     plan: &'p Plan,

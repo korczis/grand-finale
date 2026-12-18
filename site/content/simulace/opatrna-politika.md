@@ -3,7 +3,7 @@
 description = "Stejné mlčení, opatrnější pravidlo: počet kroků 17, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Stejné mlčení, opatrnější pravidlo"
-weight = 10
+weight = 11
 
 [extra]
 alt = "en/simulate/cautious-policy/"

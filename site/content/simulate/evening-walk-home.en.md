@@ -3,7 +3,7 @@
 description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: An evening walk home: one notice and nothing more"
-weight = 14
+weight = 15
 
 [extra]
 alt = "simulace/vecerni-cesta-domu/"
@@ -221,10 +221,10 @@ then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
 [extra.next]
-path = "en/simulate/digital-archive-handover/"
-state = "effected"
-state_label = "Handed over"
-title = "Passing a digital archive to a designated recipient"
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+state = "awaiting"
+state_label = "Waiting"
+title = "Someone you trust gets in touch"
 
 [extra.player]
 edges = ["", "", "challenge:window", "window:notice-contact", "step-5:notice-contact.2", "step-6:notice-contact.2", "notice-contact:notice-contact.2", "notice-contact.2:notice-contact.3"]

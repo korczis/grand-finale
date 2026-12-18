@@ -3,7 +3,7 @@
 description = "Co se děje při výpadku kontroly dosažitelnosti: SMS brána padne, hlídání Gitu mlčí a okno vyprší jako neznámé."
 template = "gf/use_case.html"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
-weight = 3
+weight = 4
 
 [extra]
 actors = ["Autor plánu (vymyšlený)", "Hlídání kanálů (simulované)"]
@@ -38,6 +38,13 @@ description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď 
 id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
+
+[[extra.audiences]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."

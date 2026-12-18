@@ -53,5 +53,7 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [silent-release.en.json](silent-release.en.json) | Two friends cannot reach you |
 | [timely-confirmation.cs.json](timely-confirmation.cs.json) | Ozveš se včas |
 | [timely-confirmation.en.json](timely-confirmation.en.json) | You reply in time |
+| [trusted-person-reaches.cs.json](trusted-person-reaches.cs.json) | Blízký člověk se ti ozve |
+| [trusted-person-reaches.en.json](trusted-person-reaches.en.json) | A trusted person gets in touch |
 
 <!-- readme-index:end -->

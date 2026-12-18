@@ -40,6 +40,7 @@ use super::session::SafetySession;
 use super::signal::{challenge, check_signal, Meaning, SafetySignal};
 use super::track::{geo_evaluate, GeoEventKind, GeoTrace};
 use super::Problem;
+use crate::canonical::digest_value;
 use crate::crypto::verify_statement;
 use crate::time::{format_instant, parse_instant, Instant};
 use serde::{Deserialize, Serialize};
@@ -148,6 +149,14 @@ pub struct SafetyTrace {
     /// The time of the last accepted observation or signal, if any.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_observation_at: Option<String>,
+}
+
+impl SafetyTrace {
+    /// The trace's identity: GF-CJ1, SHA-256. Equal digests mean equal phases, events and alerts.
+    pub fn digest(&self) -> String {
+        let v = serde_json::to_value(self).expect("a trace is JSON");
+        digest_value(&v).expect("traces hold integers only")
+    }
 }
 
 #[derive(Debug, Clone, Copy)]

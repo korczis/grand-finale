@@ -4,21 +4,19 @@ The engine is built to be checked by anyone: the same plan, log and `now` give a
 trace and trace digest on any machine, in the command line and in the browser. This page lists
 what is tested, where, and how to reproduce a result yourself. Every scenario is simulated.
 
-> **Landing note.** The Rust tests, fixtures and CI land with PR #1 (`feat/engine-simulator`);
-> the browser tests land with PR #2 (`feat/bilingual-site`).
 > The reader's version: [Rust, Rhai and WASM](https://korczis.github.io/grand-finale/en/architecture/rust-rhai-wasm/) in Mechanisms and principles.
 
 ## Status
 
 | Gate | Status |
 |---|---|
-| Rust tests, property tests, fixture expectations, WASM build, MSRV | implemented (CI on PR #1) |
-| Browser tests on the built site, WASM against CLI digests | implemented (PR #2) |
+| Rust tests, property tests, fixture expectations, WASM build, MSRV | implemented |
+| Browser tests on the built site, WASM against CLI digests | implemented |
 | Wiki drift check (`scripts/wiki-sync.sh --check`) | implemented (this wiki's source branch) |
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` (PR #1), job `rust`, in this order:
+`.github/workflows/ci.yml`, job `rust`, in this order:
 
 1. `Cargo.lock` names only crates.io and the pinned AlgoGlyph repository.
 2. `cargo fmt --all --check`
@@ -85,7 +83,7 @@ Unit tests sit next to the code in `gf-model` (canonical JSON, signatures, time)
 
 ## The browser tests
 
-`tests/e2e/` (PR #2) runs Playwright against the built site, in both languages:
+`tests/e2e/` runs Playwright against the built site, in both languages:
 
 - `simulation.spec.mjs`: every simulation page replays its fixture through the WASM build and
   must reach the trace digest the native engine computed when the site was built, and, when
@@ -110,9 +108,29 @@ the log can be written out one JSON entry per line and replayed with `evaluate`.
 derived from verifier ids, and Ed25519 signatures are deterministic, so regenerating the fixtures
 (`cargo xtask gen`) writes identical bytes.
 
+## Replay a safety session
+
+A safety session is a ride or a walk home with an end, regular check-ins, agreed contacts and a
+synthetic position. Its recorded cases are in
+[`fixtures/safety/`](https://github.com/korczis/grand-finale/tree/main/fixtures/safety).
+
+```sh
+grand-finale safety simulate fixtures/safety/motorcycle-ride/route-deviation.scenario.json
+grand-finale safety check
+```
+
+- `simulate` prints each step the engine recorded, who would be told what, the phase the session
+  ended in and the digest of the trace. `--json` prints the result the browser's
+  `safety_simulate` gives for the same files. Every alert is simulated; nothing is sent.
+- `route-deviation` leaves the agreed route and returns, in `lost-connectivity` the phone stops
+  reporting, and in `late-return` the rider misses the agreed end.
+- `--session <session.json>` takes another session file. One that was changed after it was signed
+  stays a draft and raises nothing, and the command exits with 1.
+- `check` replays every case of every session and exits with 1 when one does not end as it says.
+
 ## Reproduce a scenario in the browser
 
-Open a simulation at <https://korczis.github.io/grand-finale/en/simulate/> (PR #2). The page
+Open a simulation at <https://korczis.github.io/grand-finale/en/simulate/>. The page
 runs the fixture through the WASM engine in your browser and shows whether its trace digest
 matches the one computed by the native engine at build time.
 

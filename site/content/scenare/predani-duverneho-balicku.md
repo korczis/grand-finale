@@ -3,7 +3,7 @@
 description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
 template = "gf/use_case.html"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
-weight = 4
+weight = 5
 
 [extra]
 actors = ["Autorka plánu (vymyšlená)", "Přátelé", "Servery A, B, C", "Příjemci: editor a právník (vymyšlení)"]

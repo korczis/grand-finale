@@ -9,7 +9,8 @@
 //! Requests: `{"op": "version"}`, `{"op": "validate", "plan": {...}}`,
 //! `{"op": "sign_test", "plan": {...}}`, `{"op": "simulate", "plan": {...}, "scenario": {...},
 //! "until"?: "20d"}`, `{"op": "project", "plan": {...}, "words": {...}}` (the plan's graph,
-//! worded with the site strings the caller hands over), `{"op": "statement", "plan": {...},
+//! worded with the site strings the caller hands over), `{"op": "describe", "plan": {...}, "words":
+//! {...}}` (the plan in plain sentences, with the same strings), `{"op": "statement", "plan": {...},
 //! "evidence"?: {...}}` (who signs that evidence, or the plan itself, and the exact text they
 //! sign; the engine never sees their key), `{"op": "evaluate", "plan": {...}, "log": [...],
 //! "now": "..."}` (the trace of a given log, as `grand-finale evaluate`), `{"op": "registry"}`, `{"op": "test_public_key", "verifier": "id"}`.
@@ -20,6 +21,8 @@
 //! - `{"op": "safety_validate", "session": {...}}`: `{"ok", "digest", "problems"}`;
 //! - `{"op": "safety_sign_test", "session": {...}, "by": "id"}`: the session approved by `by`
 //!   with its public test key, for the editor and the simulator only;
+//! - `{"op": "safety_simulate", "session": {...}, "scenario": {...}}`: one case replayed, the same
+//!   JSON as `grand-finale safety simulate --json`: `{"trace", "trace_digest", "failures"}`;
 //! - `{"op": "geo_sign_test", "observation": {...}}`: an observation signed with its observer's
 //!   test key, for synthetic tracks;
 //! - `{"op": "geo_evaluate", "session": {...}, "entries": [...], "now": "..."}`: the geo trace;
@@ -34,10 +37,12 @@ use gf_engine::policy::LIMITS;
 use gf_engine::sim::{parse_scenario, run, run_until};
 use gf_model::canonical::to_canonical;
 use gf_model::crypto::{test_public_key, test_signing_key};
+use gf_model::describe::describe;
 use gf_model::graph::project;
 use gf_model::safety::fence::{check_fences, Geofence};
 use gf_model::safety::geojson::{fences_from_geojson, fences_to_geojson};
 use gf_model::safety::observe::{GeoEntry, GeoObservation};
+use gf_model::safety::scenario::{simulate, SafetyScenario};
 use gf_model::safety::session::{approve, SafetySession};
 use gf_model::safety::track::geo_evaluate;
 use gf_model::safety::Problem;
@@ -80,6 +85,11 @@ fn safety(op: &str, req: &Value) -> Result<Value, String> {
             let s = field!(req, "session", SafetySession);
             let by = req.get("by").and_then(Value::as_str).ok_or("missing by")?;
             Ok(serde_json::to_value(approve(s, by, &test_signing_key(by))).unwrap())
+        }
+        "safety_simulate" => {
+            let s = field!(req, "session", SafetySession);
+            let sc = field!(req, "scenario", SafetyScenario);
+            Ok(serde_json::to_value(simulate(&s, &sc).map_err(problem)?).unwrap())
         }
         "geo_sign_test" => {
             let o = field!(req, "observation", GeoObservation);
@@ -130,6 +140,33 @@ fn plan_of(req: &Value) -> Result<(Plan, Report), String> {
             .map(|e| format!("{}: {}", e.code, e.message))
             .collect::<Vec<_>>()
             .join("; ")),
+    }
+}
+
+/// What `say` writes with the words the request carries; a word it lacks is an error, never a gap
+/// in a sentence.
+fn worded(
+    req: &Value,
+    say: impl FnOnce(&dyn Fn(&str) -> String) -> Value,
+) -> Result<Value, String> {
+    let words = req
+        .get("words")
+        .and_then(Value::as_object)
+        .ok_or("missing words")?;
+    let missing = RefCell::new(BTreeSet::new());
+    let said = say(&|k| match words.get(k).and_then(Value::as_str) {
+        Some(w) => w.to_string(),
+        None => {
+            missing.borrow_mut().insert(k.to_string());
+            String::new()
+        }
+    });
+    let missing = missing.into_inner();
+    if missing.is_empty() {
+        Ok(said)
+    } else {
+        let keys: Vec<String> = missing.into_iter().collect();
+        Err(format!("missing words: {}", keys.join(", ")))
     }
 }
 
@@ -205,30 +242,12 @@ fn dispatch(req: &Value) -> Result<Value, String> {
         }
         Some("project") => {
             let (p, _) = plan_of(req)?;
-            let words = req
-                .get("words")
-                .and_then(Value::as_object)
-                .ok_or("missing words")?;
-            let missing = RefCell::new(BTreeSet::new());
-            let g = project(
-                &p,
-                &plan_digest(&p),
-                &format!("{}.plan.json", p.id),
-                |k| match words.get(k).and_then(Value::as_str) {
-                    Some(w) => w.to_string(),
-                    None => {
-                        missing.borrow_mut().insert(k.to_string());
-                        String::new()
-                    }
-                },
-            );
-            let missing = missing.into_inner();
-            if missing.is_empty() {
-                Ok(g)
-            } else {
-                let keys: Vec<String> = missing.into_iter().collect();
-                Err(format!("missing words: {}", keys.join(", ")))
-            }
+            let source = format!("{}.plan.json", p.id);
+            worded(req, |ui| project(&p, &plan_digest(&p), &source, ui))
+        }
+        Some("describe") => {
+            let (p, r) = plan_of(req)?;
+            worded(req, |ui| describe(&p, &r, &ui))
         }
         Some("registry") => {
             Ok(json!({"node_kinds": NODE_KINDS, "adapters": REGISTRY, "limits": LIMITS}))
@@ -302,6 +321,45 @@ mod tests {
         assert!(v["error"].as_str().unwrap().contains("unknown op"));
         let v: Value = serde_json::from_str(&call(r#"{"op":"registry"}"#)).unwrap();
         assert!(v["result"]["node_kinds"].as_array().unwrap().len() >= 9);
+    }
+
+    /// The preview the editor shows: worded from the request's own strings, and an edit changes the
+    /// sentence it is about and no other. Without the words the call names what is missing.
+    #[test]
+    fn describe_says_the_plan_in_the_request() {
+        let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let read = |p: &str| -> Value {
+            serde_json::from_str(&std::fs::read_to_string(root.join(p)).unwrap()).unwrap()
+        };
+        let words = read("site/static/gen/words.en.json");
+        let mut plan = read("fixtures/plans/journalist.plan.json");
+        let ask = |plan: &Value, words: &Value| -> Value {
+            let req = json!({"op": "describe", "plan": plan, "words": words});
+            serde_json::from_str(&call(&req.to_string())).unwrap()
+        };
+        let lines = |v: &Value| -> Vec<String> {
+            v["result"]["sections"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|s| s["lines"].as_array().unwrap())
+                .map(|l| l["text"].as_str().unwrap().to_string())
+                .collect()
+        };
+        let before = ask(&plan, &words);
+        assert_eq!(before["result"]["schema"], "grand-finale.plan-in-words/v1");
+        assert_eq!(before["result"]["valid"], true);
+        for n in plan["nodes"].as_array_mut().unwrap() {
+            if n["id"] == "window" {
+                n["spec"]["duration"] = json!("8d");
+            }
+        }
+        let (before, after) = (lines(&before), lines(&ask(&plan, &words)));
+        let changed: Vec<&String> = after.iter().filter(|l| !before.contains(l)).collect();
+        assert_eq!(changed.len(), 1, "{changed:?}");
+        assert!(changed[0].contains("8 days"), "{changed:?}");
+        let missing = ask(&plan, &json!({}));
+        assert!(missing["error"].as_str().unwrap().contains("say_"));
     }
 
     /// A key the engine never holds signs the text `statement` gives, and `evaluate` takes the
@@ -551,6 +609,46 @@ mod tests {
             "provenance": "synthetic", "sensor_time": at, "signature": ""
         }}));
         json!({"seq": seq, "at": at, "observation": observation})
+    }
+
+    /// Every recorded case of every fixture session gives its recorded trace through the op the
+    /// browser calls; a session changed after it was signed is never replayed.
+    #[test]
+    fn safety_simulate_gives_the_recorded_traces() {
+        let dir =
+            std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/safety");
+        let read = |p: std::path::PathBuf| -> Value {
+            serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap()
+        };
+        let mut seen = 0;
+        for name in ["motorcycle-ride", "walk-home"] {
+            let session = read(dir.join(format!("{name}.session.json")));
+            for e in std::fs::read_dir(dir.join(name)).unwrap() {
+                let file = e.unwrap().file_name().into_string().unwrap();
+                let Some(case) = file.strip_suffix(".scenario.json") else {
+                    continue;
+                };
+                let scenario = read(dir.join(name).join(&file));
+                let run =
+                    ok(json!({"op": "safety_simulate", "session": session, "scenario": scenario}));
+                let recorded = read(dir.join(name).join(format!("{case}.trace.json")));
+                assert_eq!(run["trace"], recorded, "{name}/{case}");
+                assert_eq!(run["failures"], json!([]), "{name}/{case}");
+                seen += 1;
+            }
+        }
+        assert!(seen > 1);
+
+        let mut session = read(dir.join("motorcycle-ride.session.json"));
+        let scenario = read(dir.join("motorcycle-ride/route-deviation.scenario.json"));
+        session["geofences"][0]["half_width_m"] = json!(100_000);
+        let run = ok(json!({"op": "safety_simulate", "session": session, "scenario": scenario}));
+        assert_eq!(run["trace"]["phase"], "draft");
+        assert_eq!(run["trace"]["alerts"], json!([]));
+        assert!(!run["failures"].as_array().unwrap().is_empty());
+        session["id"] = json!("another-ride");
+        let e = err(json!({"op": "safety_simulate", "session": session, "scenario": scenario}));
+        assert!(e.starts_with("scenario_session"), "{e}");
     }
 
     #[test]

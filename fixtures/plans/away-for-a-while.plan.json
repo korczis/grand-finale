@@ -1,0 +1,213 @@
+{
+  "schema": "grand-finale.plan/v1",
+  "id": "away-for-a-while",
+  "revision": 1,
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in",
+  "principal": {
+    "label": "Synthetic principal (away for a while)",
+    "verifier": "key.principal"
+  },
+  "verifiers": [
+    {
+      "id": "key.principal",
+      "label": "Principal's signing key",
+      "role": "principal",
+      "algorithm": "ed25519",
+      "public_key": "59a0b4bceacab6fa4ddcf52a4881ff4866ad9aec59df14d8da86e82580c897da"
+    },
+    {
+      "id": "friend.lenka",
+      "label": "Lenka (synthetic sister)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "f79a818fde01d9f4d26a588134990f86fee2717233a0d877f8541c117e6215b9"
+    },
+    {
+      "id": "friend.ondra",
+      "label": "Ondra (synthetic friend)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "5116e627c816cc4d31ad5ad8ccb51d52d0fa3376e0fc996ccff531d9fff4cc14"
+    },
+    {
+      "id": "friend.hana",
+      "label": "Hana (synthetic neighbour)",
+      "role": "friend",
+      "algorithm": "ed25519",
+      "public_key": "67cf9aa2390ebb506c6c9138be9700567bbccf4f1f865d6410f6e16547563aba"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch.email",
+      "label": "E-mail reply with code",
+      "kind": "email",
+      "proof": "code",
+      "carrier": "simulated"
+    },
+    {
+      "id": "ch.sms",
+      "label": "SMS reply with code",
+      "kind": "sms",
+      "proof": "code",
+      "carrier": "simulated"
+    }
+  ],
+  "recipients": [],
+  "documents": [],
+  "policies": [],
+  "nodes": [
+    {
+      "id": "schedule",
+      "label": "Every 14 days",
+      "spec": {
+        "type": "schedule",
+        "every": "14d",
+        "first": "2027-06-07T09:00:00Z"
+      },
+      "ui": {
+        "x": 40,
+        "y": 200
+      }
+    },
+    {
+      "id": "challenge",
+      "label": "Fresh check-in challenge",
+      "spec": {
+        "type": "challenge",
+        "channels": [
+          "ch.email",
+          "ch.sms"
+        ],
+        "purpose": "liveness"
+      },
+      "ui": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "window",
+      "label": "7 days to answer",
+      "spec": {
+        "type": "window",
+        "challenge": "challenge",
+        "duration": "7d",
+        "required_confirmations": 1,
+        "min_healthy_channels": 1
+      },
+      "ui": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "friends",
+      "label": "People she trusts get in touch",
+      "spec": {
+        "type": "attestation",
+        "friends": [
+          "friend.lenka",
+          "friend.ondra",
+          "friend.hana"
+        ],
+        "duration": "3d",
+        "min_grace": "1d",
+        "max_grace": "7d",
+        "contact_threshold": 1
+      },
+      "ui": {
+        "x": 580,
+        "y": 200
+      }
+    },
+    {
+      "id": "people",
+      "label": "Nobody reached her: people decide",
+      "spec": {
+        "type": "pause",
+        "reason": "None of the trusted people reached the principal: the next step is theirs, not the plan's"
+      },
+      "ui": {
+        "x": 760,
+        "y": 300
+      }
+    },
+    {
+      "id": "review",
+      "label": "Unknown: pause for human review",
+      "spec": {
+        "type": "pause",
+        "reason": "Uncertain observation: wait for the principal or a new authorized revision"
+      },
+      "ui": {
+        "x": 580,
+        "y": 400
+      }
+    },
+    {
+      "id": "confirmed",
+      "label": "In touch: the cycle closes",
+      "spec": {
+        "type": "complete",
+        "result": "confirmed"
+      },
+      "ui": {
+        "x": 760,
+        "y": 80
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "schedule",
+      "to": "challenge",
+      "on": "due"
+    },
+    {
+      "from": "challenge",
+      "to": "window",
+      "on": "issued"
+    },
+    {
+      "from": "challenge",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "window",
+      "to": "confirmed",
+      "on": "confirmed"
+    },
+    {
+      "from": "window",
+      "to": "friends",
+      "on": "elapsed"
+    },
+    {
+      "from": "window",
+      "to": "review",
+      "on": "unknown"
+    },
+    {
+      "from": "friends",
+      "to": "confirmed",
+      "on": "contact"
+    },
+    {
+      "from": "friends",
+      "to": "people",
+      "on": "collected"
+    },
+    {
+      "from": "friends",
+      "to": "review",
+      "on": "unknown"
+    }
+  ],
+  "authorization": {
+    "verifier": "key.principal",
+    "digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    "signature": "80ef97463dd80c7f901511665885e83c07c397e1d39a441dcaeaa032c44b96159c7acaf5cfa6999de9e3ac8553ef19ea0319e2deaa86cf68223b9632c062e200"
+  }
+}

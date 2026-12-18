@@ -3,7 +3,7 @@
 description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: A planned absence: a stand-down ahead is not enough"
-weight = 13
+weight = 14
 
 [extra]
 alt = "simulace/planovana-nepritomnost/"

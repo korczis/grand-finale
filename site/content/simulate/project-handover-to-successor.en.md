@@ -3,7 +3,7 @@
 description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Handing a project to a named successor"
-weight = 12
+weight = 13
 
 [extra]
 alt = "simulace/predani-projektu-nastupci/"

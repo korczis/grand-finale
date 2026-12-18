@@ -5,10 +5,9 @@ Silence alone never confirms anything, and noise never releases anything. This p
 from `crates/gf-model/src/evidence.rs`, `crates/gf-model/src/crypto.rs` and
 `crates/gf-engine/src/eval.rs`; the evaluator's own documentation points here.
 
-> **Landing note.** The evidence model and evaluator land with PR #1 (`feat/engine-simulator`).
-> The decision is [ADR 0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md),
-> landing with PR #2. In this release every log entry comes from the simulator
-> (`source: simulator`) and is signed with the published test keys.
+> **Source.** The decision is [ADR 0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md).
+> In this release every log entry comes from the simulator (`source: simulator`) and is signed with
+> the published test keys.
 > The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.
 
 ## Status
@@ -147,7 +146,7 @@ rejected with its code.
 
 ## Proven by
 
-Fixture scenarios (PR #1), each with an expectation the CI checks: `timely-confirmation`,
+Fixture scenarios, each with an expectation the CI checks: `timely-confirmation`,
 `automated-activity`, `malformed-and-duplicates`, `forged-and-replayed`, `forged-attestations`,
 `conflicting-attestations`, `friend-confirms-contact`, `channel-outage`, `late-confirmation`,
 `cancel-during-hold`, `early-stand-down`, `cancel-after-effect`. Tests in `semantics.rs`:

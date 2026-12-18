@@ -122,6 +122,10 @@ test('an audience page reads on a phone without sideways scrolling', async ({ pa
   }
 });
 
+// People still drawn, not photographed (I0201). The generator draws the motif's person when there
+// is no photograph. The list only shrinks: one who has a photograph must leave it.
+const DRAWN = new Set(['away-for-a-while']);
+
 test('every audience of the registry has its photograph, its own picture and its warning', async ({ page }) => {
   test.slow(); // walks a whole section of the site
   expect(told.flatMap((a) => Object.values(a.urls)).sort()).toEqual([...audiences].sort());
@@ -130,7 +134,10 @@ test('every audience of the registry has its photograph, its own picture and its
     for (const [lang, url] of Object.entries(a.urls)) {
       await page.goto(url);
       const photo = page.locator('header img').first();
-      await expect(photo, url).toHaveAttribute('src', `${BASE}img/persona-${a.id}.webp`);
+      const file = `img/persona-${a.id}.webp`;
+      expect(fs.existsSync(path.join(ROOT, 'site/static', file)), `${file} is there`).toBe(!DRAWN.has(a.id));
+      const src = DRAWN.has(a.id) ? `gen/persona-${a.motif}.svg` : file;
+      await expect(photo, url).toHaveAttribute('src', `${BASE}${src}`);
       // It loaded, and at least at the size the page reserves for it.
       await expect.poll(() => photo.evaluate((i) => i.naturalWidth >= Number(i.getAttribute('width'))), url).toBe(true);
       // The picture of the deciding moment says in words what it shows, in the page's language.

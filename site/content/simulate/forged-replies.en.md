@@ -3,7 +3,7 @@
 description = "Forged and replayed replies: 21 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Forged and replayed replies"
-weight = 8
+weight = 9
 
 [extra]
 alt = "simulace/podvrzene-odpovedi/"

@@ -22,6 +22,15 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
+description = "Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. One signature closes the cycle."
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+plan = "away-for-a-while"
+scenario = "trusted-person-reaches"
+state = "awaiting"
+state_label = "Waiting for the next cycle or evidence"
+title = "Someone you trust gets in touch"
+
+[[extra.items]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 path = "en/simulate/digital-archive-handover/"
 plan = "family-legacy"

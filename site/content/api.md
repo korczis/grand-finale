@@ -40,7 +40,7 @@ openapi = "api/v1/openapi.json"
 tools = "api/v1/cs/tools.json"
 
 [[extra.kinds]]
-count = 13
+count = 14
 id = "audiences"
 index = "api/v1/cs/audiences/index.json"
 name = "Pro koho to je"
@@ -48,11 +48,11 @@ path = "pro-koho/"
 text = "Lidé, pro které plán je, s jejich příběhem."
 
 [extra.kinds.example]
-file = "api/v1/cs/audiences/digital-legacy.json"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
+file = "api/v1/cs/audiences/away-for-a-while.json"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.kinds]]
-count = 14
+count = 15
 id = "use-cases"
 index = "api/v1/cs/use-cases/index.json"
 name = "Scénáře použití"
@@ -60,11 +60,11 @@ path = "scenare/"
 text = "Situace ze života a to, jak v nich plán rozhodne."
 
 [extra.kinds.example]
-file = "api/v1/cs/use-cases/archive-handover.json"
-title = "Předání digitálního archivu určenému příjemci"
+file = "api/v1/cs/use-cases/trusted-person-reaches.json"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.kinds]]
-count = 14
+count = 15
 id = "simulations"
 index = "api/v1/cs/simulations/index.json"
 name = "Simulace"
@@ -72,11 +72,11 @@ path = "simulace/"
 text = "Průběh každého scénáře použití krok za krokem."
 
 [extra.kinds.example]
-file = "api/v1/cs/simulations/archive-handover.json"
-title = "Simulace: Předání digitálního archivu určenému příjemci"
+file = "api/v1/cs/simulations/trusted-person-reaches.json"
+title = "Simulace: Ozve se ti člověk, kterému věříš"
 
 [[extra.kinds]]
-count = 20
+count = 21
 id = "scenarios"
 index = "api/v1/cs/scenarios/index.json"
 name = "Ukázkové situace"
@@ -644,6 +644,10 @@ value = "silent-release"
 label = "Ozveš se včas"
 value = "timely-confirmation"
 
+[[extra.tools.params.options]]
+label = "Blízký člověk se ti ozve"
+value = "trusted-person-reaches"
+
 [[extra.tools.params]]
 help = "Doba od první výzvy, třeba 9d nebo 1d12h; bez volby běží do konce."
 label = "Zastavit po"
@@ -752,6 +756,10 @@ value = "silent-release"
 [[extra.tools.params.options]]
 label = "Ozveš se včas"
 value = "timely-confirmation"
+
+[[extra.tools.params.options]]
+label = "Blízký člověk se ti ozve"
+value = "trusted-person-reaches"
 
 [[extra.tools.params]]
 help = "Jazyk textů; bez volby jazyk stránky."

@@ -1,0 +1,275 @@
+{
+  "data": "sim/trusted-person-reaches.json",
+  "decided": {
+    "at": "2027-06-15T09:00:00Z",
+    "cycle": 0,
+    "detail": "friend.lenka attests deliberate contact with the principal",
+    "edge": "step-5:friends.2",
+    "engine_rule": "attestation.contact",
+    "gate": "stopped",
+    "gate_label": "No, the cycle ended without it",
+    "intervene": "Nobody: the cycle is closed; the next comes on schedule",
+    "kind": "accepted",
+    "kind_label": "accepted",
+    "label": "A friend attests: contact",
+    "n": 5,
+    "node": "step-5",
+    "node_kind": "attestation",
+    "node_name": "Accepted",
+    "offset": "+8d",
+    "then": "A friend confirmed contact; the cycle closes",
+    "waiting": "Waiting for the next cycle or evidence"
+  },
+  "end": "confirmed",
+  "end_label": "The cycle closes calmly",
+  "graph": "gen/graph/run-trusted-person-reaches.en.json",
+  "id": "trusted-person-reaches",
+  "moments": [
+    {
+      "at": "2027-06-07T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Challenge issued (simulated)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-06-14T09:00:00Z",
+      "first": 3,
+      "last": 4,
+      "name": "Verified silence: channels healthy all window",
+      "offset": "+7d",
+      "refused": false,
+      "waited": "7d"
+    },
+    {
+      "at": "2027-06-15T09:00:00Z",
+      "first": 5,
+      "last": 7,
+      "name": "The cycle closes",
+      "offset": "+8d",
+      "refused": false,
+      "waited": "1d"
+    }
+  ],
+  "plan": {
+    "edges": [
+      "",
+      "schedule:due",
+      "challenge:issued",
+      "window:elapsed",
+      "window:elapsed",
+      "window:elapsed",
+      "friends:contact"
+    ],
+    "graph": "gen/graph/away-for-a-while.en.json",
+    "names": [
+      "The schedule",
+      "A check-in request",
+      "Time to reply",
+      "Friends are asked",
+      "Friends are asked",
+      "Friends are asked",
+      "End of the cycle"
+    ],
+    "nodes": [
+      "schedule",
+      "challenge",
+      "window",
+      "friends",
+      "friends",
+      "friends",
+      "confirmed"
+    ],
+    "path": {
+      "cycles": [
+        {
+          "path": [
+            {
+              "node": "schedule",
+              "outcome": "due"
+            },
+            {
+              "node": "challenge",
+              "outcome": "issued"
+            },
+            {
+              "node": "window",
+              "outcome": "elapsed"
+            },
+            {
+              "node": "friends",
+              "outcome": "contact"
+            },
+            {
+              "node": "confirmed",
+              "outcome": "closed"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "plan_digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-06-07T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "cycle",
+      "kind_label": "cycle",
+      "label": "A new cycle opens",
+      "n": 1,
+      "node": "challenge",
+      "node_kind": "schedule",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "then": "Challenge issued (simulated)",
+      "waiting": "Verified silence: channels healthy all window (+7d)"
+    },
+    {
+      "at": "2027-06-07T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (with the code or a signature)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Challenge issued (simulated)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "A check-in request",
+      "offset": "+0m",
+      "then": "Verified silence: channels healthy all window",
+      "waiting": "Verified silence: channels healthy all window (+7d)"
+    },
+    {
+      "at": "2027-06-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0",
+      "edge": "challenge:window",
+      "engine_rule": "window.elapsed_healthy",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "Verified silence: channels healthy all window",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Time to reply",
+      "offset": "+7d",
+      "rule": {
+        "path": "en/rules/unknown-is-not-silence/",
+        "title": "Unknown is not silence"
+      },
+      "then": "Registered friends asked",
+      "waiting": "A friend attests: contact (+8d)"
+    },
+    {
+      "at": "2027-06-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "registered friends asked to attest until 2027-06-17T09:00:00Z",
+      "edge": "window:friends",
+      "engine_rule": "attestation.escalated",
+      "gate": "shut",
+      "gate_label": "No, its conditions are not met yet",
+      "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
+      "kind": "request",
+      "kind_label": "request",
+      "label": "Registered friends asked",
+      "n": 4,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Friends are asked",
+      "offset": "+7d",
+      "then": "A friend attests: contact",
+      "waiting": "A friend attests: contact (+8d)"
+    },
+    {
+      "at": "2027-06-15T09:00:00Z",
+      "cycle": 0,
+      "detail": "friend.lenka attests deliberate contact with the principal",
+      "edge": "step-5:friends.2",
+      "engine_rule": "attestation.contact",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Nobody: the cycle is closed; the next comes on schedule",
+      "kind": "accepted",
+      "kind_label": "accepted",
+      "label": "A friend attests: contact",
+      "n": 5,
+      "node": "step-5",
+      "node_kind": "attestation",
+      "node_name": "Accepted",
+      "offset": "+8d",
+      "then": "A friend confirmed contact; the cycle closes",
+      "waiting": "Waiting for the next cycle or evidence"
+    },
+    {
+      "at": "2027-06-15T09:00:00Z",
+      "cycle": 0,
+      "detail": "1 friend contact attestation(s) close the cycle",
+      "edge": "friends:friends.2",
+      "engine_rule": "attestation.contact_confirmed",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Nobody: the cycle is closed; the next comes on schedule",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "A friend confirmed contact; the cycle closes",
+      "n": 6,
+      "node": "friends.2",
+      "node_kind": "attestation",
+      "node_name": "The friends' replies",
+      "offset": "+8d",
+      "rule": {
+        "path": "en/rules/friend-attestation/",
+        "title": "A friend attests under their own identity"
+      },
+      "then": "The cycle closes",
+      "waiting": "Waiting for the next cycle or evidence"
+    },
+    {
+      "at": "2027-06-15T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 closed as confirmed",
+      "edge": "friends.2:confirmed",
+      "engine_rule": "cycle.confirmed",
+      "gate": "stopped",
+      "gate_label": "No, the cycle ended without it",
+      "intervene": "Nobody: the cycle is closed; the next comes on schedule",
+      "kind": "outcome",
+      "kind_label": "outcome",
+      "label": "The cycle closes",
+      "n": 7,
+      "node": "confirmed",
+      "node_kind": "complete",
+      "node_name": "End of the cycle",
+      "offset": "+8d",
+      "then": "Waiting for the next cycle or evidence",
+      "waiting": "Waiting for the next cycle or evidence"
+    }
+  ],
+  "story": {
+    "path": "en/simulate/a-trusted-person-gets-in-touch/",
+    "state": "awaiting",
+    "state_label": "Waiting",
+    "title": "Someone you trust gets in touch"
+  },
+  "title": "A trusted person gets in touch",
+  "trace_digest": "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+}

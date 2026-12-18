@@ -111,10 +111,19 @@ const TRACES: &[(&str, &str, &str)] = &[
         "awaiting",
         "sha256:ea24defc3706d1e6f41dab5619b6f1d3a3c11ce859f3f7b74e91b4d71698591d",
     ),
+    (
+        "trusted-person-reaches",
+        "awaiting",
+        "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a",
+    ),
 ];
 
 /// (plan, digest the principal signed).
 const PLANS: &[(&str, &str)] = &[
+    (
+        "away-for-a-while",
+        "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+    ),
     (
         "evening-walk",
         "sha256:3423968e46b14080133e676435ef28ab895a86e1b7c72e081e549193cd6077f0",

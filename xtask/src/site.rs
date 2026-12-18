@@ -1651,7 +1651,7 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
 }
 
 /// The prefixes of the strings `gen/words.<lang>.json` carries to the plan editor.
-const EDITOR_WORDS: [&str; 10] = [
+const EDITOR_WORDS: [&str; 14] = [
     "nodename_",
     "node_",
     "graph_sub_",
@@ -1659,9 +1659,13 @@ const EDITOR_WORDS: [&str; 10] = [
     "unit_",
     "field_",
     "issue_",
+    "harm_",
+    "fix_",
     "story_",
     "result_",
     "wire_",
+    "say_",
+    "way_",
 ];
 
 /// An audience's portrait: its editorial photograph when one exists, else the invented person of
@@ -4393,8 +4397,19 @@ mod tests {
             .skip(1)
             .chain(validator.split("((").skip(1))
             .filter_map(|s| s.trim_start().strip_prefix('"')?.split('"').next())
-            .map(|code| format!("issue_{code}"))
+            .flat_map(|code| [format!("issue_{code}"), format!("fix_{code}")])
             .collect();
+        // An error without a consequence of its own says the one every error has; a warning leaves
+        // the plan running, so it has to say what happens then.
+        keys.insert("harm_error".into());
+        let warnings: Vec<String> = validator
+            .split("warnings.push(issue(")
+            .skip(1)
+            .filter_map(|s| s.trim_start().strip_prefix('"')?.split('"').next())
+            .map(|code| format!("harm_{code}"))
+            .collect();
+        assert!(warnings.len() > 3, "{warnings:?}");
+        keys.extend(warnings);
         assert!(keys.len() > 40, "the codes are read from the validator");
         // Every outcome a kind of step declares; a policy's own routes keep the names they have.
         keys.extend(
@@ -4586,7 +4601,10 @@ mod tests {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
         let sim = simulate(root, "family-archive-handover").unwrap();
         let truth = stories::Truth::of(&sim.plan, &sim.scenario_json, &sim.trace.events);
-        let mut a = audiences(&audiences_toml()).remove(0);
+        let mut a = audiences(&audiences_toml())
+            .into_iter()
+            .find(|a| a.id == "digital-legacy")
+            .unwrap();
         for l in LANGS {
             assert_eq!(stories::problems(&a.told(l), &truth), Vec::<String>::new());
         }

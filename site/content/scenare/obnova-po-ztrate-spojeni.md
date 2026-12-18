@@ -3,7 +3,7 @@
 description = "Rozdělená síť: jeden server nedostupný, druhý se starším pohledem. Kolo selže a po obnově rozhodne nové kolo."
 template = "gf/use_case.html"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
-weight = 5
+weight = 6
 
 [extra]
 actors = ["Servery A, B, C (simulované)", "Přátelé", "Příjemci"]

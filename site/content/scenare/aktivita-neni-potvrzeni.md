@@ -3,7 +3,7 @@
 description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
 template = "gf/use_case.html"
 title = "Aktivita není potvrzení"
-weight = 9
+weight = 10
 
 [extra]
 actors = ["Autor plánu", "Automaty a skenery"]

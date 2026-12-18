@@ -3,7 +3,7 @@
 description = "Výpadek kontaktu: neznámý stav místo eskalace: počet kroků 4, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
-weight = 3
+weight = 4
 
 [extra]
 alt = "en/simulate/contact-outage/"
@@ -298,11 +298,11 @@ outcome = "Pozorování je neznámé a plán se pozastaví k lidské kontrole. P
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
 
 [extra.story.audience]
-description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář v terénu: výpadek brány není mlčení"
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.tags]]
 id = "silence"

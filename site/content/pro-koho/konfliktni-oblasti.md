@@ -3,7 +3,7 @@
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 template = "gf/audience.html"
 title = "Když vypadne infrastruktura a pak se obnoví"
-weight = 5
+weight = 6
 
 [extra]
 alt = "en/for/conflict-zones/"

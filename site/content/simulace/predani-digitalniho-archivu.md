@@ -3,7 +3,7 @@
 description = "Předání digitálního archivu určenému příjemci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Předání digitálního archivu určenému příjemci"
-weight = 1
+weight = 2
 
 [extra]
 alt = "en/simulate/digital-archive-handover/"
@@ -438,10 +438,10 @@ nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "st
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
 [extra.prev]
-path = "simulace/vecerni-cesta-domu/"
-state = "effected"
-state_label = "Upozorněno"
-title = "Večerní cesta domů: jedno upozornění a nic víc"
+path = "simulace/ozve-se-ti-blizky-clovek/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

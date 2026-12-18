@@ -3,7 +3,7 @@
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 template = "gf/audience.html"
 title = "Novinář v terénu: výpadek brány není mlčení"
-weight = 3
+weight = 4
 
 [extra]
 alt = "en/for/journalists/"
@@ -531,18 +531,18 @@ path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
 [[extra.related_audiences]]
+description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.related_audiences]]
 description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy"
 id = "living-alone"
 image = "gen/audience-steady.svg"
 path = "pro-koho/ziju-sam/"
 title = "Žiješ sám: občas odpovíš a máš svůj klid"
-
-[[extra.related_audiences]]
-description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy"
-id = "walking-home"
-image = "gen/audience-lamplight.svg"
-path = "pro-koho/cesta-domu-v-noci/"
-title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

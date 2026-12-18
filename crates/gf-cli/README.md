@@ -14,6 +14,7 @@ grand-finale: validate, sign, simulate and replay plans locally.
 | Folder | What it holds |
 |---|---|
 | [src/](src/README.md) | `grand-finale`: validate, sign, simulate and replay plans locally. Every command is offline and has no external effect; simulated effects go to a local outbox. |
+| [tests/](tests/README.md) | `grand-finale safety` (I0119): every recorded case of every session replays to its recorded trace and digest, a changed session is refused, and what went wrong is said. |
 
 | File | What it is |
 |---|---|

@@ -60,6 +60,13 @@ path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.audiences]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
@@ -341,7 +348,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#moments"
 surface = "moments"
 
 [[extra.presence]]
-count = 4
+count = 5
 href = "funkce/eskalace-a-ochranna-lhuta/#use-cases"
 surface = "situations"
 
@@ -356,7 +363,7 @@ href = "funkce/eskalace-a-ochranna-lhuta/#tests"
 surface = "tests"
 
 [[extra.presence]]
-count = 4
+count = 5
 href = "funkce/eskalace-a-ochranna-lhuta/#audiences"
 surface = "audiences"
 
@@ -432,6 +439,13 @@ path = "fixtures/scenarios/late-confirmation.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/late-confirmation.scenario.json"
 
 [[extra.use_cases]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"
@@ -472,6 +486,20 @@ sim = "simulace/pozdni-odpoved/"
 step = "simulace/pozdni-odpoved/?step=8#s8"
 title = "Pozdní odpověď cyklus zastaví"
 watch = "Pozdní, ale platná odpověď zastaví už zahájenou eskalaci."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
+id = "trusted-person-reaches"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 6
+offset = "+8d"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+step = "simulace/ozve-se-ti-blizky-clovek/?step=6#s6"
+title = "Ozve se ti člověk, kterému věříš"
+watch = "Sestra se ti dovolá a pod vlastní identitou to potvrdí. Cyklus končí a plán nic nepředává."
 
 [[extra.walks]]
 coverage = "direct"

@@ -29,6 +29,13 @@ Branches where the model supports them: normal confirmation, trusted-person conf
 response, forged or invalid response, unavailable channel, missing distributed agreement,
 recovery after interruption.
 
+# What a plan says before it runs
+
+Above its Simulate button the editor says in plain sentences what the plan will do. The engine
+composes them (`gf_model::describe`, `grand-finale.plan-in-words/v1`) from the typed plan, and
+`grand-finale describe` prints the same ones: JavaScript and the registry hold words, never a
+number, a name or a conclusion about the plan. `tests/e2e/words.spec.mjs` compares the two.
+
 # Source
 
 owner messages of 2026-12-17 in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e: the product vision ('Your decisions. Even when you can't make them.') and the specification 'GRAND FINALE - Complete Content Architecture, Use-Case Atlas & Human-Centered Website', with the order 'toto vse rozpadni do .ai/{rules,doctrines,adrs,knowledge,why,...}'.

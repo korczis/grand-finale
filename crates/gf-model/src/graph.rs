@@ -219,7 +219,7 @@ pub fn lasting(secs: i64, ui: impl Fn(&str) -> String) -> String {
 }
 
 /// `n` with its noun: `forms` is `one|few|many` (1; 2 to 4; anything else).
-fn count(n: i64, forms: &str) -> String {
+pub(crate) fn count(n: i64, forms: &str) -> String {
     let f: Vec<&str> = forms.split('|').collect();
     let pick = match n {
         1 => 0,

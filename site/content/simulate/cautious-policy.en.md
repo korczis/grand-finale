@@ -3,7 +3,7 @@
 description = "The same silence, a more cautious rule: 17 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: The same silence, a more cautious rule"
-weight = 10
+weight = 11
 
 [extra]
 alt = "simulace/opatrna-politika/"

@@ -15,7 +15,7 @@ use crate::canonical::{digest_value, plan_signing_view};
 use crate::crypto::verify_statement;
 use crate::evidence::plan_statement;
 use crate::plan::*;
-use crate::time::{parse_instant, parse_span, DAY, HOUR};
+use crate::time::{parse_instant, parse_span, DAY, HEALTH_SETTLE, HOUR};
 use algoglyph_kernels::workflow::planner::{topo_order, Binding, PortRef, INPUT_NODE};
 use serde::Serialize;
 use serde_json::Value;
@@ -443,7 +443,7 @@ pub fn validate(plan: &Plan) -> Report {
                     _ => None,
                 };
                 if let (Some(every), Ok(window)) = (every, parse_span(duration)) {
-                    if window + HOUR > every {
+                    if window + HEALTH_SETTLE > every {
                         warnings.push(issue(
                             "window_fills_the_period",
                             p("duration"),

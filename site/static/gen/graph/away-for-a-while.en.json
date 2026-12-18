@@ -1,0 +1,193 @@
+{
+  "edges": [
+    {
+      "from": "schedule",
+      "id": "schedule:due",
+      "outcome": "due",
+      "to": "challenge",
+      "to_label": "A check-in request"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:issued",
+      "outcome": "issued",
+      "to": "window",
+      "to_label": "Time to reply"
+    },
+    {
+      "from": "challenge",
+      "id": "challenge:unknown",
+      "outcome": "unknown",
+      "to": "review",
+      "to_label": "Pause"
+    },
+    {
+      "from": "window",
+      "id": "window:confirmed",
+      "outcome": "confirmed",
+      "to": "confirmed",
+      "to_label": "End of the cycle"
+    },
+    {
+      "from": "window",
+      "id": "window:elapsed",
+      "outcome": "elapsed",
+      "to": "friends",
+      "to_label": "Friends are asked"
+    },
+    {
+      "from": "window",
+      "id": "window:unknown",
+      "outcome": "unknown",
+      "to": "review",
+      "to_label": "Pause"
+    },
+    {
+      "from": "friends",
+      "id": "friends:contact",
+      "outcome": "contact",
+      "to": "confirmed",
+      "to_label": "End of the cycle"
+    },
+    {
+      "from": "friends",
+      "id": "friends:collected",
+      "outcome": "collected",
+      "to": "people",
+      "to_label": "Pause"
+    },
+    {
+      "from": "friends",
+      "id": "friends:unknown",
+      "outcome": "unknown",
+      "to": "review",
+      "to_label": "Pause"
+    }
+  ],
+  "kinds": [
+    "schedule",
+    "challenge",
+    "window",
+    "branch",
+    "attestation",
+    "quorum",
+    "action",
+    "pause",
+    "complete"
+  ],
+  "nodes": [
+    {
+      "id": "schedule",
+      "kind": "schedule",
+      "kind_name": "The schedule",
+      "kind_text": "Opens every cycle on the recurrence it declares.",
+      "label": "Every 14 days",
+      "outcomes": [
+        "due"
+      ],
+      "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/0",
+      "status": "implemented",
+      "sub": "once every 14 days",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Fresh check-in challenge",
+      "outcomes": [
+        "issued",
+        "unknown"
+      ],
+      "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/1",
+      "status": "implemented",
+      "sub": "on 2 channels",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "7 days to answer",
+      "outcomes": [
+        "confirmed",
+        "elapsed",
+        "unknown",
+        "sos"
+      ],
+      "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/2",
+      "status": "implemented",
+      "sub": "7 days to answer",
+      "terminal": false,
+      "unwired": [
+        "sos"
+      ]
+    },
+    {
+      "id": "friends",
+      "kind": "attestation",
+      "kind_name": "Friends are asked",
+      "kind_text": "Escalates to registered friends and collects their signed attestations.",
+      "label": "People she trusts get in touch",
+      "outcomes": [
+        "contact",
+        "collected",
+        "unknown"
+      ],
+      "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/3",
+      "status": "implemented",
+      "sub": "3 friends, 3 days",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "people",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "Nobody reached her: people decide",
+      "outcomes": [],
+      "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/4",
+      "status": "implemented",
+      "sub": "waits safely",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "review",
+      "kind": "pause",
+      "kind_name": "Pause",
+      "kind_text": "Stops the plan safely until a new authorized revision.",
+      "label": "Unknown: pause for human review",
+      "outcomes": [],
+      "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/5",
+      "status": "implemented",
+      "sub": "waits safely",
+      "terminal": true,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "In touch: the cycle closes",
+      "outcomes": [],
+      "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/6",
+      "status": "implemented",
+      "sub": "confirmed, cycle closes",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "away-for-a-while",
+  "plan_digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+  "revision": 1,
+  "schema": "grand-finale.graph/v1",
+  "source": "fixtures/plans/away-for-a-while.plan.json",
+  "title": "Synthetic traveller: someone she trusts gets in touch after a missed check-in"
+}

@@ -3,7 +3,7 @@
 description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 template = "gf/use_case.html"
 title = "Stejné mlčení, opatrnější pravidlo"
-weight = 10
+weight = 11
 
 [extra]
 actors = ["Autor plánu", "Přátelé", "Pravidlo plánu"]

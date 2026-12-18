@@ -3,7 +3,7 @@
 description = "After an evening walk home the check-in is missing. Two people chosen in advance get a private notice that contact is lost, and nothing else."
 template = "gf/audience.html"
 title = "Walking home at night: a missed check-in tells your people"
-weight = 13
+weight = 14
 
 [extra]
 alt = "pro-koho/cesta-domu-v-noci/"
@@ -187,10 +187,10 @@ title = "Living alone: answer now and then, and keep your peace"
 
 [[extra.related_audiences]]
 description = "Shares: Unknown is not silence · Regular check-ins"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist in the field: a gateway outage is not silence"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

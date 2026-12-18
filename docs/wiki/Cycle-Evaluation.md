@@ -6,9 +6,9 @@ the log, then replays every cycle from the schedule's `first` instant up to `now
 plan's graph node by node. A plan is the graph of **one cycle**; the schedule repeats it. A
 missed check-in leads to escalation, never to a conclusion about the person.
 
-> **Landing note.** Written from `crates/gf-engine/src/eval.rs` and `crates/gf-model/src/time.rs`,
-> which land with PR #1 (`feat/engine-simulator`). Time in the engine is virtual: it never reads
-> a wall clock. Every instant comes from the plan, the evidence log or the caller's `now`.
+> **Source.** `crates/gf-engine/src/eval.rs` and `crates/gf-model/src/time.rs`. Time in the engine
+> is virtual: it never reads a wall clock. Every instant comes from the plan, the evidence log or
+> the caller's `now`.
 > The reader's version: [What you declare, what is inferred and what the runtime enforces](https://korczis.github.io/grand-finale/en/architecture/plan-model/) in Mechanisms and principles.
 
 ## The evaluation loop
@@ -148,8 +148,7 @@ quorum of 2 of 3, and a release behind 2 of 3 coordinators, a 1-day acknowledgme
 
 `timely-confirmation`, `friend-confirms-contact`, `late-confirmation`, `channel-outage`,
 `cautious-policy`, `automated-activity`. Run them with `grand-finale simulate`
-([[Build and Verify]]) or in the browser at <https://korczis.github.io/grand-finale/en/simulate/>
-(PR #2).
+([[Build and Verify]]) or in the browser at <https://korczis.github.io/grand-finale/en/simulate/>.
 
 ## Related
 

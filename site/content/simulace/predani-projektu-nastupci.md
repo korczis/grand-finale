@@ -3,7 +3,7 @@
 description = "Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Předání projektu jmenovanému nástupci"
-weight = 12
+weight = 13
 
 [extra]
 alt = "en/simulate/project-handover-to-successor/"

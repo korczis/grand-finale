@@ -1,0 +1,49 @@
+{
+  "schema": "grand-finale.scenario/v1",
+  "id": "trusted-person-reaches",
+  "title": "A trusted person gets in touch",
+  "summary": "The window elapses with verified channel health; the people the principal chose are asked to get in touch; her sister attests she reached her, which closes the cycle. The plan has no effect at all.",
+  "plan": "away-for-a-while",
+  "until": "13d",
+  "events": [
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.email",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "0h",
+      "do": "health",
+      "channel": "ch.sms",
+      "span": "7d",
+      "status": "healthy",
+      "complete": true
+    },
+    {
+      "cycle": 0,
+      "after": "8d",
+      "do": "attest",
+      "friend": "friend.lenka",
+      "observation": "contact"
+    }
+  ],
+  "expect": {
+    "state": "awaiting",
+    "cycles": [
+      "confirmed"
+    ],
+    "intents": {
+      "simulated_escalation_notice": 1
+    },
+    "rules": [
+      "window.elapsed_healthy",
+      "attestation.contact",
+      "attestation.contact_confirmed"
+    ]
+  }
+}

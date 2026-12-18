@@ -3,7 +3,7 @@
 description = "Someone keeps answering in a lawyer's place. How the plan recognises a forgery, what it records about it and why it then stops."
 template = "gf/audience.html"
 title = "Human rights defenders: a forged answer does not pass"
-weight = 11
+weight = 12
 
 [extra]
 alt = "pro-koho/obhajci-lidskych-prav/"

@@ -3,7 +3,7 @@
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 template = "gf/use_case.html"
 title = "Předání digitálního archivu určenému příjemci"
-weight = 1
+weight = 2
 
 [extra]
 actors = ["Jana (vymyšlená postava)", "Její přátelé Ana, Ben a Cyril", "Tři nezávislé servery (simulované)", "Příjemce: Janin bratr"]

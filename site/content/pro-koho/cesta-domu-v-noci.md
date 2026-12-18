@@ -3,7 +3,7 @@
 description = "Po večerní cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou soukromé upozornění, že kontakt chybí, a nic dalšího."
 template = "gf/audience.html"
 title = "Cesta domů v noci: když se neozveš, blízcí se to dozví"
-weight = 13
+weight = 14
 
 [extra]
 alt = "en/for/walking-home-at-night/"
@@ -187,10 +187,10 @@ title = "Žiješ sám: občas odpovíš a máš svůj klid"
 
 [[extra.related_audiences]]
 description = "Sdílí: Neznámý stav není mlčení · Pravidelné výzvy"
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "pro-koho/novinari/"
-title = "Novinář v terénu: výpadek brány není mlčení"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."

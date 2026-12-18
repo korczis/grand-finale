@@ -3,7 +3,7 @@
 description = "Name a successor for your repository, package registry and deploys in advance, so a handover never starts on silence alone and no single voice can force it."
 template = "gf/audience.html"
 title = "A project that is not left without a maintainer"
-weight = 7
+weight = 8
 
 [extra]
 alt = "pro-koho/spravci-a-zakladatele/"
