@@ -1,0 +1,25 @@
+id: I0059
+milestone: M010
+title: "Graph island spike: the vertical slice from plan JSON to a highlighted trace"
+slug: graph-vertical-slice
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "Compile a Svelte Flow island in the site build, project the reference plan, lay it out with ELK in a worker, render it on the simulation page, run gf-wasm and highlight the trace's path."
+why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M1."
+scope:
+  - "site/"
+  - "scripts/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "The reference plan renders with every node and edge, laid out by ELK, no typed coordinates"
+  - "Run highlights the nodes the engine trace visited; the digest matches the CLI"
+  - "The island loads only on pages that mount a graph, within a byte budget"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

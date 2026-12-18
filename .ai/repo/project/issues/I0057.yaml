@@ -1,0 +1,20 @@
+id: I0057
+milestone: M009
+title: "Independent anchors: optional time proofs of checkpoint digests"
+slug: independent-anchors
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "gf-anchors: optional OpenTimestamps anchoring of checkpoint digests, never personal data, recipients or content."
+why: "The owner's Ghost Mesh proposal of 2026-12-18 (knowledge ghost-mesh-proposal-2026-12-18, ADR 0011), phase 7 of 8."
+scope:
+  - "crates/"
+depends_on: [I0054]
+acceptance_criteria:
+  - "An anchor verifies without exposing identity or content"
+validation:
+  - "cargo test --workspace"
+evidence_required:
+  - "the merged PR, its CI run and the test report named in the criteria"
+created_at: 2026-12-18
+updated_at: 2026-12-18

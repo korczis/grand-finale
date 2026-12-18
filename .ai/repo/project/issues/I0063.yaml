@@ -1,0 +1,22 @@
+id: I0063
+milestone: M010
+title: "Simulation player on the graph: stepper, timeline, both-way focus"
+slug: graph-player
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "Play, pause, step, speed and a timeline synchronised with the graph in both directions over every fixture scenario; simulated releases labelled SIMULATED; trace and digest exactly the engine's."
+why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M5."
+scope:
+  - "site/"
+depends_on: [I0060, I0061]
+acceptance_criteria:
+  - "Every fixture scenario plays on the graph and its digest matches the CLI"
+  - "Forged and replayed responses are never shown accepted; unknown never shows as release"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

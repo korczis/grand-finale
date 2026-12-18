@@ -1,0 +1,23 @@
+id: M009
+title: "Ghost Mesh: a private handover of an encrypted bundle without an account or our server"
+slug: m009
+order: 90
+priority: p1
+problem: "The owner's proposal of 2026-12-18 (knowledge ghost-mesh-proposal-2026-12-18, ADR 0011): every safety check runs on one host, evidence v1 is ordered by that host and the challenge nonce is predictable, so a plan cannot survive its operator, GitHub or one compromised node."
+outcome: "A private handover of an encrypted bundle works with no account and no Grand Finale server: local identity, Nostr delivery, IPFS replicas, an independent witness mesh with checkpoint certificates and threshold custody, proven through network outage, a stand-down and a compromised custodian; public release stays out of scope until then."
+scope:
+  - "crates/"
+  - "formal/"
+  - ".ai/repo/adrs/"
+acceptance_criteria:
+  - "Each phase I0051-I0058 lands with its own PR, CI and evidence"
+  - "An adversarial test suite (partition, conflicting evidence, a lost relay and replica, a compromised custodian, a late stand-down) shows no release without a final certificate"
+  - "The CLI and the browser give the same trace digest"
+validation:
+  - "cargo test --workspace"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the adversarial suite's report and the served commit of the site that documents it"
+depends_on: []
+created_at: 2026-12-18
+updated_at: 2026-12-18
