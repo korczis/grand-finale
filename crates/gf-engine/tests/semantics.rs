@@ -488,6 +488,60 @@ fn only_an_outage_of_a_counted_channel_during_the_window_counts() {
     }
 }
 
+/// The last second of the hold still takes a stand-down and a report of an outage. So an evaluation at
+/// that second gives no effect yet, and one that gives it is not contradicted by anything received later.
+#[test]
+fn an_effect_once_given_is_not_taken_back_by_a_later_entry() {
+    let p = plan("journalist");
+    let silent = scenario("silent-release");
+    let full = run(&p, &silent);
+    let is_release = |i: &&Intent| i.kind == "simulated_release";
+    let effect = full.trace.intents.iter().find(is_release).unwrap();
+    let end = parse_instant(&effect.at).unwrap();
+    let mut stopped = silent.clone();
+    let cancel = r#"{"cycle": 0, "after": "9d", "do": "cancel"}"#;
+    stopped.events.push(serde_json::from_str(cancel).unwrap());
+    stopped.expect = None;
+    let signed = run(&p, &stopped).log;
+    let is_cancel = |e: &&LogEntry| matches!(e.evidence, Evidence::Cancel { .. });
+    let cancel = signed.iter().find(is_cancel).unwrap().evidence.clone();
+    let outage = |channel: &str| Evidence::ChannelHealth {
+        channel: channel.into(),
+        from: format_instant(first(&p) + 2 * DAY),
+        to: format_instant(first(&p) + 3 * DAY),
+        status: HealthStatus::Down,
+        complete: true,
+    };
+    let stops = [vec![cancel], vec![outage("ch.sms"), outage("ch.email")]];
+    for now in [end - 1, end, end + 1, end + 2] {
+        let mut log = full.log.clone();
+        log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+        let given = evaluate(&p, &log, now);
+        assert_eq!(released(&given), usize::from(now > end), "{}", now - end);
+        if now <= end {
+            // A host that wakes at the deadline it is told gets its answer there.
+            let wake = format_instant(end + 1);
+            assert_eq!(given.status.next_deadline, Some(wake));
+            assert_eq!(given.status.state, "awaiting");
+        }
+        for stop in &stops {
+            let mut longer = log.clone();
+            for evidence in stop {
+                longer.push(LogEntry {
+                    seq: longer.len() as u64,
+                    at: format_instant(now),
+                    source: "late".into(),
+                    evidence: evidence.clone(),
+                });
+            }
+            let t = evaluate(&p, &longer, now);
+            assert_eq!(released(&t), released(&given), "{}", now - end);
+            let later = evaluate(&p, &longer, end + 2);
+            assert_eq!(released(&later), usize::from(now > end), "{}", now - end);
+        }
+    }
+}
+
 /// The plan that acts on the second miss in a row, with the friends' quorum met in the second cycle.
 fn two_misses() -> (Plan, Scenario) {
     let mut s = scenario("cautious-policy");

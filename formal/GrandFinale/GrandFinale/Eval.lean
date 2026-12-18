@@ -613,7 +613,8 @@ def effectParts : Effect → IntentKind × List Ident × Option Ident
 
 /-- `Ev::action`: R1 on the path taken, then coordination rounds, then the hold. A stand-down
 received at or before the end of the hold wins, and so does an outage that leaves a window's silence
-unverified, whichever the log holds first; only then is the effect intent produced. -/
+unverified, whichever the log holds first. The effect intent is produced only after that last second,
+when no entry can stop it any more. -/
 def actionEval (cfg : Cfg) (k : Nat) (s : St) (effect : Effect) (coord : Coordination)
     (hold : Span) : Res :=
   if !r1 s.path then .stop (.paused s.node) s else
@@ -629,7 +630,7 @@ def actionEval (cfg : Cfg) (k : Nat) (s : St) (effect : Effect) (coord : Coordin
     match stopAmong cfg k s before (entriesInIncl cfg.log at_ he) with
     | some e => .stop e s
     | none =>
-      if he > cfg.now then .stop (.pending s.node he) s else
+      if he ≥ cfg.now then .stop (.pending s.node (he + 1)) s else
       let parts := effectParts effect
       .stop (.effected he) { s with intents := s.intents ++
         [⟨effectId (cfg.hash.effect cfg.digest k s.node parts.1), parts.1, k, s.node, he,

@@ -161,6 +161,7 @@ cs.title = "Odvolání před koncem ochranné lhůty vyhrává (shodný čas vč
 theorem = "GrandFinale.inv011_cancel_before_hold_end_wins"
 rust_tests = [
   "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release",
+  "an_effect_once_given_is_not_taken_back_by_a_later_entry",
   "cancellation_versus_decision_ordering",
   "every_fixture_scenario_meets_its_expectation",
 ]

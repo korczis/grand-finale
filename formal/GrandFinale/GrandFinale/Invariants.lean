@@ -23,7 +23,8 @@ by `met` and took no `unknown` outcome; the node is an action; some round `r` am
 rounds collected `threshold` distinct coordinators, each with an acknowledgment received inside
 that round, signed with the coordinator's own key over the statement that binds the pinned plan
 digest, the cycle, the action, the round, the evidence position and the deadline, voting
-`proceed`; the effect happens exactly at the end of the hold after agreement, not after `now`;
+`proceed`; the effect happens exactly at the end of the hold after agreement, strictly before `now`, so
+no entry still to come can be in time to stop it;
 and no stand-down was received from the agreement to the end of the hold. -/
 theorem inv001_no_effect_without_authorization {cfg : Cfg} {k m fuel : Nat} {sched : Ident}
     {opn he : Instant} {ints : List Intent} {vs : List Vouched} {s' : St}
@@ -38,7 +39,7 @@ theorem inv001_no_effect_without_authorization {cfg : Cfg} {k m fuel : Nat} {sch
         e.recv < s'.t + coord.ackWindow * r + coord.ackWindow ∧
         GoodAck cfg k s'.node coord r (positionAt cfg.rawTimes (s'.t + coord.ackWindow * r))
           (s'.t + coord.ackWindow * r + coord.ackWindow) c e) ∧
-      he = agreed + hold ∧ he ≤ cfg.now ∧
+      he = agreed + hold ∧ he < cfg.now ∧
       ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
         standDown cfg k s'.challenges e.ev ≠ some true := by
   obtain ⟨-, hr1, n, eff, coord, hold, agreed, r, hn, hsp, hrr, hfc, -, hhe, hnow⟩ :=

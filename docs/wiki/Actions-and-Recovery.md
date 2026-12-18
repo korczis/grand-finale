@@ -52,7 +52,10 @@ flowchart TB
    takes the channel away; with too few left the cycle pauses (`pause.silence_withdrawn`).
 6. **Effect.** The intent `simulated_release` or `simulated_notify` is recorded with the reason
    "window elapsed healthy, friends' quorum met, coordinators agreed, hold passed without
-   stand-down". The trace status becomes `effected`: the plan ends.
+   stand-down". The trace status becomes `effected`: the plan ends. The intent carries the end of the
+   hold as its time, and an evaluation gives it only from the next second on: the last second still
+   takes a stand-down. Until then `next_deadline` names that next second, so a host that wakes at it
+   has its answer, and nothing received later takes the effect back.
 
 ## Each effect has its own conditions
 

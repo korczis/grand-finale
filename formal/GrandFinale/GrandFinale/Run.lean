@@ -46,7 +46,7 @@ theorem runCycle_effected {cfg : Cfg} {k m : Nat} {base : List Intent} {fuel : N
       findCancel cfg k s'.challenges (entriesInIncl cfg.log agreed (agreed + hold)) = none ∧
       allStand s'.vouched (cfg.log.filter (fun e => decide (e.recv < agreed)) ++
         entriesInIncl cfg.log agreed (agreed + hold)) = true ∧
-      he = agreed + hold ∧ he ≤ cfg.now := by
+      he = agreed + hold ∧ he < cfg.now := by
   obtain ⟨s, hs, hst⟩ := runCycle_effected_step h0 h
   obtain ⟨n, eff, coord, hold, hn, hsp, ha⟩ := stepNode_effected hst
   obtain ⟨hr1, agreed, r, hrr, hfc, hall, hhe, hnow, rfl⟩ := actionEval_effected ha

@@ -248,6 +248,12 @@ example : (runCycle (cfgAt (log ++ [cancelAt 220]) 300) 0 0 9 (St.init 1 0 [])).
   decide
 example : (runCycle (cfgAt (log ++ [cancelAt 221]) 300) 0 0 9 (St.init 1 0 [])).1 = .effected 220 := by
   decide
+/-- Evaluated at the last second of the hold the effect is not given yet, and the deadline named is the
+second after it; a cancel received in that last second is still in time. -/
+example : (runCycle (cfgAt log 220) 0 0 9 (St.init 1 0 [])).1 = .pending 6 221 := by decide
+example : (runCycle (cfgAt log 221) 0 0 9 (St.init 1 0 [])).1 = .effected 220 := by decide
+example : (runCycle (cfgAt (log ++ [cancelAt 221]) 221) 0 0 9 (St.init 1 0 [])).1 = .effected 220 := by
+  decide
 /-- `quorum.unmet` never authorizes: one friend of two required. -/
 example : (runCycle (cfgAt logOneFriend 300) 0 0 9 (St.init 1 0 [])).1 = .paused 8 := by decide
 

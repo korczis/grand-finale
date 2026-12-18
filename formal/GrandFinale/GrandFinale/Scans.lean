@@ -279,7 +279,7 @@ theorem actionEval_effected {cfg : Cfg} {k : Nat} {s s' : St} {eff : Effect}
       findCancel cfg k s.challenges (entriesInIncl cfg.log agreed (agreed + hold)) = none ∧
       allStand s.vouched (cfg.log.filter (fun e => decide (e.recv < agreed)) ++
         entriesInIncl cfg.log agreed (agreed + hold)) = true ∧
-      he = agreed + hold ∧ he ≤ cfg.now ∧
+      he = agreed + hold ∧ he < cfg.now ∧
       s' = { s with intents := s.intents ++
         [⟨effectId (cfg.hash.effect cfg.digest k s.node (effectParts eff).1), (effectParts eff).1, k,
           s.node, he, (effectParts eff).2.1, (effectParts eff).2.2⟩] } := by
@@ -313,6 +313,6 @@ theorem actionEval_effected {cfg : Cfg} {k : Nat} {s s' : St} {eff : Effect}
           · rename_i hnow
             simp only [Res.stop.injEq, End.effected.injEq] at h
             obtain ⟨rfl, rfl⟩ := h
-            exact ⟨hr, agreed, r, hrr, hfc, hall hbefore, rfl, Int.not_lt.mp hnow, rfl⟩
+            exact ⟨hr, agreed, r, hrr, hfc, hall hbefore, rfl, Int.not_le.mp hnow, rfl⟩
 
 end GrandFinale

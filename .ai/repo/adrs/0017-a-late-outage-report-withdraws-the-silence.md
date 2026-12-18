@@ -64,12 +64,12 @@ This is the sentence to test. Take a log and a longer one that begins with it.
 - **From the first new entry on, the end of an undecided cycle may change**: a cycle that waited, or that
   would have reached its effect, may be paused.
 
-Two older faults break the first point and are not repaired here:
+The second half needs the last second of the hold to be over: that second still takes a stand-down or an
+outage, so an evaluation gives the effect only from the next one on (I0213). Until then it waits and names
+that next second as its deadline.
 
-- A round that fails early writes the next one with its future time (I0210).
-- At the very second a hold ends, the engine already answers `effected`, although a stand-down or an
-  outage received in that same second still stops the effect. A host that acted on the first answer has
-  acted (I0213). A host that evaluates later than that second is not affected.
+One older fault breaks the first point and is not repaired here: a round that fails early writes the next
+one with its future time (I0210).
 
 ## Alternatives rejected
 
@@ -102,7 +102,8 @@ Two older faults break the first point and are not repaired here:
   `a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens`,
   `a_miss_that_was_an_outage_never_counts_towards_a_release`,
   `an_answer_forgives_a_miss_that_was_an_outage`,
-  `a_report_cannot_be_received_before_it_is_true`.
+  `a_report_cannot_be_received_before_it_is_true`,
+  `an_effect_once_given_is_not_taken_back_by_a_later_entry`.
 - Point 10 and the two consequences before the last come from the review of #110, which ran 6,000 random
   logs against the engine and found the miss that still counted.
 - `registry/exceptions.toml`: `contact-outage`, rows `outage-said-late` (the friends, the rounds, the

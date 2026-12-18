@@ -1872,10 +1872,12 @@ impl<'p> Ev<'p> {
         if let Some(stopped) = self.stop_among(k, node, held, summary) {
             return stopped;
         }
-        if he > self.now {
+        // The last second of the hold still takes a stand-down, so nothing is final within it: an
+        // effect once given is never taken back by an entry that comes later (I0213).
+        if he >= self.now {
             return End::Pending {
                 node: node.into(),
-                deadline: he,
+                deadline: he + 1,
                 why: "hold before the simulated effect".into(),
             };
         }
