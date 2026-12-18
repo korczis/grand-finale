@@ -20,6 +20,8 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 |---|---|
 | [audience-archive-dark.svg](audience-archive-dark.svg) | — |
 | [audience-archive.svg](audience-archive.svg) | — |
+| [audience-away-dark.svg](audience-away-dark.svg) | — |
+| [audience-away.svg](audience-away.svg) | — |
 | [audience-bundle-dark.svg](audience-bundle-dark.svg) | — |
 | [audience-bundle.svg](audience-bundle.svg) | — |
 | [audience-friend-dark.svg](audience-friend-dark.svg) | — |
@@ -160,6 +162,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [person-principal.svg](person-principal.svg) | — |
 | [person-recipient.svg](person-recipient.svg) | — |
 | [person-trusted-friend.svg](person-trusted-friend.svg) | — |
+| [persona-away.svg](persona-away.svg) | — |
 | [persona-successor.svg](persona-successor.svg) | — |
 | [plan-challenge.svg](plan-challenge.svg) | — |
 | [plan-confirmed.svg](plan-confirmed.svg) | — |
@@ -191,6 +194,7 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 | [timeline-partition-recovery.svg](timeline-partition-recovery.svg) | — |
 | [timeline-silent-release.svg](timeline-silent-release.svg) | — |
 | [timeline-timely-confirmation.svg](timeline-timely-confirmation.svg) | — |
+| [timeline-trusted-person-reaches.svg](timeline-trusted-person-reaches.svg) | — |
 | [words.cs.json](words.cs.json) | — |
 | [words.en.json](words.en.json) | — |
 

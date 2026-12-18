@@ -3,6 +3,30 @@
 # fixture the CLI and the browser both run; the timeline on the page is derived from its trace.
 
 [[use_case]]
+id = "trusted-person-reaches"
+slug_cs = "ozve-se-ti-blizky-clovek"
+slug_en = "a-trusted-person-gets-in-touch"
+scenario = "trusted-person-reaches"
+rules = ["friend-attestation", "unknown-is-not-silence"]
+features = ["regular-challenges", "trusted-contacts", "escalation-grace", "simulator"]
+cs.title = "Ozve se ti člověk, kterému věříš"
+en.title = "Someone you trust gets in touch"
+cs.description = "Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se ti ozvali. Jeden podpis cyklus zavře."
+en.description = "Away for a while: a missed check-in hands nothing to anyone, it only asks people you chose to get in touch. One signature closes the cycle."
+cs.situation = "Klára je měsíc v horách a na výzvu do 7 dní neodpoví. Cesty k ní přitom po celou dobu prokazatelně fungovaly."
+en.situation = "Klára is in the mountains for a month and does not answer the challenge within 7 days. The ways to reach her verifiably worked the whole time."
+cs.outcome = "Plán požádá její sestru, kamaráda a sousedku, aby se jí ozvali. Sestra ji zastihne, podepíše to a cyklus se zavře."
+en.outcome = "The plan asks her sister, a friend and a neighbour to get in touch. Her sister reaches her, signs it, and the cycle closes."
+cs.actors = ["Klára (vymyšlená postava)", "Sestra Lenka, kamarád Ondra a sousedka Hana"]
+en.actors = ["Klára (a made-up character)", "Her sister Lenka, her friend Ondra and her neighbour Hana"]
+cs.inputs = ["Výzva každých 14 dní, na odpověď 7 dní", "Důkaz, že cesta ke Kláře po celou dobu fungovala", "Podepsané potvrzení „zastihla jsem ji“ do 3 dnů"]
+en.inputs = ["A challenge every 14 days, 7 days to answer", "Proof that a way to Klára worked the whole time", "A signed \"I reached her\" within 3 days"]
+cs.exceptions = [["answers-in-time", "Klára odpoví v okně 7 dnů", "Cyklus se uzavře, nikdo další se nedozví nic"], ["channels-unverified", "U žádné z cest nejde ověřit, že fungovala", "Neznámý stav: plán se zastaví a nikoho neosloví"], ["nobody-reaches-her", "Za 3 dny ji nezastihne nikdo", "Plán se zastaví a další krok je na lidech"], ["stranger-signs", "Podepíše se klíčem, který v plánu není jejich", "Podpis se odmítne a cyklus nezavře"]]
+en.exceptions = [["answers-in-time", "Klára answers within the 7-day window", "The cycle closes and nobody else is asked"], ["channels-unverified", "Neither of the ways can be shown to have worked", "Unknown: the plan stops and asks nobody"], ["nobody-reaches-her", "Nobody reaches her in 3 days", "The plan stops and the next step is up to people"], ["stranger-signs", "Someone signs with a key that is not theirs", "The signature is rejected and closes nothing"]]
+cs.recipients = "Nikdo nic nedostane: plán nemá dokument, příjemce ani žádný účinek."
+en.recipients = "Nobody receives anything: the plan has no document, no recipient and no effect."
+
+[[use_case]]
 id = "archive-handover"
 slug_cs = "predani-digitalniho-archivu"
 slug_en = "digital-archive-handover"

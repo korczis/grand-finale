@@ -480,7 +480,10 @@ mod tests {
 
     /// The problems of the archive story after one change to its Czech text.
     fn refused(change: impl Fn(&mut Text)) -> String {
-        let mut s = all().remove(0);
+        let mut s = all()
+            .into_iter()
+            .find(|s| s.use_case == "archive-handover")
+            .unwrap();
         change(&mut s.cs);
         problems(&s.told("cs"), &truth("family-archive-handover")).join("\n")
     }

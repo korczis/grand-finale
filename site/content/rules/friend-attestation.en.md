@@ -31,6 +31,18 @@ path = ".ai/repo/adrs/0007-evidence-and-confirmation.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md"
 
 [[extra.applied]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.applied.steps]]
+label = "A friend confirmed contact; the cycle closes"
+n = 6
+offset = "+8d"
+
+[[extra.applied]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
@@ -155,6 +167,13 @@ offset = "+8d"
 label = "A friend attests: no contact"
 n = 8
 offset = "+8d6h"
+
+[[extra.audiences]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -287,6 +306,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/conf
 [[extra.tests]]
 path = "fixtures/scenarios/forged-attestations.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/forged-attestations.scenario.json"
+
+[[extra.use_cases]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.use_cases]]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."

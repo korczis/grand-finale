@@ -3,7 +3,7 @@
 description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
 template = "gf/use_case.html"
 title = "A confidential bundle and a stand-down in the hold"
-weight = 4
+weight = 5
 
 [extra]
 actors = ["Principal (synthetic)", "Friends", "Nodes A, B, C", "Recipients: an editor and a lawyer (synthetic)"]

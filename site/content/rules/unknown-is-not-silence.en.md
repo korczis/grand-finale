@@ -31,6 +31,18 @@ path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
 url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.applied]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.applied.steps]]
+label = "Verified silence: channels healthy all window"
+n = 3
+offset = "+7d"
+
+[[extra.applied]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
@@ -168,6 +180,13 @@ n = 3
 offset = "+7d"
 
 [[extra.audiences]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
@@ -298,6 +317,13 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/
 [[extra.tests]]
 path = "fixtures/scenarios/channel-outage.scenario.json"
 url = "https://github.com/korczis/grand-finale/blob/main/fixtures/scenarios/channel-outage.scenario.json"
+
+[[extra.use_cases]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

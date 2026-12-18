@@ -3,7 +3,7 @@
 description = "Předání projektu jmenovanému nástupci: počet kroků 16, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Předání projektu jmenovanému nástupci"
-weight = 12
+weight = 13
 
 [extra]
 alt = "en/simulate/project-handover-to-successor/"
@@ -29,10 +29,10 @@ label = "Simulace"
 path = "simulace/"
 
 [extra.next]
-path = "simulace/predani-digitalniho-archivu/"
-state = "effected"
-state_label = "Předáno"
-title = "Předání digitálního archivu určenému příjemci"
+path = "simulace/ozve-se-ti-blizky-clovek/"
+state = "awaiting"
+state_label = "Čeká"
+title = "Ozve se ti člověk, kterému věříš"
 
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]

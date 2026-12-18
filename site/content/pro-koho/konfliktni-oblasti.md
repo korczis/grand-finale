@@ -3,7 +3,7 @@
 description = "Jak systém zachází s rozdělenou sítí, opožděnými událostmi a obnovou spojení v nejisté situaci."
 template = "gf/audience.html"
 title = "Když vypadne infrastruktura a pak se obnoví"
-weight = 5
+weight = 6
 
 [extra]
 alt = "en/for/conflict-zones/"
@@ -339,11 +339,11 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
-description = "Sdílí: Pozdní odpověď cyklus zastaví"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "pro-koho/digitalni-pozustalost/"
-title = "Digitální pozůstalost, kterou máš pod kontrolou"
+description = "Sdílí: Neznámý stav není mlčení"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

@@ -46,6 +46,13 @@ path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
 [[extra.audiences]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
@@ -130,6 +137,13 @@ id = "evidence-binding"
 path = "pravidla/vazba-dukazu/"
 status = "implemented"
 title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.use_cases]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

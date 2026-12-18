@@ -3,7 +3,7 @@
 description = "Nedosažená shoda serverů vede na pauzu: počet kroků 18, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Nedosažená shoda serverů vede na pauzu"
-weight = 6
+weight = 7
 
 [extra]
 alt = "en/simulate/no-node-agreement/"

@@ -3,7 +3,7 @@
 description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
 template = "gf/use_case.html"
 title = "A regular check-in: you answer and nothing happens"
-weight = 11
+weight = 12
 
 [extra]
 actors = ["Principal (synthetic)"]

@@ -59,6 +59,13 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.audiences]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
@@ -144,6 +151,13 @@ id = "hold-and-stand-down"
 path = "en/rules/hold-and-stand-down/"
 status = "implemented"
 title = "The hold and the stand-down"
+
+[[extra.use_cases]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

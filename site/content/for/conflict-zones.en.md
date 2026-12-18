@@ -3,7 +3,7 @@
 description = "How the system handles a divided network, delayed events and recovery in an uncertain situation."
 template = "gf/audience.html"
 title = "When infrastructure fails and then comes back"
-weight = 5
+weight = 6
 
 [extra]
 alt = "pro-koho/konfliktni-oblasti/"
@@ -339,11 +339,11 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
-description = "Shares: A late reply stops the cycle"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
+description = "Shares: Unknown is not silence"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."

@@ -130,6 +130,13 @@ status = "simulated"
 title = "Shoda serverů na stejném stavu"
 
 [[extra.use_cases]]
+description = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+id = "trusted-person-reaches"
+path = "scenare/ozve-se-ti-blizky-clovek/"
+sim = "simulace/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.use_cases]]
 description = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."
 id = "archive-handover"
 path = "scenare/predani-digitalniho-archivu/"

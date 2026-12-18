@@ -130,6 +130,13 @@ status = "simulated"
 title = "Node agreement on the same state"
 
 [[extra.use_cases]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.use_cases]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"

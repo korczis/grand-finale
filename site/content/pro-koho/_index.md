@@ -21,6 +21,15 @@ label = "Domů"
 path = ""
 
 [[extra.items]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+fiction = "vymyšlená postava"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+persona = "Cestovatelka · Klára"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+you_if = "Tohle jsi ty, pokud budeš na čas mimo kontakt a chceš, aby se ti po zmeškané výzvě ozval někdo, komu věříš."
+
+[[extra.items]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 fiction = "vymyšlená postava"
 image = "gen/audience-archive.svg"

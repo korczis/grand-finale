@@ -32,5 +32,6 @@ Simulator scenarios (grand-finale.scenario/v1): each one plays a situation and s
 | [partition-recovery.scenario.json](partition-recovery.scenario.json) | Divided network, then recovery |
 | [silent-release.scenario.json](silent-release.scenario.json) | Verified silence leads to a simulated release |
 | [timely-confirmation.scenario.json](timely-confirmation.scenario.json) | Timely deliberate confirmation |
+| [trusted-person-reaches.scenario.json](trusted-person-reaches.scenario.json) | A trusted person gets in touch |
 
 <!-- readme-index:end -->

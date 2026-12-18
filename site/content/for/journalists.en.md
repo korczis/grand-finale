@@ -3,7 +3,7 @@
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 template = "gf/audience.html"
 title = "A journalist in the field: a gateway outage is not silence"
-weight = 3
+weight = 4
 
 [extra]
 alt = "pro-koho/novinari/"
@@ -522,6 +522,13 @@ title = "Regular check-ins"
 path = "en/features/evidence-verification/"
 text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
+
+[[extra.related_audiences]]
+description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
 
 [[extra.related_audiences]]
 description = "Shares: Evidence verification"

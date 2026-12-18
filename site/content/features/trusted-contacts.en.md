@@ -57,6 +57,13 @@ path = "en/academy/trusted-people/"
 title = "What the people you trust can confirm"
 
 [[extra.audiences]]
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
 image = "gen/audience-friend.svg"
@@ -155,6 +162,13 @@ id = "quorum-of-friends"
 path = "en/rules/friends-quorum/"
 status = "implemented"
 title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.use_cases]]
+description = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+id = "trusted-person-reaches"
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+sim = "en/simulate/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.use_cases]]
 description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."

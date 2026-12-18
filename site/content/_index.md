@@ -51,6 +51,16 @@ path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.audiences]]
+description = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+image_alt = "Ilustrace: hory, telefon bez signálu a blízký člověk, který se po čase ozve."
+path = "pro-koho/na-cas-mimo-kontakt/"
+portrait = "gen/persona-away.svg"
+situation = "Klára, vymyšlená postava, jde na měsíc sama přes hory. V údolích signál je, nahoře ne. Nastavila si jednoduchou věc: jednou za 14 dní odejde výzva a ona má 7 dní na odpověď. Když ji zmešká, nemá z toho být poplach. Má se jí jen ozvat někdo, komu věří: sestra Lenka, kamarád Ondra nebo sousedka Hana."
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+
+[[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"

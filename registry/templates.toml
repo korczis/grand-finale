@@ -7,6 +7,30 @@
 # every step is simulated: nothing is sent and nothing is handed over.
 
 [[template]]
+id = "away-for-a-while"
+plan = "fixtures/plans/away-for-a-while.plan.json"
+scenario = "trusted-person-reaches"
+audience = "away-for-a-while"
+title.cs = "Na čas mimo kontakt"
+title.en = "Away for a while"
+persona.cs = "Klára (vymyšlená postava) jde na měsíc do hor, kde skoro není signál. Když zmešká výzvu, má se jí ozvat někdo, komu věří. Plán nikomu nic nepředává."
+persona.en = "Klára (a made-up character) is going to the mountains for a month, with hardly any signal. If she misses a check-in, someone she trusts should get in touch. The plan hands nothing to anyone."
+steps.schedule.cs = "Každých 14 dní začne nový cyklus."
+steps.schedule.en = "Every 14 days a new cycle begins."
+steps.challenge.cs = "Kláře odejde výzva e-mailem a SMS (dnes jen v simulaci)."
+steps.challenge.en = "A challenge goes out to Klára by e-mail and SMS (only simulated today)."
+steps.window.cs = "Má 7 dní na odpověď kódem z výzvy. Ticho se počítá, jen když aspoň jedna cesta k ní po celou dobu prokazatelně fungovala."
+steps.window.en = "She has 7 days to answer with the code from the challenge. Silence counts only when at least one way to reach her verifiably worked the whole time."
+steps.friends.cs = "Sestra Lenka, kamarád Ondra a sousedka Hana dostanou prosbu, aby se jí ozvali (jen v simulaci). Mají na to 3 dny."
+steps.friends.en = "Her sister Lenka, her friend Ondra and her neighbour Hana are asked to get in touch (only simulated). They have 3 days."
+steps.people.cs = "Nezastihl ji nikdo: plán se zastaví a další krok je na lidech. Nikomu nic nepředal."
+steps.people.en = "Nobody reached her: the plan stops and the next step is up to people. It handed nothing to anyone."
+steps.review.cs = "Neznámý stav je pauza: plán se zastaví a čeká na Kláru nebo novou podepsanou verzi plánu."
+steps.review.en = "An unknown state is a pause: the plan stops and waits for Klára or a new signed revision of the plan."
+steps.confirmed.cs = "Klára odpověděla, nebo ji někdo z blízkých prokazatelně zastihl: cyklus se zavře."
+steps.confirmed.en = "Klára answered, or someone close to her verifiably reached her: the cycle closes."
+
+[[template]]
 id = "journalist"
 plan = "fixtures/plans/journalist.plan.json"
 scenario = "channel-outage"

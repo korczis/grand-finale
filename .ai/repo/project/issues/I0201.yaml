@@ -1,0 +1,31 @@
+id: I0201
+milestone: M001
+title: "The first person's plan: away for a while, and someone they trust gets in touch"
+slug: first-person
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The home page leads first to a person who will be out of contact for a while. Her story, its simulation and the editor share one plan: a challenge every 14 days, 7 days to answer, a configurable window for three people she chose, one valid answer or one signed contact closes the cycle, and nothing is handed to anyone."
+why: "The owner's brief of 2026-12-18 makes this person the first path on the site. Every yearly template until now ended in the release of a document, so no plan answered the question she has."
+scope:
+  - "fixtures/"
+  - "registry/"
+  - "xtask/"
+  - "crates/gf-engine/tests/"
+  - "tests/e2e/"
+depends_on: [I0193, I0194]
+acceptance_criteria:
+  - "The plan has no document, no recipient and no effect, and the validator accepts it"
+  - "Her scenario closes on one signed contact; each exception in its table is proved by an engine run"
+  - "Her story exists in four lengths in Czech and English and says only what the plan and its run show"
+  - "From the home page a reader reaches her story and her plan in the editor in both languages, changes the friends' window, simulates, exports, imports and replays the file in the CLI"
+  - "No digest of an existing plan or trace changes"
+validation:
+  - "cargo xtask gen --check"
+  - "cargo test -p gf-engine -p xtask"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

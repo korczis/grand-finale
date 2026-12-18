@@ -3,7 +3,7 @@
 description = "A friend's confirmation closes the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: A friend's confirmation closes the cycle"
-weight = 2
+weight = 3
 
 [extra]
 alt = "simulace/potvrzeni-pritelem/"

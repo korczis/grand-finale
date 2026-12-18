@@ -471,6 +471,15 @@ pub fn motif(name: &str) -> Result<String, String> {
             let _ = writeln!(s, "<rect x=\"450\" y=\"130\" width=\"150\" height=\"110\" rx=\"12\" fill=\"#fff\" stroke=\"{BRAND}\" stroke-width=\"2.5\"/><path d=\"M470 160 h110 M470 185 h80 M470 210 h95\" stroke=\"{MUTED}\" stroke-width=\"6\" stroke-linecap=\"round\"/>");
             check(&mut s, 600.0, 130.0, GREEN);
         }
+        // A phone beyond the mountains, the agreed time, then someone close who gets in touch.
+        "away" => {
+            let _ = writeln!(s, "<path d=\"M30 300 L130 130 L190 226 L240 150 L330 300 Z\" fill=\"#fff\" stroke=\"{INK}\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M104 174 L130 130 L154 168 L130 186 Z\" fill=\"#dbe6ff\" stroke=\"{INK}\" stroke-width=\"2\" stroke-linejoin=\"round\"/>");
+            phone(&mut s, 200.0, 230.0);
+            hourglass(&mut s, 360.0, 166.0);
+            path(&mut s, "M404 196 H500");
+            person(&mut s, 540.0, 172.0, INK);
+            check(&mut s, 566.0, 142.0, GREEN);
+        }
         "outage" => {
             phone(&mut s, 60.0, 140.0);
             for (i, hgt) in [14.0, 26.0, 38.0, 50.0].iter().enumerate() {
@@ -546,6 +555,16 @@ pub fn motif(name: &str) -> Result<String, String> {
 /// An audience's portrait (768x480, the editorial photographs' size) for an audience that has no
 /// photograph yet: the invented person of its motif (`crate::portrait`) on the cards' backdrop.
 pub fn portrait(motif: &str) -> Result<String, String> {
+    if motif == "away" {
+        let mut s = open(
+            768,
+            480,
+            "A hiker with a backpack, seen from behind, above the valleys",
+        );
+        crate::scene::away(&mut s);
+        s.push_str("</svg>\n");
+        return Ok(s);
+    }
     let person = crate::portrait::persona(motif)?;
     let mut s = open(768, 480, "A drawn, invented person");
     let _ = writeln!(s, "<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0b1020\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient></defs><rect width=\"768\" height=\"480\" fill=\"url(#g)\"/>");

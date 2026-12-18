@@ -18,15 +18,23 @@ pub const SECTIONS: [&str; 5] = ["when", "answer", "people", "outage", "effect"]
 struct Say<'a, F: Fn(&str) -> String> {
     plan: &'a Plan,
     ui: &'a F,
+    /// Whether the plan can reach any effect at all.
+    acts: bool,
     /// One list of sentences per section, each with the step it is about ("" for the whole plan).
     out: [Vec<(String, String)>; SECTIONS.len()],
 }
 
 /// `report` is the validator's report of the same plan; `ui` gives the site's word for a key.
 pub fn describe(plan: &Plan, report: &Report, ui: &impl Fn(&str) -> String) -> Value {
+    let reached = |n: &&Node| !report.inferred.unreachable.contains(&n.id);
     let mut s = Say {
         plan,
         ui,
+        acts: plan
+            .nodes
+            .iter()
+            .filter(reached)
+            .any(|n| matches!(n.spec, NodeSpec::Action { .. })),
         out: Default::default(),
     };
     // The order a cycle takes them; a cyclic plan has none, so the plan's own order stands in.
@@ -39,14 +47,10 @@ pub fn describe(plan: &Plan, report: &Report, ui: &impl Fn(&str) -> String) -> V
             .collect(),
         false => plan.nodes.iter().collect(),
     };
-    let mut effects = false;
-    for n in order {
-        if !report.inferred.unreachable.contains(&n.id) {
-            effects |= matches!(n.spec, NodeSpec::Action { .. });
-            s.node(n);
-        }
+    for n in order.into_iter().filter(reached) {
+        s.node(n);
     }
-    if effects {
+    if s.acts {
         s.line("answer", "", "say_late", &[]);
         s.line("effect", "", "say_simulated", &[]);
     } else {
@@ -263,7 +267,9 @@ impl<F: Fn(&str) -> String> Say<'_, F> {
                 return (self.ui)(&format!("say_then_{}", effect_word(effect)))
             }
             Some(NodeSpec::Complete { result }) => match result {
-                CycleResult::Confirmed => "say_then_confirmed",
+                // "With no handover" means something only in a plan that could hand something over.
+                CycleResult::Confirmed if self.acts => "say_then_confirmed",
+                CycleResult::Confirmed => "say_then_closed",
                 CycleResult::Missed => "say_then_missed",
             },
             Some(NodeSpec::Challenge { .. }) => "say_then_challenge",
@@ -550,6 +556,10 @@ mod tests {
             .contains("If you send a verified SOS, the notice after your SOS"));
         assert!(section(&walk, "outage").contains("the way to you verifiably works"));
         assert!(section(&walk, "answer").contains("You have 90 minutes to answer"));
+        // A plan with no effect never mentions a handover as something it avoided.
+        let away = said(&read("fixtures/plans/away-for-a-while.plan.json"), "en");
+        assert!(section(&away, "people").contains("and the cycle closes calmly."));
+        assert!(section(&away, "effect").contains("hands nothing to anyone"));
         // Czech declines the unit after a verb: a round lasts "1 hodinu", never "1 hodina".
         let walk = said(&read("fixtures/plans/walk-home.plan.json"), "cs");
         assert!(section(&walk, "effect").contains("Jedno kolo trvá 1 hodinu"));

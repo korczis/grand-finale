@@ -3,7 +3,7 @@
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."
 template = "gf/use_case.html"
 title = "Activity is not confirmation"
-weight = 9
+weight = 10
 
 [extra]
 actors = ["Principal", "Bots and scanners"]

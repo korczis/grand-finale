@@ -3,7 +3,7 @@
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 template = "gf/audience.html"
 title = "For integrators and self-hosters: one plan, one decision"
-weight = 6
+weight = 7
 
 [extra]
 alt = "pro-koho/integratori/"

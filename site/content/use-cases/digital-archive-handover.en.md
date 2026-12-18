@@ -3,7 +3,7 @@
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 template = "gf/use_case.html"
 title = "Passing a digital archive to a designated recipient"
-weight = 1
+weight = 2
 
 [extra]
 actors = ["Jana (a made-up character)", "Her friends Ana, Ben and Cyril", "Three independent nodes (simulated)", "Recipient: Jana's brother"]

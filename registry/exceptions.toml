@@ -10,6 +10,32 @@
 # expect   the scenario contract's own expectation
 
 [[run]]
+use_case = "trusted-person-reaches"
+row = "answers-in-time"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "6d", do = "confirm", channel = "ch.sms" }]
+expect = { state = "awaiting", cycles = ["confirmed"], intents = { simulated_escalation_notice = 0 }, rules = ["window.confirmed"] }
+
+[[run]]
+use_case = "trusted-person-reaches"
+row = "channels-unverified"
+without = [{ do = "health" }, { do = "attest" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_escalation_notice = 0 }, rules = ["window.unknown_observation"] }
+
+[[run]]
+use_case = "trusted-person-reaches"
+row = "nobody-reaches-her"
+without = [{ do = "attest" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_escalation_notice = 1 }, absent_rules = ["attestation.contact"] }
+
+[[run]]
+use_case = "trusted-person-reaches"
+row = "stranger-signs"
+without = [{ do = "attest" }]
+with = [{ cycle = 0, after = "8d", do = "attest", friend = "friend.lenka", observation = "contact", tamper = "wrong_key" }]
+expect = { state = "paused", cycles = ["paused"], intents = { simulated_escalation_notice = 1 }, absent_rules = ["attestation.contact"] }
+
+[[run]]
 use_case = "archive-handover"
 row = "answers-in-time"
 with = [{ cycle = 0, after = "2d", do = "confirm", channel = "ch.git" }]

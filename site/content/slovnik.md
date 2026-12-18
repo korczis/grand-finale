@@ -134,6 +134,10 @@ path = "jak-to-funguje/"
 title = "Jak to funguje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"
 title = "Předání digitálního archivu určenému příjemci"
 
@@ -358,6 +362,10 @@ path = "jak-to-funguje/"
 title = "Jak to funguje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.groups.terms.uses]]
 path = "scenare/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
@@ -448,6 +456,10 @@ definition = "Čerstvá žádost o potvrzení s vlastním jednorázovým kódem 
 id = "challenge"
 name = "výzva"
 other = "challenge"
+
+[[extra.groups.terms.uses]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"
@@ -560,6 +572,10 @@ definition = "Vědomá podepsaná odpověď principála na čerstvou výzvu doru
 id = "confirmation"
 name = "potvrzení"
 other = "confirmation"
+
+[[extra.groups.terms.uses]]
+path = "scenare/ozve-se-ti-blizky-clovek/"
+title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.groups.terms.uses]]
 path = "scenare/predani-digitalniho-archivu/"

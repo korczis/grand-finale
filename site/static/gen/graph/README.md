@@ -25,6 +25,8 @@ description: "Graph projections (grand-finale.graph/v1), one per plan and langua
 | [arch-self-hosted-workflows.en.json](arch-self-hosted-workflows.en.json) | — |
 | [arch-threat-model.cs.json](arch-threat-model.cs.json) | — |
 | [arch-threat-model.en.json](arch-threat-model.en.json) | — |
+| [away-for-a-while.cs.json](away-for-a-while.cs.json) | Synthetic traveller: someone she trusts gets in touch after a missed check-in |
+| [away-for-a-while.en.json](away-for-a-while.en.json) | Synthetic traveller: someone she trusts gets in touch after a missed check-in |
 | [family-legacy.cs.json](family-legacy.cs.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [family-legacy.en.json](family-legacy.en.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [journalist-cautious.cs.json](journalist-cautious.cs.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |

@@ -13,6 +13,7 @@ Fixture plans (grand-finale.plan/v1), signed with the published test keys by car
 
 | File | What it is |
 |---|---|
+| [away-for-a-while.plan.json](away-for-a-while.plan.json) | Synthetic traveller: someone she trusts gets in touch after a missed check-in |
 | [family-legacy.plan.json](family-legacy.plan.json) | Synthetic family legacy: the family archive goes to the brother alone |
 | [journalist-cautious.plan.json](journalist-cautious.plan.json) | Synthetic journalist, cautious policy: escalate after two missed cycles |
 | [journalist.plan.json](journalist.plan.json) | Synthetic journalist: check-in every 14 days |

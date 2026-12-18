@@ -3,7 +3,7 @@
 description = "Jak předem určit, komu a za jakých podmínek se dostane osobní dopis nebo rodinný archiv, když se přestaneš ozývat."
 template = "gf/audience.html"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
-weight = 1
+weight = 2
 
 [extra]
 alt = "en/for/digital-legacy/"
@@ -549,10 +549,10 @@ title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
 description = "Sdílí: Eskalace a ochranná lhůta"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "pro-koho/rodina-a-pratele/"
-title = "Co uvidí přítel, když ho požádáš o potvrzení"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."

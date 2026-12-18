@@ -7,6 +7,48 @@
 # language), shown first under "what it does not do for you yet".
 
 [[audience]]
+id = "away-for-a-while"
+slug_cs = "na-cas-mimo-kontakt"
+slug_en = "away-for-a-while"
+use_case = "trusted-person-reaches"
+connector_groups = ["channels", "people", "messages"]
+also = ["contact-outage"]
+rules = ["friend-attestation", "unknown-is-not-silence"]
+features = ["regular-challenges", "trusted-contacts", "escalation-grace"]
+motif = "away"
+name = "Klára"
+cs.persona = "Cestovatelka"
+en.persona = "Traveller"
+cs.you_if = "Tohle jsi ty, pokud budeš na čas mimo kontakt a chceš, aby se ti po zmeškané výzvě ozval někdo, komu věříš."
+en.you_if = "This is you if you will be out of contact for a while and want someone you trust to get in touch when you miss a check-in."
+cs.title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
+en.title = "Away for a while: someone you trust gets in touch"
+cs.description = "Odjíždíš a nebudeš pořád na příjmu? Když neodpovíš na výzvu, plán požádá lidi, které vybereš, aby se ti ozvali. Nikomu nic nepředává."
+en.description = "Going away and not always reachable? If you miss a check-in, the plan asks people you chose to get in touch with you. It hands nothing to anyone."
+cs.sentence = "Klára jde na měsíc do hor a chce, aby se jí po zmeškané výzvě ozval někdo blízký."
+en.sentence = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+cs.perex = "Klára bude měsíc v horách a signál tam skoro není. Nechce, aby se doma hned báli, ani aby si jejího ticha nikdo nevšiml. Plán proto nejdřív čeká na ni a teprve pak požádá sestru, kamaráda a sousedku, aby jí zavolali."
+en.perex = "Klára will spend a month in the mountains with hardly any signal. She does not want her family to worry at once, nor her silence to go unnoticed. So the plan waits for her first, and only then asks her sister, a friend and a neighbour to call."
+cs.situation = "Klára, vymyšlená postava, jde na měsíc sama přes hory. V údolích signál je, nahoře ne. Nastavila si jednoduchou věc: jednou za 14 dní odejde výzva a ona má 7 dní na odpověď. Když ji zmešká, nemá z toho být poplach. Má se jí jen ozvat někdo, komu věří: sestra Lenka, kamarád Ondra nebo sousedka Hana."
+en.situation = "Klára, a made-up character, is crossing the mountains alone for a month. There is signal in the valleys but not on the ridges. She set up something simple: a challenge goes out every 14 days and she has 7 days to answer. Missing it should raise no alarm. Someone she trusts should just get in touch: her sister Lenka, her friend Ondra or her neighbour Hana."
+cs.helps = "Nemusíš nikomu slibovat, že napíšeš každý den. Když neodpovíš a cesty k tobě prokazatelně fungovaly, plán požádá lidi, které vybereš, aby se ti ozvali. Stačí, když tě zastihne jeden z nich, a cyklus se zavře."
+en.helps = "You do not have to promise anyone a message every day. If you do not answer and the ways to you verifiably worked, the plan asks the people you chose to get in touch. It is enough that one of them reaches you, and the cycle closes."
+cs.steps = ["Jednou za 14 dní odejde výzva e-mailem a SMS (dnes jen v simulaci).", "Klára do 7 dní neodpoví, i když cesty k ní fungovaly.", "Plán požádá Lenku, Ondru a Hanu, aby se jí ozvali. Mají na to 3 dny.", "Lenka jí zavolá a podepíše, že ji zastihla. Cyklus se zavře."]
+en.steps = ["Every 14 days a challenge goes out by e-mail and SMS (only simulated today).", "Klára does not answer within 7 days, although the ways to reach her worked.", "The plan asks Lenka, Ondra and Hana to get in touch. They have 3 days.", "Lenka calls her and signs that she reached her. The cycle closes."]
+cs.decision = "Rozhoduje, jestli ji někdo zastihne: jediný podpis „zastihla jsem ji“ cyklus zavře. Když se to za 3 dny nikomu nepodaří, plán se zastaví a další krok je na lidech."
+en.decision = "What decides is whether someone reaches her: a single signed \"I reached her\" closes the cycle. If nobody manages it in 3 days, the plan stops and the next step is up to people."
+cs.on_confirm = "Platná odpověď od Kláry cyklus zavře a plán se nikoho dalšího neptá."
+en.on_confirm = "A valid answer from Klára closes the cycle and the plan asks nobody else."
+cs.on_unknown = "Když nejde ověřit, že cesty ke Kláře fungovaly, plán se zastaví. Nikoho neoslovuje, protože neví, jestli mlčí Klára, nebo síť."
+en.on_unknown = "If the ways to reach Klára cannot be shown to have worked, the plan stops. It asks nobody, because it cannot tell whether Klára is silent or the network is."
+cs.on_effect = "Tento plán žádný účinek nemá: nikomu nic nepředá. Jen požádá vybrané lidi, aby se ozvali, a i to je dnes jen simulace."
+en.on_effect = "This plan has no effect: it hands nothing to anyone. It only asks the chosen people to get in touch, and even that is only a simulation today."
+cs.limit = "Grand Finale nevolá záchranku, nehledá tě a nezná tvou polohu. Do hor potřebuješ vlastní domluvu pro případ nouze."
+en.limit = "Grand Finale calls no rescue service, does not search for you and does not know where you are. In the mountains you need your own arrangement for an emergency."
+cs.cta = "Projít Klářin měsíc"
+en.cta = "Walk through Klára's month"
+
+[[audience]]
 id = "digital-legacy"
 slug_cs = "digitalni-pozustalost"
 slug_en = "digital-legacy"

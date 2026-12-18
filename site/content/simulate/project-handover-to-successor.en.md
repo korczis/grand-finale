@@ -3,7 +3,7 @@
 description = "Handing a project to a named successor: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Handing a project to a named successor"
-weight = 12
+weight = 13
 
 [extra]
 alt = "simulace/predani-projektu-nastupci/"
@@ -29,10 +29,10 @@ label = "Simulation"
 path = "en/simulate/"
 
 [extra.next]
-path = "en/simulate/digital-archive-handover/"
-state = "effected"
-state_label = "Handed over"
-title = "Passing a digital archive to a designated recipient"
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+state = "awaiting"
+state_label = "Waiting"
+title = "Someone you trust gets in touch"
 
 [extra.player]
 edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]

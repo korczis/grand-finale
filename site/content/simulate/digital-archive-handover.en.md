@@ -3,7 +3,7 @@
 description = "Passing a digital archive to a designated recipient: 16 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Passing a digital archive to a designated recipient"
-weight = 1
+weight = 2
 
 [extra]
 alt = "simulace/predani-digitalniho-archivu/"
@@ -76,10 +76,10 @@ node = "release"
 outcome = "effected"
 
 [extra.prev]
-path = "en/simulate/project-handover-to-successor/"
-state = "effected"
-state_label = "Handed over"
-title = "Handing a project to a named successor"
+path = "en/simulate/a-trusted-person-gets-in-touch/"
+state = "awaiting"
+state_label = "Waiting"
+title = "Someone you trust gets in touch"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

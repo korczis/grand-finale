@@ -3,7 +3,7 @@
 description = "Activity is not confirmation: 14 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Activity is not confirmation"
-weight = 9
+weight = 10
 
 [extra]
 alt = "simulace/aktivita-neni-potvrzeni/"

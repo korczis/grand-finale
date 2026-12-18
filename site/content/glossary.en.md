@@ -56,6 +56,10 @@ name = "friend, trusted contact"
 other = "přítel, důvěryhodný kontakt"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
@@ -132,6 +136,10 @@ other = "plán"
 [[extra.groups.terms.uses]]
 path = "en/how-it-works/"
 title = "How it works"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
@@ -434,6 +442,10 @@ name = "challenge"
 other = "výzva"
 
 [[extra.groups.terms.uses]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.groups.terms.uses]]
 path = "en/use-cases/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
 
@@ -706,6 +718,10 @@ definition = "The end of a cycle: `confirmed` resets the count of missed cycles,
 id = "complete"
 name = "complete"
 other = "uzavření cyklu"
+
+[[extra.groups.terms.uses]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
 
 [[extra.groups.terms.uses]]
 path = "en/use-cases/friend-confirmation/"

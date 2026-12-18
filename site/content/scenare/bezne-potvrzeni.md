@@ -3,7 +3,7 @@
 description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
 template = "gf/use_case.html"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
-weight = 11
+weight = 12
 
 [extra]
 actors = ["Ty (vymyšlený autor plánu)"]

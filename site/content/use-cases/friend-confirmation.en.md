@@ -3,7 +3,7 @@
 description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
 template = "gf/use_case.html"
 title = "A friend's confirmation closes the cycle"
-weight = 2
+weight = 3
 
 [extra]
 actors = ["Principal (synthetic)", "Friend Ana"]

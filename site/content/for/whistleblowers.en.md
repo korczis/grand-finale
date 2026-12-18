@@ -3,7 +3,7 @@
 description = "Who can access a confidential bundle, who may decide its handover, and how stand-downs and late events count."
 template = "gf/audience.html"
 title = "A confidential bundle with its own handover conditions"
-weight = 4
+weight = 5
 
 [extra]
 alt = "pro-koho/whistlebloweri/"

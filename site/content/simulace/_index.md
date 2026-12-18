@@ -22,6 +22,15 @@ label = "Domů"
 path = ""
 
 [[extra.items]]
+description = "Na čas mimo kontakt: zmeškaná výzva nikomu nic nepředá, jen požádá lidi, které vybereš, aby se ti ozvali. Jeden podpis cyklus zavře."
+path = "simulace/ozve-se-ti-blizky-clovek/"
+plan = "away-for-a-while"
+scenario = "trusted-person-reaches"
+state = "awaiting"
+state_label = "Čeká na další cyklus nebo důkaz"
+title = "Ozve se ti člověk, kterému věříš"
+
+[[extra.items]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 path = "simulace/predani-digitalniho-archivu/"
 plan = "family-legacy"

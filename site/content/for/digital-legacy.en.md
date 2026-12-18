@@ -3,7 +3,7 @@
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
 template = "gf/audience.html"
 title = "A digital legacy you stay in control of"
-weight = 1
+weight = 2
 
 [extra]
 alt = "pro-koho/digitalni-pozustalost/"
@@ -549,10 +549,10 @@ title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
 description = "Shares: Escalation and grace periods"
-id = "family-friends"
-image = "gen/audience-friend.svg"
-path = "en/for/family-and-friends/"
-title = "What a friend sees when asked to confirm"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."

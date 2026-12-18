@@ -1,0 +1,245 @@
+{
+  "data": "sim/trusted-person-reaches.json",
+  "decided": {
+    "at": "2027-06-15T09:00:00Z",
+    "cycle": 0,
+    "detail": "friend.lenka attests deliberate contact with the principal",
+    "edge": "window:elapsed",
+    "engine_rule": "attestation.contact",
+    "gate": "stopped",
+    "gate_label": "Ne, cyklus skončil bez předání",
+    "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
+    "kind": "accepted",
+    "kind_label": "přijato",
+    "label": "Přítel potvrzuje: zastihl/a",
+    "n": 5,
+    "node": "friends",
+    "node_kind": "attestation",
+    "node_name": "Dotaz na přátele",
+    "offset": "+8d",
+    "then": "Přítel potvrdil kontakt, cyklus uzavřen",
+    "waiting": "Čeká na další cyklus nebo důkaz"
+  },
+  "end": "confirmed",
+  "end_label": "Cyklus se v klidu uzavře",
+  "graph": "gen/graph/away-for-a-while.cs.json",
+  "id": "trusted-person-reaches",
+  "moments": [
+    {
+      "at": "2027-06-07T09:00:00Z",
+      "first": 1,
+      "last": 2,
+      "name": "Výzva odeslána (simulovaně)",
+      "offset": "+0m",
+      "refused": false,
+      "waited": ""
+    },
+    {
+      "at": "2027-06-14T09:00:00Z",
+      "first": 3,
+      "last": 4,
+      "name": "Ověřené mlčení: kanály zdravé po celé okno",
+      "offset": "+7d",
+      "refused": false,
+      "waited": "7d"
+    },
+    {
+      "at": "2027-06-15T09:00:00Z",
+      "first": 5,
+      "last": 7,
+      "name": "Cyklus uzavřen",
+      "offset": "+8d",
+      "refused": false,
+      "waited": "1d"
+    }
+  ],
+  "path": {
+    "cycles": [
+      {
+        "path": [
+          {
+            "node": "schedule",
+            "outcome": "due"
+          },
+          {
+            "node": "challenge",
+            "outcome": "issued"
+          },
+          {
+            "node": "window",
+            "outcome": "elapsed"
+          },
+          {
+            "node": "friends",
+            "outcome": "contact"
+          },
+          {
+            "node": "confirmed",
+            "outcome": "closed"
+          }
+        ]
+      }
+    ]
+  },
+  "plan_digest": "sha256:f61f909210808287c4fb3513e226aee338eeba285900e84c2ad1684fd258c7d1",
+  "released": [],
+  "schema": "grand-finale.case/v1",
+  "steps": [
+    {
+      "at": "2027-06-07T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 opened",
+      "edge": "",
+      "engine_rule": "schedule.due",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "cycle",
+      "kind_label": "cyklus",
+      "label": "Začíná nový cyklus",
+      "n": 1,
+      "node": "schedule",
+      "node_kind": "schedule",
+      "node_name": "Plán kontrol",
+      "offset": "+0m",
+      "then": "Výzva odeslána (simulovaně)",
+      "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+    },
+    {
+      "at": "2027-06-07T09:00:00Z",
+      "cycle": 0,
+      "detail": "fresh nonce bound to plan, cycle 0 and purpose liveness",
+      "edge": "schedule:due",
+      "engine_rule": "challenge.issued",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (kódem nebo podpisem)",
+      "kind": "request",
+      "kind_label": "požadavek",
+      "label": "Výzva odeslána (simulovaně)",
+      "n": 2,
+      "node": "challenge",
+      "node_kind": "challenge",
+      "node_name": "Výzva k ozvání",
+      "offset": "+0m",
+      "then": "Ověřené mlčení: kanály zdravé po celé okno",
+      "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+    },
+    {
+      "at": "2027-06-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0",
+      "edge": "challenge:issued",
+      "engine_rule": "window.elapsed_healthy",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Ověřené mlčení: kanály zdravé po celé okno",
+      "n": 3,
+      "node": "window",
+      "node_kind": "window",
+      "node_name": "Čas na odpověď",
+      "offset": "+7d",
+      "rule": {
+        "path": "pravidla/neznamy-stav/",
+        "title": "Neznámý stav není mlčení"
+      },
+      "then": "Požádáni registrovaní přátelé",
+      "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
+    },
+    {
+      "at": "2027-06-14T09:00:00Z",
+      "cycle": 0,
+      "detail": "registered friends asked to attest until 2027-06-17T09:00:00Z",
+      "edge": "window:elapsed",
+      "engine_rule": "attestation.escalated",
+      "gate": "shut",
+      "gate_label": "Ne, podmínky zatím nejsou splněné",
+      "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
+      "kind": "request",
+      "kind_label": "požadavek",
+      "label": "Požádáni registrovaní přátelé",
+      "n": 4,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Dotaz na přátele",
+      "offset": "+7d",
+      "then": "Přítel potvrzuje: zastihl/a",
+      "waiting": "Přítel potvrzuje: zastihl/a (+8d)"
+    },
+    {
+      "at": "2027-06-15T09:00:00Z",
+      "cycle": 0,
+      "detail": "friend.lenka attests deliberate contact with the principal",
+      "edge": "window:elapsed",
+      "engine_rule": "attestation.contact",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
+      "kind": "accepted",
+      "kind_label": "přijato",
+      "label": "Přítel potvrzuje: zastihl/a",
+      "n": 5,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Dotaz na přátele",
+      "offset": "+8d",
+      "then": "Přítel potvrdil kontakt, cyklus uzavřen",
+      "waiting": "Čeká na další cyklus nebo důkaz"
+    },
+    {
+      "at": "2027-06-15T09:00:00Z",
+      "cycle": 0,
+      "detail": "1 friend contact attestation(s) close the cycle",
+      "edge": "window:elapsed",
+      "engine_rule": "attestation.contact_confirmed",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Přítel potvrdil kontakt, cyklus uzavřen",
+      "n": 6,
+      "node": "friends",
+      "node_kind": "attestation",
+      "node_name": "Dotaz na přátele",
+      "offset": "+8d",
+      "rule": {
+        "path": "pravidla/atestace-pritele/",
+        "title": "Přítel potvrzuje pod vlastní identitou"
+      },
+      "then": "Cyklus uzavřen",
+      "waiting": "Čeká na další cyklus nebo důkaz"
+    },
+    {
+      "at": "2027-06-15T09:00:00Z",
+      "cycle": 0,
+      "detail": "cycle 0 closed as confirmed",
+      "edge": "friends:contact",
+      "engine_rule": "cycle.confirmed",
+      "gate": "stopped",
+      "gate_label": "Ne, cyklus skončil bez předání",
+      "intervene": "Nikdo: cyklus je uzavřený, další přijde podle plánu",
+      "kind": "outcome",
+      "kind_label": "výsledek",
+      "label": "Cyklus uzavřen",
+      "n": 7,
+      "node": "confirmed",
+      "node_kind": "complete",
+      "node_name": "Konec cyklu",
+      "offset": "+8d",
+      "then": "Čeká na další cyklus nebo důkaz",
+      "waiting": "Čeká na další cyklus nebo důkaz"
+    }
+  ],
+  "story": {
+    "path": "simulace/ozve-se-ti-blizky-clovek/",
+    "state": "awaiting",
+    "state_label": "Čeká",
+    "title": "Ozve se ti člověk, kterému věříš"
+  },
+  "title": "Blízký člověk se ti ozve",
+  "trace_digest": "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+}

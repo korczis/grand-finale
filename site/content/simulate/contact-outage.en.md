@@ -3,7 +3,7 @@
 description = "Contact outage: unknown, not escalation: 4 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Contact outage: unknown, not escalation"
-weight = 3
+weight = 4
 
 [extra]
 alt = "simulace/vypadek-kontaktu/"
@@ -209,11 +209,11 @@ outcome = "The observation is unknown and the plan pauses for human review. Frie
 situation = "Only e-mail is verified healthy for the whole window. The plan requires two healthy channels."
 
 [extra.story.audience]
-description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
-id = "journalists"
-image = "gen/audience-outage.svg"
-path = "en/for/journalists/"
-title = "A journalist in the field: a gateway outage is not silence"
+description = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
 
 [extra.use_case]
 description = "Two of the three ways to reach Tomáš cannot be verified, so the plan concludes nothing, stops and waits for a person."

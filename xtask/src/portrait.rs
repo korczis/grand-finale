@@ -38,6 +38,7 @@ pub enum Wear {
     Cardigan,
     Sweater,
     Jacket,
+    Parka,
     Hoodie,
     Scarf,
     Shirt,
@@ -93,6 +94,16 @@ pub fn persona(motif: &str) -> Result<Persona, String> {
             H::Long,
             "#0f766e",
             W::Sweater,
+            E::None,
+            B::Confirm,
+        ),
+        "away" => p(
+            "#f0c7a6",
+            "#8a4b25",
+            "#4b6b4f",
+            H::Long,
+            "#b45309",
+            W::Parka,
             E::None,
             B::Confirm,
         ),
@@ -569,6 +580,11 @@ fn wear(s: &mut String, p: &Persona) {
             w!(s, "<path d=\"M182 454 L150 524 L200 566 Z M258 454 L290 524 L240 566 Z\" fill=\"{}\"/><path d=\"M200 566 L206 630 M240 566 L234 630\" stroke=\"{}\" stroke-width=\"6\"/>", shade(p.cloth, 0.85), shade(p.cloth, 0.55));
             w!(s, "<rect x=\"286\" y=\"542\" width=\"66\" height=\"34\" rx=\"5\" fill=\"#f8fafc\"/><text x=\"319\" y=\"565\" font-size=\"16\" font-weight=\"800\" fill=\"#1f2937\" text-anchor=\"middle\">PRESS</text>");
         }
+        // A zipped mountain jacket under the straps of a backpack.
+        Wear::Parka => {
+            w!(s, "<path d=\"M172 450 Q220 486 268 450 L262 476 Q220 508 178 476 Z\" fill=\"{}\"/><path d=\"M220 494 V630\" stroke=\"{}\" stroke-width=\"5\"/><rect x=\"214\" y=\"500\" width=\"12\" height=\"18\" rx=\"4\" fill=\"#f8fafc\"/>", shade(p.cloth, 0.8), shade(p.cloth, 0.5));
+            w!(s, "<path d=\"M128 462 C120 520 122 580 130 630 M312 462 C320 520 318 580 310 630\" fill=\"none\" stroke=\"#1d43b4\" stroke-width=\"26\"/><path d=\"M120 540 h22 M300 540 h22\" stroke=\"#dbe6ff\" stroke-width=\"6\" stroke-linecap=\"round\"/>");
+        }
         Wear::Hoodie => {
             w!(s, "<path d=\"M196 472 C192 500 190 530 190 560 M244 472 C248 500 250 530 250 560\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"190\" cy=\"564\" r=\"4\" fill=\"#e2e8f0\"/><circle cx=\"250\" cy=\"564\" r=\"4\" fill=\"#e2e8f0\"/>");
         }
@@ -644,6 +660,7 @@ mod tests {
         let motifs = [
             "archive",
             "friend",
+            "away",
             "outage",
             "bundle",
             "partition",

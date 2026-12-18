@@ -3,7 +3,7 @@
 description = "Jak předem určit nástupce pro repozitář, registr balíčků a nasazení, aby předání nezačalo jen kvůli tichu a nevynutil ho jeden hlas."
 template = "gf/audience.html"
 title = "Projekt, který nezůstane bez správce"
-weight = 7
+weight = 8
 
 [extra]
 alt = "en/for/maintainers-and-founders/"

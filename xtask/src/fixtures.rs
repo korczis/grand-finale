@@ -186,6 +186,13 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let derived = finish(cautious(&base), root)?;
     let family = finish(family(&base), root)?;
     let maintainer = finish(maintainer(&base), root)?;
+    // Written by hand, not derived: it has no rule, no quorum and no effect of its own.
+    let away = authored(root, "away-for-a-while")?;
+    out.write(
+        root,
+        "fixtures/plans/away-for-a-while.plan.json",
+        &json_pretty(&away),
+    )?;
     out.write(
         root,
         "fixtures/plans/maintainer-founder.plan.json",

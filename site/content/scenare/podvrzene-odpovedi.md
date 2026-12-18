@@ -3,7 +3,7 @@
 description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
 template = "gf/use_case.html"
 title = "Podvržená a znovu použitá odpověď"
-weight = 8
+weight = 9
 
 [extra]
 actors = ["Autor plánu", "Útočník (vymyšlený)"]

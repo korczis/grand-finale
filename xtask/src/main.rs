@@ -7,6 +7,7 @@
 
 mod fixtures;
 mod portrait;
+mod scene;
 mod site;
 mod svg;
 mod util;

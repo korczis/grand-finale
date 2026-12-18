@@ -17,6 +17,24 @@
 # a claim about the person's life.
 
 [[story]]
+use_case = "trusted-person-reaches"
+name = "Klára"
+cs.sentence = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+en.sentence = "Klára misses a check-in in the mountains, the plan asks people close to her, and her sister Lenka reaches her by phone."
+cs.perex = "Klára je v horách a na výzvu včas neodpověděla. Plán z toho nic nevyvozuje, jen požádá tři blízké lidi, aby se jí ozvali. Sestra Lenka se jí dovolá a jedním podpisem cyklus zavře."
+en.perex = "Klára is in the mountains and did not answer the challenge in time. The plan draws no conclusion, it only asks three people close to her to get in touch. Her sister Lenka gets through and closes the cycle with one signature."
+cs.paragraph = "Výzva odešla e-mailem a SMS a Klára na ni do 7 dní neodpověděla. Cesty k ní přitom fungovaly, takže nešlo o výpadek. Plán proto požádal sestru Lenku, kamaráda Ondru a sousedku Hanu, aby se jí ozvali, a dal jim na to 3 dny. Lenka jí druhý den zavolala, dovolala se a podepsala, že ji zastihla. Cyklus se hned zavřel. Nikdo nic nedostal a další výzva odejde podle plánu. Všechno proběhlo jen v simulaci."
+en.paragraph = "The challenge went out by e-mail and SMS and Klára did not answer within 7 days. The ways to reach her worked, so this was not an outage. The plan asked her sister Lenka, her friend Ondra and her neighbour Hana to get in touch, and gave them 3 days. Lenka called the next day, got through and signed that she had reached her. The cycle closed at once. Nobody received anything, and the next challenge goes out on schedule. All of this was only simulated."
+cs.stakes = "Klára, vymyšlená postava, jde na měsíc sama přes hory. Nahoře signál není a ona nechce slibovat, že napíše každý den. Bojí se ale i opaku: že by si jejího ticha nikdo nevšiml. Chce něco mezi tím. Nikdo ji nemá hledat po prvním zmeškaném večeru, ale po domluvené době se jí má někdo blízký ozvat."
+en.stakes = "Klára, a made-up character, is crossing the mountains alone for a month. There is no signal on the ridges, and she does not want to promise a message every day. She also fears the opposite: that nobody would notice her silence. She wants something in between. Nobody should search for her after the first missed evening, but after an agreed time someone close should get in touch."
+cs.setup = "Výzva odejde každých 14 dní e-mailem a SMS a Klára má 7 dní na odpověď. Stačí jedna, třeba kódem z SMS. Když neodpoví a cesty k ní fungovaly, smí plán požádat tři lidi, které si vybrala. Na odpověď mají 3 dny a každý má vlastní klíč. Plán nikomu nic nepředává, ani dokument, ani přístup."
+en.setup = "A challenge goes out every 14 days by e-mail and SMS, and Klára has 7 days to answer. One answer is enough, for example with the code from the SMS. If she does not answer and the ways to reach her worked, the plan may ask three people she chose. They have 3 days, and each has a key of their own. The plan hands nothing to anyone, neither a document nor an access."
+cs.course = "Klára výzvu zmeškala, protože byla celý týden nahoře. Okno skončilo a plán oslovil Lenku, Ondru a Hanu. Lenka jí druhý den zavolala, zastihla ji a podepsala to svým klíčem. Plán podpis ověřil a cyklus zavřel jako potvrzený. Ondra a Hana už nemuseli nic dělat."
+en.course = "Klára missed the challenge because she spent the whole week up on the ridges. The window closed and the plan asked Lenka, Ondra and Hana. Lenka called her the next day, reached her and signed it with her own key. The plan verified the signature and closed the cycle as confirmed. Ondra and Hana had nothing left to do."
+cs.limit = "Plán neví, proč Klára mlčí, a nic o tom netvrdí. Nevolá záchranku a nezná její polohu. Když ji nezastihne nikdo, plán se zastaví a další krok je na lidech, ne na programu."
+en.limit = "The plan does not know why Klára is silent and claims nothing about it. It calls no rescue service and does not know where she is. If nobody reaches her, the plan stops and the next step is up to people, not to a program."
+
+[[story]]
 use_case = "archive-handover"
 name = "Jana"
 cs.sentence = "Jana se neozve a rodinný archiv dostane její bratr, ale až po podpisu dvou přátel, shodě serverů a ochranné lhůtě."

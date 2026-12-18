@@ -3,7 +3,7 @@
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."
 template = "gf/audience.html"
 title = "Novinář v terénu: výpadek brány není mlčení"
-weight = 3
+weight = 4
 
 [extra]
 alt = "en/for/journalists/"
@@ -522,6 +522,13 @@ title = "Pravidelné výzvy"
 path = "funkce/overeni-dukazu/"
 text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
+
+[[extra.related_audiences]]
+description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"
+id = "away-for-a-while"
+image = "gen/audience-away.svg"
+path = "pro-koho/na-cas-mimo-kontakt/"
+title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.related_audiences]]
 description = "Sdílí: Ověření důkazů"
