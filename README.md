@@ -260,9 +260,12 @@ MIT.
 | [.zola-version](.zola-version) | — |
 | [AGENTS.md](AGENTS.md) | AGENTS.md |
 | [CLAUDE.md](CLAUDE.md) | CLAUDE.md |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to build, test and propose a change to Grand Finale: the site build, the README signposts, the hooks, the Majordomus task lifecycle, the commit format and the engine's Rust commands. |
 | [Cargo.lock](Cargo.lock) | Lockfile, written by its package manager. |
 | [Cargo.toml](Cargo.toml) | Cargo workspace manifest: crates/gf-model, crates/gf-engine, crates/gf-cli, crates/gf-wasm, xtask. |
 | [GEMINI.md](GEMINI.md) | GEMINI.md |
+| [LICENSE](LICENSE) | — |
+| [SECURITY.md](SECURITY.md) | What a security report about Grand Finale covers while every effect is simulated, what counts as a vulnerability, how to report one privately and which versions are supported. |
 | [package-lock.json](package-lock.json) | — |
 | [package.json](package.json) | The Grand Finale documentation site: the README tree rendered by Zola with Flowbite 4, Alpine.js and ECharts. |
 | [rust-toolchain.toml](rust-toolchain.toml) | The one toolchain pin: CI, the wasm build and local checks read it (tested build = deployed build). |

@@ -12,5 +12,6 @@ description: "Project documentation: architecture decision records and the wiki 
 | Folder | What it holds |
 |---|---|
 | [adr/](adr/README.md) | The ADRs of Grand Finale: one decision per file, numbered, with status, context, decision, consequences and evidence. |
+| [cs/](cs/README.md) | Rychlý start v češtině: co Grand Finale je, v jakém je stavu, jak sestavit web, udržet rozcestníky a spustit simulaci jádra. |
 
 <!-- readme-index:end -->
