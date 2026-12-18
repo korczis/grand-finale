@@ -74,6 +74,9 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Wiki sync and readme-index self-test (hermetic, no network)
+        run: bash scripts/wiki-sync.test.sh
+
       - name: Build and gate the site
         run: node scripts/site-build.mjs --base-url "${{ steps.pages.outputs.base_url }}"
 
