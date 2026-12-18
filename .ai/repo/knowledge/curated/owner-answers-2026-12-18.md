@@ -189,3 +189,21 @@ about 09:30Z, in Czech; quoted as asked.
   záznamem rozhodnutí a nezávislou kontrolou."
 - Consequence: the repair lands as its own pull request with a decision record and an independent
   review; the recorded digests of the scenarios may change in it.
+
+## The wiki is published once, after the approved pull requests
+
+Asked through the question dialog in session 73aad0a5-ca32-479d-b84c-8ebd2180fb3e on 2026-12-18
+at about 14:45Z, in Czech; quoted as asked.
+
+- Question: "Smím zveřejnit wiki projektu Grand Finale na GitHubu? Naposledy se publikovala dnes v
+  01:32 a chybí v ní mimo jiné návod, jak stejný plán vyzkoušet v prohlížeči a v příkazové řádce.
+  Zkušební běh ukázal změnu 60 ze 78 stránek: 14 nových, 1 odstraněná (docs-adr, už nemá zdroj),
+  ostatní upravené. Žádnou z nich nikdo neupravoval ručně."
+- Answer: "Ano, po sloučení řady (Recommended)"
+- What the option said: "Zveřejním ji jednou, až budou v main PR #122, #117, #118 a #119, které jsi
+  už schválil. Wiki pak bude odpovídat webu. Cena: návod tam bude až po nich, podle fronty CI
+  nejspíš za několik hodin."
+- Correction: the question miscounted. The dry run had 15 new pages, 44 updated and 1 removed.
+- Consequence: `scripts/wiki-sync.sh --apply` runs once, from main, after those four are merged, with
+  the digest of a new dry run. A page that someone edited by hand by then stops it and is asked
+  about again.
