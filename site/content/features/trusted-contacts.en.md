@@ -121,12 +121,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
 node = "step-5"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -175,6 +176,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -183,9 +185,14 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "The friends' quorum is met"
@@ -237,12 +244,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "step-7"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -333,7 +341,7 @@ path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
 [[extra.presence]]
-count = 4
+count = 5
 href = "en/features/trusted-contacts/#moments"
 surface = "moments"
 
@@ -468,13 +476,13 @@ coverage = "direct"
 coverage_label = "The run really uses it"
 coverage_text = "The step that opens is the work of this very part of the plan."
 id = "maintainer-handover"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Eva)"
 n = 7
 offset = "+8d"
 path = "en/use-cases/project-handover-to-successor/"
 sim = "en/simulate/project-handover-to-successor/"
 step = "en/simulate/project-handover-to-successor/?step=7#s7"
 title = "Handing a project to a named successor"
-watch = "A friend attests: no contact"
+watch = "A friend attests: no contact (Eva)"
 +++
 Each [friend](/grand-finale/en/glossary/#friend) is a [verifier](/grand-finale/en/glossary/#verifier) with the `friend` role and their own Ed25519 public key. Two friends sharing a key fail validation. An [attestation](/grand-finale/en/glossary/#attestation) carries a digest of the basis of observation; the text stays with the friend. Human attestation is separate from [node agreement](/grand-finale/en/glossary/#node-agreement).

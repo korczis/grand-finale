@@ -333,14 +333,14 @@ kind = "typ důkazu"
 ref = "evidence.response"
 
 [[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
-[[extra.tags]]
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 
 [[extra.tags]]
 id = "silence"

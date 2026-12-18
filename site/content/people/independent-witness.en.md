@@ -56,6 +56,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -69,14 +70,24 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Registered friends asked"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "A friend attests: no contact (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "The friends' window ends"
@@ -144,6 +155,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Did enough friends confirm?"
 offset = "+24d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -154,6 +166,11 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 [[extra.cases.hits]]
 label = "Verified silence: channels healthy all window"
 n = 14
+offset = "+21d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 16
 offset = "+21d"
 
 [[extra.cases.hits]]
@@ -201,12 +218,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "step-7"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -216,12 +234,17 @@ n = 3
 offset = "+7d"
 
 [[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
 label = "Registered friends asked"
 n = 6
 offset = "+7d"
 
 [[extra.cases.hits]]
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 offset = "+8d"
 

@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "pravidla/neznamy-stav/"
 alt_lang = "cs"
-engine_rules = ["window.unknown_observation", "window.elapsed_healthy"]
+engine_rules = ["window.unknown_observation", "window.elapsed_healthy", "evidence.accepted.late_outage", "pause.silence_withdrawn", "evidence.late_outage.after_effect"]
 graph_alt = "How it decides: Unknown is not silence"
 graph_focus = ""
 graph_src = "gen/graph/rule-unknown-is-not-silence.en.json"
@@ -264,12 +264,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Lenka)"
 n = 5
 node = "step-5"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -318,6 +319,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -375,12 +377,13 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "step-7"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -495,7 +498,7 @@ text = "At least `min_healthy_channels` [channels](/grand-finale/en/glossary/#ch
 [[extra.table]]
 key = "authority"
 label = "Who has authority"
-text = "Channel monitors (the simulator in this release); a report received after the window does not count."
+text = "Channel monitors (the simulator in this release). The window waits for their reports at most an hour after its end; an outage reported later still stops the [effect](/grand-finale/en/glossary/#action)."
 
 [[extra.table]]
 key = "deadline"
@@ -510,7 +513,7 @@ text = "`elapsed` ([verified silence](/grand-finale/en/glossary/#verified-silenc
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "A provider outage alone never authorizes an [effect](/grand-finale/en/glossary/#action)."
+text = "A provider outage alone never authorizes an effect. An outage reported after the effect is only recorded."
 
 [[extra.tags]]
 id = "silence"

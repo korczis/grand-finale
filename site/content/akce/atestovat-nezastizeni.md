@@ -54,6 +54,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -62,9 +63,14 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [[extra.cases.hits]]
-label = "Přítel potvrzuje: nezastihl/a"
+label = "Přítel potvrzuje: nezastihl/a (Ana)"
 n = 7
 offset = "+8d"
+
+[[extra.cases.hits]]
+label = "Přítel potvrzuje: nezastihl/a (Ben)"
+n = 8
+offset = "+8d6h"
 
 [[extra.cases.hits]]
 label = "Shoda přátel splněna"

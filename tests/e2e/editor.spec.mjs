@@ -753,6 +753,19 @@ test('a connection is made without drawing, and one that changes nothing keeps t
   expect(page.consoleErrors).toEqual([]);
 });
 
+test('a step chosen before the way out appears is connected without an error', async ({ page }) => {
+  const figure = await openGraph(page);
+  await figure.locator('[data-graph-text] summary').click();
+  await figure.locator('[data-graph-live]').getByRole('button', { name: /^Friends are asked/ }).click();
+  await figure.locator('[data-graph-wire=collected]').evaluate((ask) => {
+    ask.click();
+    document.querySelector('[data-editor=graph] [x-ref=canvas]').__gf.cy.$id('release').emit('tap');
+  });
+  await expect(page.locator('[data-field="friends.on:collected"]')).toHaveValue('release');
+  await expect(figure.locator('[data-graph-wiring]')).toBeEmpty();
+  expect(page.consoleErrors).toEqual([]);
+});
+
 test('on a phone a connection is asked for in a readable box and nothing reaches past the screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const figure = await openGraph(page);

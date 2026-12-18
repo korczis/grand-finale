@@ -55,6 +55,7 @@ node = "step-16"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 

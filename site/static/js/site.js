@@ -327,7 +327,7 @@
   // reads the address).
   const story = document.querySelector('[data-story]');
   const wanted = new URLSearchParams(location.search).get('step');
-  if (story && wanted !== null && !story.querySelector(`[data-narrate="${CSS.escape(wanted)}"]`)) {
+  if (story && wanted !== null && !story.querySelector(`[data-step="${CSS.escape(wanted)}"]`)) {
     history.replaceState(null, '', location.pathname);
     document.querySelector('[data-step-missing]').hidden = false;
   } else if (story && wanted !== null && location.hash === `#s${wanted}`) {

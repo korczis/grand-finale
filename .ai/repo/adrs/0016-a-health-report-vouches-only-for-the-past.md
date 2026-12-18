@@ -73,8 +73,8 @@ The plan contract, the digest of a plan and every signed statement stay as they 
   scenarios four get a new trace digest (`automated-activity`, `channel-outage`,
   `forged-and-replayed`, `malformed-and-duplicates`); no outcome changes.
 - Safety sessions do not read health reports and keep their digests.
-- **Left open:** a true report of an outage that arrives after the window has decided does not stop
-  the cycle. It did not before either. I0207 records it.
+- **Left open here, closed by ADR 0017:** a true report of an outage that arrives after the window has
+  decided did not stop the cycle (I0207).
 
 ## Evidence
 

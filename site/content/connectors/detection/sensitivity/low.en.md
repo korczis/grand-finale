@@ -292,9 +292,9 @@ path = "en/topics/evidence-and-signatures/"
 title = "Evidence and signatures"
 
 [[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.tags]]
 id = "silence"

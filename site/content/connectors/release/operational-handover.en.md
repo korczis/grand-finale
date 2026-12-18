@@ -442,14 +442,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [[extra.tags]]
 id = "handover"
@@ -567,7 +567,7 @@ coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
 coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
 id = "cautious-policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 path = "en/use-cases/cautious-policy/"

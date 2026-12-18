@@ -94,6 +94,32 @@ theorem isEffected_of_eq {r : Res} {he : Instant} {s' : St} (h : r = .stop (.eff
 @[simp] theorem routeUnknown_isEffected (cfg : Cfg) (s : St) (kind : Kind) :
     (routeUnknown cfg s kind).isEffected = false := (routeUnknown_state ..).2.2.2.2
 
+/-- `stopAmong` only ever cancels or pauses. -/
+theorem stopAmong_end {cfg : Cfg} {k : Nat} {s : St} :
+    ∀ (l pre : List Entry) (e : End), stopAmong cfg k s pre l = some e →
+      (∃ c, e = .cancelled c) ∨ e = .paused s.node := by
+  intro l
+  induction l with
+  | nil => intro pre e h; simp [stopAmong] at h
+  | cons x rest ih =>
+    intro pre e h
+    simp only [stopAmong] at h
+    split at h
+    · simp only [Option.some.injEq] at h; exact Or.inl ⟨_, h.symm⟩
+    · split at h
+      · exact ih _ _ h
+      · simp only [Option.some.injEq] at h; exact Or.inr h.symm
+
+theorem stopAmong_not_effected {cfg : Cfg} {k : Nat} {s s' : St} {l pre : List Entry} {e : End}
+    (h : stopAmong cfg k s pre l = some e) : (Res.stop e s').isEffected = false := by
+  rcases stopAmong_end _ _ _ h with ⟨c, rfl⟩ | rfl <;> rfl
+
+@[simp] theorem unlessWithdrawn_not_effected (vs : List Vouched) (l : List Entry) (r : Res) (s : St)
+    (h : r.isEffected = false) : (unlessWithdrawn vs l r s).isEffected = false := by
+  unfold unlessWithdrawn; split
+  · exact h
+  · rfl
+
 @[simp] theorem challengeStep_not_effected (cfg : Cfg) (k : Nat) (s : St) (cs : List Ident)
     (p : Ident) : (challengeStep cfg k s cs p).isEffected = false := by
   unfold challengeStep; dsimp only
@@ -104,7 +130,7 @@ theorem isEffected_of_eq {r : Res} {he : Instant} {s' : St} (h : r = .stop (.eff
     (req mh : Nat) : (windowStep cfg k s c d req mh).isEffected = false := by
   unfold windowStep; dsimp only
   repeat' split
-  all_goals first | rfl | simp
+  all_goals first | rfl | (simp; done) | (apply stopAmong_not_effected; assumption)
 
 @[simp] theorem branchStep_not_effected (cfg : Cfg) (k m : Nat) (s : St) (rs : List Ident) :
     (branchStep cfg k m s rs).isEffected = false := by
@@ -116,8 +142,15 @@ theorem isEffected_of_eq {r : Res} {he : Instant} {s' : St} (h : r = .stop (.eff
     (d : Span) (g : Bool) (lo hi : Span) (ct : Nat) :
     (attestStep cfg k m s fs d g lo hi ct).isEffected = false := by
   unfold attestStep; dsimp only
-  repeat' split
-  all_goals first | rfl | simp
+  split
+  · simp
+  · split
+    · exact unlessWithdrawn_not_effected _ _ _ _ rfl
+    · exact unlessWithdrawn_not_effected _ _ _ _ (by simp)
+    · apply unlessWithdrawn_not_effected
+      split
+      · rfl
+      · simp
 
 @[simp] theorem quorumStep_not_effected (cfg : Cfg) (k m : Nat) (s : St) (a : Ident) (thr : Nat)
     (raise : Bool) : (quorumStep cfg k m s a thr raise).isEffected = false := by
@@ -147,19 +180,10 @@ theorem actionEval_state (cfg : Cfg) (k : Nat) (s : St) (eff : Effect) (coord : 
     (actionEval cfg k s eff coord hold).state.node = s.node ∧
     (actionEval cfg k s eff coord hold).state.t = s.t ∧
     (actionEval cfg k s eff coord hold).state.challenges = s.challenges ∧
-    (actionEval cfg k s eff coord hold).state.attests = s.attests := by
-  unfold actionEval
-  split
-  · simp [Res.state]
-  · split
-    · simp [Res.state]
-    · simp [Res.state]
-    · simp [Res.state]
-    · simp only
-      split
-      · simp [Res.state]
-      · split
-        · simp [Res.state]
-        · simp [Res.state]
+    (actionEval cfg k s eff coord hold).state.attests = s.attests ∧
+    (actionEval cfg k s eff coord hold).state.vouched = s.vouched := by
+  unfold actionEval unlessWithdrawn; dsimp only
+  repeat' split
+  all_goals simp [Res.state]
 
 end GrandFinale

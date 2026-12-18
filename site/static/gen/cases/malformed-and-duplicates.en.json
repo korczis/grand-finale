@@ -21,6 +21,7 @@
       "path": "en/rules/deliberate-confirmation/",
       "title": "A deliberate confirmation closes the cycle"
     },
+    "said": "Deliberate confirmation accepted",
     "then": "The window ends confirmed",
     "waiting": "Waiting for the next cycle or evidence"
   },
@@ -132,6 +133,7 @@
       "node_kind": "schedule",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Evidence rejected (+1h)"
     },
@@ -152,6 +154,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Evidence rejected",
       "waiting": "Evidence rejected (+1h)"
     },
@@ -172,6 +175,7 @@
       "node_kind": "window",
       "node_name": "Refused",
       "offset": "+1h",
+      "said": "Evidence rejected",
       "then": "Duplicate entry counted once",
       "waiting": "Duplicate entry counted once (+1d)"
     },
@@ -196,6 +200,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Duplicate entry counted once",
       "then": "Deliberate confirmation accepted",
       "waiting": "Deliberate confirmation accepted (+1d)"
     },
@@ -220,6 +225,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "Deliberate confirmation accepted",
       "then": "The window ends confirmed",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -244,6 +250,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "The window ends confirmed",
       "then": "The cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -264,6 +271,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+1d",
+      "said": "The cycle closes",
       "then": "Waiting for the next cycle or evidence",
       "waiting": "Waiting for the next cycle or evidence"
     }

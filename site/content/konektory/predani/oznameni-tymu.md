@@ -287,11 +287,6 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
 [extra.task]
 path = "konektory/predani/#upozornit-cloveka-nebo-tym"
 title = "Upozornit člověka nebo tým"
@@ -382,7 +377,7 @@ coverage = "explains"
 coverage_label = "Běh ukazuje stejné pravidlo"
 coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
 id = "cautious-policy"
-label = "Pravidlo navrhuje, hostitel ověřil meze"
+label = "Pravidlo vybralo další krok"
 n = 4
 offset = "+7d"
 path = "scenare/opatrna-politika/"

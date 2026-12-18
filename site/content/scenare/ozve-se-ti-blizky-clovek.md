@@ -72,6 +72,169 @@ path = "funkce/simulator/"
 status = "implemented"
 title = "Simulátor s virtuálním časem"
 
+[[extra.moments]]
+at = "2027-06-07T09:00:00Z"
+date = "7. 6. 2027, 9:00"
+first = 1
+gap = ""
+intervene = "Ty (kódem nebo podpisem)"
+last = 2
+name = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.moments.steps]]
+at = "2027-06-07T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "Začíná nový cyklus"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+
+[[extra.moments.steps]]
+at = "2027-06-07T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
+then = "Ověřené mlčení: kanály zdravé po celé okno"
+waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
+
+[[extra.moments]]
+at = "2027-06-14T09:00:00Z"
+date = "14. 6. 2027, 9:00"
+first = 3
+gap = "7 dní bez události"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+last = 4
+name = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+refused = false
+waited = "7d"
+
+[[extra.moments.steps]]
+at = "2027-06-14T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 2/2 (1 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
+then = "Požádáni registrovaní přátelé"
+waiting = "Přítel potvrzuje: zastihl/a (+8d)"
+
+[extra.moments.steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.moments.steps]]
+at = "2027-06-14T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-06-17T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)"
+kind = "request"
+kind_label = "požadavek"
+label = "Požádáni registrovaní přátelé"
+n = 4
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Požádáni registrovaní přátelé"
+then = "Přítel potvrzuje: zastihl/a (Lenka)"
+waiting = "Přítel potvrzuje: zastihl/a (+8d)"
+
+[[extra.moments]]
+at = "2027-06-15T09:00:00Z"
+date = "15. 6. 2027, 9:00"
+first = 5
+gap = "1 den bez události"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+last = 7
+name = "Cyklus uzavřen"
+offset = "+8d"
+refused = false
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "friend.lenka attests deliberate contact with the principal"
+engine_rule = "attestation.contact"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "accepted"
+kind_label = "přijato"
+label = "Přítel potvrzuje: zastihl/a (Lenka)"
+n = 5
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
+then = "Přítel potvrdil kontakt, cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[[extra.moments.steps]]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "1 friend contact attestation(s) close the cycle"
+engine_rule = "attestation.contact_confirmed"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Přítel potvrdil kontakt, cyklus uzavřen"
+n = 6
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "Přítel potvrdil kontakt, cyklus uzavřen"
+then = "Cyklus uzavřen"
+waiting = "Čeká na další cyklus nebo důkaz"
+
+[extra.moments.steps.rule]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.moments.steps]]
+at = "2027-06-15T09:00:00Z"
+cycle = 0
+detail = "cycle 0 closed as confirmed"
+engine_rule = "cycle.confirmed"
+intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Cyklus uzavřen"
+n = 7
+node = "confirmed"
+node_kind = "complete"
+offset = "+8d"
+said = "Cyklus uzavřen"
+then = "Čeká na další cyklus nebo důkaz"
+waiting = "Čeká na další cyklus nebo důkaz"
+
 [extra.player]
 edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "friends:friends.2", "friends.2:confirmed"]
 nodes = ["challenge", "challenge", "window", "friends", "step-5", "friends.2", "confirmed"]
@@ -221,6 +384,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -237,6 +401,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -253,6 +418,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: zastihl/a (+8d)"
 
@@ -273,7 +439,8 @@ n = 4
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
-then = "Přítel potvrzuje: zastihl/a"
+said = "Požádáni registrovaní přátelé"
+then = "Přítel potvrzuje: zastihl/a (Lenka)"
 waiting = "Přítel potvrzuje: zastihl/a (+8d)"
 
 [[extra.steps]]
@@ -284,11 +451,12 @@ engine_rule = "attestation.contact"
 intervene = "Nikdo: cyklus je uzavřený, další přijde podle plánu"
 kind = "accepted"
 kind_label = "přijato"
-label = "Přítel potvrzuje: zastihl/a"
+label = "Přítel potvrzuje: zastihl/a (Lenka)"
 n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -305,6 +473,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "Přítel potvrdil kontakt, cyklus uzavřen"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -325,6 +494,7 @@ n = 7
 node = "confirmed"
 node_kind = "complete"
 offset = "+8d"
+said = "Cyklus uzavřen"
 then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 

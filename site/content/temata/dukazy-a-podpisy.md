@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "en/topics/evidence-and-signatures/"
 alt_lang = "en"
-count = 72
+count = 70
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "evidence"
 kind = "topic"
@@ -47,6 +47,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Potvrdil dost přátel?"
 offset = "+24d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -115,6 +116,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Potvrdil dost přátel?"
 offset = "+10d"
+said = "Shoda přátel nesplněna"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -173,6 +175,7 @@ node = "step-8"
 node_kind = "window"
 node_name = "Přijato"
 offset = "+15d"
+said = "Vědomé potvrzení přijato"
 then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -398,11 +401,6 @@ path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 title = "Skupina: Kryptografické potvrzení · Konektory detekce"
 
 [[extra.groups.items]]
-description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory detekce."
-path = "konektory/detekce/co-dela/"
-title = "Co dělá · Konektory detekce"
-
-[[extra.groups.items]]
 description = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší. Konektory detekce s touto hodnotou: 7."
 path = "konektory/detekce/co-dela/prenos/"
 title = "Co dělá: přenos · Konektory detekce"
@@ -416,11 +414,6 @@ title = "Co dělá: ověření identity · Konektory detekce"
 description = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí. Konektory detekce s touto hodnotou: 3."
 path = "konektory/detekce/co-dela/vnejsi-dukaz/"
 title = "Co dělá: vnější důkaz · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Hlídá, jestli kanály a hlídání samo fungovaly. Bez něj je ticho jen neznámý stav. Konektory detekce s touto hodnotou: 2."
-path = "konektory/detekce/co-dela/pozorovani/"
-title = "Co dělá: pozorování · Konektory detekce"
 
 [[extra.groups.items]]
 description = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy se neuvádí výš. Přehled pro konektory detekce."

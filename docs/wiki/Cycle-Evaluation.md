@@ -90,13 +90,16 @@ window's end as the next deadline. A window that ended without a confirmation wa
 monitors' reports, at the latest one hour after its end; the next deadline is then that hour. If the
 next slot passes meanwhile, the next cycle opens at the first slot that is not before the close, as
 above. With a window as long as the period that can skip every second cycle, and the principal is then
-asked half as often; the validator warns (`window_fills_the_period`). What counts as a response and as verified health is on
+asked half as often; the validator warns (`window_fills_the_period`). After `elapsed`, a report of an
+outage in that window can still pause the cycle until the effect (`pause.silence_withdrawn`). What counts as a response and as verified health is on
 [[Evidence and Trust]].
 
 ## The miss counter
 
 `complete` closes a cycle as `confirmed` or `missed`. `confirmed` resets the count of consecutive
-missed cycles, `missed` increments it, and a stand-down resets it. A `branch` policy reads the
+missed cycles, `missed` increments it, and a stand-down resets it. The windows of the counted cycles are
+kept with the count: when a later report shows that one of them was an outage, the plan pauses
+(`pause.silence_withdrawn`) once the current window ends without an answer. A `branch` policy reads the
 count as `ctx.missed_cycles`; that is how the cautious fixture policy waits for a second miss
 before escalating.
 

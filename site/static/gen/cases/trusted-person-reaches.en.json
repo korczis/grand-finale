@@ -11,12 +11,13 @@
     "intervene": "Nobody: the cycle is closed; the next comes on schedule",
     "kind": "accepted",
     "kind_label": "accepted",
-    "label": "A friend attests: contact",
+    "label": "A friend attests: contact (Lenka)",
     "n": 5,
     "node": "step-5",
     "node_kind": "attestation",
     "node_name": "Accepted",
     "offset": "+8d",
+    "said": "A friend attests: contact",
     "then": "A friend confirmed contact; the cycle closes",
     "waiting": "Waiting for the next cycle or evidence"
   },
@@ -132,6 +133,7 @@
       "node_kind": "schedule",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -152,6 +154,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -176,6 +179,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
+      "said": "Verified silence: channels healthy all window",
       "then": "Registered friends asked",
       "waiting": "A friend attests: contact (+8d)"
     },
@@ -196,7 +200,8 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+7d",
-      "then": "A friend attests: contact",
+      "said": "Registered friends asked",
+      "then": "A friend attests: contact (Lenka)",
       "waiting": "A friend attests: contact (+8d)"
     },
     {
@@ -210,12 +215,13 @@
       "intervene": "Nobody: the cycle is closed; the next comes on schedule",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A friend attests: contact",
+      "label": "A friend attests: contact (Lenka)",
       "n": 5,
       "node": "step-5",
       "node_kind": "attestation",
       "node_name": "Accepted",
       "offset": "+8d",
+      "said": "A friend attests: contact",
       "then": "A friend confirmed contact; the cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -240,6 +246,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend confirmed contact; the cycle closes",
       "then": "The cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -260,6 +267,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+8d",
+      "said": "The cycle closes",
       "then": "Waiting for the next cycle or evidence",
       "waiting": "Waiting for the next cycle or evidence"
     }

@@ -85,6 +85,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -148,6 +149,7 @@ node = "step-16"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -200,6 +202,7 @@ node = "release.5"
 node_kind = "action"
 node_name = "Effect"
 offset = "+12d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -208,12 +211,12 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A node sees a different state"
+label = "A node sees a different state (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "The round fails"
+label = "The round fails (server B)"
 n = 15
 offset = "+11d"
 

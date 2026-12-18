@@ -4,6 +4,7 @@
       "from": "schedule",
       "id": "schedule:due",
       "outcome": "due",
+      "outcome_name": "due",
       "to": "challenge",
       "to_label": "A check-in request"
     },
@@ -11,6 +12,7 @@
       "from": "challenge",
       "id": "challenge:issued",
       "outcome": "issued",
+      "outcome_name": "sent",
       "to": "window",
       "to_label": "Time to reply"
     },
@@ -18,6 +20,7 @@
       "from": "challenge",
       "id": "challenge:unknown",
       "outcome": "unknown",
+      "outcome_name": "unclear",
       "to": "review",
       "to_label": "Pause"
     },
@@ -25,6 +28,7 @@
       "from": "window",
       "id": "window:confirmed",
       "outcome": "confirmed",
+      "outcome_name": "you reply",
       "to": "confirmed",
       "to_label": "End of the cycle"
     },
@@ -32,6 +36,7 @@
       "from": "window",
       "id": "window:elapsed",
       "outcome": "elapsed",
+      "outcome_name": "silence",
       "to": "friends",
       "to_label": "Friends are asked"
     },
@@ -39,6 +44,7 @@
       "from": "window",
       "id": "window:unknown",
       "outcome": "unknown",
+      "outcome_name": "unclear",
       "to": "review",
       "to_label": "Pause"
     },
@@ -46,6 +52,7 @@
       "from": "friends",
       "id": "friends:contact",
       "outcome": "contact",
+      "outcome_name": "reached you",
       "to": "confirmed",
       "to_label": "End of the cycle"
     },
@@ -53,6 +60,7 @@
       "from": "friends",
       "id": "friends:collected",
       "outcome": "collected",
+      "outcome_name": "answered",
       "to": "people",
       "to_label": "Pause"
     },
@@ -60,6 +68,7 @@
       "from": "friends",
       "id": "friends:unknown",
       "outcome": "unknown",
+      "outcome_name": "unclear",
       "to": "review",
       "to_label": "Pause"
     }
@@ -82,6 +91,9 @@
       "kind_name": "The schedule",
       "kind_text": "Opens every cycle on the recurrence it declares.",
       "label": "Every 14 days",
+      "outcome_names": [
+        "due"
+      ],
       "outcomes": [
         "due"
       ],
@@ -97,6 +109,10 @@
       "kind_name": "A check-in request",
       "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
       "label": "Fresh check-in challenge",
+      "outcome_names": [
+        "sent",
+        "unclear"
+      ],
       "outcomes": [
         "issued",
         "unknown"
@@ -113,6 +129,12 @@
       "kind_name": "Time to reply",
       "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
       "label": "7 days to answer",
+      "outcome_names": [
+        "you reply",
+        "silence",
+        "unclear",
+        "SOS"
+      ],
       "outcomes": [
         "confirmed",
         "elapsed",
@@ -133,6 +155,11 @@
       "kind_name": "Friends are asked",
       "kind_text": "Escalates to registered friends and collects their signed attestations.",
       "label": "People she trusts get in touch",
+      "outcome_names": [
+        "reached you",
+        "answered",
+        "unclear"
+      ],
       "outcomes": [
         "contact",
         "collected",
@@ -150,6 +177,7 @@
       "kind_name": "Pause",
       "kind_text": "Stops the plan safely until a new authorized revision.",
       "label": "Nobody reached her: people decide",
+      "outcome_names": [],
       "outcomes": [],
       "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/4",
       "status": "implemented",
@@ -163,6 +191,7 @@
       "kind_name": "Pause",
       "kind_text": "Stops the plan safely until a new authorized revision.",
       "label": "Unknown: pause for human review",
+      "outcome_names": [],
       "outcomes": [],
       "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/5",
       "status": "implemented",
@@ -176,6 +205,7 @@
       "kind_name": "End of the cycle",
       "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
       "label": "In touch: the cycle closes",
+      "outcome_names": [],
       "outcomes": [],
       "source": "fixtures/plans/away-for-a-while.plan.json#/nodes/6",
       "status": "implemented",

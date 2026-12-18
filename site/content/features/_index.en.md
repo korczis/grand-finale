@@ -115,7 +115,7 @@ status_label = "implemented in the simulated core"
 title = "Trusted contacts"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 5
 href = "en/features/trusted-contacts/#moments"
 surface = "moments"
 
@@ -204,7 +204,7 @@ status_label = "implemented in the simulated core"
 title = "Escalation and grace periods"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 9
 href = "en/features/escalation-and-grace/#moments"
 surface = "moments"
 
@@ -246,7 +246,7 @@ status_label = "implemented in the simulated core"
 title = "Your own plan rules"
 
 [[extra.groups.items.presence]]
-count = 3
+count = 8
 href = "en/features/rhai-policies/#moments"
 surface = "moments"
 
@@ -508,7 +508,7 @@ status_label = "implemented in the simulated core"
 title = "Trusted contacts"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "en/features/trusted-contacts/#moments"
 surface = "moments"
 
@@ -550,7 +550,7 @@ status_label = "implemented in the simulated core"
 title = "Escalation and grace periods"
 
 [[extra.items.presence]]
-count = 4
+count = 9
 href = "en/features/escalation-and-grace/#moments"
 surface = "moments"
 
@@ -760,7 +760,7 @@ status_label = "implemented in the simulated core"
 title = "Your own plan rules"
 
 [[extra.items.presence]]
-count = 3
+count = 8
 href = "en/features/rhai-policies/#moments"
 surface = "moments"
 

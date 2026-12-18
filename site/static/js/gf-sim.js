@@ -97,6 +97,18 @@
         this.write();
         this.mark(true);
         this.focus(true);
+        this.$nextTick(() => this.follow());
+      },
+      /** Beside a graph, bring the current moment of the timeline on the screen, under the
+       * controls: a long run is taller than the window. A phone follows the graph alone. */
+      follow() {
+        const line = document.querySelector('[data-timeline=play] [aria-current=step]');
+        if (!line || innerWidth < 1024) return;
+        const r = line.closest('[data-when]').getBoundingClientRect();
+        const top = document.querySelector('#player [data-scrubber]').getBoundingClientRect().bottom + 16;
+        const by = r.top < top ? r.top - top : Math.max(0, r.bottom + 16 - innerHeight);
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (by) window.scrollBy({ top: by, behavior: reduce ? 'auto' : 'smooth' });
       },
       /** The next step on `node` after the current one (wrapping to the start); a node the
        * trace never reached moves nothing. */
@@ -112,9 +124,9 @@
       /** Where the current step is shown: the player, or the step's line in a view that shows the
        * timeline or the record instead; null where no view on the page shows a step. */
       place() {
-        const line = document.querySelector('[data-timeline] [aria-current=step]');
-        return [document.getElementById('player'), line, document.getElementById(`s${this.step}`)]
-          .find((x) => x && x.getClientRects().length > 0) ?? null;
+        return ['#player', '[data-timeline] [aria-current=step]', `#s${this.step}`]
+          .flatMap((x) => [...document.querySelectorAll(x)])
+          .find((x) => x.getClientRects().length > 0) ?? null;
       },
       /** Keep the player in view: stepping moves the page only when the player is off screen;
        * playing (`start`) brings it to the top. */
@@ -212,7 +224,8 @@
         window.addEventListener('gf:node', (ev) => this.seek(ev.detail.node));
         this.$nextTick(() => {
           this.mark(Boolean(asked()));
-          if (asked()) this.focus(false);
+          // A link to a step opens on the player, wherever the browser put the anchor.
+          if (asked()) this.focus(false, true);
         });
       },
     }));

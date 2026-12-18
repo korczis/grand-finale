@@ -56,6 +56,7 @@ node = "release.4"
 node_kind = "action"
 node_name = "Kontrola"
 offset = "+12d"
+said = "Kolo bez shody"
 then = "Servery se neshodly: pauza"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 

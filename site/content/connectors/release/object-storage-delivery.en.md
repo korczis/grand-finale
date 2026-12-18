@@ -274,6 +274,11 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
@@ -282,11 +287,6 @@ title = "Silence and doubt"
 id = "server-agreement"
 path = "en/topics/server-agreement/"
 title = "Servers must agree"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"

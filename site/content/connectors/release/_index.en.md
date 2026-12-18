@@ -1352,11 +1352,6 @@ id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
 [[extra.tree]]
 alt = "upozornit-cloveka-nebo-tym"
 id = "alert-a-person-or-a-team"

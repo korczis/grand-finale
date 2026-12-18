@@ -9,7 +9,9 @@ export default defineConfig({
   outputDir: '../../test-results/e2e',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: 0,
+  // Against production a passing outage of GitHub Pages is not the site's defect: the test is tried
+  // again and listed as flaky. On the built site nothing is repeated.
+  retries: process.env.GF_LIVE === '1' ? 2 : 0,
   workers: process.env.CI ? 4 : 6,
   reporter: [['list']],
   globalSetup: './coverage-setup.mjs',

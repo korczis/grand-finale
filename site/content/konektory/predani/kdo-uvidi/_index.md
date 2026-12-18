@@ -94,11 +94,6 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
 [[extra.values]]
 count = 16
 explore = "konektory/predani/?visibility=recipients"

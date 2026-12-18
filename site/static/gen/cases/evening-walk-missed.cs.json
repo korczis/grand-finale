@@ -17,6 +17,7 @@
     "node_kind": "action",
     "node_name": "Účinek",
     "offset": "+1h32m",
+    "said": "Simulovaný účinek (nic se neodešle)",
     "then": "Simulovaný účinek proběhl, plán skončil",
     "waiting": "Simulovaný účinek proběhl, plán skončil"
   },
@@ -47,7 +48,7 @@
       "at": "2027-03-06T00:01:00Z",
       "first": 5,
       "last": 5,
-      "name": "Server plánu potvrzuje stejný stav",
+      "name": "Server plánu potvrzuje stejný stav (server A)",
       "offset": "+1h31m",
       "refused": false,
       "waited": "1m"
@@ -157,6 +158,7 @@
       "node_kind": "schedule",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
     },
@@ -177,6 +179,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
     },
@@ -201,6 +204,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+1h31m)"
     },
@@ -221,7 +225,8 @@
       "node_kind": "action",
       "node_name": "Dotaz na servery",
       "offset": "+1h30m",
-      "then": "Server plánu potvrzuje stejný stav",
+      "said": "Začíná kolo shody serverů",
+      "then": "Server plánu potvrzuje stejný stav (server A)",
       "waiting": "Server plánu potvrzuje stejný stav (+1h31m)"
     },
     {
@@ -235,13 +240,14 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
       "n": 5,
       "node": "step-5",
       "node_kind": "action",
       "node_name": "Přijato",
       "offset": "+1h31m",
-      "then": "Server plánu potvrzuje stejný stav",
+      "said": "Server plánu potvrzuje stejný stav",
+      "then": "Server plánu potvrzuje stejný stav (server B)",
       "waiting": "Server plánu potvrzuje stejný stav (+1h32m)"
     },
     {
@@ -255,12 +261,13 @@
       "intervene": "Nikdo: účinek proběhl a historie se nepřepisuje",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server B)",
       "n": 6,
       "node": "step-6",
       "node_kind": "action",
       "node_name": "Přijato",
       "offset": "+1h32m",
+      "said": "Server plánu potvrzuje stejný stav",
       "then": "Servery plánu se shodly, běží ochranná lhůta",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     },
@@ -285,6 +292,7 @@
         "path": "pravidla/shoda-uzlu/",
         "title": "Shoda serverů na stejném stavu"
       },
+      "said": "Servery plánu se shodly, běží ochranná lhůta",
       "then": "Simulovaný účinek (nic se neodešle)",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     },
@@ -305,6 +313,7 @@
       "node_kind": "action",
       "node_name": "Účinek",
       "offset": "+1h32m",
+      "said": "Simulovaný účinek (nic se neodešle)",
       "then": "Simulovaný účinek proběhl, plán skončil",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     }

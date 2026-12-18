@@ -8,7 +8,7 @@ weight = 4
 [extra]
 alt = "temata/dukazy-a-podpisy/"
 alt_lang = "cs"
-count = 72
+count = 70
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "evidence"
 kind = "topic"
@@ -47,6 +47,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Did enough friends confirm?"
 offset = "+24d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -115,6 +116,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Did enough friends confirm?"
 offset = "+10d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -173,6 +175,7 @@ node = "step-8"
 node_kind = "window"
 node_name = "Accepted"
 offset = "+15d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -398,11 +401,6 @@ path = "en/connectors/detection/group/crypto/"
 title = "Group: Cryptographic proof · Detection connectors"
 
 [[extra.groups.items]]
-description = "What the connector does in the plan: it carries, proves, attests, watches, delivers or changes. That decides what the plan concludes. Overview: detection connectors."
-path = "en/connectors/detection/role/"
-title = "What it does · Detection connectors"
-
-[[extra.groups.items]]
 description = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries. Detection connectors with this value: 7."
 path = "en/connectors/detection/role/transport/"
 title = "What it does: transport · Detection connectors"
@@ -416,11 +414,6 @@ title = "What it does: authentication · Detection connectors"
 description = "A document or record from outside. It can tighten the conditions, but it never starts anything on its own. Detection connectors with this value: 3."
 path = "en/connectors/detection/role/evidence/"
 title = "What it does: external evidence · Detection connectors"
-
-[[extra.groups.items]]
-description = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown. Detection connectors with this value: 2."
-path = "en/connectors/detection/role/observer/"
-title = "What it does: observation · Detection connectors"
 
 [[extra.groups.items]]
 description = "How far the connector really is. Never estimated: derived from what the engine really has, and never stated higher. Overview: detection connectors."

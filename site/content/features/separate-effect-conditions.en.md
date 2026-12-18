@@ -125,6 +125,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -193,6 +194,7 @@ node = "step-16"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -245,6 +247,7 @@ node = "release.5"
 node_kind = "action"
 node_name = "Effect"
 offset = "+12d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -253,12 +256,12 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "A node sees a different state"
+label = "A node sees a different state (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "The round fails"
+label = "The round fails (server B)"
 n = 15
 offset = "+11d"
 
@@ -483,7 +486,7 @@ coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
 coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
 id = "cautious-policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 path = "en/use-cases/cautious-policy/"

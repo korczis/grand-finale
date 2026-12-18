@@ -666,7 +666,13 @@ impl Registry {
                 .filter(|l| l.matching.as_deref() == Some("prefix") && rule.starts_with(&l.id))
                 .max_by_key(|l| l.id.len())
         };
-        exact.or_else(prefix).map(|l| {
+        // A policy's id ends with what it was asked for, whatever the policy is called.
+        let suffix = || {
+            self.labels
+                .iter()
+                .find(|l| l.matching.as_deref() == Some("suffix") && rule.ends_with(&l.id))
+        };
+        exact.or_else(suffix).or_else(prefix).map(|l| {
             if lang == "cs" {
                 l.cs.clone()
             } else {
@@ -682,9 +688,12 @@ impl Registry {
     fn names(&self, engine_rule: &str, ids: &BTreeSet<String>) -> bool {
         ids.contains(engine_rule)
             || self.labels.iter().any(|l| {
-                l.matching.as_deref() == Some("prefix")
-                    && ids.contains(&l.id)
-                    && engine_rule.starts_with(&l.id)
+                ids.contains(&l.id)
+                    && match l.matching.as_deref() {
+                        Some("prefix") => engine_rule.starts_with(&l.id),
+                        Some("suffix") => engine_rule.ends_with(&l.id),
+                        _ => false,
+                    }
             })
     }
 
@@ -1518,6 +1527,12 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
                 e.rule.clone()
             }
         };
+        // Two friends who say the same thing are two people: the step names who spoke.
+        let said = label.clone();
+        let label = match speaker(&e.detail) {
+            Some(id) => format!("{label} ({})", who_label(reg, lang, id)),
+            None => label,
+        };
         let rule = reg.rule_for(&e.rule).map(|r| {
             json!({"title": r.get(lang).title,
                    "path": route(Kind::Rule, lang, Some(slug(lang, &r.slug_cs, &r.slug_en)))})
@@ -1546,6 +1561,7 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
             "kind_label": reg.ui(lang, &format!("ev_{}", e.kind)),
             "engine_rule": e.rule,
             "label": label,
+            "said": said,
             "detail": e.detail,
             "waiting": waiting,
             "intervene": intervene,
@@ -1570,6 +1586,13 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
     out
 }
 
+/// The friend or server a step's detail names, when there is one: `friend.ana attests contact`.
+fn speaker(detail: &str) -> Option<&str> {
+    detail
+        .split(|c: char| !(c.is_alphanumeric() || "._-".contains(c)))
+        .find(|w| w.starts_with("friend.") || w.starts_with("coord."))
+}
+
 /// A plan party in plain words: the principal is "you", a friend by first name, a recipient by
 /// its translated role.
 fn who_label(reg: &Registry, lang: &str, id: &str) -> String {
@@ -1582,6 +1605,9 @@ fn who_label(reg: &Registry, lang: &str, id: &str) -> String {
                 .unwrap_or_default()
         }
         Some(("rcpt", role)) => reg.ui(lang, &format!("rcpt_{role}")),
+        Some(("coord", id)) => reg
+            .ui(lang, "who_server")
+            .replace("{id}", &id.to_uppercase()),
         _ => id.to_string(),
     }
 }
@@ -1625,10 +1651,11 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
 }
 
 /// The prefixes of the strings `gen/words.<lang>.json` carries to the plan editor.
-const EDITOR_WORDS: [&str; 13] = [
+const EDITOR_WORDS: [&str; 14] = [
     "nodename_",
     "node_",
     "graph_sub_",
+    "outcome_",
     "unit_",
     "field_",
     "issue_",
@@ -1966,7 +1993,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             "graph_src".into(),
             json!(graph_src(&ctx.sims[reference], lang)),
         );
-        extra.insert("timeline".into(), json!(timeline));
+        extra.insert(
+            "moments".into(),
+            json!(cases::by_moment(reg, &ctx.sims[reference], &timeline, lang)),
+        );
+        extra.insert("steps".into(), json!(timeline));
         extra.insert("sim".into(), sim_summary(ctx, reference, lang));
         // "What happens when ...": every engine run on the same plan, chosen in place.
         let cases: Vec<Value> = cases::on_plan_of(ctx, reference)
@@ -2203,6 +2234,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("inputs".into(), json!(t.inputs));
             extra.insert("table".into(), json!(table));
             extra.insert("recipients".into(), json!(t.recipients));
+            extra.insert(
+                "moments".into(),
+                json!(cases::by_moment(reg, &ctx.sims[&u.scenario], &st, lang)),
+            );
             extra.insert("steps".into(), json!(st));
             if let Some(record) = runs::record(&ctx.sims[&u.scenario], &st) {
                 extra.insert("record".into(), json!(record));
@@ -2293,6 +2328,10 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("prev".into(), sim_link(&reg.use_cases[(w + n - 1) % n]));
             extra.insert("next".into(), sim_link(&reg.use_cases[(w + 1) % n]));
             extra.extend(run.clone());
+            extra.insert(
+                "moments".into(),
+                json!(cases::by_moment(reg, &ctx.sims[&u.scenario], &st, lang)),
+            );
             extra.insert("steps".into(), json!(st));
             let summary_state = summary["state"].as_str().unwrap_or_default().to_string();
             extra.insert("sim".into(), summary);

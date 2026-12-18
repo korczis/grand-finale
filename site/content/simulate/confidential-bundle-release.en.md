@@ -63,6 +63,415 @@ path = "en/"
 label = "Simulation"
 path = "en/simulate/"
 
+[[extra.moments]]
+at = "2027-01-04T09:00:00Z"
+date = "4 Jan 2027, 9:00"
+first = 1
+gap = ""
+intervene = "You (with the code or a signature)"
+last = 2
+name = "Challenge issued (simulated)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "You (with the code or a signature)"
+kind = "cycle"
+kind_label = "cycle"
+label = "A new cycle opens"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "A new cycle opens"
+then = "Challenge issued (simulated)"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "You (with the code or a signature)"
+kind = "request"
+kind_label = "request"
+label = "Challenge issued (simulated)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Challenge issued (simulated)"
+then = "Verified silence: channels healthy all window"
+waiting = "Verified silence: channels healthy all window (+7d)"
+
+[[extra.moments]]
+at = "2027-01-11T09:00:00Z"
+date = "11 Jan 2027, 9:00"
+first = 3
+gap = "7 days with no event"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+last = 6
+name = "Verified silence: channels healthy all window"
+offset = "+7d"
+refused = false
+waited = "7d"
+
+[[extra.moments.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 3/3 (2 needed); activity 0, rejected 0"
+engine_rule = "window.elapsed_healthy"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "outcome"
+kind_label = "outcome"
+label = "Verified silence: channels healthy all window"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d"
+said = "Verified silence: channels healthy all window"
+then = "The policy chose the next step"
+waiting = "A friend attests: no contact (+8d)"
+
+[extra.moments.steps.rule]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.moments.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "policy chose route 'escalate' (missed cycles 0, activity 0)"
+engine_rule = "rhai.policy.escalate.route"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy chose the next step"
+n = 4
+node = "policy"
+node_kind = "branch"
+offset = "+7d"
+said = "The policy chose the next step"
+then = "The policy set how long to wait for friends"
+waiting = "A friend attests: no contact (+8d)"
+
+[extra.moments.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.moments.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "grace period 3d (bounds 1d..7d)"
+engine_rule = "rhai.policy.escalate.grace_hours"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how long to wait for friends"
+n = 5
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "The policy set how long to wait for friends"
+then = "Registered friends asked"
+waiting = "A friend attests: no contact (+8d)"
+
+[extra.moments.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.moments.steps]]
+at = "2027-01-11T09:00:00Z"
+cycle = 0
+detail = "registered friends asked to attest until 2027-01-14T09:00:00Z"
+engine_rule = "attestation.escalated"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "request"
+kind_label = "request"
+label = "Registered friends asked"
+n = 6
+node = "friends"
+node_kind = "attestation"
+offset = "+7d"
+said = "Registered friends asked"
+then = "A friend attests: no contact (Ana)"
+waiting = "A friend attests: no contact (+8d)"
+
+[[extra.moments]]
+at = "2027-01-12T09:00:00Z"
+date = "12 Jan 2027, 9:00"
+first = 7
+gap = "1 day with no event"
+intervene = ""
+last = 7
+name = "A friend attests: no contact (Ana)"
+offset = "+8d"
+refused = false
+waited = "1d"
+
+[[extra.moments.steps]]
+at = "2027-01-12T09:00:00Z"
+cycle = 0
+detail = "friend.ana attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: no contact (Ana)"
+n = 7
+node = "friends"
+node_kind = "attestation"
+offset = "+8d"
+said = "A friend attests: no contact"
+then = "A friend attests: no contact (Ben)"
+waiting = "A friend attests: no contact (+8d6h)"
+
+[extra.moments.steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.moments]]
+at = "2027-01-12T15:00:00Z"
+date = "12 Jan 2027, 15:00"
+first = 8
+gap = "6 hours with no event"
+intervene = ""
+last = 8
+name = "A friend attests: no contact (Ben)"
+offset = "+8d6h"
+refused = false
+waited = "6h"
+
+[[extra.moments.steps]]
+at = "2027-01-12T15:00:00Z"
+cycle = 0
+detail = "friend.ben attests no contact (basis recorded as digest only)"
+engine_rule = "attestation.no_contact"
+intervene = "You (late reply or stand-down) and the registered friends (attestation)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A friend attests: no contact (Ben)"
+n = 8
+node = "friends"
+node_kind = "attestation"
+offset = "+8d6h"
+said = "A friend attests: no contact"
+then = "The friends' window ends"
+waiting = "The friends' window ends (+10d)"
+
+[extra.moments.steps.rule]
+path = "en/rules/friend-attestation/"
+title = "A friend attests under their own identity"
+
+[[extra.moments]]
+at = "2027-01-14T09:00:00Z"
+date = "14 Jan 2027, 9:00"
+first = 9
+gap = "1 day 18 hours with no event"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+last = 12
+name = "The friends' quorum is met"
+offset = "+10d"
+refused = false
+waited = "1d18h"
+
+[[extra.moments.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 no-contact attestation(s), 0 conflicted"
+engine_rule = "attestation.collected"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' window ends"
+n = 9
+node = "friends"
+node_kind = "attestation"
+offset = "+10d"
+said = "The friends' window ends"
+then = "The policy set how many friends must agree"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[[extra.moments.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "threshold 2 of 3"
+engine_rule = "rhai.policy.escalate.threshold"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "policy"
+kind_label = "policy"
+label = "The policy set how many friends must agree"
+n = 10
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "The policy set how many friends must agree"
+then = "The friends' quorum is met"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[extra.moments.steps.rule]
+path = "en/rules/policy-proposes-host-enforces/"
+title = "The policy proposes, the host enforces"
+
+[[extra.moments.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "2 distinct friends of 2 required attest no contact"
+engine_rule = "quorum.met"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The friends' quorum is met"
+n = 11
+node = "quorum"
+node_kind = "quorum"
+offset = "+10d"
+said = "The friends' quorum is met"
+then = "A node-agreement round opens"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[extra.moments.steps.rule]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.moments.steps]]
+at = "2027-01-14T09:00:00Z"
+cycle = 0
+detail = "round 0: coordinators must acknowledge evidence position 5 by 2027-01-15T09:00:00Z"
+engine_rule = "coordination.round_opened"
+intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
+kind = "request"
+kind_label = "request"
+label = "A node-agreement round opens"
+n = 12
+node = "release"
+node_kind = "action"
+offset = "+10d"
+said = "A node-agreement round opens"
+then = "A node acknowledges the same state (server A)"
+waiting = "A node acknowledges the same state (+10d1h)"
+
+[[extra.moments]]
+at = "2027-01-14T10:00:00Z"
+date = "14 Jan 2027, 10:00"
+first = 13
+gap = "1 hour with no event"
+intervene = "You (late reply or stand-down until the hold ends)"
+last = 15
+name = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+refused = false
+waited = "1h"
+
+[[extra.moments.steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.a acknowledges (1/2)"
+engine_rule = "coordination.ack"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server A)"
+n = 13
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server B)"
+waiting = "You stand down: nothing happens (+10d12h)"
+
+[[extra.moments.steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coord.b acknowledges (2/2)"
+engine_rule = "coordination.ack"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "accepted"
+kind_label = "accepted"
+label = "A node acknowledges the same state (server B)"
+n = 14
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "A node acknowledges the same state"
+then = "The plan's nodes agree; the hold runs"
+waiting = "You stand down: nothing happens (+10d12h)"
+
+[[extra.moments.steps]]
+at = "2027-01-14T10:00:00Z"
+cycle = 0
+detail = "coordinators agree; hold until 2027-01-15T10:00:00Z"
+engine_rule = "coordination.agreed"
+intervene = "You (late reply or stand-down until the hold ends)"
+kind = "outcome"
+kind_label = "outcome"
+label = "The plan's nodes agree; the hold runs"
+n = 15
+node = "release"
+node_kind = "action"
+offset = "+10d1h"
+said = "The plan's nodes agree; the hold runs"
+then = "You stand down: nothing happens"
+waiting = "You stand down: nothing happens (+10d12h)"
+
+[extra.moments.steps.rule]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.moments]]
+at = "2027-01-14T21:00:00Z"
+date = "14 Jan 2027, 21:00"
+first = 16
+gap = "11 hours with no event"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+last = 17
+name = "The cycle closes"
+offset = "+10d12h"
+refused = false
+waited = "11h"
+
+[[extra.moments.steps]]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "the principal's signed stand-down for this cycle"
+engine_rule = "cancel.stand_down"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "accepted"
+kind_label = "accepted"
+label = "You stand down: nothing happens"
+n = 16
+node = "release"
+node_kind = "action"
+offset = "+10d12h"
+said = "You stand down: nothing happens"
+then = "The cycle closes"
+waiting = "Waiting for the next cycle or evidence"
+
+[extra.moments.steps.rule]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.moments.steps]]
+at = "2027-01-14T21:00:00Z"
+cycle = 0
+detail = "cycle 0 stood down by the principal"
+engine_rule = "cycle.stood_down"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
+kind = "outcome"
+kind_label = "outcome"
+label = "The cycle closes"
+n = 17
+node = ""
+node_kind = "schedule"
+offset = "+10d12h"
+said = "The cycle closes"
+then = "Waiting for the next cycle or evidence"
+waiting = "Waiting for the next cycle or evidence"
+
 [extra.next]
 path = "en/simulate/recovery-after-lost-connection/"
 state = "effected"
@@ -150,6 +559,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -166,6 +576,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -182,7 +593,8 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
-then = "The policy proposes, the host checked bounds"
+said = "Verified silence: channels healthy all window"
+then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -197,12 +609,13 @@ engine_rule = "rhai.policy.escalate.route"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
-then = "The policy proposes, the host checked bounds"
+said = "The policy chose the next step"
+then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+8d)"
 
 [extra.steps.rule]
@@ -217,11 +630,12 @@ engine_rule = "rhai.policy.escalate.grace_hours"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how long to wait for friends"
 n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -242,7 +656,8 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
-then = "A friend attests: no contact"
+said = "Registered friends asked"
+then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+8d)"
 
 [[extra.steps]]
@@ -253,12 +668,13 @@ engine_rule = "attestation.no_contact"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
-then = "A friend attests: no contact"
+said = "A friend attests: no contact"
+then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+8d6h)"
 
 [extra.steps.rule]
@@ -273,11 +689,12 @@ engine_rule = "attestation.no_contact"
 intervene = "You (late reply or stand-down) and the registered friends (attestation)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ben)"
 n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
@@ -298,7 +715,8 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
-then = "The policy proposes, the host checked bounds"
+said = "The friends' window ends"
+then = "The policy set how many friends must agree"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.steps]]
@@ -309,11 +727,12 @@ engine_rule = "rhai.policy.escalate.threshold"
 intervene = "You (late reply or stand-down) and the servers (acknowledge or hold)"
 kind = "policy"
 kind_label = "policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy set how many friends must agree"
 n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The policy set how many friends must agree"
 then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -334,6 +753,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The friends' quorum is met"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -354,7 +774,8 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
-then = "A node acknowledges the same state"
+said = "A node-agreement round opens"
+then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+10d1h)"
 
 [[extra.steps]]
@@ -365,12 +786,13 @@ engine_rule = "coordination.ack"
 intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
-then = "A node acknowledges the same state"
+said = "A node acknowledges the same state"
+then = "A node acknowledges the same state (server B)"
 waiting = "You stand down: nothing happens (+10d12h)"
 
 [[extra.steps]]
@@ -381,11 +803,12 @@ engine_rule = "coordination.ack"
 intervene = "You (late reply or stand-down until the hold ends)"
 kind = "accepted"
 kind_label = "accepted"
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server B)"
 n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "You stand down: nothing happens (+10d12h)"
 
@@ -402,6 +825,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "The plan's nodes agree; the hold runs"
 then = "You stand down: nothing happens"
 waiting = "You stand down: nothing happens (+10d12h)"
 
@@ -422,6 +846,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -442,6 +867,7 @@ n = 17
 node = ""
 node_kind = "schedule"
 offset = "+10d12h"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -465,16 +891,6 @@ title = "Your rules and their limits"
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
-
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
 
 [extra.use_case]
 description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."

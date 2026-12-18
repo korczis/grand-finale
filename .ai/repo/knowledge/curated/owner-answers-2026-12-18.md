@@ -189,3 +189,19 @@ about 09:30Z, in Czech; quoted as asked.
   záznamem rozhodnutí a nezávislou kontrolou."
 - Consequence: the repair lands as its own pull request with a decision record and an independent
   review; the recorded digests of the scenarios may change in it.
+
+## The finished repairs land and are deployed
+
+Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18
+at about 14:05Z, in Czech; quoted as asked.
+
+- Question: "Smím sloučit hotové opravy Grand Finale a nasadit je na web? Balík #117 (větev
+  integrate/second-train) blokovaly testy písma na Linuxu. Oprava #121 je teď v CI celá zelená, ale
+  její sloučení do větve balíku mi oprávnění dvakrát odmítlo. Na webu běží verze 26a9529c a její
+  produkční kontrola je červená kvůli jednomu testu, který opravuje #122."
+- Answer: "Sloučit celou řadu (Recommended)"
+- What the option said: "#121 do větve integrate/second-train, pak do main postupně #122, #117, #118
+  a #119. Každý až se zeleným CI a až web poslouží předchozí verzi. Každé sloučení do main nasadí
+  veřejný web; po každém zkontroluji produkci."
+- Consequence: the five land in that order, each with a green CI and after production serves the
+  one before it. The answer covers these five pull requests only.

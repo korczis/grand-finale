@@ -4,7 +4,7 @@
 //! to each node, the moments of the timeline, what the effect was allowed to do at every step and
 //! how the last cycle ended all come from the engine's trace.
 
-use super::{graph_src, offset, sim_summary, steps, Ctx, Sim};
+use super::{graph_src, offset, sim_summary, steps, Ctx, Registry, Sim};
 use gf_engine::eval::{Event, Trace};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -271,6 +271,53 @@ fn moments(sim: &Sim, steps: &[Value]) -> Vec<Value> {
     out
 }
 
+/// The record of a run as its moments (`parts/timeline.html`): when each was, how long nothing had
+/// happened before it, who could still step in, and the steps it holds. What did not change since
+/// the moment before is not said again (`intervene` is empty), so no reader reads a fact twice.
+pub fn by_moment(reg: &Registry, sim: &Sim, steps: &[Value], lang: &str) -> Vec<Value> {
+    let ui = |k: &str| reg.ui(lang, k);
+    let mut said = String::new();
+    let mut before = sim.opened;
+    moments(sim, steps)
+        .into_iter()
+        .map(|mut m| {
+            let [first, last] = ["first", "last"].map(|k| m[k].as_u64().unwrap_or(1) as usize);
+            let at = m["at"].as_str().unwrap_or_default().to_string();
+            let instant = gf_model::time::parse_instant(&at).unwrap_or(before);
+            let gap = gf_model::graph::lasting(instant - before, ui);
+            before = instant;
+            m["gap"] = json!(match gap.as_str() {
+                "" => String::new(),
+                span => ui("record_gap").replace("{span}", span),
+            });
+            m["date"] = json!(date(&at, lang));
+            let who = steps[last - 1]["intervene"].as_str().unwrap_or_default();
+            m["intervene"] = json!(if who == said { "" } else { who });
+            said = who.to_string();
+            m["steps"] = json!(&steps[first - 1..last]);
+            m
+        })
+        .collect()
+}
+
+/// An instant (`2027-01-04T09:00:00Z`) the way a calendar says it: `4. 1. 2027, 9:00`.
+fn date(at: &str, lang: &str) -> String {
+    let n = |r: std::ops::Range<usize>| at.get(r).and_then(|x| x.parse::<usize>().ok());
+    let (Some(y), Some(m), Some(d), Some(h), Some(min)) =
+        (n(0..4), n(5..7), n(8..10), n(11..13), n(14..16))
+    else {
+        return at.to_string();
+    };
+    const MONTHS: [&str; 12] = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ];
+    if lang == "cs" {
+        format!("{d}. {m}. {y}, {h}:{min:02}")
+    } else {
+        format!("{d} {} {y}, {h}:{min:02}", MONTHS[(m - 1) % 12])
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -398,6 +445,42 @@ mod tests {
         assert!(m.iter().any(|x| x["refused"] == json!(true)));
         assert_eq!(m[0]["waited"], "");
     }
+    /// The record holds every step once, says each gap, and never repeats who could step in.
+    #[test]
+    fn the_record_says_every_step_once_and_nothing_twice() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let reg = Registry::load(&root).unwrap();
+        for id in ["silent-release", "forged-and-replayed", "channel-outage"] {
+            let s = sim(id);
+            let steps: Vec<Value> = (0..s.trace.events.len())
+                .map(|i| json!({"n": i + 1, "label": "x", "intervene": super::super::who_can(&s, i)}))
+                .collect();
+            for lang in ["cs", "en"] {
+                let r = by_moment(&reg, &s, &steps, lang);
+                let held: Vec<u64> = r
+                    .iter()
+                    .flat_map(|m| m["steps"].as_array().unwrap())
+                    .map(|x| x["n"].as_u64().unwrap())
+                    .collect();
+                assert_eq!(held, (1..=steps.len() as u64).collect::<Vec<_>>(), "{id}");
+                assert_eq!(r[0]["gap"], "");
+                assert!(r[1..].iter().all(|m| m["gap"] != ""), "{id}: a gap is said");
+                let who: Vec<&str> = r
+                    .iter()
+                    .map(|m| m["intervene"].as_str().unwrap())
+                    .filter(|w| !w.is_empty())
+                    .collect();
+                assert!(
+                    !who.is_empty() && who.windows(2).all(|w| w[0] != w[1]),
+                    "{id}"
+                );
+            }
+        }
+        assert_eq!(date("2027-01-04T09:05:00Z", "cs"), "4. 1. 2027, 9:05");
+        assert_eq!(date("2027-12-04T19:00:00Z", "en"), "4 Dec 2027, 19:00");
+        assert_eq!(date("soon", "en"), "soon");
+    }
+
     #[test]
     fn a_moment_is_named_by_what_was_decided_in_it() {
         let s = sim("silent-release");

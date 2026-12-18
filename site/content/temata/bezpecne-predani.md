@@ -8,7 +8,7 @@ weight = 7
 [extra]
 alt = "en/topics/safe-handover/"
 alt_lang = "en"
-count = 38
+count = 40
 graphs = ["gen/graph/run-family-archive-handover.cs.json", "gen/graph/run-partition-recovery.cs.json", "gen/graph/run-maintainer-handover.cs.json"]
 id = "handover"
 kind = "topic"
@@ -46,6 +46,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -108,6 +109,7 @@ node = "release.5"
 node_kind = "action"
 node_name = "Účinek"
 offset = "+12d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -170,6 +172,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Účinek"
 offset = "+13d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -265,15 +268,6 @@ path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups]]
-at = "simulace/"
-title = "Simulace"
-
-[[extra.groups.items]]
-description = "Obnova po ztrátě spojení: neshoda serverů a nové kolo: počet kroků 20, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/obnova-po-ztrate-spojeni/"
-title = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
-
-[[extra.groups]]
 at = "funkce/"
 title = "Funkce"
 
@@ -354,6 +348,21 @@ path = "konektory/detekce/doklad-o-umrti/"
 title = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
 
 [[extra.groups.items]]
+description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.groups.items]]
+description = "Úplná kopie vybraných repozitářů, zašifrovaná pro lidi, které jsi jmenoval, a doručená jen jim. Nástupci dostanou kód, i když převod na forge selže."
+path = "konektory/predani/archiv-zdrojoveho-kodu/"
+title = "Šifrovaný archiv zdrojového kódu pro jmenované nástupce"
+
+[[extra.groups.items]]
+description = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodloužit a kdo platí účty, doručený zašifrovaný jen lidem, které jsi jmenoval. Hesla v něm nejsou."
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.groups.items]]
 description = "Když se přestaneš ozývat, nástupce dostane přehled toho, co běží, a role, které si předem připravil. Žádné tajemství v čitelné podobě, žádný zásah do provozu."
 path = "konektory/predani/provozni-predani/"
 title = "Provozní předání: kdo převezme servery a služby"
@@ -364,6 +373,16 @@ path = "konektory/predani/sifrovany-archiv/"
 title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
 
 [[extra.groups.items]]
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+path = "konektory/predani/predani-fotek-a-videi/"
+title = "Rodinné fotky a videa pro blízké, až nebudeš moct"
+
+[[extra.groups.items]]
+description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.groups.items]]
 description = "Plán zveřejní prohlášení, otevřený dopis nebo zprávu, kterou jsi připravil a očistil od metadat. Až po soukromém předání a za přísnějších podmínek."
 path = "konektory/predani/zverejneni-dokumentu/"
 title = "Zveřejnění připraveného prohlášení nebo dokumentu"
@@ -372,20 +391,6 @@ title = "Zveřejnění připraveného prohlášení nebo dokumentu"
 description = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému příjemci, zašifrovaný pro něj na tvém zařízení. Předání je nevratné, proto pravidla jsou přísná."
 path = "konektory/predani/predani-kryptografickych-klicu/"
 title = "Předání PGP a kryptografických klíčů nástupci"
-
-[[extra.groups]]
-at = "o-projektu/"
-title = "O projektu"
-
-[[extra.groups.items]]
-description = "Co je Grand Finale, proč vzniká a co umí dnes: v jedné větě, v perexu, v odstavci, na jedné stránce a v podrobném odborném článku."
-path = "o-projektu/"
-title = "O projektu"
-
-[[extra.groups.items]]
-description = "Podrobný článek o Grand Finale: model plánu, důkazy, kvórum přátel, shoda serverů, formální důkazy, model hrozeb, výsledky simulací a známá omezení."
-path = "o-projektu/clanek/"
-title = "Ticho není důkaz: návrh a ověření Grand Finale"
 
 [[extra.groups]]
 at = "lide/"

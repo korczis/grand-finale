@@ -21,6 +21,7 @@
       "path": "en/rules/friends-quorum/",
       "title": "Friends' quorum: at least as many friends as the plan asks"
     },
+    "said": "The friends' quorum is not met",
     "then": "The plan pauses",
     "waiting": "Paused: waiting for a person and a new authorized revision"
   },
@@ -69,7 +70,7 @@
       "at": "2027-01-26T09:00:00Z",
       "first": 12,
       "last": 12,
-      "name": "A friend attests: no contact",
+      "name": "A friend attests: no contact (Ana)",
       "offset": "+22d",
       "refused": false,
       "waited": "1d"
@@ -78,7 +79,7 @@
       "at": "2027-01-26T15:00:00Z",
       "first": 13,
       "last": 13,
-      "name": "A friend attests: no contact",
+      "name": "A friend attests: no contact (Ben)",
       "offset": "+22d6h",
       "refused": false,
       "waited": "6h"
@@ -234,6 +235,7 @@
       "node_kind": "schedule",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -254,6 +256,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -278,7 +281,8 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "Verified silence: channels healthy all window",
+      "then": "The policy chose the next step",
       "waiting": "A new cycle opens (+14d)"
     },
     {
@@ -292,7 +296,7 @@
       "intervene": "Nobody: the cycle is closed; the next comes on schedule",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy chose the next step",
       "n": 4,
       "node": "policy",
       "node_kind": "branch",
@@ -302,6 +306,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy chose the next step",
       "then": "The cycle closes",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -322,6 +327,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+7d",
+      "said": "The cycle closes",
       "then": "A new cycle opens",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -342,6 +348,7 @@
       "node_kind": "schedule",
       "node_name": "A check-in request",
       "offset": "+14d",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+21d)"
     },
@@ -362,6 +369,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+14d",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+21d)"
     },
@@ -386,7 +394,8 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "Verified silence: channels healthy all window",
+      "then": "The policy chose the next step",
       "waiting": "A friend attests: no contact (+22d)"
     },
     {
@@ -400,7 +409,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy chose the next step",
       "n": 9,
       "node": "policy.2",
       "node_kind": "branch",
@@ -410,7 +419,8 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "The policy chose the next step",
+      "then": "The policy set how long to wait for friends",
       "waiting": "A friend attests: no contact (+22d)"
     },
     {
@@ -424,7 +434,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how long to wait for friends",
       "n": 10,
       "node": "friends",
       "node_kind": "attestation",
@@ -434,6 +444,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how long to wait for friends",
       "then": "Registered friends asked",
       "waiting": "A friend attests: no contact (+22d)"
     },
@@ -454,7 +465,8 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+21d",
-      "then": "A friend attests: no contact",
+      "said": "Registered friends asked",
+      "then": "A friend attests: no contact (Ana)",
       "waiting": "A friend attests: no contact (+22d)"
     },
     {
@@ -468,7 +480,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A friend attests: no contact",
+      "label": "A friend attests: no contact (Ana)",
       "n": 12,
       "node": "step-12",
       "node_kind": "attestation",
@@ -478,7 +490,8 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
-      "then": "A friend attests: no contact",
+      "said": "A friend attests: no contact",
+      "then": "A friend attests: no contact (Ben)",
       "waiting": "A friend attests: no contact (+22d6h)"
     },
     {
@@ -492,7 +505,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "accepted",
       "kind_label": "accepted",
-      "label": "A friend attests: no contact",
+      "label": "A friend attests: no contact (Ben)",
       "n": 13,
       "node": "step-13",
       "node_kind": "attestation",
@@ -502,6 +515,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend attests: no contact",
       "then": "The friends' window ends",
       "waiting": "The friends' window ends (+26d)"
     },
@@ -522,7 +536,8 @@
       "node_kind": "attestation",
       "node_name": "The friends' replies",
       "offset": "+26d",
-      "then": "The policy proposes, the host checked bounds",
+      "said": "The friends' window ends",
+      "then": "The policy set how many friends must agree",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
     {
@@ -536,7 +551,7 @@
       "intervene": "Only you, with a new authorized plan revision",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how many friends must agree",
       "n": 15,
       "node": "quorum",
       "node_kind": "quorum",
@@ -546,6 +561,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how many friends must agree",
       "then": "The friends' quorum is not met",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -570,6 +586,7 @@
         "path": "en/rules/friends-quorum/",
         "title": "Friends' quorum: at least as many friends as the plan asks"
       },
+      "said": "The friends' quorum is not met",
       "then": "The plan pauses",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -590,6 +607,7 @@
       "node_kind": "pause",
       "node_name": "Pause",
       "offset": "+26d",
+      "said": "The plan pauses",
       "then": "Paused: waiting for a person and a new authorized revision",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     }

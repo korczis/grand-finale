@@ -21,6 +21,7 @@
       "path": "pravidla/ochranna-lhuta-a-odvolani/",
       "title": "Ochranná lhůta a odvolání"
     },
+    "said": "Tvoje odvolání: nic se nestane",
     "then": "Cyklus uzavřen",
     "waiting": "Čeká na další cyklus nebo důkaz"
   },
@@ -69,7 +70,7 @@
       "at": "2027-01-26T09:00:00Z",
       "first": 12,
       "last": 12,
-      "name": "Přítel potvrzuje: nezastihl/a",
+      "name": "Přítel potvrzuje: nezastihl/a (Ana)",
       "offset": "+22d",
       "refused": false,
       "waited": "1d"
@@ -78,7 +79,7 @@
       "at": "2027-01-26T15:00:00Z",
       "first": 13,
       "last": 13,
-      "name": "Přítel potvrzuje: nezastihl/a",
+      "name": "Přítel potvrzuje: nezastihl/a (Ben)",
       "offset": "+22d6h",
       "refused": false,
       "waited": "6h"
@@ -259,6 +260,7 @@
       "node_kind": "schedule",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Vědomé potvrzení přijato (+1d)"
     },
@@ -279,6 +281,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Vědomé potvrzení přijato",
       "waiting": "Vědomé potvrzení přijato (+1d)"
     },
@@ -303,6 +306,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Vědomé potvrzení přijato",
       "then": "Okno skončilo potvrzením",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -327,6 +331,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Okno skončilo potvrzením",
       "then": "Cyklus uzavřen",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -347,6 +352,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+1d",
+      "said": "Cyklus uzavřen",
       "then": "Začíná nový cyklus",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -367,6 +373,7 @@
       "node_kind": "schedule",
       "node_name": "Výzva k ozvání",
       "offset": "+14d",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
     },
@@ -387,6 +394,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+14d",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
     },
@@ -411,7 +419,8 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
+      "then": "Pravidlo vybralo další krok",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d)"
     },
     {
@@ -425,7 +434,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo vybralo další krok",
       "n": 9,
       "node": "policy",
       "node_kind": "branch",
@@ -435,7 +444,8 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Pravidlo vybralo další krok",
+      "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d)"
     },
     {
@@ -449,7 +459,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, jak dlouho čekat na přátele",
       "n": 10,
       "node": "friends",
       "node_kind": "attestation",
@@ -459,6 +469,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
       "then": "Požádáni registrovaní přátelé",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d)"
     },
@@ -479,7 +490,8 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+21d",
-      "then": "Přítel potvrzuje: nezastihl/a",
+      "said": "Požádáni registrovaní přátelé",
+      "then": "Přítel potvrzuje: nezastihl/a (Ana)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d)"
     },
     {
@@ -493,7 +505,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: nezastihl/a",
+      "label": "Přítel potvrzuje: nezastihl/a (Ana)",
       "n": 12,
       "node": "step-12",
       "node_kind": "attestation",
@@ -503,7 +515,8 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
-      "then": "Přítel potvrzuje: nezastihl/a",
+      "said": "Přítel potvrzuje: nezastihl/a",
+      "then": "Přítel potvrzuje: nezastihl/a (Ben)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d6h)"
     },
     {
@@ -517,7 +530,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a registrovaní přátelé (svým potvrzením)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Přítel potvrzuje: nezastihl/a",
+      "label": "Přítel potvrzuje: nezastihl/a (Ben)",
       "n": 13,
       "node": "step-13",
       "node_kind": "attestation",
@@ -527,6 +540,7 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Přítel potvrzuje: nezastihl/a",
       "then": "Okno přátel skončilo",
       "waiting": "Okno přátel skončilo (+24d)"
     },
@@ -547,7 +561,8 @@
       "node_kind": "attestation",
       "node_name": "Odpovědi přátel",
       "offset": "+24d",
-      "then": "Pravidlo navrhuje, hostitel ověřil meze",
+      "said": "Okno přátel skončilo",
+      "then": "Pravidlo určilo, kolik přátel se musí shodnout",
       "waiting": "Server plánu potvrzuje stejný stav (+24d1h)"
     },
     {
@@ -561,7 +576,7 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)",
       "kind": "policy",
       "kind_label": "politika",
-      "label": "Pravidlo navrhuje, hostitel ověřil meze",
+      "label": "Pravidlo určilo, kolik přátel se musí shodnout",
       "n": 15,
       "node": "quorum",
       "node_kind": "quorum",
@@ -571,6 +586,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, kolik přátel se musí shodnout",
       "then": "Shoda přátel splněna",
       "waiting": "Server plánu potvrzuje stejný stav (+24d1h)"
     },
@@ -595,6 +611,7 @@
         "path": "pravidla/shoda-pratel/",
         "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
       },
+      "said": "Shoda přátel splněna",
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+24d1h)"
     },
@@ -615,7 +632,8 @@
       "node_kind": "action",
       "node_name": "Dotaz na servery",
       "offset": "+24d",
-      "then": "Server plánu potvrzuje stejný stav",
+      "said": "Začíná kolo shody serverů",
+      "then": "Server plánu potvrzuje stejný stav (server A)",
       "waiting": "Server plánu potvrzuje stejný stav (+24d1h)"
     },
     {
@@ -629,13 +647,14 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server A)",
       "n": 18,
       "node": "step-18",
       "node_kind": "action",
       "node_name": "Přijato",
       "offset": "+24d1h",
-      "then": "Server plánu potvrzuje stejný stav",
+      "said": "Server plánu potvrzuje stejný stav",
+      "then": "Server plánu potvrzuje stejný stav (server B)",
       "waiting": "Tvoje odvolání: nic se nestane (+24d12h)"
     },
     {
@@ -649,12 +668,13 @@
       "intervene": "Ty (pozdní odpovědí nebo odvoláním do konce ochranné lhůty)",
       "kind": "accepted",
       "kind_label": "přijato",
-      "label": "Server plánu potvrzuje stejný stav",
+      "label": "Server plánu potvrzuje stejný stav (server B)",
       "n": 19,
       "node": "step-19",
       "node_kind": "action",
       "node_name": "Přijato",
       "offset": "+24d1h",
+      "said": "Server plánu potvrzuje stejný stav",
       "then": "Servery plánu se shodly, běží ochranná lhůta",
       "waiting": "Tvoje odvolání: nic se nestane (+24d12h)"
     },
@@ -679,6 +699,7 @@
         "path": "pravidla/shoda-uzlu/",
         "title": "Shoda serverů na stejném stavu"
       },
+      "said": "Servery plánu se shodly, běží ochranná lhůta",
       "then": "Tvoje odvolání: nic se nestane",
       "waiting": "Tvoje odvolání: nic se nestane (+24d12h)"
     },
@@ -703,6 +724,7 @@
         "path": "pravidla/ochranna-lhuta-a-odvolani/",
         "title": "Ochranná lhůta a odvolání"
       },
+      "said": "Tvoje odvolání: nic se nestane",
       "then": "Cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -723,6 +745,7 @@
       "node_kind": "action",
       "node_name": "Konec cyklu",
       "offset": "+24d12h",
+      "said": "Cyklus uzavřen",
       "then": "Čeká na další cyklus nebo důkaz",
       "waiting": "Čeká na další cyklus nebo důkaz"
     }

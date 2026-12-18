@@ -331,16 +331,6 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"
 title = "Hand over access or recovery"
@@ -457,7 +447,7 @@ coverage = "explains"
 coverage_label = "The run shows the same rule"
 coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
 id = "cautious-policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 path = "en/use-cases/cautious-policy/"

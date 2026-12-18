@@ -3,8 +3,10 @@
 // reaches every section from the landing. The one exception is a section that is itself an index
 // of links (`data-link-index`): its heading titles the list, and every card in it must be a link.
 import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
-import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, openPatiently, test } from './fixtures.mjs';
+import { BASE, LIVE, ROOT, expect, fileFor, hostAnswer, openPatiently, readAhead, siteText, test } from './fixtures.mjs';
 
 // The promises of the registry, counted rather than typed.
 const PROMISES = fs.readFileSync(path.join(ROOT, 'registry/site.toml'), 'utf8').match(/^\[\[promise\]\]$/gm).length;
@@ -40,7 +42,7 @@ test('a page the host refuses once is opened again, and one it keeps refusing is
     refused += 1;
     return route.fulfill({ status: 503, body: '' });
   });
-  openPatiently(page, page.consoleErrors, { wait: 0 });
+  openPatiently(page, page.consoleErrors, { wait: 0, counts: () => true });
   expect((await page.goto(url)).status()).toBe(200);
   await expect(page.locator('h1')).toHaveCount(1);
   expect(refused).toBe(1);
@@ -48,6 +50,72 @@ test('a page the host refuses once is opened again, and one it keeps refusing is
   left = Infinity;
   expect((await page.goto(url)).status()).toBe(503);
   expect(page.consoleErrors.join(), 'the last refusal does').toContain('503');
+});
+
+// The production check of eb44d01a was red for one script the host refused once (I0212).
+test('a page is loaded again when the host refuses a file of it, also at an address with a #', async ({ page }) => {
+  let left = 1;
+  let refused = 0;
+  await page.route(/\.css(\?|$)/, (route) => {
+    if (left <= 0) return route.fallback();
+    left -= 1;
+    refused += 1;
+    return route.fulfill({ status: 503, body: '' });
+  });
+  openPatiently(page, page.consoleErrors, { tries: 3, wait: 0, counts: () => true });
+  for (const url of [`${BASE}en/`, `${BASE}en/#main`]) {
+    left = 1;
+    refused = 0;
+    expect((await page.goto(url)).status()).toBe(200);
+    expect(refused, url).toBe(1);
+    expect(page.consoleErrors, 'the refused file leaves no error behind').toEqual([]);
+    await page.goto('about:blank');
+  }
+  left = Infinity;
+  refused = 0;
+  expect((await page.goto(`${BASE}en/#main`)).status()).toBe(200);
+  expect(refused, 'asked as often as it may').toBeGreaterThanOrEqual(3);
+  expect(page.consoleErrors.join(), 'a file the host keeps refusing is an error').toContain('503');
+});
+
+test('a refusal the test planted itself is not asked about again, one over the network is', async ({ page }) => {
+  let planted = 0;
+  await page.route(/\.css(\?|$)/, (route) => { planted += 1; return route.fulfill({ status: 503, body: '' }); });
+  openPatiently(page, page.consoleErrors, { wait: 0 });
+  await page.goto(`${BASE}en/`);
+  expect(planted).toBe(1);
+  expect(page.consoleErrors.join()).toContain('503');
+  // A server of our own stands for the host: an answer over the network names where it came from.
+  const server = http.createServer((req, res) => { res.statusCode = 503; res.end(); });
+  await new Promise((up) => { server.listen(0, '127.0.0.1', up); });
+  try {
+    const res = await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    expect(res.status()).toBe(503);
+    expect((await res.serverAddr()).ipAddress).toBe('127.0.0.1');
+  } finally { server.close(); }
+});
+
+test('the live check reads a file once, and what it could not read ahead it asks for again', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-live-'));
+  try {
+    const got = [];
+    const get = async (url) => {
+      got.push(url.slice(BASE.length));
+      if (url.endsWith('dropped')) throw new Error('dropped');
+      if (url.endsWith('cut')) return { ok: true, text: async () => { throw new Error('cut'); } };
+      return { ok: !url.endsWith('refused'), text: async () => `ahead ${url.slice(BASE.length)}` };
+    };
+    await readAhead(['a', 'a', 'en/b', 'refused', 'dropped', 'cut'], { live: true, get, dir, lanes: 2 });
+    expect(got.sort()).toEqual(['a', 'cut', 'dropped', 'en/b', 'refused']);
+    const asked = [];
+    const ask = (rel) => { asked.push(rel); return `asked ${rel}`; };
+    const text = (rel) => siteText(rel, { live: true, ask, dir });
+    expect(['a', 'en/b', 'refused', 'dropped', 'refused', 'cut'].map(text)).toEqual(['ahead a', 'ahead en/b', 'asked refused', 'asked dropped', 'asked refused', 'asked cut']);
+    expect(asked, 'each is asked for once').toEqual(['refused', 'dropped', 'cut']);
+    expect(() => siteText('gone', { live: true, dir, ask: () => { throw new Error('404'); } })).toThrow('404');
+    await readAhead(['c'], { live: false, get, dir });
+    expect(fs.existsSync(path.join(dir, 'c')), 'the build on disk needs no copy').toBe(false);
+  } finally { fs.rmSync(dir, { recursive: true }); }
 });
 
 for (const [locale, home] of [['cs', ''], ['en', 'en/']]) {

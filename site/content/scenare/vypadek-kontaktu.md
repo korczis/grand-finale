@@ -22,7 +22,7 @@ path = "scenare/vypadek-kontaktu/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/vypadek-kontaktu/"
 situation = "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály."
-table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]], ["Výjimka", "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy", "Stav neznámý, plán se pozastaví", ["Systém se zastaví a čeká na člověka"]]]
+table = [["Běžný průběh", "Ověřeně zdravý je po celé okno jen e-mail. Plán vyžaduje dva zdravé kanály.", "Pozorování je neznámé a plán se pozastaví k lidské kontrole. Přátelé se neosloví, nic se nepředá.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Autor plánu odpoví e-mailem", "Potvrzeno", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Všechny kanály zdravé, žádná odpověď", "Ověřené mlčení, eskalace", ["Cyklus běží dál"]], ["Výjimka", "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy", "Stav neznámý, plán se pozastaví", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním", "Mlčení přestane platit, plán se pozastaví a nic se nepředá", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Že dva kanály v okně nefungovaly, se zjistí až po předání", "Zaznamená se jako pozdní, historie se nepřepisuje", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Výpadek kontaktu: neznámý stav místo eskalace"
 title_tag = "Výpadek kontaktu: neznámý stav místo eskalace · Grand Finale"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
@@ -403,6 +403,102 @@ id = "window-closed"
 path = "udalosti/okno-skoncilo/"
 title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
 
+[[extra.moments]]
+at = "2027-01-04T09:00:00Z"
+date = "4. 1. 2027, 9:00"
+first = 1
+gap = ""
+intervene = "Ty (kódem nebo podpisem)"
+last = 2
+name = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+refused = false
+waited = ""
+
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "cycle 0 opened"
+engine_rule = "schedule.due"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "cycle"
+kind_label = "cyklus"
+label = "Začíná nový cyklus"
+n = 1
+node = "schedule"
+node_kind = "schedule"
+offset = "+0m"
+said = "Začíná nový cyklus"
+then = "Výzva odeslána (simulovaně)"
+waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
+
+[[extra.moments.steps]]
+at = "2027-01-04T09:00:00Z"
+cycle = 0
+detail = "fresh nonce bound to plan, cycle 0 and purpose liveness"
+engine_rule = "challenge.issued"
+intervene = "Ty (kódem nebo podpisem)"
+kind = "request"
+kind_label = "požadavek"
+label = "Výzva odeslána (simulovaně)"
+n = 2
+node = "challenge"
+node_kind = "challenge"
+offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
+then = "Neznámý stav: pozorování neúplné"
+waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
+
+[[extra.moments]]
+at = "2027-01-11T10:00:00Z"
+date = "11. 1. 2027, 10:00"
+first = 3
+gap = "7 dní 1 hodina bez události"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+last = 4
+name = "Neznámý stav: pozorování neúplné"
+offset = "+7d1h"
+refused = false
+waited = "7d1h"
+
+[[extra.moments.steps]]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0; ch.git has no report from 2027-01-04T09:00:00Z on"
+engine_rule = "window.unknown_observation"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "outcome"
+kind_label = "výsledek"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+node = "window"
+node_kind = "window"
+offset = "+7d1h"
+said = "Neznámý stav: pozorování neúplné"
+then = "Plán pozastaven"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.moments.steps.rule]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.moments.steps]]
+at = "2027-01-11T10:00:00Z"
+cycle = 0
+detail = "Uncertain observation: wait for the principal or a new authorized revision"
+engine_rule = "pause.declared"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "status"
+kind_label = "stav"
+label = "Plán pozastaven"
+n = 4
+node = "review"
+node_kind = "pause"
+offset = "+7d1h"
+said = "Plán pozastaven"
+then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
 [extra.player]
 edges = ["", "", "challenge:window", "window:review"]
 nodes = ["challenge", "challenge", "window", "review"]
@@ -432,6 +528,14 @@ when = "Všechny kanály zdravé, žádná odpověď"
 [[extra.sheet.else]]
 then = "Stav neznámý, plán se pozastaví"
 when = "Kanály byly zdravé, ale po třech dnech o nich přestaly chodit zprávy"
+
+[[extra.sheet.else]]
+then = "Mlčení přestane platit, plán se pozastaví a nic se nepředá"
+when = "Že dva kanály v okně nefungovaly, se zjistí až později, ale ještě před předáním"
+
+[[extra.sheet.else]]
+then = "Zaznamená se jako pozdní, historie se nepřepisuje"
+when = "Že dva kanály v okně nefungovaly, se zjistí až po předání"
 
 [[extra.sheet.moments]]
 label = "Začíná nový cyklus"
@@ -516,6 +620,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
 
@@ -532,6 +637,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
 then = "Neznámý stav: pozorování neúplné"
 waiting = "Neznámý stav: pozorování neúplné (+7d1h)"
 
@@ -548,6 +654,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d1h"
+said = "Neznámý stav: pozorování neúplné"
 then = "Plán pozastaven"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
@@ -568,6 +675,7 @@ n = 4
 node = "review"
 node_kind = "pause"
 offset = "+7d1h"
+said = "Plán pozastaven"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 

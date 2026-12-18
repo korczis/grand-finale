@@ -121,6 +121,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -129,9 +130,19 @@ path = "en/rules/safe-path-to-an-effect/"
 title = "A safe path to an effect"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [[extra.cases.released]]
 at = "2027-01-15T10:00:00Z"
@@ -178,18 +189,24 @@ gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "A friend attests: contact"
+label = "A friend attests: contact (Ana)"
 n = 7
 node = "step-7"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
 offset = "+7d"
 
 [extra.cases.story]
@@ -233,6 +250,7 @@ node = "step-16"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+10d12h"
+said = "You stand down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -241,9 +259,19 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how long to wait for friends"
+n = 5
+offset = "+7d"
+
+[[extra.cases.hits]]
+label = "The policy set how many friends must agree"
+n = 10
+offset = "+10d"
 
 [[extra.cases.hits]]
 label = "You stand down: nothing happens"
@@ -315,7 +343,7 @@ path = "en/feedback/hold-started/"
 title = "Hold started: the last moment to stop everything"
 
 [[extra.presence]]
-count = 4
+count = 9
 href = "en/features/escalation-and-grace/#moments"
 surface = "moments"
 
@@ -478,28 +506,28 @@ coverage = "direct"
 coverage_label = "The run really uses it"
 coverage_text = "The step that opens is the work of this very part of the plan."
 id = "archive-handover"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 step = "en/simulate/digital-archive-handover/?step=4#s4"
 title = "Passing a digital archive to a designated recipient"
-watch = "The policy proposes, the host checked bounds"
+watch = "The policy chose the next step"
 
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "The run really uses it"
 coverage_text = "The step that opens is the work of this very part of the plan."
 id = "friend-confirmation"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"
 step = "en/simulate/friend-confirmation/?step=4#s4"
 title = "A friend's confirmation closes the cycle"
-watch = "The policy proposes, the host checked bounds"
+watch = "The policy chose the next step"
 
 [[extra.walks]]
 coverage = "direct"

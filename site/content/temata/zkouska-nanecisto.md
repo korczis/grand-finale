@@ -46,6 +46,7 @@ node = "release.3"
 node_kind = "action"
 node_name = "Účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -114,6 +115,7 @@ node = "step-16"
 node_kind = "action"
 node_name = "Přijato"
 offset = "+10d12h"
+said = "Tvoje odvolání: nic se nestane"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -166,6 +168,7 @@ node = "release.5"
 node_kind = "action"
 node_name = "Účinek"
 offset = "+12d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -174,12 +177,12 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 title = "Bezpečná cesta k účinku"
 
 [[extra.cases.hits]]
-label = "Server plánu vidí jiný stav"
+label = "Server plánu vidí jiný stav (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "Kolo bez shody"
+label = "Kolo bez shody (server B)"
 n = 15
 offset = "+11d"
 

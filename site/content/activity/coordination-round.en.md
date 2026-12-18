@@ -55,6 +55,7 @@ node = "release.4"
 node_kind = "action"
 node_name = "Check"
 offset = "+12d"
+said = "The round fails"
 then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -68,7 +69,7 @@ n = 12
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 13
 offset = "+10d1h"
 
@@ -122,6 +123,7 @@ node = "release.5"
 node_kind = "action"
 node_name = "Effect"
 offset = "+12d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -135,19 +137,24 @@ n = 12
 offset = "+10d"
 
 [[extra.cases.hits]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 13
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "A node sees a different state"
+label = "A node sees a different state (server B)"
 n = 14
 offset = "+10d1h"
 
 [[extra.cases.hits]]
-label = "The round fails"
+label = "The round fails (server B)"
 n = 15
 offset = "+11d"
+
+[[extra.cases.hits]]
+label = "A node acknowledges the same state (server B)"
+n = 18
+offset = "+11d1h"
 
 [[extra.cases.hits]]
 label = "The plan's nodes agree; the hold runs"

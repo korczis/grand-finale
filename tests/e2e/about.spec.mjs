@@ -83,7 +83,7 @@ for (const [lang, p] of Object.entries(PAGES)) {
     await fig.scrollIntoViewIfNeeded();
     await expect(fig).toHaveAttribute('data-dir', /RIGHT|DOWN/, { timeout: 15000 });
     await page.locator('[data-paper] article a[href*="?case=channel-outage"]').click();
-    await expect(page.locator('[data-case="channel-outage"]')).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('[data-case-select]')).toHaveValue('channel-outage');
   });
 
   test(`paper ${lang}: a phone never scrolls sideways and print keeps the text alone`, async ({ page }) => {

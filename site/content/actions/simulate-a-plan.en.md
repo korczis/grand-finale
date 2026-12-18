@@ -56,6 +56,7 @@ node = "step-8"
 node_kind = "attestation"
 node_name = "Accepted"
 offset = "+8d"
+said = "Valid late reply: stand-down"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 

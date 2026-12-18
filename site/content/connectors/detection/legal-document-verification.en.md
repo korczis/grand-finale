@@ -910,19 +910,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.tags]]
 id = "handover"
 path = "en/topics/safe-handover/"
 title = "Safe handover"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
 
 [extra.task]
 path = "en/connectors/detection/#a-person-or-a-document"
@@ -978,7 +973,7 @@ coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision it would feed"
 coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
 id = "cautious-policy"
-label = "The policy proposes, the host checked bounds"
+label = "The policy chose the next step"
 n = 4
 offset = "+7d"
 path = "en/use-cases/cautious-policy/"

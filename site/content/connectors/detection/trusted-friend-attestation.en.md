@@ -957,9 +957,9 @@ path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
 [[extra.tags]]
-id = "stopping"
-path = "en/topics/when-you-can-stop-it/"
-title = "When you can stop it"
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [extra.task]
 path = "en/connectors/detection/#a-person-or-a-document"
@@ -1048,28 +1048,28 @@ coverage = "direct"
 coverage_label = "The run really uses it"
 coverage_text = "The step that opens is the work of this very part of the plan."
 id = "archive-handover"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 7
 offset = "+8d"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 step = "en/simulate/digital-archive-handover/?step=7#s7"
 title = "Passing a digital archive to a designated recipient"
-watch = "A friend attests: no contact"
+watch = "A friend attests: no contact (Ana)"
 
 [[extra.walks]]
 coverage = "direct"
 coverage_label = "The run really uses it"
 coverage_text = "The step that opens is the work of this very part of the plan."
 id = "planned-absence"
-label = "A friend attests: no contact"
+label = "A friend attests: no contact (Ana)"
 n = 12
 offset = "+22d"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
 step = "en/simulate/planned-absence/?step=12#s12"
 title = "A planned absence: a stand-down ahead is not enough"
-watch = "A friend attests: no contact"
+watch = "A friend attests: no contact (Ana)"
 
 [[extra.walks]]
 coverage = "explains"

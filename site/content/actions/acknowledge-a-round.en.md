@@ -56,6 +56,7 @@ node = "release.4"
 node_kind = "action"
 node_name = "Check"
 offset = "+12d"
+said = "The round fails"
 then = "No node agreement: pause"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -64,7 +65,7 @@ path = "en/rules/node-agreement/"
 title = "Node agreement on the same state"
 
 [[extra.cases.hits]]
-label = "A node acknowledges the same state"
+label = "A node acknowledges the same state (server A)"
 n = 13
 offset = "+10d1h"
 

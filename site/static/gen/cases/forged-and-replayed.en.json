@@ -21,6 +21,7 @@
       "path": "en/rules/friends-quorum/",
       "title": "Friends' quorum: at least as many friends as the plan asks"
     },
+    "said": "The friends' quorum is not met",
     "then": "The plan pauses",
     "waiting": "Paused: waiting for a person and a new authorized revision"
   },
@@ -278,6 +279,7 @@
       "node_kind": "schedule",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Deliberate confirmation accepted (+1d)"
     },
@@ -298,6 +300,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Deliberate confirmation accepted",
       "waiting": "Deliberate confirmation accepted (+1d)"
     },
@@ -322,6 +325,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "Deliberate confirmation accepted",
       "then": "The window ends confirmed",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -346,6 +350,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "The window ends confirmed",
       "then": "The cycle closes",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -366,6 +371,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+1d",
+      "said": "The cycle closes",
       "then": "A new cycle opens",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -386,6 +392,7 @@
       "node_kind": "schedule",
       "node_name": "A check-in request",
       "offset": "+14d",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Duplicate entry counted once (+15d)"
     },
@@ -406,6 +413,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+14d",
+      "said": "Challenge issued (simulated)",
       "then": "Duplicate entry counted once",
       "waiting": "Duplicate entry counted once (+15d)"
     },
@@ -430,6 +438,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Duplicate entry counted once",
       "then": "Evidence rejected",
       "waiting": "Evidence rejected (+15d1h)"
     },
@@ -454,6 +463,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Evidence rejected",
       "then": "Evidence rejected",
       "waiting": "Evidence rejected (+16d)"
     },
@@ -478,6 +488,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Evidence rejected",
       "then": "Evidence rejected",
       "waiting": "Evidence rejected (+17d)"
     },
@@ -502,6 +513,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Evidence rejected",
       "then": "Evidence rejected",
       "waiting": "Evidence rejected (+18d)"
     },
@@ -526,6 +538,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Evidence rejected",
       "then": "Evidence rejected",
       "waiting": "Evidence rejected (+19d)"
     },
@@ -550,6 +563,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Evidence rejected",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+21d)"
     },
@@ -574,7 +588,8 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "Verified silence: channels healthy all window",
+      "then": "The policy chose the next step",
       "waiting": "The friends' window ends (+24d)"
     },
     {
@@ -588,7 +603,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy chose the next step",
       "n": 15,
       "node": "policy",
       "node_kind": "branch",
@@ -598,7 +613,8 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
-      "then": "The policy proposes, the host checked bounds",
+      "said": "The policy chose the next step",
+      "then": "The policy set how long to wait for friends",
       "waiting": "The friends' window ends (+24d)"
     },
     {
@@ -612,7 +628,7 @@
       "intervene": "You (late reply or stand-down) and the registered friends (attestation)",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how long to wait for friends",
       "n": 16,
       "node": "friends",
       "node_kind": "attestation",
@@ -622,6 +638,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how long to wait for friends",
       "then": "Registered friends asked",
       "waiting": "The friends' window ends (+24d)"
     },
@@ -642,6 +659,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+21d",
+      "said": "Registered friends asked",
       "then": "The friends' window ends",
       "waiting": "The friends' window ends (+24d)"
     },
@@ -662,7 +680,8 @@
       "node_kind": "attestation",
       "node_name": "The friends' replies",
       "offset": "+24d",
-      "then": "The policy proposes, the host checked bounds",
+      "said": "The friends' window ends",
+      "then": "The policy set how many friends must agree",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
     {
@@ -676,7 +695,7 @@
       "intervene": "Only you, with a new authorized plan revision",
       "kind": "policy",
       "kind_label": "policy",
-      "label": "The policy proposes, the host checked bounds",
+      "label": "The policy set how many friends must agree",
       "n": 19,
       "node": "quorum",
       "node_kind": "quorum",
@@ -686,6 +705,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how many friends must agree",
       "then": "The friends' quorum is not met",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -710,6 +730,7 @@
         "path": "en/rules/friends-quorum/",
         "title": "Friends' quorum: at least as many friends as the plan asks"
       },
+      "said": "The friends' quorum is not met",
       "then": "The plan pauses",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -730,6 +751,7 @@
       "node_kind": "pause",
       "node_name": "Pause",
       "offset": "+24d",
+      "said": "The plan pauses",
       "then": "Paused: waiting for a person and a new authorized revision",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     }
