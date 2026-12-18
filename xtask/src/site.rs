@@ -648,6 +648,20 @@ impl Ctx<'_> {
         self.root.join(rel).exists()
     }
 
+    /// Whether the ADR numbered `n` is tagged `engine`: a rule or a mechanism page cites an
+    /// engine decision, never a product one (the two shared one numbering until 2026-12-18).
+    fn adr_is_engine(&self, n: &str) -> bool {
+        self.adr_file(n)
+            .and_then(|f| std::fs::read_to_string(self.root.join(f)).ok())
+            .is_some_and(|s| {
+                s.split("\n---")
+                    .next()
+                    .unwrap_or("")
+                    .lines()
+                    .any(|l| l.trim() == "- engine")
+            })
+    }
+
     fn adr_file(&self, n: &str) -> Option<String> {
         let dir = self.root.join(".ai/repo/adrs");
         let mut names: Vec<String> = std::fs::read_dir(dir)
@@ -2060,6 +2074,11 @@ fn check_registry(ctx: &mut Ctx) {
         }
         if ctx.adr_file(&r.adr).is_none() {
             probs.push(format!("rule '{}': no .ai/repo/adrs/{}-*.md", r.id, r.adr));
+        } else if !ctx.adr_is_engine(&r.adr) {
+            probs.push(format!(
+                "rule '{}': ADR {} is not an engine decision",
+                r.id, r.adr
+            ));
         }
         for e in &r.engine_rules {
             let in_trace = ctx.sims.values().any(|s| {
@@ -2086,6 +2105,11 @@ fn check_registry(ctx: &mut Ctx) {
         if ctx.adr_file(&a.adr).is_none() {
             probs.push(format!(
                 "architecture '{}': no .ai/repo/adrs/{}-*.md",
+                a.id, a.adr
+            ));
+        } else if !ctx.adr_is_engine(&a.adr) {
+            probs.push(format!(
+                "architecture '{}': ADR {} is not an engine decision",
                 a.id, a.adr
             ));
         }
