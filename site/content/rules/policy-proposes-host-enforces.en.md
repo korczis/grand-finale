@@ -258,17 +258,17 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "The policy chose the next step"
-n = 9
-offset = "+21d"
-
-[[extra.applied.steps]]
-label = "The policy set how long to wait for friends"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
+label = "The policy set how long to wait for friends"
+n = 11
+offset = "+21d"
+
+[[extra.applied.steps]]
 label = "The policy set how many friends must agree"
-n = 15
+n = 16
 offset = "+24d"
 
 [[extra.audiences]]

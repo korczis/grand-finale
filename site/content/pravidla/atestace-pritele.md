@@ -181,12 +181,12 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Přítel potvrzuje: nezastihl/a (Ana)"
-n = 12
+n = 13
 offset = "+22d"
 
 [[extra.applied.steps]]
 label = "Přítel potvrzuje: nezastihl/a (Ben)"
-n = 13
+n = 14
 offset = "+22d6h"
 
 [[extra.audiences]]

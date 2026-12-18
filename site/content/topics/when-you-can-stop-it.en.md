@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 32
+count = 34
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -135,14 +135,14 @@ id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/early-stand-down.en.json"
-start = 21
+start = 6
 title = "You send the stand-down early, then again in time"
 
 [extra.cases.decided]
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -150,8 +150,8 @@ intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "You stand down: nothing happens"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+24d12h"
@@ -164,8 +164,13 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [extra.cases.story]
@@ -259,6 +264,11 @@ title = "Simulation"
 description = "A late reply stops the cycle: 9 steps, outcome “waiting”. The command line's engine, in your browser."
 path = "en/simulate/late-reply/"
 title = "Simulation: A late reply stops the cycle"
+
+[[extra.groups.items]]
+description = "A planned absence: a stand-down ahead is not enough: 23 steps, outcome “waiting”. The command line's engine, in your browser."
+path = "en/simulate/planned-absence/"
+title = "Simulation: A planned absence: a stand-down ahead is not enough"
 
 [[extra.groups]]
 at = "en/features/"
@@ -396,6 +406,15 @@ title = "The hold is running: the last moment to stop everything"
 description = "Your signed stand-down, or a valid late reply, stops the cycle at any point up to and including the end of the hold. After the effect it is only recorded."
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
+
+[[extra.groups]]
+at = "en/faq/"
+title = "FAQ"
+
+[[extra.groups.items]]
+description = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.others]]
 description = "What counts as your answer that you are well, and why a login or an opened link is not enough."

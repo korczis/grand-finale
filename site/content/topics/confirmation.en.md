@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 54
+count = 52
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -261,11 +261,6 @@ description = "A regular check-in: you answer and nothing happens: 10 steps, out
 path = "en/simulate/regular-check-in/"
 title = "Simulation: A regular check-in: you answer and nothing happens"
 
-[[extra.groups.items]]
-description = "A planned absence: a stand-down ahead is not enough: 22 steps, outcome “waiting”. The command line's engine, in your browser."
-path = "en/simulate/planned-absence/"
-title = "Simulation: A planned absence: a stand-down ahead is not enough"
-
 [[extra.groups]]
 at = "en/features/"
 title = "Features"
@@ -345,11 +340,6 @@ title = "FAQ"
 description = "Short answers to common questions about Grand Finale: death, late replies, outages, friends and the operator."
 path = "en/faq/"
 title = "FAQ"
-
-[[extra.groups.items]]
-description = "What a challenge, verified silence, a friends' quorum or the hold means, in one sentence each, and which pages use the term."
-path = "en/glossary/"
-title = "Glossary"
 
 [[extra.groups]]
 at = "en/connectors/"

@@ -1063,11 +1063,11 @@ coverage_label = "Běh to skutečně používá"
 coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
 id = "planned-absence"
 label = "Přítel potvrzuje: nezastihl/a (Ana)"
-n = 12
+n = 13
 offset = "+22d"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
-step = "simulace/planovana-nepritomnost/?step=12#s12"
+step = "simulace/planovana-nepritomnost/?step=13#s13"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Přítel potvrzuje: nezastihl/a (Ana)"
 

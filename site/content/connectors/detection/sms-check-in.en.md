@@ -464,11 +464,11 @@ coverage_label = "The run shows the same rule"
 coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
 id = "planned-absence"
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
-step = "en/simulate/planned-absence/?step=21#s21"
+step = "en/simulate/planned-absence/?step=22#s22"
 title = "A planned absence: a stand-down ahead is not enough"
 watch = "The same stand-down, sent again during the hold, stops the plan and nothing is handed over."
 +++

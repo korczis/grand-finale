@@ -258,17 +258,17 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Pravidlo vybralo další krok"
-n = 9
-offset = "+21d"
-
-[[extra.applied.steps]]
-label = "Pravidlo určilo, jak dlouho čekat na přátele"
 n = 10
 offset = "+21d"
 
 [[extra.applied.steps]]
+label = "Pravidlo určilo, jak dlouho čekat na přátele"
+n = 11
+offset = "+21d"
+
+[[extra.applied.steps]]
 label = "Pravidlo určilo, kolik přátel se musí shodnout"
-n = 15
+n = 16
 offset = "+24d"
 
 [[extra.audiences]]

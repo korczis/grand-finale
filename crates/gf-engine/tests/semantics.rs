@@ -5,7 +5,7 @@
 use gf_engine::adapters::{apply_intents, sync_log, MemoryStore, OutboxSink, Store};
 use gf_engine::eval::{evaluate, evaluate_with, Event, Intent, Trace};
 use gf_engine::sim::{parse_scenario, run, run_until, Act, Scenario, SimEvent};
-use gf_model::crypto::{test_signing_key, verify_statement};
+use gf_model::crypto::{sign_statement, test_signing_key, verify_statement};
 use gf_model::time::{format_instant, parse_instant, parse_span, DAY, HOUR};
 use gf_model::validate::{authorize, parse_and_validate, validate, AuthState, Issue};
 use gf_model::*;
@@ -1270,6 +1270,102 @@ fn an_early_stand_down_does_not_swallow_the_same_one_in_time() {
     assert!(rules(&t).contains(&"evidence.duplicate"));
     assert_eq!(t.cycles[1].result, "paused");
     assert!(t.intents.iter().all(|i| i.kind != "simulated_release"));
+}
+
+/// I0202: a valid stand-down for a cycle that is not open stops nothing, and the trace says so when
+/// it arrives, before the cycle opens and after it closed. Nothing else about the run changes.
+#[test]
+fn a_stand_down_for_a_cycle_that_is_not_open_is_named_in_the_trace() {
+    const RULE: &str = "cancel.cycle_not_open";
+    let named = |t: &Trace| -> Vec<(String, Option<u64>, String)> {
+        t.events
+            .iter()
+            .filter(|e| e.rule == RULE)
+            .map(|e| (e.at.clone(), e.evidence, e.detail.clone()))
+            .collect()
+    };
+    let cancels = |log: &[LogEntry]| -> Vec<LogEntry> {
+        log.iter()
+            .filter(|e| matches!(e.evidence, Evidence::Cancel { .. }))
+            .cloned()
+            .collect()
+    };
+    // Only the scenario that sends one names one: the first copy, at its own time.
+    for s in all_scenarios() {
+        let r = run(&plan(&s.plan), &s);
+        let found = named(&r.trace);
+        if s.id != "early-stand-down" {
+            assert!(found.is_empty(), "{}: {found:?}", s.id);
+            continue;
+        }
+        let sent = cancels(&r.log);
+        assert_eq!((found.len(), sent.len()), (1, 2));
+        assert_eq!(found[0].1, Some(sent[0].seq));
+        assert_eq!(found[0].0, sent[0].at);
+        assert!(found[0].2.contains("cycle 1, which is not open yet"));
+        assert!(rules(&r.trace).contains(&"cancel.stand_down"), "in time");
+    }
+    // The same words again, a day after the cycle they closed: recorded, and nothing moves.
+    let p = plan("journalist");
+    let r = run(&p, &scenario("early-stand-down"));
+    let now = parse_instant(&r.trace.now).unwrap() + 2 * 86_400;
+    let mut log = r.log.clone();
+    let mut again = cancels(&r.log).remove(1);
+    again.seq = log.len() as u64;
+    again.at = r.trace.now.clone();
+    log.push(again.clone());
+    let (before, after) = (evaluate(&p, &r.log, now), evaluate(&p, &log, now));
+    let found = named(&after);
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert_eq!(found[1].1, Some(again.seq));
+    assert!(found[1].2.contains("cycle 1, which is closed already"));
+    assert_eq!(
+        (&before.status, &before.cycles, &before.intents),
+        (&after.status, &after.cycles, &after.intents)
+    );
+    // Received in the very second the hold ends, it stands before the effect that comes a second
+    // later, so the longer trace begins with the shorter one.
+    let s = scenario("silent-release");
+    let p = plan(&s.plan);
+    let r = run(&p, &s);
+    let effect = |t: &Trace| {
+        t.intents
+            .iter()
+            .find(|i| i.kind == "simulated_release")
+            .map(|i| parse_instant(&i.at).unwrap())
+    };
+    let end = effect(&r.trace).expect("it releases");
+    let mut tie: Vec<LogEntry> = r
+        .log
+        .iter()
+        .filter(|e| parse_instant(&e.at).unwrap() <= end)
+        .cloned()
+        .collect();
+    let digest = gf_model::validate::plan_digest(&p);
+    tie.push(LogEntry {
+        seq: tie.len() as u64,
+        at: format_instant(end),
+        source: "simulator".into(),
+        evidence: Evidence::Cancel {
+            cycle: 9,
+            signature: sign_statement(
+                &test_signing_key(&p.principal.verifier),
+                &cancel_statement(&digest, 9),
+            ),
+        },
+    });
+    let (short, long) = (evaluate(&p, &tie, end), evaluate(&p, &tie, end + 1));
+    assert_eq!((named(&short).len(), effect(&short)), (1, None));
+    assert_eq!(effect(&long), Some(end));
+    assert_eq!(long.events[..short.events.len()], short.events[..]);
+    // One that does not verify is not the principal's word, so it is not named as theirs.
+    let mut forged = again;
+    if let Evidence::Cancel { signature, .. } = &mut forged.evidence {
+        *signature = "00".repeat(64);
+    }
+    log.pop();
+    log.push(forged);
+    assert_eq!(named(&evaluate(&p, &log, now)).len(), 1);
 }
 
 /// Asking again for fewer friends after a quorum failed is the author's choice, and the validator
