@@ -90,6 +90,26 @@ theorem cancelValid_true {cfg : Cfg} {k c : Nat} {sig : Sig}
       exact ⟨hc, v, rfl, h⟩
   · simp [hc] at h
 
+/-- The search for a stand-down ignores friends' attestations entirely. -/
+theorem findCancel_ignores_attestations (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) :
+    ∀ (l : List Entry),
+      findCancel cfg k chs (l.filter (fun e => !e.ev.isAttestation)) = findCancel cfg k chs l := by
+  intro l
+  induction l with
+  | nil => rfl
+  | cons e rest ih =>
+    by_cases hA : e.ev.isAttestation = true
+    · have hf : (e :: rest).filter (fun e => !e.ev.isAttestation) =
+          rest.filter (fun e => !e.ev.isAttestation) := by simp [hA]
+      rw [hf, ih]
+      obtain ⟨seq, recv, ev⟩ := e
+      cases ev <;> simp [Evidence.isAttestation] at hA
+      simp [findCancel, standDown]
+    · have hf : (e :: rest).filter (fun e => !e.ev.isAttestation) =
+          e :: rest.filter (fun e => !e.ev.isAttestation) := by simp [hA]
+      rw [hf]
+      simp only [findCancel, ih]
+
 /-- A scan for node agreement ignores friends' attestations entirely. -/
 theorem scanRound_ignores_attestations (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination)
     (r pos : Nat) (dl : Instant) (chs : List (Ident × ChallengeInfo)) :
@@ -111,7 +131,7 @@ theorem scanRound_ignores_attestations (cfg : Cfg) (k : Nat) (node : Ident) (coo
     · have hf : (e :: rest).filter (fun e => !e.ev.isAttestation) =
           e :: rest.filter (fun e => !e.ev.isAttestation) := by simp [hA]
       rw [hf]
-      simp only [scanRound, ih]
+      simp only [scanRound, scanDisputed, findCancel_ignores_attestations, ih]
 
 /-- A scan of friends' attestations ignores coordinators' acknowledgments entirely. -/
 theorem scanAttest_ignores_acks (cfg : Cfg) (k : Nat) (friends : List Ident) (nonce : Nat)
