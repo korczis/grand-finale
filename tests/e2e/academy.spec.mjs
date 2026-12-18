@@ -3,7 +3,7 @@
 // every situation a lesson offers plays in place on its own graph path, taken from its own run.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { BASE, expect, ROOT, test } from './fixtures.mjs';
+import { BASE, expect, ROOT, sitemapUrls, test } from './fixtures.mjs';
 
 const kase = (id, lang) => JSON.parse(readFileSync(path.join(ROOT, `site/static/gen/cases/${id}.${lang}.json`), 'utf8'));
 /** What the visible graph shows: its projection, the nodes marked as taken and the current one. */
@@ -56,13 +56,18 @@ for (const [lang, index, first, simulation, counterpart] of [
   });
 }
 
+// One test per lesson, read from the sitemap: the runner's time limit then bounds a lesson.
+const lessonPages = (index) => sitemapUrls().filter((u) => u.startsWith(BASE + index) && u !== BASE + index);
 for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
-  test(`academy ${lang}: every situation of every lesson plays its own run in place`, async ({ page }) => {
-    test.setTimeout(120000);
-    await page.setViewportSize({ width: 1440, height: 1000 });
+  test(`academy ${lang}: the index links every lesson`, async ({ page }) => {
     await page.goto(BASE + index);
-    const lessons = await page.locator('[data-academy-lesson]').evaluateAll((all) => [...new Set(all.map((a) => a.href))]);
-    for (const url of lessons) {
+    const linked = await page.locator('[data-academy-lesson]').evaluateAll((all) => [...new Set(all.map((a) => a.href))]);
+    expect(linked.length).toBeGreaterThan(1);
+    expect(linked.sort()).toEqual(lessonPages(index).sort());
+  });
+  for (const url of lessonPages(index)) {
+    test(`academy ${lang}: every situation plays its own run in place: ${url.split('/').at(-2)}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 1000 });
       await page.goto(url);
       const ids = await page.locator('[data-practice]').evaluateAll((all) => all.map((l) => l.dataset.practice));
       expect(ids.length, url).toBeGreaterThan(0);
@@ -86,9 +91,9 @@ for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
       }
       expect(seen.size, `${url}: every situation is its own`).toBe(ids.length);
       expect(simulations.size, `${url}: every full simulation is its own`).toBe(ids.length);
-    }
-    expect(page.consoleErrors).toEqual([]);
-  });
+      expect(page.consoleErrors).toEqual([]);
+    });
+  }
 }
 
 test('a lesson whose situations run on two plans shows the graph of the chosen one, and the browser confirms it', async ({ page }) => {
