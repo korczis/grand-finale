@@ -38,6 +38,97 @@ view = "reference"
 visibility = "public"
 visibility_label = "public"
 
+[extra.article]
+characters = 4829
+checklist = ["Choose a person who would write the message in their own name, and ask whether they would do it.", "Find out what the network itself can do with your account, and set it up today.", "Read your text as someone who will see only a picture of one sentence from it.", "Cross out everything that shows a flat is empty or that somebody is at home alone.", "Go through the scheduled posts you have forgotten about, and delete them."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
+
+[[extra.article.links]]
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.article.links]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.article.links]]
+path = "en/simulate/confidential-bundle-release/"
+title = "Simulation: A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.links]]
+path = "en/for/away-for-a-while/"
+title = "Away for a while: someone you trust gets in touch"
+
+[[extra.article.questions]]
+a = "They could. The plan is meant to hold only a digest of the text, but with a short sentence one can try various guesses and compare the digests. Whoever sees the plan might confirm what you intend that way. So put nothing in the post that has to stay secret until then."
+q = "Could somebody guess my post before it is published?"
+
+[[extra.article.questions]]
+a = "If it gives away something about other people, delete it at once. Otherwise leave it and write at the top that you are fine. Whoever was sent a screenshot will look for the original post, and will find a correction there instead of nothing."
+q = "The post went out for nothing. Should I delete it or correct it?"
+
+[[extra.article.sections]]
+body = """
+The comments are the best part of Marek's account. Somebody asks about an old motherboard, another gives advice, and soon there is a debate. Now imagine the few lines he prepared and the link to [the page about his collection](/grand-finale/en/connectors/release/static-website-publication/). They appear with Marek's picture and name. Right below them will be the first question: what happened? And whom should we write to? Nobody answers.
+
+People fill the empty space under a post by themselves. One has heard something, another draws conclusions from the last photo, a third tags Marek's sister Eva. Strangers may start writing to her before she has had time to ring her relatives. Marek wanted none of that. He wanted to say thank you.
+
+So the most important sentence of the post tends to be the one it lacks: who answers questions, and whom everyone should leave in peace. If you cannot write it, the post is not ready yet. And perhaps you do not need it at all."""
+id = "article-day"
+title = "The account that always answered is quiet"
+
+[[extra.article.sections]]
+body = """
+When your account writes, the reader cannot tell whether it is you, a program or somebody who stole the password. When a person writes "I am Eva, Marek's sister, and I look after the collection", it is clear. You can reply to her. She can change the text to fit what really happened. And she can also decide that nothing should be written, which no prepared post can do.
+
+In your own name it makes sense to publish only what stays true whatever happens. Thanks, a request for peace, a link to [a finished article](/grand-finale/en/connectors/release/blog-post-publication/). Never an explanation of why you are silent. You do not know it when you write, and nor does the [plan](/grand-finale/en/glossary/#plan): [verified silence](/grand-finale/en/rules/unknown-is-not-silence/) says only that you did not answer.
+
+Going through Eva has its cost. She has to find the strength for it on the very days when she has the least. So ask her beforehand, and offer that a [friend](/grand-finale/en/glossary/#friend) from the community could do it for her. But never tell those close to you through a network in any form. For that there is the phone, or at least [an e-mail meant only for them](/grand-finale/en/connectors/release/email-message/)."""
+id = "article-choose"
+title = "In whose name should the news come?"
+
+[[extra.article.sections]]
+body = """
+Petra, from another story, [ended up in hospital without her phone](/grand-finale/en/use-cases/confidential-bundle-release/). Her plan was to hand a bundle to two people. What if it had written to everyone instead? Whoever saw the post would also know that her flat is probably empty, that nobody is minding Petra's accounts, and that those close to her are afraid. To a decent reader these are details. Somebody who wants to trick a frightened family out of money has all they need.
+
+Petra came back in time, and one signature was enough. A little later she could only have deleted the post. Colleagues and her employer would still remember what they had read, and a message saying "I am fine" never spreads as fast as the first one.
+
+Read your text through the eyes of someone who wishes you ill. What can they tell about your home, and about who is alone now? If that cannot be crossed out without the post falling apart, you have your answer: not in public. Remember too that until the [hold](/grand-finale/en/glossary/#hold) ends, [a late answer with the code](/grand-finale/en/use-cases/late-reply/) stops the publication. So anyone who reads your mail can do it as well."""
+id = "article-trouble"
+title = "A notice that nobody is at home"
+
+[[extra.article.sections]]
+body = """
+Today the plan writes nothing to any network, and the simulation does not have this step either. In it you can at least look at [the moment when a stand-down wins](/grand-finale/en/simulate/confidential-bundle-release/) and put your text in place of the bundle. Would you be at ease if everything hung on that step?
+
+Then try something that is worth doing without a plan. The next time you are offline, agree with one person that they will answer questions, under their own name. When you are back, go through what people asked and what that person did not know. It will give you a better text than a draft written in the dark.
+
+One more bit of tidying. Posts that a network puts out by itself on a set day are no safeguard against silence. They appear even when you are sitting right there and everything has changed, and the plan [does not take them as proof that you are here](/grand-finale/en/rules/activity-is-not-confirmation/). If what you want is peace of mind on a longer trip, you need not write to the world. [A few people who will get in touch](/grand-finale/en/for/away-for-a-while/) are enough."""
+id = "article-today"
+title = "A dress rehearsal on your next holiday"
+
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
@@ -242,14 +333,19 @@ visibility = "public"
 visibility_label = "public"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [extra.task]
 path = "en/connectors/release/#publish-prepared-content"
@@ -268,7 +364,7 @@ payload = ["the short text of the post", "optionally an image and a link you app
 permissions = ["Account access allowed to publish only, if the network lets you narrow it that way.", "The credential is encrypted for the plan's host and never sits on a public page.", "The network must allow publishing through such access; its rules come first."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Authorization and fingerprint check", "Post publication", "Outcome record"]
 retention = "The append-only effect log records the post's fingerprint, the network, the time, the evidence and the network's answer. Each effect is recorded once."
-story = "Marek has a few thousand followers on a social network who have talked old computers with him for years. He writes a few lines for them and a link to the page where he donates his collection. While setting it up, he finds that the network has its own legacy contact and names his sister Eva there. He sets the plan so that the post goes out only after a private message to his family and a week-long hold."
+story = "Marek has a few thousand followers on a social network who have talked old computers with him for years. He writes a few lines for them and a link to the page where he donates his collection. While setting it up, he finds that the network has its own legacy contact and names his sister Eva there. The message to his family sits in another plan with a shorter window, and he gives the post a week-long hold."
 story_title = "A few lines for the followers"
 threats = "Publishing is irreversible: shares, quotes and screenshots spread faster than you could delete the post, and a deletion does not undo them. A post about your disappearance can endanger you and others if you are merely out of signal or in danger, which is why independent conditions and a signed stand-down during the hold protect it. Someone may force you to publish early. Account access is valuable: whoever steals it can write in your name, so its scope is kept as narrow as possible. The network's rules may change and it may block the post. A second run would create a duplicate post, so the effect log performs it once."
 timing = "The post is public at once and sharing starts within minutes. The plan does nothing more; it does not answer replies."

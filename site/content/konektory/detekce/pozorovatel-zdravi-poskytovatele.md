@@ -44,6 +44,101 @@ id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[extra.article]
+characters = 4694
+checklist = ["Podívej se, kolik místa zbývá ve schránce, na kterou ti má chodit výzva.", "Zjisti, kdy ti vyprší kredit nebo tarif a co přesně potom přestane fungovat.", "Požádej dva lidi v různých sítích, ať ti napíšou ve stejnou chvíli, a porovnej časy.", "U každé cesty napiš, kdo by si všiml, že hlášení o ní přestala chodit.", "Přehraj si výpadek a najdi cestu, o které nikdo nic nevěděl."]
+minutes = 5
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "udalosti/stav-kanalu/"
+title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.article.links]]
+path = "pro-koho/konfliktni-oblasti/"
+title = "Když vypadne infrastruktura a pak se obnoví"
+
+[[extra.article.links]]
+path = "konektory/detekce/pozorovatel-okna/"
+title = "Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo"
+
+[[extra.article.links]]
+path = "konektory/detekce/obecny-webhook-udalosti/"
+title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
+
+[[extra.article.links]]
+path = "lide/duveryhodny-pritel/"
+title = "Důvěryhodný přítel: podepíše, jestli tě zastihl"
+
+[[extra.article.links]]
+path = "simulace/vypadek-kontaktu/"
+title = "Simulace: Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
+[[extra.article.links]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.questions]]
+a = "Cesta vypadne ze součtu pro celé okno a pozdější oprava ji nevrátí. Pokud pak ověřených cest zbude málo, plán se zastaví. Je to nepříjemné, ale nikdo nic nedostane. Opačný omyl, hlášení o zdraví, které není pravda, může stát víc."
+q = "Co když pozorovatel ohlásí výpadek omylem?"
+
+[[extra.article.questions]]
+a = "Na občasnou zkoušku je ideální, na celé okno ne. Plán potřebuje doklad bez mezer, i v noci a o víkendu, a takovou službu po nikom chtít nejde. Kamaráda si nech na to, co program neumí: zavolat ti a zeptat se, jak se ti vede."
+q = "Může cesty hlídat kamarád místo programu?"
+
+[[extra.article.questions]]
+a = "Pro výsledek ne, tam se počítá jen doba okna. Vyplatí se to ale tobě. Porouchaná brána, o které víš už před další výzvou, se dá v klidu opravit nebo nahradit jinou cestou. Porucha, kterou objeví až otevřené okno, tu cestu vyřadí do jeho konce."
+q = "Musí zkoušky běžet i v době, kdy žádné okno otevřené není?"
+
+[[extra.article.sections]]
+body = """
+Pošli zkušební zprávu, počkej, zapiš, že prošla. Pak znovu. Tak vypadá pondělí, úterý i neděle pozorovatele a ve většině týdnů to nikdo neocení. Lea totiž odpoví, [cyklus](/grand-finale/slovnik/#cycle) se zavře a nikoho nezajímá, jestli brána celou dobu běžela.
+
+Cenu má ta nuda až zpětně. Když Lea jednou neodpoví, potřebuje [plán](/grand-finale/slovnik/#plan) vědět, co bylo v pondělí v poledne i v sobotu v noci. Na to už se zpětně zeptat nejde. Buď to tehdy někdo zapsal, nebo zůstane mezera, a mezera se [nepočítá jako dobrá zpráva](/grand-finale/pravidla/neznamy-stav/). Pozorovatel proto musí pracovat nejpečlivěji přesně ve dnech, kdy se zdá zbytečný.
+
+Je v tom i kus pokory. Hlídač neví, jestli Lea [výzvu](/grand-finale/slovnik/#challenge) četla, jestli se jí chce odpovědět nebo jestli je v pořádku. [Zápis o stavu cesty](/grand-finale/udalosti/stav-kanalu/) říká jen to, že tudy zprávy procházely. Kdo z něj čte víc, vymýšlí si. Totéž platí obráceně: zapsaný výpadek neznamená, že Lea odpovědět chtěla. Znamená jen, že z jejího ticha nejde nic poznat."""
+id = "article-day"
+title = "Nejnudnější práce v celém plánu"
+
+[[extra.article.sections]]
+body = """
+Postav ho vedle serveru, který výzvy posílá, a uvidí, jestli odcházejí. Postav ho k sobě domů a uvidí, jestli jsou u tebe. To jsou dvě různé pravdy a rozcházejí se zrovna tehdy, když na tom záleží. V místech, kde někdo [vypíná nebo filtruje síť](/grand-finale/pro-koho/konfliktni-oblasti/), platí jen ta druhá.
+
+Hlídač u tebe má ale svou cenu. Musí vědět, kde jsi, a jeho zápisy to prozradí každému, kdo čte [deník](/grand-finale/slovnik/#evidence-log). Když cestuješ, zůstane navíc doma a hlásí, že v tvém obýváku je všechno v pořádku. Pro většinu lidí je rozumný kompromis zkouška ze stejné země a od stejného operátora, bez přesné adresy.
+
+Někdy ho nepotřebuješ vůbec. Jestli chceš hlavně vědět, kdy se má ticho počítat, začni u [pozorovatele okna](/grand-finale/konektory/detekce/pozorovatel-okna/), protože ten určuje pravidla, kterým hlídač jen dodává čísla. A [webhook událostí](/grand-finale/konektory/detekce/obecny-webhook-udalosti/) ho nenahradí. Že doma proběhla záloha, neříká o cestě ke tvému telefonu vůbec nic."""
+id = "article-choose"
+title = "Odkud se má hlídač dívat?"
+
+[[extra.article.sections]]
+body = """
+Zkouška chodí do zkušební schránky. Ta je prázdná, nová a nikdo do ní neposílá fotky ze svatby. Leina schránka je plná od minulého týdne a každou další zprávu odmítne. Hlídač přitom hlásí zdravou poštu a má pravdu: poskytovatel funguje, jen ne pro Leu.
+
+Podobně dopadne neuhrazený tarif, číslo zablokované po výměně SIM nebo filtr, který výzvy odkládá stranou. Ve všech případech je služba v pořádku a člověk odříznutý. Plán uvidí ověřenou cestu, ticho se začne počítat a po konci [okna](/grand-finale/slovnik/#window) se zeptá [přátel](/grand-finale/slovnik/#friend). Pokud Lea neodpoví ani pak, stojí mezi omylem a předáním už jen [lidé, kteří ji opravdu zkusí sehnat](/grand-finale/lide/duveryhodny-pritel/).
+
+Všimneš si toho jedině z vlastní strany. Víš, kdy má výzva odejít, a když ji ten den nevidíš, nečekej na další. Podívej se na místo ve schránce, pošli si zprávu odjinud a odpověz zatím jinou cestou. Žádný hlídač tohle za tebe neudělá, dokud nebude zkoušet přímo tvoji adresu. A tu mu zase možná nechceš dát."""
+id = "article-trouble"
+title = "Cizí schránka v pořádku, tvoje plná"
+
+[[extra.article.sections]]
+body = """
+Skutečné služby zatím nikdo nezkouší, zprávy o jejich stavu dnešní verze jen simuluje. Malou obdobu si ale uděláš s lidmi. Domluv se s někým v zahraničí a s někým od jiného operátora, ať ti v poledne pošlou esemesku a e-mail. Zapiš si, co kdy přišlo. Možná zjistíš, že jedna z cest má pravidelně zpoždění nebo že zprávy z ciziny končí ve spamu. Zopakuj to o svátcích, kdy si píšou všichni najednou, a pak ještě z místa, kde trávíš léto. Jedna zkouška v úterý od stolu řekne jen to, že v úterý u stolu všechno šlo.
+
+Potom si pusť [výpadek, při kterém SMS brána po 2 dnech spadne](/grand-finale/simulace/vypadek-kontaktu/). Nehledej v něm jen bránu. Podívej se na cestu, o které nikdo nic nenapsal: na výsledku má stejný podíl. Lekce o tom, že [neznámo je samostatný stav](/grand-finale/akademie/ticho-a-nejistota/), to shrne na pár řádcích.
+
+Pozor ještě na jedno slovo. Výpadek sítě v příběhu o [obnově po ztrátě spojení](/grand-finale/scenare/obnova-po-ztrate-spojeni/) se týká serverů, které plán provozují, ne cest k tobě. Léčí se jinak: tam pomůže další kolo, kdežto tady se plán zastaví a čeká na tvůj podpis pod novou verzí."""
+id = "article-today"
+title = "Dva kamarádi místo měřicí stanice"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -178,7 +273,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -258,7 +353,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -296,6 +391,14 @@ title = "Předání SSH přístupu"
 use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
+
+[[extra.read_in]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
 
 [[extra.related]]
 description = "Hlídá každé okno od výzvy po zavření: co přišlo včas, co pozdě a jestli byly kanály celou dobu zdravé. Jen ticho na zdravém kanálu je zmeškání."
@@ -402,21 +505,6 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
 [extra.task]
 path = "konektory/detekce/#sledovat-systemy-a-dostupnost"
 title = "Sledovat systémy a dostupnost"
@@ -434,7 +522,7 @@ payload = []
 permissions = ["Zkušební schránka nebo číslo, na které pozorovatel posílá zkoušky (syntetické, ne tvoje).", "Podpisový klíč pozorovatele zaregistrovaný v plánu."]
 pipeline = ["Poskytovatel služby", "Zkušební zpráva", "Ověření podpisu pozorovatele", "Kontrola pokrytí okna", "Pravidlo plánu"]
 retention = "Hostitel zapíše výsledky zkoušek, jejich časy a podpis pozorovatele do neměnného deníku. Obsah zkoušek je syntetický a nic neprozrazuje."
-story = "Ve městě, kde žije Lea, vypnou na dva dny mobilní síť. Lea nedostane výzvu a neodpoví. Pozorovatel zdraví ale zapíše, že SMS brána k ní nedoručovala, a okno skončí jako neznámo. Plán se zastaví a přátel se neptá. Když síť naběhne, Lea odpoví na novou výzvu a všechno pokračuje."
+story = "Ve městě, kde žije Lea, vypnou na dva dny mobilní síť. Lea nedostane výzvu a neodpoví. Pozorovatel zdraví ale zapíše, že SMS brána k ní nedoručovala, a okno skončí jako neznámo. Plán se zastaví a přátel se neptá. Když síť naběhne, sám se znovu nerozběhne: Lea zkontroluje cesty a podepíše novou verzi plánu."
 story_title = "Výpadek v celém městě"
 threats = "Útočník, který chce tvé ticho uspěchat, může zablokovat kanál jen k tobě; zkoušky, které jdou jinou cestou než výzva, by to neviděly, proto má zkouška jít co nejblíž cestě výzvy. Falešná zpráva o zdraví by mohla ticho proměnit v zmeškání; proto pozorovatel podepisuje své zprávy a plán přijímá jen zaregistrované pozorovatele."
 timing = "Zkoušky běží po celé okno v rytmu z plánu. Po výpadku se zpožděné zprávy zpracují v pořadí, v jakém je hostitel přijal."
@@ -448,7 +536,7 @@ id = "q1"
 q = "Nestačí stránka se stavem služby od poskytovatele?"
 
 [[extra.text.faq]]
-a = "Plán stojí, dokud se zdraví kanálu neprokáže nebo dokud nezměníš plán. Neznámo se samo nikdy nepromění v zmeškání."
+a = "Plán stojí, dokud nepodepíšeš jeho novou verzi, třeba s jinými cestami. Neznámo se samo nikdy nepromění v zmeškání."
 id = "q2"
 q = "Co když výpadek trvá týdny?"
 

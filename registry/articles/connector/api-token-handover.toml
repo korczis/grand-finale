@@ -1,0 +1,105 @@
+# API token handover: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vypiš tokeny, na kterých stojí provoz: jméno, k čemu slouží, kde všude je vložený a kdy vyprší.",
+  "U každého označ, jestli visí na tvém osobním účtu, nebo na účtu provozu.",
+  "Pozvi nástupce do týmu služby už teď, s rolí, která mu dovolí jen dívat se.",
+  "Vyměňte spolu jeden nedůležitý token a sepište, co vás překvapilo.",
+  "Zeptej se právníka, kdo po tobě smí vidět data zákazníků.",
+]
+en.checklist = [
+  "List the tokens your operations rest on: name, purpose, every place it is stored and when it expires.",
+  "Mark for each whether it hangs on your personal account or on an account of the operation.",
+  "Invite your successor to the service's team now, with a role that only lets them look.",
+  "Replace one unimportant token together and write down what surprised you.",
+  "Ask a lawyer who may see your customers' data after you.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Pracovník, kterého nikdo nevidí"
+en.title = "A worker nobody sees"
+cs.body = """
+Zákazník zaplatí, obchod mu pošle potvrzení a v noci se uloží záloha. Lea u toho nesedí. Pracují za ni tokeny: jeden zakládá platby, druhý ukládá zálohy, třetí pouští na web novou verzi. Vyrobila je kdysi během odpoledne a od té doby na ně nepomyslela.
+
+Tím se token liší od klíče od dílny. Ten aspoň visí na háčku. Token leží v nastavení serveru, v noční úloze a možná taky v notebooku, který už půl roku nikdo neotevřel. Tomáš, který má jednou převzít provoz, o něm neví. Poznal by ho až podle toho, co přestalo chodit.
+
+První otázka tedy nezní, jak token předat, ale co všechno se bez něj zastaví. Odpověď patří do [příručky k provozu](connector:infrastructure-runbook). Jméno tokenu, jeho účel a místo použití tam stát můžou, žádné dveře neotevřou. Tajná je jen jeho hodnota a ta do příručky nesmí.
+"""
+en.body = """
+A customer pays, the shop sends a receipt, and at night a backup is stored. Lea is not there for any of it. Tokens do the work for her: one creates payments, another stores the backups, a third puts a new version on the website. She made them once in an afternoon and has not thought of them since.
+
+That is how a token differs from the key to a workshop. The key at least hangs on a hook. A token lies in the settings of a server, in a nightly job, and perhaps on a laptop nobody has opened for half a year. Tomáš, who is to take over one day, does not know about it. He would notice it only by what stopped coming.
+
+So the first question is not how to hand the token over, but what comes to a halt without it. The answer belongs in the [operations runbook](connector:infrastructure-runbook). The token's name, its purpose and where it is used may stand there, because they open no door. Only its value is secret, and that must stay out of the runbook.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Patří ten token tobě, nebo provozu?"
+en.title = "Does the token belong to you or to the operation?"
+cs.body = """
+Polož si to u každého zvlášť. Osobní token jsi vydal pod svým jménem a žije s tebou. U řady služeb přestane platit ve chvíli, kdy tě někdo odebere z týmu. Token vydaný pro stroj nebo pro projekt tvůj odchod přežije a předávat ho nemusíš nikomu.
+
+Nejlevnější předání je proto přestavba. Nahraď osobní tokeny provozními, dokud jsi u toho. Stojí to odpoledne a pár krátkých výpadků, které si sám načasuješ. Když to neuděláš, zaplatí stejnou cenu Tomáš, jen v nejhorší den a bez tebe. Na plán pak zbude malý úkol: dát nástupci roli, ve které si poradí.
+
+Token se ale nehodí všude. Na vlastní stroj se chodí [klíčem, který patří nástupci](connector:ssh-key-handover). A když jde hlavně o zdrojový kód, začni [pozvánkou do repozitáře](connector:collaborator-access). Ta je levnější, protože nikomu nedává právo sahat na peníze.
+"""
+en.body = """
+Ask this about each one separately. A personal token was issued under your name and lives with you. At a number of services it stops working the moment somebody removes you from the team. A token issued for a machine or for a project survives your leaving, and you need not hand it to anyone.
+
+So the cheapest handover is a rebuild. Replace the personal tokens with operational ones while you are there. It costs an afternoon and a few short outages that you time yourself. If you do not, Tomáš pays the same price, only on the worst day and without you. The plan is then left with a small job: giving your successor a role they can work with.
+
+A token does not fit everywhere, though. A machine of your own is entered with [a key that belongs to your successor](connector:ssh-key-handover). And if it is mainly about source code, start with [an invitation to the repository](connector:collaborator-access). It is cheaper, because it gives nobody the right to touch the money.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Úklid, po kterém se zastavily platby"
+en.title = "The tidy-up that stopped the payments"
+cs.body = """
+Tomáš převezme provoz a udělá to, co by udělal každý opatrný člověk. Najde starý Lein token a zruší ho. Web běží, nikde nesvítí nic červeně. Teprve večer si všimne, že od rána neprošla jediná platba. Token byl vložený ještě na jednom místě, o kterém seznam mlčel. U záloh by to bylo horší: ta, která se neudělala, se sama neozve.
+
+Bezpečné pořadí je jiné. Vydat nový token, všude ho vyměnit, ověřit, že starý už nikdo nepoužívá, a až potom ho zrušit. Řada služeb ukazuje, kdy se token naposledy použil, a lepší kontrolu nenajdeš. Výjimkou je podezření, že unikl. Pak ho zruš okamžitě a výpadek přetrp.
+
+Na druhém konci jsou lidé, kteří o žádném plánu neslyšeli. Podle svých práv může platební token vracet peníze nebo číst jména a adresy zákazníků. Zrušením zastavíš další požadavky, ale stažený seznam ani odeslané peníze nevrátíš. Čitelnou hodnotu proto nemá vidět ani [ten, kdo plán provozuje](guide:operator). A jestli k datům zákazníků smí nástupce, neurčí plán, nýbrž smlouvy a právo. S tím jdi za právníkem.
+"""
+en.body = """
+Tomáš takes over and does what any careful person would do. He finds Lea's old token and revokes it. The website runs and nothing shines red. Only in the evening does he notice that not one payment has gone through since the morning. The token was stored in one more place, and the list did not mention it. With backups it would be worse: one that was never made does not speak up.
+
+The safe order is different. Issue a new token, replace it everywhere, check that nobody uses the old one any more, and only then revoke it. Many services show when a token was last used, and you will not find a better check. The exception is a suspicion that it leaked. Then revoke it at once and put up with the outage.
+
+At the other end are people who have never heard of any plan. Depending on its rights, a payment token can refund money or read customers' names and addresses. Revoking it stops further requests, but it brings back neither a downloaded list nor money already sent. So not even [whoever runs the plan](guide:operator) should see its readable value. And whether your successor may see customers' data is not up to the plan but to contracts and the law. Take that to a lawyer.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Vyměňte spolu jeden token"
+en.title = "Replace one token together"
+cs.body = """
+Plán dnes žádný token nevydá ani neuloží, všechno je jen simulace. Nejblíž tomuhle konektoru je [Vítův pokus se dvěma vypnutými servery](simulation:no-node-agreement). Přátelé podepsali, jeden server taky, jenže sám nestačí. Každé kolo trvá 1 den, po druhém se plán zastaví a [čeká na člověka](guide:plan-paused).
+
+Pro obchod z toho plyne nepříjemná věc. Přístup, bez kterého neprojde platba, nesmí viset jen na plánu. Když se servery neshodnou, nedostane ho nikdo. Pozvi proto Tomáše do týmu platební služby už teď. Ať má roli, ve které všechno vidí a s penězi nehne. Rozšířit práva je pak práce na chvilku, ale musí ji smět udělat ještě někdo kromě tebe. Když druhého správce nemáš, jmenuj ho teď, jinak Tomáš zůstane jen divákem.
+
+Potom si vyberte nejméně důležitý token a vyměňte ho. Zjistíte, kde všude ležel, jak dlouho to trvá a co v seznamu chybí. Jak z takového pokusu udělat zvyk, ukazuje lekce o [zkoušce plánu](lesson:rehearse-then-review). A kdo si provozuje celou techniku sám, najde víc na stránce pro [vlastní servery](audience:self-hosters).
+"""
+en.body = """
+Today the plan neither issues nor stores a token, all of it is only a simulation. The closest thing to this connector is [Vít's experiment with two nodes switched off](simulation:no-node-agreement). The friends signed, and so did one node, but alone it is not enough. Each round takes 1 day, and after the second the plan stops and [waits for a person](guide:plan-paused).
+
+For a shop this has an awkward result. Access without which no payment goes through must not hang on the plan alone. If the nodes do not agree, nobody gets it. So invite Tomáš to the payment service's team now. Give him a role in which he sees everything and cannot move money. Widening his rights is then a moment's work, but somebody besides you must be allowed to do it. If you have no second administrator, name one now, or Tomáš will only be able to watch.
+
+After that, pick the least important token and replace it. You will learn where it was stored, how long it takes and what the list is missing. How to turn such a try into a habit is shown in the lesson on [rehearsing a plan](lesson:rehearse-then-review). And if you run all the machinery yourself, there is more on the page for [people with their own servers](audience:self-hosters).
+"""
+
+[[question]]
+cs.q = "Našel jsem token ve starém commitu. Stačí ho smazat?"
+en.q = "I found a token in an old commit. Is deleting it enough?"
+cs.a = "Nestačí. Zůstane v historii a v každé kopii, kterou si někdo stáhl. Ber ho jako uniklý: zruš ho, vydej nový a podívej se, jestli ho mezitím někdo nepoužil. Teprve potom má smysl uklízet historii."
+en.a = "It is not. It stays in the history and in every copy somebody has downloaded. Treat it as leaked: revoke it, issue a new one and check whether anyone used it in the meantime. Only then is it worth cleaning up the history."
+
+[[question]]
+cs.q = "Má mít token konec platnosti, když tu jednou nemusím být?"
+en.q = "Should a token expire if one day I may not be there?"
+cs.a = "Ano, ale nesmí o tom vědět jen ty. Token, který tiše vyprší, zastaví provoz stejně spolehlivě jako výpadek. Zapiš datum do kalendáře, který vidí dva lidé, a k němu odkaz na postup výměny."
+en.a = "Yes, but you must not be the only one who knows. A token that quietly expires stops the operation as surely as an outage. Put the date in a calendar that two people can see, with a link to the steps for replacing it."

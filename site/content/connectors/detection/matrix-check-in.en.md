@@ -33,6 +33,97 @@ status_label = "proposed"
 title_tag = "Check in over Matrix in an encrypted room · Grand Finale"
 view = "reference"
 
+[extra.article]
+characters = 5206
+checklist = ["List everything that goes dark when the power fails at home: the server, the router, the monitoring and the backups.", "Move the monitoring of your server to a place other than the one where the server runs.", "Set the number of verified ways in the plan so that it still adds up without Matrix.", "Verify the devices you really write from, and remove the old ones from your account.", "Switch the server off for an evening and let a friend try whether they can reach you another way."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/activity/channel-health-recorded/"
+title = "Channel health recorded: could you be reached at all?"
+
+[[extra.article.links]]
+path = "en/connectors/detection/telegram-bot-check-in/"
+title = "Check in through a Telegram bot"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/simulate/recovery-after-lost-connection/"
+title = "Simulation: Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.questions]]
+a = "They cannot read what is in the room, but they see that your account regularly exchanges messages with another one, and when. From the name of the bot they might guess the rest. If that matters to you, choose your own server or a way that leaves no such [trace](/grand-finale/en/glossary/#trace)."
+q = "Will the admin of a public server see that I have a plan?"
+
+[[extra.article.questions]]
+a = "Then you cannot answer this way, because the plan does not know the new device as yours. You may not even be able to read the check-in if you have no backup of your encryption keys. Another way saves you, so it has to work without the computer and phone you use for Matrix."
+q = "What if I lose all my verified devices?"
+
+[[extra.article.sections]]
+body = """
+Eva keeps a server in a cupboard and looks after it as others look after a garden. On Monday the check-in goes out to the private room, Eva sees it on her laptop, copies the code, and that is that. If she then updates and restarts the server on Saturday, nobody minds. She has already answered.
+
+But imagine a week in which she forgets. The [window](/grand-finale/en/glossary/#window) is 7 days long and Saturday's restart falls into it. An honest observer writes it down as an outage. The [plan](/grand-finale/en/glossary/#plan) wants a way that worked [for the whole window without a gap](/grand-finale/en/activity/channel-health-recorded/), so this time Matrix drops out of the count. It makes no difference that the server was gone only briefly.
+
+For the owner of a home server this leads to unusual advice. Treat Matrix as a way to answer, not as a way that should prove your silence means something. For that the sample plan needs two others, ones you do not restart yourself. Then leave maintenance for the days when you have already answered. It is no regulation, just the cheapest way not to run into your plan halfway through an update."""
+id = "article-day"
+title = "A Saturday restart counts"
+
+[[extra.article.sections]]
+body = """
+An account on your own server gives you control and takes away your peace. You decide who sees the traffic, and you are also the one who gets up when the disk is full. An account on a big public server is the opposite bargain: somebody else looks after it, but that somebody sees whom you write to and when. In neither case can the content of the room be read from the server.
+
+By comparison, [Telegram](/grand-finale/en/connectors/detection/telegram-bot-check-in/) is hardly any work, but its operator can read the chat with the bot. [E-mail](/grand-finale/en/connectors/detection/email-check-in/) works everywhere and you need not talk anyone into it. Matrix makes sense above all for those who use it daily already. Setting it up only for the plan means adding an app that you open a few times a year, and by then you will not know the password.
+
+If you look for certainty rather than privacy, you will find it in a signature. A [signed commit](/grand-finale/en/connectors/detection/signed-git-commit/) does not depend on who runs the servers along the way, and in the simulation the plan can already verify it. Matrix and a signature do not exclude each other. Just do not pay for both if one is enough."""
+id = "article-choose"
+title = "Your own server, someone else's, or none"
+
+[[extra.article.sections]]
+body = """
+When Eva's power fails and there are no reports about Matrix, it depends on what is left in the plan. If fewer ways are verified than the plan asks for, the window ends in the [unknown state](/grand-finale/en/rules/unknown-is-not-silence/) and the plan stops. Here comes the surprise. The electricity returns, the server starts, but the plan does not begin again by itself. It stands still until Eva [signs a new version](/grand-finale/en/actions/revise-a-plan/). Whoever does not know this goes on believing that somebody will ask again.
+
+The other possibility is the reverse. E-mail and SMS ran the whole time, so the plan has its two ways and the silence counts. Eva's answer is meanwhile stuck in a queue between servers. She wrote it in time, but what decides is when it is received. Once the connection is back it counts as late, and it stops the [cycle](/grand-finale/en/glossary/#cycle) if the [hold](/grand-finale/en/glossary/#hold) has not ended yet.
+
+The worst set-up is everything in one cupboard: Matrix, its monitoring and the plan itself. Then there is nobody to write down that something is going on. It is easy to tell. Ask where a message saying that the server is down would come from. If from that server, it will not come."""
+id = "article-trouble"
+title = "The server comes back, the plan does not"
+
+[[extra.article.sections]]
+body = """
+There is no Matrix connection yet, not even in the form that this version only simulates. The closest thing is [recovery after a lost connection](/grand-finale/en/simulate/recovery-after-lost-connection/). But mind the word server, the ones in that story are not like yours. They carry no messages, they decide about the plan: one was silent, another saw an older state and the round failed. Only in the second round did two of the three servers agree. Why one is not enough is explained by the topic of [servers that must agree](/grand-finale/en/topics/server-agreement/).
+
+At home you can hold a rehearsal with real equipment. Pick a quiet evening, switch the server off and ask a [friend](/grand-finale/en/glossary/#friend) to get hold of you. A little work will teach you more than the manual: what ran on the same machine, who misses it, and whether anyone has your number.
+
+Then go through your verified devices. The old tablet in the drawer is still yours, and perhaps nobody has verified the new laptop yet. Once there is a bot, it will ask about exactly this. The whole view of an administrator, including what to keep running elsewhere, is on the page for people who [run the system themselves](/grand-finale/en/for/self-hosters/)."""
+id = "article-today"
+title = "Switch it off before something else does"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -160,7 +251,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -240,7 +331,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.other_family]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -368,24 +459,9 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "en/topics/server-agreement/"
-title = "Servers must agree"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "confirmation"
-path = "en/topics/confirmation/"
-title = "Deliberate confirmation"
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
 
 [extra.task]
 path = "en/connectors/detection/#answer-the-challenge"
@@ -394,7 +470,7 @@ title = "Answer the challenge"
 [extra.text]
 configure = ["Create a private encrypted room with the plan's bot.", "Verify your devices and the bot with each other.", "Choose how often a challenge comes and how long you have to answer.", "If you run your own server, add a second channel in case it goes down."]
 demo = "No simulation covers this channel yet. How delayed events are processed in the right order once a connection heals is shown by the recovery after outage simulation on simulated email, SMS and Git."
-failure = "When your server or the plan's server is unreachable and the observer records it, the window ends as unknown and the plan waits. Messages stuck between servers arrive once the connection is back and are processed in the order the host received them; after the window closes, only as late."
+failure = "When your server or the plan's server is unreachable and the observer records it, the window ends as unknown and the plan waits. Messages stuck between servers arrive once the connection is back and are processed in the order the host received them; after the window closes they no longer confirm the cycle and can only stop it until the hold ends."
 inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your message from a verified device carrying that code"]
 interacts = "Pairs well with email or a signed challenge. An observer watches server outages, so silence while federation is broken is not your silence."
 name = "Matrix check-in"
@@ -404,7 +480,7 @@ payload = []
 permissions = ["Your Matrix account and an invitation of the plan's bot to a private room.", "Verification of your device with the bot in advance.", "The bot sees this one room only."]
 pipeline = ["You and a verified device", "Matrix servers", "Device and code check", "Challenge and window check", "The plan's rule"]
 retention = "The append-only log keeps the event identifier, the device fingerprint, the check result and the time of receipt. Nothing from the room is stored outside it."
-story = "Eva runs her own Matrix server in a cupboard at home. One night the power fails and the server is gone for three days; the observer records it and the window ends as unknown, so the plan starts nothing. When the server comes back, Eva's reply written in the meantime arrives too. For the closed window it counts only as late, but she confirms the next challenge on time."
+story = "Eva runs her own Matrix server in a cupboard at home. One night the power fails and the server is gone for three days; the observer records it and the window ends as unknown, so the plan starts nothing. When the server comes back, Eva's reply written in the meantime arrives too. The window has ended by then and the plan is paused. Eva signs a new version of it and confirms the next challenge on time."
 story_title = "When your own server goes down"
 threats = "The room's content is encrypted, but servers see who talks to whom and when. Someone who takes over your account and verifies a new device could answer for you, so only a device verified in advance counts and a new device alerts the plan. A server you run is as safe as you keep it. A replayed old message fails."
 timing = "Messages can wait between servers while one of them is down. The window counts the time the plan's host actually received the reply, not the sender's timestamp."

@@ -2,13 +2,13 @@
 {% extends "gf/skeleton.html" %}
 {% block hero %}
 <header class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
   {%- if ex.notice is defined %}
-  <p class="mt-4 max-w-3xl rounded-base border border-warning-subtle bg-warning-soft p-4 text-base text-fg-warning" role="note" data-sim-notice>{{ ex.notice }}</p>
+  <p class="gf-card mt-4 border-warning-subtle bg-warning-soft text-base text-fg-warning" role="note" data-sim-notice>{{ ex.notice }}</p>
   {%- endif %}
   {%- if ex.intro is defined %}
-  <p class="mt-4 max-w-3xl text-base text-body" data-intro>{{ ex.intro }}</p>
+  <p class="mt-4 text-base text-body" data-intro>{{ ex.intro }}</p>
   {%- endif %}
 </header>
 {% endblock hero %}
@@ -16,8 +16,8 @@
 {% block body %}
 {%- if ex.groups is defined %}
 {%- for g in ex.groups %}
-<section class="mb-10" aria-labelledby="{{ g.id }}" data-task-group>
-  <h2 id="{{ g.id }}" class="mb-4 text-2xl font-bold text-heading"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %}>{{ g.title }}</h2>
+<section class="gf-section" aria-labelledby="{{ g.id }}" data-task-group>
+  <h2 id="{{ g.id }}" class="gf-h2 mb-4"{% if g.alt is defined %} data-alt-id="{{ g.alt }}"{% endif %}>{{ g.title }}</h2>
   {% set items = g.items %}{% include "gf/parts/cards.html" %}
 </section>
 {%- endfor %}

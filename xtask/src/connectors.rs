@@ -17,6 +17,7 @@
 //! `simulated`; `adapter` names the real carrier in `gf_engine::adapters::REGISTRY`, whose own
 //! status (`inert` → `documented`, `planned` → `proposed`) applies when no simulation models it.
 
+use super::stories::promises;
 use super::{
     chars, crumb_home, nav, other, route, slug, social, Ctx, Kind, Page, Qa, Registry, Texts,
     DESC_MAX, DESC_MIN, LANGS, TITLE_MAX,
@@ -945,6 +946,23 @@ pub fn check(ctx: &mut Ctx) {
                 if text.trim().is_empty() {
                     probs.push(format!("{at} ({lang}): {field} is empty"));
                 }
+            }
+            let faq = t.faq.iter().map(|f| f.a.as_str());
+            let own = [
+                &t.what,
+                &t.valid,
+                &t.failure,
+                &t.timing,
+                &t.interacts,
+                &t.demo,
+                &t.story,
+            ]
+            .into_iter()
+            .map(String::as_str)
+            .chain(t.configure.iter().map(String::as_str))
+            .chain(faq);
+            for p in own.flat_map(promises) {
+                probs.push(format!("{at} ({lang}): {p}"));
             }
             if sensitive(&format!("{} {}", t.story, t.demo)) {
                 probs.push(format!("{at} ({lang}): text looks like a real credential; use an obviously synthetic one"));
@@ -2082,6 +2100,8 @@ mod tests {
             "recovery-package",
             "independent-witness",
             "emergency-contact",
+            // Every plan with friends takes the step that asks them; none sends this connector's text.
+            "emergency-escalation",
             "scheduled-heartbeat",
         ] {
             assert_eq!(statuses(&reg)[id], "documented", "{id}");

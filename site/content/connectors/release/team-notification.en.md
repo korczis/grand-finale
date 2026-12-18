@@ -37,6 +37,97 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 
+[extra.article]
+characters = 5344
+checklist = ["Go through the members of the channel and look for guests, customers and former colleagues.", "Put the name of the person who should act in the first sentence, and check that they know.", "Write down what should not be done either, until you are back in touch.", "Before a holiday, compare its length with the dates of the plan.", "Hold one day when the team may not ask you anything, and list what was missing."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.article.links]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.article.links]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/features/escalation-and-grace/"
+title = "Escalation and grace periods"
+
+[[extra.article.links]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.article.questions]]
+a = "Ring him on the number you already have, ask something only he knows, and only then give him back his access. A message from his account is not enough, and a voice can be imitated. Ondra should tell the channel himself that he is back, because the plan takes nothing back and no longer runs after the [effect](/grand-finale/en/glossary/#action)."
+q = "What should the team do when Ondra gets in touch after the message?"
+
+[[extra.article.questions]]
+a = "No. The plan does not know the reason, and you do not know it in advance either. Write only that you have not answered and who does what now. Anything more the team would start reading in its own way, and it would come back to you as gossip."
+q = "Should the message say why I cannot be reached?"
+
+[[extra.article.sections]]
+body = """
+The #ops [channel](/grand-finale/en/glossary/#channel) is written mostly by machines. Backup done, disk half full, test passed, test failed. People have learned to skim such lines, and half the team has muted the channel. And this is where a sentence would one day appear saying that Ondra is not answering. From yet another robot, with the same icon and the same dry tone.
+
+For anyone to notice it, it has to start differently from the rest. Not "Alert: user unavailable", but "Eva, certificates and backups are yours from now on". A name at the start does more than three exclamation marks. A good text also has a second half: what can wait. Without it somebody keen will start restarting servers that were running fine.
+
+Nor does the message come at once. Ondra's team would know of a few quiet days sooner than the [plan](/grand-finale/en/glossary/#plan), because he would be missing from a meeting. The sample plan [sends a check-in once every 14 days](/grand-finale/en/features/regular-check-ins/) and leaves 7 days for the answer. So it suits what the team overlooks, not a website that has gone down. For that you have the phone."""
+id = "article-day"
+title = "One robot among others"
+
+[[extra.article.sections]]
+body = """
+A channel is excellent for the first and weak at the second. When eight people see a message, each reasonably assumes that somebody better placed is dealing with it. An hour later there are five sad faces under it and no certificate renewed. If you need one person to do something, write [straight to chosen colleagues](/grand-finale/en/connectors/release/team-escalation/) and leave the channel alone.
+
+Choose the shared channel when the confusion has several sources: clients are asking, a colleague is waiting for approval, and another is already writing Ondra a third message. There it helps that everyone knows the same thing at the same moment. You pay for it in privacy. People whose business it is not also learn of Ondra's silence, and asking them to forget it will not help.
+
+If all you want is for the work not to stop, you need not announce anything about yourself. An [operations runbook](/grand-finale/en/connectors/release/infrastructure-runbook-handover/) that Eva gets in advance solves most outages without a single message. And somebody who works alone for several customers has no channel at all. For them an [e-mail to each one separately](/grand-finale/en/connectors/release/email-message/) is better."""
+id = "article-choose"
+title = "Should they know, or should somebody act?"
+
+[[extra.article.sections]]
+body = """
+Ondra leaves for an island without signal and the whole team wishes him good weather. He did not tell the plan. His [friends](/grand-finale/en/glossary/#friend) truthfully sign that they could not reach him, the servers agree, and a notice appears in the channel that Eva is taking over operations. Eva is conscientious. She changes the passwords, removes Ondra's access and revokes his keys, exactly by the procedure. Ondra comes back tanned and has nowhere to sign in. Nobody made a mistake, and still it will take days to put right.
+
+It can be prevented before leaving. A [stand-down](/grand-finale/en/glossary/#stand-down) signed before the [cycle](/grand-finale/en/glossary/#cycle) begins [is not counted by the plan](/grand-finale/en/use-cases/planned-absence/). If the check-in is due before you leave, answer from home. If it falls into the holiday, sign a version with a longer [window](/grand-finale/en/glossary/#window) beforehand. A slower rule helps as well: Tomáš's asks nobody after the first miss and [turns to the friends only after the second](/grand-finale/en/use-cases/cautious-policy/).
+
+The other catch is in the list of members. Team channels often have guests: a customer, a freelance designer, a supplier. They would learn of a small charity's troubles in the same second as Eva. Then the damage is not Ondra's alone, but also the organisation's, which somebody might stop trusting over one sentence. A message can be deleted, but not once it has been read."""
+id = "article-trouble"
+title = "Everyone knows about the holiday except the plan"
+
+[[extra.article.sections]]
+body = """
+Today the plan writes to no channel, everything is only a simulation. But the best rehearsal does not need it. Pick a quiet Monday, and Ondra sits down in the kitchen with a book. Nobody may ask him anything. Eva's task is to renew a test certificate and pull one file out of the backup, going only by what is written down. Make a note of every "only Ondra knows that". By lunch you will have a more honest list than any meeting would give you.
+
+That list turns into a post, and you can pin it in the channel right away: who does what when somebody is missing, and where the procedure is. You need no plan for that, and it gives nobody away. Add a date, so that everyone can see when somebody last went through it.
+
+Finally, play the [archive handover](/grand-finale/en/simulate/digital-archive-handover/) with the team and look at who learns anything at the end: one person. A post in the channel would go the same road of [signatures and waiting](/grand-finale/en/features/escalation-and-grace/), only then everybody would know at once. Decide whether you want that, or whether telling Eva is enough. If a whole project rests on one of you, read on at the page for [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+id = "article-today"
+title = "A rehearsal Monday, with Ondra in the kitchen"
+
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
@@ -180,6 +271,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
 [[extra.related]]
 description = "A prewritten message reaches the people you name on Matrix or Telegram once the plan decides. It is encrypted only where the messenger really supports it."
 family = "release"
@@ -281,14 +376,24 @@ kind = "effect type"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [extra.task]
 path = "en/connectors/release/#alert-a-person-or-a-team"
@@ -297,7 +402,7 @@ title = "Alert a person or a team"
 [extra.text]
 configure = ["Pick a channel that the people who must take over actually read.", "Write the message: that you are unreachable, who takes over what, and where the runbook is. No secrets.", "Create a webhook for this channel only and keep its address on the plan's host.", "Post a test message and tell the team what it would one day mean."]
 demo = "The archive handover simulation shows the chain every effect must pass, a team notice included: verified silence, the friends' quorum, node agreement and the hold."
-failure = "When Slack or Discord refuses the message, for instance because someone removed the webhook, the host records it against the effect. The plan can also notify the team lead by email."
+failure = "When Slack or Discord refuses the message, for instance because someone removed the webhook, the host records it against the effect. The plan does not try another way, so test the webhook with a trial message from time to time."
 inputs = ["the plan's decision that the effect may run", "a prewritten message and the target channel"]
 interacts = "Usually the first step of an operational handover: it says what is happening and points to the runbook. Access is handed over by the delegation and code connectors, not by a channel message."
 name = "Team notification"
@@ -307,11 +412,11 @@ payload = ["A notice that you are unreachable, and since when.", "Who takes over
 permissions = ["A webhook or bot allowed to post to one channel, not to the whole workspace.", "The webhook address kept on the plan's host only.", "The workspace administrator's consent, where the team's rules require it."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Channel post", "Outcome record"]
 retention = "The effect log keeps the effect's id, the channel, the time of posting and the result. Slack or Discord keeps the channel history under the workspace's settings."
-story = "Ondra alone keeps a small non-profit's servers running, and the team on Slack would only notice his absence once something broke. So he prepared a message for the #ops channel: that he is away, that Eva takes over certificates and backups, and where the runbook is. If Ondra is silent on every healthy channel for two weeks and the hold passes, the message appears in the channel. Eva opens the runbook and on Monday morning knows what to do."
+story = "Ondra alone keeps a small non-profit's servers running, and the team on Slack would only notice his absence once something broke. So he prepared a message for the #ops channel: that he is away, that Eva takes over certificates and backups, and where the runbook is. If Ondra missed the window, friends signed that they could not reach him, the nodes agreed and the hold passed, the message would appear in the channel. Eva would open the runbook and know what to do."
 story_title = "Monday without Ondra"
 threats = "Every channel member reads it, and workspace administrators can export messages; passwords, tokens and personal matters do not belong in it. The webhook address the plan posts through is itself a secret: whoever knows it can post to the channel. A read message cannot be taken back."
 timing = "The message stays in the channel until someone deletes it; nobody can unread it. The host records the effect and never runs it twice. Handing over access is then the job of other connectors, not of this message."
-valid = "Only the plan's decision under this effect's own rule. For a team the condition is often milder than for handing over personal things, but it still requires verified silence on healthy channels and a hold. Your inactivity on Slack starts nothing on its own."
+valid = "Only the plan's decision under this effect's own rule. The conditions are the same as for a handover: verified silence on healthy channels, the friends' quorum, node agreement and a hold with no stand-down. Your inactivity on Slack starts nothing on its own."
 visibility_note = "Every channel member and the workspace administrators see it. It is not public, but it is not private to one person either."
 what = "The plan posts a prepared message to your team's channel: that you cannot be reached, who now takes over what, and where the runbook for handing over services lives. The team does not lose days guessing why you are not answering."
 who = "Members of one Slack or Discord channel, typically a small team that runs servers or a newsroom system with you. Everyone in the channel sees it, including anyone who joins later."

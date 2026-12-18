@@ -38,10 +38,11 @@ sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
 [extra.article]
-characters = 7897
+characters = 8134
 checklist = ["Dej jednomu člověku trasu, místo, kde se otočíš, a čas, kdy chceš být doma.", "Dohodněte se, co udělá, když ten čas mine: komu zavolá a kdy volá 112.", "Podívej se do návodu, jestli tvoje motorka nebo telefon umí nouzové volání a jestli ho máš zapnuté.", "Ulož si do telefonu kontakt pro případ nouze tak, aby se dal najít i na zamčeném displeji, pokud to telefon umí.", "Když změníš trasu, pošli to z první zastávky, než znovu nastartuješ.", "Na výzvu odpovídej až doma, s motorkou v garáži.", "Přehraj si simulaci s oběma lidmi a nech je nahlas říct, co by udělali."]
 minutes = 8
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.zachrankaapp.cz/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/vedome-potvrzeni/"
@@ -89,7 +90,7 @@ title = "Ticho není důkaz: co když vypadne spojení?"
 
 [[extra.article.links]]
 path = "konektory/detekce/pravidelny-heartbeat/"
-title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
 
 [[extra.article.links]]
 path = "akce/upravit-plan/"
@@ -178,6 +179,8 @@ title = "Co má viset na lednici, než vyjedeš"
 body = """
 Grand Finale dnes jen simuluje. Žádnou SMS nepošle, nikoho neupozorní, nehodu nepozná a záchranku nezavolá. Na skutečnou jízdu s ním nepočítej.
 
+V editoru u tohoto plánu najdeš ještě jednu cestu: SOS, které by podepsal sám Jonas. Nečeká na konec okna, jen na shodu dvou ze tří serverů, a upozornění by dostali oba jeho lidé. I tohle je dnes jen simulace a volání na 112 nenahradí.
+
 Když se něco stane tobě nebo někomu před tebou, volej [tísňovou linku 112](https://digital-strategy.ec.europa.eu/en/policies/112). Funguje v celé Evropské unii. Budou se ptát, kde jsi. Pomůže číslo silnice, směr jízdy, nejbližší obec nebo kilometr, pokud ho u cesty najdeš. Když to nevíš, volej i tak.
 
 Telefon voz v kapse bundy, ne v brašně na nádrži: po pádu může motorka skončit jinde než jezdec. V Česku se hodí mít v telefonu [aplikaci Záchranka](https://www.zachrankaapp.cz/), která s voláním o pomoc pošle i tvou polohu. Nainstaluj si ji a projdi doma, ne až v příkopu.
@@ -248,6 +251,10 @@ view = "timeline"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
 
 [[extra.related_audiences]]
 description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Neznámý stav není mlčení · Pravidelné výzvy"

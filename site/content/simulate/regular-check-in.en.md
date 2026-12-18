@@ -324,6 +324,18 @@ title = "Living alone: answer now and then, and keep your peace"
 path = "en/for/"
 title = "Who it is for"
 
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."
 id = "deliberate-confirmation"

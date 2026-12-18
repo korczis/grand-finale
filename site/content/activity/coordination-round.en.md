@@ -214,6 +214,14 @@ title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 path = "en/for/conflict-zones/"
 title = "When infrastructure fails and then comes back"
 
+[[extra.read_in]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

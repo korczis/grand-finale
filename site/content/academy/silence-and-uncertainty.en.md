@@ -189,7 +189,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -376,6 +376,14 @@ title = "Contact outage: unknown, not escalation"
 [[extra.read_in]]
 path = "en/for/motorcycle-riders/"
 title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-codes/"
+title = "Recovery codes and backup keys for the people close to you"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."

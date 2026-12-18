@@ -4,8 +4,8 @@
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
 <header class="mb-8">
-  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ex.intro | markdown(inline=true) | safe }}</p>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ex.intro | markdown(inline=true) | safe }}</p>
 </header>
 {#- "What happens when ...": one plan, every engine run on it. The situation and the step live in
     the URL (?case=<scenario>&step=N). Graph, timeline, explanation, rule and the run in the
@@ -13,17 +13,17 @@
     JavaScript the comparison below and the reference run carry every fact. -#}
 <div x-data="gfCases({{ ex.cases | json_encode() }}, '{{ ex.reference }}', true)" @keydown.window="key($event)" data-cases>
 <section aria-labelledby="cases-h">
-  <h2 id="cases-h" class="text-2xl font-bold text-heading"><a href="#cases-h" class="hover:text-fg-brand">{{ trans(key="how_cases_h", lang=lang) }}</a></h2>
-  <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="how_cases_lead", lang=lang) }}</p>
+  <h2 id="cases-h" class="gf-h2"><a href="#cases-h" class="hover:text-fg-brand">{{ trans(key="how_cases_h", lang=lang) }}</a></h2>
+  <p class="mt-2 text-base text-body">{{ trans(key="how_cases_lead", lang=lang) }}</p>
   <div role="alert"><template x-if="failed"><p class="mt-3 flex flex-wrap items-center gap-3 text-base text-fg-danger-strong" data-case-error><span>{{ trans(key="how_load_error", lang=lang) }} <code class="break-all" x-text="failed"></code></span><button type="button" @click="restore(true)" class="inline-flex min-h-11 items-center rounded-base border border-default px-4 font-medium text-heading hover:bg-neutral-secondary-soft" data-retry>{{ trans(key="how_retry", lang=lang) }}</button></p></template></div>
   <div role="status"><template x-if="adjusted"><p class="mt-3 text-base text-body" data-adjusted>{{ trans(key="how_adjusted", lang=lang) }}</p></template></div>
 </section>
 
 {% set p_nav = true %}{% include "gf/parts/player.html" %}
 
-<section class="mt-12" aria-labelledby="compare-h" data-compare>
-  <h2 id="compare-h" class="text-2xl font-bold text-heading"><a href="#compare-h" class="hover:text-fg-brand">{{ trans(key="how_compare_h", lang=lang) }}</a></h2>
-  <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="how_compare_lead", lang=lang) }}</p>
+<section class="gf-section" aria-labelledby="compare-h" data-compare>
+  <h2 id="compare-h" class="gf-h2"><a href="#compare-h" class="hover:text-fg-brand">{{ trans(key="how_compare_h", lang=lang) }}</a></h2>
+  <p class="mt-2 text-base text-body">{{ trans(key="how_compare_lead", lang=lang) }}</p>
   <div class="mt-4 overflow-x-auto rounded-base border border-default" tabindex="0" role="region" aria-label="{{ trans(key='how_table', lang=lang) }}">
     <table class="w-full min-w-[44rem] text-left text-base sm:text-sm text-body">
       <thead class="bg-neutral-secondary-soft text-sm text-heading"><tr><th scope="col" class="px-4 py-3">{{ trans(key="how_case_pick", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_end", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_decided", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_when", lang=lang) }}</th><th scope="col" class="px-4 py-3">{{ trans(key="how_col_left", lang=lang) }}</th></tr></thead>
@@ -36,10 +36,10 @@
   </div>
 </section>
 </div>
-<section class="mt-12" aria-labelledby="kinds">
-  <h2 id="kinds" class="mb-3 text-2xl font-bold text-heading"><a href="#kinds" class="hover:text-fg-brand">{{ trans(key="node_kinds", lang=lang) }}</a></h2>
+<section class="gf-section" aria-labelledby="kinds">
+  <h2 id="kinds" class="gf-h2 mb-3"><a href="#kinds" class="hover:text-fg-brand">{{ trans(key="node_kinds", lang=lang) }}</a></h2>
   <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-steps>{% for k in ex.node_kinds %}
-    <li id="kind-{{ k.kind }}" class="rounded-base border border-default bg-neutral-primary p-4" data-kind="{{ k.kind }}"><h3 class="text-base font-semibold text-heading"><a href="#kind-{{ k.kind }}" class="hover:text-fg-brand hover:underline">{{ loop.index }}. {{ k.name }}</a></h3><p class="mt-1 text-base text-body">{{ k.text }}</p>
+    <li id="kind-{{ k.kind }}" class="gf-card" data-kind="{{ k.kind }}"><h3 class="text-base font-semibold text-heading"><a href="#kind-{{ k.kind }}" class="hover:text-fg-brand hover:underline">{{ loop.index }}. {{ k.name }}</a></h3><p class="mt-1 text-base text-body">{{ k.text }}</p>
       {%- if k.steps | length > 0 %}<p class="mt-2 flex flex-wrap gap-1" data-kind-steps>{% for t in k.steps %}<a href="#s{{ t.n }}" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-base bg-neutral-secondary-medium px-2 text-sm font-semibold text-heading hover:bg-brand-softer hover:text-fg-brand" title="{{ t.label }}">{{ trans(key="sim_step", lang=lang) }} {{ t.n }}</a>{% endfor %}</p>{% endif %}</li>{% endfor %}
   </ol>
   <details class="mt-3 text-base sm:text-sm" data-engineers>
@@ -53,8 +53,8 @@
   </details>
   <p class="mt-3 text-base sm:text-sm"><a class="inline-flex min-h-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.model_path }}">{{ trans(key="declared_inferred", lang=lang) }}</a> · <a class="inline-flex min-h-11 min-w-11 items-center text-fg-brand underline" href="{{ base }}{{ ex.rules_path }}">{{ trans(key="section_rules", lang=lang) }}</a></p>
 </section>
-<section class="mt-10" aria-labelledby="ref">
-  <h2 id="ref" class="mb-3 text-2xl font-bold text-heading"><a href="#ref" class="hover:text-fg-brand">{{ trans(key="how_record_h", lang=lang) }}</a></h2>
+<section class="gf-section" aria-labelledby="ref">
+  <h2 id="ref" class="gf-h2 mb-3"><a href="#ref" class="hover:text-fg-brand">{{ trans(key="how_record_h", lang=lang) }}</a></h2>
   <figure class="gf-svg mb-4 hidden overflow-hidden rounded-base border border-default sm:block" role="group" aria-label="{{ trans(key='timeline', lang=lang) }}" data-how-timeline>{#- The figure names it in the page's language; the drawing's own name is for its file. -#}{{ load_data(path="static/" ~ ex.sim.timeline, format="plain") | replace(from='role="img" aria-label="timeline ' ~ ex.sim.scenario ~ '"', to='aria-hidden="true"') | safe }}</figure>
   <div data-reference>{% set t_play = false %}{% set t_ids = true %}{% include "gf/parts/timeline.html" %}</div>
 </section>

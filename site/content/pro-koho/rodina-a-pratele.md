@@ -59,6 +59,7 @@ characters = 7674
 checklist = ["Řekni kamarádce jasně ano, nebo ne. Mlčky přikývnout nestačí.", "Zapiš si dvě další cesty k ní: pevnou linku, sousedku, práci nebo sestru.", "Zeptej se jí, jak vypadá její běžné ticho a kdy telefon schválně vypíná.", "Domluvte se, jak poznáš, že je žádost pravá.", "Až se plán zeptá, nejdřív hledej a teprve potom podepisuj.", "Zkus si v simulaci oba podpisy a podívej se, co který udělá."]
 minutes = 7
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "pravidla/atestace-pritele/"
@@ -362,7 +363,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -482,7 +483,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.connectors_release]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -660,6 +661,10 @@ title = "Žiješ sám: občas odpovíš a máš svůj klid"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/detekce/pristupovy-klic/"
+title = "Potvrzení přístupovým klíčem bez hesla"
 
 [[extra.related_audiences]]
 description = "Sdílí: Přítel potvrzuje pod vlastní identitou · Důvěryhodné kontakty · Eskalace a ochranná lhůta"

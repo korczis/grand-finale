@@ -212,6 +212,50 @@ title = "Can the operator bypass the rules?"
 path = "en/for/"
 title = "Who it is for"
 
+[[extra.read_in]]
+path = "en/connectors/detection/mobile-push-check-in/"
+title = "Check in from a phone notification with one tap"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
+
+[[extra.read_in]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.read_in]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.read_in]]
+path = "en/connectors/release/authorized-workflow-execution/"
+title = "Running one pre-authorized automated workflow"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
+
+[[extra.read_in]]
+path = "en/connectors/release/blog-post-publication/"
+title = "A prepared blog or CMS post, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/ssh-key-handover/"
+title = "SSH access to your servers without sharing your key"
+
 [extra.source]
 path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs"

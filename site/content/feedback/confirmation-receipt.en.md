@@ -166,6 +166,18 @@ id = "challenge-notice"
 path = "en/feedback/challenge-notice/"
 title = "Challenge notice: the plan asks whether you are well"
 
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/connectors/detection/pgp-signed-challenge/"
+title = "Signing the challenge with your PGP key"
+
+[[extra.read_in]]
+path = "en/connectors/detection/signed-webhook/"
+title = "Checking in with a signed webhook from your own tool"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -248,7 +260,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

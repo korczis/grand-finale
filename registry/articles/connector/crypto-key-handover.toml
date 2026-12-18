@@ -1,0 +1,105 @@
+# Cryptographic key handover: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Rozhodni u každého klíče, jestli má druhý číst starý obsah, nebo podepisovat nový.",
+  "Zašifruj jeden obyčejný soubor pro vás oba a zeptej se, jestli se otevřel.",
+  "Ulož odvolací certifikát na jiné místo než klíč.",
+  "Ověř si, že máš kopii klíče, kterou jde opravdu otevřít, a že znáš její heslo.",
+  "Smaž zprávy, které už nikdo nepotřebuje a které by mohly někomu ublížit.",
+]
+en.checklist = [
+  "Decide for each key whether the other person is to read old content or sign something new.",
+  "Encrypt one ordinary file for both of you and ask whether it opened.",
+  "Store the revocation certificate somewhere other than the key.",
+  "Make sure you have a copy of the key that really opens, and that you know its passphrase.",
+  "Delete messages that nobody needs any more and that could hurt someone.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Druhý zámek na každé nové zprávě"
+en.title = "A second lock on every new message"
+cs.body = """
+Marek ukládá zprávu od zdroje a program se zeptá, pro koho ji má zašifrovat. Dosud volil jen sebe. Když k tomu přidá klíč editorky Jany, jeho den se nijak nezmění. Jana nic nevidí, protože soubor leží u něj na disku. Jedno si ale pohlídej: OpenPGP do souboru běžně zapíše, pro které klíče je zamčený, takže kdo získá Markův disk, může poznat i Janu. Kdyby ho ale jednou dostala, otevře ho vlastním klíčem a ten Markův vůbec nepotřebuje. Takhle má fungovat i [šifrovaný archiv](connector:encrypted-archive).
+
+Zbývá to, co vzniklo dřív. Starou poštu zamkl Marek jen pro sebe. Může ji po kouskách otevřít a zamknout znovu pro oba. Přitom zjistí, že řadu zpráv nemá proč schovávat. Co smaže dnes, nemusí nikdo hlídat ani předávat.
+
+Na konci mu zůstane malý zbytek, který přešifrovat nestihl. Teprve kvůli němu má smysl uvažovat o předání samotného klíče. Je dobré vidět to v tomhle pořadí: nejdřív míň obsahu, potom dva zámky a klíč až nakonec.
+"""
+en.body = """
+Marek is saving a message from a source, and the program asks whom to encrypt it for. Until now he chose only himself. If he adds the key of his editor Jana, nothing in his day changes. Jana sees nothing, because the file lies on his disk. Mind one thing, though: OpenPGP normally writes into the file which keys it is locked for, so whoever gets Marek's disk may recognise Jana too. But if she received it one day, she would open it with her own key and would not need Marek's at all. An [encrypted archive](connector:encrypted-archive) is meant to work the same way.
+
+That leaves what came before. Marek locked his old mail for himself alone. He can open it bit by bit and lock it again for both. Along the way he finds that there is no reason to keep many of the messages. What he deletes today nobody has to guard or hand over.
+
+In the end he is left with a small remainder he had no time to encrypt again. Only because of that does it make sense to think about handing over the key itself. It helps to see it in this order: less content, then two locks, and the key last of all.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Číst minulost, nebo podepisovat budoucnost?"
+en.title = "Reading the past or signing the future?"
+cs.body = """
+Zeptej se, co má ten druhý s klíčem dělat. Pokud má číst, co už existuje, stačí mu obsah zamčený i pro něj. Pokud má podepisovat nové věci, tvůj klíč mu nedávej nikdy. Ať podepisuje svým a ty předem oznam, že po tobě přijde on. Jinak by svět viděl tvůj podpis pod něčím, co jsi nikdy nečetl.
+
+Předat klíč dává smysl jen tam, kde nejde ani jedno. I tehdy dej co nejmíň. OpenPGP umí oddělit podklíč pro šifrování od podklíče pro podpisy. S tím prvním přečte Jana archiv, ale nepodepíše se jako Marek.
+
+Cena je v obou případech jiná. Dva zámky stojí trochu práce u každého souboru a Jana musí svůj klíč opravdu opatrovat. Předaný klíč nestojí skoro nic dnes a všechno potom, protože otevře i to, na co jsi zapomněl. Jestli k němu patří další věci, třeba přístup do archivu a návod, hodí se spíš [balíček pro obnovu](connector:recovery-package).
+"""
+en.body = """
+Ask what the other person is to do with the key. If they are to read what already exists, content locked for them as well is enough. If they are to sign new things, never give them your key. Let them sign with their own, and announce in advance that they come after you. Otherwise the world would see your signature under something you never read.
+
+Handing over the key makes sense only where neither is possible. Even then, give as little as you can. OpenPGP can keep the subkey for encryption apart from the one for signatures. With the first, Jana reads the archive but cannot sign as Marek.
+
+The price is different in each case. Two locks cost a little work with every file, and Jana really has to take care of her key. A key handed over costs almost nothing today and everything later, because it also opens what you have forgotten about. If other things go with it, such as access to the archive and instructions, a [recovery package](connector:recovery-package) suits better.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Klíč je na místě a chce heslo"
+en.title = "The key is there and wants a passphrase"
+cs.body = """
+Jana balíček otevře, načte Markův klíč a program se zeptá na heslo. Marek ho psal každý den, a právě proto ho v návodu nezmínil. Bez něj je celý soubor k ničemu. Jindy žije klíč v hardwarovém tokenu, ze kterého ho ven nedostane ani majitel. V balíčku pak leží stará kopie, nebo nic.
+
+Odhalí to jen zkouška. Vytvoř cvičný klíč, který nic nechrání, zamkni ho pro Janu a ať s ním otevře jeden soubor. U toho pravého si totéž vyzkoušej sám na svém počítači.
+
+Lidé se mýlí i v tom, co dokáže odvolání. Řekne ostatním, ať klíč dál nepoužívají. Staré zprávy ale nezamkne: kdo má kopii, čte je pořád. Přečtené jméno zdroje už nikdo nesmaže. Nejvíc tím riskují ti, kdo psali Markovi a o Janě nikdy neslyšeli. Dokud může, má se jich zeptat on. Co redakce zdrojům dluží, musí posoudit její právník, ne plán. Víc o tom říká stránka pro [novináře](audience:journalists).
+"""
+en.body = """
+Jana opens the bundle, loads Marek's key, and the program asks for a passphrase. Marek typed it every day, and for that very reason he did not mention it in the instructions. Without it the whole file is useless. Or the key lives in a hardware token, and not even its owner can get it out. The bundle then holds an old copy, or nothing.
+
+Only a trial shows this. Make a practice key that protects nothing, lock it for Jana and let her open one file with it. With the real one, try the same by yourself on your own computer.
+
+People are also mistaken about what a revocation does. It tells others not to use the key any more. But it does not lock old messages: whoever has a copy can go on reading them. Nobody can erase the name of a source once it has been read. Those who risk most are the people who wrote to Marek and never heard of Jana. While he can, he is the one who should ask them. What the newsroom owes its sources is for its lawyer to judge, not for the plan. The page for [journalists](audience:journalists) says more.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Jeden soubor, dva klíče"
+en.title = "One file, two keys"
+cs.body = """
+Vezmi fotku, na které nezáleží, a zašifruj ji pro sebe i pro člověka, kterému věříš. Otisky klíčů si předtím přečtěte nahlas při setkání. Když se mu fotka otevře, máš dnes a s běžnými nástroji hotovou většinu toho, co má tenhle konektor jednou umět.
+
+Pak si vytvoř odvolací certifikát a ulož ho zvlášť. Nic s ním nejde přečíst, ale kdo ho najde, může tvůj klíč prohlásit za neplatný. Nenechávej ho proto v poštovní schránce.
+
+Do plánu žádný klíč nedávej. Tahle verze jen simuluje s vymyšleným dokumentem a [šifrování pro příjemce](feature:encrypted-bundle) je zatím návrh. Přesto si pusť [Petřin návrat](simulation:confidential-bundle). Přátelé podepsali, servery se shodly a běžela lhůta 24 hodin. Petra se ozvala po 11 hodinách a její podpis všechno zastavil. U klíče je to opravdu poslední chvíle, kdy tvoje slovo něco změní. O tom, jak dlouhé čekání by stačilo tobě, rozhodni u nastavení [ochranné lhůty](feature:escalation-grace).
+"""
+en.body = """
+Take a photo that does not matter and encrypt it for yourself and for a person you trust. Before that, read each other your key fingerprints aloud when you meet. If the photo opens for them, you have done most of what this connector is meant to do one day, with ordinary tools and today.
+
+Then make a revocation certificate and store it separately. Nothing can be read with it, but whoever finds it can declare your key invalid. So do not leave it in your mailbox.
+
+Put no key into the plan. This version only simulates with a made-up document, and [encryption for the recipient](feature:encrypted-bundle) is still a proposal. Play [Petra's return](simulation:confidential-bundle) all the same. Her friends had signed, the nodes had agreed and a hold of 24 hours was running. Petra spoke up after 11 hours, and her signature stopped everything. With a key this really is the last moment when your word changes anything. Decide how long a wait would be enough for you when you set [the hold](feature:escalation-grace).
+"""
+
+[[question]]
+cs.q = "Platí to i pro klíče ke kryptoměnám?"
+en.q = "Does this go for cryptocurrency keys too?"
+cs.a = "Ne. Seed ani klíč peněženky do balíčku nedávej a nikomu neposílej ani jejich část. Kdo je uvidí, může všechno převést a nikdo to nevrátí. Technicky pomáhají peněženky, které chtějí víc podpisů. Komu majetek připadne, řeší zákon, závěť a [notář](out:czech-notaries), ne plán."
+en.a = "No. Put neither a seed phrase nor a wallet key into a bundle, and send nobody even a part of one. Whoever sees it can move everything, and nobody will return it. Technically, wallets that need several signatures help. Who the property goes to is settled by the law, a will and [a notary](out:czech-notaries), not by the plan."
+
+[[question]]
+cs.q = "Má Jana vědět, že archiv jednou může dostat?"
+en.q = "Should Jana know that she may receive the archive one day?"
+cs.a = "Ano, a má mít možnost odmítnout. Spolu s obsahem na ni přejde starost o lidi, kteří jsou v něm. Musí taky opatrovat [vlastní klíč](guide:register-key), jinak si nic neotevře. Co role obnáší, si přečtěte na stránce o [příjemci](guide:recipient)."
+en.a = "Yes, and she should be able to refuse. Together with the content she takes on the care for the people in it. She also has to look after [her own key](guide:register-key), or she will open nothing. Read together what the role involves on the page about [the recipient](guide:recipient)."

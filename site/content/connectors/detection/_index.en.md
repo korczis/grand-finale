@@ -18,6 +18,165 @@ readers = ["everyone"]
 title_tag = "Detection connectors · Grand Finale"
 view = "overview"
 
+[extra.article]
+characters = 8256
+checklist = ["Go over last week and write down which messages you really read every day.", "From that list pick two ways that depend on neither the same phone nor the same employer.", "Decide how many ways must verifiably work before your silence means anything.", "Choose people who do not hear about you from one another.", "Agree with them how they will know your voice, not just a message from your number.", "Turn on a second sign-in step for the mailbox you decided to use.", "Play an outage and ask yourself whether a pause would suit you better than a question to friends."]
+minutes = 8
+outside = []
+title = "How to choose"
+
+[[extra.article.links]]
+path = "en/connectors/detection/provider-health-observer/"
+title = "When mail or the SMS gateway is down, silence does not count"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.article.links]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.article.links]]
+path = "en/connectors/detection/signed-git-commit/"
+title = "Checking in with a signed Git commit"
+
+[[extra.article.links]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.article.links]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.article.links]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
+[[extra.article.links]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.article.links]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
+[[extra.article.links]]
+path = "en/simulate/contact-outage/"
+title = "Simulation: Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.article.links]]
+path = "en/feedback/unknown-state/"
+title = "Unknown state: the plan does not know, so it stops"
+
+[[extra.article.links]]
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
+[[extra.article.links]]
+path = "en/features/evidence-verification/"
+title = "Evidence verification"
+
+[[extra.article.links]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.questions]]
+a = "No, in the sample plans one valid answer by any of them is enough. You can set a plan more strictly, so that it wants two [confirmations](/grand-finale/en/glossary/#confirmation). But bear in mind that then one broken way will spoil even an honest answer. We do not recommend it to begin with."
+q = "Do I have to answer by every way the plan asked?"
+
+[[extra.article.questions]]
+a = "As long as they have it unlocked, they can copy the code and the plan will believe you answered. They can even stop a handover that is waiting. Tell your friends, block the SIM and the mailbox, and [register a new key](/grand-finale/en/actions/register-a-key/) in a new version of the plan as soon as you can."
+q = "What if somebody takes my phone?"
+
+[[extra.article.questions]]
+a = "It cannot. It only sees that the code or the signature fits. What it can withstand and what it cannot is described in the [threat model](/grand-finale/en/architecture/threat-model/). If you face something like that, an arrangement with a person who knows your voice and what to ask is stronger."
+q = "Can the plan tell that somebody is forcing me to answer?"
+
+[[extra.article.questions]]
+a = "Because your computer can be online without you. The rule that [activity is not a confirmation](/grand-finale/en/rules/activity-is-not-confirmation/) also protects you: the plan has no need to look at what you do all day. One answer given on purpose is all it wants."
+q = "Why is being online not enough?"
+
+[[extra.article.sections]]
+body = """
+You have probably come here asking how you will check in with the [plan](/grand-finale/en/glossary/#plan). That is only half of it. The other half is: **who will show that the way to me worked when I do not answer?** Without it every silence is just a blank, and the plan may conclude nothing from it.
+
+Think of a doorbell. When nobody opens, the people may be out, or the bell may be broken. From the street it looks the same. The usual reaction is to buy a better bell. Here you also need somebody who tries it regularly. That is why, next to e-mail and signatures, the detection connectors include [a monitor that tests the mail and the gateways](/grand-finale/en/connectors/detection/provider-health-observer/).
+
+So you are choosing three things together: your voice, a watch over the way, and people who step in when the voice is missing. None of them can replace another. The monitor does not know you, a [friend](/grand-finale/en/glossary/#friend) does not know the state of a gateway, and a signature says nothing about a day when you did not sign. Only together do they make [a silence that may be counted](/grand-finale/en/rules/unknown-is-not-silence/)."""
+id = "article-why"
+title = "Two questions instead of one"
+
+[[extra.article.sections]]
+body = """
+**You copy a code.** A code proves that somebody read the message. That it was you is proved only as well as you guard the mailbox or the phone. [The code from an e-mail](/grand-finale/en/connectors/detection/email-check-in/) suits a person who sits by their mail. [The code from a text](/grand-finale/en/connectors/detection/sms-check-in/) suits one who is out and about and has data only now and then.
+
+**You sign with a key.** A signature proves that you [hold](/grand-finale/en/glossary/#hold) the key, and it does not matter which way the answer travels. Of this whole group the simulation answers in just one manner today, with [a signed commit in Git](/grand-finale/en/connectors/detection/signed-git-commit/). A blockchain wallet is only documented: the simulation uses it to show that an ordinary payment confirms nothing.
+
+**Others sign.** [Friends with keys of their own](/grand-finale/en/connectors/detection/trusted-friend-attestation/) say whether they reached you. [An independent witness](/grand-finale/en/connectors/detection/independent-witness/) should also be someone who gains nothing from the plan. In today's simulation, though, they sign just like any other friend and nobody checks their independence.
+
+**Machines watch.** [The window observer](/grand-finale/en/connectors/detection/check-in-window-observer/) decides whether an answer came in time, late, or whether it cannot be told. [Independent servers](/grand-finale/en/connectors/detection/distributed-node-agreement/) then check that they all see the same records. They say nothing about you. And [a regular signal from a device](/grand-finale/en/connectors/detection/scheduled-heartbeat/) is here mostly as a warning, for it reports only that the device is running.
+
+The rest is **a mere proposal and not in the simulation at all**: phone notifications, Telegram, Matrix, Slack and Discord, passkeys, PGP signatures, both kinds of webhook, and documents from a court or a registry office. Take them as an answer to where this may be heading, not as an offer."""
+id = "article-choose"
+title = "Code, signature, person and monitor"
+
+[[extra.article.sections]]
+body = """
+E-mail and SMS look like a good pair. They are two networks, two companies and two different kinds of outage. Yet you read both on the same phone. If it falls in a river, the monitor goes on reporting, quite honestly, that the mail and the gateway are running. The silence counts and the plan asks your friends. That is not a fault, just something to know beforehand. Ways that live in different places make a better pair: a phone and a work computer, for example.
+
+Each further way adds more than comfort, it also adds a door. In all the sample plans a single valid answer by any way is enough. Whoever gets into the weakest of them can answer for you and silence the whole plan. So add ways you really guard. Three half-forgotten mailboxes are worse than one you live in. A signature alone does not cure this: as long as a code will also do, whoever reads the message gets in.
+
+Next, set how many ways must verifiably work. For Jana it is two of three ways, for Klára in the mountains one of two ways is enough, and Mai has only one. A stricter setting means more [pauses](/grand-finale/en/glossary/#pause) and fewer mistakes. A milder one means the opposite. Which is worse for you will show in [the run where a gateway fails](/grand-finale/en/simulate/contact-outage/).
+
+Take the same care with people. A couple who tell each other everything are two signatures but one source. A sister and a colleague who hardly know each other are better. In the same way, three servers with one company go down together. The number is reassuring, but what matters is what they have in common."""
+id = "article-together"
+title = "Two ways in one pocket"
+
+[[extra.article.sections]]
+body = """
+The usual mistake is to choose by a good day. At your desk a signature is child's play and work mail is the fastest way. But the plan will need you most when you are not at that desk. The work mailbox goes when the job goes, and the key stays in a locked office. Ask which of these you could manage ill, on a borrowed phone and without a charger.
+
+The second mistake is to trust green marks. A "sent" notice, two ticks by a text or an opened link are not your voice. Machines can produce them alone, as you can see in the run where [automatic tools work in place of Tomáš](/grand-finale/en/use-cases/activity-is-not-proof/). The monitor of the ways does not know everything either. It can tell that a gateway was working. It cannot tell spam, a muted ringer or a phone in a drawer.
+
+A provider's page that says "all systems normal" helps even less. It speaks for the whole service, not for your mailbox. So a test should travel as nearly as possible the way the plan asks. And since a monitor can fall silent too, it needs watching as well: when its report is missing, that is taken as uncertainty, not as good news.
+
+The third mistake is more likely to be somebody else's doing. Once people know you answer with a code, anyone can pose as the plan. A message is not genuine just because it asks for a code. Do not follow the link in it. If something seems odd, say it came on an unusual day, open the plan yourself the way you always do and see whether it really asked. The plan never wants your password, your payment card or a code from your bank.
+
+And the last one: a plan with no monitors at all feels calm, because it bothers nobody. In truth every silence of yours ends in an [unknown state](/grand-finale/en/feedback/unknown-state/) and your friends learn nothing."""
+id = "article-trouble"
+title = "You are choosing for your worst week"
+
+[[extra.article.sections]]
+body = """
+All of this is still a simulation, so nobody will send you a real check-in. But you can test yourself. Ask a friend to send you one word some time in the coming days, by the way you picked, without saying when. Your part is to copy it back. You will see how long it takes you to notice. That tells you how long a [window](/grand-finale/en/glossary/#window) you need, better than any table could. Try it in a week when you are travelling, too.
+
+Try the other half in the same spirit. Ask the people you would write into the plan what they would do if you did not pick up. If all they can think of is ringing again, you still need somebody who can call round. Ask the most reliable one in particular who would stand in for them on holiday. What exactly the plan will want from them you can go through together in the lesson on [people you trust](/grand-finale/en/academy/trusted-people/).
+
+If you want to understand what happens to an answer afterwards, all the checks are listed under [evidence verification](/grand-finale/en/features/evidence-verification/). Once you have both the ways and the people, it makes sense to think about what should go to whom. That is the business of the [other family of connectors](/grand-finale/en/connectors/release/)."""
+id = "article-start"
+title = "A test on an ordinary Tuesday"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"
@@ -425,7 +584,7 @@ use_case_titles = ["A regular check-in: you answer and nothing happens", "Forged
 use_cases = ["regular-check-in", "forged-replies", "late-reply"]
 valid = "Only a signature by a key you registered in the plan beforehand, over a challenge with the plan's fingerprint, the cycle number and a nonce, with user verification (fingerprint, face or PIN) and for the plan page's address. The time the host received the signature decides. Merely opening the page or signing in without the challenge confirms nothing."
 what = "You open the plan's page and confirm the challenge with a passkey, the same way you sign in to your bank or email. Your device signs the fresh challenge and the page's address with a key that never leaves it. From the signature the plan learns it was you, now, and on the right page."
-who = "Anyone who already uses passkeys or wants no passwords: families, people without a technical background, and journalists who want protection against phishing. Anyone who does not want to rely on one device registers two keys."
+who = "Anyone who already uses passkeys or wants no passwords: families, people without a technical background, and journalists who want protection against phishing. Anyone who does not want to rely on one device adds a second channel and answers there with a code."
 words = "Přístupový klíč (passkey) Passkey Přístupový klíč (passkey) · Potvrzení přístupovým klíčem bez hesla · Passkey · Checking in with a passkey, no password · heslo · password · hesel · hesla · přihlašovací údaje · passkey · webauthn · přístupový klíč Input connectors Confirm with a signature"
 
 [[extra.items]]
@@ -541,7 +700,7 @@ use_cases = ["activity-not-proof", "regular-check-in"]
 valid = "A heartbeat is recorded as activity when it comes from a registered source. The host's time of receipt counts. It never confirms a cycle, not even when it arrives right inside the window."
 what = "A heartbeat is a regular signal from a device or script: a phone, a server or a scheduled job pings every hour. It is tempting because it takes no effort. That is exactly why it is not confirmation. The plan records a heartbeat as automated activity, shows it on the timeline, and only your signed answer confirms the cycle."
 who = "Anyone who wishes the plan would confirm itself. This connector exists mostly to show why that cannot work, and what a heartbeat can tell you instead."
-words = "Pravidelný heartbeat Scheduled heartbeat Pravidelný heartbeat · Pravidelný heartbeat: proč automat nepotvrdí, že žiješ · Scheduled heartbeat · A scheduled heartbeat, and why automation cannot confirm you Input connectors Watch systems and availability"
+words = "Pravidelný heartbeat Scheduled heartbeat Pravidelný heartbeat · Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty · Scheduled heartbeat · A scheduled heartbeat, and why automation cannot confirm you Input connectors Watch systems and availability"
 
 [[extra.items]]
 description = "It watches every window to its close: what arrived on time or late, and whether the channels stayed healthy. Only silence on a healthy channel is a miss."
@@ -561,7 +720,7 @@ status_label = "simulated"
 title = "Check-in window observer"
 use_case_titles = ["A late reply stops the cycle", "Contact outage: unknown, not escalation", "A regular check-in: you answer and nothing happens"]
 use_cases = ["late-reply", "contact-outage", "regular-check-in"]
-valid = "Only an answer the host received between opening and closing belongs to the window. A miss counts only when the health of every challenge channel was verified for the whole window. An answer received after closing is recorded as late and no longer confirms the window."
+valid = "Only an answer the host received between opening and closing belongs to the window. A miss counts only when the health of every challenge channel was verified for the whole window. An answer received after closing no longer confirms the window, but a valid one still stops the cycle until the hold ends."
 what = "Every challenge opens a window in which you can answer. The window observer watches when it opened and closed, what arrived in it, and whether the channels were provably healthy throughout. That gives one of three outcomes: confirmed, missed or unknown. Missed is only silence on channels that worked for the whole window; everything else is unknown, and the plan waits."
 who = "Anyone who does not want a mail or network outage to look like their silence. Especially people with unreliable connections: journalists on the road, people in conflict zones."
 words = "Pozorovatel okna Check-in window observer Pozorovatel okna · Pozorovatel okna: kdy je ticho zmeškání a kdy jen neznámo · Check-in window observer · A window observer: when silence is a miss, and when it is unknown Input connectors Watch systems and availability"
@@ -630,7 +789,7 @@ status_label = "simulated"
 title = "Trusted friend attestation"
 use_case_titles = ["A friend's confirmation closes the cycle", "Passing a digital archive to a designated recipient", "Contact outage: unknown, not escalation", "A planned absence: a stand-down ahead is not enough"]
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
-valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; one confirmation that you are fine is enough to close the cycle."
+valid = "Only an answer signed by a friend's key you registered beforehand, bound to the current cycle and a fresh challenge. What counts is when the plan's host received it. At least as many friends as the plan requires must agree they could not reach you; in the sample plans one signature that somebody reached you is enough to close the cycle."
 what = "When you miss a window, the plan asks the friends you put in it yourself. Each signs a simple answer: I reached them, or I did not. One confirmation that you are fine closes the cycle. For the plan to go further, an agreed number of friends must all say they could not reach you."
 who = "Anyone with a few people who would notice they had gone quiet: family, close friends, colleagues in a newsroom. It also suits places where technology may fail you while the people around you remain."
 words = "Potvrzení od důvěryhodných přátel Trusted friend attestation Potvrzení od důvěryhodných přátel · Když se neozveš: potvrzení od přátel, kterým věříš · Trusted friend attestation · Friends you trust confirm whether they reached you · přítel · přátel · přátelé · friend · friends Input connectors A person or a document vouches"
@@ -732,24 +891,19 @@ path = "en/connectors/release/"
 title = "Release connectors"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
-
-[[extra.tags]]
-id = "evidence"
-path = "en/topics/evidence-and-signatures/"
-title = "Evidence and signatures"
 
 [[extra.tree]]
 alt = "odpovedet-na-vyzvu"

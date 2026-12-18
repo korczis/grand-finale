@@ -326,6 +326,34 @@ title = "A confidential bundle and a stand-down in the hold"
 path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
 
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/legal-document-verification/"
+title = "A legal document as a plan condition, never authorization"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-visibility-change/"
+title = "Making a private repository public if you go silent"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-recording/"
+title = "A voice or video message for your people, for later"
+
+[[extra.read_in]]
+path = "en/connectors/release/email-message/"
+title = "An automatic email to your people if you stop checking in"
+
+[[extra.read_in]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
+
+[[extra.read_in]]
+path = "en/connectors/release/credential-handover/"
+title = "Handing over a password to someone you trust"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"

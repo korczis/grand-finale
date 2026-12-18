@@ -67,7 +67,7 @@ You decide when your friends are asked and how long to wait. Before any effect a
 
 ## <a id="evidence-verification"></a>Evidence verification
 
-Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing.
+Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing.
 
 - Status: `implemented`
 - Limits: Watching the health of real channels is still only proposed.

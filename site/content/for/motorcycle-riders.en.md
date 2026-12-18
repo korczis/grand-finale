@@ -38,10 +38,11 @@ sim = "en/simulate/contact-outage/"
 title = "Contact outage: unknown, not escalation"
 
 [extra.article]
-characters = 9409
+characters = 9705
 checklist = ["Give one person your route, the place where you turn back and the time you mean to be home.", "Agree what they do once that time has passed: whom they ring, and when they call 112.", "Look in the manual to see whether your motorcycle or phone can make an emergency call, and whether you have it switched on.", "Save an emergency contact so that it can be found on the locked screen, if your phone allows that.", "If you change the route, send word from the first stop, before you start the engine again.", "Answer the check-in only at home, with the motorcycle in the garage.", "Play the simulation with both people and have them say aloud what they would do."]
 minutes = 10
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.zachrankaapp.cz/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/deliberate-confirmation/"
@@ -178,6 +179,8 @@ title = "What should be on the fridge before you set off"
 body = """
 Today Grand Finale only simulates. It sends no text, alerts nobody, cannot recognise an accident and does not call an ambulance. Do not count on it for a real ride.
 
+In the editor you will find one more path in this plan: an SOS that Jonas would sign himself. It does not wait for the end of the window, only for two of the three nodes to agree, and both his people would get the notice. That too is only simulated today, and it does not replace a call to 112.
+
 If something happens to you, or to somebody ahead of you, call [the emergency number 112](https://digital-strategy.ec.europa.eu/en/policies/112). It works all over the European Union. They will ask where you are. The road number helps, and so do your direction, the nearest village or a kilometre mark if you can find one by the road. If you do not know, call all the same.
 
 Carry the phone in your jacket, not in the bag on the tank: after a fall, the motorcycle may end up somewhere other than the rider. In Czechia it is worth having the [Záchranka app](https://www.zachrankaapp.cz/) on your phone, which sends your position along with the call for help. Install it and go through it at home, not in a ditch. Other countries have apps of their own.
@@ -248,6 +251,10 @@ view = "timeline"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.related_audiences]]
 description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"

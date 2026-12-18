@@ -250,6 +250,26 @@ title = "Independent witness: attests, but receives nothing"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
 
+[[extra.read_in]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.read_in]]
+path = "en/use-cases/regular-check-in/"
+title = "A regular check-in: you answer and nothing happens"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
+
 [[extra.related]]
 key = "actions"
 title = "Actions"

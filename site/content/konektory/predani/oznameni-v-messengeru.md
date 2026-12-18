@@ -37,6 +37,93 @@ view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[extra.article]
+characters = 4383
+checklist = ["Rozhodni u každé dvojice příjemců, jestli se o sobě smějí dozvědět.", "Dej botovi i místnosti jméno, které nic neříká cizímu člověku.", "Vypni na telefonech všech příjemců náhled zpráv na zamčené obrazovce.", "Po každé výměně telefonu pošlete do místnosti zkušební větu.", "Připiš k botovi, proč tam je, ať ho nikdo při úklidu nevyhodí."]
+minutes = 4
+outside = ["https://ssd.eff.org/", "https://securedrop.org/"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.article.links]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.article.links]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.article.links]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.article.links]]
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "pro-koho/whistlebloweri/"
+title = "Důvěrný balík s vlastními podmínkami předání"
+
+[[extra.article.questions]]
+a = "Raději ne. Editoři by viděli jeho účet a on jejich. Zdroj se má nejdřív sám rozhodnout, jestli chce v nějakém plánu vůbec být. Pro první kontakt s redakcí slouží nástroje jako [SecureDrop](https://securedrop.org/), ne tvoje místnost."
+q = "Můžu do místnosti pozvat i svůj zdroj?"
+
+[[extra.article.questions]]
+a = "Ano, ale jen v domluvený den a se slovem zkouška na začátku. Když bude psát příliš často, lidé si ho ztlumí. Když nikdy, nepoznáte, že ho někdo odebral nebo že editor zprávy nepřečte."
+q = "Má bot občas napsat něco na zkoušku?"
+
+[[extra.article.sections]]
+body = """
+V Tomášově místnosti se řeší titulky, termíny a kdo koupí kávu. Mezi členy je i bot, který za celou dobu neřekl ani slovo. Tak to má být. Dokud Tomáš [odpovídá na výzvy](/grand-finale/scenare/bezne-potvrzeni/), nemá bot o čem mluvit.
+
+Jenže mlčící účet, u kterého si nikdo nepamatuje, odkud se vzal, vypadá podezřele. Jednoho dne dělá mladší editorka pořádek, projde seznam členů a bota odebere. Jedná správně, jen jí nikdo nic neřekl. Na Telegramu se stane totéž ještě snáz: příjemce najde prázdnou konverzaci s robotem a zablokuje ho. [Plán](/grand-finale/slovnik/#plan) se o tom sám nedoví, dokud nebude chtít něco poslat.
+
+Řešení zabere minutu. Připněte do místnosti jednu větu: kdo bota pozval a že se nemá odebírat. Nepiš do ní, na co přesně čeká. Pokud místnost používáte každý den, dej oznámení do jiné, klidnější. Jinak zpráva, na které záleží, zapadne pod dvaceti odpověďmi o obědě."""
+id = "article-day"
+title = "Čtvrtý člen, který nikdy nepromluví"
+
+[[extra.article.sections]]
+body = """
+Společná místnost dělá něco, co e-mail poslaný zvlášť neudělá: ukáže všem, kdo je uvnitř. U dvou editorů z jedné redakce to nevadí, naopak. Hned uvidí, že to druhý ví taky, a můžou se domluvit na místě. Šifrování s tím nemá nic společného. Chrání text před cizími, ne jména členů před sebou navzájem.
+
+Když mezi příjemce patří zdroj, právník nebo kamarád z jiného života, je společná místnost chyba. Dej každému vlastní konverzaci. Zaplatíš za to prací: každý musí s botem začít sám a ty to pak u každého zvlášť vyzkoušíš.
+
+Pokud se naopak znají úplně všichni a jde o práci, sáhni po [oznámení do týmového kanálu](/grand-finale/konektory/predani/oznameni-tymu/). Zakládat kvůli němu novou aplikaci nemá smysl. Citlivý obsah do zprávy nedávej ani v jednom případě. Má odkázat na [archiv zašifrovaný pro příjemce](/grand-finale/konektory/predani/sifrovany-archiv/), který je ovšem zatím jen návrh. A kdo v messengeru není doma, tomu pošli [SMS s domluveným místem](/grand-finale/konektory/predani/sms-oznameni-o-vyzvednuti/)."""
+id = "article-choose"
+title = "Smějí se příjemci navzájem poznat?"
+
+[[extra.article.sections]]
+body = """
+Editor si koupil nový telefon a ze starého se odhlásil. Když se do Matrixu zase přihlásí, může v místnosti najít řádek, ke kterému nemá klíč. Vidí, že bot něco poslal, ale ne co. Plán mezitím zapsal, že [účinek](/grand-finale/slovnik/#action) proběhl, a dál nedělá nic. Takhle se silná ochrana obrátí proti tomu, koho měla chránit. Pomáhá záloha klíčů a hlavně zkouška po každé změně telefonu, ne až po prázdninách.
+
+Druhé nebezpečí není v šifře, ale na stole. Telefon leží na poradě displejem nahoru a rozsvítí se „Tomášův záložní plán“. Kdo to zahlédne, ví, že Tomáš něco chystá a s kým. Když je mezi příjemci zdroj a někdo mu telefon zabaví, propojí ho s Tomášem samotný název konverzace. Takové spojení už žádné smazání nezruší a odnese ho někdo, kdo o tom nerozhodoval.
+
+Počítej také s tím, že [protivník](/grand-finale/lide/protivnik/) nemusí nic lámat. Komu by se hodilo, aby oznámení nikdy neodešlo, tomu stačí číst Tomášovu poštu a včas za něj opsat kód. [Platná odpověď zastaví cyklus](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) až do konce [ochranné lhůty](/grand-finale/slovnik/#hold), ať kód opsal kdokoli. V záznamu po ní zůstane [stopa](/grand-finale/slovnik/#trace). Divnou odpověď, kterou nepoznáváš, proto ber vážně."""
+id = "article-trouble"
+title = "Zpráva přišla, ale nejde rozluštit"
+
+[[extra.article.sections]]
+body = """
+Tahle verze nic neposílá, ani do Matrixu, ani na Telegram. Oznámení v ní jen simuluje. Místnost ale na bota čekat nemusí. Založte ji, ověřte si navzájem zařízení a domluvte se, kdo první zvedne telefon, když se Tomáš neozve. Dva editoři, kteří to mají vyjasněné, jsou dnes víc než jakýkoli robot. Jak si zabezpečit telefon a vybrat aplikaci, dobře vykládá [příručka Surveillance Self-Defense](https://ssd.eff.org/).
+
+Potom si pusť [Petřin běh s odvoláním](/grand-finale/simulace/predani-duverneho-balicku/). Všechno bylo splněné a do konce zbýval kus z 24 hodin ochranné lhůty, když Petra po 11 hodinách podepsala stop. Zkus si odpovědět, odkud bys v takovou chvíli podepisoval ty. Pokud je tvůj klíč jen v notebooku, který zůstal v redakci, odpověz aspoň kódem na poslední [výzvu](/grand-finale/slovnik/#challenge). Platí také.
+
+A nakonec úklid: projděte, kdo všechno je v místnostech, které už máte. Nejspíš tam najdeš někoho, kdo už dávno dělá jinde. Další rady pro práci s důvěrným materiálem jsou na stránce pro [oznamovatele](/grand-finale/pro-koho/whistlebloweri/)."""
+id = "article-today"
+title = "Místnost založte už teď, bota nechte na později"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
@@ -302,14 +389,9 @@ kind = "typ účinku"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/predani/#upozornit-cloveka-nebo-tym"
@@ -318,7 +400,7 @@ title = "Upozornit člověka nebo tým"
 [extra.text]
 configure = ["Založ bota a ulož jeho přístup na hostitele plánu, nikam jinam.", "Požádej příjemce, aby s botem začali konverzaci nebo ho pozvali do soukromé místnosti; v Matrixu volte šifrovanou místnost.", "Napiš zprávu bez hesel a citlivého obsahu; citlivé věci nech šifrovanému archivu nebo předání dokumentů.", "Pošli zkušební zprávu a domluvte se, podle čeho příjemci pravou poznají."]
 demo = "Simulace odvolání v ochranné lhůtě ukáže, že i když jsou všechny podmínky splněné, podepsané odvolání účinek zastaví a nic neodejde. Stejně by se zastavilo i oznámení v messengeru."
-failure = "Když bot nemůže zprávu doručit, třeba proto, že ho příjemce zablokoval nebo místnost zanikla, hostitel to zapíše k účinku. Plán může mít záložní oznámení e-mailem nebo SMS."
+failure = "Když bot nemůže zprávu doručit, třeba proto, že ho příjemce zablokoval nebo místnost zanikla, hostitel to zapíše k účinku. Jinou cestou to plán nezkusí, proto místnost občas ověř."
 inputs = ["rozhodnutí plánu, že účinek smí proběhnout", "předem napsaná zpráva a konverzace příjemce"]
 interacts = "Bývá oznámením k šifrovanému archivu nebo předání dokumentů. Pro skupinu kolegů se hodí spíš týmové oznámení, pro rodinu SMS nebo e-mail."
 name = "Oznámení v messengeru"

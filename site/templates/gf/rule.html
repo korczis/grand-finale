@@ -7,11 +7,11 @@
 {% include "gf/parts/crumbs.html" %}
 <header class="mb-8">
   <p class="mb-3">{% set st = ex.status %}{% set stl = ex.status_label %}{% include "gf/parts/status.html" %}</p>
-  <h1 class="text-3xl font-extrabold tracking-tight text-heading md:text-4xl">{{ ctx.title }}</h1>
-  <p class="mt-3 max-w-3xl text-lg text-body">{{ ctx.description }}</p>
+  <h1 class="gf-title">{{ ctx.title }}</h1>
+  <p class="mt-3 text-lg text-body">{{ ctx.description }}</p>
 </header>
-<section class="mb-8" aria-labelledby="diagram" data-diagram>
-  <h2 id="diagram" class="mb-3 text-2xl font-bold text-heading">{{ trans(key="diagram_rule", lang=lang) }}</h2>
+<section class="gf-section" aria-labelledby="diagram" data-diagram>
+  <h2 id="diagram" class="gf-h2 mb-3">{{ trans(key="diagram_rule", lang=lang) }}</h2>
   {% set g_src = ex.graph_src %}{% set g_focus = ex.graph_focus %}{% set g_label = ex.graph_alt %}{% include "gf/parts/graph.html" %}
 </section>
 <div class="overflow-x-auto rounded-base border border-default">
@@ -24,16 +24,16 @@
   </table>
 </div>
 {%- set w = ex.words %}
-<section class="mt-8 scroll-mt-20" id="examples" aria-labelledby="examples-h" data-rule-examples>
-  <h2 id="examples-h" class="mb-2 text-2xl font-bold text-heading">{{ w.examples_h }}</h2>
+<section class="gf-section" id="examples" aria-labelledby="examples-h" data-rule-examples>
+  <h2 id="examples-h" class="gf-h2 mb-2">{{ w.examples_h }}</h2>
   {%- if ex.proposed %}
-  <p class="max-w-3xl rounded-base border border-default bg-neutral-secondary-soft p-4 text-base text-body" data-proposed>{{ w.proposed }}</p>
+  <p class="gf-card bg-neutral-secondary-soft text-base text-body" data-proposed>{{ w.proposed }}</p>
   {%- elif ex.examples is defined %}
-  <p class="mb-4 max-w-3xl text-base text-body">{{ w.examples_lead }}</p>
+  <p class="mb-4 text-base text-body">{{ w.examples_lead }}</p>
   <div class="grid gap-4 md:grid-cols-2">
     {%- for e in ex.examples %}
     {%- if e.step %}{% set href = base ~ e.use_case.sim ~ "?step=" ~ e.step ~ "#s" ~ e.step %}{% set go = w.open_step %}{% else %}{% set href = base ~ e.use_case.sim %}{% set go = w.open_sim %}{% endif %}
-    <article class="flex flex-col rounded-base border border-default bg-neutral-primary p-4" data-example="{{ e.verdict }}">
+    <article class="gf-card flex flex-col" data-example="{{ e.verdict }}">
       <p><span class="inline-flex items-center gap-1.5 rounded-base px-2 py-0.5 text-sm font-medium {% if e.verdict == "accepts" %}bg-success-soft text-fg-success-strong{% else %}bg-danger-soft text-fg-danger-strong{% endif %}"><span aria-hidden="true">{% if e.verdict == "accepts" %}✓{% else %}✕{% endif %}</span>{{ e.verdict_label }}</span></p>
       <h3 class="mt-2 text-lg font-semibold text-heading"><a href="{{ href }}" class="inline-flex min-h-11 items-center hover:underline" data-example-link>{{ e.label }}</a></h3>
       <dl class="mt-1 grid gap-x-3 gap-y-1 text-base sm:text-sm sm:grid-cols-[11rem_1fr]">
@@ -54,9 +54,9 @@
     </article>
     {%- endfor %}
   </div>
-  <div class="mt-6 rounded-base border border-default bg-neutral-secondary-soft p-4" x-data="gfRuleRun('{{ base }}{{ ex.examples_data }}', {{ ex.examples | length }})" data-rule-run data-js>
+  <div class="gf-card mt-6 bg-neutral-secondary-soft" x-data="gfRuleRun('{{ base }}{{ ex.examples_data }}', {{ ex.examples | length }})" data-rule-run data-js>
     <h3 class="text-lg font-semibold text-heading">{{ w.try_h }}</h3>
-    <p class="mt-1 max-w-3xl text-base text-body">{{ w.try_lead }}</p>
+    <p class="mt-1 text-base text-body">{{ w.try_lead }}</p>
     <fieldset class="mt-3">
       <legend class="text-sm font-medium text-heading">{{ w.example }}</legend>
       <div class="mt-1 flex flex-wrap gap-2">
@@ -92,12 +92,12 @@
 {%- if ex.cases is defined %}
 {% set g_focus = "" %}{% include "gf/parts/moments.html" %}
 {%- endif %}
-<section class="mt-8" id="engine" aria-labelledby="eng">
-  <h2 id="eng" class="mb-2 text-xl font-bold text-heading">{{ trans(key="engine_rules", lang=lang) }}</h2>
+<section class="gf-section" id="engine" aria-labelledby="eng">
+  <h2 id="eng" class="gf-h2 mb-2">{{ trans(key="engine_rules", lang=lang) }}</h2>
   <ul class="flex flex-wrap gap-2">{% for e in ex.engine_rules %}<li><code class="break-all rounded-base bg-neutral-secondary-medium px-2 py-1 text-base sm:text-sm text-heading">{{ e }}{% if e is ending_with(pat=".") %}*{% endif %}</code></li>{% endfor %}</ul>
 </section>
-<section class="mt-8" id="evidence" aria-labelledby="evd">
-  <h2 id="evd" class="mb-2 text-xl font-bold text-heading">{{ trans(key="evidence", lang=lang) }}</h2>
+<section class="gf-section" id="evidence" aria-labelledby="evd">
+  <h2 id="evd" class="gf-h2 mb-2">{{ trans(key="evidence", lang=lang) }}</h2>
   <dl class="grid gap-x-4 gap-y-2 text-base sm:text-sm sm:grid-cols-[12rem_1fr]">
     {%- if ex.enforced is defined and ex.enforced.function is defined %}
     <dt class="text-body-subtle">{{ w.function }}</dt><dd><a class="inline-flex min-h-11 items-center break-all font-mono text-fg-brand underline hover:no-underline" href="{{ ex.enforced.function.url }}" data-enforced="function">{{ ex.enforced.function.name }} ({{ ex.enforced.function.path }}:{{ ex.enforced.function.line }})</a></dd>
@@ -111,11 +111,11 @@
   </dl>
 </section>
 {%- if ex.applied | length > 0 %}
-<section class="mt-8" id="applied" aria-labelledby="app">
-  <h2 id="app" class="mb-3 text-xl font-bold text-heading">{{ trans(key="related_use_cases", lang=lang) }}</h2>
+<section class="gf-section" id="applied" aria-labelledby="app">
+  <h2 id="app" class="gf-h2 mb-3">{{ trans(key="related_use_cases", lang=lang) }}</h2>
   <ul class="space-y-3">
     {%- for u in ex.applied %}
-    <li class="rounded-base border border-default bg-neutral-primary p-4">
+    <li class="gf-card">
       <a href="{{ base }}{{ u.path }}" class="inline-flex min-h-11 items-center font-medium text-fg-brand hover:underline">{{ u.title }}</a>
       <ul class="mt-1 flex flex-wrap gap-2 text-base sm:text-sm">
         {%- for s in u.steps %}<li><a href="{{ base }}{{ u.sim }}?step={{ s.n }}#s{{ s.n }}" class="inline-flex min-h-11 items-center gap-2 rounded-base border border-default px-3 text-body hover:bg-neutral-secondary-soft"><span class="font-mono font-bold text-fg-brand">{{ s.n }}</span><span class="font-mono">{{ s.offset }}</span>{{ s.label }}</a></li>{% endfor %}
