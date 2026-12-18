@@ -1,0 +1,27 @@
+id: I0170
+milestone: M016
+title: "Every public page is in one generated inventory"
+slug: page-inventory
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "List every URL of the built site in both languages with its entity, type, source, template, audience, purpose, status, visuals, interactions, links, fixtures, metadata and gaps, as JSON and as a readable coverage report."
+why: "Mission section 2: improvements need a measured list of gaps, and a navbar is not the whole site."
+scope:
+  - "scripts/"
+  - "site/"
+  - "tests/"
+depends_on: []
+acceptance_criteria:
+  - "The inventory's URLs equal the sitemap plus a listed set of exceptions, each with a reason"
+  - "Each gap carries one class the mission names and the evidence that shows it"
+  - "Link counts come from the existing link graph, not a second counter"
+  - "A page added to a registry appears without editing the script"
+validation:
+  - "cargo xtask gen --check"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit, the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
