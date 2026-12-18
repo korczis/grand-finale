@@ -93,6 +93,11 @@ fn kinds(t: &GeoTrace) -> Vec<(GeoEventKind, Option<&str>)> {
         .collect()
 }
 
+/// Evaluate at the host time of the last entry, before any fix could go stale.
+fn until_last(s: &SafetySession, log: &[GeoEntry]) -> GeoTrace {
+    geo_evaluate(s, log, &log.last().expect("a log").at).unwrap()
+}
+
 fn walk_home(s: &SafetySession) -> Vec<GeoEntry> {
     let mut track = walk((0.0, 300.0), (0.0, 0.0));
     track.extend(stay((0.0, 0.0), 20));
@@ -102,7 +107,7 @@ fn walk_home(s: &SafetySession) -> Vec<GeoEntry> {
 #[test]
 fn walking_home_enters_dwells_and_arrives() {
     let s = signed(draft());
-    let t = geo_evaluate(&s, &walk_home(&s), &offset(&s, 3600)).unwrap();
+    let t = until_last(&s, &walk_home(&s));
     use GeoEventKind::*;
     assert_eq!(
         kinds(&t),
@@ -127,7 +132,7 @@ fn walking_home_enters_dwells_and_arrives() {
 #[test]
 fn a_destination_without_dwell_arrives_on_entering() {
     let s = session_with(vec![circle("home", FenceRole::Destination, 60, 0)]);
-    let t = geo_evaluate(&s, &walk_home(&s), &offset(&s, 3600)).unwrap();
+    let t = until_last(&s, &walk_home(&s));
     use GeoEventKind::*;
     assert_eq!(
         kinds(&t),
@@ -142,7 +147,7 @@ fn leaving_a_zone_exits_once_after_the_band() {
     let mut track = stay((0.0, 50.0), 10);
     track.extend(walk((0.0, 50.0), (0.0, 600.0)));
     track.extend(stay((0.0, 600.0), 10));
-    let t = geo_evaluate(&s, &entries(&s, &track, 5), &offset(&s, 3600)).unwrap();
+    let t = until_last(&s, &entries(&s, &track, 5));
     use GeoEventKind::*;
     assert_eq!(
         kinds(&t),
@@ -176,7 +181,7 @@ fn leaving_a_route_is_a_deviation() {
     let mut track = walk((0.0, 0.0), (600.0, 0.0));
     track.extend(walk((600.0, 0.0), (600.0, 250.0)));
     track.extend(stay((600.0, 250.0), 5));
-    let t = geo_evaluate(&s, &entries(&s, &track, 5), &offset(&s, 3600)).unwrap();
+    let t = until_last(&s, &entries(&s, &track, 5));
     use GeoEventKind::*;
     assert_eq!(
         kinds(&t),
@@ -210,7 +215,7 @@ fn noise_within_the_band_never_flips_a_side() {
         track.extend(walk((0.0, 0.0), (0.0, 200.0)));
         track.extend((0..40).map(|_| (0.0, 200.0 + (rng.unit() * 2.0 - 1.0) * 20.0)));
         track.extend(walk((0.0, 200.0), (0.0, 0.0)));
-        let t = geo_evaluate(&s, &entries(&s, &track, 10), &offset(&s, 3600)).unwrap();
+        let t = until_last(&s, &entries(&s, &track, 10));
         use GeoEventKind::*;
         assert_eq!(
             kinds(&t),
@@ -254,7 +259,7 @@ fn inadmissible_entries_are_refused_with_their_reason() {
         other_session,
         bad_time,
     ];
-    let t = geo_evaluate(&s, &log, &offset(&s, 600)).unwrap();
+    let t = geo_evaluate(&s, &log, &offset(&s, 100)).unwrap();
     assert_eq!(t.admitted, 1);
     let refused: Vec<(u64, &str)> = t
         .events
@@ -292,8 +297,14 @@ fn the_session_expires_and_nothing_after_it_counts() {
         (last.kind, last.seq, last.at.as_str()),
         (GeoEventKind::Expired, None, s.expiry.as_str())
     );
-    assert_eq!(t.events[0].code.as_deref(), Some("geo_outside_session"));
-    assert_eq!(t.events.len(), 2);
+    // the fix at 60 s went stale at 240 s, then the late fix is refused
+    use GeoEventKind::*;
+    assert_eq!(
+        t.events.iter().map(|e| e.kind).collect::<Vec<_>>(),
+        vec![Stale, Refused, Expired]
+    );
+    assert_eq!(t.events[0].at, offset(&s, 240));
+    assert_eq!(t.events[1].code.as_deref(), Some("geo_outside_session"));
 }
 
 #[test]
@@ -332,7 +343,7 @@ fn an_invalid_session_or_now_is_refused() {
     );
     let s = signed(draft());
     assert_eq!(geo_evaluate(&s, &[], "later").unwrap_err().code, "geo_now");
-    let t = geo_evaluate(&s, &[], "2027-03-01T15:10:00Z").unwrap();
+    let t = geo_evaluate(&s, &[], "2027-03-01T15:02:00Z").unwrap();
     assert_eq!((t.events.len(), t.admitted), (0, 0));
     assert_eq!(t.fences[0].known, Side::Unknown);
     assert_eq!(t.fences[0].since, None);

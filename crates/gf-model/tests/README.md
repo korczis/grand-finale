@@ -26,5 +26,6 @@ I0125: the engine's own trigonometry and haversine distance.
 | [safety_smooth.rs](safety_smooth.rs) | AlgoGlyph's One Euro smoothing before a geofence decision (I0128): a noisy track that stays inside a fence never exits once smoothed, while the same noise on a real crossing exits exactly once; a reset forgets the history. |
 | [safety_track.rs](safety_track.rs) | Geofence events from an observation log (I0129): synthetic tracks produce exactly the expected enter, exit, dwell, arrival, deviation and ambiguous events; noise within the hysteresis band never flips a side; inadmissible entries are refused with their reason; replay is deterministic and the trace carries no position. |
 | [safety_trig.rs](safety_trig.rs) | Safety Sessions tests of gf-model, one file per slice; this one: the engine's own trigonometry and haversine distance (I0125). |
+| [safety_unknowns.rs](safety_unknowns.rs) | What the geography cannot show stays unknown (I0130): a stale fix, an unavailable signal, a revoked permission and an implausible jump each become their own event, at a boundary too, and never an exit. |
 
 <!-- readme-index:end -->
