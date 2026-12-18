@@ -41,6 +41,147 @@ id = "rehearse-then-review"
 path = "akademie/zkouska-a-revize/"
 title = "Procvič plán dřív, než mu začneš věřit"
 
+[extra.article]
+characters = 6678
+checklist = ["Určete, kdo občas otevře záznam plánu. Odmítnuté pokusy nikomu samy nezavolají.", "Zabezpeč e-mail dvoufázovým přihlášením, dokud v něm čteš kódy k plánu.", "Rozhodni se, jestli chceš odpovídat kódem, nebo jen podpisem, a co uděláš, když klíč ztratíš.", "Zkus si výměnu klíče a nový podpis plánu nanečisto dřív, než půjde do tuhého.", "Projdi v simulaci všech šest pokusů a u každého si řekni, co útočníkovi chybělo."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "udalosti/dukaz-odmitnut/"
+title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[[extra.article.links]]
+path = "funkce/overeni-dukazu/"
+title = "Ověření důkazů"
+
+[[extra.article.links]]
+path = "funkce/rhai-politiky/"
+title = "Vlastní pravidla plánu"
+
+[[extra.article.links]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.article.links]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.article.links]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.article.links]]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.article.links]]
+path = "akce/zaregistrovat-klic/"
+title = "Zaregistrovat klíč: kdo smí v plánu podepisovat"
+
+[[extra.article.links]]
+path = "simulace/podvrzene-odpovedi/"
+title = "Simulace: Podvržená a znovu použitá odpověď"
+
+[[extra.article.links]]
+path = "architektura/model-hrozeb/"
+title = "Model hrozeb a soukromí"
+
+[[extra.article.links]]
+path = "lide/protivnik/"
+title = "Protivník: kdo by chtěl plán spustit dřív, nebo ho zablokovat"
+
+[[extra.article.links]]
+path = "zpetna-vazba/vysvetlene-odmitnuti/"
+title = "Vysvětlené odmítnutí: proč se důkaz nepočítá"
+
+[[extra.article.questions]]
+a = "Ne. Odpověď umí cyklus jen uklidnit, nikdy popohnat. K předání je potřeba [ověřené ticho](/grand-finale/slovnik/#verified-silence), podpisy přátel jejich vlastními klíči, [shoda serverů](/grand-finale/slovnik/#node-agreement) a uplynulá lhůta. O co se může pokoušet ten, komu jde právě o tohle, popisuje stránka o [protivníkovi](/grand-finale/lide/protivnik/)."
+q = "Může podvržená odpověď spustit předání dřív?"
+
+[[extra.article.questions]]
+a = "Ne podle vzhledu a ne podle toho, že chce kód. O kód si řekne i podvodník. Ani správný den není důkaz. Když váháš, neklikej na nic v té zprávě a ověř si v záznamu plánu, jestli opravdu běží cyklus. Kód z banky nebo jiné služby, heslo ani peníze neposílej nikdy."
+q = "Jak poznám, že výzva je opravdu od mého plánu?"
+
+[[extra.article.questions]]
+a = "Nic se nestane. První platí, druhá se zapíše jako opakování. Je to stejná poznámka, jakou dostal první podvrh, a právě proto z ní samotné nepoznáš, jestli za ní stál útočník, nebo jen horlivý poštovní server."
+q = "Co když se moje pravá odpověď doručí dvakrát?"
+
+[[extra.article.questions]]
+a = "Nejdřív se zeptej sám sebe, jestli nebyl tvůj: překlep v kódu a odpověď na starou zprávu jsou běžné. [Vysvětlené odmítnutí](/grand-finale/zpetna-vazba/vysvetlene-odmitnuti/) ti řekne, co nesedělo. Dokud okno běží, odpověz znovu a správně. Když víš jistě, že jsi nic neposlal, a podpis nesedí opakovaně, vyměň klíč a prověř, kdo se dostane k tvé poště."
+q = "V záznamu je odmítnutý pokus. Co teď?"
+
+[[extra.article.sections]]
+body = """
+První z šesti pokusů je nejlepší. Den po začátku druhého cyklu někdo pošle Petřinu vlastní odpověď, tu, kterou sama podepsala v cyklu předchozím. Není na ní nic padělaného. Klíč je její, podpis sedí, slova jsou její. Kdyby šlo o heslo, útočník by byl uvnitř.
+
+Plán ale nehlídá, jestli Petra někdy odpověděla. Chce vědět, jestli odpověděla teď. Stará odpověď patří k jiné otázce, a navíc už v záznamu leží, takže ji plán jen označí za druhé doručení téže věci. Tady se běh rozhoduje. Kdyby tenhle jediný pokus vyšel, žádný další by nebyl potřeba.
+
+Vyplatí se to vědět i kvůli něčemu docela obyčejnému. Staré odpovědi nemusíš schovávat ani mazat. Kdo si je přečte v repozitáři nebo v archivu pošty, zjistí nanejvýš, kdy ses ozval. Na další cyklus je nepoužije. Co se stane se záznamem, který plán nezapočítá, popisuje stránka o [odmítnutém důkazu](/grand-finale/udalosti/dukaz-odmitnut/)."""
+id = "article-point"
+title = "Pravý podpis, který už nic neotevře"
+
+[[extra.article.sections]]
+body = """
+Pět dalších pokusů plán odmítl a důvody se dají číst skoro jako [stopy](/grand-finale/slovnik/#trace):
+
+- **Podpis nesedí.** Pisatel ví, jak má odpověď vypadat, ale nemá Petřin klíč.
+- **Špatný kód.** Esemesku s kódem nejspíš nečetl a hádá.
+- **Jiná výzva nebo jiný cyklus.** Má v ruce něco, co patří jinam.
+
+Jenže stejné důvody vyrobí i Petra sama. Překlepne se v kódu, odpoví na starou zprávu nebo použije výzvu z doby, než plán upravila. U cizího klíče i u jiné verze plánu stojí v záznamu totéž: podpis nesedí. [Ověření důkazů](/grand-finale/funkce/overeni-dukazu/) říká, proč se něco nepočítá, ne kdo to poslal a s jakým úmyslem.
+
+Proto plán z podvrhů nic nevyvozuje. Na konci [okna](/grand-finale/slovnik/#window) sečetl platné odpovědi, vyšla nula, a cesty k Petře přitom fungovaly. Je to totéž ticho, jako kdyby nepřišlo vůbec nic. Zeptal se tedy [přátel](/grand-finale/slovnik/#friend), a když za 3 dny nikdo nepodepsal, zastavil se.
+
+Pět odmítnutých pokusů by mohlo být důvodem zastavit rovnou. [Vlastní pravidlo](/grand-finale/funkce/rhai-politiky/) jejich počet vidí a umí to tak zařídit. Rozmysli si to ale. Dáš tím vypínač každému, kdo ti dokáže poslat pár nesmyslů. Vzorový plán se proto podvrhy nenechá ani uklidnit, ani zastavit."""
+id = "article-reasons"
+title = "Co prozrazuje důvod odmítnutí"
+
+[[extra.article.sections]]
+body = """
+Ana, Ben a Cyril dostali stejnou žádost jako po každém jiném zmeškaném okně: Petra neodpověděla, zkuste ji zastihnout. Že se za ni šestkrát někdo vydával, v ní nestálo. Přitom právě jim by se to hodilo nejvíc. Kdo neuspěl u plánu, může zkusit zavolat Aně a tvrdit, že je Petra a že je všechno v pořádku. Jak se na to s lidmi připravit, rozebírá stránka pro [obránce lidských práv](/grand-finale/pro-koho/obhajci-lidskych-prav/), která tentýž běh vypráví z druhé strany.
+
+Petra by o pokusech věděla, jen kdyby si otevřela záznam. Plán ji nevaroval. Proč sama neodpověděla, se z běhu nedozvíš a plán to netvrdí.
+
+A útočník? Z celého pokusu nemá nic. Nedokázal ani jednu věc, kterou by u běžného účtu dokázal snadno: zamknout ho. Plán po pěti špatných pokusech nic neblokuje. Petřina správná odpověď by do konce okna platila stejně dobře jako první den.
+
+Vyhráno přesto nemá nikdo. Útočník chtěl klid a nedostal ho. Petra chtěla plán, který běží dál, a má plán, který stojí. K [pauze](/grand-finale/slovnik/#pause) ale nevedly podvrhy, nýbrž tři prázdná místa po přátelích. Kdo by soudil jen podle konce, přičetl by útočníkovi úspěch, který není jeho."""
+id = "article-seen"
+title = "Přátelé o podvrzích nevěděli"
+
+[[extra.article.sections]]
+body = """
+Jediná změna, která by všechno obrátila, je nepříjemně malá. Stačilo, aby ten, kdo hádal, kód nehádal, ale přečetl si ho v Petřině telefonu. Plán by cyklus zavřel jako potvrzený, přátel by se nezeptal a v záznamu by po tom nezůstalo nic podezřelého. Vypadalo by to přesně jako [běžné potvrzení](/grand-finale/scenare/bezne-potvrzeni/), kde Klára odpoví kódem ze zprávy. V tom je hranice celé téhle ochrany: pozná špatný klíč a špatný kód, nepozná špatného člověka se správným kódem.
+
+A netýká se to jen okna. Správný kód k téže výzvě zastaví plán i později, když už se ptá přátel nebo když běží [ochranná lhůta](/grand-finale/slovnik/#hold). Kdo Petře čte zprávy, mohl by tak držet plán v klidu cyklus za cyklem. Ona by na to přišla jedině tak, že by v záznamu našla odpovědi, které neposílala. I proto má smysl číst nejen odmítnuté řádky, ale i ty přijaté.
+
+Dobrá změna je stejně malá. Jeden pravý podpis od Petry kdykoli během okna, a podvrhy kolem by nikoho nezajímaly.
+
+Třetí cesta vede přes přátele. Kdyby dva ze tří podepsali, že Petru nezastihli, plán by pokračoval k serverům a do ochranné lhůty. Šest podvrhů by ho nezdrželo ani o chvíli. Jak vypadá tahle část a jak se dá ještě zastavit, ukazuje její druhý příběh o [důvěrném balíku](/grand-finale/scenare/predani-duverneho-balicku/)."""
+id = "article-otherwise"
+title = "Kdyby ten kód byl správně"
+
+[[extra.article.sections]]
+body = """
+Obojí platí jako [vědomá odpověď](/grand-finale/pravidla/vedome-potvrzeni/), ale každé stojí na něčem jiném. Kód stojí na tom, že ti nikdo nečte zprávy. Podpis stojí na tom, že ti nikdo nevzal klíč. Jestli se bojíš spíš toho prvního, například protože do pošty vidí kolega nebo bývalý partner, dej přednost [podepsanému commitu](/grand-finale/konektory/detekce/podepsany-git-commit/) a cesty s kódem z plánu vyřaď. Dokud v něm zůstanou, správný kód platí dál. Zaplatíš za to pohodlím. Ve vzorovém plánu ti navíc zbude jediná cesta, a protože chce ověřené dvě, musíš mu snížit i tenhle požadavek. Když si necháš jen cesty s podpisem a klíč ztratíš, neozveš se ani pozdě a plán už sám nezastavíš.
+
+Ať zvolíš cokoli, [vazba odpovědi na jednu výzvu](/grand-finale/pravidla/vazba-dukazu/) platí pro obojí a nedá se vypnout.
+
+Když máš podezření, neupravuj plán po kouskách. [Zaregistruj nový klíč](/grand-finale/akce/zaregistrovat-klic/) a podepiš novou verzi. Odpovědi ke staré verzi tím přestanou sedět všechny naráz, i ty tvoje, takže potom neodpovídej na starou zprávu.
+
+Tahle verze jen simuluje a žádnému skutečnému útočníkovi zatím nečelila. O to klidněji si můžeš [projít všechny podvrhy](/grand-finale/simulace/podvrzene-odpovedi/) a zkusit najít sedmý, na který tu nikdo nemyslel. Co plán proti komu zmůže a co ne, shrnuje [model hrozeb](/grand-finale/architektura/model-hrozeb/)."""
+id = "article-yours"
+title = "Kód, nebo podpis: kterému zámku věříš"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
@@ -262,7 +403,7 @@ label = "Scénáře"
 path = "scenare/"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -866,6 +1007,18 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "step-8:window.2", "step-9:window.2", "step-10:window.2", "step-11:window.2", "step-12:window.2", "step-13:window.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:review"]
 nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "step-8", "step-9", "step-10", "step-11", "step-12", "step-13", "window.2", "policy", "friends", "friends", "friends.2", "quorum", "quorum", "review"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
+[[extra.read_in]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."

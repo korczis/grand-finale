@@ -113,6 +113,18 @@ title = "Response received: your deliberate answer to the challenge"
 path = "en/for/field-researchers/"
 title = "A field scientist: the station sends, but not your answer"
 
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/connectors/detection/generic-event-webhook/"
+title = "An event webhook: what happens around you, not proof it is you"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -191,7 +203,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

@@ -23,6 +23,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 | [academy.toml](academy.toml) | The learning path: a stable ordered registry, localized copy and links by entity ID. |
 | [architecture.toml](architecture.toml) | Technical detail pages (cs /architektura/<slug_cs>/, en /en/architecture/<slug_en>/). |
 | [audiences.toml](audiences.toml) | Audiences ("cílovky"): who a page speaks to. |
+| [containers.toml](containers.toml) | The widths that are not the layout's: each element or selector that limits its own width, with the reason, and each part of a page (a box, a title) that cannot take the shared one. |
 | [diagrams.toml](diagrams.toml) | One diagram per feature and per rule, drawn for that page alone: what comes in, what is checked, where it can go. |
 | [exceptions.toml](exceptions.toml) | Every exception in a use case's decision table is proved by at least one engine run: the use case's own scenario with a small change, and the end it must reach. |
 | [features.toml](features.toml) | Features: one page pair each (cs /funkce/<slug_cs>/, en /en/features/<slug_en>/). |

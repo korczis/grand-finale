@@ -199,11 +199,6 @@ path = "konektory/detekce/co-dela/shoda-serveru/"
 value = "agreement"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
 id = "confirmation"
 path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
@@ -217,6 +212,11 @@ title = "Lidé, kterým věříš"
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.use_cases]]
 description = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."

@@ -40,6 +40,7 @@ characters = 8852
 checklist = ["For a few Fridays, note when you really leave and when you lock your door. Set the time of the question and the window by that.", "Choose two people who pick up the phone at that hour and are not usually in the same place.", "Write down together who does what after a notice, and when to call 112.", """Agree on a sentence that means "I can't talk".""", "Get used to answering only behind a locked door, never on the way.", "Walk through an evening with an answer and one without in the simulation, ideally with both of your people."]
 minutes = 9
 outside = ["https://digital-strategy.ec.europa.eu/en/policies/112", "https://www.bkb.cz/pomoc-obetem/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/for/away-for-a-while/"

@@ -1,0 +1,105 @@
+# GitHub Pages publication: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš, co dělat, když projekt neodpovídá, a zveřejni to hned.",
+  "Najdi na stránce každou větu o někom jiném a ověř si ji přímo u něj.",
+  "Rozhodni, kdo bude moct text opravit, až ty nebudeš na příjmu.",
+  "Uveď společnou adresu, ne osobní telefon jednoho člověka.",
+  "Nech stránku přečíst uživatele, který o programování nic neví.",
+]
+en.checklist = [
+  "Write down what to do when the project does not answer, and publish that now.",
+  "Find every sentence on the page about somebody else and check it with them directly.",
+  "Decide who will be able to correct the text when you cannot be reached.",
+  "Give a shared address, not one person's private phone number.",
+  "Have the page read by a user who knows nothing about programming.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Soused drží půjčenou vrtačku a neví, komu napsat"
+en.title = "A neighbour with a borrowed drill and nobody to write to"
+cs.body = """
+Představ si uživatele Markova nástroje v sobotu ráno. Má doma cizí vrtačku, chce ji vrátit a aplikace neodpovídá. O repozitáři nikdy neslyšel. Zkusí to znovu, pak zadá název do vyhledávače a klikne na první výsledek. Na té stránce zůstane pár vteřin a hledá jedinou věc: co mám teď udělat?
+
+Text, který si Marek píše pro vlastní klid, na to obvykle neodpovídá. Začíná historií projektu a poděkováním. Pro souseda je důležité něco jiného: jestli se půjčené věci ještě někde evidují, kdo má jejich seznam a kam se ozvat. Patří to nahoru, ještě před první odstavec o tom, jak to všechno vzniklo.
+
+Stránka také prozrazuje víc lidem, než kolika radí. Seznam ulic, kde se půjčuje nářadí, nebo jméno správce skladu už z internetu nikdo nevezme zpátky. Co smí ven a co má zůstat mezi sousedy, si rozmysli podle toho, [komu je zpráva určená](guide:recipient).
+"""
+en.body = """
+Picture somebody who uses Marek's tool, on a Saturday morning. They have another person's drill at home, they want to return it, and the app does not respond. They have never heard of a repository. They try again, then type the name into a search engine and click the first result. They stay on that page for a few seconds and look for one thing: what do I do now?
+
+The text Marek writes for his own peace of mind does not usually answer that. It begins with the history of the project and with thanks. What matters to the neighbour is something else: whether the borrowed things are still recorded anywhere, who has the list and whom to contact. That belongs at the top, before the first paragraph on how it all began.
+
+A page also tells things to more people than it advises. A list of streets where tools are lent, or the name of whoever minds the store, can no longer be pulled off the internet by anyone. Decide what may go out and what stays among the neighbours by [whom the message is meant for](guide:recipient).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Kdo tu stránku opraví, až v ní bude chyba?"
+en.title = "Who will correct the page once it has a mistake in it?"
+cs.body = """
+Zveřejnit stránku je snadné. Horší je druhý den, kdy se změní kontakt. Pages visí na Markově repozitáři a do něj spolek nesmí. Oznámení by tak dál posílalo lidi na adresu, která neplatí, a nikdo by s tím nic nezmohl.
+
+Jestli má projekt kdo převzít, obrať to. Pošli spolku [připravený text soukromě](connector:email-message) a ať ho vydá sám, na svém webu a ve chvíli, kdy bude pravdivý. Může ho pak i opravovat. Pro Marka je to navíc mírnější krok, protože omyl uvidí pár lidí, ne celý internet.
+
+Pages mají smysl tam, kde nástupce není, nebo kde uživatelé chodí právě na tuhle adresu. Pro [web na vlastním hostingu](connector:static-website) zase mluví to, že přístup k němu může mít víc lidí. Zaplatíš za to účtem, který musí někdo hradit. A vývojářům stačí [vydání s poznámkou](connector:github-release), jenže soused s vrtačkou ho nikdy nenajde.
+"""
+en.body = """
+Publishing a page is easy. Harder is the next day, when the contact changes. Pages hang on Marek's repository, and the association may not touch that. The notice would keep sending people to an address that is no longer valid, and nobody could do anything about it.
+
+If there is someone to take the project over, turn it round. Send the association the [prepared text in private](connector:email-message) and let them publish it themselves, on their own site and at a time when it is true. Then they can correct it too. For Marek this is also the gentler step, because a mistake is seen by a few people, not by the whole internet.
+
+Pages make sense where there is no successor, or where users come to exactly this address. In favour of a [website on hosting of your own](connector:static-website) is that several people can have access to it. You pay for it with a bill that somebody has to settle. And for developers a [release with a note](connector:github-release) is enough, but the neighbour with the drill will never find it.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Věta, která byla pravdivá jen v den, kdy vznikla"
+en.title = "A sentence that was true only on the day it was written"
+cs.body = """
+„Projekt převzal spolek, data jsou v bezpečí.“ Když to Marek píše, platí to. Spolek se ale mezitím může rozejít nebo si to rozmyslet. Stránka by pak vyšla přesně tak, jak ji schválil, a tvrdila by něco, co už není pravda. Kontrola otisku na to nepřijde, porovnává znaky, ne skutečnost. Lidé by podle té věty jednali a své záznamy si třeba ani nestáhli.
+
+Piš proto tak, aby text unesl zpoždění. Místo „data jsou v bezpečí“ napiš, kdy a kam se naposledy zálohovala. Místo „převzal to spolek“ napiš, na čem jste se dohodli a kterého dne. A sliby, které má plnit někdo jiný, vynech.
+
+Všimnout si chyby včas umí jen ten, o kom se píše. Dej spolku text přečíst a řekni mu, ať se ozve, až se něco změní. Oprava pak znamená [upravit plán a znovu ho podepsat](guide:revise-plan), ne jen přepsat soubor v repozitáři. S jiným souborem by otisk neseděl a nevyšlo by nic.
+"""
+en.body = """
+"An association runs the project now and your data is safe." When Marek writes it, it holds. But in the meantime the association may break up or change its mind. The page would then go out exactly as he approved it and claim something no longer true. The fingerprint check does not find this, it compares characters, not reality. People would act on that sentence and perhaps not even download their own records.
+
+So write a text that can bear a delay. Instead of "your data is safe", say when and where it was last backed up. Instead of "an association runs it now", say what you agreed and on which day. And leave out promises that somebody else is to keep.
+
+Only those the text is about can notice the mistake in time. Give it to the association to read and ask them to tell you when something changes. A correction then means [changing the plan and signing it again](guide:revise-plan), not just rewriting the file in the repository. With a different file the fingerprint would not match and nothing would go out.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Většinu té stránky můžeš zveřejnit hned"
+en.title = "You can publish most of that page now"
+cs.body = """
+Plán dnes nic nezveřejní a nasazení stránky ani nesimuluje. Možná ho k tomu ani nepotřebuješ. Stránka s názvem „Když se projekt neozývá“ může viset na webu už teď. Řekni na ní, kdo další má přístup, jak si stáhnout vlastní záznamy a po jaké době ticha si má člověk hledat náhradu. Nikoho neděsí, nic neprozrazuje a můžeš ji kdykoli opravit. Poslouží i tehdy, když budeš jen na dovolené.
+
+Do plánu pak zbude jen to, co předem říct nechceš. Zeptej se, jestli tam opravdu něco takového je. Když ano, přehraj si [zastavení v ochranné lhůtě](simulation:confidential-bundle) a představ si, že místo balíku dokumentů čeká tvoje stránka.
+
+Vyzkoušej i čtenáře. Ukaž text sousedovi na telefonu, po chvíli mu ho vezmi a zeptej se, co by teď udělal. Jestli odpoví „nevím, asi počkám“, chybí v něm první věta. Další otázky, které se vyplatí položit před zveřejněním, najdeš u tématu [bezpečného předání](topic:handover).
+"""
+en.body = """
+The plan publishes nothing today and does not even simulate putting a page online. You may not need it for this at all. A page called "When the project does not answer" can be on the web now. Say on it who else has access, how to download one's own records, and after how long a silence people should look for a replacement. It frightens nobody, gives nothing away, and you can correct it at any time. It is useful even when you are merely on holiday.
+
+What remains for the plan is only what you do not want to say in advance. Ask yourself whether there really is such a thing. If so, play the [stop during the hold](simulation:confidential-bundle) and imagine that your page is waiting there in place of a bundle of documents.
+
+Test a reader as well. Show the text to a neighbour on a phone, take it away after a moment and ask what they would do now. If the answer is "no idea, I would probably wait", the first sentence is missing. Further questions worth asking before you publish are under the topic of [a safe handover](topic:handover).
+"""
+
+[[question]]
+cs.q = "Nestačí stránku naplánovat na pevné datum?"
+en.q = "Is it not enough to schedule the page for a fixed date?"
+cs.a = "To je něco jiného. Naplánovaná stránka vyjde, i když budeš v pořádku a jen ji zapomeneš posunout. Navíc svádí okolí k omylu: [naplánovaný příspěvek](use_case:activity-not-proof) vypadá jako známka, že jsi u počítače, a přitom o tobě neříká nic."
+en.a = "That is something else. A scheduled page goes out even if you are fine and simply forget to move the date. It also misleads people around you: a [scheduled post](use_case:activity-not-proof) looks like a sign that you are at your computer, and yet it says nothing about you."
+
+[[question]]
+cs.q = "Mám na stránce jmenovat lidi ze spolku?"
+en.q = "Should I name people from the association on the page?"
+cs.a = "Jen když s tím souhlasí, a i tak radši uveď roli a společnou adresu. Jméno na veřejné stránce přitáhne dotazy všech uživatelů naráz. A kdyby ten člověk ze spolku odešel, ty už ho ze stránky nesmažeš."
+en.a = "Only if they agree, and even then better give a role and a shared address. A name on a public page draws every user's questions at once. And if that person left the association, you would not be there to take them off the page."

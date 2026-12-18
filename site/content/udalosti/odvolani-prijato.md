@@ -232,6 +232,14 @@ id = "hold-running"
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
 
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

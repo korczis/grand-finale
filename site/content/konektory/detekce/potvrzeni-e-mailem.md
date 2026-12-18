@@ -44,6 +44,97 @@ label = "zaregistrovaný, nečinný"
 status = "inert"
 summary = "Real e-mail challenges and replies. Inert: needs carrier health attestation design."
 
+[extra.article]
+characters = 4519
+checklist = ["Projdi si odeslanou poštu a najdi nejdelší mezeru, kdy jsi nikomu nenapsal. Okno musí být delší.", "Popros kamaráda, ať ti napíše z adresy, kterou tvoje schránka nezná, a podívej se, kam zpráva spadla.", "Zjisti, jestli se do pošty dostaneš i bez mobilu, a záložní přihlašovací kódy si ulož na papír.", "Zkontroluj, komu se tvoje pošta přeposílá a kdo další ji smí číst.", "Zapiš si do kalendáře den, kdy má výzva odejít, abys poznal, že ji nevidíš."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-sms/"
+title = "Potvrzení přes SMS: odpověz kódem z výzvy"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.article.links]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "simulace/aktivita-neni-potvrzeni/"
+title = "Simulace: Aktivita není potvrzení"
+
+[[extra.article.links]]
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.article.links]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.article.questions]]
+a = "Podle vzhledu ani podle toho, že chce kód, to nepoznáš. Porovnej den se svým plánem, neklikej na odkazy a nikdy neposílej heslo ani kód z jiné služby. Když váháš, odpověz jinou cestou, kterou v plánu máš."
+q = "Jak poznám, že výzvu neposlal podvodník?"
+
+[[extra.article.questions]]
+a = "Nevadí. Cyklus zavře první platná odpověď a další už na něm nic nezmění. Další výzva odejde ve svém termínu, počítá se od začátku plánu, ne od chvíle, kdy ses ozval. Rychlou odpovědí si tedy rytmus neposuneš."
+q = "Vadí, když odpovím dvakrát?"
+
+[[extra.article.sections]]
+body = """
+V ukázkovém [plánu](/grand-finale/slovnik/#plan) odchází [výzva](/grand-finale/slovnik/#challenge) v pondělí ráno, jednou za 14 dní. Ve schránce se zařadí mezi fakturu, pozvánku na třídní schůzku a newsletter, ze kterého ses chtěl dávno odhlásit. Nic nezazvoní a nikdo tě nehoní. To je na e-mailu příjemné, a zároveň se na to dá snadno zapomenout.
+
+Vyřídit ji hned nemusíš. Na odpověď je 7 dní, a tak ji klidně přilep k něčemu, co u počítače děláš stejně: k nedělnímu placení složenek nebo k ranní kávě. Otevřeš zprávu, opíšeš kód a odešleš. Když se překlepneš, nic se neděje. Plán špatný kód odmítne, [okno](/grand-finale/slovnik/#window) běží dál a ty to zkusíš znovu.
+
+E-mail může být v plánu i jen pro jistotu. Klára ho tam má, a přesto jednou odpoví podepsaným commitem a podruhé kódem z SMS. Zprávy ve schránce nechá být a [cyklus se zavře i tak](/grand-finale/scenare/bezne-potvrzeni/). Pozor jen na jednu drobnost: každá cesta má vlastní kód. Ten z esemesky v e-mailu neplatí, i když patří ke stejné výzvě."""
+id = "article-day"
+title = "Zpráva, která smí počkat do neděle"
+
+[[extra.article.sections]]
+body = """
+Schránka není přivázaná k jednomu přístroji. Když ti telefon spadne do jezera, odpovíš z půjčeného notebooku nebo z knihovny. [SMS](/grand-finale/konektory/detekce/potvrzeni-sms/) tohle neumí, zato si jí dřív všimneš. Kdo tráví dny u počítače, ať začne e-mailem. Kdo poštu otevírá jen kvůli účtenkám, ať ji má až jako druhou cestu.
+
+Ta výhoda ale potichu zmizí, když se do schránky přihlašuješ přes mobil. Druhý krok při přihlášení je správná ochrana, jen má svou cenu: s telefonem pak přijdeš o SMS i o poštu naráz. Pokud ti poskytovatel umí vydat záložní kódy, vytiskni si je a dej je k pasu.
+
+Dvě schránky u téže firmy ti moc nepomůžou, protože vypadnou spolu. A proti cizím očím nepomůže ani deset schránek. Na to je potřeba podpis. V simulaci ho dnes zastupuje [commit podepsaný klíčem](/grand-finale/konektory/detekce/podepsany-git-commit/), [podpis přes PGP](/grand-finale/konektory/detekce/vyzva-podepsana-pgp/) je zatím jen návrh. Cena podpisu je jasná: o klíč se musíš starat a nikdo ti ho neobnoví jako zapomenuté heslo."""
+id = "article-choose"
+title = "Schránka, číslo, nebo klíč"
+
+[[extra.article.sections]]
+body = """
+Odjíždíš na dovolenou a nastavíš, co nastavuje každý: přeposílání kolegovi a automatickou odpověď. Kolega teď čte i výzvy, a v každé je kód. Nemusí mít zlý úmysl. Stačí, že chce pomoct a vyřídí to za tebe. Plán dostane platnou odpověď a o tobě přitom neví nic. Platí to i po termínu, protože [pozdní odpověď s kódem](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) [cyklus](/grand-finale/slovnik/#cycle) zastaví, dokud neskončí [ochranná lhůta](/grand-finale/slovnik/#hold). Kdo čte tvoji poštu, plán nespustí, ale umlčet ho umí.
+
+S automatickou odpovědí je to ještě zapeklitější. Některé programy do ní vloží celou původní zprávu, tedy i kód. Jak by skutečné napojení na poštu poznalo takovou ozvěnu od tebe, zatím vyřešené není. Pro plán si proto vyber schránku, kde žádný automat neodpovídá.
+
+Opačná potíž je filtr, který výzvu uklidí do složky, kam nechodíš. Pošta funguje, a tak to pro plán není výpadek. Ticho se počítá. Obojí poznáš včas z kalendáře a ze záznamu. Víš, kdy měla výzva odejít, a když ji ten den nevidíš, hledej ji. A když v záznamu najdeš odpověď, o které nevíš, změň heslo a [podepiš novou verzi plánu](/grand-finale/akce/upravit-plan/)."""
+id = "article-trouble"
+title = "Odpověď, kterou jsi nenapsal"
+
+[[extra.article.sections]]
+body = """
+Dnešní verze e-mail jen simuluje a žádnou zprávu nepošle. Schránku si ale můžeš připravit hned. Začni u odeslané pošty a najdi období, kdy jsi nikomu nenapsal. Možná to byla chřipka, možná chata bez internetu. Tak dlouho umíš mlčet, aniž se cokoli stalo, a podle toho se pozná příliš krátké okno.
+
+Potom si pusť [simulaci, ve které za Tomáše běží jen automaty](/grand-finale/simulace/aktivita-neni-potvrzeni/). Po 3 hodinách otevře odkaz v poště skener, později přibude commit a naplánovaný příspěvek. Sleduj hlavně konec: nic z toho se nepočítá, okno po 7 dnech vyprší a plán se obrátí na přátele. Proč je [vědomá odpověď](/grand-finale/akademie/vedome-potvrzeni/) něco jiného než [stopa](/grand-finale/slovnik/#trace) na účtu, vysvětluje krátká lekce.
+
+Než bude co zapnout, poslouží i obyčejná dohoda. Jednou týdně napíšeš kamarádovi a on ví, že když zpráva nepřijde, má ti nejdřív zavolat. Taková dohoda nepozná výpadek pošty, a právě proto začíná telefonátem, ne poplachem. Podobně to vidí i ti, [které o takovou pomoc požádáš](/grand-finale/pro-koho/rodina-a-pratele/)."""
+id = "article-today"
+title = "Co prověříš bez jediné výzvy"
+
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 id = "family-friends"
@@ -223,6 +314,38 @@ title = "Obhájci lidských práv: cizí odpověď neprojde"
 path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
 
+[[extra.read_in]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.read_in]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
+title = "Potvrzení přes Slack nebo Discord"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+title = "Potvrzení zprávou podepsanou klíčem peněženky"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
 [[extra.related]]
 description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
 family = "detection"
@@ -348,24 +471,9 @@ kind = "typ důkazu"
 ref = "evidence.response"
 
 [[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
-
-[[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/detekce/#odpovedet-na-vyzvu"
@@ -374,7 +482,7 @@ title = "Odpovědět na výzvu"
 [extra.text]
 configure = ["Zadej adresu a nech si poslat zkušební výzvu.", "Přidej odesílatele výzev mezi důvěryhodné kontakty, aby výzva neskončila ve spamu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Rozhodni, jestli plán bude chtít i podpis nebo druhý kanál, třeba SMS."]
 demo = "Simulace automatické aktivity ukáže skener, který v době okna otevře odkaz z výzvy. Hostitel to zaznamená a odmítne jako potvrzení; cyklus zůstane otevřený, dokud nepřijde skutečná odpověď."
-failure = "Když poštovní server nepřijímá nebo pozorovatel kanálu hlásí výpadek, ticho se ti nepřičte: okno skončí stavem neznámo a plán počká. Odpověď, která dorazí po zavření okna, se zapíše jako pozdní a cyklus už nepotvrdí. Odpověď bez kódu nebo s poškozeným obsahem se odmítne s uvedeným důvodem."
+failure = "Když poštovní server nepřijímá nebo pozorovatel kanálu hlásí výpadek, ticho se ti nepřičte: okno skončí stavem neznámo a plán počká. Odpověď, která přijde po zavření okna, cyklus nepotvrdí, ale platná ho ještě zastaví, dokud neskončí ochranná lhůta. Odpověď bez kódu nebo s poškozeným obsahem se odmítne s uvedeným důvodem."
 inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "tvoje odpověď s kódem výzvy"]
 interacts = "Často je jedním z několika kanálů téhož okna, třeba vedle SMS: stačí platná odpověď kterýmkoli z nich. Bez pozorovatele zdraví kanálu je ticho v e-mailu jen neznámý stav, nikdy důkaz, že se ti něco stalo."
 name = "Potvrzení e-mailem"

@@ -1,0 +1,105 @@
+# Team notification: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Projdi seznam členů kanálu a najdi v něm hosty, zákazníky a bývalé kolegy.",
+  "Dej do první věty jméno člověka, který má jednat, a ověř, že o tom ví.",
+  "Napiš i to, co se dělat nemá, dokud se neozveš.",
+  "Před dovolenou porovnej její délku s termíny plánu.",
+  "Uspořádejte jeden den, kdy na tebe tým nesmí, a sepište, co chybělo.",
+]
+en.checklist = [
+  "Go through the members of the channel and look for guests, customers and former colleagues.",
+  "Put the name of the person who should act in the first sentence, and check that they know.",
+  "Write down what should not be done either, until you are back in touch.",
+  "Before a holiday, compare its length with the dates of the plan.",
+  "Hold one day when the team may not ask you anything, and list what was missing.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Robot mezi roboty"
+en.title = "One robot among others"
+cs.body = """
+Do kanálu #provoz píší hlavně stroje. Záloha hotová, disk z poloviny plný, test prošel, test neprošel. Lidé si zvykli takové řádky přejíždět očima a polovina týmu má kanál ztlumený. A právě sem by jednou přišla věta, že Ondra neodpovídá. Od dalšího robota, se stejnou ikonou a stejně suchým tónem.
+
+Aby si jí někdo všiml, musí začínat jinak než ostatní. Ne „Upozornění: nedostupnost uživatele“, ale „Evo, od teď máš certifikáty a zálohy ty“. Jméno na začátku udělá víc než tři vykřičníky. Dobrý text má ještě druhou půlku: co počká. Bez ní začne někdo horlivý restartovat servery, které běžely v pořádku.
+
+Zpráva přitom nepřijde hned. Ondrův tým by o pár dnech ticha věděl dřív než plán, protože by mu chyběl na poradě. Vzorový plán [posílá výzvu jednou za 14 dní](feature:regular-challenges) a na odpověď nechává 7 dní. Hodí se tedy na to, co tým přehlédne, ne na spadlý web. Na ten máte telefon.
+"""
+en.body = """
+The #ops channel is written mostly by machines. Backup done, disk half full, test passed, test failed. People have learned to skim such lines, and half the team has muted the channel. And this is where a sentence would one day appear saying that Ondra is not answering. From yet another robot, with the same icon and the same dry tone.
+
+For anyone to notice it, it has to start differently from the rest. Not "Alert: user unavailable", but "Eva, certificates and backups are yours from now on". A name at the start does more than three exclamation marks. A good text also has a second half: what can wait. Without it somebody keen will start restarting servers that were running fine.
+
+Nor does the message come at once. Ondra's team would know of a few quiet days sooner than the plan, because he would be missing from a meeting. The sample plan [sends a check-in once every 14 days](feature:regular-challenges) and leaves 7 days for the answer. So it suits what the team overlooks, not a website that has gone down. For that you have the phone.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Mají to vědět, nebo to má někdo udělat?"
+en.title = "Should they know, or should somebody act?"
+cs.body = """
+Kanál je výborný na první a slabý na druhé. Když zprávu vidí osm lidí, každý z nich rozumně předpokládá, že ji řeší někdo povolanější. Za hodinu pod ní bude pět smutných obličejů a nula prodloužených certifikátů. Pokud potřebuješ, aby jeden člověk něco udělal, napiš [přímo vybraným kolegům](connector:team-escalation) a kanál nech být.
+
+Společný kanál si vyber, když má zmatek víc zdrojů: klienti se ptají, kolega čeká na schválení a další už píše Ondrovi třetí zprávu. Tam pomůže, že všichni najednou vědí totéž. Platíš za to soukromím. O Ondrově mlčení se dozví i lidé, kterým do toho nic není, a prosba, ať na to zapomenou, nepomůže.
+
+Kdo stojí jen o to, aby se práce nezastavila, nemusí o sobě oznamovat nic. [Příručka k provozu](connector:infrastructure-runbook), kterou Eva dostane předem, vyřeší většinu výpadků bez jediné zprávy. A kdo pracuje sám pro několik zákazníků, žádný kanál nemá. Pro něj je lepší [e-mail každému zvlášť](connector:email-message).
+"""
+en.body = """
+A channel is excellent for the first and weak at the second. When eight people see a message, each reasonably assumes that somebody better placed is dealing with it. An hour later there are five sad faces under it and no certificate renewed. If you need one person to do something, write [straight to chosen colleagues](connector:team-escalation) and leave the channel alone.
+
+Choose the shared channel when the confusion has several sources: clients are asking, a colleague is waiting for approval, and another is already writing Ondra a third message. There it helps that everyone knows the same thing at the same moment. You pay for it in privacy. People whose business it is not also learn of Ondra's silence, and asking them to forget it will not help.
+
+If all you want is for the work not to stop, you need not announce anything about yourself. An [operations runbook](connector:infrastructure-runbook) that Eva gets in advance solves most outages without a single message. And somebody who works alone for several customers has no channel at all. For them an [e-mail to each one separately](connector:email-message) is better.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Všichni vědí o dovolené, jen plán ne"
+en.title = "Everyone knows about the holiday except the plan"
+cs.body = """
+Ondra odjede na ostrov bez signálu a celý tým mu přeje hezké počasí. Plánu to neřekl. Jeho přátelé popravdě podepíší, že ho nezastihli, servery se shodnou a do kanálu přijde oznámení, že Eva přebírá provoz. Eva je svědomitá. Změní hesla, odebere Ondrovi přístupy a zruší jeho klíče, přesně podle postupu. Ondra se vrátí opálený a nemá se kam přihlásit. Nikdo neudělal chybu, a přesto potrvá dny, než se to dá do pořádku.
+
+Předejít se tomu dá před odjezdem. Odvolání podepsané dřív, než cyklus začne, [plán nepočítá](use_case:planned-absence). Když výzva vychází ještě před odjezd, odpověz z domova. Když padne do dovolené, podepiš předem verzi s delším oknem. Pomůže i pomalejší pravidlo: Tomášovo se po prvním zmeškání nikoho neptá a [přátele osloví až po druhém](use_case:cautious-policy).
+
+Druhý háček najdeš v seznamu členů. V týmových kanálech sedávají i hosté: zákazník, grafička na volné noze, dodavatel. Ti by se o potížích malé neziskovky dozvěděli ve stejnou vteřinu jako Eva. Škodu pak nenese jen Ondra, ale i organizace, které by kvůli jedné větě mohl někdo přestat věřit. Smazat zprávu jde, ale přečtenou už ne.
+"""
+en.body = """
+Ondra leaves for an island without signal and the whole team wishes him good weather. He did not tell the plan. His friends truthfully sign that they could not reach him, the servers agree, and a notice appears in the channel that Eva is taking over operations. Eva is conscientious. She changes the passwords, removes Ondra's access and revokes his keys, exactly by the procedure. Ondra comes back tanned and has nowhere to sign in. Nobody made a mistake, and still it will take days to put right.
+
+It can be prevented before leaving. A stand-down signed before the cycle begins [is not counted by the plan](use_case:planned-absence). If the check-in is due before you leave, answer from home. If it falls into the holiday, sign a version with a longer window beforehand. A slower rule helps as well: Tomáš's asks nobody after the first miss and [turns to the friends only after the second](use_case:cautious-policy).
+
+The other catch is in the list of members. Team channels often have guests: a customer, a freelance designer, a supplier. They would learn of a small charity's troubles in the same second as Eva. Then the damage is not Ondra's alone, but also the organisation's, which somebody might stop trusting over one sentence. A message can be deleted, but not once it has been read.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Pondělí nanečisto, s Ondrou v kuchyňce"
+en.title = "A rehearsal Monday, with Ondra in the kitchen"
+cs.body = """
+Plán dnes do žádného kanálu nenapíše, všechno je jen simulace. Nejlepší zkouška ho ale nepotřebuje. Vyberte klidné pondělí a Ondra si sedne s knihou do kuchyňky. Nikdo se ho nesmí na nic zeptat. Eva má za úkol obnovit zkušební certifikát a vytáhnout jeden soubor ze zálohy, jen podle toho, co je napsané. Každé „to ví jenom Ondra“ si poznamenejte. Do oběda budete mít poctivější seznam než z jakékoli porady.
+
+Z toho seznamu pak vznikne příspěvek, který v kanálu připněte hned: kdo co dělá, když někdo chybí, a kde je postup. K tomu žádný plán nepotřebujete a nikomu se tím nic neprozradí. Připište k němu datum, ať je vidět, kdy ho naposledy někdo prošel.
+
+Nakonec si s týmem pusťte [předání archivu](simulation:archive-handover) a podívejte se, kdo se na konci něco dozví: jediný člověk. Příspěvek v kanálu by prošel stejnou cestou [podpisů a čekání](feature:escalation-grace), jen by to pak věděli všichni naráz. Rozhodněte se, jestli to tak chcete, nebo stačí říct to Evě. Pokud na jednom z vás stojí celý projekt, čtěte dál na stránce pro [správce a zakladatele](audience:maintainers-founders).
+"""
+en.body = """
+Today the plan writes to no channel, everything is only a simulation. But the best rehearsal does not need it. Pick a quiet Monday, and Ondra sits down in the kitchen with a book. Nobody may ask him anything. Eva's task is to renew a test certificate and pull one file out of the backup, going only by what is written down. Make a note of every "only Ondra knows that". By lunch you will have a more honest list than any meeting would give you.
+
+That list turns into a post, and you can pin it in the channel right away: who does what when somebody is missing, and where the procedure is. You need no plan for that, and it gives nobody away. Add a date, so that everyone can see when somebody last went through it.
+
+Finally, play the [archive handover](simulation:archive-handover) with the team and look at who learns anything at the end: one person. A post in the channel would go the same road of [signatures and waiting](feature:escalation-grace), only then everybody would know at once. Decide whether you want that, or whether telling Eva is enough. If a whole project rests on one of you, read on at the page for [maintainers and founders](audience:maintainers-founders).
+"""
+
+[[question]]
+cs.q = "Co má tým udělat, když se Ondra po zprávě ozve?"
+en.q = "What should the team do when Ondra gets in touch after the message?"
+cs.a = "Zavolat mu na číslo, které už máte, zeptat se na něco, co ví jen on, a teprve potom mu vracet přístupy. Zpráva z jeho účtu nestačí a hlas se dá napodobit. Do kanálu ať napíše Ondra sám, že je zpátky, protože plán nic neodvolá a po účinku už neběží."
+en.a = "Ring him on the number you already have, ask something only he knows, and only then give him back his access. A message from his account is not enough, and a voice can be imitated. Ondra should tell the channel himself that he is back, because the plan takes nothing back and no longer runs after the effect."
+
+[[question]]
+cs.q = "Má ve zprávě stát, proč nejsem k zastižení?"
+en.q = "Should the message say why I cannot be reached?"
+cs.a = "Ne. Plán důvod nezná a ty ho předem také ne. Napiš jen, že ses neozval a kdo teď co dělá. Cokoli navíc by tým začal vykládat po svém a k tobě by se to vrátilo jako drb."
+en.a = "No. The plan does not know the reason, and you do not know it in advance either. Write only that you have not answered and who does what now. Anything more the team would start reading in its own way, and it would come back to you as gossip."

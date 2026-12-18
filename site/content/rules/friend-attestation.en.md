@@ -384,10 +384,10 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 721
+line = 735
 name = "run_cycle"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L721"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L735"
 
 [extra.enforced.test]
 line = 60
@@ -544,6 +544,18 @@ title = "A friend's attestation: did they reach you or not?"
 [[extra.questions]]
 path = "en/faq/#friends"
 title = "What do friends see and confirm?"
+
+[[extra.read_in]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.read_in]]
+path = "en/connectors/detection/death-record-evidence/"
+title = "Death record evidence: a careful condition for final effects"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-document-release/"
+title = "Releasing a prepared statement or document to the public"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

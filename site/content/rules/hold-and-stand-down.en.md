@@ -290,16 +290,16 @@ label = "Rules"
 path = "en/rules/"
 
 [extra.enforced.function]
-line = 452
+line = 453
 name = "stand_down"
 path = "crates/gf-engine/src/eval.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L452"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs#L453"
 
 [extra.enforced.test]
-line = 1443
+line = 1525
 name = "a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1443"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1525"
 
 [[extra.examples]]
 changes = []
@@ -485,6 +485,82 @@ title = "Living alone: answer now and then, and keep your peace"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/email-check-in/"
+title = "Email check-in: answer the challenge, not just open it"
+
+[[extra.read_in]]
+path = "en/connectors/detection/sms-check-in/"
+title = "SMS check-in: reply with the code from the challenge"
+
+[[extra.read_in]]
+path = "en/connectors/detection/check-in-window-observer/"
+title = "A window observer: when silence is a miss, and when it is unknown"
+
+[[extra.read_in]]
+path = "en/connectors/detection/legal-document-verification/"
+title = "A legal document as a plan condition, never authorization"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-visibility-change/"
+title = "Making a private repository public if you go silent"
+
+[[extra.read_in]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-escalation/"
+title = "Alerting your team when a member stops checking in"
+
+[[extra.read_in]]
+path = "en/connectors/release/authorized-workflow-execution/"
+title = "Running one pre-authorized automated workflow"
+
+[[extra.read_in]]
+path = "en/connectors/release/multi-recipient-package/"
+title = "An encrypted package with a separate part for each recipient"
+
+[[extra.read_in]]
+path = "en/connectors/release/photo-and-video-delivery/"
+title = "Family photos and videos for your people, when you no longer can"
+
+[[extra.read_in]]
+path = "en/connectors/release/secure-messenger-notice/"
+title = "A Matrix or Telegram message if you go silent"
+
+[[extra.read_in]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
+
+[[extra.read_in]]
+path = "en/connectors/release/static-website-publication/"
+title = "A web page that goes live only when your plan allows it"
+
+[[extra.read_in]]
+path = "en/connectors/release/public-evidence-archive/"
+title = "A public evidence archive with fingerprints, under strict rules"
+
+[[extra.read_in]]
+path = "en/connectors/release/credential-handover/"
+title = "Handing over a password to someone you trust"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-codes/"
+title = "Recovery codes and backup keys for the people close to you"
 
 [extra.source]
 path = "crates/gf-engine/src/eval.rs"

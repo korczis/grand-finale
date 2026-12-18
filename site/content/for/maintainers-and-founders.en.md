@@ -47,6 +47,7 @@ characters = 9128
 checklist = ["List every place where only you hold the rights: repository, registry, domain, deployment, payments.", "Ask your successor whether they want to do it, and check their account with them in person.", "Choose trusted contacts so that at least one knows you outside the project and none of them is the successor.", "Write a handover runbook without passwords, and have somebody prepare a trial release by it.", "Set a successor and a second owner in the very places where the project lives.", "Add a sentence to the project saying that a handover has rules and that asking in a thread does not meet them."]
 minutes = 9
 outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories", "https://doc.rust-lang.org/cargo/reference/publishing.html", "https://docs.npmjs.com/transferring-a-package-from-a-user-account-to-another-user-account/", "https://www.nkcr.cz/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/friends-quorum/"
@@ -408,6 +409,18 @@ view = "developer"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/detection/slack-discord-check-in/"
+title = "Check in from Slack or Discord"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-release-publication/"
+title = "A final GitHub release of your project, prepared in advance"
+
+[[extra.read_in]]
+path = "en/connectors/release/team-notification/"
+title = "A Slack or Discord notice to your team when you drop out"
 
 [[extra.related_audiences]]
 description = "Shares: Forged and replayed replies · The hold and the stand-down · Only an authorized plan revision runs · Separate conditions per effect"

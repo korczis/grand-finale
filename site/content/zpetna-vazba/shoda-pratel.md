@@ -109,6 +109,14 @@ id = "friends-asked"
 path = "zpetna-vazba/zadost-pratelum/"
 title = "Žádost přátelům: zkus ho zastihnout a podepiš výsledek"
 
+[[extra.read_in]]
+path = "konektory/detekce/nouzovy-kontakt/"
+title = "Nouzový kontakt: rodina potvrdí, co se s tebou děje"
+
+[[extra.read_in]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

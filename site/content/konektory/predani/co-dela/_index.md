@@ -104,9 +104,9 @@ path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.values]]
 count = 7

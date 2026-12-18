@@ -340,6 +340,14 @@ title = "Dává prohlížeč stejný výsledek jako příkazová řádka?"
 path = "pro-koho/"
 title = "Pro koho"
 
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "slovnik/"
+title = "Slovník pojmů"
+
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
 id = "evidence-binding"

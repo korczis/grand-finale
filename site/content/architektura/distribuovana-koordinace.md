@@ -50,7 +50,7 @@ status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [[extra.arch_features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -173,6 +173,18 @@ title = "Když vypadne infrastruktura a pak se obnoví"
 [[extra.read_in]]
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.read_in]]
+path = "scenare/nedosazena-shoda-uzlu/"
+title = "Nedosažená shoda serverů vede na pauzu"
+
+[[extra.read_in]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.read_in]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
 
 [[extra.sources]]
 path = "crates/gf-engine/src/sim.rs"

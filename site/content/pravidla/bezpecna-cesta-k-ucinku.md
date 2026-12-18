@@ -299,10 +299,10 @@ path = "crates/gf-model/src/validate.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/validate.rs#L1017"
 
 [extra.enforced.test]
-line = 1113
+line = 1195
 name = "runtime_invariant_r1_holds_even_if_validation_is_bypassed"
 path = "crates/gf-engine/tests/semantics.rs"
-url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1113"
+url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/tests/semantics.rs#L1195"
 
 [[extra.examples]]
 changes = []
@@ -489,6 +489,22 @@ description = "Po shodě koordinátorů běží předem daná lhůta. Až do jej
 id = "hold-running"
 path = "udalosti/ochranna-lhuta-bezi/"
 title = "Běží ochranná lhůta: poslední chvíle vše zastavit"
+
+[[extra.read_in]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.read_in]]
+path = "konektory/predani/webhook-externiho-workflow/"
+title = "Podepsaná událost, která spustí cizí systém nebo workflow"
 
 [extra.source]
 path = "crates/gf-model/src/validate.rs"

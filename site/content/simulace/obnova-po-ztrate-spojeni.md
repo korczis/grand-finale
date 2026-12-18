@@ -602,6 +602,22 @@ title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 path = "pro-koho/konfliktni-oblasti/"
 title = "Když vypadne infrastruktura a pak se obnoví"
 
+[[extra.read_in]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "konektory/detekce/potvrzeni-pres-matrix/"
+title = "Potvrzení přes Matrix v šifrované místnosti"
+
+[[extra.read_in]]
+path = "konektory/predani/spusteni-postupu-obnovy/"
+title = "Spuštění postupu obnovy, když správce chybí"
+
+[[extra.read_in]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."
 id = "node-agreement"

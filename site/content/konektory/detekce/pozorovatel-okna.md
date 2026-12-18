@@ -38,6 +38,101 @@ id = "unknown-is-a-state"
 path = "akademie/ticho-a-nejistota/"
 title = "Ticho není důkaz: co když vypadne spojení?"
 
+[extra.article]
+characters = 4553
+checklist = ["Zapiš si konec okna do kalendáře i s časovým pásmem, ne jen hodinu.", "Nastav si vlastní připomínku na den, kdy máš ještě dost času odpovědět jinudy.", "Projdi letošní kalendář a najdi místa, kde by ses do okna nevešel.", "Spočítej, kdy by se plán ptal přátel, kdyby okno bylo delší.", "Přehraj si pozdní odpověď a najdi okamžik, kdy okno skončilo."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "udalosti/okno-skoncilo/"
+title = "Okno skončilo: potvrzeno, ověřené mlčení, nebo neznámo"
+
+[[extra.article.links]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
+[[extra.article.links]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "pro-koho/na-cestach-bez-doprovodu/"
+title = "Sólo na cestách: odvolání poslané předem nestačí"
+
+[[extra.article.links]]
+path = "simulace/pozdni-odpoved/"
+title = "Simulace: Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.questions]]
+a = "Ve vzorovém plánu ano, protože mu stačí jedna platná odpověď. Cyklus je tím potvrzený a na konec okna už se nečeká. Plán ale může chtít odpověď dvěma cestami. Pak okno běží dál, dokud nemá obě."
+q = "Zavře se okno hned, jak odpovím?"
+
+[[extra.article.questions]]
+a = "Nepozorovaně ne. Délka okna je součást podepsaného plánu a každá změna podpis zneplatní. Kdo by ji přepsal bez tebe, dosáhl by jen toho, že se plán zastaví. Pokud ji měníš sám, počítej s tím, že začínáš s novou verzí."
+q = "Může mi někdo okno v půlce zkrátit?"
+
+[[extra.article.questions]]
+a = "Plán tím znovu nerozběhneš. Po neznámém výsledku stojí a čeká na novou verzi s tvým podpisem, ne na opožděný kód. Nejdřív zjisti, o které cestě chybělo hlášení, nech ji opravit a teprve potom podepisuj. Přátelům zavolat nemusíš, plán se jich na nic neptal."
+q = "Má smysl odpovědět, když okno skončilo jako neznámé?"
+
+[[extra.article.sections]]
+body = """
+Tomáš si [výzvy](/grand-finale/slovnik/#challenge) všimne ve čtvrtek a řekne si, že má na odpověď 7 dní. Nemá. [Okno](/grand-finale/slovnik/#window) se otevřelo v pondělí, když výzva odešla, a čtvrtek z něj už kus ukrojil. Pozorovatel neměří, jak dlouho o výzvě víš. Měří, jak dlouho jsi mohl odpovědět.
+
+Ve vzorovém [plánu](/grand-finale/slovnik/#plan) se okno zavírá zase v pondělí ráno. To je zrádnější, než to vypadá. Kdo úkoly přes víkend odkládá na začátek týdne, usedne k počítači a zjistí, že termín byl před chvílí. Páteční odpoledne je skutečný konec pro každého, kdo o víkendu na zprávy nekouká.
+
+Přesný okamžik konce už do okna nepatří. Odpověď přijatá chvilku před ním ho zavře jako potvrzené, odpověď přijatá přesně v něm je pozdní. Záznam proto [uzavřené okno](/grand-finale/udalosti/okno-skoncilo/) popisuje jedním ze tří slov a ke každému připíše důvod. Když se výsledek Tomášovi nezdá, nehledá pocit, hledá řádek s časem přijetí."""
+id = "article-day"
+title = "Okno se otevře, i když o něm nevíš"
+
+[[extra.article.sections]]
+body = """
+Proti planému poplachu máš dvě páky a každá pomáhá na jiný průšvih. Delší okno omluví tebe: zapomněl jsi, spal jsi, byl jsi v údolí bez signálu. Přísnější důkaz o cestách omluví svět kolem: spadla brána, pošta stála. Jedno druhé nenahradí. Kdo je často mimo signál a místo okna vylepšuje hlídání, bude mít krásný záznam o tom, že cesty fungovaly, a přátele na telefonu.
+
+Každá páka má cenu. O kolik okno prodloužíš, o tolik později se plán zeptá lidí, kteří by ti mohli pomoct. Za přísnější důkaz platíš častějším zastavením. [Pozorovatel poskytovatele](/grand-finale/konektory/detekce/pozorovatel-zdravi-poskytovatele/) ti k němu dodá podklady, ale kolik cest musí být ověřených, určuješ ty.
+
+S oknem se plete ještě [shoda nezávislých serverů](/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/). Ta přichází na řadu mnohem později, když jde o předání, a na délku okna nemá vliv. Když tedy plán zbytečně budí přátele, nepřidávej servery. Uprav okno a [podepiš novou verzi](/grand-finale/akce/upravit-plan/)."""
+id = "article-choose"
+title = "Co tě má omluvit: čas, nebo důkaz?"
+
+[[extra.article.sections]]
+body = """
+Vzorový plán začíná v pondělí v 9:00 světového času. V Praze je v zimě deset. Tomáš si zvykne, že má na odpověď čas do desáté, a celou zimu to vychází. Pak se změní čas, plán jede dál svým tempem a konec okna padne na jedenáctou. Tomáš získal trochu času a neví o tom. Na podzim se to vrátí, a kdo si mezitím zvykl na jedenáctou, odpoví pozdě.
+
+Na cestách je to ostřejší. V New Yorku končí totéž okno ještě v noci, v Tokiu až večer. Telefon přitom hodiny přepne sám a poznámka „do desáti“ v kalendáři bez pásma se stane nesmyslem. Plánu je jedno, kde zrovna jsi, protože o tom nic neví.
+
+Zjistíš to předem, když si konec okna necháš ukázat v místním čase cíle. Pokud ti tam vychází uprostřed spánku, odpověz už den předtím. A když to přesto nevyjde, odpověz stejně: [do konce ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) to [cyklus](/grand-finale/slovnik/#cycle) zastaví. Delší cesty si ale zaslouží víc než rychlé prsty, poradí stránka pro ty, kdo [cestují sami](/grand-finale/pro-koho/na-cestach-bez-doprovodu/)."""
+id = "article-trouble"
+title = "Termín, který se na jaře posune"
+
+[[extra.article.sections]]
+body = """
+Pozorovatel už v simulaci pracuje celý, jen cesty, které hlídá, jsou simulované a nikomu nic nepošlou. Nejvíc se od něj naučíš na [odpovědi, která přišla pozdě](/grand-finale/simulace/pozdni-odpoved/). Okno v ní skončí po 7 dnech jako zmeškané a 1 den nato se Klára ozve. Najdi oba řádky v záznamu a všimni si, že ten druhý první neopravil. Jen po něm dostal celý cyklus jiný konec.
+
+Potom vezmi papír a nakresli čáru od pondělí do pondělí. Vyznač na ní, kdy obvykle otevíráš poštu, a vyškrtni hodiny, kdy býváš bez signálu nebo spíš. Co z vyznačených míst zbude, je tvoje skutečné okno. Jestli je to jediné nedělní odpoledne, plán sis nastavil na někoho jiného. Stačí pak jedna návštěva nebo výlet a budeš odpovídat pozdě, i když jsi na nic nezapomněl.
+
+Stejný obrázek udělej pro nejhorší týden roku: svátky, stěhování, uzávěrku. Lekce o [plánu před odjezdem](/grand-finale/akademie/plan-predem/) tě provede tím, co s tím. A porovnej si k tomu ještě [výpadek kontaktu](/grand-finale/scenare/vypadek-kontaktu/), kde bylo odpovědí stejně málo, ale okno skončilo slovem „neznámo“ a [přátel](/grand-finale/slovnik/#friend) se nikdo neptal."""
+id = "article-today"
+title = "Nakresli si vlastní okno"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -171,6 +266,10 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
 [[extra.related]]
 description = "Hlídá, jestli e-mail, SMS nebo messenger opravdu doručují. Když poskytovatel vypadne, tvé ticho se nepočítá: výsledek je neznámo a plán počká."
 family = "detection"
@@ -228,14 +327,9 @@ kind = "uzel plánu"
 ref = "node.window"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/detekce/#sledovat-systemy-a-dostupnost"
@@ -243,7 +337,7 @@ title = "Sledovat systémy a dostupnost"
 
 [extra.text]
 configure = ["Zvol délku okna tak, aby ses do něj vešel i ve špatném týdnu.", "Rozhodni, kterými kanály výzva přijde a kdo hlídá jejich zdraví.", "Vyzkoušej v simulaci odpověď včas, odpověď pozdě a výpadek kanálu."]
-demo = "Simulace pozdní odpovědi ukáže, jak odpověď přijatá den po zavření okna dostane štítek pozdní a cyklus nepotvrdí, i když je jinak v pořádku."
+demo = "Simulace pozdní odpovědi ukáže, jak odpověď přijatá den po zavření okna cyklus nepotvrdí, ale zastaví: přátelé už byli osloveni, a přesto se nic nepředá."
 failure = "Když zprávy o zdraví kanálu chybějí nebo ukazují výpadek, okno skončí jako neznámo a plán se zastaví. Nikdy z toho neudělá zmeškání."
 inputs = ["otevření a zavření okna", "odpovědi přijaté hostitelem", "zprávy o zdraví kanálů"]
 interacts = "Opírá se o pozorovatele zdraví poskytovatele. Jeho výsledek rozhoduje, jestli se plán vůbec obrátí na přátele: jen zmeškání vede dál, neznámo zastaví."
@@ -254,18 +348,18 @@ payload = []
 permissions = ["Přístup ke zprávám o zdraví kanálů, které výzva používá.", "Žádný přístup k obsahu tvých zpráv."]
 pipeline = ["Výzva a okno", "Kanály a jejich zdraví", "Časy přijetí", "Rozhodnutí o výsledku okna", "Pravidlo plánu"]
 retention = "Hostitel zapíše otevření, zavření, výsledek okna a důvod (která odpověď, který výpadek) do neměnného deníku."
-story = "Tomáš má okno do půlnoci a odpoví v 0:01, protože mu ujel vlak. Pozorovatel okna jeho odpověď zapíše jako pozdní: podpis sedí, výzva sedí, jen čas ne. Cyklus se nepotvrdí a plán se zeptá Tomášových přátel. Jana hned ráno podepíše, že s ním mluvila, a cyklus se uzavře."
+story = "Tomáš má okno do půlnoci a odpoví v 0:01, protože mu ujel vlak. Pozorovatel okna ho uzavřel o půlnoci jako zmeškané a plán se obrátil na Tomášovy přátele. Podpis v odpovědi sedí, výzva taky, jen čas ne. Okno už to nezmění, ale platná odpověď cyklus zastaví a přátelé nemusí nic podepisovat."
 story_title = "Minuta po půlnoci"
-threats = "Čas v odpovědi si odesílatel může nastavit, proto rozhoduje jen čas přijetí. Kdo by chtěl tvé ticho uspěchat, mohl by zablokovat kanál; proto ticho na kanálu bez ověřeného zdraví znamená neznámo, ne zmeškání. Pozdní odpověď není podvrh, jen nestačí; plán ji ukáže, aby bylo jasné, že ses ozval."
+threats = "Čas v odpovědi si odesílatel může nastavit, proto rozhoduje jen čas přijetí. Kdo by chtěl tvé ticho uspěchat, mohl by zablokovat kanál; proto ticho na kanálu bez ověřeného zdraví znamená neznámo, ne zmeškání. Pozdní odpověď není podvrh: okno nepotvrdí, ale cyklus zastaví."
 timing = "Okno se otevře s výzvou a zavře po lhůtě z plánu. Pozorovatel rozhoduje až po zavření, podle všeho, co hostitel do té doby přijal."
-valid = "Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením. Zmeškání platí jen tehdy, když zdraví každého kanálu výzvy bylo ověřené po celé okno. Odpověď přijatá po zavření se zapíše jako pozdní a okno už nepotvrdí."
+valid = "Do okna patří jen odpověď, kterou hostitel přijal mezi otevřením a zavřením. Zmeškání platí jen tehdy, když zdraví každého kanálu výzvy bylo ověřené po celé okno. Odpověď přijatá po zavření okno už nepotvrdí, ale platná ještě zastaví cyklus, dokud neskončí ochranná lhůta."
 what = "Každá výzva otevře okno, ve kterém můžeš odpovědět. Pozorovatel okna hlídá, kdy se otevřelo a kdy zavřelo, co v něm přišlo a jestli byly kanály po celou dobu prokazatelně zdravé. Z toho plyne jeden ze tří výsledků: potvrzeno, zmeškáno, nebo neznámo. Zmeškáno je jen ticho na kanálech, které po celé okno fungovaly; všechno ostatní je neznámo a plán počká."
 who = "Pro každého, kdo nechce, aby výpadek pošty nebo sítě vypadal jako jeho mlčení. Zvlášť pro lidi s nespolehlivým připojením: novináře na cestách, lidi v oblastech konfliktu."
 
 [[extra.text.faq]]
-a = "Protože okno je jediné pravidlo, které nelze ohýbat podle situace. Pozdní odpověď ale plán ukáže, a přátelé, kteří ji uvidí, mohou cyklus uzavřít."
+a = "Protože okno je jediné pravidlo, které nelze ohýbat podle situace. Pozdní odpověď ale není zbytečná: když je platná, zastaví cyklus, dokud neskončí ochranná lhůta."
 id = "q1"
-q = "Proč se pozdní odpověď nepočítá, když je zjevně moje?"
+q = "Proč pozdní odpověď okno nepotvrdí, když je zjevně moje?"
 
 [[extra.text.faq]]
 a = "Pokud byl výpadek zaznamenaný, okno skončí jako neznámo a plán počká. Tvé ticho se nezapočítá."

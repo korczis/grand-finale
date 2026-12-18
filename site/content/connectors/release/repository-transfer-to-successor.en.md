@@ -38,6 +38,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 
+[extra.article]
+characters = 4731
+checklist = ["Ask your successor how much time they have for the project, not only whether they understand it.", "Agree that they will tell you about every change of their account name.", "Transfer a trial repository to them and have it transferred back.", "Write down which keys and connections hang on the repository, and remove those you do not need.", "Name a successor directly with the service that holds the project, if it offers that."]
+minutes = 5
+outside = ["https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/people/recipient/"
+title = "Recipient: the person an effect is meant for"
+
+[[extra.article.links]]
+path = "en/connectors/release/source-code-archive/"
+title = "An encrypted source code archive for named successors"
+
+[[extra.article.links]]
+path = "en/connectors/release/collaborator-access-grant/"
+title = "Repository access for a trusted collaborator"
+
+[[extra.article.links]]
+path = "en/for/maintainers-and-founders/"
+title = "A project that is not left without a maintainer"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.questions]]
+a = "Assume that they can. On GitHub, webhooks, stored secrets and deploy keys stay with a transferred repository. Your successor may thus gain a way to a server, or the power to publish packages, that you never spoke about. Remove in advance whatever should not go along."
+q = "Do the deployment keys go along with the repository?"
+
+[[extra.article.questions]]
+a = "You can stop the plan until the [hold](/grand-finale/en/rules/hold-and-stand-down/) ends, with a [stand-down](/grand-finale/en/glossary/#stand-down) or a valid late answer. Marek's [hold](/grand-finale/en/glossary/#hold) lasts 72 hours. But the same code from your mail can also be sent by whoever reads it. After that, all that counts is whether the successor has accepted the request."
+q = "Until when can I stop the transfer?"
+
+[[extra.article.sections]]
+body = """
+Somebody from the association writes that a tool shows an error. Tomáš fixes it in the evening and nobody else hears of it. That is how it goes while he is the only one. After a transfer the same report would come to Jana. With it would come a request for access from a person she does not know, and a warning that one of the libraries in use has a hole.
+
+Owning a repository, then, mostly means answering. Tomáš should ask Jana whether she has time for it, and what she will do once she has none. Closing the project decently is an acceptable answer too, she only has to know it in advance. In the [plan](/grand-finale/en/glossary/#plan) she is a [recipient](/grand-finale/en/people/recipient/), so she signs nothing in it and does not decide when the transfer comes.
+
+It concerns somebody else as well. The members wrote their reports to Tomáš. With the transfer their messages end up with Jana, and nobody asked them. If there are names or addresses in them, tidy them up first."""
+id = "article-day"
+title = "Jana inherits a queue of questions, not code"
+
+[[extra.article.sections]]
+body = """
+If Jana received only a copy and started a repository of her own, what would break? If nothing, a [source code archive](/grand-finale/en/connectors/release/source-code-archive/) is enough for her. A transfer pays off when installation guides, links and other people's programs point to the old address. Code can be copied. An address cannot, and it is the address you transfer for.
+
+The price is high. Once accepted, the project belongs to Jana, and on his return Tomáš would have to ask her for it. He keeps only the access Jana chooses to leave him, even for the bugs he would fix fastest. An [invited collaborator](/grand-finale/en/connectors/release/collaborator-access-grant/) fixes a bug just as well, and that access can be taken away again. Turn to a transfer only where a fix is not enough: someone has to change settings, bring in people and decide what comes next.
+
+Besides, the tools belong to the association more than to Tomáš. He can move them under an organisation now and add a second administrator. Then there is nothing to transfer and nothing to wait for. How somebody with other people's projects resting on them thinks about such a choice is described on the page for [maintainers and founders](/grand-finale/en/for/maintainers-and-founders/)."""
+id = "article-choose"
+title = "Does the address matter, or the code?"
+
+[[extra.article.sections]]
+body = """
+Tomáš verified Jana's account with care and wrote its name into the plan. Later Jana changed it. On many services the old name becomes free and anyone can take it. The plan does not know. It would ask for a transfer to the name it has, and a stranger would only need to accept. Nobody would have broken into anything.
+
+An ordinary agreement helps: Jana knows that she is named in the plan and reports the change. Before every signature Tomáš looks at her profile and rings her to ask whether it is still hers. A corrected name counts only once he [signs a new version of the plan](/grand-finale/en/rules/authorized-revision/).
+
+The second trap waits for the one who comes back. After a transfer the old address usually leads on to the new one. But if Tomáš, out of habit, starts a repository with the same name, that redirect may end and every link will lead to his empty folder. Before he starts anything, he should ring Jana."""
+id = "article-trouble"
+title = "Jana has renamed her account"
+
+[[extra.article.sections]]
+body = """
+The plan transfers no repository today. It only simulates, and what it simulates is handing over a document. You can see the whole path with a [made-up family archive](/grand-finale/en/simulate/digital-archive-handover/). Closest to your situation is [Marek's library](/grand-finale/en/use-cases/project-handover-to-successor/), where the successor gets a written procedure and the rights stay where they were.
+
+A real transfer, though, is something you can try with your successor by hand. Start a repository that does not matter, put one report in it and transfer it. You will both see where the request turns up, how long it stays valid, what happens to the old address and what your successor suddenly lacks. Then have them transfer it back. That is worth knowing too: only they can return a project.
+
+Finally, see what the service itself offers. GitHub has [its own successor setting](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories) for personal accounts. Read which repositories it covers and what it will want from the successor. It waits for no plan."""
+id = "article-today"
+title = "Transfer one repository as a rehearsal"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -293,19 +380,14 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "handover"
-path = "en/topics/safe-handover/"
-title = "Safe handover"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-control-or-run-a-procedure"
@@ -314,7 +396,7 @@ title = "Hand over control or run a procedure"
 [extra.text]
 configure = ["Pick the repositories and one successor for each.", "Verify the successor's account with them directly, not by the name on a profile.", "If the forge offers its own account successor setting, use it; the plan only complements it.", "Agree with the successor that they will accept, and how long the forge gives them to do so.", "Try in the simulation what happens when the coordinators do not agree."]
 demo = "The archive handover simulation shows the whole path: silence, friends' attestations, the quorum, the hold and only then the effect. The simulator does not model the repository transfer itself yet."
-failure = "When the forge refuses the transfer (the name is taken, the successor lacks the right, the organisation forbids transfers), the repository stays with you and the plan records the refusal with its reason. When the successor does not accept within the forge's deadline, the request expires; the plan does not repeat it on its own and alerts the people you named for this case."
+failure = "When the forge refuses the transfer (the name is taken, the successor lacks the right, the organisation forbids transfers), the repository stays with you and the plan records the refusal with its reason. When the successor does not accept within the forge's deadline, the request expires; the plan does not repeat it and writes to nobody about it, so agree with the successor that they will watch for the request."
 inputs = ["an authorized plan with a rule for this effect", "the list of repositories and the successor's verified account"]
 interacts = "Pairs well with the source archive handover, which gives the successor a copy even if the transfer fails, and with collaborator access as a gentler first step. Making the repository public is a separate effect with its own rule."
 name = "Repository transfer to a successor"
@@ -324,7 +406,7 @@ payload = ["ownership of the chosen repositories, with their issues and settings
 permissions = ["Owner or admin rights on the chosen repositories, since only they may start a transfer.", "The successor has their own forge account and may accept the transfer or create repositories in the organisation.", "The token is encrypted for the plan's host and scoped to these repositories only."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Transfer authorization", "Forge request and acceptance", "Outcome record"]
 retention = "The append-only effect log records which repository, to whom, when, on which evidence and what the forge answered. Each effect is recorded once. The host keeps no copy of the repository."
-story = "Tomáš writes tools for a small association and keeps every repository on his personal account. He names Jana as his successor in the plan and first verifies her account with her on a video call. Jana tells him she has to accept the transfer herself and that the forge gives her only a limited time to do it. So Tomáš has the plan send her a message the day before the transfer."
+story = "Tomáš writes tools for a small association and keeps every repository on his personal account. He names Jana as his successor in the plan and first verifies her account with her on a video call. Jana tells him she has to accept the transfer herself and that the forge gives her only a limited time to do it. A warning beforehand would need a second plan, so Tomáš shows her right away what a transfer request looks like and where it arrives."
 story_title = "Jana takes over the tools"
 threats = "A transfer is irreversible in effect: only the new owner can give the repository back. If a forged account is registered as the successor, a stranger gets the project, so verify the successor's account with them directly beforehand; the plan keeps it as a fixed value. Someone who forces you to authorize a new plan revision could change the successor, which is why every revision is signed and recorded. A token allowed to transfer is sensitive and belongs to the plan's host only, encrypted. A transfer publishes nothing, but the successor may later make the repository public on their own, so choose someone you trust with that."
 timing = "Once accepted, the repository belongs to the successor. The forge usually redirects old addresses, but for how long is its decision. The plan does nothing more with the repository: what comes next is up to the successor."

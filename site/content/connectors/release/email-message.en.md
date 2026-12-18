@@ -43,6 +43,93 @@ label = "registered, inert"
 status = "inert"
 summary = "Real e-mail challenges and replies. Inert: needs carrier health attestation design."
 
+[extra.article]
+characters = 4851
+checklist = ["Write the subject and the first sentence so that they make sense on a phone screen.", "Cross out everything that gives away an empty flat or a way into it.", "Ask the people whose names and numbers you quote whether they agree.", "Add at the end whom the recipient should ring, because nobody will answer their e-mail.", "Send today the part that does not need to wait for anything."]
+minutes = 5
+outside = ["https://support.google.com/accounts/answer/3036546"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/use-cases/digital-archive-handover/"
+title = "Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/connectors/release/sms-retrieval-notice/"
+title = "An SMS that says where to collect a message securely"
+
+[[extra.article.links]]
+path = "en/connectors/release/personal-letters/"
+title = "Farewell letters that reach only the person they are for"
+
+[[extra.article.links]]
+path = "en/connectors/release/private-document-handover/"
+title = "Handing your will, contracts and instructions to named people"
+
+[[extra.article.links]]
+path = "en/rules/deliberate-confirmation/"
+title = "A deliberate confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/rules/activity-is-not-confirmation/"
+title = "Neither activity nor a link fetch is a confirmation"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
+[[extra.article.questions]]
+a = "The plan cannot tell. It knows only that the message was sent, not where the mail service filed it. So agree on one unusual word for the subject. The recipient can look for it in the spam folder too, once somebody tells them that you are not answering."
+q = "What if the message ends up in spam?"
+
+[[extra.article.questions]]
+a = "No, because you do not know it while you are writing, and the plan never does. It can show only that you did not answer and that your friends could not reach you. Say exactly that to the recipient, so that they do not make up a reason."
+q = "Can I write in the e-mail what happened to me?"
+
+[[extra.article.sections]]
+body = """
+Jana writes at home at the table, calmly, over a cup of tea. Her sister Eva would open the message somewhere quite different: on the tram, with one hand, on her way to work. She sees the subject and the first two lines, and decides by them whether to read on. "Important notice" looks like a scam. "Eva, this is Jana: three things I need your help with" gets opened.
+
+The other surprise is time. In the sample [plan](/grand-finale/en/glossary/#plan) there are first 7 days to answer, then 3 days for the [friends](/grand-finale/en/glossary/#friend), then the servers agree, and at the end the [hold](/grand-finale/en/glossary/#hold) lasts 24 hours. The text itself may date from the spring. So sentences like "I am up on the ridge now" or "the plumber was due tomorrow" only confuse Eva. Write it so that it is true on any day, and put the date of writing at the top.
+
+Nor is such a message a lighter kind of handover. A simulated message with your own wording has to pass the same steps as the [archive for Jana's brother](/grand-finale/en/use-cases/digital-archive-handover/), including the friends' signatures. It is no good for a quick "give her a ring"."""
+id = "article-day"
+title = "Eva will open it on the tram"
+
+[[extra.article.sections]]
+body = """
+E-mail wins at one thing only, but an important one: it can be found again. Eva can look it up a month later, print it and tick off what she has already done. Whom to ring about the rent, who looks after the cat, who keeps the insurance [policy](/grand-finale/en/glossary/#policy). If your message is a list somebody will work with, you are in the right place.
+
+When a message only has to ring the bell and say "something is waiting for you", a [short text message](/grand-finale/en/connectors/release/sms-retrieval-notice/) will do. People notice it sooner and do not search through it. And sentences that are read once, and alone, belong in a [personal letter](/grand-finale/en/connectors/release/personal-letters/). Among receipts they would feel out of place.
+
+Being easy to find has its price. What Eva can find can also be found by whoever gets into her mail years from now. So try a simple question on every line: would I mind if this lay in someone else's mailbox long after it stopped being true? If so, put it among the [documents handed over separately](/grand-finale/en/connectors/release/private-document-handover/), or do not send it at all."""
+id = "article-choose"
+title = "Will anybody come back to it?"
+
+[[extra.article.sections]]
+body = """
+"The keys are under the flowerpot." Jana means well. But the sentence also says that the flat is empty and how to get in. Eva, in good faith, forwards it to an aunt so that she can water the plants, and the aunt forwards it to an uncle. From then on nobody knows who has read it. It may harm people who never heard of any plan: the neighbour with the spare keys, or the friend whose illness Jana mentioned. Neither Jana nor Eva can call a forwarded copy back. Better write "the keys are with the person we agreed on".
+
+The second surprise comes right after. Eva taps Reply and writes: "Jana, where are you?" Her message goes to the plan's address and not to Jana's mailbox. Nor does the plan take anything from it, because [only your own answer counts](/grand-finale/en/rules/deliberate-confirmation/). Eva waits, and is afraid.
+
+And when Jana comes back a few days later, no second e-mail with an apology goes out by itself. The plan ended with the handover. Jana has to calm Eva herself, and ring her before she starts unpacking."""
+id = "article-trouble"
+title = "The kindest sentence is a guide for a burglar"
+
+[[extra.article.sections]]
+body = """
+This version only simulates e-mail, so nothing goes out to Eva today. Writing the message is worth it all the same. Take the finished text and ask of every sentence why the recipient could not know it now. The insurer's number, the name of the vet, the day the rent is due: Eva can have all of that tonight in an ordinary e-mail. Who has the spare keys is better told over the phone. What remains is the real content of the plan, and there is often surprisingly little of it.
+
+If you have a Google account, its [Inactive Account Manager](https://support.google.com/accounts/answer/3036546) can send your message to chosen people when nobody has used the account for a long time. That works already. But bear in mind that it watches the use of the account, not you. And [traffic on an account is not an answer](/grand-finale/en/rules/activity-is-not-confirmation/), for instance when a colleague takes care of your mail.
+
+Finally, play the [handover of the family archive](/grand-finale/en/simulate/digital-archive-handover/) and at the last step imagine your text in place of the archive. Would it still make sense at that moment? What else to settle before sending is covered by the lesson [on the recipient and who has the last word](/grand-finale/en/academy/recipient-and-control/)."""
+id = "article-today"
+title = "Send half of that message right away"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -184,6 +271,22 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
+[[extra.read_in]]
+path = "en/connectors/release/github-pages-publication/"
+title = "A project page on GitHub Pages, published by your plan"
+
+[[extra.read_in]]
+path = "en/connectors/release/social-media-post/"
+title = "A prepared social media post, published by your plan"
+
 [[extra.related]]
 description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
 family = "release"
@@ -205,7 +308,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.related]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -325,23 +428,23 @@ kind = "effect type"
 ref = "effect.simulated_notify"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [extra.task]
 path = "en/connectors/release/#alert-a-person-or-a-team"
 title = "Alert a person or a team"
 
 [extra.text]
-configure = ["Write a message for each recipient separately and store it in the plan.", "Check the addresses: send each recipient a test message now and tell them who another one might one day come from, and why.", "Decide whether the email carries the whole text or only says that something is waiting and points to a secure pickup elsewhere.", "Walk through the whole path in the simulation, including a stand-down during the hold."]
+configure = ["Write the message and store it in the plan; whoever should get a different one needs a plan of their own.", "Check the addresses: send each recipient a test message now and tell them who another one might one day come from, and why.", "Decide whether the email carries the whole text or only says that something is waiting and points to a secure pickup elsewhere.", "Walk through the whole path in the simulation, including a stand-down during the hold."]
 demo = "The archive handover simulation walks the whole path from silence to effect: verified silence, the friends' quorum, node agreement and the hold. It shows it on a document release; an email notice is a separate effect that goes through the same chain and is recorded once."
-failure = "When delivery fails, because an address is gone or a server refuses the message, the host records it against the effect and does not retry forever. The plan can name a fallback connector, such as an SMS retrieval notice. An undelivered email is not counted as delivered, and a delivered one is not counted as read."
+failure = "When delivery fails, because an address is gone or a server refuses the message, the host records it against the effect and does not retry forever. The plan has no fallback way, so check the addresses from time to time. An undelivered email is not counted as delivered, and a delivered one is not counted as read."
 inputs = ["the plan's decision that the effect may run", "a prewritten message and the list of recipients"]
 interacts = "Often paired with an SMS or a messenger notice so the recipient notices it. Sensitive content is left to the document handover and encrypted archive connectors; the email only says that something is waiting, and where."
 name = "Email message"
@@ -355,9 +458,9 @@ story = "Jana goes to the mountains alone and does not want her sister Eva to le
 story_title = "The email that never went out"
 threats = "Ordinary email is not encrypted end to end: providers along the way and at the recipient's end can read it. Passwords and sensitive attachments do not belong in it; other connectors hand those over. An unexpected message can look like a scam, so agree with each recipient beforehand how they will recognise it. An old address may by now belong to someone else. A sent email cannot be taken back."
 timing = "Once sent, nobody can change the message. The host records that the effect ran and never runs it again, even when the plan is evaluated again. A stand-down that arrives after sending is recorded as late; it does not rewrite history."
-valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. Activity on your accounts, a clicked link or a read receipt starts nothing and confirms nothing."
+valid = "Only the plan's decision under this effect's own rule: verified silence on healthy channels, friends' confirmation up to the threshold, node agreement and a hold that passed with no stand-down. The safety notice in the evening walk is another effect: its conditions are milder, but its text is fixed. Activity on your accounts, a clicked link or a read receipt starts nothing and confirms nothing."
 visibility_note = "Only the named recipients read it, along with their email providers, because ordinary email is not end-to-end encrypted. Nothing is published."
-what = "You write the message now, calmly, and decide who it is for. The plan sends it only after it has verified your silence, your friends and independent nodes agree, and a hold has passed during which a signed stand-down stops everything. Each recipient gets their message once."
+what = "You write the message now, calmly, and decide who it is for. The plan sends it only after it has verified your silence, your friends and independent nodes agree, and a hold has passed during which a signed stand-down stops everything. The recipients of one plan get the same message and only once; a message for somebody else belongs in a plan of its own."
 who = "The people you name in the plan: a partner, a sister, an editor, a lawyer. Each gets only the text written for them. Anyone not in the plan gets nothing, not even a copy. Recipients see an ordinary email from the address the plan uses, not from your mailbox."
 
 [[extra.text.faq]]

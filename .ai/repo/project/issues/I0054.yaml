@@ -21,4 +21,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:06:37Z
+started_at: 2026-12-18T21:06:18Z
+started_event: sha256:2aa5fca9040a8048ee1dcbc1c191eeab013f40911e99e565d992383f7b3932aa
+verified_at: 2026-12-18T21:06:25Z
+verified_event: sha256:a116c57e4d4554d4ce5359cb4a0c0d5af726f6adff6d7b058e013d14aa6ee64a
+completed_at: 2026-12-18T21:06:37Z
+completed_event: sha256:5693f7823a9b313f455ff1020cded725b799c71caeb6e6659fbe51827b1feb9b
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50369666665) on 81ed578e: atlas.spec.mjs:53 a connector is simulated only when an example runs what is its own. ci run 50369666665: site::connectors::tests::a_channel_is_simulated_only_when_a_fixture_plan_runs_it, site::connectors::tests::an_effect_is_simulated_only_when_a_fixture_scenario_gives_it, site::connectors::tests::the_status_is_derived_never_typed. The public API on production of 81ed578e answers documented for blockchain-signed-message and for independent-witness"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50369666665"
+    commit: 81ed578e8df46516c01d52dcfbc3bd5f62a99211
+    recorded_at: 2026-12-18T21:06:32Z

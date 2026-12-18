@@ -331,6 +331,27 @@ between 20:35Z and 20:45Z, in Czech; quoted as asked.
 - Consequence: #129 lands after #128, and after #127, whose checks were green first. The site audit
   then runs on production for I0027.
 
+## The graph by keyboard and its look: pull request #131
+
+Asked through the question dialog in session 7e68c684-e863-4068-a7fb-c1a3f632390c on 2026-12-18
+between 21:31Z and 21:49Z, in Czech; quoted as asked.
+
+- Question: "Smím sloučit PR #131 v Grand Finale do main a tím ho nasadit na veřejný web? Graf půjde
+  ovládat jen z klávesnice: N a P vybírají kroky, Enter otevře popis. Lépe uvidíš tři slabá místa
+  kresby: čárkovanou cestu k bezpečnému zastavení, popisky toho, co v simulaci nenastalo, a rámeček,
+  který říká, že účinek je jen simulovaný. Přidává testy vzhledu grafu a toho, že kresba k plánu nic
+  nepřidá, a zapisuje 8 hotových úkolů. Engine, plány ani scénáře nemění. Druhá relace ovládání
+  z klávesnice prověřila ve dvou kolech a její nálezy jsou opravené. Vzhled kresby ještě nečetla a
+  testy v Rustu zatím nikde neproběhly, rozhodne o nich CI."
+- Answer: "Sloučit (Recommended)"
+- What the option said: "Až bude celé CI zelené, druhá relace přečte i vzhled kresby bez otevřených
+  námitek a web poslouží a ověří #129. Po nasazení zkontroluji produkci a ukážu ti ji živě. Cena:
+  jedno další nasazení, zhruba hodina čekání."
+- Consequence: #131 lands after #129 under those three conditions. After the answer the reviewer found
+  two more weak spots of the same kind, repaired in #131, and three of the eight records were taken
+  out, because a peer showed that their criteria do not hold yet. The repair of the import of an
+  unreadable file (I0211) was not in the question, so it goes into a pull request of its own.
+
 ## The engine repair and the words of a plan's state: pull requests #133 and #135
 
 Asked through the question dialog in session f88c6c5f-aeaa-4d03-8ed4-1bcee673c691 on 2026-12-18 at

@@ -239,6 +239,11 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [[extra.use_cases]]
 description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"

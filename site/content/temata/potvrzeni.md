@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 53
+count = 64
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -245,12 +245,17 @@ path = "scenare/po-jizde-se-neozval/"
 title = "Po jízdě na motorce se neozval"
 
 [[extra.groups.items]]
+description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.groups.items]]
 description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."
 path = "scenare/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.groups.items]]
-description = "Nejčastější průběh: přijde výzva, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva přijde podle plánu."
+description = "Nejčastější průběh: plán pošle výzvu, odpovíš kódem nebo podpisem, cyklus se uzavře a další výzva odejde podle plánu."
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
@@ -348,9 +353,34 @@ description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdn
 path = "otazky/"
 title = "Otázky"
 
+[[extra.groups.items]]
+description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
+path = "slovnik/"
+title = "Slovník pojmů"
+
 [[extra.groups]]
 at = "konektory/"
 title = "Konektory"
+
+[[extra.groups.items]]
+description = "Čím Grand Finale zjistí, že se ozýváš, a čím pak doručí, co jsi připravil. Každý konektor s vlastním příběhem a stavem."
+path = "konektory/"
+title = "Konektory"
+
+[[extra.groups.items]]
+description = "Jak se pozná, že jsi v pořádku: odpověď e-mailem, podepsaný commit, potvrzení přítele, zdraví kanálu. Co je důkaz a co ne."
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.groups.items]]
+description = "Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou potřebu různými cestami. Přehled pro konektory detekce."
+path = "konektory/detekce/skupina/"
+title = "Skupina · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Cesty, kterými se k tobě dostane výzva a od tebe odpověď: e-mail, SMS, telefon, chat. Samy nic nedokazují, jen doručují. Konektory detekce s touto hodnotou: 6."
+path = "konektory/detekce/skupina/komunikacni-kanaly/"
+title = "Skupina: Komunikační kanály · Konektory detekce"
 
 [[extra.groups.items]]
 description = "Odpověď podepsaná klíčem, který máš jen ty. Dokládá, že odpovídáš opravdu ty, a to právě na tuto výzvu. Konektory detekce s touto hodnotou: 5."
@@ -358,9 +388,19 @@ path = "konektory/detekce/skupina/kryptograficke-potvrzeni/"
 title = "Skupina: Kryptografické potvrzení · Konektory detekce"
 
 [[extra.groups.items]]
+description = "Co hlídá okna, kanály a servery, a co z toho nesmí vyvodit. Bez pozorování je ticho jen neznámý stav. Konektory detekce s touto hodnotou: 5."
+path = "konektory/detekce/skupina/technicke-pozorovani/"
+title = "Skupina: Technické pozorování · Konektory detekce"
+
+[[extra.groups.items]]
 description = "Co konektor v plánu dělá: přenáší, dokazuje, svědčí, hlídá, doručuje, nebo něco mění. Na tom závisí, co z něj plán vyvodí. Přehled pro konektory detekce."
 path = "konektory/detekce/co-dela/"
 title = "Co dělá · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší. Konektory detekce s touto hodnotou: 7."
+path = "konektory/detekce/co-dela/prenos/"
+title = "Co dělá: přenos · Konektory detekce"
 
 [[extra.groups.items]]
 description = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu. Konektory detekce s touto hodnotou: 5."
@@ -378,19 +418,34 @@ path = "konektory/detekce/co-dela/pozorovani/"
 title = "Co dělá: pozorování · Konektory detekce"
 
 [[extra.groups.items]]
+description = "Jak daleko konektor skutečně je. Stav se neodhaduje: odvozuje se z toho, co jádro opravdu má, a nikdy se neuvádí výš. Přehled pro konektory detekce."
+path = "konektory/detekce/stav/"
+title = "Stav · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Navrženo slovy, zatím nic není postavené. Popisuje, co by konektor dělal, ne co už umí. Konektory detekce s touto hodnotou: 10."
+path = "konektory/detekce/stav/navrzeno/"
+title = "Stav: navrženo · Konektory detekce"
+
+[[extra.groups.items]]
 description = "Jádro ho zná, ale nic ho nespouští: buď ho žádný příklad nepoužívá, nebo jádro odmítne spustit jeho skutečný nosič. Konektory detekce s touto hodnotou: 4."
 path = "konektory/detekce/stav/popsano/"
 title = "Stav: popsáno · Konektory detekce"
 
 [[extra.groups.items]]
+description = "Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší citlivost, tím přísnější podmínky. Přehled pro konektory detekce."
+path = "konektory/detekce/citlivost/"
+title = "Citlivost · Konektory detekce"
+
+[[extra.groups.items]]
+description = "Kdyby se signál dostal do cizích rukou, škoda by byla malá: neprozradí obsah ani žádné tvé tajemství. Konektory detekce s touto hodnotou: 9."
+path = "konektory/detekce/citlivost/nizka-citlivost/"
+title = "Citlivost: nízká citlivost · Konektory detekce"
+
+[[extra.groups.items]]
 description = "Únik by prozradil něco o tvých zvycích nebo kontaktech, ne však obsah, který chráníš. Konektory detekce s touto hodnotou: 6."
 path = "konektory/detekce/citlivost/stredni-citlivost/"
 title = "Citlivost: střední citlivost · Konektory detekce"
-
-[[extra.groups.items]]
-description = "Simulováno. Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
-path = "konektory/detekce/potvrzeni-e-mailem/"
-title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
 
 [[extra.groups.items]]
 description = "Navrženo. Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
@@ -403,34 +458,14 @@ path = "konektory/detekce/telegram-bot/"
 title = "Potvrzení přes Telegram bota"
 
 [[extra.groups.items]]
-description = "Navrženo. Výzva přijde do šifrované místnosti v Matrixu a ty odpovíš z ověřeného zařízení. Potvrzení o přečtení ani tvoje přítomnost se nepočítají."
-path = "konektory/detekce/potvrzeni-pres-matrix/"
-title = "Potvrzení přes Matrix v šifrované místnosti"
-
-[[extra.groups.items]]
-description = "Navrženo. Bot ve Slacku nebo na Discordu ti pošle výzvu a ty odpovíš jejím kódem. Zelená tečka, reakce ani běžné psaní v kanálech nic nepotvrzují."
-path = "konektory/detekce/potvrzeni-pres-slack-a-discord/"
-title = "Potvrzení přes Slack nebo Discord"
-
-[[extra.groups.items]]
 description = "Simulováno. Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na konkrétní výzvu. Podvrh ani zopakovaný starý podpis neprojde."
 path = "konektory/detekce/podepsany-git-commit/"
 title = "Potvrzení podepsaným Git commitem"
 
 [[extra.groups.items]]
-description = "Navrženo. Ozveš se na stránce plánu přístupovým klíčem: otiskem prstu, obličejem nebo bezpečnostním klíčem. Podpis patří jen k této výzvě a této stránce."
-path = "konektory/detekce/pristupovy-klic/"
-title = "Potvrzení přístupovým klíčem bez hesla"
-
-[[extra.groups.items]]
 description = "Popsáno. Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná transakce z peněženky nic nepotvrzuje; počítá se jen podpis této výzvy."
 path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
 title = "Potvrzení zprávou podepsanou klíčem peněženky"
-
-[[extra.groups.items]]
-description = "Navrženo. Odpověď na výzvu pošle tvůj vlastní nástroj jako podepsaný webhook, když ho spustíš ty. Automat, který odpovídá sám, nic nepotvrzuje."
-path = "konektory/detekce/podepsany-webhook/"
-title = "Potvrzení podepsaným webhookem z vlastního nástroje"
 
 [[extra.groups.items]]
 description = "Navrženo. Tvé systémy můžou plánu posílat události: přihlášení, zálohu, zprávu z domácí automatizace. Plán je zapíše, ale za potvrzení je nikdy nepovažuje."
@@ -440,7 +475,27 @@ title = "Webhook událostí: co se děje kolem tebe, ne že jsi to ty"
 [[extra.groups.items]]
 description = "Popsáno. Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 path = "konektory/detekce/pravidelny-heartbeat/"
-title = "Pravidelný heartbeat: proč automat nepotvrdí, že žiješ"
+title = "Pravidelný heartbeat: proč automat nepotvrdí, že jsi to ty"
+
+[[extra.groups.items]]
+description = "Popsáno. Předem napsaný e-mail odejde jmenovaným lidem, až plán splní všechny podmínky a uplyne ochranná lhůta. Ne dřív a každému jen jednou."
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.groups.items]]
+description = "Popsáno. Když tě plán přestane zastihnout, napíše tvému týmu do Slacku nebo Discordu, co je potřeba převzít a kde najdou postup. Žádná tajemství."
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.groups.items]]
+description = "Navrženo. Plán zveřejní článek, který sis předem připravil a schválil, na tvém blogu nebo v redakčním systému. Čtečky a agregátory si ho stáhnou okamžitě."
+path = "konektory/predani/clanek-na-blogu/"
+title = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+
+[[extra.groups.items]]
+description = "Navrženo. Plán zveřejní krátký příspěvek, který sis připravil, na sociální síti, kde tě lidé sledují. Sdílení a snímky obrazovky se šíří rychleji, než ho stihneš smazat."
+path = "konektory/predani/prispevek-na-socialni-siti/"
+title = "Připravený příspěvek na sociální síti, zveřejněný plánem"
 
 [[extra.groups]]
 at = "o-projektu/"
@@ -574,6 +629,10 @@ title = "Digitální pozůstalost, kterou máš pod kontrolou"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
 
 [[extra.tags]]
 id = "confirmation"

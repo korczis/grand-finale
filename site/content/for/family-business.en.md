@@ -41,6 +41,7 @@ characters = 9220
 checklist = ["Open last year's calendar and find the time when you could not keep up with answering anyone.", "Set the time for your answer by that, not by a quiet January.", "Put the open orders, deposits and promised dates on one sheet of paper.", "Choose three people who really do come to your workshop.", "Go to the bank and ask who may pay the rent when you are not there.", "Play the late reply in the simulation and watch what the plan stops doing after it.", "Agree with your friends that they come to the workshop and do not just dial your number."]
 minutes = 9
 outside = ["https://www.nkcr.cz/", "https://bitwarden.com/help/emergency-access/"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/topics/when-you-can-stop-it/"
@@ -346,6 +347,14 @@ title = "A journalist in the field: a gateway outage is not silence"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.read_in]]
+path = "en/connectors/detection/legal-document-verification/"
+title = "A legal document as a plan condition, never authorization"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Escalation and grace periods"

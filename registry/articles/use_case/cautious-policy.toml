@@ -1,0 +1,148 @@
+# Cautious policy: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zeptej se každého přítele zvlášť, kdy býval naposledy dlouho mimo dosah. Při pravidle „všichni“ se počítá i jeho dovolená.",
+  "Spočítej, za jak dlouho se u tebe plán poprvé zeptá přátel, a rozhodni, jestli to není pozdě.",
+  "Rozhodni, kdo zavolá tomu, kdo nepodepsal, a kdy.",
+  "Přehraj si stejné ticho s běžným i s opatrným pravidlem a porovnej poslední řádky záznamu.",
+  "Po každé změně pravidla plán znovu podepiš, jinak nepoběží.",
+]
+en.checklist = [
+  "Ask each friend separately when they were last out of reach for long. Under an \"everyone\" rule their holiday counts too.",
+  "Work out how long it takes until your plan first asks the friends, and decide whether that is too late.",
+  "Decide who will ring the one who has not signed, and when.",
+  "Play the same silence under the usual and the cautious rule, and compare the last lines of the record.",
+  "Sign the plan again after every change of the rule, otherwise it will not run.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Dvě ticha, a jen jedno se ověřuje"
+en.title = "Two silences, and only one is checked"
+cs.body = """
+V tomhle běhu mlčí dva lidé. Tomáš neodpověděl na výzvu a Cyril se neozval na žádost přátelům. K prvnímu tichu přistoupil plán důkladně: ověřil, že cesty k Tomášovi celou dobu fungovaly, a ještě mu dal druhou možnost. U druhého nezkoumal nic. Jen počkal na konec okna a sečetl podpisy.
+
+Přitom rozhodl právě Cyril. U běžného pravidla by na něm nezáleželo, protože dva podpisy stačí. Tady potřeboval plán všechny tři, a tak měla jeho nečinnost stejnou váhu jako výslovné „ne“. Možná byl proti. Možná žádost neviděl, protože byl na dovolené. Plán to nerozliší.
+
+V tom je celý smysl tohoto scénáře. [Shoda přátel](rule:quorum-of-friends) vypadá jako otázka, kolik lidí se má vyslovit pro. Ve skutečnosti určuje i to, kolik jich stačí, aby se nestalo nic. Když chceš souhlas všech, dáváš každému z nich tiché právo plán zastavit. I tomu, kdo si toho nevšimne.
+"""
+en.body = """
+Two people are silent in this run. Tomáš did not answer the check-in and Cyril did not reply to the request sent to the friends. The plan dealt with the first silence thoroughly: it verified that the ways to Tomáš had worked the whole time, and it gave him a second chance as well. The second silence it did not examine at all. It merely waited for the window to end and added up the signatures.
+
+Yet it was Cyril who decided. Under the usual rule he would not have mattered, because two signatures are enough. Here the plan needed all three, so his doing nothing weighed as much as a spoken "no". Perhaps he was against it. Perhaps he never saw the request because he was on holiday. The plan cannot tell the two apart.
+
+That is the whole point of this scenario. The [friends' quorum](rule:quorum-of-friends) looks like a question of how many people should speak in favour. In fact it also settles how few are enough for nothing to happen. If you want everyone's consent, you give each of them a quiet right to stop the plan. Even the one who does not notice.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Co pravidlo chtělo a co mu plán dovolil"
+en.title = "What the rule wanted and what the plan allowed"
+cs.body = """
+Když skončilo první okno, pravidlo se podívalo na dvě čísla: kolikrát po sobě Tomáš chyběl a jestli se místo odpovědi neobjevila nějaká aktivita. Obojí byla nula, a tak navrhlo zkusit to znovu. Cyklus se zavřel a přátelé se nedozvěděli nic. Výzva pro další cyklus vyšla podle rozvrhu 14 dní po té první.
+
+Po druhém zmeškaném okně už pravidlo vidělo jedno dřívější zmeškání a navrhlo zeptat se přátel. K tomu přidalo dvě přání. Chtělo na ně čekat 5 dní, a to se vešlo do mezí od 1 dne do 7 dnů, které Tomáš schválil. Chtělo také tři podpisy místo dvou. I to prošlo, protože [pravidlo smí nároky jen zpřísnit](rule:policy-proposes-host-enforces). Kdyby navrhlo jeden, plán by ho odmítl a zastavil se.
+
+Po 5 dnech byly podpisy dva. Plán nečekal na zbývajícího přítele ani hodinu navíc, protože délka okna patří k tomu, co Tomáš podepsal. Serverů se neptal, lhůta nezačala a nic se nechystalo k předání. Kdo si tu odmyslí pravidlo, má před sebou plán, který by pokračoval.
+"""
+en.body = """
+When the first window ended, the rule looked at two numbers: how many times in a row Tomáš had been missing, and whether some activity had turned up in place of an answer. Both were zero, so it proposed to try again. The cycle closed and the friends heard nothing. The check-in for the next cycle went out on schedule, 14 days after the first.
+
+After the second missed window the rule saw one earlier miss and proposed to ask the friends. It added two wishes. It wanted to wait 5 days for them, which fitted the bounds of 1 day to 7 days that Tomáš had approved. And it wanted three signatures rather than two. That passed as well, because [a rule may only make the demands stricter](rule:policy-proposes-host-enforces). Had it proposed one, the plan would have refused and stopped.
+
+After 5 days there were two signatures. The plan did not wait for the remaining friend a moment longer, because the length of the window is part of what Tomáš signed. It did not ask the nodes, no hold began and nothing was being made ready for a handover. Take the rule away and you have a plan that would have gone on.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Cyril netušil, že na něm všechno stojí"
+en.title = "Cyril had no idea that it all hung on him"
+cs.body = """
+Žádost přátelům se ptá na jediné: zastihl jsi ho, nebo ne, a do kdy máš odpovědět. Kolik podpisů plán potřebuje, v ní nestojí. Cyril si tedy mohl klidně říct, že Ana s Benem to jistě vyřídí. U jiného plánu by měl pravdu. Co takové [svědectví přítele](guide:attestation-received) znamená a co ne, by měl vědět dřív, než žádost přijde.
+
+Ana a Ben svou část splnili a výsledek se k nim nedostal. Neví ani to, že jejich dva podpisy nestačily. Kdyby to tušili, mohli Cyrilovi zavolat a zeptat se ho, jestli o žádosti ví. Plán je k tomu nevybídne.
+
+Tomáš měl předem nejvíc informací ze všech, pravidlo totiž sám vybral a podepsal. O průběhu se ale dozví až ze záznamu. A stejně jako přátelé se nedozvěděl, že po prvním zmeškání zbývá poslední pokus. Kdo si takové pravidlo nastaví, ať si to napíše někam, kam se dívá.
+
+Nejjednodušší náprava nestojí žádnou úpravu plánu. Tomáš může přátelům předem říct jednu větu: „U mě se počítá každý podpis, takže odpovězte, i když jste mě nezastihli.“ Cyril by pak věděl, že mlčet neznamená zůstat stranou.
+"""
+en.body = """
+The request to the friends asks one thing only: did you get hold of him or not, and by when must you answer. It does not say how many signatures the plan needs. So Cyril may well have told himself that Ana and Ben would see to it. With another plan he would have been right. What [a friend's attestation](guide:attestation-received) means, and what it does not, is something he should know before a request comes.
+
+Ana and Ben did their part, and the result never got to them. They do not even know that their two signatures were not enough. Had they guessed, they could have rung Cyril and asked whether he knew about the request. The plan will not prompt them to.
+
+Tomáš had the most information beforehand, since he chose the rule and signed it himself. But how it went he will learn only from the record. And just like his friends, he was not told after the first miss that one last try was left. Anyone who sets such a rule should write that down somewhere they look.
+
+The simplest remedy needs no change to the plan. Tomáš can tell his friends one thing beforehand: "With me every signature counts, so answer even if you could not find me." Cyril would then have known that keeping quiet is not the same as staying out of it.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Dvě věty, které Cyril mohl podepsat"
+en.title = "Two sentences Cyril could have signed"
+cs.body = """
+Každá z nich vede jinam. Kdyby napsal, že Tomáše také nezastihl, byly by podpisy tři. Na řadu by přišly servery, pak ochranná lhůta, a konec by vypadal jako u [Janina archivu, který dostal příjemce](use_case:archive-handover). Tam panovalo stejné ticho, jen stačily dva podpisy.
+
+Kdyby naopak napsal „mluvil jsem s ním“, cyklus by se zavřel hned. Na tohle stačí jediný člověk i v opatrném plánu, jak ukazuje [podpis, který cyklus uzavřel](use_case:friend-confirmation). Přísnost tedy působí jen jedním směrem. Pokračovat je těžší, zastavit stejně snadné jako dřív.
+
+Zastavit plán může i něco, co se stalo dávno před Cyrilem. Opatrné pravidlo stojí na dvou zmeškáních. Když se dodatečně ukáže, že při prvním z nich nefungovaly dvě cesty, opora zmizí. Plán se Tomáše zeptá ještě jednou, a když neodpoví, zastaví se bez jediné žádosti přátelům. Dvě ticha musí být doložená obě.
+
+A pozor na podobně znějící případ. Tentýž Tomáš zažil i [výpadek, při kterém plán nevěděl](use_case:contact-outage), jestli výzvu vůbec bylo kde číst. Tam stál kvůli cestám, tady kvůli lidem. V obou případech uvidíš pauzu, ale opravuješ něco jiného: tam hlídání kanálů, tady dohodu s přáteli. Záznam v [simulaci opatrného pravidla](simulation:cautious-policy) ten rozdíl ukáže v jediném řádku.
+"""
+en.body = """
+Each of them leads somewhere else. Had he written that he could not get hold of Tomáš either, there would have been three signatures. The nodes would have come next, then the hold, and the end would have looked like the one with [Jana's archive, which the recipient was given](use_case:archive-handover). The silence there was the same, only two signatures were enough.
+
+Had he written "I spoke to him" instead, the cycle would have closed at once. One person is enough for that even in the cautious plan, as [the signature that closed a cycle](use_case:friend-confirmation) shows. So the strictness works in one direction only. Going on is harder; stopping is as easy as before.
+
+Something that happened long before Cyril can stop the plan too. The cautious rule rests on two misses. If it turns out later that two ways were down during the first of them, the support is gone. The plan asks Tomáš once more, and if he does not answer, it stops without a single request to the friends. Both silences have to be proven.
+
+And beware of a case that sounds alike. The same Tomáš also met with [an outage in which the plan did not know](use_case:contact-outage) whether the check-in could be read anywhere at all. There it stopped because of the ways, here because of the people. In both you see a pause, but you repair a different thing: there the monitoring of channels, here the agreement with your friends. The record in the [simulation of the cautious rule](simulation:cautious-policy) shows the difference in a single line.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Kdy se vyplatí chtít všechny"
+en.title = "When it pays to want everyone"
+cs.body = """
+Opatrné pravidlo má dvě části a nemusíš brát obě. Druhý pokus chrání před tím, že jednou zapomeneš nebo jsi mimo signál. Platíš za něj časem: Tomášovi přátelé dostali žádost 21 dní po první výzvě, u běžného pravidla by to bylo po 7 dnech. Souhlas všech chrání před omylem dvou lidí. Platíš za něj tím, že jeden zapomenutý telefon zastaví všechno.
+
+Pro člověka, který často cestuje, dává smysl první část. Tomášovi by sama o sobě ušetřila poplach po jednom zapomenutí a jediný zaneprázdněný přítel by plán nezablokoval. Druhou si nech pro lidi, kteří opravdu odpovídají, a pro věci, které nejdou vzít zpátky. Myslí to dobře i ten, kdo k pravidlu „všichni“ přidá pro jistotu dalšího přítele, jenže tím ho ještě přitvrdí: každý nový člověk je další, na kterého se čeká. Dobrý kompromis bývá nechat dva podpisy a víc času.
+
+Jiný kompromis, tedy mírné podmínky pro zprávu a přísné pro dokumenty, je zatím návrh: [každý účinek s vlastními podmínkami](feature:separate-effect-conditions) dnes v jednom cyklu nejde.
+
+[Vlastní pravidla](feature:rhai-policies) jsou součástí plánu. V [editoru](feature:visual-editor) uvidíš, jak plán po změně vypadá, a v simulaci, co by udělal. Víc než simulovat tato verze neumí: přátelům nic neposílá a nikomu nic nepředá. Nová verze platí, až ji podepíšeš, takže jiné pravidlo nemůže potichu zavést nikdo než ty.
+"""
+en.body = """
+The cautious rule has two parts, and you need not take both. The second try protects you when you forget once or have no signal. You pay for it in time: Tomáš's friends were asked 21 days after the first check-in, where the usual rule would have asked them after 7 days. Everyone's consent protects against a mistake by two people. You pay for it in this way: one forgotten phone stops everything.
+
+For someone who travels a lot the first part makes sense. On its own it would spare Tomáš an alarm after forgetting once, and one busy friend could not block the plan. Keep the second for people who really do answer and for things that cannot be taken back. Adding one more friend to an "everyone" rule to be on the safe side is well meant, but it makes the rule stricter still: each new person is one more to wait for. A good compromise is often to stay with two signatures and allow more time.
+
+Another compromise, mild conditions for a message and strict ones for documents, is still a design: [each effect with its own conditions](feature:separate-effect-conditions) is not possible within one cycle today.
+
+[Your own rules](feature:rhai-policies) are part of the plan. The [editor](feature:visual-editor) shows what the plan looks like after a change, and the simulation what it would do. Simulating is all this version can do: it sends nothing to friends and hands nothing to anyone. A new version counts only once you have signed it, so nobody but you can bring in a different rule on the quiet.
+"""
+
+[[question]]
+cs.q = "Co kdyby Cyril podepsal den po termínu?"
+en.q = "What if Cyril had signed the day after the deadline?"
+cs.a = "Nepomohlo by to. Plán už stojí a jeho podpis patřil k oknu, které skončilo. Rozdíl proti Tomášovi je schválně: kdo plán napsal, smí svůj cyklus [zastavit i pozdě](rule:hold-and-stand-down), dokud běží. Přátelé mají jen svoje okno."
+en.a = "It would not have helped. The plan has already stopped, and his signature belonged to a window that is over. The difference from Tomáš is deliberate: the person who wrote the plan may [stop a cycle even late](rule:hold-and-stand-down) while it is still running. Friends have only their own window."
+
+[[question]]
+cs.q = "Sčítají se zmeškané výzvy i po delší době?"
+en.q = "Do missed check-ins add up over a longer time?"
+cs.a = "Ne, počítají se jen ty, které jdou po sobě. Jakmile jednou odpovíš, začíná se zase od nuly. Když zmeškáš výzvu na jaře a další na podzim a mezitím odpovídáš, pravidlo pokaždé jen zkusí další cyklus a přátelům nic neřekne."
+en.a = "No, only those that follow one another count. As soon as you answer once, the count starts from zero again. If you miss one in spring and one in autumn and answer in between, the rule each time just tries another cycle and tells your friends nothing."
+
+[[question]]
+cs.q = "Proč opatrné pravidlo zastaví plán, když se místo odpovědi objeví aktivita?"
+en.q = "Why does the cautious rule stop the plan when activity turns up in place of an answer?"
+cs.a = "Protože si ty dvě zprávy odporují: na výzvu nikdo neodpověděl, ale někdo nebo něco pracuje s účtem. Může to být Tomáš, robot nebo cizí člověk. Běžné pravidlo si [aktivity bez odpovědi](use_case:activity-not-proof) nevšímá a pokračuje k přátelům. Opatrné ji předá k posouzení člověku."
+en.a = "Because the two pieces of news contradict each other: nobody answered the check-in, yet someone or something is using the account. It may be Tomáš, a bot or a stranger. The usual rule takes no notice of [activity without an answer](use_case:activity-not-proof) and goes on to the friends. The cautious one hands it to a person to judge."
+
+[[question]]
+cs.q = "Proč plán po prvním zmeškání nezkusil Tomáše zastihnout hned?"
+en.q = "Why did the plan not try Tomáš again straight after the first miss?"
+cs.a = "Protože další výzvu vydává jen podle rozvrhu. Mezi koncem prvního okna a druhou výzvou tak uplynulo 7 dní, během kterých se plán na nic neptal. Když ti takový klid připadá dlouhý, nezkracuj okno, ale rozestup mezi výzvami, a počítej s tím, že budeš odpovídat častěji."
+en.a = "Because it issues the next check-in only on schedule. So 7 days passed between the end of the first window and the second check-in, and in that time the plan asked nothing. If such a lull seems long to you, shorten the gap between check-ins rather than the window, and expect to answer more often."

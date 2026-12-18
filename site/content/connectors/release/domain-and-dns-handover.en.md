@@ -38,6 +38,97 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 
+[extra.article]
+characters = 5019
+checklist = ["See which e-mail address your registrar writes to. It must not be on the same domain.", "List the people who get their mail on the domain and tell them that it is yours.", "Decide whether your successor should pay, change records or own the domain.", "Keep a copy of today's DNS records outside the account where they are managed.", "Let somebody else pay for the next renewal."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/for/digital-legacy/"
+title = "A digital legacy you stay in control of"
+
+[[extra.article.links]]
+path = "en/connectors/release/repository-transfer-to-successor/"
+title = "Transferring a repository to a successor under forge rules"
+
+[[extra.article.links]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
+[[extra.article.links]]
+path = "en/connectors/release/infrastructure-runbook-handover/"
+title = "A server runbook for whoever takes your infrastructure over"
+
+[[extra.article.links]]
+path = "en/feedback/plan-paused/"
+title = "Plan paused: a safe stop with a stated reason"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/simulate/no-node-agreement/"
+title = "Simulation: Missing node agreement leads to a pause"
+
+[[extra.article.links]]
+path = "en/features/self-hosting/"
+title = "Self-hosted independent nodes"
+
+[[extra.article.questions]]
+a = "Do not just let it lapse. First have everyone move their important accounts to other addresses, then go on paying for it empty for a while. Only when nothing comes to it any more is it safe to let go. Whoever gets it after you also gets the mail people send by mistake."
+q = "What if nobody wants to take the domain over?"
+
+[[extra.article.questions]]
+a = "For most repairs, yes. He can move the website and the mail, and you remain the registrant. But a domain usually cannot be renewed from there, that is up to the registrar. Check whether both run at the same company under one login. Then he would get more than you intended."
+q = "Is access to DNS enough for my brother while I hold the domain?"
+
+[[extra.article.sections]]
+body = """
+The family address looks like a surname with an at sign. Invoices come to it, messages from school, and the link for a new password to the bank. It occurs to nobody that behind all this is a single account with a registrar, and that only Jana can get into it. To the others it is simply e-mail that works.
+
+Handing over the domain is therefore not only about Jana and Tomáš. Whoever can change where the mail goes can have it sent to themselves. They would get at the letters of people who had no say in it, and who may not be on speaking terms with Tomáš just now. Messages that once went elsewhere cannot be brought back by anyone.
+
+Jana should tell the family. She need not explain DNS. One sentence is enough: the address is mine, if nobody can get [hold](/grand-finale/en/glossary/#hold) of me for a long time my brother takes it over, and whoever minds should move their important accounts elsewhere. What else is worth talking about in good time is on the page about [digital legacy](/grand-finale/en/for/digital-legacy/)."""
+id = "article-day"
+title = "Nobody at home knows their mail goes through Jana"
+
+[[extra.article.sections]]
+body = """
+Behind the words "hand over" hide three different things, and each opens a door of a different size:
+
+- **Pay.** Tomáš watches the renewal. If the registrar allows it, he pays without signing in to Jana's account. He can spoil nothing, and no [plan](/grand-finale/en/glossary/#plan) is needed.
+- **Repair.** He may change the records, for instance when the website moves. But with that he can also redirect the whole family's mail.
+- **Decide.** He becomes the registrant. He can transfer the domain, cancel it or leave it be. As with a [repository transfer](/grand-finale/en/connectors/release/repository-transfer-to-successor/), Jana then gets it back on her return only if he wants her to.
+
+Choose the lowest step on which the family can manage for a longer time without Jana. Usually it is the first, to be safe the second. Leave the third for when it is clear that the family is changing its administrator for good.
+
+If the registrar knows only a single login, [emergency access to a password manager](/grand-finale/en/connectors/release/password-manager-emergency-access/) tends to be wiser than a password written in a letter. And what runs on the domain belongs in a [guide for whoever takes it over](/grand-finale/en/connectors/release/infrastructure-runbook-handover/), or Tomáš will be deleting records by feel."""
+id = "article-choose"
+title = "Should your brother pay, repair or decide?"
+
+[[extra.article.sections]]
+body = """
+Jana has given the registrar her family e-mail address. It looks natural, and yet it is a trap. If the domain drops out, the mail stops too. The warning about an unpaid renewal ends in a mailbox that accepts nothing any more, and so does the link for resetting the password. Tomáš has all the instructions, but nobody can get into the account.
+
+It takes a moment to find out: open your account with the registrar and read the contact address. If it is on the domain you manage there, change it today. Check the account with your DNS provider in the same way.
+
+The second surprise is time. When the plan's servers do not agree, the plan stops and [stays stopped until you sign a new version](/grand-finale/en/feedback/plan-paused/). For the handover that is safe. But a domain waits for nobody and expires on its day. In time a stranger may buy the lapsed address and read the mail people go on sending there out of habit. So a renewal must never depend on the plan."""
+id = "article-trouble"
+title = "The key locked inside the house"
+
+[[extra.article.sections]]
+body = """
+The plan hands over no domain today and does not even simulate a step with a registrar. But it shows you how strict the [agreement of the servers](/grand-finale/en/rules/node-agreement/) is before a step that cannot be undone. In the run where [two servers do not answer](/grand-finale/en/simulate/no-node-agreement/), the [friends](/grand-finale/en/glossary/#friend) had signed, and still nothing was handed over. The servers themselves are only simulated too, and [running them on your own machines](/grand-finale/en/features/self-hosting/) is still a proposal.
+
+With the domain, start with a listing. The commands `dig NS`, `dig MX` and `dig TXT` with your domain show who manages the records, where the mail goes and which services have verified the domain. Those are not all the records, so download the full list from your DNS management. Beside each write one sentence on what it is for. The line you cannot remember is the one Tomáš would delete first.
+
+Then hold a real rehearsal. When the next request for payment comes, pass it to your brother and let him act. Before the domain expires, check with the registrar yourself that it really has been renewed. You will find out whether he knows where to pay, and whether he can tell a real invoice from a fraudulent one sent by some other company. Domain holders get plenty of those."""
+id = "article-today"
+title = "Leave one renewal to your brother"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -181,6 +272,10 @@ status_label = "proposed"
 title = "Death record evidence"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
 [[extra.related]]
 description = "The plan publishes a prepared page on GitHub Pages: the project's status, who took it over, a note to users. Only what you approved, after a strict check."
 family = "release"
@@ -280,16 +375,6 @@ title = "Collaborator access"
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "restricted"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
 
 [[extra.tags]]
 id = "server-agreement"

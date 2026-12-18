@@ -116,6 +116,10 @@ id = "hold-started"
 path = "en/feedback/hold-started/"
 title = "Hold started: the last moment to stop everything"
 
+[[extra.read_in]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

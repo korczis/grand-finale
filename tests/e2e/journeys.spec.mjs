@@ -44,7 +44,8 @@ test('journey 3: home → journalists → evidence transfer → detection → re
   // The workflow: the rule leads to the exact step where it decides.
   await page.locator('#applied a[href*="/en/simulate/confidential-bundle-release/?step="]').first().click();
   await expect(page).toHaveURL(/confidential-bundle-release\/\?step=\d+#s\d+$/);
-  const step = new URL(page.url()).hash;
+  // Read in the page: page.url() may still name the page before, until Playwright hears of the move.
+  const step = await page.evaluate(() => location.hash);
   await expect(page.locator(step)).toHaveClass(/ring/);
   expect(page.consoleErrors).toEqual([]);
 });

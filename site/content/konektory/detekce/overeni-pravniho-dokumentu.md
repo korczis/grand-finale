@@ -33,6 +33,97 @@ status_label = "navrženo"
 title_tag = "Právní dokument jako podmínka plánu, nikdy jako povolení"
 view = "reference"
 
+[extra.article]
+characters = 4727
+checklist = ["Zeptej se v bance i na úřadě, jaký papír by chtěli oni. Tvůj plán je zajímat nebude.", "Napiš pro posuzovatele tři řádky: kdo má listinu vydat, koho se týká a co v ní musí stát.", "Vyber posuzovatele, který umí říct ne i člověku, kterého má rád.", "Zapiš, kde leží originály, a řekni to někomu dalšímu.", "Co jde vyřešit druhým podpisem na účtu, vyřeš teď a do plánu to nedávej."]
+minutes = 5
+outside = ["https://www.nkcr.cz/"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+title = "Když se neozveš: potvrzení od přátel, kterým věříš"
+
+[[extra.article.links]]
+path = "konektory/detekce/nezavisly-svedek/"
+title = "Nezávislý svědek, který na výsledku nic nezíská"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.article.links]]
+path = "simulace/opatrna-politika/"
+title = "Simulace: Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.article.questions]]
+a = "Ne, není kam. A ani návrh nechce, aby plán držel kopii: zapsal by si jen otisk a rozhodnutí posuzovatele. Originál nech tam, kde ho najde člověk, který ho má předložit, a napiš mu, ve které zásuvce to je."
+q = "Mám listinu nahrát do plánu už teď?"
+
+[[extra.article.questions]]
+a = "Nenahradila. Říká, kdo smí jednat, ne jestli tě někdo dnes zastihl. Kdo má plnou moc v ruce, může být klidně první, komu ses včera ozval. Proto by listina podmínky jen přidávala a žádnou z nich by nezrušila."
+q = "Nahradila by plná moc podpisy přátel?"
+
+[[extra.article.questions]]
+a = "Někdo, kdo není příjemcem, nebydlí s člověkem, který papír přinese, a má trpělivost číst drobné písmo. Právní vzdělání pomůže, ale není to všechno. Důležitější je, jestli by dokázal odmítnout v dusné chvíli, kdy na něj celá rodina čeká."
+q = "Kdo se hodí jako posuzovatel?"
+
+[[extra.article.sections]]
+body = """
+Jdeš vyzvednout zásilku za sousedku a máš od ní plnou moc. Úřednice si papír přečte, porovná jméno a podívá se, na co přesně platí. Nikam nevolá. Nezkoumá, proč sousedka nepřišla sama ani jestli to myslela dobře. Posoudí jednu listinu pro jeden účel a buď kývne, nebo ne.
+
+Přesně takovou práci by v [plánu](/grand-finale/slovnik/#plan) dělal posuzovatel. Není to soudce, vyšetřovatel ani poslední instance. Dívá se na papír, který mu přinesl někdo jiný, a odpoví na otázku, kterou jsi mu předem napsal ty.
+
+Rozdíl je v tom, co přijde po kývnutí. Na poště dostaneš balík. V plánu by se odškrtla jediná podmínka a všechny ostatní by musely platit také. V běžném týdnu se proto neděje nic a nikdo žádné papíry nenosí. Dělat je potřeba jen jedno: udržovat je platné. Jméno se změní svatbou, firma přejde pod jiné číslo a listina, která seděla, najednou mluví o někom jiném. Stejně zestárne i [plán, na kterém visí starý podpis](/grand-finale/akce/upravit-plan/)."""
+id = "article-day"
+title = "Cizí balík na poště"
+
+[[extra.article.sections]]
+body = """
+Na tuhle otázku odpověz jednou větou, než podmínku přidáš. „Že Eva smí za firmu jednat“ je dobrá odpověď, protože to žádný [přítel](/grand-finale/slovnik/#friend) podepsat nemůže. „Že se bratr neozývá“ je špatná. O tom papír neví nic, zato [přátelé s vlastním klíčem](/grand-finale/konektory/detekce/potvrzeni-od-duveryhodnych-pratel/) ano. A jestli ti jde hlavně o to, aby nerozhodovali jen lidé se zájmem, levnější je [nezávislý svědek](/grand-finale/konektory/detekce/nezavisly-svedek/).
+
+Pak se zeptej podruhé: komu se bude ten papír ukazovat? Banka nebo úřad mají svoje pravidla a tvůj plán je nezajímá. Kdyby Eva přišla k přepážce se slovy „plán mi to povolil“, nepochodí. Když uspěje s listinou, uspěla by i bez plánu. Podmínka má tedy cenu jen u věcí, které drží plán sám, třeba u [dokumentů pro rodinu nebo firmu](/grand-finale/konektory/predani/predani-soukromych-dokumentu/).
+
+Cena je čas. Soud ani úřad nepospíchá a každý den čekání zaplatí někdo, kdo za nic nemůže: zaměstnanci bez výplaty, dodavatel bez peněz. Opačný omyl je ještě horší. Bratr se vrátí a zjistí, že o jeho firmě mezitím rozhodl někdo jiný."""
+id = "article-choose"
+title = "Co by ten papír dokázal, a lidé ne?"
+
+[[extra.article.sections]]
+body = """
+Všichni se bojí padělku, a přitom častější bude něco mnohem obyčejnějšího. Eva najde v šanonu plnou moc, kterou jí bratr kdysi podepsal kvůli finančnímu úřadu. Má razítko, ověřený podpis, sedí jméno i datum narození. Lea má papír posoudit. Je unavená, Evě fandí a vidí, že listina je pravá. Podepíše ji.
+
+Jenže otázka nezněla „je to pravé?“. Zněla „je to listina, kterou bratr pro tenhle krok chtěl?“. Papír na daně nedává nikomu právo k firemním účtům. Nikdo nelhal a nikdo nic nezfalšoval, a přesto by se podmínka splnila neprávem. Zachránit by to mohla ještě [ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), ale jen kdyby se bratr ozval včas.
+
+Poznáš to předem podle jediné věci: má Lea napsáno, co má hledat? Bez toho bude posuzovat to, co dostane do ruky. Dej jí krátké zadání a přidej větu, že smí papír vrátit bez vysvětlování. Pomůže i lekce, ve které si ujasníš, [komu co předat a jak si nechat poslední slovo](/grand-finale/akademie/prijemce-a-kontrola/). Eva je tady totiž zároveň tou, kdo listinu nese, i tou, kdo něco dostane."""
+id = "article-trouble"
+title = "Pravá listina k jiné otázce"
+
+[[extra.article.sections]]
+body = """
+Tenhle konektor je jen návrh, ani simulace dokumenty nezná. Posuzování si ale vyzkoušíš doma. Vytáhni nějakou starou a neškodnou listinu, třeba nájemní smlouvu, která už dávno skončila. Dej ji člověku, kterého bys určil, a napiš mu k ní otázku. Sleduj, na co se zeptá zpátky. Kdo se nezeptá na nic, není dobrý posuzovatel.
+
+Potom zajdi na skutečná místa. V bance zjisti, jak přidat k firemnímu účtu dalšího člověka. O plné moci a o tom, kdy přestane platit, si promluv s odborníkem. V Česku můžeš začít [seznamem notářů](https://www.nkcr.cz/), jinde se zeptej tamního notáře nebo právníka. Tohle pomůže hned a žádný plán k tomu není třeba.
+
+Nakonec se podívej, co chybějící podmínka udělá. V simulaci ji předvede [Tomášův opatrný plán](/grand-finale/simulace/opatrna-politika/): chybí jediný podpis ze tří a nestane se nic. Chybějící listina by zapůsobila stejně. Zeptej se sám sebe, kdo by v tu chvíli stál venku a čekal, a jestli mu nemůžeš pomoct jinak. Pro rodinné podniky to rozebírá [stránka o firmě v rodině](/grand-finale/pro-koho/rodinna-firma/)."""
+id = "article-today"
+title = "Zkouška na starém papíru"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -380,7 +471,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -560,7 +651,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -908,19 +999,9 @@ title = "Nouzový kontakt z rodiny"
 use_cases = ["friend-confirmation", "cautious-policy"]
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.task]
 path = "konektory/detekce/#dolozit-stav-clovekem-nebo-dokumentem"

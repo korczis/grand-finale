@@ -35,6 +35,142 @@ id = "plan-before-an-absence"
 path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
 
+[extra.article]
+characters = 7311
+checklist = ["Work out how long you would have to be cut off from every way for the plan to run to its end. Is it long enough?", "Explain to your friends that keeping quiet is not an objection. Whoever reached you has to sign it.", "List what will still be open after the handover, and find another place for it than this plan.", "Tell your brother, or whoever the recipient is, that they will hear nothing from the plan before the handover.", "Play the same story with the more careful rule and decide which of the two endings suits you better."]
+minutes = 7
+outside = []
+title = "A closer look: why it ended this way"
+
+[[extra.article.links]]
+path = "en/rules/friends-quorum/"
+title = "Friends' quorum: at least as many friends as the plan asks"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.links]]
+path = "en/rules/node-agreement/"
+title = "Node agreement on the same state"
+
+[[extra.article.links]]
+path = "en/rules/hold-and-stand-down/"
+title = "The hold and the stand-down"
+
+[[extra.article.links]]
+path = "en/rules/safe-path-to-an-effect/"
+title = "A safe path to an effect"
+
+[[extra.article.links]]
+path = "en/feedback/hold-started/"
+title = "Hold started: the last moment to stop everything"
+
+[[extra.article.links]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.article.links]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.article.links]]
+path = "en/features/separate-effect-conditions/"
+title = "Separate conditions per effect"
+
+[[extra.article.links]]
+path = "en/features/regular-check-ins/"
+title = "Regular check-ins"
+
+[[extra.article.links]]
+path = "en/features/escalation-and-grace/"
+title = "Escalation and grace periods"
+
+[[extra.article.links]]
+path = "en/simulate/digital-archive-handover/"
+title = "Simulation: Passing a digital archive to a designated recipient"
+
+[[extra.article.links]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.article.links]]
+path = "en/features/simulator/"
+title = "Simulator with virtual time"
+
+[[extra.article.questions]]
+a = "The friends speak about Jana, the nodes about the record. If one computer had lost Jana's answer, all it would see is silence, and it would act on that. So at least two must see the same. What happens when one of them works from an older state is shown by the [recovery after a lost connection](/grand-finale/en/use-cases/recovery-after-lost-connection/)."
+q = "Why the nodes as well, once Ana and Ben have signed?"
+
+[[extra.article.questions]]
+a = "Her message is written down as late, and nobody takes the archive back from her brother. The plan no longer runs at that point, and she would have to sign a new one. What is left is for the two of them to sort it out. So it helps if a recipient knows beforehand that this too can happen, and what to do then."
+q = "What if Jana writes the morning after the handover?"
+
+[[extra.article.questions]]
+a = "No. After a restart the plan replays the whole record from the beginning and comes to the same decision with the same label, so it can tell that it has already been carried out. The [simulator](/grand-finale/en/features/simulator/) makes this easy to check: however often you run it, it ends in one handover."
+q = "Could her brother get the archive twice, say after a node restarts?"
+
+[[extra.article.sections]]
+body = """
+Look at what did not happen in Jana's run. Ana signed, after 6 hours Ben's signature came, and with that the plan had everything it needed from the friends. Yet it did not move. It let the friends' [window](/grand-finale/en/glossary/#window) run on to its last minute.
+
+What was it waiting for, if it had no use for a third vote? For an objection. Cyril might have got through to Jana on the last day, and a single "I reached her" from him would have outweighed both signatures. Jana could have answered too. Agreement is collected quickly here, but disagreement is given its full time. Only when none came did the plan work out the [friends' quorum](/grand-finale/en/rules/friends-quorum/) and go on.
+
+This is the moment that separates a handover from every other ending. Other [scenarios](/grand-finale/en/glossary/#scenario) on this site end sooner, because somebody in them speaks up or because the plan does not know something. Here everything was proven, and nobody spoke who could have."""
+id = "article-point"
+title = "Two signatures lay on the table and the plan went on waiting"
+
+[[extra.article.sections]]
+body = """
+Sort the run by whose time each wait was, and it stops looking like delay.
+
+- **The first 7 days were Jana's.** The plan did nothing except gather proof that the ways to her worked. It needed at least two of the three ways, otherwise it would [hold](/grand-finale/en/glossary/#hold) that [it does not know and so must not go on](/grand-finale/en/rules/unknown-is-not-silence/).
+- **The next 3 days were the friends'.** They know things that cannot be measured.
+- **Then it was the nodes' turn.** They had 1 day for it and needed 1 hour. They did not judge Jana. They compared whether all had the same thing in the record, so that the decision would not fall to one that was missing the latest message. Had one shown a different state before two agreed, the whole round would have failed. That is the rule of [node agreement](/grand-finale/en/rules/node-agreement/).
+- **The last 24 hours were Jana's again.** This is the [hold, in which she alone decides](/grand-finale/en/rules/hold-and-stand-down/).
+
+The order is no accident. The plan first asks the person who knows most, and at the end gives her the last word. And since somebody could also make a mistake when putting a plan together, the [whole path to the handover](/grand-finale/en/rules/safe-path-to-an-effect/) is checked twice: on paper before it runs, and again just before the plan turns to the nodes."""
+id = "article-reasons"
+title = "Whose time each wait was"
+
+[[extra.article.sections]]
+body = """
+Cyril did not answer. Perhaps he overlooked the request, perhaps it felt silly to write "I could not reach her" when he had not even tried. He may have thought that he was holding things up. He did not, not by a minute. The plan took his quiet neither for agreement nor for an objection, and two signatures were enough for it. Had he talked to Jana and kept it to himself, her brother would have received the archive all the same.
+
+Ana and Ben signed the truth and then heard nothing more. So they never learn that their two signatures were the ones that sufficed. That is no trifle. Somebody who thinks of their vote as one of many looks less carefully than somebody who knows it may be the last one needed. So tell them yourself, beforehand.
+
+From the first check-in to the end, Jana got nothing new in this run. You will find a description of the [message that the hold has begun](/grand-finale/en/feedback/hold-started/) on this site, but today's version does not send it. So anybody who puts the first check-in aside with "I'll answer tomorrow" would wait in vain for another reminder.
+
+Before the handover her brother knew of nothing. Then, in the simulation, he received the archive, and with it only a general reason, without the names of those who signed. And her daughter? The plan told her nothing at all, not even that there is a letter for her. Only Jana could have told her to look for it."""
+id = "article-seen"
+title = "What Cyril may have been thinking"
+
+[[extra.article.sections]]
+body = """
+Many endings would have been different, and almost all of them start with Jana. The code from an SMS, copied at any time before the hold ends, would have called the handover off. How it looks when somebody comes back only during the hold is shown by [Petra and her confidential bundle](/grand-finale/en/use-cases/confidential-bundle-release/). A single friend with the opposite news would have done it too: that is the story in which [Ana rings Jana](/grand-finale/en/use-cases/friend-confirmation/).
+
+Most interesting, though, is a change that nobody would notice from outside. Keep everything as it is, both signatures included, and swap only the rule the plan follows. The [more careful rule](/grand-finale/en/use-cases/cautious-policy/) does not ask the friends at all after the first miss. When their turn comes, it wants every one of them to agree. Ana's and Ben's signatures would not be enough for it, and Cyril's quiet would stop the plan.
+
+Neither rule is the right one. Jana's gets there even when one friend happens not to respond. The careful one would rather stop, even if the archive stays locked. You are choosing which of the two would bother you more."""
+id = "article-otherwise"
+title = "The same silence, the same signatures, another ending"
+
+[[extra.article.sections]]
+body = """
+One thing is easy to forget: with the handover Jana's plan ends. No further check-in goes out, the friends will never be asked again, and the letter for her daughter stays where it is. Today's plan can manage one goal. [Separate conditions for each thing](/grand-finale/en/features/separate-effect-conditions/) are only proposed so far, so the letter should have a plan of its own or, better still, a plain envelope.
+
+Then look at the numbers. [Check-ins every 14 days](/grand-finale/en/features/regular-check-ins/) and a window of 7 days suit somebody who can be found almost all the time. If you go on long trips without a phone, stretch your own window first, and only then the [time your friends are given](/grand-finale/en/features/escalation-and-grace/). The other way round, you would only leave three people searching for longer.
+
+Allow also for something the run does not show. Jana happened to stop answering just when a check-in went out. Had she gone quiet a day after answering one, everything would first have waited for the next check-in, and only then would the whole path have begun. The archive would have taken several weeks to get to her brother. For photographs that is fine. For an insurance number, or the key to a cellar with a leaking pipe, it certainly is not. Give her brother such things straight away.
+
+Jana's archive is made up and her brother received nothing; the whole handover is only a simulation. That is exactly why it is worth [going through it step by step](/grand-finale/en/simulate/digital-archive-handover/). At each wait, ask yourself where you would be at that time and what would keep you from answering. If nothing ordinary comes to mind, such as mountains or a broken phone, your times are set sensibly."""
+id = "article-yours"
+title = "After the handover the plan does not go on"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -157,7 +293,7 @@ visibility_label = "recipients only"
 [[extra.connectors_release]]
 coverage = "direct"
 coverage_label = "The run really uses it"
-description = "Chosen albums and videos go to the people you name once the plan passes every condition. Each gets only what you chose for them, and only once."
+description = "Chosen albums and videos go to the people you name once the plan passes every condition. One selection belongs in one plan and is handed over only once."
 family = "release"
 group = "documents"
 group_label = "Documents and media"
@@ -597,7 +733,7 @@ visibility_label = "restricted"
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Not built yet; the run shows the decision before it"
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -1394,6 +1530,58 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+11d1h"]
 
+[[extra.read_in]]
+path = "en/use-cases/friend-confirmation/"
+title = "A friend's confirmation closes the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.read_in]]
+path = "en/use-cases/confidential-bundle-release/"
+title = "A confidential bundle and a stand-down in the hold"
+
+[[extra.read_in]]
+path = "en/use-cases/recovery-after-lost-connection/"
+title = "Recovery after a lost connection"
+
+[[extra.read_in]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/use-cases/late-reply/"
+title = "A late reply stops the cycle"
+
+[[extra.read_in]]
+path = "en/use-cases/activity-is-not-proof/"
+title = "Activity is not confirmation"
+
+[[extra.read_in]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
+[[extra.read_in]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/use-cases/planned-absence/"
+title = "A planned absence: a stand-down ahead is not enough"
+
+[[extra.read_in]]
+path = "en/use-cases/"
+title = "Use cases"
+
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/glossary/"
+title = "Glossary"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"
@@ -1514,7 +1702,7 @@ title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["A challenge comes every 14 days in three ways, and Jana has 7 days to answer. If she does not, the plan may ask three friends. It goes on only if two of them sign that they could not reach her, and if two of the three nodes agree on the same state. Last comes a hold of 24 hours. Until it ends, Jana has the final word."]
+text = ["A challenge goes out every 14 days in three ways, and Jana has 7 days to answer. If she does not, the plan may ask three friends. It goes on only if two of them sign that they could not reach her, and if two of the three nodes agree on the same state. Last comes a hold of 24 hours. Until it ends, Jana has the final word."]
 title = "How the plan is set"
 
 [[extra.sheet.parts]]
@@ -1906,14 +2094,14 @@ path = "en/topics/people-you-trust/"
 title = "People you trust"
 
 [[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
-[[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
+
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
 
 [[extra.tags]]
 id = "handover"

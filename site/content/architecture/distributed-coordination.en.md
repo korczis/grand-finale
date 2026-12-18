@@ -50,7 +50,7 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [[extra.arch_features]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"
@@ -173,6 +173,18 @@ title = "When infrastructure fails and then comes back"
 [[extra.read_in]]
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.read_in]]
+path = "en/use-cases/no-node-agreement/"
+title = "Missing node agreement leads to a pause"
+
+[[extra.read_in]]
+path = "en/connectors/detection/distributed-node-agreement/"
+title = "Independent node agreement: one failed server decides nothing"
+
+[[extra.read_in]]
+path = "en/connectors/release/recovery-procedure-activation/"
+title = "Starting a recovery procedure when the administrator is gone"
 
 [[extra.sources]]
 path = "crates/gf-engine/src/sim.rs"

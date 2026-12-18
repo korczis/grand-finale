@@ -35,6 +35,133 @@ id = "trusted-people"
 path = "akademie/duveryhodni-lide/"
 title = "Co mohou potvrdit lidé, kterým věříš"
 
+[extra.article]
+characters = 6540
+checklist = ["Zapiš si ke každému serveru, kdy naposledy prokazatelně něco podepsal. Když to nevíš, je to první úkol.", "Zařiď zkoušku serverů, která nečeká na to, až se jednou neozveš.", "Přehraj si Vítův a Amiřin běh vedle sebe a najdi kolo, ve kterém se rozejdou.", "Řekni přátelům, že po pauze a nové verzi plánu možná budou podepisovat znovu.", "Vypiš si věci, které nesmějí čekat na tvůj podpis, a vyřeš je mimo plán."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.article.links]]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.article.links]]
+path = "zpetna-vazba/plan-pozastaven/"
+title = "Plán pozastaven: bezpečné zastavení s důvodem"
+
+[[extra.article.links]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "simulace/nedosazena-shoda-uzlu/"
+title = "Simulace: Nedosažená shoda serverů vede na pauzu"
+
+[[extra.article.links]]
+path = "konektory/detekce/shoda-nezavislych-uzlu/"
+title = "Shoda nezávislých serverů: jeden spadlý server nerozhoduje"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "funkce/samohostovani/"
+title = "Nezávislé servery, které si provozuješ sám"
+
+[[extra.article.links]]
+path = "architektura/distribuovana-koordinace/"
+title = "Distribuovaná koordinace: co je simulované a co je návrh"
+
+[[extra.article.links]]
+path = "funkce/simulator/"
+title = "Simulátor s virtuálním časem"
+
+[[extra.article.questions]]
+a = "Tenhle běh by pak prošel, jenže za cenu, kterou Vít nechce platit. O předání by mohl rozhodnout kterýkoli stroj sám, tedy i ten odříznutý nebo ukradený. Když ti pauzy vadí, přidej raději péči o servery než méně hlasů."
+q = "Pomohlo by snížit potřebný počet na jeden server?"
+
+[[extra.article.questions]]
+a = "V simulaci už to nic nezmění. Plán se serverů ptá jednou, a jakmile dva potvrdí stejný stav, běží jen lhůta na tvoje [odvolání](/grand-finale/slovnik/#stand-down). Jak by se choval skutečný provoz na víc strojích, je otázka pro [návrh spolupráce serverů](/grand-finale/architektura/distribuovana-koordinace/), ne pro dnešní verzi."
+q = "Co když servery spadnou až po shodě, během ochranné lhůty?"
+
+[[extra.article.questions]]
+a = "Žádné nepotřebuješ. [Simulátor](/grand-finale/funkce/simulator/) si všechny tři zahraje sám přímo v prohlížeči a nic nikam neposílá. Kdo chce měnit, který server ve kterém kole mlčí, stáhne si projekt a upraví kopii [scénáře](/grand-finale/slovnik/#scenario) pro příkazovou řádku. Vracej servery po jednom, dokud plán nepokračuje."
+q = "Jak si mám běh vyzkoušet, když nemám žádné servery?"
+
+[[extra.article.questions]]
+a = "Hledat Víta dál a zeptat se toho, kdo smí číst záznam. Z ticha po podpisu se nedá vyčíst, jestli plán pokračoval, nebo stojí. Domluvte si proto předem jedno jméno, na které se mohou obrátit. Opravovat servery ani rozhodovat za plán jejich úkol není."
+q = "Co mají dělat Ana a Ben, když po jejich podpisu dlouho nic nepřichází?"
+
+[[extra.article.sections]]
+body = """
+Server A udělal všechno správně. Má úplný záznam, platný klíč a podepsal hned, jak mohl. Přesto na jeho podpisu nic nestojí, protože mu chybí odpověď na jednoduchou otázku. Spadly B a C, nebo někdo odřízl jeho? Z jeho strany vypadá obojí úplně stejně: ptá se a nikdo neodpovídá.
+
+Vít správnou odpověď zná, protože ty dva stroje sám vypnul. Plán ji nemá od koho získat. Proto se tu nerozhoduje podle toho, jak důvěryhodný je server A, ale podle toho, kolik serverů [potvrdilo stejný stav](/grand-finale/pravidla/shoda-uzlu/).
+
+Rozhodující chvíle je konec druhého kola. Do té doby šlo běh zachránit jediným zapnutým strojem. Potom už ne. A je to chvíle zrádná, protože v ní všechno ostatní vychází: ticho je doložené, [přátelé](/grand-finale/slovnik/#friend) podepsali a do předání chybí jeden hlas. Právě tady by leckdo řekl „tak už to pusťte“. Plán takovou možnost nikomu nenabízí.
+
+Vítovi šlo při zkoušce přesně o tohle. Kdo mu odpojí dva servery, může předání zdržet, nebo mu i zabránit. Vynutit si ho tím nemůže. Obě škody jsou skutečné, jenže jen jedna se dá později napravit."""
+id = "article-point"
+title = "Poslední server neví, proč je sám"
+
+[[extra.article.sections]]
+body = """
+Vít si běh připravil tak, aby všechno před servery prošlo. Uběhlo 7 dní, cesty fungovaly, Ana a Ben podepsali. Teprve pak se otevřelo první kolo. Server A odpověděl do 1 hodiny a plán si zapsal jeden hlas ze dvou potřebných. Zbytek dne čekal, protože server, který má jen pomalé spojení, má dostat stejnou šanci.
+
+Druhé kolo začalo od nuly. Server A podepsal podruhé, ale dva podpisy jednoho stroje nejsou dva stroje. Hlas navíc nese číslo kola, takže se [nedá přenést jinam](/grand-finale/pravidla/vazba-dukazu/). Kdyby to šlo, stačilo by osamělému serveru podepisovat dost dlouho a dosáhl by shody sám se sebou.
+
+Proč tedy plán nezkouší třetí kolo, desáté, sté? Protože by se předání mohlo spustit kdykoli v budoucnu, až se stroje náhodou sejdou, a opíralo by se o podpisy přátel, které už dávno nemusí platit. Vítův plán má dvě kola a po nich se zastaví. Konec je znám předem a člověk ví, kdy je na řadě."""
+id = "article-reasons"
+title = "Od splněných podmínek k zastavení"
+
+[[extra.article.sections]]
+body = """
+Ana a Ben odvedli svou práci. Zkusili Víta sehnat, nepovedlo se a podepsali to. Od té chvíle nemají žádnou zprávu. Mohou si myslet, že předání proběhlo. Mohou si také myslet, že se Vít ozval a vše skončilo. Pravda je třetí možnost: [plán stojí](/grand-finale/zpetna-vazba/plan-pozastaven/) a nikomu to neřekl.
+
+Příjemci nevědí nic. U nich to nevadí: nic neměli dostat, dokud neprojde každá podmínka. Horší je to s Vítem. Kdyby nešlo o zkoušku a on byl opravdu mimo dosah, nedozvěděl by se, že jeho plán skončil kvůli dvěma vypnutým strojům. A zrovna on je jediný, kdo ho smí znovu rozběhnout.
+
+V záznamu najdeš, který server potvrdil a kolik hlasů chybělo do termínu. Důvod tam nehledej. Vypnutý stroj, přetržený kabel i útočník, který odpojil dvě přípojky, zanechají stejnou [stopu](/grand-finale/slovnik/#trace): nic. Rozdíl musí zjistit správce, plán se o něj ani nepokouší."""
+id = "article-seen"
+title = "Co vypadalo hotové, a nebylo"
+
+[[extra.article.sections]]
+body = """
+Nech server B naskočit před druhým kolem. Dva stroje se shodnou, začne [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin a po ní proběhne simulované předání. C přitom může zůstat vypnutý až do konce. Podobný obrat ukazuje Amira, jejíž plán se [po obnovení sítě dočkal shody](/grand-finale/scenare/obnova-po-ztrate-spojeni/). Od Vítova běhu ji dělí hlavně to, že se druhý server vrátil včas.
+
+Ještě poučnější je vypnout od začátku jen jeden. Nestane se vůbec nic. Dva zbylé servery se shodnou v prvním kole a běh dopadne jako [předání, při kterém fungovalo všechno](/grand-finale/scenare/predani-digitalniho-archivu/). To je dobrá i špatná zpráva. Plán ztrátu jednoho stroje unese, jenže ti o ní ani neřekne. Od té chvíle jedeš bez rezervy. Vítův zlý den tak mohl klidně začít dávno předtím, první nenápadnou poruchou, kterou nikdo nehledal.
+
+A co kdyby se ozval sám Vít? Do konce druhého kola by stačil kód z [výzvy](/grand-finale/slovnik/#challenge) a [cyklus](/grand-finale/slovnik/#cycle) by se klidně zavřel, jako když [Klára odpověděla pozdě](/grand-finale/scenare/pozdni-odpoved/). Chvíli po něm už tatáž odpověď nic nespraví. Přehraj si [Vítův běh v simulaci](/grand-finale/simulace/nedosazena-shoda-uzlu/) a najdi v něm místo, kde tahle možnost mizí."""
+id = "article-otherwise"
+title = "Jeden zapnutý stroj by stačil"
+
+[[extra.article.sections]]
+body = """
+Dokud odpovídáš, plán se serverů na nic neptá. Jejich podpis potřebuje až po přátelích. Stroj tedy může stát měsíce a žádný běžný cyklus to neprozradí. Přijde se na to v té nejhorší chvíli, kdy ty neodpovídáš a opravit ho nemá kdo. Zkoušej proto servery zvlášť a pravidelně. Plán to za tebe neudělá a [shoda nezávislých serverů](/grand-finale/konektory/detekce/shoda-nezavislych-uzlu/) je dnes stejně jen simulovaná.
+
+Nejsnáz se na to nezapomene, když zkoušku spojíš s vlastní odpovědí. Potvrdíš výzvu a hned potom projdeš tři otázky. Běží každý stroj? Má stejně dlouhý záznam jako ostatní? Umí ještě podepsat svým klíčem? Teprve třetí otázka je ta, na které bude jednou záležet, a právě na ni se běžný dohled neptá.
+
+Počítej i s tím, že [pauza](/grand-finale/slovnik/#pause) na tomhle místě je drahá. Plán rozběhne jen nová verze s tvým podpisem a ta má jiný otisk. Podpisy Any a Bena patří ke staré, takže se nepřenesou. [Podepsat změněný plán](/grand-finale/akce/upravit-plan/) znamená nový cyklus, nové [okno](/grand-finale/slovnik/#window) na odpověď a případně nové podpisy přátel.
+
+Až se Vít k zastavenému plánu vrátí, má smysl držet se pořadí. Nejdřív zjistit, proč servery mlčely, potom je opravit, a teprve nakonec podepsat. Kdo podepíše hned, dostane stejný plán na stejných rozbitých strojích. Dozvěděl by se to až při dalším tichu, tedy zase pozdě, a přátelé by podruhé podepisovali zbytečně.
+
+Vlastní [provoz na nezávislých strojích](/grand-finale/funkce/samohostovani/) je zatím návrh. Pro dnešek z toho plyne spíš pravidlo než nastavení: plán smí být cestou, jak něco předat, ale neměl by být cestou jedinou. Co firma potřebuje hned, když Vít chybí, musí mít někdo v ruce bez ohledu na tři servery."""
+id = "article-yours"
+title = "Slepé místo, které v běžném provozu neuvidíš"
+
 [[extra.audiences]]
 description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 id = "conflict-zones"
@@ -1041,6 +1168,22 @@ title = "Shoda serverů na stejném stavu"
 edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "release:release.2", "release.2:release.3", "step-16:release.4", "release.3:release.4", "release.4:release.5"]
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "release.2", "release.3", "step-16", "release.4", "release.5"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+11d", "+11d", "+11d1h", "+12d", "+12d"]
+
+[[extra.read_in]]
+path = "scenare/po-jizde-se-neozval/"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.read_in]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
 
 [[extra.rules]]
 description = "Nezávislé servery potvrzují stejnou revizi plánu, cyklus, akci, kolo, pozici důkazů a termín. Rozdílný pohled kolo shodí; bez shody nastává pauza."

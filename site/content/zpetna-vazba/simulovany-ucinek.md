@@ -116,6 +116,10 @@ id = "hold-started"
 path = "zpetna-vazba/ochranna-lhuta-bezi/"
 title = "Ochranná lhůta běží: poslední chvíle, kdy vše zastavíš"
 
+[[extra.read_in]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

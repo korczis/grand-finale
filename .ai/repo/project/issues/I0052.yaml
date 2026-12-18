@@ -19,4 +19,18 @@ validation:
 evidence_required:
   - "the served commit and a real-browser check on production"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T21:05:47Z
+started_at: 2026-12-18T21:05:33Z
+started_event: sha256:166d053041955e482753eff9d5891df2cc595f306296c66b814c70f3edfad923
+verified_at: 2026-12-18T21:05:38Z
+verified_event: sha256:be4dd27f787af08bfbe852b43cc9929c5ce640e9b82f67b0a57bfd2b47f945de
+completed_at: 2026-12-18T21:05:47Z
+completed_event: sha256:eeb38fd849ce3470c12ddcfaa65a0d193a1ea887bba77d29a3fa8b8fa5e39242
+evidence:
+  - covers: "the served commit and a real-browser check on production"
+    type: ci
+    command: "workflows pages and ci on the trunk commit"
+    result: "production check (job verify of run 50369666665) on 81ed578e: home-navigable.spec.mjs:136 every heading and card on the cs home page leads to its page (and 1 more). ci run 50369666665: site::tests::every_registered_promise_leads_to_a_page_that_exists, site::tests::a_promise_that_names_a_missing_rule_or_feature_is_refused"
+    artifact: "https://github.com/korczis/grand-finale/actions/runs/50369666665"
+    commit: 81ed578e8df46516c01d52dcfbc3bd5f62a99211
+    recorded_at: 2026-12-18T21:05:43Z

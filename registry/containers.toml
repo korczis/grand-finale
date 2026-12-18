@@ -1,0 +1,78 @@
+# The widths that are not the layout's: each element or selector that limits its own width, with
+# the reason, and each part of a page (a box, a title) that cannot take the shared one.
+# scripts/containers.mjs refuses any other, and tests/e2e/layout.spec.mjs skips the widths.
+
+[[exception]]
+file = "site/templates/partials/navbar.html"
+what = "mx-auto"
+why = "The search is a dialog over the page; it stands in the middle of the window, in no column."
+
+[[exception]]
+file = "site/templates/partials/navbar.html"
+what = "w-[calc(100vw-2rem)]"
+why = "The search dialog keeps a margin to both edges of a phone."
+
+[[exception]]
+file = "site/templates/partials/navbar.html"
+what = "max-w-2xl"
+why = "The search dialog is a short list of results, not a page."
+
+[[exception]]
+file = "site/templates/partials/sidebar.html"
+what = "max-w-[90vw]"
+why = "The drawer on a phone leaves a strip of the page beside it, to close it by."
+
+[[exception]]
+file = "site/templates/gf/connectors-family.html"
+what = "max-w-[calc(100vw-2rem)]"
+why = "A menu that floats over the page must not reach beyond a phone's window."
+
+[[exception]]
+file = "site/templates/gf/parts/graph.html"
+what = "mx-auto"
+why = "The hint how to zoom floats in the middle of the drawing."
+
+[[exception]]
+file = "site/templates/gf/parts/player.html"
+what = "max-w-44"
+why = "A step's label inside the row of controls; a long one would push the buttons away."
+
+[[exception]]
+file = "site/templates/gf/parts/sheet.html"
+what = "mx-auto"
+why = "The printable sheet is shown as paper, in the middle of the page."
+
+[[exception]]
+file = "site/templates/gf/parts/sheet.html"
+what = "max-w-[210mm]"
+why = "The printable sheet has the width of an A4 page."
+
+[[exception]]
+file = "site/styles/app.css"
+what = ".gf-hero-title"
+why = "The landing's title lies over the photograph and must not cover the faces in it."
+
+[[exception]]
+file = "site/styles/app.css"
+what = ".gf-hero-lead"
+why = "The landing's lead lies over the dark side of the photograph, where it can be read."
+
+[[exception]]
+file = "site/styles/app.css"
+what = ".gf-hero-note"
+why = "The landing's note lies over the dark side of the photograph, where it can be read."
+
+[[exception]]
+file = "site/templates/gf/parts/sheet.html"
+what = "box"
+why = "The printable sheet has the margins of a page of paper, wider than a panel's."
+
+[[exception]]
+file = "site/templates/partials/footer.html"
+what = "title"
+why = "The footer's columns carry small headings; they belong to the shell, not to a page."
+
+[[exception]]
+file = "site/templates/partials/sidebar.html"
+what = "title"
+why = "The drawer's heading is as small as its links; it belongs to the shell, not to a page."

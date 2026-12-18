@@ -41,6 +41,7 @@ characters = 7682
 checklist = ["Otevři loňský kalendář a najdi období, kdy jsi nestíhal odpovídat nikomu.", "Podle něj si nastav čas na odpověď, ne podle klidného ledna.", "Sepiš na jeden list rozdělané zakázky, zálohy a slíbené termíny.", "Vyber tři lidi, kteří k tobě do dílny opravdu chodí.", "Zajdi do banky a zeptej se, kdo smí zaplatit nájem, když tam nebudeš.", "Pusť si v simulaci pozdní odpověď a sleduj, co po ní plán přestane dělat.", "Domluv se s přáteli, že mají přijít do dílny, ne jen vytočit tvoje číslo."]
 minutes = 7
 outside = ["https://www.nkcr.cz/", "https://bitwarden.com/help/emergency-access/"]
+title = "Podrobně: jak na to ve tvé situaci"
 
 [[extra.article.links]]
 path = "temata/kdy-jde-vse-zastavit/"
@@ -346,6 +347,14 @@ title = "Novinář v terénu: výpadek brány není mlčení"
 [[extra.read_in]]
 path = "pro-koho/"
 title = "Pro koho"
+
+[[extra.read_in]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.read_in]]
+path = "konektory/detekce/overeni-pravniho-dokumentu/"
+title = "Právní dokument jako podmínka plánu, nikdy jako povolení"
 
 [[extra.related_audiences]]
 description = "Sdílí: Pozdní odpověď cyklus zastaví · Ochranná lhůta a odvolání · Eskalace a ochranná lhůta"

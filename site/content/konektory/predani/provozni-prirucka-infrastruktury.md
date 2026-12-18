@@ -43,6 +43,97 @@ label = "plánovaný"
 status = "planned"
 summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
+[extra.article]
+characters = 4071
+checklist = ["Napiš na první stránku, co udělat hned, co počká a na co nesahat.", "U každé služby rozhodni, jestli má běžet dál, nebo v klidu skončit.", "Vypni server a nech druhého člověka, ať ho zapne jen podle příručky.", "Dej mu tištěnou kopii první stránky, aby nebyla jen na tom serveru.", "Zkus nouzový přístup k heslům z cizího počítače."]
+minutes = 4
+outside = ["https://bitwarden.com/help/emergency-access/"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.article.links]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "simulace/predani-digitalniho-archivu/"
+title = "Simulace: Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.article.links]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.questions]]
+a = "Většinu ano. Co jí má pomoct první večer, musí mít v ruce dřív, než to bude potřeba. Plánu nech jen části, které teď nikdo znát nemá, třeba kde leží zálohy cizích lidí. Když žádnou takovou nenajdeš, plán na příručku nepotřebuješ."
+q = "Nemám příručku dát Evě rovnou, bez plánu?"
+
+[[extra.article.questions]]
+a = "Zeptej se po každé změně, jestli by Eva podle ní ještě uspěla. Nový disk, jiný poskytovatel, zrušená služba: to všechno stačí. Změnu v souboru pak musíš dostat i do plánu a [novou verzi podepsat](/grand-finale/pravidla/autorizovana-revize/), jinak by se předala ta stará."
+q = "Jak poznám, že je příručka zastaralá?"
+
+[[extra.article.sections]]
+body = """
+Fotky z telefonu se přestaly zálohovat a někdo z oddílu píše, že web nejde otevřít. Eva sejde do sklepa. Na bedně bliká oranžová kontrolka. Tomáš by věděl, že je to starý disk a že se o víkendu vymění. Eva ví jen to, že se jí to nelíbí, a má chuť vytáhnout zástrčku.
+
+V takové chvíli nikdo nečte dvacet stran o uspořádání sítě. Pomůže jediný list s nadpisem „Když něco nejde“. Co znamená která kontrolka. Co se smí vypnout. Komu z oddílu dát vědět. A jedna věta tučně: na disk s nápisem Záloha nesahej.
+
+Všechno ostatní může být za ním a číst se doma u stolu. I tam ale piš pro Evu, ne pro sebe. Návod má sloužit [tomu, kdo ho dostane](/grand-finale/lide/prijemce/), a ten se autora nejspíš nebude moct na nic doptat. Zkratky a přezdívky strojů jí nic neřeknou. A pomysli na ty, kdo za to zaplatí, když se splete: rodina přijde o fotky, které jinde nejsou."""
+id = "article-day"
+title = "Eva stojí ve sklepě a bliká na ni oranžové světlo"
+
+[[extra.article.sections]]
+body = """
+Na tuhle otázku odpověz u každé služby zvlášť, protože z odpovědi plyne, co má příručka vlastně učit. Zálohy rodinných fotek nikdo provozovat nemusí. Stačí je zkopírovat na disk a server vypnout. To Eva zvládne za odpoledne. Web oddílu naopak běžet má, jenže ne ve sklepě. Ať ho převezme někdo z oddílu a příručka popíše stěhování, ne údržbu.
+
+Když všechno označíš „musí běžet“, nepředáváš návod, ale druhé zaměstnání. Pro firmu může být správná cesta [provozní předání](/grand-finale/konektory/predani/provozni-predani/), kde nástupce dostane i role u jednotlivých služeb. Je to ale zatím návrh. Má-li nástupce něco opravovat sám, potřebuje k příručce také [přístup do repozitářů](/grand-finale/konektory/predani/pristup-spolupracovnika/).
+
+Hesla sem nepatří, ať zvolíš cokoli. Kde nouzový přístup nejde nastavit, je pro ně určený [balíček pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/). Příručka je pak jen jmenuje. I tak ji celou nenechávej ležet na stole, protože popisuje, kde co najít. Vytiskni z ní první stránku."""
+id = "article-choose"
+title = "Má to běžet dál, nebo v klidu skončit?"
+
+[[extra.article.sections]]
+body = """
+Eva udělá to, co radí každý: vypne a zapne. Server nenaběhne. Tomáš má totiž disk zašifrovaný a po každém startu zadává heslo na klávesnici ve sklepě. Dělá to tak samozřejmě, že to do příručky nenapsal. Heslo je ve správci hesel, a ten běží na tomtéž serveru. Na něm leží i příručka v nejnovější verzi. Kruh se uzavřel jediným stiskem tlačítka.
+
+Přečtením se taková díra nenajde, autor ji při čtení nevidí. Najde ji jen skutečný studený start: stroj opravdu vypnout a nechat druhého, ať ho uvede do chodu. Všechno, co k tomu potřebuje, musí být dostupné, i když server neběží.
+
+S podobnou mezerou počítej i v čase. Než [plán](/grand-finale/slovnik/#plan) v ukázce cokoli předá, uplyne 7 dní na odpověď a 3 dny pro přátele. Pak se shodnou servery a začne [ochranná lhůta](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Na plný disk nebo nezaplacený účet je to dlouho. Co spěchá, musí Eva vědět už dnes."""
+id = "article-trouble"
+title = "Restart, po kterém se server už neozval"
+
+[[extra.article.sections]]
+body = """
+Skutečnou příručku plán dnes nikomu nedoručí. Předání jen simuluje s vymyšleným dokumentem. Jak by proběhlo, uvidíš na [předání rodinného archivu](/grand-finale/simulace/predani-digitalniho-archivu/), a verze s postupem pro nástupce je v příběhu o [Markově projektu](/grand-finale/scenare/predani-projektu-nastupci/).
+
+Příručku samotnou ale můžeš vyzkoušet o víkendu. Nejdřív zkontroluj, že máš zálohu i jinde. Pak server vypni, podej Evě papír a sedni si stranou. Nesmíš radit, jen zapisovat, na co se ptá. Každá otázka je chybějící řádek. Skončete, až server běží, nebo až je jasné, proč běžet nemůže.
+
+Potom jí nastav přístup k heslům. Hotové řešení má například [Bitwarden](https://bitwarden.com/help/emergency-access/), v placené verzi. Vyzkoušejte ho od začátku do konce, i s čekáním. Provozuješ-li si správce hesel doma, platí to dvojnásob. Na co ještě myslí ten, kdo si všechno spravuje sám, popisuje [Vítův příběh](/grand-finale/pro-koho/integratori/)."""
+id = "article-today"
+title = "Odpoledne, kdy smí Tomáš jen mlčet"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -325,6 +416,30 @@ use_cases = ["cautious-policy", "archive-handover"]
 path = "pro-koho/vyzkumnici-v-terenu/"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
 
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/predani/provozni-predani/"
+title = "Provozní předání: kdo převezme servery a služby"
+
+[[extra.read_in]]
+path = "konektory/predani/pristup-k-objektovemu-ulozisti/"
+title = "Časově omezené odkazy k souborům v úložišti typu S3"
+
+[[extra.read_in]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
+
 [[extra.related]]
 description = "Plán pozve člověka, kterého jsi vybral, do repozitářů nebo týmu s nejmenší rolí, která stačí. Přístup jde kdykoli odebrat, vlastnictví zůstává tobě."
 family = "release"
@@ -410,24 +525,14 @@ kind = "typ účinku"
 ref = "effect.simulated_release"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
 
 [extra.task]
 path = "konektory/predani/#soukrome-dorucit-obsah"
@@ -436,7 +541,7 @@ title = "Soukromě doručit obsah"
 [extra.text]
 configure = ["Sepiš služby, servery, domény, zálohy a účty, na kterých závisí.", "U každé napiš, jak ji bezpečně vypnout nebo předat a co se stane, když se nic neudělá.", "Hesla a klíče jen jmenuj; předej je zvlášť přes nouzový přístup nebo balíček obnovy.", "Zaregistruj klíče příjemců a ověř je s nimi přímo.", "Dej si připomínku, abys příručku pravidelně kontroloval, a vyzkoušej předání v simulaci."]
 demo = "Simulace předání archivu projde celou cestou: ticho na zdravých kanálech, potvrzení přátel, kvorum, zadržení a nakonec simulované doručení syntetického dokumentu jmenovaným příjemcům."
-failure = "Když doručení selže, plán to zapíše a zkusí to znovu podle pravidel efektu; deník efektů zajistí, že příručka nedorazí dvakrát. Když je kanál k příjemci mimo provoz, výsledek je neznámo a plán počká."
+failure = "Když doručení selže, zapíše se to. Opakovat doručení dnešní verze neumí; skutečný nosič by podle deníku efektů poznal, že příručku nesmí doručit dvakrát. Když je kanál k příjemci mimo provoz, výsledek je neznámo a plán počká."
 inputs = ["schválený plán s pravidlem pro tento efekt", "zašifrovaná příručka a seznam příjemců s klíči"]
 interacts = "Jde spolu s přístupem spolupracovníka a s předáním domény a DNS: příručka říká co, přístup dává jak. Archiv zdrojového kódu k ní přidá kód služeb."
 name = "Provozní příručka infrastruktury"

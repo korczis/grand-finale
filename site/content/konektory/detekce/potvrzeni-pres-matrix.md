@@ -33,6 +33,97 @@ status_label = "navrženo"
 title_tag = "Potvrzení přes Matrix v šifrované místnosti · Grand Finale"
 view = "reference"
 
+[extra.article]
+characters = 4401
+checklist = ["Vypiš si, co všechno ti zhasne, když doma vypadne proud: server, router, hlídání i zálohy.", "Přesuň hlídání serveru na jiné místo, než kde běží server sám.", "Nastav v plánu, kolik ověřených cest chceš, tak, aby jich bylo dost i bez Matrixu.", "Ověř zařízení, ze kterých opravdu píšeš, a stará ze svého účtu odstraň.", "Vypni server na jeden večer a nech kamaráda zkusit, jestli tě sežene jinudy."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "udalosti/stav-kanalu/"
+title = "Hlášení o kanálu: dalo se tě vůbec zastihnout?"
+
+[[extra.article.links]]
+path = "konektory/detekce/telegram-bot/"
+title = "Potvrzení přes Telegram bota"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "simulace/obnova-po-ztrate-spojeni/"
+title = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.links]]
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.article.links]]
+path = "pro-koho/integratori/"
+title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
+
+[[extra.article.questions]]
+a = "Obsah místnosti nepřečte, ale uvidí, že si tvůj účet pravidelně píše s jiným účtem, a kdy. Podle jména bota by si mohl domyslet zbytek. Komu na tom záleží, ať zvolí vlastní server, nebo cestu, která takovou [stopu](/grand-finale/slovnik/#trace) nedělá."
+q = "Uvidí správce cizího serveru, že mám plán?"
+
+[[extra.article.questions]]
+a = "Touhle cestou pak neodpovíš, protože nové zařízení plán nemá za tvoje. Může se stát, že nepřečteš ani výzvu, když nemáš zálohu šifrovacích klíčů. Zachrání tě jiná cesta, proto musí fungovat bez počítače i telefonu, na kterých máš Matrix."
+q = "Co když ztratím všechna ověřená zařízení?"
+
+[[extra.article.sections]]
+body = """
+Eva má server ve skříni a stará se o něj jako jiní o zahradu. V pondělí odejde [výzva](/grand-finale/slovnik/#challenge) do soukromé místnosti, Eva ji uvidí na notebooku, opíše kód a je hotovo. Když pak v sobotu server aktualizuje a restartuje, nikomu to nevadí. Odpovězeno už má.
+
+Jenže si představ týden, kdy na výzvu zapomene. [Okno](/grand-finale/slovnik/#window) trvá 7 dní a sobotní restart do něj spadne. Poctivý pozorovatel ho zapíše jako výpadek. [Plán](/grand-finale/slovnik/#plan) ale chce cestu, která fungovala [po celé okno bez mezery](/grand-finale/udalosti/stav-kanalu/), a tak Matrix pro tentokrát ze součtu vypadne. Je jedno, že server chyběl jen chvilku.
+
+Pro majitele domácího serveru z toho plyne nezvyklá rada. Počítej s Matrixem jako s cestou, kterou odpovídáš, ne jako s cestou, která má dokázat, že tvoje ticho něco znamená. Na to potřebuješ ve vzorovém plánu jiné dvě, které nerestartuješ ty. Údržbu si pak nech na dny, kdy máš odpovězeno. Není to předpis, jen nejlevnější způsob, jak se s plánem nepotkat v půlce aktualizace."""
+id = "article-day"
+title = "Sobotní restart se počítá"
+
+[[extra.article.sections]]
+body = """
+Účet na vlastním serveru ti dává kontrolu a bere klid. Ty rozhoduješ, kdo vidí provoz, a ty také vstáváš, když dojde místo na disku. Účet na velkém veřejném serveru je opačný obchod: o provoz se stará někdo jiný, ale ten někdo vidí, s kým a kdy si píšeš. Obsah místnosti se ze serveru nedá přečíst ani v jednom případě.
+
+[Telegram](/grand-finale/konektory/detekce/telegram-bot/) proti tomu nedá skoro žádnou práci, jenže konverzaci s botem může číst i jeho provozovatel. [E-mail](/grand-finale/konektory/detekce/potvrzeni-e-mailem/) funguje všude a nikoho nemusíš přesvědčovat. Matrix dává smysl hlavně tomu, kdo ho už používá denně. Zakládat si ho jen kvůli plánu znamená přidat si aplikaci, kterou otevřeš párkrát za rok a pak nebudeš znát heslo.
+
+Kdo hledá spíš jistotu než soukromí, najde ji v podpisu. [Podepsaný commit](/grand-finale/konektory/detekce/podepsany-git-commit/) nezávisí na tom, kdo provozuje server cestou, a v simulaci už ho plán umí ověřit. Matrix a podpis se ale nevylučují. Jen neplať za obojí, pokud ti stačí jedno."""
+id = "article-choose"
+title = "Vlastní server, cizí server, nebo žádný"
+
+[[extra.article.sections]]
+body = """
+Když Evě vypadne proud a o Matrixu nejsou zprávy, záleží na tom, co v plánu zbylo. Pokud je ověřených cest míň, než plán žádá, skončí okno v [neznámém stavu](/grand-finale/pravidla/neznamy-stav/) a plán se zastaví. Tady čeká překvapení. Elektřina naskočí, server naběhne, ale plán sám znovu nezačne. Stojí, dokud Eva [nepodepíše novou verzi](/grand-finale/akce/upravit-plan/). Kdo to neví, žije dál v domnění, že se ho zase někdo zeptá.
+
+Druhá možnost je opačná. E-mail a SMS běžely celou dobu, takže plán má své dvě cesty a ticho se počítá. Evina odpověď zatím vězí ve frontě mezi servery. Napsala ji včas, jenže rozhoduje přijetí. Po obnovení spojení platí jako pozdní a [cyklus](/grand-finale/slovnik/#cycle) zastaví, pokud ještě neskončila [ochranná lhůta](/grand-finale/slovnik/#hold).
+
+Nejhorší sestava je všechno v jedné skříni: Matrix, jeho hlídání i samotný plán. Pak nemá kdo zapsat, že se něco děje. Poznáš to jednoduše. Zeptej se, odkud by ti přišla zpráva, že server nejede. Jestli z něj, nepřijde."""
+id = "article-trouble"
+title = "Server se vrátí, plán ne"
+
+[[extra.article.sections]]
+body = """
+Napojení na Matrix zatím není, ani v podobě, kterou tahle verze jen simuluje. Nejblíž má [obnova po ztrátě spojení](/grand-finale/simulace/obnova-po-ztrate-spojeni/). Pozor ale na slovo server, jsou v tom příběhu jiné než tvůj. Nenosí zprávy, rozhodují o plánu: jeden mlčel, druhý viděl starší stav a kolo propadlo. Teprve ve druhém se dva ze tří serverů shodly. Proč jeden nestačí, vysvětluje téma o [shodě serverů](/grand-finale/temata/shoda-serveru/).
+
+Doma si můžeš udělat zkoušku s opravdovou technikou. Vyber klidný večer, server vypni a požádej kamaráda, ať tě sežene. Za chvíli práce se dozvíš víc než z dokumentace: co běželo na stejném stroji, komu to chybí a jestli má někdo tvoje číslo.
+
+Pak projdi ověřená zařízení. Starý tablet v zásuvce je pořád tvůj a nový notebook možná ještě nikdo neověřil. Až bot vznikne, bude se ptát přesně na tohle. Celý pohled správce, včetně toho, co si má nechat běžet jinde, je na stránce pro ty, kdo si [systém provozují sami](/grand-finale/pro-koho/integratori/)."""
+id = "article-today"
+title = "Vypni to dřív, než to vypne někdo jiný"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -160,7 +251,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -240,7 +331,7 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.other_family]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -368,24 +459,9 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.tags]]
-id = "evidence"
-path = "temata/dukazy-a-podpisy/"
-title = "Důkazy a podpisy"
-
-[[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
 
 [extra.task]
 path = "konektory/detekce/#odpovedet-na-vyzvu"
@@ -394,7 +470,7 @@ title = "Odpovědět na výzvu"
 [extra.text]
 configure = ["Založ s botem plánu soukromou šifrovanou místnost.", "Ověř vzájemně svoje zařízení a bota.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Pokud máš vlastní server, přidej i druhý kanál pro případ jeho výpadku."]
 demo = "Tento kanál zatím simulace nepokrývá. Jak se po obnovení spojení zpracují zpožděné události ve správném pořadí, ukazuje simulace zotavení po výpadku na simulovaném e-mailu, SMS a Gitu."
-failure = "Když tvůj server nebo server plánu nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Zprávy, které uvízly cestou mezi servery, dorazí po obnovení spojení a zpracují se v pořadí, v jakém je hostitel přijal; po zavření okna už jen jako pozdní."
+failure = "Když tvůj server nebo server plánu nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Zprávy, které uvízly cestou mezi servery, dorazí po obnovení spojení a zpracují se v pořadí, v jakém je hostitel přijal; po zavření okna už cyklus nepotvrdí, jen ho můžou zastavit, dokud neskončí ochranná lhůta."
 inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje zpráva z ověřeného zařízení s tímto kódem"]
 interacts = "Dobře se doplňuje s e-mailem nebo podepsanou výzvou. Výpadky serverů sleduje pozorovatel, takže ticho při rozpadlé federaci není tvoje mlčení."
 name = "Potvrzení přes Matrix"
@@ -404,7 +480,7 @@ payload = []
 permissions = ["Tvůj účet v Matrixu a pozvánka bota plánu do soukromé místnosti.", "Ověření tvého zařízení vůči botovi předem.", "Bot vidí jen tuto jednu místnost."]
 pipeline = ["Ty a ověřené zařízení", "Servery Matrixu", "Kontrola zařízení a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
 retention = "Do neměnného deníku se zapíše identifikátor události, otisk zařízení, výsledek kontroly a čas přijetí. Obsah místnosti se mimo ni neukládá."
-story = "Eva provozuje vlastní server Matrixu doma ve skříni. Jednou v noci vypadne proud a server je tři dny mimo; pozorovatel to zaznamená a okno skončí stavem neznámo, takže plán nic nespustí. Když se server vrátí, dorazí i Evina odpověď, kterou mezitím napsala. Na zavřené okno už jen jako pozdní, ale další výzvu potvrdí včas."
+story = "Eva provozuje vlastní server Matrixu doma ve skříni. Jednou v noci vypadne proud a server je tři dny mimo; pozorovatel to zaznamená a okno skončí stavem neznámo, takže plán nic nespustí. Když se server vrátí, dorazí i Evina odpověď, kterou mezitím napsala. Okno už ale skončilo a plán stojí. Eva podepíše jeho novou verzi a další výzvu potvrdí včas."
 story_title = "Když vlastní server spadne"
 threats = "Obsah místnosti je šifrovaný, ale servery vidí, kdo s kým a kdy komunikuje. Kdo převezme tvůj účet a ověří si nové zařízení, mohl by odpovídat za tebe; proto se počítá jen zařízení ověřené předem a nové zařízení plán upozorní. Server, který spravuješ ty, je tak bezpečný, jak dobře ho spravuješ. Zopakovaná stará zpráva neprojde."
 timing = "Mezi servery mohou zprávy čekat, když jeden z nich nefunguje. Okno počítá s časem, kdy odpověď skutečně přijal hostitel plánu, ne s razítkem odesílatele."

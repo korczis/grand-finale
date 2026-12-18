@@ -1,0 +1,148 @@
+# A planned absence: the long text of the scenario (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zjisti, kterého dne začíná příští cyklus, a porovnej to s dnem odjezdu.",
+  "Když měníš délku okna, nejdřív podepiš novou verzi plánu a teprve potom případné odvolání.",
+  "Po každém odvolání se podívej, jestli záznam ukazuje odvolaný cyklus. Žádná chyba neznamená, že platí.",
+  "Přátelům řekni, co mají podepsat, když o túře vědí, ale nedovolají se ti.",
+  "Pusť si v simulaci obě odvolání a hledej, co po tom prvním v rozhodování chybí.",
+]
+en.checklist = [
+  "Find out on which day the next cycle begins, and compare it with the day you leave.",
+  "If you change the length of the window, sign the new version of the plan first, and only then any stand-down.",
+  "After every stand-down, look whether the record shows the cycle as stood down. No error does not mean that it counts.",
+  "Tell your friends what to sign when they know about the hike but cannot get through to you.",
+  "Play both stand-downs in the simulation and look for what is missing from the decisions after the first.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Okamžik, který v rozhodování chybí"
+en.title = "The moment missing from the decisions"
+cs.body = """
+Nejdůležitější chvíli tohoto běhu bys mezi rozhodnutími plánu hledal marně. Klára podepíše odvolání pro příští cyklus a odešle ho. Jenže první cyklus už je zavřený a druhý ještě nezačal. Zpráva zůstane uložená, ale plán v tu chvíli na nic nečeká, a tak ji žádný krok nepřečte. Neobjeví se přijetí ani odmítnutí.
+
+Pro Kláru to vypadá jako úspěch. Nic nezčervenalo, nikdo neprotestoval, a tak jde v klidu balit. Přesně tady vzniká celý příběh. Kdyby plán odvolání odmítl a vysvětlil proč, poslala by ho po začátku cyklu znovu. Ticho si vyložila jako souhlas.
+
+Je v tom trochu ironie. Celý plán stojí na tom, že z ticha se nemá nic vyvozovat, a autorka plánu z něj vyvodila, že má hotovo. Za platné ber jen odvolání, u kterého záznam ukáže, že je [přijaté a cyklus skončil](guide:stand-down-received).
+"""
+en.body = """
+You would look in vain for the most important moment of this run among the plan's decisions. Klára signs a stand-down for the next cycle and sends it. But the first cycle is already closed and the second has not begun. The message is stored, yet at that moment the plan is waiting for nothing, so no step reads it. Neither an acceptance nor a refusal appears.
+
+To Klára it looks like success. Nothing turned red, nobody objected, and so she goes off to pack with an easy mind. This is exactly where the whole story begins. Had the plan refused the stand-down and said why, she would have sent it again once the cycle had begun. She took silence for consent.
+
+There is some irony in that. The whole plan rests on reading nothing into silence, and the plan's own author read into it that she was done. Treat a stand-down as valid only when the record shows that it was [received and the cycle has ended](guide:stand-down-received).
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč si plán nepoznamenal, že bude pryč"
+en.title = "Why the plan made no note that she would be away"
+cs.body = """
+Odvolání neříká „budu pryč“. Říká „zastav cyklus, který běží“. Nese otisk plánu a číslo cyklu, jak žádá [vazba důkazu](rule:evidence-binding), ale nenese žádné datum. Plán proto nemá kam si ho odložit. Kdyby platilo dopředu, šlo by za jedno odpoledne vypnout celý příští rok a plán by existoval jen na papíře.
+
+Druhý cyklus tedy začal bez jediné zmínky o horách. Cesty ke Kláře podle hlášení fungovaly a ona 7 dní neodpověděla. Ana i Ben podepsali, že ji nezastihli, a plán přesto nechal doběhnout celý čas přátel. Servery se pak za 1 hodinu shodly na tom, že vidí stejný stav. Ani jeden z těch kroků nebyl omyl. Každý vycházel z toho, co měl k dispozici.
+
+Na chatě poslala Klára přesně totéž odvolání. Možná by tě napadlo, že ho plán vyřadí jako kopii, jako to dělá s odpovědí doručenou dvakrát. U odvolání to schválně neplatí. Kdyby se opakování nepočítalo, první zbytečný pokus by jí sebral ten druhý, užitečný. Takhle rozhodlo pravidlo, že [odvolání v ochranné lhůtě vyhrává](rule:hold-and-stand-down).
+"""
+en.body = """
+A stand-down does not say "I will be away". It says "stop the cycle that is running". It carries the plan's fingerprint and the number of the cycle, as [the binding of evidence](rule:evidence-binding) requires, but no date at all. So the plan has nowhere to put it aside. If it counted in advance, you could switch off the whole of next year in one afternoon and the plan would exist only on paper.
+
+The second cycle therefore began without a single mention of mountains. The ways to Klára worked, as reported, and for 7 days she did not answer. Ana and Ben both signed that they had not got hold of her, and the plan still let the friends' time run out in full. Within 1 hour after that the nodes agreed that they saw the same state. None of those steps was a mistake. Each went by what it had.
+
+From the hut Klára sent exactly the same stand-down. You might expect the plan to set it aside as a copy, as it does with an answer delivered twice. For stand-downs that deliberately does not apply. If a repeat did not count, the first, useless attempt would have robbed her of the second, useful one. As it was, the rule decided that [a stand-down during the hold wins](rule:hold-and-stand-down).
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Ana o túře mohla vědět, a stejně podepsala pravdu"
+en.title = "Ana may have known about the hike and still signed the truth"
+cs.body = """
+Plán se přátel neptá, kde Klára je. Ptá se, jestli ji zastihli. Pro odpověď „vím, že je na hřebeni, a nebojím se“ v něm není žádné políčko. Jestli o túře věděli, běh neříká. Ale i kdyby ano, podpis „nezastihl jsem ji“ by byl pravdivý a plán by ho započítal.
+
+Co má tedy dělat kamarád, který ví své? Zkusit to ještě jednou a podepsat, jen když se dovolá. Nebo podepsat, že se nedovolal. Nebo nepodepsat nic. To poslední vypadá neutrálně, ale jen ubere jeden hlas a podpisy ostatních platí dál. Cyril v tomto běhu nepodepsal nic a nic tím nezastavil. Domluvte se na tom před cestou, společně nad [tím, co mohou přátelé potvrdit](lesson:trusted-people).
+
+Klára sama na hřebeni netušila nic. Jak daleko to došlo, zjistila až na chatě, 11 hodin po shodě serverů. Redaktor a právník, kterým by materiál připadl, se nedozvěděli, jak blízko to bylo.
+
+A servery? Jejich souhlas zní úředně, ale není to posudek. [Shoda serverů](rule:node-agreement) říká jen tolik, že mají před sebou stejný záznam. Jestli je rozumné materiál předat, když je autorka na túře, to neposuzovaly a ani nemohly.
+"""
+en.body = """
+The plan does not ask friends where Klára is. It asks whether they got hold of her. There is no box in it for "I know she is on a ridge and I am not worried". Whether they knew about the hike, the run does not say. But even if they did, signing "I could not contact her" would be true, and the plan would count it.
+
+So what should a friend who knows better do? Try once more, and sign that they spoke only if they get through. Or sign that they did not. Or sign nothing. The last one looks neutral, but it only takes away one vote, and the others' signatures still count. Cyril signed nothing in this run and stopped nothing by it. Settle this before the trip, together, over [what friends can confirm](lesson:trusted-people).
+
+On the ridge Klára herself had no idea. How far things had gone she found out only at the hut, 11 hours after the nodes had agreed. The editor and the lawyer, who would have been given the material, never learned how close it had been.
+
+And the nodes? Their consent sounds official, but it is no verdict. [Agreement of the nodes](rule:node-agreement) says only that they have the same record in front of them. Whether it is sensible to hand over the material while its author is out hiking, they did not judge, and could not.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Totéž odvolání, jen poslané po začátku cyklu"
+en.title = "The same stand-down, sent once the cycle has begun"
+cs.body = """
+Stačilo by změnit jedinou věc: okamžik odeslání. Kdyby Klára poslala totéž odvolání hodinu po začátku druhého cyklu, plán by ho zavřel hned. Nikoho by se neptal, servery by nevolal a v horách by měla klid až do další výzvy. Tenhle konec najdeš na této stránce mezi rozhodnutími, v řádku o odvolání hned po začátku cyklu.
+
+Opačná změna je také malá. Kdyby se signál na chatě neobjevil a druhé odvolání nepřišlo, po lhůtě 24 hodin by následovalo simulované předání. Jak vypadá běh, do kterého nikdo nezasáhne, uvidíš u [rodinného archivu](use_case:archive-handover). Odvolání poslané až potom by plán jen zapsal.
+
+Klára navíc klíč k odvolání vůbec nepotřebovala. Stejně by zabrala obyčejná odpověď na výzvu toho cyklu, třeba kódem z SMS. To je případ, kdy [odpověď přijde po termínu](use_case:late-reply). A jestli tě zajímá samotné zastavení na poslední chvíli, bez hor a bez omylu předem, sleduj [důvěrný balík](use_case:confidential-bundle).
+
+Jeden konec bys možná nečekal. Kdyby nešlo ověřit, že cesty ke Kláře fungovaly, plán by se zastavil hned po okně. Nic by se nepředalo, ale ani druhé odvolání by už nepomohlo. Z hor by se vrátila k plánu, který stojí, a musela by ho znovu podepsat. Tak končí [výpadek kontaktu](use_case:contact-outage).
+"""
+en.body = """
+Only one thing would have had to change: the moment of sending. Had Klára sent the same stand-down an hour after the second cycle began, the plan would have closed it at once. It would have asked nobody, called no nodes, and she would have had peace in the mountains until the next check-in. You will find that ending on this page among the decisions, in the row about a stand-down right after the cycle begins.
+
+The opposite change is small too. Had there been no signal at the hut and no second stand-down, a simulated handover would have followed the hold of 24 hours. What a run looks like when nobody steps in, you can see with the [family archive](use_case:archive-handover). A stand-down sent after that would only have been written down.
+
+Nor did Klára need the key for her stand-down at all. An ordinary answer to that cycle's check-in, say with the code from a text message, would have done the same. That is the case where [an answer comes after the deadline](use_case:late-reply). And if it is the last-minute stop itself that interests you, without mountains and without a mistake beforehand, follow the [confidential bundle](use_case:confidential-bundle).
+
+One ending might surprise you. If it could not be verified that the ways to Klára worked, the plan would have stopped right after the window. Nothing would have been handed over, but the second stand-down would not have helped any more either. She would have come back from the mountains to a plan at a standstill and would have had to sign it again. That is how the [contact outage](use_case:contact-outage) ends.
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Podepsané odvolání je papír, ne klíč"
+en.title = "A signed stand-down is a piece of paper, not a key"
+cs.body = """
+Z běhu plyne jedna užitečná věc, které si málokdo všimne. Odvolání podepsané doma bylo celou dobu v pořádku, jen přišlo brzy. Plán přitom zkoumá podpis, ne to, kdo zprávu odeslal. Klára ho tedy mohla nechat sestře s prosbou: „Pošli to, až začne nový cyklus.“ Sestra by k tomu nepotřebovala žádný klíč a Klára žádný signál. Ani datum by nebylo záhadou: nový cyklus začíná 14 dní po začátku toho předchozího, takže se dá napsat rovnou na obálku.
+
+Má to dvě podmínky. Kdo takové odvolání drží, může ten jeden cyklus umlčet, i když by sis to zrovna nepřál. Plán nepozná, že ho neposlala Klára, ale někdo za ni. Patří jen člověku, kterému bys svěřil i klíče od bytu. A platí jen pro verzi plánu, pro kterou vzniklo. Když potom prodloužíš okno a podepíšeš novou verzi, staré odvolání už nesedí.
+
+Na opakované cesty je čistší jiný plán než jedna prosba navíc. Tenhle míchá túru s předáním materiálu. [Vlastní podmínky pro každý účinek](feature:separate-effect-conditions) jsou zatím jen návrh, takže na hory poslouží lépe plán, který nic nepředává a po kterém se ti [ozve blízký člověk](use_case:trusted-person-reaches). Jak dlouho se má čekat na přátele, si [nastavíš v obou](feature:escalation-grace).
+
+Tahle verze jen simuluje a skutečnou túru ti nepohlídá. Než vyrazíš, [přehraj si obě odvolání](simulation:planned-absence) a pak si přečti praktické rady pro [cesty bez parťáka](audience:solo-travellers).
+"""
+en.body = """
+One useful thing follows from this run, and few people notice it. The stand-down signed at home was perfectly good all along, it only came too early. And the plan examines the signature, not who sent the message. So Klára could have left it with her sister and asked: "Send this once the new cycle has begun." Her sister would have needed no key, and Klára no signal. Nor would the date have been a mystery: a new cycle begins 14 days after the last one began, so it can go straight on the envelope.
+
+There are two conditions. Whoever holds such a stand-down can silence that one cycle, even when you would not want it. The plan cannot tell that it was sent not by Klára but by someone on her behalf. It belongs only with a person you would trust with the keys to your home. And it counts only for the version of the plan it was made for. If you then lengthen the window and sign a new version, the old stand-down no longer fits.
+
+For regular trips a different plan is cleaner than one more favour. This one mixes a hike with a handover of material. [Separate conditions for each effect](feature:separate-effect-conditions) are only proposed so far, so for the mountains a plan that hands nothing over will serve you better, one after which [someone close gets in touch](use_case:trusted-person-reaches). How long to wait for your friends is something you [set in either](feature:escalation-grace).
+
+This version only simulates and will not watch over a real hike. Before you set out, [play both stand-downs](simulation:planned-absence), and then read the practical advice for [trips without a partner](audience:solo-travellers).
+"""
+
+[[question]]
+cs.q = "Můžu jedním podpisem odvolat víc cyklů?"
+en.q = "Can I stand down several cycles with one signature?"
+cs.a = "Ne. Každé odvolání jmenuje jeden cyklus a zabere, jen když ten cyklus běží. Na delší nepřítomnost je lepší delší okno. Změnu udělej doma a [novou verzi podepiš](guide:revise-plan) dřív, než začne další cyklus."
+en.a = "No. Each stand-down names one cycle and works only while that cycle is running. For a longer absence a longer window is better. Make the change at home and [sign the new version](guide:revise-plan) before the next cycle begins."
+
+[[question]]
+cs.q = "Vypne odvolání i další výzvu?"
+en.q = "Does a stand-down switch off the next check-in as well?"
+cs.a = "Nevypne. Zavře jen ten jeden cyklus a další začne podle rozvrhu, jako by se nic nestalo. Kdo je v tu dobu pořád na cestě, musí znovu odpovědět, nebo znovu odvolat."
+en.a = "It does not. It closes that one cycle, and the next begins on schedule as if nothing had happened. Anyone still travelling by then has to answer again or stand down again."
+
+[[question]]
+cs.q = "Není jistější poslat odvolání několikrát?"
+en.q = "Is it not safer to send the stand-down several times?"
+cs.a = "Neuškodí to, opakované odvolání se nezahazuje. Jistotu ti ale nedá počet, nýbrž čas. Jediné odvolání po začátku cyklu zmůže víc než deset poslaných den předtím, protože ta nepřečte žádný krok plánu."
+en.a = "It does no harm, since a repeated stand-down is not thrown away. But it is timing that makes you safe, not number. A single stand-down after the cycle has begun does more than ten sent the day before, because no step of the plan reads those."
+
+[[question]]
+cs.q = "Co když odjíždím až po začátku cyklu?"
+en.q = "What if I leave after the cycle has begun?"
+cs.a = "Pak odvolání nepotřebuješ. Stačí před odjezdem odpovědět na výzvu, třeba cestou na nádraží, a máš klid až do další. Odvolání se hodí spíš ve chvíli, kdy už okno uteklo a chceš zastavit to, co po něm následuje."
+en.a = "Then you do not need a stand-down. Just answer the check-in before you go, say on the way to the station, and you have peace until the next one. A stand-down is more for when the window has already slipped by and you want to stop what follows it."

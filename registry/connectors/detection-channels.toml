@@ -35,7 +35,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Rozhodni, jestli plán bude chtít i podpis nebo druhý kanál, třeba SMS.",
 ]
-failure = "Když poštovní server nepřijímá nebo pozorovatel kanálu hlásí výpadek, ticho se ti nepřičte: okno skončí stavem neznámo a plán počká. Odpověď, která dorazí po zavření okna, se zapíše jako pozdní a cyklus už nepotvrdí. Odpověď bez kódu nebo s poškozeným obsahem se odmítne s uvedeným důvodem."
+failure = "Když poštovní server nepřijímá nebo pozorovatel kanálu hlásí výpadek, ticho se ti nepřičte: okno skončí stavem neznámo a plán počká. Odpověď, která přijde po zavření okna, cyklus nepotvrdí, ale platná ho ještě zastaví, dokud neskončí ochranná lhůta. Odpověď bez kódu nebo s poškozeným obsahem se odmítne s uvedeným důvodem."
 timing = "E-mail umí cestou zdržet fronta serveru nebo greylisting, proto bývá okno delší než u SMS. Počítá se chvíle, kdy odpověď přijal hostitel plánu, ne čas odeslání v hlavičce."
 retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly kódu a čas přijetí. Text odpovědi ani tvoje ostatní pošta se neukládají."
 interacts = "Často je jedním z několika kanálů téhož okna, třeba vedle SMS: stačí platná odpověď kterýmkoli z nich. Bez pozorovatele zdraví kanálu je ticho v e-mailu jen neznámý stav, nikdy důkaz, že se ti něco stalo."
@@ -78,7 +78,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "Decide whether the plan also wants a signature or a second channel, such as SMS.",
 ]
-failure = "When the mail server refuses or the channel observer reports an outage, the silence is not counted against you: the window ends as unknown and the plan waits. A reply that arrives after the window closes is recorded as late and no longer confirms the cycle. A reply without the code or with garbled content is refused with its reason."
+failure = "When the mail server refuses or the channel observer reports an outage, the silence is not counted against you: the window ends as unknown and the plan waits. A reply that comes after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A reply without the code or with garbled content is refused with its reason."
 timing = "Email can be held up on the way by a server queue or greylisting, so its window is usually longer than for SMS. What counts is when the plan's host received the reply, not the sending time in the header."
 retention = "The append-only log keeps the message identifier, the result of the code check and the time of receipt. Neither the text of your reply nor any other mail of yours is stored."
 interacts = "Often one of several channels in the same window, for example beside SMS: a valid answer on any of them is enough. Without a channel health observer, silence on email is only an unknown state, never proof that something happened to you."
@@ -135,7 +135,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Přidej druhý kanál, třeba e-mail, pro případ výpadku sítě.",
 ]
-failure = "Když brána nebo operátor nefunguje a pozorovatel kanálu to zaznamená, ticho se ti nepřičte: okno skončí stavem neznámo a plán se pozastaví. Odpověď po zavření okna se zapíše jako pozdní a cyklus nepotvrdí. Zpráva s cizím nebo neúplným kódem se odmítne."
+failure = "Když brána nebo operátor nefunguje a pozorovatel kanálu to zaznamená, ticho se ti nepřičte: okno skončí stavem neznámo a plán se pozastaví. Odpověď po zavření okna cyklus nepotvrdí, ale platná ho ještě zastaví, dokud neskončí ochranná lhůta. Zpráva s cizím nebo neúplným kódem se odmítne."
 timing = "SMS bývá rychlá, ale v přetížené síti může dorazit i za hodiny. Okno počítá s časem, kdy hostitel odpověď přijal, ne kdy jsi ji odeslal."
 retention = "Do neměnného deníku se zapíše výsledek kontroly kódu, čas přijetí a zkrácená podoba čísla. Text zpráv se neukládá."
 interacts = "Obvykle stojí vedle e-mailu nebo oznámení v telefonu ve stejném okně: stačí platná odpověď kterýmkoli kanálem. Zdraví kanálu sleduje pozorovatel; bez něj je ticho v SMS jen neznámý stav."
@@ -153,7 +153,7 @@ a = "Ne. Doručenka jen říká, že zpráva dorazila do telefonu. Potvrzení je
 
 [[connector.cs.faq]]
 q = "Co když nebudu mít signál?"
-a = "Pokud pozorovatel kanálu ukáže, že síť nefungovala, okno skončí stavem neznámo a plán počká. Odpovědět můžeš i jiným kanálem, který máš v plánu."
+a = "Když nefungovala celá síť a pozorovatel kanálu to ukáže, okno skončí stavem neznámo a plán počká. Když jsi byl bez signálu jen ty, plán to nepozná a ticho se počítá. Odpovědět můžeš i jiným kanálem, který máš v plánu."
 
 [connector.en]
 name = "SMS check-in"
@@ -173,7 +173,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "Add a second channel, such as email, in case the network goes down.",
 ]
-failure = "When the gateway or the operator fails and the channel observer records it, the silence is not counted against you: the window ends as unknown and the plan pauses. A reply after the window closes is recorded as late and does not confirm the cycle. A message with someone else's or an incomplete code is refused."
+failure = "When the gateway or the operator fails and the channel observer records it, the silence is not counted against you: the window ends as unknown and the plan pauses. A reply after the window closes does not confirm the cycle, but a valid one still stops it until the hold ends. A message with someone else's or an incomplete code is refused."
 timing = "SMS is usually fast, but in a congested network it can take hours. The window counts the time the host received your reply, not when you sent it."
 retention = "The append-only log keeps the result of the code check, the time of receipt and a shortened form of the number. Message texts are not stored."
 interacts = "Usually sits beside email or a phone notification in the same window: a valid answer on any channel is enough. An observer watches the channel's health; without one, silence on SMS is only unknown."
@@ -191,7 +191,7 @@ a = "No. A delivery report only says the message reached the phone. Your reply w
 
 [[connector.en.faq]]
 q = "What if I have no signal?"
-a = "If the channel observer shows the network was down, the window ends as unknown and the plan waits. You can also answer on another channel in your plan."
+a = "If the whole network was down and the channel observer shows it, the window ends as unknown and the plan waits. If only you had no signal, the plan cannot tell and the silence counts. You can also answer on another channel in your plan."
 
 [[connector]]
 id = "mobile-push"
@@ -214,7 +214,7 @@ description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji o
 what = "Plán ti pošle oznámení do aplikace v telefonu. Ťukneš na něj, odemkneš ho otiskem prstu nebo obličejem a aplikace podepíše odpověď na tuto výzvu klíčem, který nikdy neopustí bezpečný čip telefonu. Pro tebe je to pár vteřin, pro plán podepsaný důkaz."
 who = "Pro ty, kdo nosí telefon pořád u sebe a chtějí co nejmenší námahu. Kdo telefon často mění nebo ho nemá u sebe, doplní ho e-mailem nebo SMS."
 valid = "Platí jen podpis klíčem zaregistrovaného telefonu nad výzvou s otiskem plánu, číslem cyklu a nonce, který hostitel přijal během okna. Že se oznámení doručilo, zobrazilo nebo že jsi aplikaci otevřel, se nepočítá: to je jen aktivita. Čas z telefonu nerozhoduje, rozhoduje čas přijetí."
-threats = "Doručení oznámení zajišťuje Apple nebo Google; vidí, že ti něco přišlo a kdy, i když obsah zůstane prázdný. Odemčený telefon v cizích rukou může odpovědět za tebe, proto aplikace žádá biometrii při každé odpovědi. Ztracený telefon znamená ztracený klíč: zaregistruj dva telefony nebo měj druhý kanál. Doručovací služby oznámení občas zdrží nebo zahodí."
+threats = "Doručení oznámení zajišťuje Apple nebo Google; vidí, že ti něco přišlo a kdy, i když obsah zůstane prázdný. Odemčený telefon v cizích rukou může odpovědět za tebe, proto aplikace žádá biometrii při každé odpovědi. Ztracený telefon znamená ztracený klíč a plán zná jen jeden tvůj klíč: měj proto druhý kanál, kde odpovíš kódem. Doručovací služby oznámení občas zdrží nebo zahodí."
 permissions = [
   "Povolená oznámení pro aplikaci plánu.",
   "Veřejná část klíče, který aplikace vytvoří v bezpečném čipu telefonu.",
@@ -226,7 +226,7 @@ configure = [
   "Zapni oznámení a vyzkoušej si jednu odpověď.",
   "Přidej záložní kanál pro případ ztráty telefonu.",
 ]
-failure = "Když doručovací služba oznámení nefunguje nebo telefon dlouho není online a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Klepnutí na staré oznámení po zavření okna se zapíše jako pozdní odpověď. Podpis cizím klíčem se odmítne."
+failure = "Když doručovací služba oznámení nefunguje nebo telefon dlouho není online a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Klepnutí na staré oznámení po zavření okna cyklus nepotvrdí, ale platná odpověď ho ještě zastaví, dokud neskončí ochranná lhůta. Podpis cizím klíčem se odmítne."
 timing = "Oznámení obvykle dorazí během vteřin, ale telefon v úsporném režimu ho může doručit až po odemčení. Okno počítá s časem, kdy hostitel přijal podepsanou odpověď."
 retention = "Do neměnného deníku se zapíše otisk klíče telefonu, výsledek ověření podpisu a čas přijetí. O tvém telefonu se nic dalšího neukládá."
 interacts = "Dobře se doplňuje s SMS nebo e-mailem ve stejném okně. Klíč v telefonu je stejného druhu jako u přístupového klíče, takže oba mohou sdílet jedno zařízení."
@@ -253,7 +253,7 @@ description = "The challenge appears as a notification on your phone and you con
 what = "The plan sends a notification to an app on your phone. You tap it, unlock with your fingerprint or face, and the app signs the answer to this challenge with a key that never leaves the phone's secure chip. For you it takes seconds; for the plan it is signed evidence."
 who = "People who always carry their phone and want the least effort. Anyone who changes phones often or leaves it behind adds email or SMS."
 valid = "Only a signature by the registered phone's key over a challenge with the plan's fingerprint, the cycle number and a nonce, received by the host while the window was open. That the notification was delivered, displayed, or that you opened the app does not count: that is only activity. The phone's clock does not decide; the time of receipt does."
-threats = "Apple or Google deliver the notification; they see that something reached you and when, even if the content stays empty. An unlocked phone in someone else's hands could answer for you, so the app asks for biometrics on every answer. A lost phone is a lost key: register two phones or keep a second channel. Notification services sometimes delay or drop messages."
+threats = "Apple or Google deliver the notification; they see that something reached you and when, even if the content stays empty. An unlocked phone in someone else's hands could answer for you, so the app asks for biometrics on every answer. A lost phone is a lost key, and the plan knows only one key of yours: keep a second channel where you answer with a code. Notification services sometimes delay or drop messages."
 permissions = [
   "Notifications allowed for the plan's app.",
   "The public half of a key the app creates in the phone's secure chip.",
@@ -265,7 +265,7 @@ configure = [
   "Turn on notifications and try one answer.",
   "Add a fallback channel in case the phone is lost.",
 ]
-failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A tap on an old notification after the window closes is recorded as a late reply. A signature by another key is refused."
+failure = "When the notification service is down or the phone stays offline for long and the observer records it, the window ends as unknown and the plan waits. A tap on an old notification after the window closes does not confirm the cycle, but a valid answer still stops it until the hold ends. A signature by another key is refused."
 timing = "A notification usually arrives within seconds, but a phone in power saving may deliver it only once unlocked. The window counts the time the host received the signed answer."
 retention = "The append-only log keeps the phone key's fingerprint, the signature check result and the time of receipt. Nothing else about your phone is stored."
 interacts = "Pairs well with SMS or email in the same window. The key in the phone is of the same kind as a passkey, so both can share one device."
@@ -317,7 +317,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Přidej druhý kanál pro případ, že Telegram přestane být dostupný.",
 ]
-failure = "Když Telegram nefunguje nebo je v tvé síti blokovaný a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Odpověď po zavření okna se zapíše jako pozdní. Zpráva z jiného účtu nebo bez kódu se odmítne."
+failure = "Když Telegram nefunguje a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Když je blokovaný jen v tvé síti, pozorovatel to vidět nemusí a ticho se počítá. Kód poslaný botovi až po konci okna už cyklus nepotvrdí. Dokud běží ochranná lhůta, může ho ale ještě zastavit. Zpráva z jiného účtu nebo bez kódu se odmítne."
 timing = "Zprávy bývají okamžité, ale při blokování nebo výpadku mohou dorazit se zpožděním. Okno počítá s časem přijetí u hostitele."
 retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly a čas přijetí. Obsah konverzace se neukládá, Telegram si ho ale drží po svém."
 interacts = "Hodí se vedle e-mailu nebo SMS ve stejném okně. Pro citlivější situace je lepší Matrix nebo podepsaná odpověď, protože Telegram vidí, co botovi píšeš."
@@ -355,7 +355,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "Add a second channel in case Telegram becomes unreachable.",
 ]
-failure = "When Telegram is down or blocked on your network and the observer records it, the window ends as unknown and the plan waits. A reply after the window closes is recorded as late. A message from another account or without the code is refused."
+failure = "When Telegram is down and the observer records it, the window ends as unknown and the plan waits. When it is blocked only on your network, the observer may not see it and the silence counts. A code sent to the bot after the window has ended no longer confirms the cycle. While the hold is running, it can still stop it. A message from another account or without the code is refused."
 timing = "Messages are usually instant, but blocking or an outage can delay them. The window counts the time of receipt at the host."
 retention = "The append-only log keeps the message identifier, the check result and the time of receipt. The chat's content is not stored, although Telegram keeps it on its own terms."
 interacts = "Works beside email or SMS in the same window. For more sensitive situations Matrix or a signed reply is better, because Telegram sees what you write to the bot."
@@ -408,7 +408,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Pokud máš vlastní server, přidej i druhý kanál pro případ jeho výpadku.",
 ]
-failure = "Když tvůj server nebo server plánu nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Zprávy, které uvízly cestou mezi servery, dorazí po obnovení spojení a zpracují se v pořadí, v jakém je hostitel přijal; po zavření okna už jen jako pozdní."
+failure = "Když tvůj server nebo server plánu nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Zprávy, které uvízly cestou mezi servery, dorazí po obnovení spojení a zpracují se v pořadí, v jakém je hostitel přijal; po zavření okna už cyklus nepotvrdí, jen ho můžou zastavit, dokud neskončí ochranná lhůta."
 timing = "Mezi servery mohou zprávy čekat, když jeden z nich nefunguje. Okno počítá s časem, kdy odpověď skutečně přijal hostitel plánu, ne s razítkem odesílatele."
 retention = "Do neměnného deníku se zapíše identifikátor události, otisk zařízení, výsledek kontroly a čas přijetí. Obsah místnosti se mimo ni neukládá."
 interacts = "Dobře se doplňuje s e-mailem nebo podepsanou výzvou. Výpadky serverů sleduje pozorovatel, takže ticho při rozpadlé federaci není tvoje mlčení."
@@ -418,7 +418,7 @@ inputs = ["výzva s kódem vázaným na plán, cyklus a nonce", "tvoje zpráva z
 outputs = ["přijatá odpověď, nebo odmítnutí s důvodem", "záznam v deníku důkazů"]
 pipeline = ["Ty a ověřené zařízení", "Servery Matrixu", "Kontrola zařízení a kódu", "Kontrola výzvy a okna", "Pravidlo plánu"]
 story_title = "Když vlastní server spadne"
-story = "Eva provozuje vlastní server Matrixu doma ve skříni. Jednou v noci vypadne proud a server je tři dny mimo; pozorovatel to zaznamená a okno skončí stavem neznámo, takže plán nic nespustí. Když se server vrátí, dorazí i Evina odpověď, kterou mezitím napsala. Na zavřené okno už jen jako pozdní, ale další výzvu potvrdí včas."
+story = "Eva provozuje vlastní server Matrixu doma ve skříni. Jednou v noci vypadne proud a server je tři dny mimo; pozorovatel to zaznamená a okno skončí stavem neznámo, takže plán nic nespustí. Když se server vrátí, dorazí i Evina odpověď, kterou mezitím napsala. Okno už ale skončilo a plán stojí. Eva podepíše jeho novou verzi a další výzvu potvrdí včas."
 
 [[connector.cs.faq]]
 q = "Můžu použít vlastní server?"
@@ -447,7 +447,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "If you run your own server, add a second channel in case it goes down.",
 ]
-failure = "When your server or the plan's server is unreachable and the observer records it, the window ends as unknown and the plan waits. Messages stuck between servers arrive once the connection is back and are processed in the order the host received them; after the window closes, only as late."
+failure = "When your server or the plan's server is unreachable and the observer records it, the window ends as unknown and the plan waits. Messages stuck between servers arrive once the connection is back and are processed in the order the host received them; after the window closes they no longer confirm the cycle and can only stop it until the hold ends."
 timing = "Messages can wait between servers while one of them is down. The window counts the time the plan's host actually received the reply, not the sender's timestamp."
 retention = "The append-only log keeps the event identifier, the device fingerprint, the check result and the time of receipt. Nothing from the room is stored outside it."
 interacts = "Pairs well with email or a signed challenge. An observer watches server outages, so silence while federation is broken is not your silence."
@@ -457,7 +457,7 @@ inputs = ["a challenge with a code bound to the plan, cycle and nonce", "your me
 outputs = ["an accepted reply, or a refusal with its reason", "an entry in the evidence log"]
 pipeline = ["You and a verified device", "Matrix servers", "Device and code check", "Challenge and window check", "The plan's rule"]
 story_title = "When your own server goes down"
-story = "Eva runs her own Matrix server in a cupboard at home. One night the power fails and the server is gone for three days; the observer records it and the window ends as unknown, so the plan starts nothing. When the server comes back, Eva's reply written in the meantime arrives too. For the closed window it counts only as late, but she confirms the next challenge on time."
+story = "Eva runs her own Matrix server in a cupboard at home. One night the power fails and the server is gone for three days; the observer records it and the window ends as unknown, so the plan starts nothing. When the server comes back, Eva's reply written in the meantime arrives too. The window has ended by then and the plan is paused. Eva signs a new version of it and confirms the next challenge on time."
 
 [[connector.en.faq]]
 q = "Can I use my own server?"
@@ -500,7 +500,7 @@ configure = [
   "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.",
   "Přidej kanál, který ti zůstane i po odchodu z prostoru, třeba e-mail.",
 ]
-failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Co v týmovém prostoru napíšeš až po zavření okna, se zapíše jako pozdní. Odpověď z jiného účtu se odmítne."
+failure = "Když platforma nefunguje, bot byl z prostoru odebrán nebo tvůj účet zrušen a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Co v týmovém prostoru napíšeš až po zavření okna, cyklus nepotvrdí, ale platná odpověď ho ještě zastaví, dokud neskončí ochranná lhůta. Odpověď z jiného účtu se odmítne."
 timing = "Zprávy bývají okamžité. Okno počítá s časem, kdy hostitel odpověď přijal."
 retention = "Do neměnného deníku se zapíše identifikátor zprávy, výsledek kontroly a čas přijetí. Obsah konverzace se neukládá, platforma ho ale drží podle pravidel prostoru."
 interacts = "Hodí se jako jeden z více kanálů. Týmová oznámení a eskalace ve stejném prostoru jsou samostatné konektory na straně předání a s potvrzením nesouvisí."
@@ -518,7 +518,7 @@ a = "Ne. Zelená tečka, reakce ani psaní v kanálech nic nepotvrzují. Počít
 
 [[connector.cs.faq]]
 q = "Co když z firmy odejdu?"
-a = "Pak tento kanál zanikne spolu s tvým účtem. Plán to uvidí jako nedostupný kanál, ne jako tvoje mlčení; proto si nastav i kanál, který ti zůstane."
+a = "Pak tento kanál zanikne spolu s tvým účtem. Dokud ti ho nikdo nenahlásí jako nedostupný, vypadá služba zdravě a ticho se může počítat. Nastav si proto i kanál, který ti zůstane, a po odchodu plán uprav."
 
 [connector.en]
 name = "Slack or Discord check-in"
@@ -539,7 +539,7 @@ configure = [
   "Choose how often a challenge comes and how long you have to answer.",
   "Add a channel that stays with you after you leave the workspace, such as email.",
 ]
-failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. What you post in the workspace after the window closes is recorded as late. A reply from another account is refused."
+failure = "When the platform is down, the bot was removed or your account closed, and the observer records it, the window ends as unknown and the plan waits. What you post in the workspace after the window closes does not confirm the cycle, but a valid answer still stops it until the hold ends. A reply from another account is refused."
 timing = "Messages are usually instant. The window counts the time the host received the reply."
 retention = "The append-only log keeps the message identifier, the check result and the time of receipt. The conversation is not stored, though the platform keeps it under the workspace's rules."
 interacts = "Works as one of several channels. Team notifications and escalations in the same workspace are separate release connectors and have nothing to do with confirmation."
@@ -557,4 +557,4 @@ a = "No. A green dot, reactions and chatting in channels confirm nothing. Only a
 
 [[connector.en.faq]]
 q = "What if I leave the company?"
-a = "Then this channel ends with your account. The plan sees it as an unreachable channel, not as your silence, so set up a channel that stays with you as well."
+a = "Then this channel ends with your account. Until somebody reports it as unreachable, the service looks healthy and the silence may count. So set up a channel that stays with you as well, and change the plan once you have left."

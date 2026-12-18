@@ -38,6 +38,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[extra.article]
+characters = 4322
+checklist = ["Vzpomeň si na nejdelší dobu, kdy ses nedostal k poště, a čekání nastav delší.", "Ověř, že je kontakt opravdu potvrzený, ne jen pozvaný.", "Nech kontakt jednou požádat, najdi zprávu o žádosti a odmítni ji.", "Vyndej z trezoru hesla zaměstnavatele a hesla, která ti jen někdo půjčil.", "Napiš do trezoru poznámku, co platit, co zrušit a koho zavolat.", "Dej kontaktu lístek, kdy má začít a komu má zavolat napřed."]
+minutes = 4
+outside = ["https://www.nkcr.cz/", "https://bitwarden.com/help/emergency-access/"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.article.links]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.article.links]]
+path = "pro-koho/rodinna-firma/"
+title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.article.links]]
+path = "simulace/opatrna-politika/"
+title = "Simulace: Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "funkce/rhai-politiky/"
+title = "Vlastní pravidla plánu"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "lide/nezavisly-svedek/"
+title = "Nezávislý svědek: dosvědčuje, ale sám nic nedostane"
+
+[[extra.article.questions]]
+a = "Odeber ho nejdřív ve správci hesel, protože tam může požádat hned. Úprava plánu trezor nezavře. Potom podepiš [novou verzi plánu](/grand-finale/akce/upravit-plan/) s někým jiným. A pokud už v trezoru jednou byl, změň hesla, na kterých ti záleží."
+q = "Co když se s nouzovým kontaktem rozejdu nebo pohádám?"
+
+[[extra.article.questions]]
+a = "Může a plán ji na to neupozorní. Lepší ale je, když o otevření trezoru nerozhoduje ten, kdo se do něj dostane. Mezi přátele si vyber aspoň jednoho [nezávislého svědka](/grand-finale/lide/nezavisly-svedek/), který z toho nic nemá."
+q = "Může Eva zároveň podepisovat, že mě nezastihla?"
+
+[[extra.article.sections]]
+body = """
+Eva si v aplikaci prohlíží nastavení, klepne vedle a požádá o přístup do trezoru svého bratra. Tomášovi přijde e-mail. Zasměje se, žádost odmítne a večer to proberou po telefonu. Nikomu se nic nestalo a oba si přitom nechtěně ověřili, že to funguje.
+
+Teď tutéž chybu posuň do týdne, kdy je Tomáš v horách bez signálu. Správce hesel pošle stejný e-mail a začne počítat. Jestli si ho někdo přečetl, neví a neptá se. Když nastavená doba uplyne a nikdo neřekne ne, trezor se otevře.
+
+V tom je rozdíl, který se snadno přehlédne. Správce hesel bere tvoje ticho jako souhlas. [Plán](/grand-finale/slovnik/#plan) ho bere jako otázku: počítá ho, jen když [cesty k tobě prokazatelně fungovaly](/grand-finale/pravidla/neznamy-stav/), a pak se ještě ptá [přátel, které sis vybral](/grand-finale/funkce/duveryhodne-kontakty/). Obojí se dá spojit. Jen si nemysli, že opatrnost plánu hlídá i trezor. Evě nic nebrání požádat i bez něj."""
+id = "article-day"
+title = "Sestra požádá omylem"
+
+[[extra.article.sections]]
+body = """
+Vezmi nejdelší dobu, kdy ses v posledních letech nedostal k poště: nemocnici, plavbu, dovolenou bez počítače. Čekání ve správci hesel má být delší. Krátké je pohodlné pro sestru a zrádné pro tebe. Dlouhé zase znamená, že hosting i pojistka počkají, protože hesla k nim leží uvnitř. Co čekat nesmí, zařiď mimo trezor, třeba druhým přístupem k rodinnému účtu.
+
+Pak zjisti, co kontakt vlastně dostane. Někde si může hesla jen prohlížet, jinde trezor převezme a nastaví si vlastní hlavní heslo. Pro rodinu často stačí ta první, mírnější možnost.
+
+A potřebuješ k tomu vůbec plán? Pokud Evě umíš jednou větou říct, kdy má požádat, a ona se toho bude držet, nepotřebuješ. Plán má smysl, když to nechceš nechat na jejím odhadu. Tím spíš, když by ji trápilo, jestli už je ten čas. Co by jí měl vzkázat kromě samotné [výzvy](/grand-finale/slovnik/#challenge), se hodí napsat do [osobního dopisu](/grand-finale/konektory/predani/osobni-dopisy/)."""
+id = "article-choose"
+title = "Jak dlouho bys nemohl říct ne?"
+
+[[extra.article.sections]]
+body = """
+Tomáš sestru pozval, ona přijala a oba to pustili z hlavy. Jenže u některých správců následuje třetí krok: Tomáš musí její účet ještě potvrdit. Dokud to neudělá, není Eva kontakt, jen člověk s přijatou pozvánkou. Přijde se na to ve chvíli, kdy chce požádat a nemá kde. Podobně dopadne, kdo si mezitím účet zrušil nebo zapomněl vlastní hlavní heslo.
+
+Jediná spolehlivá kontrola je cvičná žádost. Eva požádá, Tomáš počká na upozornění a odmítne. Všímej si, kam zpráva přišla. Jestli do schránky, kterou neotvíráš, poběží čekání bez tebe. A počítej s tím, že odmítnutí se týká jen té jedné žádosti. Komu už nevěříš, toho musíš z kontaktů odebrat.
+
+V trezoru navíc nejsou jen tvoje věci. Bývá tam heslo do práce, přístup ke klientovi, možná i maminčina pošta. Ti lidé si Evu nevybrali. Nová hesla zavřou účty, ale ne to, co už viděla. Firemní přístupy proto patří do firemního trezoru, jak radí i stránka pro [rodinnou firmu](/grand-finale/pro-koho/rodinna-firma/). A vidět heslo do banky neznamená smět se tam přihlásit. O tom rozhoduje smlouva s bankou, plná moc nebo [notář](https://www.nkcr.cz/)."""
+id = "article-trouble"
+title = "Pozvánka, kterou nikdo nedokončil"
+
+[[extra.article.sections]]
+body = """
+Na nás čekat nemusíš. Nouzový přístup mají hotový sami správci hesel, například [Bitwarden](https://bitwarden.com/help/emergency-access/). Ověř si, jestli ho máš ve svém tarifu a jaký účet potřebuje druhý člověk. Chybí jen to, co má jednou dělat plán, tedy výzva pro Evu. Zatím ji zastoupí lístek: po jak dlouhém tichu má začít, komu má napřed zavolat a kde v trezoru najde tvoji poznámku. Heslo na něm nestojí žádné.
+
+Tahle verze plánu jen simuluje a nikomu nenapíše. Ukáže ti ale, jak se chová opatrnost. [Tomášovo přísnější pravidlo](/grand-finale/simulace/opatrna-politika/) nechá první zmeškaný [cyklus](/grand-finale/slovnik/#cycle) být. Po druhém dá [přátelům](/grand-finale/slovnik/#friend) 5 dní a chce podpis od všech tří. Cyril nepodepsal, a plán se zastavil. Eva by tedy výzvu nedostala, i kdyby měla.
+
+Rozhodni se, jestli ti to vyhovuje. Přísnější [vlastní pravidla](/grand-finale/funkce/rhai-politiky/) znamenají míň planých poplachů a víc chvil, kdy se nestane nic. S lístkem v ruce by Eva aspoň věděla, co dál."""
+id = "article-today"
+title = "Tohle zvládneš ještě dnes večer"
+
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
@@ -202,6 +289,14 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/predani-domeny-a-dns/"
+title = "Předání domény a správy DNS nástupci podle registrátora"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
 [[extra.related]]
 description = "Heslo k účtu, který nemá vlastní nouzový přístup, dostane jen jmenovaný člověk, zašifrované pro něj už na tvém zařízení. Po předání se heslo mění."
 family = "release"
@@ -263,6 +358,11 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
 id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
@@ -272,11 +372,6 @@ id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
 
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
 [extra.task]
 path = "konektory/predani/#predat-pristup-nebo-obnovu"
 title = "Předat přístup nebo obnovu"
@@ -284,7 +379,7 @@ title = "Předat přístup nebo obnovu"
 [extra.text]
 configure = ["Ve svém správci hesel nastav nouzový kontakt a čekací lhůtu, třeba týden.", "V plánu zaregistruj tentýž kontakt a krátkou zprávu, co má udělat.", "Nastav pravidlo efektu tak, aby zpráva odešla až po potvrzení přátel a ochranné lhůtě.", "Vyzkoušej si v simulaci, že opatrná politika plán při nejistotě raději pozastaví."]
 demo = "Simulace opatrné politiky ukáže, jak plán v nejasné situaci zvolí opatrnou cestu a kontakt nevyzve."
-failure = "Když zpráva kontaktu nedorazí, zkusí se znovu; opakovaná zpráva nic nepředává, jen připomene. Když kontakt požádá dřív a ty jsi v pořádku, žádost ve správci hesel prostě odmítneš."
+failure = "Když zpráva kontaktu nedorazí, dnešní verze ji nezopakuje; domluv se proto, že se po delším tichu ozve sám. Když kontakt požádá dřív a ty jsi v pořádku, žádost ve správci hesel prostě odmítneš."
 inputs = ["nouzový kontakt nastavený ve správci hesel", "zpráva pro kontakt", "rozhodnutí plánu"]
 interacts = "Má přednost před předáním hesel i kódů pro obnovu; ty zbývají jen pro účty mimo správce. Často jde ruku v ruce s osobními dopisy, které vysvětlí, co v trezoru najít."
 name = "Nouzový přístup ke správci hesel"
@@ -294,13 +389,13 @@ payload = ["Zpráva nouzovému kontaktu, že nastal čas požádat o přístup, 
 permissions = ["Ve správci hesel: nastavený nouzový kontakt s čekací lhůtou.", "Pro plán: jen způsob, jak kontaktu poslat zprávu.", "Plán nepotřebuje žádný přístup k trezoru."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Povolení efektu", "Výzva nouzovému kontaktu", "Záznam výsledku"]
 retention = "Deník zapíše, že a kdy byl kontakt vyzván. O trezoru, heslech ani o tom, co kontakt ve správci udělal, plán nic neví ani neukládá."
-story = "Tomáš má všechna hesla ve správci hesel a sestru Evu tam nastavil jako nouzový kontakt s týdenní čekací lhůtou. V plánu je jen zpráva pro Evu, kdy o přístup požádat. Když Tomáš jednou zmešká cyklus a jeho kanál nebyl prokazatelně v pořádku, opatrná politika plán pozastaví. Eva žádnou výzvu nedostane a trezor zůstane zavřený."
+story = "Tomáš má všechna hesla ve správci hesel a sestru Evu tam nastavil jako nouzový kontakt s týdenní čekací lhůtou. V plánu je jen zpráva pro Evu, kdy o přístup požádat. Když Tomáš jednou neodpoví a nejde doložit, že cesty k němu fungovaly, skončí okno stavem neznámo a plán se pozastaví. Eva žádnou výzvu nedostane a trezor zůstane zavřený."
 story_title = "Dvě lhůty místo jedné"
 threats = "Je to doporučená cesta, protože heslo nikdy neopustí trezor a plán ho nemá. Riziko je předčasná žádost: proti ní chrání dvojí lhůta, ochranná lhůta plánu i čekací lhůta správce, během které žádost odmítneš. Kontakt se může stát terčem nátlaku; proto mu zpráva nic tajného nenese. Po převzetí má nástupce hesla důležitých účtů změnit."
 timing = "Kontakt ve správci hesel požádá o přístup. Po čekací lhůtě, kterou nikdo neodmítl, otevře trezor, převezme, co je potřeba, a hesla důležitých účtů změní."
 valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Teprve pak plán kontaktu napíše. Samotný přístup pak ještě hlídá čekací lhůta správce hesel."
 visibility_note = "Omezené na tvůj nouzový kontakt. Trezor zůstává ve správci hesel; plán, web ani ukázka žádné heslo nedrží."
-what = "Řada správců hesel umí nouzový přístup: určíš důvěryhodnou osobu, ta může o přístup k trezoru požádat a po čekací lhůtě, kterou jsi nastavil, ho dostane, pokud žádost mezitím neodmítneš. Plán tu nic nepředává. Jen jmenované osobě ve správný chvíli řekne, že je čas o přístup požádat, a správce hesel pak rozhodne podle vlastních pravidel."
+what = "Řada správců hesel umí nouzový přístup: určíš důvěryhodnou osobu, ta může o přístup k trezoru požádat a po čekací lhůtě, kterou jsi nastavil, ho dostane, pokud žádost mezitím neodmítneš. Plán tu nic nepředává. Jen jmenované osobě ve správnou chvíli řekne, že je čas o přístup požádat, a správce hesel pak rozhodne podle vlastních pravidel."
 who = "Nouzový kontakt, kterého jsi nastavil přímo ve správci hesel a který má u téže služby vlastní účet."
 
 [[extra.text.faq]]

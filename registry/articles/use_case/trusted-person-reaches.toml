@@ -1,0 +1,154 @@
+# Someone you trust gets in touch: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Rozhodni, jestli má tvůj plán vůbec něco předávat. Když ne, nech příjemce i dokumenty prázdné.",
+  "Domluv se se svou trojicí na pořadí: kdo tě zastihne, nejdřív podepíše, pak napíše ostatním.",
+  "Určete jednoho člověka, který se ujme věci, když se plán zastaví bez výsledku.",
+  "Řekni blízkým, že po zastavení plánu už žádná další výzva neodejde, dokud ho znovu nepodepíšeš.",
+  "Projdi si s nimi Klářin běh v simulaci a u každého kroku se zeptejte, kdo z vás o něm ví.",
+]
+en.checklist = [
+  "Decide whether your plan should hand anything over at all. If not, leave recipients and documents empty.",
+  "Agree on an order with your three: whoever reaches you signs first, then writes to the others.",
+  "Name one person who takes over when the plan stops without a result.",
+  "Tell them that once the plan has stopped, no further check-in goes out until you sign it again.",
+  "Go through Klára's run with them in the simulation, and at each step ask which of you knows about it.",
+]
+
+[[section]]
+id = "point"
+cs.title = "Plán, který nemá co vydat"
+en.title = "A plan with nothing to give away"
+cs.body = """
+Nakresli si na papír všechny cesty, kterými může Klářin plán dojít ke konci. Vyjdou ti jen dva: cyklus se zavře, nebo se plán zastaví. Konec, ve kterém někdo něco dostane, chybí. Nikdo ho nezakázal, prostě v plánu není. Není tu dokument ani příjemce, a tak není co spustit omylem.
+
+Tím se převrátí, čeho se má člověk bát. U plánu s dopisem nebo archivem je nejhorší falešné „nezastihla jsem ji“. Tady by takový podpis nic neotevřel, ani kdyby ho dali všichni tři. Zato nepravdivé „zastihla“ cyklus zavře a tím skončí i prosba o pomoc.
+
+Proto v tomhle běhu nerozhoduje konec okna ani samotný telefonát. Rozhoduje Lenčin podpis pod větou, že sestru zastihla. Pravidlo, že [přítel podepisuje jen to, co sám ví](rule:friend-attestation), tu nese skoro celou váhu. Za ním už totiž nestojí žádná další kontrola.
+
+Je to neobvyklé rozdělení sil. Klára svůj plán nastavila tak, že ji blízcí nemohou poškodit, jen se mohou splést a přestat hledat. Kdo má na konci plánu dopis nebo heslo, musí se naopak jistit proti tomu, že lidé přestanou hledat příliš brzy a něco odejde. Než začneš opisovat cizí nastavení, zjisti, do které z těch dvou skupin patříš.
+"""
+en.body = """
+Take a sheet of paper and draw every way Klára's plan can come to an end. You will find only two: the cycle closes, or the plan stops. An ending in which somebody receives something is missing. Nobody banned it, it simply is not in the plan. There is no document and no recipient, so there is nothing to set off by mistake.
+
+That turns the usual worry upside down. In a plan with a letter or an archive, the worst thing is a false "I could not reach her". Here such a signature would open nothing, even if all three gave it. An untrue "I reached her", on the other hand, closes the cycle, and with it the request for help.
+
+So it is neither the end of the window nor the phone call itself that decides this run. It is Lenka's signature under the sentence that she reached her sister. The rule that [a friend signs only what they know themselves](rule:friend-attestation) carries almost all the weight here. No further check stands behind it.
+
+It is an unusual balance of power. Klára set up her plan so that her people cannot harm her; they can only make a mistake and stop looking. Anyone with a letter or a password at the end of their plan has to guard against something else: people who give up too early, so that something leaves. Before you copy somebody's settings, find out which of the two groups you belong to.
+"""
+
+[[section]]
+id = "reasons"
+cs.title = "Proč se plán spokojil s málem"
+en.title = "Why the plan was content with so little"
+cs.body = """
+Když skončilo okno, měl plán v ruce dvě věci: žádnou odpověď a doklad, že e-mail i SMS fungovaly. Stačila by mu i jediná ověřená cesta. Plány, které na konci něco předávají, chtějí víc. Rozdíl dává smysl, když se podíváš, co z ticha plyne. Tady jen to, že tři lidé zvednou telefon. Splete-li se plán, Klára dostane pár hovorů navíc.
+
+Úplně bez dokladu by se ale nepohnul ani tenhle plán. [Neznámý stav není mlčení](rule:unknown-is-not-silence), i kdyby šlo jen o zavolání. Jinak by každá porucha brány poslala Lenku shánět sestru, která odpověděla a jen to neprošlo.
+
+Všimni si také, co se okolo toho nezměnilo. I když už plán oslovil blízké, Klára mohla celou tu dobu odpovědět sama a skončit to za ně. Prosba o pomoc jí slovo nevzala. Jen k ní přidala tři další lidi, kteří ho mohou dát místo ní.
+
+Po podpisu se plán už nikoho neptal. Servery, které se jinde musí shodnout, v něm vůbec nejsou. Chybí i [ochranná lhůta](feature:escalation-grace), protože ta dává člověku čas zastavit předání, a tady se nic nepředává. Plán jen čekal na první „zastihla“. Přišlo druhý den a zbytek z 3 dnů pro blízké už nikdo nepotřeboval.
+"""
+en.body = """
+When the window ended, the plan held two things: no answer, and proof that both e-mail and SMS had worked. A single verified way would have been enough. Plans that hand something over at the end ask for more. The difference makes sense once you look at what follows from the silence. Here it is only that three people pick up a phone. If the plan is wrong, Klára gets a few calls she did not need.
+
+Without any proof, though, even this plan would not have moved. [Unknown is not silence](rule:unknown-is-not-silence), even when all that follows is a call. Otherwise every fault at the gateway would send Lenka looking for a sister who had answered, only the answer never got through.
+
+Notice too what did not change. Even after the plan had turned to her people, Klára could still have answered while they were looking, and ended it for them. The request for help did not take the word away from her. It only added three more people who could give it in her place.
+
+After the signature the plan asked nobody else. The nodes that must agree elsewhere are not in it at all. Nor is there a [hold before an effect](feature:escalation-grace), because a hold gives a person time to stop a handover, and nothing is handed over here. The plan was only waiting for the first "I reached her". It came the next day, and nobody needed the rest of the 3 days set aside for her people.
+"""
+
+[[section]]
+id = "seen"
+cs.title = "Dva lidé, kterým nikdo neřekl, že je hotovo"
+en.title = "Two people nobody told it was over"
+cs.body = """
+Žádost dostali v simulaci všichni tři naráz. Stálo v ní, že Klára neodpověděla, koho dalšího se plán ptá a do kdy mají čas. Kde Klára je, v ní nebylo, protože to plán neví. Každý z nich tedy začínal s tím, co o ní věděl sám.
+
+Pak Lenka podepsala a pro plán to skončilo. Pro Ondru a Hanu ne. V tomhle běhu jim totiž nikdo nenapíše, že je cyklus zavřený. Se [zprávou, jak cyklus skončil](guide:cycle-closed), návrh počítá, dnešní verze ji však neposílá. Hana tak může večer zvonit u prázdného bytu a Ondra obvolávat chaty, zatímco Lenka už dávno ví, že Klára telefon zvedla.
+
+Ani Klára se ze záznamu nedozví všechno. Uvidí, že cyklus zavřela Lenka. Neuvidí, kdo další ji sháněl a kolikrát, protože nepodepsaný pokus plán nezná. Na to, komu poděkovat, se musí zeptat Lenky.
+
+A co ví plán o samotném hovoru? Nic než to, že proběhl. Lenka si poznámku, proč si je jistá, nechává u sebe a do záznamu jde jen její otisk. Jestli si Klára stěžovala na puchýře nebo brečela únavou, zůstane mezi sestrami, pokud to Lenka nedá do poznámky jednou krátkou větou. Takovou jde z otisku uhodnout zkoušením. Plán z podpisu nevyčte ani to, že je všechno v pořádku.
+"""
+en.body = """
+In the simulation all three got the request at the same moment. It said that Klára had not answered, who else the plan was asking and by when. It did not say where Klára was, because the plan does not know. So each of them started from what they knew about her themselves.
+
+Then Lenka signed, and for the plan that was the end. For Ondra and Hana it was not. In this run nobody writes to tell them that the cycle is closed. The design does foresee a [note on how the cycle ended](guide:cycle-closed), but today's version does not send it. So Hana may be ringing the bell of an empty flat that evening, and Ondra calling mountain huts, while Lenka has long known that Klára picked up the phone.
+
+Klára does not learn everything from the record either. She will see that Lenka closed the cycle. She will not see who else was looking for her, or how often, because the plan knows nothing of an attempt that nobody signed. To find out whom to thank, she has to ask Lenka.
+
+And what does the plan know of the call itself? Nothing but that it took place. Lenka keeps her note on why she is sure, and only a digest of it goes into the record. Whether Klára complained about blisters or cried from tiredness stays between the sisters, unless Lenka puts it into the note as one short sentence. That kind can be guessed from a digest by trying. Nor does the plan read from the signature that all is well.
+"""
+
+[[section]]
+id = "otherwise"
+cs.title = "Kdyby Lenka zavolala a zapomněla podepsat"
+en.title = "If Lenka had called and forgotten to sign"
+cs.body = """
+Stačí jediná změna a běh skončí jinak, i když se v horách nestane vůbec nic. Lenka se dovolá, sestry si popovídají, Lenka si oddechne a jde vařit. Podpis odloží na zítřek a pak na něj zapomene. Když blízkým uplynou jejich 3 dny, plán se zastaví.
+
+To by samo o sobě nevadilo. Horší je, co o tom kdo ví. Klára jde dál a spoléhá na to, že se jí plán příště zase zeptá. Nezeptá. Stojí, nikomu to neoznámil a rozběhne ho až její nový podpis. Všichni mají dobrý pocit a nikdo nehlídá.
+
+Porovnej si to s příběhy, které začínají podobně:
+
+- Kdyby nešlo ověřit ani jednu cestu, plán by se zastavil dřív a blízkých se neptal. Podobně to dopadlo při [výpadku brány u reportéra Tomáše](use_case:contact-outage), jen jeho plán chtěl ověřených cest víc.
+- Kdyby Klára sešla do vsi a odpověděla sama, třeba den po termínu, stačilo by to také. Ukazuje to [pozdní odpověď, která cyklus zavřela](use_case:late-reply).
+- Kdyby plán něco předával a nikdo by ji nezastihl, šlo by už o ochrannou lhůtu. To je běh, ve kterém má jiná Klára [odvolání podepsané předem](use_case:planned-absence).
+"""
+en.body = """
+One change is enough for the run to end differently, although nothing at all happens in the mountains. Lenka gets through, the sisters have a chat, Lenka breathes out and goes to cook dinner. She leaves the signature for tomorrow and then forgets. When her people's 3 days are up, the plan stops.
+
+That alone would do no harm. What matters is who knows about it. Klára walks on and counts on the plan asking her again next time. It will not. It has stopped, it has told nobody, and only a new signature of hers sets it going. Everybody feels fine and nobody is watching.
+
+Compare it with the stories that begin in much the same way:
+
+- If no way to her could be verified, the plan would stop sooner and would not ask her people. It went much like that in [the gateway outage of Tomáš the reporter](use_case:contact-outage), only his plan wanted more verified ways.
+- If Klára came down to a village and answered herself, say a day late, that would do as well. You can see it in [the late reply that closed a cycle](use_case:late-reply).
+- If the plan handed something over and nobody reached her, it would come down to the hold. That is the run in which another Klára has [a stand-down signed in advance](use_case:planned-absence).
+"""
+
+[[section]]
+id = "yours"
+cs.title = "Chceš jen zavolat, nebo i něco předat?"
+en.title = "Do you want a call, or a handover as well?"
+cs.body = """
+Tuhle otázku si polož dřív než jakoukoli jinou. Odpověď „jen ať se mi někdo ozve“ ti ušetří většinu nastavení i starostí. [Takový plán sestavíš](guide:set-up-plan) z výzvy, okna a několika lidí. Cena je jasná: když tě nezastihne nikdo, plán se zastaví a nic dalšího neudělá. Co pak, musí být domluvené mimo něj.
+
+Jestli chceš obojí, nespojuj to. Dopis pro rodinu a prosba, ať ti někdo na horách zavolá, mají jiná pravidla, jiné lidi a jiný spěch. Ve společném plánu by přísnější polovina zdržovala tu mírnější. Dva malé plány se navíc snáz vysvětlují: Haně stačí znát ten, ve kterém sama je.
+
+Potom mysli na podpis. Tvé [důvěryhodné kontakty](feature:trusted-contacts) budou mít v hlavě telefonát, ne formulář. Dej jim proto jednu větu k zapamatování: nejdřív podepsat, potom napsat ostatním. Vyřeší to obě slabá místa, zapomenutý podpis i Hanu před prázdným bytem.
+
+Nakonec si ujasni, co od toho nečekáš. Dnes běží všechno jen jako simulace, Lenka je vymyšlená a žádná SMS neodešla. [Klářin týden si ale můžeš projít krok za krokem](simulation:trusted-person-reaches). [Simulátor](feature:simulator) dojde pokaždé ke stejnému konci, a tak se k němu můžeš vrátit i s Lenkou, kterou máš doma ty.
+"""
+en.body = """
+Ask yourself this before anything else. The answer "I just want somebody to get in touch" saves you most of the setting up and most of the worry. [Such a plan is put together](guide:set-up-plan) from a check-in, a window and a few people. The price is clear: if nobody reaches you, the plan stops and does nothing more. What happens then has to be agreed outside it.
+
+If you want both, do not join them. A letter for the family and a request that somebody ring you in the mountains have different rules, different people and a different hurry. In one plan the stricter half would hold up the milder one. Two small plans are easier to explain as well: Hana only needs to know the one she is in.
+
+Then think about the signature. Your [trusted contacts](feature:trusted-contacts) will have a phone call in mind, not a form. So give them one sentence to remember: sign first, then write to the others. It takes care of both weak spots, the forgotten signature and Hana at the door of an empty flat.
+
+Finally, be clear about what not to expect. Today all of it runs only as a simulation, Lenka is made up and no SMS went out. But you can [go through Klára's week step by step](simulation:trusted-person-reaches). The [simulator](feature:simulator) comes to the same end every time, so you can go back to it with the Lenka in your own family.
+"""
+
+[[question]]
+cs.q = "Posune se po Lenčině podpisu další výzva?"
+en.q = "Does Lenka's signature move the next check-in?"
+cs.a = "Ne. [Pravidelné výzvy](feature:regular-challenges) drží svůj rozvrh, ať cyklus skončí kdykoli. Další tedy odejde 14 dní po té předchozí, ne po telefonátu. Klára ji má čekat za necelý týden a na tu už musí odpovědět sama, Lenčin podpis na ni neplatí."
+en.a = "No. The [regular check-ins](feature:regular-challenges) keep to their schedule, whenever a cycle ends. So the next one goes out 14 days after the last one, not after the phone call. Klára should expect it in less than a week, and she has to answer that one herself. Lenka's signature does not cover it."
+
+[[question]]
+cs.q = "Proč se plán neptá nejdřív sestry a teprve potom ostatních?"
+en.q = "Why does the plan not ask the sister first and the others only later?"
+cs.a = "Tenhle ukázkový plán oslovuje všechny tři ve stejnou chvíli. Kdyby měla Lenka zrovna vypnutý telefon, uběhl by čas a nikdo jiný by o ničem nevěděl. Pořadí si ale můžete dohodnout mezi sebou: zavolá sestra a ostatní jí nechají den náskok."
+en.a = "This sample plan turns to all three at the same moment. If Lenka had her phone switched off just then, time would pass and nobody else would know a thing. But you can agree on an order among yourselves: the sister calls, and the others give her a day's head start."
+
+[[question]]
+cs.q = "A co když Lenka podepíše, že ji zastihla, jen aby měla klid?"
+en.q = "And what if Lenka signs that she reached her just to be done with it?"
+cs.a = "Plán to nepozná. Ověří, že podpis patří jejímu klíči a této žádosti, pravdu za ním ne. Cyklus se zavře a další příležitost přijde až s příští výzvou. Co takový podpis znamená a co ne, rozebírá lekce [co mohou potvrdit lidé, kterým věříš](lesson:trusted-people)."
+en.a = "The plan cannot tell. It checks that the signature belongs to her key and to this request, not that it is true. The cycle closes, and the next chance comes only with the next check-in. What such a signature means and what it does not is the subject of a [lesson about the people you trust](lesson:trusted-people)."

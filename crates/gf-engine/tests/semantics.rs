@@ -542,6 +542,88 @@ fn an_effect_once_given_is_not_taken_back_by_a_later_entry() {
     }
 }
 
+/// A host acts on what a trace gives, so nothing given is taken back, also by an entry received in the
+/// very second the trace was read (I0213). Every run is read at each moment something happened in it,
+/// then once more with one entry more: a stand-down, an answer, outages of all channels, and one of
+/// each kind of entry that the run itself receives later.
+#[test]
+fn nothing_given_is_taken_back_by_an_entry_of_the_same_second() {
+    let (mut wrong, mut read) = (Vec::new(), 0);
+    for (name, s) in runs_with_disputes() {
+        let p = plan(&s.plan);
+        let report = validate(&p);
+        let full = run(&p, &s);
+        // Words of the principal, signed for the first cycle, whatever the run itself holds.
+        let mut spoken = s.clone();
+        let channel = &p.channels.last().expect("a channel to answer on").id;
+        for act in [
+            serde_json::json!({"cycle": 0, "after": "1m", "do": "cancel"}),
+            serde_json::json!({"cycle": 0, "after": "1m", "do": "confirm", "channel": channel}),
+        ] {
+            spoken.events.push(serde_json::from_value(act).unwrap());
+        }
+        let spoken = run(&p, &spoken).log;
+        let moments: std::collections::BTreeSet<i64> = (full.trace.events.iter().map(|e| &e.at))
+            .chain(full.trace.intents.iter().map(|i| &i.at))
+            .map(|at| parse_instant(at).unwrap())
+            .flat_map(|t| [t, t + 1])
+            .collect();
+        for now in moments {
+            let cut = |e: &&LogEntry| parse_instant(&e.at).unwrap() <= now;
+            let log: Vec<LogEntry> = full.log.iter().filter(cut).cloned().collect();
+            let given = evaluate_with(&p, &report, &log, now);
+            let outage = |from: i64, to: i64| -> Vec<Evidence> {
+                let down = |c: &Channel| Evidence::ChannelHealth {
+                    channel: c.id.clone(),
+                    from: format_instant(from),
+                    to: format_instant(to),
+                    status: HealthStatus::Down,
+                    complete: true,
+                };
+                p.channels.iter().map(down).collect()
+            };
+            let mut late = vec![
+                ("an outage now", outage(now - HOUR, now + HOUR)),
+                (
+                    "an outage since the start",
+                    outage(first(&p), now.max(first(&p) + 1)),
+                ),
+            ];
+            let mut kinds = Vec::new();
+            for e in spoken.iter().chain(full.log.iter().skip(log.len())) {
+                let kind = std::mem::discriminant(&e.evidence);
+                if !kinds.contains(&kind) {
+                    kinds.push(kind);
+                    late.push((e.source.as_str(), vec![e.evidence.clone()]));
+                }
+            }
+            for (what, entries) in late {
+                let mut longer = log.clone();
+                for evidence in entries {
+                    longer.push(LogEntry {
+                        seq: longer.len() as u64,
+                        at: format_instant(now),
+                        source: "late".into(),
+                        evidence,
+                    });
+                }
+                let t = evaluate_with(&p, &report, &longer, now);
+                read += 1;
+                if !t.intents.starts_with(&given.intents) {
+                    wrong.push(format!("{name}, read at {}: {what}", given.now));
+                }
+            }
+        }
+    }
+    assert!(read > 1000, "only {read} readings");
+    assert!(
+        wrong.is_empty(),
+        "{} of {read} readings take something back:\n{}",
+        wrong.len(),
+        wrong.join("\n")
+    );
+}
+
 /// Also where the hold lasts no time at all, as the safety notices of a ride do: the deadline the status
 /// names is enough to reach the effect, and the effect keeps the end of the hold as its time.
 #[test]
@@ -1493,6 +1575,67 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
         "an effect ran in spite of the principal:\n{}",
         lost.join("\n")
     );
+}
+
+/// I0188: a stand-down signed with another key stops nothing, and the trace names it once, whatever
+/// the plan is doing when it arrives: the answer window, the friends' time, a round, the hold, after
+/// the effect, or for a cycle that has not opened. Only the hold used to name it. The run does not
+/// change, and whoever reads the trace in the very second it came sees what stays there.
+#[test]
+fn a_refused_stand_down_is_named_once_at_any_hour_and_moves_nothing() {
+    let mut wrong = Vec::new();
+    for id in ["silent-release", "partition-recovery"] {
+        let base = scenario(id);
+        let p = plan(&base.plan);
+        let plain = run(&p, &base).trace;
+        assert_eq!(plain.cycles[0].result, "effected");
+        let mut nodes = std::collections::BTreeSet::new();
+        for minute in (0..parse_span(&base.until).unwrap())
+            .step_by(HOUR as usize)
+            .map(|t| t / 60)
+        {
+            for of_cycle in [0, 1] {
+                let mut s = base.clone();
+                s.events.push(
+                    serde_json::from_value(serde_json::json!({
+                        "do": "cancel", "tamper": "wrong_key", "of_cycle": of_cycle,
+                        "cycle": 0, "after": format!("{minute}m")
+                    }))
+                    .unwrap(),
+                );
+                let r = run(&p, &s);
+                let forged = (r.log.iter())
+                    .find(|e| matches!(e.evidence, Evidence::Cancel { .. }))
+                    .expect("the forged stand-down is in the log");
+                let named: Vec<&Event> = (r.trace.events.iter())
+                    .filter(|e| e.evidence == Some(forged.seq))
+                    .collect();
+                let rules: Vec<&str> = named.iter().map(|e| e.rule.as_str()).collect();
+                let told = match rules[..] {
+                    ["evidence.rejected.signature_mismatch"] => true,
+                    // The hold compares the cycle before the signature.
+                    ["evidence.rejected.wrong_cycle"] => of_cycle == 1,
+                    _ => false,
+                };
+                let case = format!("{id}, for cycle {of_cycle}, at +{minute}m");
+                if !told {
+                    wrong.push(format!("{case}: {rules:?}"));
+                }
+                nodes.extend(named.iter().filter_map(|e| e.node.clone()));
+                if r.trace.cycles[0].path != plain.cycles[0].path {
+                    wrong.push(format!("{case}: the cycle took another path"));
+                }
+                let now = parse_instant(&forged.at).unwrap();
+                let mut log = r.log.clone();
+                log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+                if !r.trace.events.starts_with(&evaluate(&p, &log, now).events) {
+                    wrong.push(format!("{case}: an event read at once moved later"));
+                }
+            }
+        }
+        assert!(nodes.len() >= 3, "{id}: only {nodes:?} named one");
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
 /// Every fixture scenario, and two whose rounds end in a dispute, which no fixture holds: the first

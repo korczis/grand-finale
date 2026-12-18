@@ -36,6 +36,137 @@ id = "recipient-and-control"
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
+[extra.article]
+characters = 6461
+checklist = ["Zjisti, za jak dlouho by ses bez telefonu dostal ke svému klíči. Ochranná lhůta musí být delší.", "Ulož klíč tak, aby nezmizel spolu s mobilem, a zkus, jestli ho opravdu umíš použít.", "Zapiš si, kdo všechno může číst tvůj e-mail a SMS. Všichni ti lidé mohou cyklus zastavit.", "Nauč se jednu větu pro přátele: jsem zpátky, plán jsem zastavil, nikoho už nehledejte.", "Po každém odvolání se vrať k plánu a zeptej se, jestli příště nemá skončit jinak."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.article.links]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.article.links]]
+path = "lide/provozovatel/"
+title = "Provozovatel: plán hostuje, ale nerozhoduje"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.article.links]]
+path = "scenare/pozdni-odpoved/"
+title = "Pozdní odpověď cyklus zastaví"
+
+[[extra.article.links]]
+path = "pravidla/autorizovana-revize/"
+title = "Běží jen autorizovaná revize plánu"
+
+[[extra.article.links]]
+path = "funkce/sifrovany-balik/"
+title = "Předání šifrovaného balíku"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "simulace/predani-duverneho-balicku/"
+title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.article.links]]
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.article.questions]]
+a = "Ne, cyklus je zavřený a znovu se neotevře. Ve skutečnosti to ale nevadí. Když se Petra rozhodne, že editor materiál přece jen dostat má, nepotřebuje k tomu plán. Je zpátky a může mu ho předat sama, třeba i s vysvětlením."
+q = "Dá se odvolání vzít zpátky?"
+
+[[extra.article.questions]]
+a = "Kdy přišel. Datum, které si odesílatel napíše sám, plán nebere v úvahu, jinak by si každý mohl podepsat včerejšek. Podepsat těsně před koncem na slabém signálu je proto hazard. Kdy všude se dá ještě zasáhnout, shrnuje téma [kdy jde vše zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/)."
+q = "Rozhoduje čas, kdy Petra podepsala, nebo kdy podpis přišel?"
+
+[[extra.article.questions]]
+a = "Vůbec ne. Odvolat mohla kdykoli od začátku cyklu. Kdyby to stihla ještě ve svém [okně](/grand-finale/slovnik/#window), plán by se přátel ani nezeptal a nikdo by si nedělal starosti. Lhůta na konci je poslední příležitost, ne ta nejlepší."
+q = "Musela Petra čekat až na ochrannou lhůtu?"
+
+[[extra.article.questions]]
+a = "Lhůta není namířená proti nim. Chrání tě před vlastním plánem, který vznikl v jiné situaci a neví, co se od té doby změnilo. I nejpoctivější editor začne pracovat s tím, co dostal, a ty bys ho pak musel prosit, ať to nechá být."
+q = "K čemu je lhůta, když editorovi i právníkovi věřím?"
+
+[[extra.article.sections]]
+body = """
+Ticho bylo ověřené. [Přátelé](/grand-finale/slovnik/#friend) podepsali. Servery se shodly. Proč má jeden Petřin podpis smést ze stolu práci tolika lidí, kteří neudělali nic špatně?
+
+Protože žádná z těch podmínek neříkala „předej to“. Všechny dohromady říkaly jen: zdá se, že se jí teď nikdo nedovolá. Bylo to rozhodnutí v zastoupení. Jakmile je Petra zpátky a může rozhodnout sama, není koho zastupovat. Odvolání tedy nikoho nepřehlasovalo. Vzalo otázku zpátky k tomu, komu patří.
+
+Proto je nejdůležitějším místem běhu těch 11 hodin, než odvolání přišlo. Zvenku se v nich nedělo nic. Uvnitř to byla jediná doba, kdy bylo všechno připravené, a přesto šlo všechno zastavit. Pravidlo o [lhůtě a odvolání](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/) jde ještě dál: kdyby Petřin podpis přišel přesně v okamžik, kdy lhůta končí, vyhrál by také."""
+id = "article-point"
+title = "Splněné podmínky nejsou rozkaz"
+
+[[extra.article.sections]]
+body = """
+Sečti, co bylo potřeba na každou stranu. K předání vedlo 7 dní doloženého ticha, podpisy dvou ze tří přátel, souhlas dvou ze tří serverů a pak ještě čekání. K zastavení jeden podpis. [Plán](/grand-finale/slovnik/#plan) se neptal proč, nevyžádal si svědky a nečekal, jestli si to Petra nerozmyslí. Zbytečné zastavení totiž stojí jeden [cyklus](/grand-finale/slovnik/#cycle), kdežto zbytečné předání už nikdo nevrátí.
+
+Ani o nemocnici plán nic nevěděl. Zapsal si ticho, doklad o cestách a dva podpisy, žádné vysvětlení. Proto po Petře nechtěl ani omluvenku. Kdyby se na důvod ptal, musel by umět posoudit, který je dost dobrý, a to by byla moc, kterou mu nikdo dát nechce.
+
+Že lhůta začala až po [shodě serverů](/grand-finale/pravidla/shoda-uzlu/), má také důvod. Díky tomu má jediný, jasný začátek. Kdyby ji každý server počítal podle sebe, hádali by se na konci o to, jestli Petra ještě stihla svých 24 hodin ochranné lhůty.
+
+Levné zastavení ale neznamená, že zastaví kdokoli. Cizím klíčem podepsané odvolání plán odmítne a předání běží dál, jako by nepřišlo. Přísnost je tu na místě: jinak by stačilo plán zahltit podvrhy a nikdy by nedošel ke konci. O takových pokusech je [scénář](/grand-finale/slovnik/#scenario) [podvržených odpovědí](/grand-finale/scenare/podvrzene-odpovedi/)."""
+id = "article-reasons"
+title = "Zastavit má být levné, spustit drahé"
+
+[[extra.article.sections]]
+body = """
+Ana a Ben ne. Podepsali, že ji nezastihli, a v tomhle běhu jim pak už nikdo nic nenapsal. Petra je klidně zpátky doma a oni si dál dělají starosti. Plán za ni tenhle telefonát neudělá, a přitom je to první, co by po odvolání měla vyřídit.
+
+Všiml si naopak ten, na koho se snadno zapomene: člověk, na jehož počítači plán běží. [Provozovatel](/grand-finale/lide/provozovatel/) vidí v záznamu čas každého podpisu. Odvolání mu neřekne, kde Petra byla, ale řekne, že od určité hodiny zase jedná. Kdo připravuje důvěrný materiál, měl by vědět, že i slovo „stop“ zanechá [stopu](/grand-finale/slovnik/#trace), a vybrat si provozovatele podle toho.
+
+Petra sama v záznamu uvidí, kdo podepsal, že ji nezastihl, a kdy se servery shodly. To se hodí k jiné úvaze, než je výčitka: kolik času jí na konci opravdu zbývalo a jestli by ho příště nechtěla víc.
+
+Jedna věc jí ale chyběla. Že ochranná lhůta začala, jí v tomhle běhu nikdo neoznámil. Na odvolání přišla jen proto, že se sama podívala. Kdo se vrací po delší době mimo, ať tedy nezačíná nepřečtenou poštou. První pohled patří plánu, protože jen ten se v tu chvíli nedá odložit na zítra."""
+id = "article-seen"
+title = "Kdo si všiml, že je Petra zpátky"
+
+[[extra.article.sections]]
+body = """
+Změň jediné číslo: čas. Petra se ke klíči nedostane v půlce lhůty, ale krátce po jejím konci. Podpis je stejný, důvod stejný, klíč také. Plán ho přijme, zapíše ho jako pozdní a předání nechá být. Kdo chce vidět běh, ve kterém nikdo nezasáhl až do konce, najde ho u [Jany a rodinného archivu](/grand-finale/scenare/predani-digitalniho-archivu/).
+
+Splést se dá i na druhou stranu. Odvolání podepsané ještě před začátkem cyklu nic nezastaví, protože cyklus, o kterém mluví, neexistuje. Na to narazila [Klára před cestou do hor](/grand-finale/scenare/planovana-nepritomnost/), která pak musela totéž udělat znovu.
+
+Klíč přitom není jediná možnost. Na [výzvu](/grand-finale/slovnik/#challenge) tohoto cyklu šlo i v ochranné lhůtě odpovědět, třeba kódem z e-mailu, a [opožděná odpověď](/grand-finale/scenare/pozdni-odpoved/) by všechno zastavila úplně stejně. Pro člověka bez vlastního telefonu je to často schůdnější cesta. Jen počítej s tím, že kdo čte Petřinu poštu, může tím kódem předání zastavit za ni.
+
+A co když Petru v nemocnici najde Ana? Dokud běžely 3 dny pro přátele, stačil by její podpis „zastihla jsem ji“. Jakmile skončily, Ana už zastavit nic nemůže, i kdyby u postele seděla celé odpoledne. Jediné, čím pomůže, je přinést Petře klíč nebo jí půjčit počítač, aby se dostala ke své poště."""
+id = "article-otherwise"
+title = "O hodinu později už by to byl jen zápis"
+
+[[extra.article.sections]]
+body = """
+Petra zastavila jeden cyklus, ne svůj plán. Ten dál jmenuje stejného editora a právníka a příští výzva odejde v běžném termínu. Podpisy od Any a Bena do něj nepřejdou, počítá se zase od nuly. Pokud si v nemocnici uvědomila, že balík dostat nemají, musí udělat druhý krok: změnit příjemce a [podepsat novou verzi plánu](/grand-finale/pravidla/autorizovana-revize/). V tomhle pořadí. Nejdřív zastavit, co běží, potom v klidu přepisovat.
+
+Pak přijde na řadu délka lhůty. Neměř ji důvěrou v přátele, ale cestou ke klíči. Nemocnice, cizí město, ztracená taška: za jak dlouho bys podepsal? Den je málo pro toho, kdo má klíč jen doma v šuplíku a často cestuje. Delší lhůta přitom nic nekazí, dokud obsah balíku nespěchá. Jen o ni později dostane editor to, co stejně nečekal.
+
+A pozor na slovo „důvěrný“. [Šifrovaný balík](/grand-finale/funkce/sifrovany-balik/) zatím není hotový a [zvláštní podmínky pro editora a pro právníka](/grand-finale/funkce/samostatne-podminky-ucinku/) také ne. Běh, který sis tu [můžeš projít krok za krokem](/grand-finale/simulace/predani-duverneho-balicku/), pracuje s vymyšleným dokumentem a jen simuluje. Nacvičíš si v něm pohyb, který se hodí umět zpaměti: najít klíč a zastavit to. Jak a kdy to jde, shrnuje návod [jak cyklus odvolat](/grand-finale/akce/odvolat/)."""
+id = "article-yours"
+title = "Odvolání nic neopravilo"
+
 [[extra.audiences]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
 id = "whistleblowers"
@@ -273,7 +404,7 @@ visibility_label = "jen příjemci"
 [[extra.connectors_release]]
 coverage = "explains"
 coverage_label = "Běh ukazuje stejné pravidlo"
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -383,7 +514,7 @@ visibility_label = "jen příjemci"
 [[extra.connectors_release]]
 coverage = "intended"
 coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -1105,6 +1236,30 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
 
+[[extra.read_in]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.read_in]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.read_in]]
+path = "scenare/podvrzene-odpovedi/"
+title = "Podvržená a znovu použitá odpověď"
+
+[[extra.read_in]]
+path = "scenare/predani-projektu-nastupci/"
+title = "Předání projektu jmenovanému nástupci"
+
+[[extra.read_in]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
 id = "hold-and-stand-down"
@@ -1610,4 +1765,9 @@ title = "Lidé, kterým věříš"
 id = "stopping"
 path = "temata/kdy-jde-vse-zastavit/"
 title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 +++
