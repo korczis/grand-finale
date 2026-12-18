@@ -67,12 +67,16 @@ impl AlertEvent {
     pub fn headline(self) -> &'static str {
         match self {
             AlertEvent::Reminder => "The session is overdue. Please confirm you are fine.",
-            AlertEvent::Overdue => "No confirmation by the escalation deadline. The cause is unknown.",
+            AlertEvent::Overdue => {
+                "No confirmation by the escalation deadline. The cause is unknown."
+            }
             AlertEvent::Sos => {
-                "The subject sent a verified SOS. This is an incident candidate; the cause is unknown."
+                "The subject sent a verified SOS. This is an incident candidate; \
+                 the cause is unknown."
             }
             AlertEvent::IncidentCandidate => {
-                "A device detector reported an incident candidate. It is unconfirmed; the cause is unknown."
+                "A device detector reported an incident candidate. It is unconfirmed; \
+                 the cause is unknown."
             }
             AlertEvent::ContactLost => "Unable to establish contact. The cause is unknown.",
             AlertEvent::Deviation => {
@@ -86,7 +90,8 @@ impl AlertEvent {
         match self {
             AlertEvent::Reminder => "Confirm in the app, or end the session if you have arrived.",
             AlertEvent::Sos | AlertEvent::IncidentCandidate => {
-                "Try to reach the subject now; contact emergency services if you believe there is danger."
+                "Try to reach the subject now; contact emergency services if you believe \
+                 there is danger."
             }
             AlertEvent::Overdue | AlertEvent::ContactLost | AlertEvent::Deviation => {
                 "Try to reach the subject; the session stays open until it is resolved or expires."
@@ -272,24 +277,32 @@ impl SafetyAlert {
         }
     }
 
-    /// The alert as text. Each unknown is said, and SIMULATED leads.
+    /// The alert as text. SIMULATED leads, each unknown is said, and each known time carries its
+    /// age in whole minutes when the alert was raised.
     pub fn render(&self) -> String {
         let certainty = match self.certainty {
             Certainty::Verified => "verified signal",
             Certainty::Unconfirmed => "unconfirmed",
             Certainty::Unknown => "unknown",
         };
-        let last = self
-            .last_observation_at
-            .clone()
-            .unwrap_or_else(|| "unknown".into());
+        let age = |at: &str| match (parse_instant(&self.raised_at), parse_instant(at)) {
+            (Ok(now), Ok(then)) if now >= then => format!("{} min old", (now - then) / 60),
+            _ => "age unknown".into(),
+        };
+        let last = match &self.last_observation_at {
+            None => "unknown".to_string(),
+            Some(at) => format!("{at} ({})", age(at)),
+        };
         let location = match &self.location {
             None => "not shared with you, or unknown".to_string(),
             Some(l) => format!(
-                "{:?} {}, {} (lat_e7, lon_e7), fix at {}",
-                l.precision, l.point.lat_e7, l.point.lon_e7, l.at
-            )
-            .to_lowercase(),
+                "{} {}, {} (lat_e7, lon_e7), fix at {} ({})",
+                format!("{:?}", l.precision).to_lowercase(),
+                l.point.lat_e7,
+                l.point.lon_e7,
+                l.at,
+                age(&l.at)
+            ),
         };
         let delivery = match self.delivery {
             DeliveryState::Simulated => "simulated: nothing was sent",

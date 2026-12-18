@@ -129,6 +129,19 @@ fn a_location_goes_only_where_allowed_and_at_that_precision() {
     assert_eq!(coarse.precision, Precision::Coarse);
     assert_eq!(coarse.point, Point::new(1_000_000, 1_100_000));
     assert!(alert("friend").render().contains("coarse 1000000, 1100000"));
+    // ADR 0015 decision 5: the alert says how old what it knows is
+    let text = alert("parent").render();
+    assert!(
+        text.contains("fix at 2027-03-01T15:30:00Z (20 min old)"),
+        "{text}"
+    );
+    assert!(
+        text.contains("Last observation: 2027-03-01T15:31:00Z (19 min old)"),
+        "{text}"
+    );
+    let mut odd = alert("parent");
+    odd.last_observation_at = Some("2027-03-01T16:00:00Z".into());
+    assert!(odd.render().contains("(age unknown)"));
     // a finer location than allowed is refused
     let mut leak = alert("friend");
     leak.location = alert("parent").location;
