@@ -8,7 +8,7 @@ weight = 6
 [extra]
 alt = "temata/shoda-serveru/"
 alt_lang = "cs"
-count = 81
+count = 82
 graphs = ["gen/graph/family-legacy.en.json", "gen/graph/journalist.en.json"]
 id = "server-agreement"
 kind = "topic"
@@ -271,6 +271,11 @@ title = "Simulation: An evening walk home: one notice and nothing more"
 description = "Walk a scenario step by step and see what would happen and why. Your browser computes it; nothing is sent anywhere."
 path = "en/simulate/"
 title = "Simulation"
+
+[[extra.groups.items]]
+description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
+path = "en/simulate/own-keys/"
+title = "Walk a handover with your own keys"
 
 [[extra.groups]]
 at = "en/use-cases/"

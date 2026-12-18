@@ -426,6 +426,7 @@ dependencies = [
 name = "gf-wasm"
 version = "0.1.0"
 dependencies = [
+ "ed25519-dalek",
  "gf-engine",
  "gf-model",
  "serde_json",

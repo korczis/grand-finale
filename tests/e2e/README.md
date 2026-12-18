@@ -34,6 +34,7 @@ description: "Playwright end to end: every route in both languages under the Pag
 | [journey.spec.mjs](journey.spec.mjs) | The reader's path in each language: home -> audience -> its use case -> a rule it rests on -> the simulation step where that rule decided. |
 | [journeys.spec.mjs](journeys.spec.mjs) | The release journeys of the connector atlas, clicked from the home page as a reader would. |
 | [landing-premium.spec.mjs](landing-premium.spec.mjs) | A user-facing landing must remain a genuine entry point, not just a set of pretty cards. |
+| [own-keys.spec.mjs](own-keys.spec.mjs) | One path with keys the browser makes (I0097): every signature is made by WebCrypto and verified by the Rust engine; a forged one is refused; the command line reaches the same trace from the downloaded files; and nothing leaves the page. |
 | [playwright.config.mjs](playwright.config.mjs) | Playwright for the built site. |
 | [presence.spec.mjs](presence.spec.mjs) | Where each feature can be seen (xtask/src/presence.rs, rule project.every-feature-is-present). |
 | [reader.spec.mjs](reader.spec.mjs) | What every reader gets: a phone (390 px: no sideways scroll, 16 px text, 44 px targets, a collapsed menu), a keyboard (skip link, simulation controls), no JavaScript (the static timeline and every fact), and the screenshots the report carries. |

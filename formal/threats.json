@@ -394,11 +394,11 @@
       "category": "lost-connectivity",
       "threat": "A provider outage that looks like silence",
       "failure": "Missed check-ins on a dead channel are read as the principal's silence",
-      "mitigation": "Silence counts only on channels verified healthy and complete for the whole window; otherwise the window is unknown and the plan pauses",
+      "mitigation": "Silence counts only on channels verified healthy and complete for the whole window, and a report vouches for no moment after it was received; otherwise the window is unknown and the plan pauses",
       "cs": {
         "threat": "Výpadek poskytovatele, který vypadá jako mlčení",
         "failure": "Zmeškaná potvrzení na mrtvém kanálu se vyloží jako mlčení principála",
-        "mitigation": "Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno; jinak je okno nerozhodnutelné a plán se pozastaví"
+        "mitigation": "Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno a hlášení platí jen do chvíle, kdy přišlo; jinak je okno nerozhodnutelné a plán se pozastaví"
       },
       "rules": [
         "window.unknown_observation"
@@ -426,7 +426,8 @@
         }
       ],
       "rust_tests": [
-        "every_fixture_scenario_meets_its_expectation"
+        "every_fixture_scenario_meets_its_expectation",
+        "a_report_vouches_for_no_moment_after_it_was_received"
       ],
       "scenarios": [
         "channel-outage"

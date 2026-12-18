@@ -1,0 +1,26 @@
+id: I0207
+title: "A true report of an outage that arrives after the window decided does not stop the cycle"
+slug: a-late-outage-report-stops-the-cycle
+milestone: M011
+priority: p1
+profile: implementation
+parallel_safe: false
+objective: "A report received before the effect, that says a counted channel was not healthy during the window, pauses the cycle when too few healthy channels remain."
+why: "The window decides once, on the reports it has (ADR 0016). A true report about the same window that arrives while the friends are asked, the nodes agree or the hold runs is read by nothing, so the order of two true reports can decide whether something is released. The engine did this before I0204 as well. Raised by the reviewer of I0204 on 2026-12-18. It is a new way for a cycle to end, so it needs its own rule id, its place in the formal model and a word on what a monitor that corrects itself may do."
+scope:
+  - "crates/gf-engine/"
+  - "formal/"
+  - "docs/wiki/Evidence-and-Trust.md"
+depends_on:
+  - I0204
+acceptance_criteria:
+  - "An outage reported during the friends' time, a round or the hold pauses the cycle before any effect when fewer than min_healthy_channels remain"
+  - "A report received after the effect is recorded as late and changes nothing"
+  - "The formal model and the trace documentation say the same"
+validation:
+  - "cargo test --workspace"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the merged commit with a scenario for each phase"
+created_at: 2026-12-18
+updated_at: 2026-12-18

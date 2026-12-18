@@ -4,9 +4,9 @@
 // now. The step lives in the URL, moves with the controls and survives the language switch.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import { BASE, ROOT, expect, siteText, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, ROOT, expect, simulationUrls, siteText, test } from './fixtures.mjs';
 
-const simPages = sitemapUrls().filter((u) => /\/(simulace|en\/simulate)\/[^/]+\/$/.test(u));
+const simPages = simulationUrls();
 
 test('every use case has a simulation page in both languages', () => {
   const cs = simPages.filter((u) => !u.includes('/en/'));

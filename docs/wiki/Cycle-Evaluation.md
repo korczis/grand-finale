@@ -54,11 +54,11 @@ sequenceDiagram
   participant M as Channel monitors (simulated)
   participant F as Friends (simulated)
   E->>P: challenge (cycle k, fresh nonce) on each channel
-  M-->>E: channel_health reports for the window
   alt deliberate reply inside the window
     P-->>E: response
     E->>E: window: confirmed, cycle closes confirmed
   else window ends, channels verified healthy
+    M-->>E: channel_health reports on the whole window
     E->>E: window: elapsed, then the branch policy
     E->>F: escalation request until the grace ends
     F-->>E: signed attestations
@@ -86,7 +86,11 @@ The `challenge` node issues a fresh challenge on its channels and records the in
 | `unknown` | no confirmation, and fewer channels verified | `window.unknown_observation` |
 
 While the window is open and `now` is before its end, the trace status is `awaiting` with the
-window's end as the next deadline. What counts as a response and as verified health is on
+window's end as the next deadline. A window that ended without a confirmation waits for the channel
+monitors' reports, at the latest one hour after its end; the next deadline is then that hour. If the
+next slot passes meanwhile, the next cycle opens at the first slot that is not before the close, as
+above. With a window as long as the period that can skip every second cycle, and the principal is then
+asked half as often; the validator warns (`window_fills_the_period`). What counts as a response and as verified health is on
 [[Evidence and Trust]].
 
 ## The miss counter
