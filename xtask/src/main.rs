@@ -31,22 +31,6 @@ fn root_from(run_time: Option<std::ffi::OsString>) -> PathBuf {
         .to_path_buf()
 }
 
-#[cfg(test)]
-mod root_tests {
-    use super::root_from;
-    use std::path::PathBuf;
-
-    #[test]
-    fn the_run_time_manifest_dir_wins_over_the_compiled_one() {
-        let other = std::ffi::OsString::from("/elsewhere/checkout/xtask");
-        assert_eq!(root_from(Some(other)), PathBuf::from("/elsewhere/checkout"));
-        assert_eq!(
-            root_from(None),
-            PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap()
-        );
-    }
-}
-
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let check = args.iter().any(|a| a == "--check");
@@ -77,5 +61,21 @@ fn main() {
     if let Err(e) = result {
         eprintln!("xtask: {e}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod root_tests {
+    use super::root_from;
+    use std::path::PathBuf;
+
+    #[test]
+    fn the_run_time_manifest_dir_wins_over_the_compiled_one() {
+        let other = std::ffi::OsString::from("/elsewhere/checkout/xtask");
+        assert_eq!(root_from(Some(other)), PathBuf::from("/elsewhere/checkout"));
+        assert_eq!(
+            root_from(None),
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).parent().unwrap()
+        );
     }
 }
