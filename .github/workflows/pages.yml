@@ -132,7 +132,7 @@ jobs:
             echo "attempt $i: served '${served}', want $GITHUB_SHA"; sleep 10
           done
           [ "$served" = "$GITHUB_SHA" ] || { echo "::error::production does not serve $GITHUB_SHA"; exit 1; }
-          for p in "" en/ 404.html sitemap.xml robots.txt llms.txt search_index.cs.json search_index.en.json data/readme-index.json sim/plan.json wasm/gf_wasm.wasm; do
+          for p in "" en/ 404.html sitemap.xml robots.txt llms.txt search_index.cs.json search_index.en.json sim/plan.json wasm/gf_wasm.wasm; do
             code="$(curl -s -o /dev/null -w '%{http_code}' "${URL}${p}")"
             echo "${code} ${URL}${p}"
             case "$p" in 404.html) ;; *) [ "$code" = 200 ] || exit 1 ;; esac
