@@ -1687,6 +1687,7 @@ impl<'p> Ev<'p> {
         let hold = parse_span(hold).expect("validated");
         let mut agreed_at = None;
         let mut why_failed = String::new();
+        let mut ended = t;
         for r in 0..coord.rounds {
             let open = t + ack * r as i64;
             let deadline = open + ack;
@@ -1822,27 +1823,21 @@ impl<'p> Ev<'p> {
             if agreed_at.is_some() {
                 break;
             }
-            if let Some(d) = disputed {
-                why_failed = d;
-            } else if deadline > self.now {
+            let count = format!("{}/{} acknowledgments", proceed.len(), coord.threshold);
+            // A round without agreement ends at its deadline, a disputed one too: until then a
+            // stand-down still counts, and the next round has not opened (I0210).
+            if deadline > self.now {
+                let why = disputed.unwrap_or(count);
                 return End::Pending {
                     node: node.into(),
                     deadline,
-                    why: format!(
-                        "coordination round {r}: {}/{} acknowledgments",
-                        proceed.len(),
-                        coord.threshold
-                    ),
+                    why: format!("coordination round {r}: {why}"),
                 };
-            } else {
-                why_failed = format!(
-                    "{}/{} acknowledgments by the deadline",
-                    proceed.len(),
-                    coord.threshold
-                );
             }
+            why_failed = disputed.unwrap_or(format!("{count} by the deadline"));
+            ended = deadline;
             self.ev(
-                deadline.min(self.now),
+                deadline,
                 Some(k),
                 Some(node),
                 "outcome",
@@ -1856,10 +1851,10 @@ impl<'p> Ev<'p> {
                 node: node.into(),
                 kind: "action".into(),
                 outcome: "paused".into(),
-                at: format_instant(t),
+                at: format_instant(ended),
             });
             self.ev(
-                t,
+                ended,
                 Some(k),
                 Some(node),
                 "status",

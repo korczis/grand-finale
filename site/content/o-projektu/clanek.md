@@ -459,7 +459,7 @@ Jádro se ověřuje na 21 scénářích. Každý má předem zapsané, jak mají
 | [Odpovíš pozdě](https://korczis.github.io/grand-finale/jak-to-funguje/?case=late-confirmation) | Zastaveno tebou | Pozdní platná odpověď: odvolání | +8d | `659da8acd88c` |
 | [Projekt převezme jmenovaný nástupce](@/simulace/predani-projektu-nastupci.md) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +13d1h | `396c72eba151` |
 | [Přijde poškozená a zdvojená zpráva](https://korczis.github.io/grand-finale/jak-to-funguje/?case=malformed-and-duplicates) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +1d | `0683f98e0f35` |
-| [Odpoví příliš málo serverů](https://korczis.github.io/grand-finale/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `363e680e083a` |
+| [Odpoví příliš málo serverů](https://korczis.github.io/grand-finale/jak-to-funguje/?case=no-agreement) | Systém se zastaví a čeká na člověka | Kolo bez shody | +12d | `759fdcb65e46` |
 | [Síť se rozdělí a zase spojí](https://korczis.github.io/grand-finale/jak-to-funguje/?case=partition-recovery) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +12d1h | `176b5333d330` |
 | [Dva přátelé tě nezastihnou](https://korczis.github.io/grand-finale/jak-to-funguje/?case=silent-release) | Dojde k předání (simulace) | Simulovaný účinek (nic se neodešle) | +11d1h | `52b226d0b564` |
 | [Ozveš se včas](https://korczis.github.io/grand-finale/jak-to-funguje/?case=timely-confirmation) | Cyklus se v klidu uzavře | Vědomé potvrzení přijato | +15d | `ea24defc3706` |

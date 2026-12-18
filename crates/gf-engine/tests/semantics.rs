@@ -1390,6 +1390,131 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     );
 }
 
+/// Every fixture scenario, and two whose rounds end in a dispute, which no fixture holds: the first
+/// round only, and every round.
+fn runs_with_disputes() -> Vec<(String, Scenario)> {
+    let servers = |base: &str, b: serde_json::Value, c: serde_json::Value| {
+        let mut s = scenario(base);
+        s.coordinators =
+            serde_json::from_value(serde_json::json!({"coord.b": b, "coord.c": c})).unwrap();
+        s
+    };
+    let (both, first) = (serde_json::json!([0, 1]), serde_json::json!([0]));
+    let mut runs: Vec<(String, Scenario)> = all_scenarios()
+        .into_iter()
+        .map(|s| (s.id.clone(), s))
+        .collect();
+    runs.push((
+        "a server votes hold in the first round".into(),
+        servers(
+            "partition-recovery",
+            serde_json::json!({"hold_rounds": first}),
+            serde_json::json!({"offline_rounds": first}),
+        ),
+    ));
+    runs.push((
+        "every round is disputed".into(),
+        servers(
+            "no-agreement",
+            serde_json::json!({"stale_rounds": both}),
+            serde_json::json!({"hold_rounds": both}),
+        ),
+    ));
+    runs
+}
+
+/// A trace is read while the plan runs. It holds nothing that has not happened yet, and a longer
+/// log only adds to it, so what a reader saw once stays true. A disputed round once failed at the
+/// moment somebody looked, and opened the next one with a time still to come (I0210).
+#[test]
+fn a_trace_holds_no_moment_ahead_of_its_clock_and_only_grows() {
+    let mut wrong = Vec::new();
+    for (name, s) in runs_with_disputes() {
+        let p = plan(&s.plan);
+        let report = validate(&p);
+        let full = run(&p, &s);
+        let end = parse_instant(&full.trace.now).unwrap();
+        let told = full.log.iter().map(|e| &e.at);
+        let decided = full.trace.events.iter().map(|e| &e.at);
+        let due = full.trace.cycles.iter().flat_map(|c| c.deadlines.values());
+        // The second before and after each moment too: a boundary is where a time goes wrong.
+        let cuts: std::collections::BTreeSet<i64> = told
+            .chain(decided)
+            .chain(due)
+            .map(|at| parse_instant(at).unwrap())
+            .flat_map(|t| [t - 1, t, t + 1])
+            .chain([end])
+            .filter(|t| *t <= end)
+            .collect();
+        let mut seen: Vec<Event> = Vec::new();
+        for now in cuts {
+            let mut log = full.log.clone();
+            log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+            let t = evaluate_with(&p, &report, &log, now);
+            let steps = t.cycles.iter().flat_map(|c| &c.path);
+            let dated = (t.events.iter().map(|e| (&e.rule, &e.at)))
+                .chain(steps.map(|x| (&x.node, &x.at)))
+                .chain(t.intents.iter().map(|i| (&i.kind, &i.at)))
+                .chain(t.cycles.iter().map(|c| (&c.result, &c.opened_at)));
+            for (what, at) in dated {
+                if parse_instant(at).unwrap() > now {
+                    wrong.push(format!("{name}, read at {}: {what} at {at}", t.now));
+                }
+            }
+            if !t.events.starts_with(&seen) {
+                wrong.push(format!("{name}, read at {}: an earlier event moved", t.now));
+            }
+            seen = t.events;
+        }
+        assert_eq!(
+            seen, full.trace.events,
+            "{name}: the last cut is the whole run"
+        );
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
+/// A disputed round stays open until its deadline, and the pause carries the time of the last
+/// failure, in the trace and on the path of the cycle.
+#[test]
+fn a_disputed_round_ends_at_its_deadline_and_the_pause_with_the_last_one() {
+    let (_, s) = runs_with_disputes().pop().unwrap();
+    let p = plan(&s.plan);
+    let full = run(&p, &s);
+    let cycle = &full.trace.cycles[0];
+    let deadline = |r: u32| {
+        let of = cycle.deadlines.iter();
+        let mut of = of.filter(|(k, _)| k.ends_with(&format!(".round{r}_deadline")));
+        of.next().unwrap().1.clone()
+    };
+    let at = |t: &Trace, rule: &str| -> Vec<String> {
+        let of = t.events.iter().filter(|e| e.rule == rule);
+        of.map(|e| e.at.clone()).collect()
+    };
+    assert_eq!(
+        at(&full.trace, "coordination.round_failed"),
+        [deadline(0), deadline(1)]
+    );
+    assert_eq!(at(&full.trace, "coordination.pause"), [deadline(1)]);
+    let last = cycle.path.last().unwrap();
+    assert_eq!((last.outcome.as_str(), &last.at), ("paused", &deadline(1)));
+    // Right after the dispute the round still runs, and the status says until when.
+    let dispute = at(&full.trace, "coordination.disagreement").remove(0);
+    let now = parse_instant(&dispute).unwrap();
+    let mut log = full.log.clone();
+    log.retain(|e| parse_instant(&e.at).unwrap() <= now);
+    let t = evaluate(&p, &log, now);
+    assert_eq!(t.status.state, "awaiting");
+    assert_eq!(t.status.next_deadline, Some(deadline(0)));
+    assert!(
+        t.status.reason.contains("different evidence position"),
+        "{}",
+        t.status.reason
+    );
+    assert_eq!(at(&t, "coordination.round_opened").len(), 1);
+    assert!(at(&t, "coordination.round_failed").is_empty());
+}
+
 #[test]
 fn export_and_reimport_keep_semantics() {
     let p = plan("journalist");

@@ -592,7 +592,8 @@ inductive RoundsOut
   deriving DecidableEq, Repr
 
 /-- `Ev::action`, `for r in 0..coord.rounds`: round `r` opens at `t + ack * r`, must be
-acknowledged at evidence position `position_at(open)` by `open + ack`. -/
+acknowledged at evidence position `position_at(open)` by `open + ack`. A round without agreement ends
+at that deadline, a disputed one too. -/
 def runRounds (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (t : Instant)
     (chs : List (Ident × ChallengeInfo)) : Nat → Nat → RoundsOut
   | 0, _ => .failed
@@ -603,8 +604,8 @@ def runRounds (cfg : Cfg) (k : Nat) (node : Ident) (coord : Coordination) (t : I
     match scanRound cfg k node coord r pos dl chs (entriesIn cfg.log opn dl) [] with
     | .agreed at_ => .agreed at_ r
     | .cancelled at_ => .cancelled at_
-    | .disputed => runRounds cfg k node coord t chs n (r + 1)
-    | .open_ => if dl > cfg.now then .pending dl else runRounds cfg k node coord t chs n (r + 1)
+    | .disputed | .open_ =>
+      if dl > cfg.now then .pending dl else runRounds cfg k node coord t chs n (r + 1)
 
 /-- The intent kind, recipients and document of an effect (`Ev::action`). -/
 def effectParts : Effect → IntentKind × List Ident × Option Ident

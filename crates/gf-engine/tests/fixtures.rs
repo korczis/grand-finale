@@ -94,7 +94,7 @@ const TRACES: &[(&str, &str, &str)] = &[
     (
         "no-agreement",
         "paused",
-        "sha256:363e680e083aeb9d264172236d510ab3432790e4dfb890bc897bc12e240f8bba",
+        "sha256:759fdcb65e469b23386d57993c0441d769df209fdc165691c111389f682e4127",
     ),
     (
         "partition-recovery",
