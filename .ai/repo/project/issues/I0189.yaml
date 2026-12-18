@@ -1,0 +1,31 @@
+id: I0189
+milestone: M013
+title: "Every heading and card of the home page leads to its page"
+slug: every-landing-card-leads-to-its-page
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every h2, h3 and card inside <main> of the home page is a link: section headings lead to their sections, the featured story's title to its audience, each promise to the one rule or feature that explains it (promises become [[promise]] records in registry/site.toml that name it), and each timeline step to the rule that decides it or to the same step of the reference simulation."
+why: "The owner's /loop message of 2026-12-18: 'zde tez nejsou vsechny cards, links, titles navigable seo friendly linsks'. Measured on production at 24fcad8, 14 headings and 10 cards of / led nowhere."
+scope:
+  - "registry/site.toml"
+  - "xtask/src/site.rs"
+  - "site/templates/gf/home.html"
+  - "site/styles/app.css"
+  - "site/content/"
+  - "tests/e2e/"
+  - ".ai/repo/rules/project/every-heading-and-card-leads-to-its-page.v1.md"
+  - ".ai/repo/project/issues/I0189.yaml"
+depends_on: []
+acceptance_criteria:
+  - "The registry check refuses a promise that names no page, two pages, an unknown rule or feature, or misses a translation, and unit tests prove each"
+  - "tests/e2e/home-navigable.spec.mjs passes on the build in cs and en, and fails on production at 24fcad8 listing the 14 headings and 10 cards"
+  - "Each timeline step leads to its rule page or to the anchor of the same step in the simulation, whose data-rule names the same engine rule"
+validation:
+  - "cargo test --workspace --locked"
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged commit and the production walk with GF_LIVE=1"
+created_at: 2026-12-18
+updated_at: 2026-12-18

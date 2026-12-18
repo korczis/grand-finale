@@ -61,6 +61,8 @@ struct SiteFile {
     sections: Lang<BTreeMap<String, String>>,
     ui: Lang<BTreeMap<String, String>>,
     faq: Vec<Faq>,
+    /// The promises every plan keeps, in the order the home page shows them.
+    promise: Vec<Promise>,
 }
 
 #[derive(Deserialize)]
@@ -78,9 +80,8 @@ struct HomeText {
     not_death: String,
     /// One line under the actions: what the product is today.
     today: String,
-    /// The promises every plan keeps, each a title and one sentence.
+    /// The heading over the promises every plan keeps (`SiteFile::promise`).
     promises_title: String,
-    promises: Vec<[String; 2]>,
     connectors_title: String,
     connectors_lead: String,
 }
@@ -112,6 +113,56 @@ struct Faq {
 struct Qa {
     q: String,
     a: String,
+}
+
+/// A promise every plan keeps, shown as a card on the home page. The card leads to the one rule
+/// or feature whose page explains it, so a reader who doubts the promise can check it.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Promise {
+    id: String,
+    #[serde(default)]
+    rule: Option<String>,
+    #[serde(default)]
+    feature: Option<String>,
+    cs: PromiseText,
+    en: PromiseText,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PromiseText {
+    title: String,
+    text: String,
+}
+
+/// Why a promise cannot be shown: it must name exactly one rule or feature that exists, and say
+/// itself in every language. `has(kind, id)` answers whether the registry holds that entity.
+fn promise_problems(p: &Promise, has: impl Fn(&str, &str) -> bool) -> Vec<String> {
+    let mut probs = Vec::new();
+    match (&p.rule, &p.feature) {
+        (Some(r), None) if !has("rule", r) => {
+            probs.push(format!("promise '{}': unknown rule '{r}'", p.id))
+        }
+        (None, Some(f)) if !has("feature", f) => {
+            probs.push(format!("promise '{}': unknown feature '{f}'", p.id))
+        }
+        (Some(_), None) | (None, Some(_)) => {}
+        _ => probs.push(format!(
+            "promise '{}': names no single rule or feature, so its card on the home page leads nowhere",
+            p.id
+        )),
+    }
+    for lang in LANGS {
+        let t = p.get(lang);
+        if t.title.trim().is_empty() || t.text.trim().is_empty() {
+            probs.push(format!(
+                "promise '{}' ({lang}): incomplete translation",
+                p.id
+            ));
+        }
+    }
+    probs
 }
 
 #[derive(Deserialize)]
@@ -884,7 +935,8 @@ macro_rules! texts {
     })*};
 }
 texts!(Audience => AudienceText, UseCase => UseCaseText, Feature => FeatureText,
-       Rule => RuleText, Arch => ArchText, Faq => Qa, Lesson => LessonText);
+       Rule => RuleText, Arch => ArchText, Faq => Qa, Lesson => LessonText,
+       Promise => PromiseText);
 
 /// One generated page: its route, the counterpart's route, and its front matter.
 struct Page {
@@ -1321,10 +1373,19 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
         extra.insert("promises_title".into(), json!(h.promises_title));
         extra.insert(
             "promises".into(),
-            json!(h
-                .promises
+            json!(reg
+                .site
+                .promise
                 .iter()
-                .map(|[t, d]| json!({"title": t, "text": d}))
+                .map(|p| {
+                    let t = p.get(lang);
+                    let link = match (&p.rule, &p.feature) {
+                        (Some(r), _) => ctx.link_rule(r, lang),
+                        (_, Some(f)) => ctx.link_feature(f, lang),
+                        _ => unreachable!("checked: promise '{}' names its page", p.id),
+                    };
+                    json!({"id": p.id, "title": t.title, "text": t.text, "link": link})
+                })
                 .collect::<Vec<_>>()),
         );
         extra.insert("connectors_title".into(), json!(h.connectors_title));
@@ -2357,6 +2418,9 @@ fn check_registry(ctx: &mut Ctx) {
             }
         }
     }
+    for p in &reg.site.promise {
+        probs.extend(promise_problems(p, |kind, id| has(kind, id)));
+    }
     for q in &reg.site.faq {
         if q.rules.is_empty() && q.features.is_empty() {
             probs.push(format!(
@@ -3155,6 +3219,88 @@ mod tests {
                 )]
             );
         }
+    }
+
+    fn root() -> std::path::PathBuf {
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
+    }
+
+    fn promises() -> Vec<Promise> {
+        load::<SiteFile>(&root(), "registry/site.toml")
+            .expect("site.toml")
+            .promise
+    }
+
+    #[test]
+    fn every_registered_promise_leads_to_a_page_that_exists() {
+        let reg = Registry::load(&root()).expect("registry");
+        let has = |kind: &str, id: &str| match kind {
+            "rule" => reg.rules.iter().any(|r| r.id == id),
+            "feature" => reg.features.iter().any(|f| f.id == id),
+            _ => false,
+        };
+        let all = promises();
+        assert!(!all.is_empty());
+        for p in &all {
+            assert_eq!(promise_problems(p, has), Vec::<String>::new(), "{}", p.id);
+        }
+    }
+
+    #[test]
+    fn a_promise_that_names_no_page_is_refused() {
+        let mut p = promises().remove(0);
+        p.rule = None;
+        p.feature = None;
+        assert_eq!(
+            promise_problems(&p, |_, _| true),
+            vec![format!(
+                "promise '{}': names no single rule or feature, so its card on the home page leads nowhere",
+                p.id
+            )]
+        );
+    }
+
+    #[test]
+    fn a_promise_that_names_two_pages_is_refused() {
+        let mut p = promises().remove(0);
+        p.rule = Some("hold-and-stand-down".into());
+        p.feature = Some("simulator".into());
+        let problems = promise_problems(&p, |_, _| true);
+        assert_eq!(problems.len(), 1);
+        assert!(
+            problems[0].contains("names no single rule or feature"),
+            "{problems:?}"
+        );
+    }
+
+    #[test]
+    fn a_promise_that_names_a_missing_rule_or_feature_is_refused() {
+        let mut p = promises().remove(0);
+        p.rule = Some("no-such-rule".into());
+        p.feature = None;
+        assert_eq!(
+            promise_problems(&p, |_, _| false),
+            vec![format!("promise '{}': unknown rule 'no-such-rule'", p.id)]
+        );
+        p.rule = None;
+        p.feature = Some("no-such-feature".into());
+        assert_eq!(
+            promise_problems(&p, |_, _| false),
+            vec![format!(
+                "promise '{}': unknown feature 'no-such-feature'",
+                p.id
+            )]
+        );
+    }
+
+    #[test]
+    fn a_promise_missing_a_translation_is_refused_in_its_language() {
+        let mut p = promises().remove(0);
+        p.en.text = " ".into();
+        assert_eq!(
+            promise_problems(&p, |_, _| true),
+            vec![format!("promise '{}' (en): incomplete translation", p.id)]
+        );
     }
 
     #[test]

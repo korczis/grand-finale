@@ -90,6 +90,10 @@ main code {
 .gf-band { padding-block: clamp(3rem, 6vw, 6.5rem); }
 .gf-section-head { max-width: 54rem; margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
 .gf-heading { max-width: 41rem; font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 720; text-wrap: balance; }
+/* A heading that leads to its page reads as a heading; hover and keyboard focus show the link. */
+.gf-heading-link { color: inherit; text-decoration: none; border-radius: .25rem; }
+.gf-heading-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.gf-heading-link:focus-visible { outline: 3px solid var(--color-fg-brand); outline-offset: 4px; }
 .gf-section-lead { max-width: 48rem; margin-top: 1rem; line-height: 1.65; font-size: clamp(1rem, 1.35vw, 1.15rem); }
 .gf-kicker { color: var(--color-fg-brand); font-weight: 650; font-size: .85rem; line-height: 1.45; letter-spacing: .025em; }
 .gf-section-head .gf-kicker { margin-bottom: .7rem; }
