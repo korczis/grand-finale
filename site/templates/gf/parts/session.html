@@ -1,0 +1,69 @@
+{#- A safety session minute by minute (registry/sessions.toml, xtask/src/sessions.rs, component
+    gfSession in js/gf-session.js): what can happen on the way, the position on the agreed route,
+    the state and who is told what. Every case is written out below the drawing, so the page is
+    complete without JavaScript; the component shows one case and one minute of it. -#}
+{% set s = ex.session %}
+{% set btn = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-base border border-default bg-neutral-primary px-4 text-base font-medium text-heading hover:border-brand focus:outline-none focus:ring-4 focus:ring-brand-medium" %}
+<section class="mt-10" id="session" aria-labelledby="session-h" data-session="{{ s.id }}" x-data="gfSession({{ s.cases | json_encode }}, '{{ base }}{{ s.data }}', '{{ s.start }}')">
+  <h2 id="session-h" class="text-2xl font-bold text-heading">{{ s.title }}</h2>
+  <p class="mt-3 max-w-3xl text-lg text-body">{{ s.lead }}</p>
+  <p class="mt-3 max-w-3xl border-s-4 border-default ps-4 text-base text-heading" role="note" data-session-limit>{{ s.limit }}</p>
+  <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="{{ trans(key='session_pick', lang=lang) }}" x-cloak>
+    {%- for c in s.cases %}
+    <button type="button" @click="pick('{{ c.id }}')" :aria-pressed="id === '{{ c.id }}'" :class="id === '{{ c.id }}' ? 'border-brand bg-brand text-white' : 'border-default bg-neutral-primary text-heading hover:border-brand'" class="inline-flex min-h-11 items-center rounded-base border px-4 text-base font-medium focus:outline-none focus:ring-4 focus:ring-brand-medium" data-session-case="{{ c.id }}">{{ c.title }}</button>
+    {%- endfor %}
+  </div>
+  <div class="mt-5 rounded-base border border-default bg-neutral-primary p-4 sm:p-5">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-live="polite" x-cloak>
+      <p class="font-mono text-3xl font-bold text-heading" x-text="clock(minute)" data-session-clock></p>
+      <p class="inline-flex items-center gap-2 rounded-base border px-3 py-1 text-base font-semibold" :class="now.phase === 'active' || now.phase === 'resolved' ? 'border-success-subtle bg-success-soft text-fg-success-strong' : 'border-warning-subtle bg-warning-soft text-fg-warning'" :data-session-phase="now.phase"><span aria-hidden="true" x-text="{ active: '✓', resolved: '✓', paused_unknown: '?' }[now.phase] || '!'"></span><span x-text="now.state"></span></p>
+      <p class="basis-full text-base text-body" x-text="now.text" data-session-now></p>
+    </div>
+    <svg viewBox="0 0 {{ s.map.width }} {{ s.map.height }}" class="mt-4 h-auto w-full text-fg-brand" role="img" aria-label="{{ trans(key='session_map', lang=lang) }}">
+      <path d="{{ s.map.route }}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="{{ s.map.band }}" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="{{ s.map.route }}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
+      <path :d="trail" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" d="{% for f in s.cases[0].fixes %}M{{ f.x }} {{ f.y }}h0{% endfor %}" data-session-trail/>
+      <g x-cloak x-show="fix" :transform="fix && `translate(${fix.x} ${fix.y})`" :data-session-position="lost ? 'unknown' : 'known'">
+        <circle r="13" class="fill-neutral-primary" stroke="currentColor" stroke-width="4" :stroke-dasharray="lost ? '5 5' : null"/>
+        <circle r="6" fill="currentColor" x-show="!lost"/>
+        <text y="6" text-anchor="middle" class="fill-heading" font-size="17" font-weight="700" x-show="lost">?</text>
+      </g>
+    </svg>
+    <p class="mt-2 text-base text-body">{{ trans(key="session_legend", lang=lang) }}</p>
+    <div class="mt-3 flex flex-wrap items-center gap-2" x-cloak>
+      <button type="button" @click="step(-1)" class="{{ btn }}" data-session-prev><span aria-hidden="true">‹</span><span class="sr-only">{{ trans(key="session_prev", lang=lang) }}</span></button>
+      <button type="button" @click="play()" class="{{ btn }}" :aria-pressed="!!timer" data-session-play><span x-text="timer ? '{{ trans(key='session_pause', lang=lang) }}' : '{{ trans(key='session_play', lang=lang) }}'"></span></button>
+      <button type="button" @click="step(1)" class="{{ btn }}" data-session-next>{{ trans(key="session_next", lang=lang) }}<span class="ms-2" aria-hidden="true">›</span></button>
+      <input type="range" min="0" :max="current.until" step="1" :value="minute" @input="go(Number($event.target.value))" class="h-11 min-w-40 flex-1 cursor-pointer accent-[var(--color-brand)]" aria-label="{{ trans(key='session_time', lang=lang) }}" :aria-valuetext="`${clock(minute)}, ${now.state}`" data-session-scrub>
+    </div>
+  </div>
+  {%- for c in s.cases %}
+  <article class="mt-5" x-show="!ready || id === '{{ c.id }}'" data-session-story="{{ c.id }}">
+    <h3 class="text-xl font-bold text-heading">{{ c.title }}</h3>
+    <p class="mt-2 max-w-3xl text-base text-body">{{ c.text }}</p>
+    <ol class="mt-4 space-y-2">
+      {%- for m in c.moments %}
+      <li class="rounded-base border-s-4 bg-neutral-primary p-3 sm:p-4" :class="minute < {{ m.at }} ? 'border-default' : 'border-brand'" :aria-current="id === '{{ c.id }}' && now.at === {{ m.at }} && now.rule === '{{ m.rule }}' ? 'step' : false" data-session-moment="{{ m.rule }}">
+        <p class="flex flex-wrap items-baseline gap-x-3 text-base"><a href="?case={{ c.id }}&minute={{ m.at }}#session" @click.prevent="go(Math.ceil({{ m.at }}))" class="inline-flex min-h-11 items-center font-mono font-semibold text-fg-brand hover:underline">{{ m.time }}</a><span class="text-heading">{{ m.text }}</span></p>
+        {%- if m.told %}
+        <ul class="mt-1 space-y-1 text-base text-body">
+          {%- for t in m.told %}
+          <li data-session-told><strong class="font-semibold text-heading">{{ t.who }}</strong>{% if t.located %} ({{ trans(key="session_located", lang=lang) }}){% endif %}: {{ t.text }}</li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </article>
+  {%- endfor %}
+  <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2" x-cloak>
+    <button type="button" @click="check()" class="{{ btn }}" data-session-check>{{ trans(key="session_check", lang=lang) }}</button>
+    <p class="min-w-0 text-base text-body" aria-live="polite" data-session-result :data-same="same">
+      <span x-show="same === true">✓ {{ trans(key="session_same", lang=lang) }}</span>
+      <span x-show="same === false">✕ {{ trans(key="session_differs", lang=lang) }}</span>
+      <span x-show="error" class="text-fg-danger" x-text="error"></span>
+      <code x-show="same !== null" class="block break-all text-sm" x-text="digest"></code>
+    </p>
+  </div>
+</section>

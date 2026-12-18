@@ -127,6 +127,919 @@ path = "pravidla/vedome-potvrzeni/"
 status = "implemented"
 title = "Vědomé potvrzení uzavře cyklus"
 
+[extra.session]
+data = "sim/session-motorcycle-ride.json"
+id = "motorcycle-ride"
+lead = "Výzva z příběhu se ptá jednou. Na samotnou jízdu si Jonas může domluvit i dohled: trasu, návrat do 12 hodin a telefon, který se hlásí po 15 minutách. Vyber, co se stane, a posouvej čas."
+limit = "Tohle je záznam vymyšlené jízdy, ne hlídání. Otevřená stránka v prohlížeči nikoho nesleduje, poloha je smyšlená a nikomu nic nepřijde."
+start = "10:00"
+title = "Jízda minutu po minutě"
+
+[[extra.session.cases]]
+digest = "sha256:371a955558217e09de117ae2dfeafa443c79c891928d0bc7da6015463f049340"
+id = "normal-completion"
+text = "Jonas projede trasu a v 11:58 jízdu sám ukončí. Nikdo jiný se nic nedozví."
+title = "Vrátí se včas"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "Jízda je ukončená"
+text = "Jonas jízdu ukončil: je zpátky."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:df6b04a2c251916f7dd3324d7f651ef2d139defc83797b80c00a882da30cf40f"
+id = "route-deviation"
+text = "V 11:10 je poloha asi 5 kilometrů od domluvené trasy. Blízcí se dozvědí, že je mimo trasu a že důvod není známý. O deset minut později je zpátky."
+title = "Sjede z trasy"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 108.5
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 70.0
+phase = "attention"
+rule = "geo.deviation"
+state = "Něco nesedí"
+text = "Poloha je mimo domluvenou trasu. Důvod není známý."
+time = "11:10"
+
+[[extra.session.cases.moments.told]]
+located = true
+text = "Poslední poloha je mimo trasu. Příčina není známá."
+who = "Partnerka"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Poslední poloha je mimo trasu. Příčina není známá."
+who = "Kamarád"
+
+[[extra.session.cases.moments]]
+at = 80.0
+phase = "active"
+rule = "geo.return"
+state = "Jízda probíhá"
+text = "Poloha je zase na domluvené trase."
+time = "11:20"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "Jízda je ukončená"
+text = "Jonas jízdu ukončil: je zpátky."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:0ec9722bfe1628f5cfe9456ba7b68119c0c7b5ea3fba6bdd2e40274bced27e58"
+id = "position-unavailable"
+text = "Od 10:50 se telefon hlásí, ale neví, kde je. Chybějící poloha neznamená, že Jonas sjel z trasy. Stav je neznámý a nikdo se neupozorní."
+title = "Poloha chybí"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 50.0
+phase = "paused_unknown"
+rule = "geo.unavailable"
+state = "Stav je neznámý"
+text = "Telefon se hlásí, ale svou polohu nezná."
+time = "10:50"
+told = []
+
+[[extra.session.cases.moments]]
+at = 51.0
+phase = "paused_unknown"
+rule = "geo.stale"
+state = "Stav je neznámý"
+text = "Čerstvá poloha nepřišla. Kde Jonas je, není známo."
+time = "10:51"
+told = []
+
+[[extra.session.cases.moments]]
+at = 60.0
+phase = "paused_unknown"
+rule = "geo.unavailable"
+state = "Stav je neznámý"
+text = "Telefon se hlásí, ale svou polohu nezná."
+time = "11:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 70.0
+phase = "active"
+rule = "geo.fix"
+state = "Jízda probíhá"
+text = "Poloha je zase známá."
+time = "11:10"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "Jízda je ukončená"
+text = "Jonas jízdu ukončil: je zpátky."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:f31bbdd2ae30727c66cba1f17ce02fcea8840da235a495efd2efe6fef751d3b8"
+id = "lost-connectivity"
+text = "Po 10:45 nepřijde nic, ani poloha. Teprve po toleranci se blízcí dozvědí, že se nepodařilo navázat kontakt. V 11:20 se telefon zase ozve."
+title = "Telefon ztichne"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 51.0
+phase = "paused_unknown"
+rule = "geo.stale"
+state = "Stav je neznámý"
+text = "Čerstvá poloha nepřišla. Kde Jonas je, není známo."
+time = "10:51"
+told = []
+
+[[extra.session.cases.moments]]
+at = 60.0
+phase = "paused_unknown"
+rule = "contact.unknown"
+state = "Stav je neznámý"
+text = "Telefon se přestal hlásit. Důvod není známý."
+time = "11:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 70.0
+phase = "escalating"
+rule = "contact.lost"
+state = "Blízcí jsou upozorněni"
+text = "Telefon se neozval ani v toleranci."
+time = "11:10"
+
+[[extra.session.cases.moments.told]]
+located = true
+text = "Nepodařilo se navázat kontakt. Příčina není známá."
+who = "Partnerka"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Nepodařilo se navázat kontakt. Příčina není známá."
+who = "Kamarád"
+
+[[extra.session.cases.moments]]
+at = 80.0
+phase = "active"
+rule = "contact.restored"
+state = "Jízda probíhá"
+text = "Telefon se zase hlásí."
+time = "11:20"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "Jízda je ukončená"
+text = "Jonas jízdu ukončil: je zpátky."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:55525ad68d7c3949ef273f4459472e76279e777d9828ce3d5a8a0100c64394e5"
+id = "late-return"
+text = "Jonas je zpátky ve 12:08. Připomínku dostal jen on, blízcí se o zpoždění nedozvěděli."
+title = "Trochu se zdrží"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 120.0
+phase = "checkin_pending"
+rule = "deadline.open"
+state = "Čeká se na Jonase"
+text = "Nastal čas návratu a Jonas se má ozvat."
+time = "12:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 121.0
+phase = "checkin_pending"
+rule = "geo.stale"
+state = "Čeká se na Jonase"
+text = "Čerstvá poloha nepřišla. Kde Jonas je, není známo."
+time = "12:01"
+told = []
+
+[[extra.session.cases.moments]]
+at = 125.0
+phase = "attention"
+rule = "deadline.reminder"
+state = "Něco nesedí"
+text = "Jonas se zatím neozval. Připomene se to jen jemu."
+time = "12:05"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Ozvi se, nebo jízdu ukonči."
+who = "Jonas"
+
+[[extra.session.cases.moments]]
+at = 128.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "Jízda je ukončená"
+text = "Jonas jízdu ukončil: je zpátky."
+time = "12:08"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:a636f305d4429581cfdc74cf744a6f7f07a8616862603861ddff2a787887d378"
+id = "missed-check-in"
+text = "Telefon je ve 12 hodin doma a hlásí se, ale Jonas jízdu neukončil. Připomene se to jemu a v 12:10 se to dozvědí i blízcí. Poloha doma sama nic nepotvrzuje."
+title = "Zapomene se ozvat"
+until = 140.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 120.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 130.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 140.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 120.0
+phase = "checkin_pending"
+rule = "deadline.open"
+state = "Čeká se na Jonase"
+text = "Nastal čas návratu a Jonas se má ozvat."
+time = "12:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 125.0
+phase = "attention"
+rule = "deadline.reminder"
+state = "Něco nesedí"
+text = "Jonas se zatím neozval. Připomene se to jen jemu."
+time = "12:05"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Ozvi se, nebo jízdu ukonči."
+who = "Jonas"
+
+[[extra.session.cases.moments]]
+at = 130.0
+phase = "escalating"
+rule = "deadline.escalation"
+state = "Blízcí jsou upozorněni"
+text = "Tolerance vypršela a Jonas se pořád neozval."
+time = "12:10"
+
+[[extra.session.cases.moments.told]]
+located = true
+text = "Jonas se včas neozval. Příčina není známá."
+who = "Partnerka"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Jonas se včas neozval. Příčina není známá."
+who = "Kamarád"
+
+[[extra.session.cases]]
+digest = "sha256:fa1805f7cd3d2b8a962b8e5ea5940312ef9066f48b05e96bd4cdd3611d36f695"
+id = "possible-incident"
+text = "V 10:52 telefon nahlásí možný náraz. Jonas ho do minuty neodvolá, a tak se blízcí dozvědí o nepotvrzeném hlášení. Jestli k nehodě došlo, plán neví."
+title = "Možný náraz"
+until = 60.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 52.0
+phase = "active"
+rule = "candidate.raised"
+state = "Jízda probíhá"
+text = "Telefon hlásí možný náraz. Jonas má minutu na to, aby ho odvolal."
+time = "10:52"
+told = []
+
+[[extra.session.cases.moments]]
+at = 53.0
+phase = "escalating"
+rule = "candidate.escalated"
+state = "Blízcí jsou upozorněni"
+text = "Jonas to do minuty neodvolal."
+time = "10:53"
+
+[[extra.session.cases.moments.told]]
+located = true
+text = "Telefon hlásí možný náraz. Není to potvrzené a příčina není známá."
+who = "Partnerka"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Telefon hlásí možný náraz. Není to potvrzené a příčina není známá."
+who = "Kamarád"
+
+[[extra.session.cases]]
+digest = "sha256:8abf46219be06adc91d85552789f5bad1809076c6d7f17494f587e405b927542"
+id = "false-positive-cancellation"
+text = "Stejné hlášení jako při možném nárazu, ale Jonas ho za půl minuty odvolá. Nikdo se nic nedozví a jízda pokračuje."
+title = "Telefon jen upadl"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 52.0
+phase = "active"
+rule = "candidate.raised"
+state = "Jízda probíhá"
+text = "Telefon hlásí možný náraz. Jonas má minutu na to, aby ho odvolal."
+time = "10:52"
+told = []
+
+[[extra.session.cases.moments]]
+at = 52.5
+phase = "active"
+rule = "candidate.dismissed"
+state = "Jízda probíhá"
+text = "Jonas to odvolal: telefon mu jen upadl."
+time = "10:52"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "Jízda je ukončená"
+text = "Jonas jízdu ukončil: je zpátky."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:b24f955985eb2bada176d61502f40c0651461d548a7a214efd65f29380c07ab2"
+fixes = []
+id = "no-observer-available"
+text = "Od začátku nepřijde vůbec nic. Plán nic netvrdí a blízcí se po toleranci dozvědí jen to, že se nepodařilo navázat kontakt. Polohu nikdo nedostane."
+title = "Telefon se nepřihlásí"
+until = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "Jízda probíhá"
+text = "Domluvený čas začal."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 11.0
+phase = "paused_unknown"
+rule = "geo.stale"
+state = "Stav je neznámý"
+text = "Čerstvá poloha nepřišla. Kde Jonas je, není známo."
+time = "10:11"
+told = []
+
+[[extra.session.cases.moments]]
+at = 15.0
+phase = "paused_unknown"
+rule = "contact.unknown"
+state = "Stav je neznámý"
+text = "Telefon se přestal hlásit. Důvod není známý."
+time = "10:15"
+told = []
+
+[[extra.session.cases.moments]]
+at = 25.0
+phase = "escalating"
+rule = "contact.lost"
+state = "Blízcí jsou upozorněni"
+text = "Telefon se neozval ani v toleranci."
+time = "10:25"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Nepodařilo se navázat kontakt. Příčina není známá."
+who = "Partnerka"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Nepodařilo se navázat kontakt. Příčina není známá."
+who = "Kamarád"
+
+[extra.session.map]
+band = 21.7
+height = 139.0
+route = "M30 30 L320 30 L610 66.2"
+width = 640.0
+
 [extra.sheet]
 else_title = "Co se může stát"
 lead = "Jonas jezdí v sobotu sám na motorce. Za jízdy na telefon nesahá a nechce, aby se doma báli kvůli každé zastávce. Domluvil si proto čas, do kdy se ozve. Když ho zmešká, plán nejdřív ověří, že cesta k němu fungovala, a teprve pak chystá upozornění."

@@ -121,8 +121,13 @@ grand-finale safety check
 - `simulate` prints each step the engine recorded, who would be told what, the phase the session
   ended in and the digest of the trace. `--json` prints the result the browser's
   `safety_simulate` gives for the same files. Every alert is simulated; nothing is sent.
-- `route-deviation` leaves the agreed route and returns, in `lost-connectivity` the phone stops
-  reporting, and in `late-return` the rider misses the agreed end.
+- The ride's cases answer three questions first. `route-deviation` leaves the agreed route: the
+  contacts are told. In `position-unavailable` the phone reports but does not know where it is: the
+  state is unknown and nobody is told. In `missed-check-in` the rider is home but does not end the
+  ride: he is reminded, and five minutes later the contacts are told.
+- The [rider's page](https://korczis.github.io/grand-finale/en/for/motorcycle-riders/#session) shows
+  the same cases minute by minute. Its button replays the chosen one with the engine in your browser
+  and compares the digest with the recorded one.
 - `--session <session.json>` takes another session file. One that was changed after it was signed
   stays a draft and raises nothing, and the command exits with 1.
 - `check` replays every case of every session and exits with 1 when one does not end as it says.

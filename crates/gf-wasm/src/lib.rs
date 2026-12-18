@@ -19,7 +19,7 @@
 //! - `{"op": "safety_sign_test", "session": {...}, "by": "id"}`: the session approved by `by`
 //!   with its public test key, for the editor and the simulator only;
 //! - `{"op": "safety_simulate", "session": {...}, "scenario": {...}}`: one case replayed, the same
-//!   JSON as `grand-finale safety simulate --json`: `{"trace", "trace_digest", "failures"}`;
+//!   JSON as `grand-finale safety simulate --json`: `{"trace", "trace_digest", "moments", "failures"}`;
 //! - `{"op": "geo_sign_test", "observation": {...}}`: an observation signed with its observer's
 //!   test key, for synthetic tracks;
 //! - `{"op": "geo_evaluate", "session": {...}, "entries": [...], "now": "..."}`: the geo trace;

@@ -127,6 +127,919 @@ path = "en/rules/deliberate-confirmation/"
 status = "implemented"
 title = "A deliberate confirmation closes the cycle"
 
+[extra.session]
+data = "sim/session-motorcycle-ride.json"
+id = "motorcycle-ride"
+lead = "The challenge in the story asks once. For the ride itself Jonas can also agree on a watch: a route, a return by 12:00 and a phone that reports every 15 minutes. Choose what happens and move the time."
+limit = "This is a recording of a made-up ride, not a watch. An open page in a browser follows nobody, the position is invented and nobody receives anything."
+start = "10:00"
+title = "The ride, minute by minute"
+
+[[extra.session.cases]]
+digest = "sha256:371a955558217e09de117ae2dfeafa443c79c891928d0bc7da6015463f049340"
+id = "normal-completion"
+text = "Jonas rides the route and ends the ride himself at 11:58. Nobody else is told anything."
+title = "Back on time"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "The ride is over"
+text = "Jonas ended the ride: he is back."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:df6b04a2c251916f7dd3324d7f651ef2d139defc83797b80c00a882da30cf40f"
+id = "route-deviation"
+text = "At 11:10 the position is about 5 kilometres from the agreed route. The contacts learn that it is off the route and that the reason is unknown. Ten minutes later he is back."
+title = "Off the route"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 108.5
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 70.0
+phase = "attention"
+rule = "geo.deviation"
+state = "Something does not fit"
+text = "The position is off the agreed route. The reason is unknown."
+time = "11:10"
+
+[[extra.session.cases.moments.told]]
+located = true
+text = "The last position is off the route. The cause is unknown."
+who = "His partner"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "The last position is off the route. The cause is unknown."
+who = "A friend"
+
+[[extra.session.cases.moments]]
+at = 80.0
+phase = "active"
+rule = "geo.return"
+state = "The ride is on"
+text = "The position is on the agreed route again."
+time = "11:20"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "The ride is over"
+text = "Jonas ended the ride: he is back."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:0ec9722bfe1628f5cfe9456ba7b68119c0c7b5ea3fba6bdd2e40274bced27e58"
+id = "position-unavailable"
+text = "From 10:50 the phone reports but does not know where it is. A missing position does not mean that Jonas left the route. The state is unknown and nobody is alerted."
+title = "No position"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 50.0
+phase = "paused_unknown"
+rule = "geo.unavailable"
+state = "The state is unknown"
+text = "The phone reports, but it does not know its position."
+time = "10:50"
+told = []
+
+[[extra.session.cases.moments]]
+at = 51.0
+phase = "paused_unknown"
+rule = "geo.stale"
+state = "The state is unknown"
+text = "No recent position has arrived. Where Jonas is, is unknown."
+time = "10:51"
+told = []
+
+[[extra.session.cases.moments]]
+at = 60.0
+phase = "paused_unknown"
+rule = "geo.unavailable"
+state = "The state is unknown"
+text = "The phone reports, but it does not know its position."
+time = "11:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 70.0
+phase = "active"
+rule = "geo.fix"
+state = "The ride is on"
+text = "The position is known again."
+time = "11:10"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "The ride is over"
+text = "Jonas ended the ride: he is back."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:f31bbdd2ae30727c66cba1f17ce02fcea8840da235a495efd2efe6fef751d3b8"
+id = "lost-connectivity"
+text = "After 10:45 nothing arrives, not even a position. Only after the tolerance do the contacts learn that contact could not be established. At 11:20 the phone reports again."
+title = "The phone goes silent"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 51.0
+phase = "paused_unknown"
+rule = "geo.stale"
+state = "The state is unknown"
+text = "No recent position has arrived. Where Jonas is, is unknown."
+time = "10:51"
+told = []
+
+[[extra.session.cases.moments]]
+at = 60.0
+phase = "paused_unknown"
+rule = "contact.unknown"
+state = "The state is unknown"
+text = "The phone stopped reporting. The reason is unknown."
+time = "11:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 70.0
+phase = "escalating"
+rule = "contact.lost"
+state = "The contacts are alerted"
+text = "The phone did not report within the tolerance either."
+time = "11:10"
+
+[[extra.session.cases.moments.told]]
+located = true
+text = "Contact could not be established. The cause is unknown."
+who = "His partner"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Contact could not be established. The cause is unknown."
+who = "A friend"
+
+[[extra.session.cases.moments]]
+at = 80.0
+phase = "active"
+rule = "contact.restored"
+state = "The ride is on"
+text = "The phone is reporting again."
+time = "11:20"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "The ride is over"
+text = "Jonas ended the ride: he is back."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:55525ad68d7c3949ef273f4459472e76279e777d9828ce3d5a8a0100c64394e5"
+id = "late-return"
+text = "Jonas is back at 12:08. Only he was reminded; his contacts did not hear about the delay."
+title = "A little late"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 120.0
+phase = "checkin_pending"
+rule = "deadline.open"
+state = "Waiting for Jonas"
+text = "The time of return came and Jonas should check in."
+time = "12:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 121.0
+phase = "checkin_pending"
+rule = "geo.stale"
+state = "Waiting for Jonas"
+text = "No recent position has arrived. Where Jonas is, is unknown."
+time = "12:01"
+told = []
+
+[[extra.session.cases.moments]]
+at = 125.0
+phase = "attention"
+rule = "deadline.reminder"
+state = "Something does not fit"
+text = "Jonas has not checked in yet. Only he is reminded."
+time = "12:05"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Check in, or end the ride."
+who = "Jonas"
+
+[[extra.session.cases.moments]]
+at = 128.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "The ride is over"
+text = "Jonas ended the ride: he is back."
+time = "12:08"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:a636f305d4429581cfdc74cf744a6f7f07a8616862603861ddff2a787887d378"
+id = "missed-check-in"
+text = "At 12:00 the phone is home and reports, but Jonas did not end the ride. He is reminded, and at 12:10 his contacts learn of it too. A position at home confirms nothing by itself."
+title = "No check-in"
+until = 140.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 120.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 130.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 140.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 120.0
+phase = "checkin_pending"
+rule = "deadline.open"
+state = "Waiting for Jonas"
+text = "The time of return came and Jonas should check in."
+time = "12:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 125.0
+phase = "attention"
+rule = "deadline.reminder"
+state = "Something does not fit"
+text = "Jonas has not checked in yet. Only he is reminded."
+time = "12:05"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Check in, or end the ride."
+who = "Jonas"
+
+[[extra.session.cases.moments]]
+at = 130.0
+phase = "escalating"
+rule = "deadline.escalation"
+state = "The contacts are alerted"
+text = "The tolerance ran out and Jonas still has not checked in."
+time = "12:10"
+
+[[extra.session.cases.moments.told]]
+located = true
+text = "Jonas did not check in on time. The cause is unknown."
+who = "His partner"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Jonas did not check in on time. The cause is unknown."
+who = "A friend"
+
+[[extra.session.cases]]
+digest = "sha256:fa1805f7cd3d2b8a962b8e5ea5940312ef9066f48b05e96bd4cdd3611d36f695"
+id = "possible-incident"
+text = "At 10:52 the phone reports a possible impact. Jonas does not dismiss it within a minute, so his contacts learn of an unconfirmed report. Whether there was an accident, the plan does not know."
+title = "A possible impact"
+until = 60.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 52.0
+phase = "active"
+rule = "candidate.raised"
+state = "The ride is on"
+text = "The phone reports a possible impact. Jonas has a minute to dismiss it."
+time = "10:52"
+told = []
+
+[[extra.session.cases.moments]]
+at = 53.0
+phase = "escalating"
+rule = "candidate.escalated"
+state = "The contacts are alerted"
+text = "Jonas did not dismiss it within a minute."
+time = "10:53"
+
+[[extra.session.cases.moments.told]]
+located = true
+text = "The phone reports a possible impact. It is not confirmed and the cause is unknown."
+who = "His partner"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "The phone reports a possible impact. It is not confirmed and the cause is unknown."
+who = "A friend"
+
+[[extra.session.cases]]
+digest = "sha256:8abf46219be06adc91d85552789f5bad1809076c6d7f17494f587e405b927542"
+id = "false-positive-cancellation"
+text = "The same report as with a possible impact, but Jonas dismisses it after half a minute. Nobody is told anything and the ride goes on."
+title = "Only a dropped phone"
+until = 150.0
+
+[[extra.session.cases.fixes]]
+at = 0.0
+x = 30.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 10.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 20.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 30.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 40.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 50.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 60.0
+x = 610.0
+y = 66.2
+
+[[extra.session.cases.fixes]]
+at = 70.0
+x = 513.3
+y = 54.2
+
+[[extra.session.cases.fixes]]
+at = 80.0
+x = 416.7
+y = 42.1
+
+[[extra.session.cases.fixes]]
+at = 90.0
+x = 320.0
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 100.0
+x = 223.3
+y = 30.0
+
+[[extra.session.cases.fixes]]
+at = 110.0
+x = 126.7
+y = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 52.0
+phase = "active"
+rule = "candidate.raised"
+state = "The ride is on"
+text = "The phone reports a possible impact. Jonas has a minute to dismiss it."
+time = "10:52"
+told = []
+
+[[extra.session.cases.moments]]
+at = 52.5
+phase = "active"
+rule = "candidate.dismissed"
+state = "The ride is on"
+text = "Jonas dismissed it: he had only dropped the phone."
+time = "10:52"
+told = []
+
+[[extra.session.cases.moments]]
+at = 118.0
+phase = "resolved"
+rule = "completion.accepted"
+state = "The ride is over"
+text = "Jonas ended the ride: he is back."
+time = "11:58"
+told = []
+
+[[extra.session.cases]]
+digest = "sha256:b24f955985eb2bada176d61502f40c0651461d548a7a214efd65f29380c07ab2"
+fixes = []
+id = "no-observer-available"
+text = "Nothing arrives from the very start. The plan claims nothing, and after the tolerance the contacts learn only that contact could not be established. Nobody gets a position."
+title = "The phone never reports"
+until = 30.0
+
+[[extra.session.cases.moments]]
+at = 0.0
+phase = "active"
+rule = "session.start"
+state = "The ride is on"
+text = "The agreed time began."
+time = "10:00"
+told = []
+
+[[extra.session.cases.moments]]
+at = 11.0
+phase = "paused_unknown"
+rule = "geo.stale"
+state = "The state is unknown"
+text = "No recent position has arrived. Where Jonas is, is unknown."
+time = "10:11"
+told = []
+
+[[extra.session.cases.moments]]
+at = 15.0
+phase = "paused_unknown"
+rule = "contact.unknown"
+state = "The state is unknown"
+text = "The phone stopped reporting. The reason is unknown."
+time = "10:15"
+told = []
+
+[[extra.session.cases.moments]]
+at = 25.0
+phase = "escalating"
+rule = "contact.lost"
+state = "The contacts are alerted"
+text = "The phone did not report within the tolerance either."
+time = "10:25"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Contact could not be established. The cause is unknown."
+who = "His partner"
+
+[[extra.session.cases.moments.told]]
+located = false
+text = "Contact could not be established. The cause is unknown."
+who = "A friend"
+
+[extra.session.map]
+band = 21.7
+height = 139.0
+route = "M30 30 L320 30 L610 66.2"
+width = 640.0
+
 [extra.sheet]
 else_title = "What can happen"
 lead = "Jonas rides his motorcycle alone on Saturdays and does not touch his phone on the way. So he agreed on a time to check in. If he misses it, the plan first checks that the way to him worked, and only then prepares a notice."

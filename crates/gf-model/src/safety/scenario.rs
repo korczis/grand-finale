@@ -13,6 +13,7 @@
 use super::alert::{AlertEvent, Certainty, DeliveryState};
 use super::evaluate::{safety_evaluate, Item, SafetyEntry, SafetyTrace, StopKind, StopRequest};
 use super::lifecycle::Phase;
+use super::moments::{moments, Moment};
 use super::observe::{GeoObservation, ObservationKind, Provenance, GEO_EVIDENCE_SCHEMA};
 use super::point::Point;
 use super::session::{approve, Party, Precision, Recipient, SafetySession};
@@ -359,6 +360,8 @@ pub fn run_scenario(
 pub struct SafetyRun {
     pub trace: SafetyTrace,
     pub trace_digest: String,
+    /// The trace read for people: what happened, the phase and who was told what.
+    pub moments: Vec<Moment>,
     pub failures: Vec<String>,
 }
 
@@ -367,6 +370,7 @@ pub fn simulate(session: &SafetySession, sc: &SafetyScenario) -> Result<SafetyRu
     let (trace, failures) = run_scenario(session, sc)?;
     Ok(SafetyRun {
         trace_digest: trace.digest(),
+        moments: moments(&trace),
         trace,
         failures,
     })
