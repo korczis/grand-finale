@@ -70,6 +70,10 @@
     const background = [...document.querySelectorAll('body > nav, #main-content, body > a[href="#main"]')];
     const wide = window.matchMedia('(min-width: 1024px)');
     let wasOpen = false;
+    // The browser may drop the focus of a link that narrowing hides before the change is announced,
+    // so the sidebar remembers that it held it.
+    let held = false;
+    document.addEventListener('focusin', (event) => { held = drawer.contains(event.target); });
 
     const revealCurrent = () => {
       const current = scroll.querySelector('[aria-current="page"]');
@@ -104,7 +108,7 @@
     wide.addEventListener('change', () => {
       if (wide.matches && drawer.getAttribute('aria-modal') === 'true') {
         window.FlowbiteInstances.getInstance('Drawer', 'sidebar').hide();
-      } else if (!wide.matches && drawer.contains(document.activeElement)) {
+      } else if (!wide.matches && held) {
         toggle.focus({ preventScroll: true });
       }
       sync();
