@@ -61,11 +61,11 @@ status = "implemented"
 title = "Simulátor s virtuálním časem"
 
 [[extra.features]]
-description = "Sestav si plán jako schéma: kdo, kdy, za jakých podmínek. Ulož ho, vyexportuj a nech si hned spočítat, co by se stalo."
+description = "Uprav plán krok po kroku ve formuláři, ulož ho, vyexportuj a hned uvidíš, co by se stalo. Kreslení plánu jako schématu zatím není."
 id = "visual-editor"
 path = "funkce/vizualni-editor/"
 status = "implemented"
-title = "Vizuální editor plánu"
+title = "Editor plánu"
 
 [[extra.lessons]]
 description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
