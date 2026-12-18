@@ -102,15 +102,16 @@ test('the live check reads a file once, and what it could not read ahead it asks
     const get = async (url) => {
       got.push(url.slice(BASE.length));
       if (url.endsWith('dropped')) throw new Error('dropped');
+      if (url.endsWith('cut')) return { ok: true, text: async () => { throw new Error('cut'); } };
       return { ok: !url.endsWith('refused'), text: async () => `ahead ${url.slice(BASE.length)}` };
     };
-    await readAhead(['a', 'a', 'en/b', 'refused', 'dropped'], { live: true, get, dir, lanes: 2 });
-    expect(got.sort()).toEqual(['a', 'dropped', 'en/b', 'refused']);
+    await readAhead(['a', 'a', 'en/b', 'refused', 'dropped', 'cut'], { live: true, get, dir, lanes: 2 });
+    expect(got.sort()).toEqual(['a', 'cut', 'dropped', 'en/b', 'refused']);
     const asked = [];
     const ask = (rel) => { asked.push(rel); return `asked ${rel}`; };
     const text = (rel) => siteText(rel, { live: true, ask, dir });
-    expect(['a', 'en/b', 'refused', 'dropped', 'refused'].map(text)).toEqual(['ahead a', 'ahead en/b', 'asked refused', 'asked dropped', 'asked refused']);
-    expect(asked, 'each is asked for once').toEqual(['refused', 'dropped']);
+    expect(['a', 'en/b', 'refused', 'dropped', 'refused', 'cut'].map(text)).toEqual(['ahead a', 'ahead en/b', 'asked refused', 'asked dropped', 'asked refused', 'asked cut']);
+    expect(asked, 'each is asked for once').toEqual(['refused', 'dropped', 'cut']);
     expect(() => siteText('gone', { live: true, dir, ask: () => { throw new Error('404'); } })).toThrow('404');
     await readAhead(['c'], { live: false, get, dir });
     expect(fs.existsSync(path.join(dir, 'c')), 'the build on disk needs no copy').toBe(false);

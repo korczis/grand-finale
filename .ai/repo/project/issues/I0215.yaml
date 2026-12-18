@@ -9,11 +9,13 @@ objective: "The production check finishes inside its time limits without asking 
 why: "The production check of eb44d01a (run 50289064398, 2026-12-18) was red with 1658 tests passed and no fault in the site. One test read every page from production one by one, the ones with a drawing five times more: 2.3 minutes against a limit of 30 seconds. Another met one 503 on a file of a page that had itself answered 200, and I0212 asks again only for the page."
 scope:
   - "tests/e2e/"
+  - "site/static/js/gf-graph.js"
 depends_on: [I0212]
 acceptance_criteria:
   - "In the live check every page is read once at the start, in parallel, and all workers read that copy"
   - "A page is loaded again while the host answers it or one of its files with a 5xx, also at an address with a #"
   - "A 5xx that stays, any 404 and a 5xx a test planted itself are still seen by the test"
+  - "A step chosen before the way out of a connection has appeared is connected without an error"
 validation:
   - "npm run test:e2e"
 evidence_required:

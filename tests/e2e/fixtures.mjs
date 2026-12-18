@@ -42,7 +42,8 @@ export async function serveBuild(context) {
 // Text of a site file: from the build, or from production in live mode. A CDN edge that answers
 // 5xx or drops the connection right after a deploy is retried (3 times, 2 s apart, 30 s per try);
 // a 404 still fails at once.
-const CURL = ['-fsSL', '--retry', '3', '--retry-delay', '2', '--retry-connrefused', '--max-time', '30'];
+// Over HTTP/2 curl ends a 503 as a broken transfer (exit 56) and does not ask again; over 1.1 it does.
+const CURL = ['-fsSL', '--http1.1', '--retry', '3', '--retry-delay', '2', '--retry-connrefused', '--max-time', '30'];
 const curled = (rel) => execFileSync('curl', [...CURL, BASE + rel], { encoding: 'utf8' });
 
 /** What this run has read of the live site, shared by all its workers; coverage-setup.mjs empties it
@@ -67,8 +68,9 @@ export async function readAhead(rels, { live = LIVE, get = fetch, dir = LIVE_DIR
   await Promise.all(Array.from({ length: lanes }, async () => {
     while (left.length) {
       const rel = left.pop();
-      const res = await get(BASE + rel).catch(() => null);
-      if (res?.ok) keep(dir, rel, await res.text());
+      // A connection may drop before the answer or in the middle of it.
+      const text = await get(BASE + rel, { signal: AbortSignal.timeout(30_000) }).then((res) => (res.ok ? res.text() : null)).catch(() => null);
+      if (text !== null) keep(dir, rel, text);
     }
   }));
 }
