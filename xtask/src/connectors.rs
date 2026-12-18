@@ -1076,11 +1076,7 @@ pub fn write(root: &Path, reg: &Registry, out: &mut crate::util::Out) -> Result<
 pub type CardWriter<'a> = dyn FnMut(&str, &str, &str, &str, &str) -> Result<(), String> + 'a;
 
 /// Social cards for the atlas pages.
-pub fn cards(
-    reg: &Registry,
-    lang: &str,
-    write: &mut CardWriter,
-) -> Result<(), String> {
+pub fn cards(reg: &Registry, lang: &str, write: &mut CardWriter) -> Result<(), String> {
     let sec = reg.site.sections.get(lang);
     let k = |key: &str| sec.get(key).cloned().unwrap_or_default();
     for key in ["connectors", "connectors_detection", "connectors_release"] {
