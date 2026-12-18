@@ -70,35 +70,9 @@ state_label = "Předáno"
 title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "step-16:release.3", "release.2:release.3"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "step-16", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
 
 [extra.prev]
 path = "simulace/vypadek-kontaktu/"
@@ -130,7 +104,7 @@ title = "Běží jen autorizovaná revize plánu"
 [extra.sim]
 cycles = 1
 data = "sim/cancel-during-hold.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-cancel-during-hold.cs.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

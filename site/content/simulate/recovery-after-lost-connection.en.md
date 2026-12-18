@@ -94,39 +94,9 @@ state_label = "Paused"
 title = "Missing node agreement leads to a pause"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release", "release", "release"]
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "step-14:release.2", "release:release.2", "release.2:release.3", "step-17:release.4", "step-18:release.4", "release.3:release.4", "release.4:release.5"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3", "step-17", "step-18", "release.4", "release.5"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+11d", "+11d", "+11d1h", "+11d1h", "+11d1h", "+12d1h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "effected"
 
 [extra.prev]
 path = "en/simulate/confidential-bundle-release/"
@@ -151,7 +121,7 @@ title = "A safe path to an effect"
 [extra.sim]
 cycles = 1
 data = "sim/partition-recovery.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-partition-recovery.en.json"
 now = "2027-01-17T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

@@ -36,22 +36,8 @@ path = "pro-koho/na-cestach-bez-doprovodu/"
 title = "Sólo na cestách: odvolání poslané předem nestačí"
 
 [[extra.connectors_detection]]
-description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
-family = "detection"
-group = "channels"
-group_label = "Komunikační kanály"
-id = "sms-check-in"
-path = "konektory/detekce/potvrzeni-sms/"
-role = "transport"
-role_label = "přenos"
-sensitivity = "low"
-sensitivity_label = "nízká citlivost"
-status = "simulated"
-status_label = "simulováno"
-title = "Potvrzení přes SMS"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "Běh to skutečně používá"
 description = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: mluvili jsme spolu, nebo se mu nedovoláme. Rozhoduje shoda několika z nich, ne jeden hlas."
 family = "detection"
 group = "people"
@@ -66,6 +52,24 @@ status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
+
+[[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "Běh ukazuje stejné pravidlo"
+description = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. Doručenka ani přečtení zprávy nic nepotvrzují; platí jen tvoje odpověď."
+family = "detection"
+group = "channels"
+group_label = "Komunikační kanály"
+id = "sms-check-in"
+path = "konektory/detekce/potvrzeni-sms/"
+role = "transport"
+role_label = "přenos"
+sensitivity = "low"
+sensitivity_label = "nízká citlivost"
+status = "simulated"
+status_label = "simulováno"
+title = "Potvrzení přes SMS"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.crumbs]]
 label = "Domů"
@@ -90,53 +94,9 @@ status = "implemented"
 title = "Eskalace a ochranná lhůta"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
-nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "step-12:friends.2", "step-13:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-18:release.2", "step-19:release.2", "release:release.2", "step-21:release.3", "release.2:release.3"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "window.2", "policy", "friends", "friends", "step-12", "step-13", "friends.2", "quorum", "quorum", "release", "step-18", "step-19", "release.2", "step-21", "release.3"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+24d", "+24d", "+24d", "+24d", "+24d1h", "+24d1h", "+24d1h", "+24d12h", "+24d12h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -287,7 +247,7 @@ scenario = "early-stand-down"
 [extra.sim]
 cycles = 2
 data = "sim/early-stand-down.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-early-stand-down.cs.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"

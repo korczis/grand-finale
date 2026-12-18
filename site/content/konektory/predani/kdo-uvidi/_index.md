@@ -85,11 +85,6 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "server-agreement"
-path = "temata/shoda-serveru/"
-title = "Servery se musí shodnout"
-
-[[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"
 title = "Tvoje pravidla a meze"
@@ -98,6 +93,11 @@ title = "Tvoje pravidla a meze"
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [[extra.values]]
 count = 16

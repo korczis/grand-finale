@@ -8,9 +8,10 @@ title = "A prepared social media post, published by your plan"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/predani/prispevek-na-socialni-siti/"
 alt_lang = "cs"
+compare = "en/connectors/release/?cmp=social-post,blog-post,static-website,public-document"
 family = "release"
-graph = "gen/connector-social-post-en.svg"
 graph_alt = "Signal path: Authorized plan → Evidence evaluation → Authorization and fingerprint check → Post publication → Outcome record"
+graph_src = "gen/graph/connector-social-post.en.json"
 group = "publication"
 group_label = "Publication"
 id = "social-post"
@@ -252,10 +253,9 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
-[[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
+[extra.task]
+path = "en/connectors/release/#publish-prepared-content"
+title = "Publish prepared content"
 
 [extra.text]
 configure = ["Write the post and have someone close to you read it.", "Find out whether the network has its own legacy contact or memorialisation, and set it up.", "Make sure the post reveals no location, contacts or anything else that could endanger you or others.", "Give this effect a stricter quorum and a longer hold than a private delivery.", "Check in the simulation that a signed stand-down during the hold stops the publication."]
@@ -309,4 +309,46 @@ id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "confidential-bundle"
+label = "You stand down: nothing happens"
+n = 16
+offset = "+10d12h"
+path = "en/use-cases/confidential-bundle-release/"
+sim = "en/simulate/confidential-bundle-release/"
+step = "en/simulate/confidential-bundle-release/?step=16#s16"
+title = "A confidential bundle and a stand-down in the hold"
+watch = "The author stands the plan down during the hold and nothing is handed over."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "archive-handover"
+label = "Simulated effect (nothing is sent)"
+n = 16
+offset = "+11d1h"
+path = "en/use-cases/digital-archive-handover/"
+sim = "en/simulate/digital-archive-handover/"
+step = "en/simulate/digital-archive-handover/?step=16#s16"
+title = "Passing a digital archive to a designated recipient"
+watch = "The simulated handover of the archive to the named recipient; nothing is sent."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision before it"
+coverage_text = "Do not look for it in the simulation. You will see the decision it would wait for."
+id = "cautious-policy"
+label = "The policy proposes, the host checked bounds"
+n = 4
+offset = "+7d"
+path = "en/use-cases/cautious-policy/"
+sim = "en/simulate/cautious-policy/"
+step = "en/simulate/cautious-policy/?step=4#s4"
+title = "The same silence, a more cautious rule"
+watch = "The more cautious rule lets the first missed cycle pass and waits for the next."
 +++

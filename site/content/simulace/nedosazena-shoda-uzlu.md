@@ -76,39 +76,9 @@ state_label = "Čeká"
 title = "Pozdní odpověď cyklus zastaví"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met"]
-nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", "release", "release"]
-offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+11d", "+11d", "+11d1h", "+12d"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
-
-[[extra.player.path.cycles.path]]
-node = "release"
-outcome = "paused"
+edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:friends", "step-7:friends.2", "step-8:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-13:release.2", "release:release.2", "release.2:release.3", "step-16:release.4", "release.3:release.4", "release.4:release.5"]
+nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "release.2", "release.3", "step-16", "release.4", "release.5"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+11d", "+11d", "+11d1h", "+12d", "+12d"]
 
 [extra.prev]
 path = "simulace/obnova-po-ztrate-spojeni/"
@@ -126,7 +96,7 @@ title = "Shoda serverů na stejném stavu"
 [extra.sim]
 cycles = 1
 data = "sim/no-agreement.json"
-graph = "gen/graph/journalist.cs.json"
+graph = "gen/graph/run-no-agreement.cs.json"
 now = "2027-01-18T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -376,28 +346,8 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
-then = "Servery se neshodly: pauza"
-waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
-
-[[extra.steps]]
-at = "2027-01-14T09:00:00Z"
-cycle = 0
-detail = "no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
-engine_rule = "coordination.pause"
-intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením nebo pozdržením)"
-kind = "status"
-kind_label = "stav"
-label = "Servery se neshodly: pauza"
-n = 13
-node = "release"
-node_kind = "action"
-offset = "+10d"
 then = "Server plánu potvrzuje stejný stav"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
-
-[extra.steps.rule]
-path = "pravidla/shoda-uzlu/"
-title = "Shoda serverů na stejném stavu"
 
 [[extra.steps]]
 at = "2027-01-14T10:00:00Z"
@@ -408,7 +358,7 @@ intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením neb
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
-n = 14
+n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
@@ -424,7 +374,7 @@ intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením neb
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
-n = 15
+n = 14
 node = "release"
 node_kind = "action"
 offset = "+11d"
@@ -444,7 +394,7 @@ intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením neb
 kind = "request"
 kind_label = "požadavek"
 label = "Začíná kolo shody serverů"
-n = 16
+n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
@@ -460,7 +410,7 @@ intervene = "Ty (pozdní odpovědí nebo odvoláním) a servery (potvrzením neb
 kind = "accepted"
 kind_label = "přijato"
 label = "Server plánu potvrzuje stejný stav"
-n = 17
+n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
@@ -476,6 +426,26 @@ intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
 label = "Kolo bez shody"
+n = 17
+node = "release"
+node_kind = "action"
+offset = "+12d"
+then = "Servery se neshodly: pauza"
+waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.steps.rule]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.steps]]
+at = "2027-01-16T09:00:00Z"
+cycle = 0
+detail = "no agreement after 2 round(s): safe pause (1/2 acknowledgments by the deadline)"
+engine_rule = "coordination.pause"
+intervene = "Jen ty, novou autorizovanou revizí plánu"
+kind = "status"
+kind_label = "stav"
+label = "Servery se neshodly: pauza"
 n = 18
 node = "release"
 node_kind = "action"

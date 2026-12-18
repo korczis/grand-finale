@@ -8,9 +8,10 @@ title = "Potvrzení přes oznámení v mobilu jedním dotykem"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/mobile-push-check-in/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=mobile-push,passkey-webauthn,sms-check-in,email-check-in"
 family = "detection"
-graph = "gen/connector-mobile-push-cs.svg"
 graph_alt = "Cesta signálu: Ty a tvůj telefon → Služba oznámení → Ověření podpisu → Kontrola výzvy a okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-mobile-push.cs.json"
 group = "channels"
 group_label = "Komunikační kanály"
 id = "mobile-push"
@@ -105,7 +106,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -125,7 +126,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -223,19 +224,18 @@ path = "temata/potvrzeni/"
 title = "Vědomé potvrzení"
 
 [[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
-
-[[extra.tags]]
 id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
 [[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[extra.task]
+path = "konektory/detekce/#odpovedet-na-vyzvu"
+title = "Odpovědět na výzvu"
 
 [extra.text]
 configure = ["Nainstaluj aplikaci a spáruj ji s plánem.", "Nech aplikaci vytvořit klíč a zaregistruj jeho veřejnou část.", "Zapni oznámení a vyzkoušej si jednu odpověď.", "Přidej záložní kanál pro případ ztráty telefonu."]
@@ -288,4 +288,46 @@ id = "activity-not-proof"
 path = "scenare/aktivita-neni-potvrzeni/"
 sim = "simulace/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "activity-not-proof"
+label = "Aktivita zaznamenána, nepotvrzuje"
+n = 4
+offset = "+1d"
+path = "scenare/aktivita-neni-potvrzeni/"
+sim = "simulace/aktivita-neni-potvrzeni/"
+step = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+title = "Aktivita není potvrzení"
+watch = "Pouhá aktivita se zaznamená, ale jako potvrzení neplatí."
 +++

@@ -36,22 +36,8 @@ path = "en/for/solo-travellers/"
 title = "Travelling solo: a stand-down sent ahead is not enough"
 
 [[extra.connectors_detection]]
-description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
-family = "detection"
-group = "channels"
-group_label = "Communication channels"
-id = "sms-check-in"
-path = "en/connectors/detection/sms-check-in/"
-role = "transport"
-role_label = "transport"
-sensitivity = "low"
-sensitivity_label = "low sensitivity"
-status = "simulated"
-status_label = "simulated"
-title = "SMS check-in"
-use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
-
-[[extra.connectors_detection]]
+coverage = "direct"
+coverage_label = "The run really uses it"
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
 family = "detection"
 group = "people"
@@ -66,6 +52,24 @@ status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
 use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
+
+[[extra.connectors_detection]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
+family = "detection"
+group = "channels"
+group_label = "Communication channels"
+id = "sms-check-in"
+path = "en/connectors/detection/sms-check-in/"
+role = "transport"
+role_label = "transport"
+sensitivity = "low"
+sensitivity_label = "low sensitivity"
+status = "simulated"
+status_label = "simulated"
+title = "SMS check-in"
+use_cases = ["contact-outage", "regular-check-in", "late-reply", "forged-replies", "evening-walk", "planned-absence"]
 
 [[extra.crumbs]]
 label = "Home"
@@ -90,53 +94,9 @@ status = "implemented"
 title = "Escalation and grace periods"
 
 [extra.player]
-edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
-nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
+edges = ["", "", "step-3:window", "challenge:window", "window:confirmed", "confirmed:challenge.2", "confirmed:challenge.2", "challenge.2:window.2", "window.2:policy", "policy:friends", "policy:friends", "step-12:friends.2", "step-13:friends.2", "friends:friends.2", "friends.2:quorum", "friends.2:quorum", "quorum:release", "step-18:release.2", "step-19:release.2", "release:release.2", "step-21:release.3", "release.2:release.3"]
+nodes = ["challenge", "challenge", "step-3", "window", "confirmed", "challenge.2", "challenge.2", "window.2", "policy", "friends", "friends", "step-12", "step-13", "friends.2", "quorum", "quorum", "release", "step-18", "step-19", "release.2", "step-21", "release.3"]
 offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+24d", "+24d", "+24d", "+24d", "+24d1h", "+24d1h", "+24d1h", "+24d12h", "+24d12h"]
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "confirmed"
-
-[[extra.player.path.cycles.path]]
-node = "confirmed"
-outcome = "closed"
-
-[[extra.player.path.cycles]]
-
-[[extra.player.path.cycles.path]]
-node = "schedule"
-outcome = "due"
-
-[[extra.player.path.cycles.path]]
-node = "challenge"
-outcome = "issued"
-
-[[extra.player.path.cycles.path]]
-node = "window"
-outcome = "elapsed"
-
-[[extra.player.path.cycles.path]]
-node = "policy"
-outcome = "escalate"
-
-[[extra.player.path.cycles.path]]
-node = "friends"
-outcome = "collected"
-
-[[extra.player.path.cycles.path]]
-node = "quorum"
-outcome = "met"
 
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
@@ -251,7 +211,7 @@ offset = "+24d1h"
 times = 1
 
 [[extra.sheet.moments]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 offset = "+24d12h"
 times = 1
 
@@ -287,7 +247,7 @@ scenario = "early-stand-down"
 [extra.sim]
 cycles = 2
 data = "sim/early-stand-down.json"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-early-stand-down.en.json"
 now = "2027-01-31T09:00:00Z"
 plan = "journalist"
 plan_digest = "sha256:45e13ab1a86efd2184562ba2beb0539b793ad545a22e829073d262404d30e5e2"
@@ -652,7 +612,7 @@ node = "release"
 node_kind = "action"
 offset = "+24d1h"
 then = "A node acknowledges the same state"
-waiting = "The principal stands down: nothing happens (+24d12h)"
+waiting = "You stand down: nothing happens (+24d12h)"
 
 [[extra.steps]]
 at = "2027-01-28T10:00:00Z"
@@ -668,7 +628,7 @@ node = "release"
 node_kind = "action"
 offset = "+24d1h"
 then = "The plan's nodes agree; the hold runs"
-waiting = "The principal stands down: nothing happens (+24d12h)"
+waiting = "You stand down: nothing happens (+24d12h)"
 
 [[extra.steps]]
 at = "2027-01-28T10:00:00Z"
@@ -683,8 +643,8 @@ n = 20
 node = "release"
 node_kind = "action"
 offset = "+24d1h"
-then = "The principal stands down: nothing happens"
-waiting = "The principal stands down: nothing happens (+24d12h)"
+then = "You stand down: nothing happens"
+waiting = "You stand down: nothing happens (+24d12h)"
 
 [extra.steps.rule]
 path = "en/rules/node-agreement/"
@@ -698,7 +658,7 @@ engine_rule = "cancel.stand_down"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
 node = "release"
 node_kind = "action"

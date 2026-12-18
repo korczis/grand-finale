@@ -8,9 +8,10 @@ title = "Potvrzení přes Telegram bota"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "en/connectors/detection/telegram-bot-check-in/"
 alt_lang = "en"
+compare = "konektory/detekce/?cmp=telegram-bot,matrix-check-in,team-chat-check-in"
 family = "detection"
-graph = "gen/connector-telegram-bot-cs.svg"
 graph_alt = "Cesta signálu: Ty a tvůj účet → Telegram a bot → Kontrola účtu a kódu → Kontrola výzvy a okna → Pravidlo plánu"
+graph_src = "gen/graph/connector-telegram-bot.cs.json"
 group = "channels"
 group_label = "Komunikační kanály"
 id = "telegram-bot"
@@ -98,7 +99,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Provozní příručka infrastruktury"
-use_cases = ["archive-handover", "confidential-bundle", "contact-outage"]
+use_cases = ["archive-handover", "confidential-bundle", "contact-outage", "maintainer-handover"]
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
@@ -118,7 +119,7 @@ sensitivity_label = "vysoká citlivost"
 status = "proposed"
 status_label = "navrženo"
 title = "Provozní předání"
-use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
+use_cases = ["archive-handover", "contact-outage", "cautious-policy", "maintainer-handover"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
@@ -249,6 +250,10 @@ id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
 
+[extra.task]
+path = "konektory/detekce/#odpovedet-na-vyzvu"
+title = "Odpovědět na výzvu"
+
 [extra.text]
 configure = ["Otevři konverzaci s botem plánu a spáruj ji kódem z nastavení.", "Zapni si v Telegramu heslo pro dvoufázové ověření.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Přidej druhý kanál pro případ, že Telegram přestane být dostupný."]
 demo = "Tento kanál zatím simulace nepokrývá. Že zkopírovaná stará zpráva neprojde, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
@@ -300,4 +305,46 @@ id = "contact-outage"
 path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "forged-replies"
+label = "Důkaz odmítnut"
+n = 11
+offset = "+17d"
+path = "scenare/podvrzene-odpovedi/"
+sim = "simulace/podvrzene-odpovedi/"
+step = "simulace/podvrzene-odpovedi/?step=11#s11"
+title = "Podvržená a znovu použitá odpověď"
+watch = "Odpověď s cizím kódem výzvy je odmítnuta a nic neuzavře."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "regular-check-in"
+label = "Vědomé potvrzení přijato"
+n = 3
+offset = "+2d"
+path = "scenare/bezne-potvrzeni/"
+sim = "simulace/bezne-potvrzeni/"
+step = "simulace/bezne-potvrzeni/?step=3#s3"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+watch = "Platná odpověď na výzvu je přijata a uzavře cyklus."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí, do kterého by vstupovalo"
+coverage_text = "V simulaci ho nehledej. Uvidíš rozhodnutí, které padlo bez něj."
+id = "contact-outage"
+label = "Neznámý stav: pozorování neúplné"
+n = 3
+offset = "+7d1h"
+path = "scenare/vypadek-kontaktu/"
+sim = "simulace/vypadek-kontaktu/"
+step = "simulace/vypadek-kontaktu/?step=3#s3"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+watch = "Prokazatelně zdravý byl jen jeden kanál ze tří a potřeba jsou dva: stav je neznámý, a proto se plán pozastaví místo účinku."
 +++

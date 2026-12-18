@@ -8,9 +8,10 @@ title = "Checking in with a message signed by your wallet key"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/podepsana-zprava-na-blockchainu/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=blockchain-signed-message,pgp-signed-challenge,git-signed-commit"
 family = "detection"
-graph = "gen/connector-blockchain-signed-message-en.svg"
 graph_alt = "Signal path: You and your wallet → Blockchain → Signature check → Challenge and window check → The plan's rule"
+graph_src = "gen/graph/connector-blockchain-signed-message.en.json"
 group = "crypto"
 group_label = "Cryptographic proof"
 id = "blockchain-signed-message"
@@ -164,6 +165,10 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
+[extra.task]
+path = "en/connectors/detection/#confirm-with-a-signature"
+title = "Confirm with a signature"
+
 [extra.text]
 configure = ["Create a separate address just for check-ins and register it.", "Sign a test challenge to make sure your wallet can produce the signature.", "Choose how often a challenge comes and how long you have to answer; allow for network queues.", "Decide whether a public timing trail is acceptable, or choose another channel."]
 demo = "The automated activity simulation shows an ordinary wallet transaction during the window. The host records it and refuses it as confirmation, just like a commit or a scheduled post."
@@ -215,4 +220,46 @@ id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"
 title = "A regular check-in: you answer and nothing happens"
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "activity-not-proof"
+label = "Activity recorded, confirms nothing"
+n = 4
+offset = "+1d"
+path = "en/use-cases/activity-is-not-proof/"
+sim = "en/simulate/activity-is-not-proof/"
+step = "en/simulate/activity-is-not-proof/?step=4#s4"
+title = "Activity is not confirmation"
+watch = "Mere activity is recorded, and does not count as a confirmation."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "forged-replies"
+label = "Evidence rejected"
+n = 11
+offset = "+17d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=11#s11"
+title = "Forged and replayed replies"
+watch = "A reply carrying another challenge's code is rejected and closes nothing."
+
+[[extra.walks]]
+coverage = "intended"
+coverage_label = "Not built yet; the run shows the decision it would feed"
+coverage_text = "Do not look for it in the simulation. You will see the decision made without it."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
 +++

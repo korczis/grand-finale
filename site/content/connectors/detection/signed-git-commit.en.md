@@ -8,9 +8,10 @@ title = "Checking in with a signed Git commit"
 adapters_source = "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/adapters.rs"
 alt = "konektory/detekce/podepsany-git-commit/"
 alt_lang = "cs"
+compare = "en/connectors/detection/?cmp=git-signed-commit,pgp-signed-challenge,passkey-webauthn,signed-webhook"
 family = "detection"
-graph = "gen/connector-git-signed-commit-en.svg"
 graph_alt = "Signal path: You and your key → Forge and repository → Signature check → Challenge and window check → The plan's rule"
+graph_src = "gen/graph/connector-git-signed-commit.en.json"
 group = "crypto"
 group_label = "Cryptographic proof"
 id = "git-signed-commit"
@@ -227,6 +228,10 @@ id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
 
+[extra.task]
+path = "en/connectors/detection/#confirm-with-a-signature"
+title = "Confirm with a signature"
+
 [extra.text]
 configure = ["Pick the repository and branch you will answer in.", "Register the public half of the key you sign commits with.", "Choose how often a challenge comes and how long the window for an answer stays open.", "Try one timely, one late and one forged answer in the simulation."]
 demo = "The forged and replayed replies simulation shows the host refusing a reply with someone else's signature and an old reply to a past challenge, and why the cycle stays open."
@@ -278,4 +283,46 @@ id = "late-reply"
 path = "en/use-cases/late-reply/"
 sim = "en/simulate/late-reply/"
 title = "A late reply stops the cycle"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "forged-replies"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+1d"
+path = "en/use-cases/forged-replies/"
+sim = "en/simulate/forged-replies/"
+step = "en/simulate/forged-replies/?step=3#s3"
+title = "Forged and replayed replies"
+watch = "Deliberate confirmation accepted"
+
+[[extra.walks]]
+coverage = "direct"
+coverage_label = "The run really uses it"
+coverage_text = "The step that opens is the work of this very part of the plan."
+id = "regular-check-in"
+label = "Deliberate confirmation accepted"
+n = 3
+offset = "+2d"
+path = "en/use-cases/regular-check-in/"
+sim = "en/simulate/regular-check-in/"
+step = "en/simulate/regular-check-in/?step=3#s3"
+title = "A regular check-in: you answer and nothing happens"
+watch = "A valid answer to the challenge is accepted and closes the cycle."
+
+[[extra.walks]]
+coverage = "explains"
+coverage_label = "The run shows the same rule"
+coverage_text = "The step that opens shows the rule this part follows, not the part itself at work."
+id = "late-reply"
+label = "Valid late reply: stand-down"
+n = 8
+offset = "+8d"
+path = "en/use-cases/late-reply/"
+sim = "en/simulate/late-reply/"
+step = "en/simulate/late-reply/?step=8#s8"
+title = "A late reply stops the cycle"
+watch = "A late but valid answer stops the escalation already under way."
 +++

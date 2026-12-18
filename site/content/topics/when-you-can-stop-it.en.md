@@ -8,8 +8,8 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 69
-graphs = ["gen/graph/journalist.en.json"]
+count = 64
+graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
 lang = "en"
@@ -22,7 +22,7 @@ title_tag = "When you can stop it · Grand Finale"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-cancel-during-hold.en.json"
 id = "cancel-during-hold"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
@@ -34,18 +34,18 @@ title = "You stop it during the hold"
 at = "2027-01-14T21:00:00Z"
 cycle = 0
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-16:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
-node = "release"
+node = "step-16"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+10d12h"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -55,7 +55,7 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 16
 offset = "+10d12h"
 
@@ -75,7 +75,7 @@ title = "A confidential bundle and a stand-down in the hold"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-late-confirmation.en.json"
 id = "late-confirmation"
 nodes = ["schedule", "challenge", "window", "policy", "friends"]
 released = []
@@ -87,7 +87,7 @@ title = "You reply late"
 at = "2027-01-12T09:00:00Z"
 cycle = 0
 detail = "a valid response to this cycle's challenge arrived after the window: it stands the cycle down"
-edge = "policy:escalate"
+edge = "step-8:friends.2"
 engine_rule = "evidence.accepted.late_confirmation"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -96,9 +96,9 @@ kind = "accepted"
 kind_label = "accepted"
 label = "Valid late reply: stand-down"
 n = 8
-node = "friends"
+node = "step-8"
 node_kind = "attestation"
-node_name = "Friends are asked"
+node_name = "Accepted"
 offset = "+8d"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -128,7 +128,7 @@ title = "A late reply stops the cycle"
 [[extra.cases]]
 end = "cancelled"
 end_label = "Stopped by you"
-graph = "gen/graph/journalist.en.json"
+graph = "gen/graph/run-early-stand-down.en.json"
 id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
@@ -140,18 +140,18 @@ title = "You send the stand-down early, then again in time"
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "quorum:met"
+edge = "step-21:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
 intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
-node = "release"
+node = "step-21"
 node_kind = "action"
-node_name = "A pre-approved effect"
+node_name = "Accepted"
 offset = "+24d12h"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
@@ -161,7 +161,7 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
-label = "The principal stands down: nothing happens"
+label = "You stand down: nothing happens"
 n = 21
 offset = "+24d12h"
 
@@ -324,11 +324,6 @@ path = "en/connectors/detection/sensitivity/critical/"
 title = "Sensitivity: critical sensitivity · Detection connectors"
 
 [[extra.groups.items]]
-description = "Repositories, releases, web pages, domains and runbooks: who takes over a project, and what may be made public. Release connectors with this value: 8."
-path = "en/connectors/release/group/code/"
-title = "Group: Code, repositories and infrastructure · Release connectors"
-
-[[extra.groups.items]]
 description = "Websites, posts, documents and archives for anyone. A publication cannot be taken back, so it has the strictest conditions. Release connectors with this value: 7."
 path = "en/connectors/release/group/publication/"
 title = "Group: Publication · Release connectors"
@@ -342,16 +337,6 @@ title = "What it does: public disclosure · Release connectors"
 description = "Anyone can see the result. So it needs the strictest checks, and it never involves a secret. Release connectors with this value: 9."
 path = "en/connectors/release/visibility/public/"
 title = "Who can see it: public · Release connectors"
-
-[[extra.groups.items]]
-description = "The challenge comes as a text message and you reply with the code in it. A delivery report or a read message confirms nothing; only your reply does."
-path = "en/connectors/detection/sms-check-in/"
-title = "SMS check-in: reply with the code from the challenge"
-
-[[extra.groups.items]]
-description = "The challenge appears as a notification on your phone and you confirm it by unlocking and signing in the app. Seeing the notification confirms nothing."
-path = "en/connectors/detection/mobile-push-check-in/"
-title = "Check in from a phone notification with one tap"
 
 [[extra.groups.items]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
@@ -379,11 +364,6 @@ path = "en/connectors/release/repository-visibility-change/"
 title = "Making a private repository public if you go silent"
 
 [[extra.groups.items]]
-description = "The plan asks the forge to transfer chosen repositories to the successor you named. The transfer follows the forge's rules and the successor has to accept it."
-path = "en/connectors/release/repository-transfer-to-successor/"
-title = "Transferring a repository to a successor under forge rules"
-
-[[extra.groups.items]]
 description = "The plan invites a person you chose to repositories or a team with the smallest role that is enough. The access can be revoked at any time; ownership stays yours."
 path = "en/connectors/release/collaborator-access-grant/"
 title = "Repository access for a trusted collaborator"
@@ -402,11 +382,6 @@ title = "A project page on GitHub Pages, published by your plan"
 description = "A written guide to what runs where, how to shut it down safely, what to renew and who pays, delivered encrypted only to the people you named. No passwords in it."
 path = "en/connectors/release/infrastructure-runbook-handover/"
 title = "A server runbook for whoever takes your infrastructure over"
-
-[[extra.groups.items]]
-description = "When you stop checking in, your successor receives a map of what runs and the roles prepared for them. No secret in the clear, no change to anything running."
-path = "en/connectors/release/operational-handover/"
-title = "Operational handover: who takes over your servers and services"
 
 [[extra.groups.items]]
 description = "Each recipient gets only their own part, encrypted for them: family the letters, a partner the operations, a lawyer the documents. One decision, separate delivery."
@@ -479,6 +454,11 @@ path = "en/connectors/release/public-evidence-archive/"
 title = "A public evidence archive with fingerprints, under strict rules"
 
 [[extra.groups.items]]
+description = "The plan sends a signed, minimal event to a system you named. What happens next is the receiver's decision. No secrets travel in it."
+path = "en/connectors/release/external-workflow-webhook/"
+title = "A signed event that triggers someone else's system or workflow"
+
+[[extra.groups.items]]
 description = "The password to an account with no emergency access goes only to a named person, encrypted for them on your own device. It is changed after the handover."
 path = "en/connectors/release/credential-handover/"
 title = "Handing over a password to someone you trust"
@@ -492,11 +472,6 @@ title = "Handing over PGP and cryptographic keys to a successor"
 description = "Two-factor backup codes go only to a named person, encrypted for them on your device. Once used, the service issues new ones and the old ones stop working."
 path = "en/connectors/release/recovery-codes/"
 title = "Recovery codes and backup keys for the people close to you"
-
-[[extra.groups.items]]
-description = "The safest route to your passwords: emergency access in the password manager itself. The plan only tells your named contact when to ask; it holds no password."
-path = "en/connectors/release/password-manager-emergency-access/"
-title = "Password manager emergency access, with no password handed over"
 
 [[extra.groups.items]]
 description = "Everything your successor needs to take over your accounts, in one bundle encrypted for them on your device. One rule, one handover, then every secret changes."

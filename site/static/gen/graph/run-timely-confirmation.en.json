@@ -1,0 +1,201 @@
+{
+  "edges": [
+    {
+      "from": "step-3",
+      "from_label": "Git: Deliberate confirmation accepted",
+      "id": "step-3:window",
+      "outcome": "+2d",
+      "to": "window",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "challenge",
+      "from_label": "A journalist on assignment: Challenge issued (simulated)",
+      "id": "challenge:window",
+      "outcome": "+2d",
+      "to": "window",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "window",
+      "from_label": "The window ends confirmed",
+      "id": "window:confirmed",
+      "outcome": "+2d",
+      "to": "confirmed",
+      "to_label": "The cycle closed in peace"
+    },
+    {
+      "from": "confirmed",
+      "from_label": "The cycle closed in peace",
+      "id": "confirmed:challenge.2",
+      "outcome": "+14d",
+      "to": "challenge.2",
+      "to_label": "Challenge issued (simulated)"
+    },
+    {
+      "from": "step-8",
+      "from_label": "SMS: Deliberate confirmation accepted",
+      "id": "step-8:window.2",
+      "outcome": "+15d",
+      "to": "window.2",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "challenge.2",
+      "from_label": "Challenge issued (simulated)",
+      "id": "challenge.2:window.2",
+      "outcome": "+15d",
+      "to": "window.2",
+      "to_label": "The window ends confirmed"
+    },
+    {
+      "from": "window.2",
+      "from_label": "The window ends confirmed",
+      "id": "window.2:confirmed.2",
+      "outcome": "+15d",
+      "to": "confirmed.2",
+      "to_label": "The cycle closed in peace"
+    }
+  ],
+  "lang": "en",
+  "nodes": [
+    {
+      "id": "challenge",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "A journalist on assignment: Challenge issued (simulated)",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "A journalist on assignment: Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge",
+      "id": "step-3",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "Git: Deliberate confirmation accepted",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Git: Deliberate confirmation accepted",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "The window ends confirmed",
+      "outcomes": [
+        "+2d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The window ends confirmed",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "confirmed",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "The cycle closed in peace",
+      "outcomes": [
+        "+14d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The cycle closed in peace",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "challenge.2",
+      "kind": "challenge",
+      "kind_name": "A check-in request",
+      "kind_text": "Issues a fresh, cycle-bound challenge on the chosen channels.",
+      "label": "Challenge issued (simulated)",
+      "outcomes": [
+        "+15d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "Challenge issued (simulated)",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "after": "challenge.2",
+      "id": "step-8",
+      "kind": "complete",
+      "kind_name": "Accepted",
+      "kind_text": "Evidence that passed its checks when it came.",
+      "label": "SMS: Deliberate confirmation accepted",
+      "outcomes": [
+        "+15d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "SMS: Deliberate confirmation accepted",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "window.2",
+      "kind": "window",
+      "kind_name": "Time to reply",
+      "kind_text": "Waits for deliberate confirmation; silence counts only with channel health verified for the whole window.",
+      "label": "The window ends confirmed",
+      "outcomes": [
+        "+15d"
+      ],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The window ends confirmed",
+      "terminal": false,
+      "unwired": []
+    },
+    {
+      "id": "confirmed.2",
+      "kind": "complete",
+      "kind_name": "End of the cycle",
+      "kind_text": "Closes the cycle: confirmed resets the miss counter, missed increments it.",
+      "label": "The cycle closed in peace",
+      "outcomes": [],
+      "source": "crates/gf-engine/src/eval.rs",
+      "source_url": "https://github.com/korczis/grand-finale/blob/main/crates/gf-engine/src/eval.rs",
+      "status": "implemented",
+      "status_label": "implemented in the simulated core",
+      "sub": "The cycle closed in peace",
+      "terminal": true,
+      "unwired": []
+    }
+  ],
+  "plan": "run-timely-confirmation",
+  "schema": "grand-finale.graph/v1"
+}
