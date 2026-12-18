@@ -110,7 +110,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Člověk z rodiny, kterého jsi určil jako nouzový kontakt, může podepsat, co ví: je v nemocnici, ozval se mi. Jeho slovo je důkaz, ne povolení."
@@ -275,6 +275,26 @@ visibility_label = "omezený okruh"
 [[extra.simulated_by]]
 kind = "typ účinku"
 ref = "effect.simulated_notify"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
 
 [extra.text]
 configure = ["Vyber kanál, který opravdu čtou ti, kdo mají převzít práci.", "Napiš zprávu: že nejsi k zastižení, kdo přebírá co a kde je postup. Bez tajemství.", "Vytvoř webhook jen pro tento kanál a ulož jeho adresu na hostitele plánu.", "Pošli zkušební zprávu a dej týmu vědět, co by jednou znamenala."]

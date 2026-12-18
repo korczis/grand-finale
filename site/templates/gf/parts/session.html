@@ -43,7 +43,7 @@
     <p class="mt-2 max-w-3xl text-base text-body">{{ c.text }}</p>
     <ol class="mt-4 space-y-2">
       {%- for m in c.moments %}
-      <li class="rounded-base border-s-4 bg-neutral-primary p-3 sm:p-4" :class="minute < {{ m.at }} ? 'border-default' : 'border-brand'" :aria-current="id === '{{ c.id }}' && now.at === {{ m.at }} && now.rule === '{{ m.rule }}' ? 'step' : false" data-session-moment="{{ m.rule }}">
+      <li class="rounded-e-base border-s-4 bg-neutral-primary p-3 sm:p-4" :class="minute < {{ m.at }} ? 'border-default' : 'border-brand'" :aria-current="id === '{{ c.id }}' && now.at === {{ m.at }} && now.rule === '{{ m.rule }}' ? 'step' : false" data-session-moment="{{ m.rule }}">
         <p class="flex flex-wrap items-baseline gap-x-3 text-base"><a href="?case={{ c.id }}&minute={{ m.at }}#session" @click.prevent="go(Math.ceil({{ m.at }}))" class="inline-flex min-h-11 items-center font-mono font-semibold text-fg-brand hover:underline">{{ m.time }}</a><span class="text-heading">{{ m.text }}</span></p>
         {%- if m.told %}
         <ul class="mt-1 space-y-1 text-base text-body">
@@ -59,7 +59,7 @@
   {%- endfor %}
   <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2" x-cloak>
     <button type="button" @click="check()" class="{{ btn }}" data-session-check>{{ trans(key="session_check", lang=lang) }}</button>
-    <p class="min-w-0 text-base text-body" aria-live="polite" data-session-result :data-same="same">
+    <p class="min-w-0 text-base text-body" aria-live="polite" data-session-result :data-same="same === null ? null : String(same)">
       <span x-show="same === true">✓ {{ trans(key="session_same", lang=lang) }}</span>
       <span x-show="same === false">✕ {{ trans(key="session_differs", lang=lang) }}</span>
       <span x-show="error" class="text-fg-danger" x-text="error"></span>

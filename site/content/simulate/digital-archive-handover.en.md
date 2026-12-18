@@ -78,7 +78,7 @@ outcome = "effected"
 [extra.prev]
 path = "en/simulate/no-answer-after-a-ride/"
 state = "effected"
-state_label = "Handed over"
+state_label = "People told"
 title = "No answer after a motorcycle ride"
 
 [[extra.rules]]
@@ -129,6 +129,7 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-family-archive-handover.svg"
 trace_digest = "sha256:56c39fb425e0cea1350740c20c1f6907cb2498180c0dc27f09cc2d16ce5f4dc9"
+worded = "effected"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -472,6 +473,26 @@ id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
 title = "A digital legacy you stay in control of"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 
 [extra.use_case]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."

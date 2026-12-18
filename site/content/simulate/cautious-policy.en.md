@@ -131,6 +131,7 @@ state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-cautious-policy.svg"
 trace_digest = "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -480,6 +481,16 @@ id = "self-hosters"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"
 title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [extra.use_case]
 description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."

@@ -78,8 +78,11 @@ test('the time moves by moments, by a link, by itself and is kept in the address
   await page.goto(BASE + PAGES[1][1]);
   await pick(page, 'late-return');
   await expect(page).toHaveURL(/case=late-return&minute=125/);
-  await page.locator('[data-session-prev]').click();
-  await expect(clock(page)).toHaveText('12:00');
+  // His last position came at 11:50, so at 12:01 it was no longer recent; the time of return was 12:00.
+  for (const at of ['12:01', '12:00']) {
+    await page.locator('[data-session-prev]').click();
+    await expect(clock(page)).toHaveText(at);
+  }
   await page.locator('[data-session-story="late-return"] [data-session-moment="completion.accepted"] a').click();
   await expect(clock(page)).toHaveText('12:08');
   await page.locator('[data-session-next]').click();

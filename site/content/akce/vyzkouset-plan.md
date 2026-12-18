@@ -215,6 +215,26 @@ path = "pravidla/bezpecna-cesta-k-ucinku/"
 status = "implemented"
 title = "Bezpečná cesta k účinku"
 
+[[extra.tags]]
+id = "rehearsal"
+path = "temata/zkouska-nanecisto/"
+title = "Zkouška nanečisto"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
 [[extra.trace]]
 id = "cycle."
 label = "Cyklus uzavřen"

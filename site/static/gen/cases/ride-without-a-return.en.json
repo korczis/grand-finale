@@ -7,7 +7,7 @@
     "edge": "window:elapsed",
     "engine_rule": "effect.simulated_safety_notice",
     "gate": "released",
-    "gate_label": "It went out (in the simulation only)",
+    "gate_label": "The notice went out (in the simulation only)",
     "intervene": "Nobody: the effect ran and history is not rewritten",
     "kind": "intent",
     "kind_label": "effect intent",
@@ -21,7 +21,7 @@
     "waiting": "The simulated effect ran; the plan has ended"
   },
   "end": "effected",
-  "end_label": "The handover happens (simulated)",
+  "end_label": "The chosen people get a notice (simulated)",
   "graph": "gen/graph/motorcycle-ride.en.json",
   "id": "ride-without-a-return",
   "moments": [
@@ -87,7 +87,24 @@
     ]
   },
   "plan_digest": "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41",
-  "released": [],
+  "released": [
+    {
+      "at": "2027-06-12T13:12:00Z",
+      "effect_id": "fx-e3c7436572c53ca6",
+      "kind": "simulated_safety_notice",
+      "kind_label": "A safety notice (simulated)",
+      "offset": "+3h12m",
+      "reason": "SIMULATED safety notice: unable to establish contact. The cause is unknown.",
+      "recipient_labels": [
+        "partner",
+        "friend"
+      ],
+      "recipients": [
+        "partner",
+        "friend"
+      ]
+    }
+  ],
   "schema": "grand-finale.case/v1",
   "steps": [
     {
@@ -201,7 +218,7 @@
       "edge": "window:elapsed",
       "engine_rule": "coordination.ack",
       "gate": "released",
-      "gate_label": "It went out (in the simulation only)",
+      "gate_label": "The notice went out (in the simulation only)",
       "intervene": "Nobody: the effect ran and history is not rewritten",
       "kind": "accepted",
       "kind_label": "accepted",
@@ -221,7 +238,7 @@
       "edge": "window:elapsed",
       "engine_rule": "coordination.agreed",
       "gate": "released",
-      "gate_label": "It went out (in the simulation only)",
+      "gate_label": "The notice went out (in the simulation only)",
       "intervene": "Nobody: the effect ran and history is not rewritten",
       "kind": "outcome",
       "kind_label": "outcome",
@@ -245,7 +262,7 @@
       "edge": "window:elapsed",
       "engine_rule": "effect.simulated_safety_notice",
       "gate": "released",
-      "gate_label": "It went out (in the simulation only)",
+      "gate_label": "The notice went out (in the simulation only)",
       "intervene": "Nobody: the effect ran and history is not rewritten",
       "kind": "intent",
       "kind_label": "effect intent",
@@ -262,7 +279,7 @@
   "story": {
     "path": "en/simulate/no-answer-after-a-ride/",
     "state": "effected",
-    "state_label": "Handed over",
+    "state_label": "People told",
     "title": "No answer after a motorcycle ride"
   },
   "title": "No answer after a motorcycle ride",

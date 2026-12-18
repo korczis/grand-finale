@@ -64,4 +64,24 @@ title = "Self-hosted check-in and escalation workflows"
 description = "A detailed paper on Grand Finale: the plan model, evidence, friends' quorum, server agreement, formal proofs, the threat model, simulation results and limits."
 path = "en/about/paper/"
 title = "Silence Is Not Evidence: The Design of Grand Finale"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
 +++

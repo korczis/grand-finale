@@ -10,6 +10,7 @@
 # Site (scripts/site-build.mjs): node_modules, generated content, vendored JS, CSS and the build.
 /node_modules
 /site/static/social
+/site/static/api
 /site/static/wasm
 /site/static/vendor
 /site/static/css

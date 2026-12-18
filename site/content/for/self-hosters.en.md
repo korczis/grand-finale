@@ -669,11 +669,11 @@ path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
 [[extra.related_audiences]]
-description = "Shares: Node agreement on the same state"
-id = "motorcycle-riders"
-image = "gen/audience-ride.svg"
-path = "en/for/motorcycle-riders/"
-title = "Riding alone: people you chose learn you did not check in"
+description = "Shares: Node agreement on the same state · Simulator with virtual time"
+id = "walking-home"
+image = "gen/audience-lamplight.svg"
+path = "en/for/walking-home-at-night/"
+title = "Walking home at night: a missed check-in tells your people"
 
 [[extra.rules]]
 description = "Independent nodes acknowledge the same revision, cycle, action, round, evidence position and deadline. A differing view fails the round; then the plan pauses."
@@ -823,6 +823,21 @@ name = "Vít"
 paragraph = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 perex = "Vít does not trust a system he cannot read. Before he gives it anything real, he switches off two of three nodes in the simulation and watches what the plan does. It stops. One node alone must not decide."
 sentence = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "en/topics/rehearsal/"
+title = "Rehearsing the plan"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
 
 [extra.use_case]
 description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."

@@ -21,6 +21,7 @@ and verify all of it from source.
 | Actions: R1, node agreement, hold, stand-down, effect ids, replay recovery | `eval.rs`, `adapters.rs` | [[Actions and Recovery]] |
 | Coordination rounds, partitions, what distribution still needs | `eval.rs`, `sim.rs` | [[Coordination and Distribution]] |
 | Simulator and WASM: `grand-finale.scenario/v1`, `gf_call` ABI, the browser editor | `sim.rs`, `crates/gf-wasm`, `site/static/js/gf-sim.js` | [[WASM and Browser Editor]] |
+| JSON API, the public tools, WebMCP and the MCP server | `registry/tools.toml`, `xtask/src/api.rs`, `scripts/mcp-server.mjs` | [[API and Tools]] |
 | Adapter traits and registry | `crates/gf-engine/src/adapters.rs` | [[Adapter Authoring]] |
 | CLI: `grand-finale validate, describe, digest, sign, simulate, evaluate, check` | `crates/gf-cli` | [[Build and Verify]] |
 | One plan from the site to your own machine, step by step | `tests/e2e/first-person.spec.mjs` | [[One Plan in Browser and CLI]] |
@@ -29,6 +30,7 @@ and verify all of it from source.
 | Decision records | `docs/adr/`, `.ai/repo/adrs/` | [[ADR Index]] |
 | AlgoGlyph, Majordomus, Prismatic | `Cargo.toml`, `.ai/`, `.githooks/` | [[Ecosystem Dependencies]] |
 | Milestones and issues on record | `.ai/repo/project/` | [[Roadmap]] |
+| Features, and every place that shows each one | `registry/features.toml`, `xtask/src/presence.rs` | [[Features]] |
 | Terms | | [[Glossary]] |
 | Repository tree, one page per folder | `README.md` in every folder | sidebar, "Repository tree" |
 

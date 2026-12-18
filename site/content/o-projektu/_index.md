@@ -26,7 +26,7 @@ path = "pravidla/"
 
 [[extra.facts]]
 label = "situací k přehrání"
-n = 21
+n = 22
 path = "jak-to-funguje/"
 
 [[extra.facts]]
@@ -76,6 +76,26 @@ label = "Jedním odstavcem"
 minutes = 1
 text = "Grand Finale je otevřený projekt, který převádí rozhodnutí člověka do plánu, jejž lze přečíst, ověřit a přehrát. Plán se pravidelně ptá, jestli jsi v pořádku. Když neodpovíš, nejdřív zjistí, zda výzva vůbec mohla dorazit, a teprve pak se zeptá lidí, které jsi vybral. K předání dojde jen tehdy, když se shodne dost přátel, když totéž vidí nezávislé servery a když během ochranné lhůty nikdo plán nezastaví. Kterýkoli krok, který nejde ověřit, vede k pozastavení, ne k odhadu. Rozhoduje malé jádro bez přístupu k síti, hodinám a náhodě, takže stejný plán a stejné důkazy dají vždy stejný výsledek, v příkazové řádce i v prohlížeči. Bezpečnostní pravidla jsou navíc popsaná formálním modelem se strojově kontrolovanými důkazy. Projekt je ve fázi simulace: nic neposílá, nic nezveřejňuje a nemá chránit skutečného člověka v ohrožení."
 words = 130
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 +++
 ### Proč to vzniká
 

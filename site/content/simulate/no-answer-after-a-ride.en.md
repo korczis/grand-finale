@@ -92,12 +92,12 @@ now = "2027-06-12T16:00:00Z"
 plan = "motorcycle-ride"
 plan_digest = "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41"
 reason = "the simulated effect was produced; the plan ends"
-released = []
 scenario = "ride-without-a-return"
 state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 timeline = "gen/timeline-ride-without-a-return.svg"
 trace_digest = "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2"
+worded = "notified"
 
 [[extra.sim.intents]]
 at = "2027-06-12T10:00:00Z"
@@ -110,6 +110,16 @@ recipient_labels = ["rider"]
 recipients = ["rider"]
 
 [[extra.sim.intents]]
+at = "2027-06-12T13:12:00Z"
+effect_id = "fx-e3c7436572c53ca6"
+kind = "simulated_safety_notice"
+kind_label = "A safety notice (simulated)"
+offset = "+3h12m"
+reason = "SIMULATED safety notice: unable to establish contact. The cause is unknown."
+recipient_labels = ["partner", "friend"]
+recipients = ["partner", "friend"]
+
+[[extra.sim.released]]
 at = "2027-06-12T13:12:00Z"
 effect_id = "fx-e3c7436572c53ca6"
 kind = "simulated_safety_notice"
@@ -265,6 +275,26 @@ id = "motorcycle-riders"
 image = "gen/audience-ride.svg"
 path = "en/for/motorcycle-riders/"
 title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "en/topics/server-agreement/"
+title = "Servers must agree"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [extra.use_case]
 description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."

@@ -226,6 +226,10 @@
       { selector: 'edge.fallback', style: { 'line-style': 'dashed', 'line-dash-pattern': [5, 4], opacity: 0.7 } },
       { selector: 'node.node:selected', style: { 'border-width': 3, 'border-color': brand } },
       { selector: '.dim', style: { opacity: 0.22 } },
+      // Without the grey slab Cytoscape lays over a pressed card.
+      { selector: 'node:active', style: { 'overlay-opacity': 0 } },
+      { selector: '.far', style: { opacity: 0.3 } },
+      { selector: 'node.aim', style: { 'border-width': 4, 'border-color': brand } },
       { selector: 'node.on', style: { 'border-width': 2.5, 'border-color': brand } },
       { selector: 'edge.on', style: { width: 3, 'line-color': brand, 'target-arrow-color': brand, opacity: 1 } },
       { selector: 'node.port.on', style: { 'background-color': brand, color: brand, opacity: 1 } },
@@ -273,6 +277,10 @@
       found: [],
       home: 1,
       from: null,
+      // The connection being drawn (`node`, `outcome`, and `asked` when a button began it) and
+      // the line from its port to the pointer.
+      wiring: null,
+      aim: null,
       pinch: null,
       finger: { x: 0, y: 0, swiped: false },
       hintTimer: null,
@@ -287,6 +295,8 @@
         // A graph the page hides has no width to lay out for; showing it fires this again.
         this.ro = new ResizeObserver(() => this.cy && this.$refs.canvas.clientWidth && this.draw());
         window.addEventListener('gf:step', (ev) => {
+          // A graph opened on its own step explains that step, whatever a player beside it does.
+          if (focus && !live) return;
           // The inspector explains the node the reader chose; a step elsewhere ends that choice.
           if (this.selected && this.selected.id !== ev.detail.node) this.select('', false);
           this.mark(ev.detail.node, ev.detail.edge);
@@ -338,6 +348,8 @@
       async show(g) {
         this.graph = g;
         this.trace(null);
+        // A connection begun in the earlier plan may start at a step this one does not have.
+        this.unwire();
         if (!this.cy) return;
         await this.draw();
         if (this.selected) this.select(this.selected.id, false);
@@ -395,6 +407,7 @@
         if (this.traced) this.trace(this.traced);
         if (this.now) this.mark(this.now, this.via);
         this.flag(this.found);
+        if (this.wiring) this.offer();
         this.fig.dataset.dir = dir;
         this.fig.dataset.scale = this.cy.zoom().toFixed(2);
       },
@@ -486,9 +499,27 @@
         ev.preventDefault();
         act();
       },
-      /** A mouse or pen drag pans; a touch is left to touch(). */
+      /** A mouse or pen drag pans, or draws a connection when it starts at an outcome's port; a
+       * touch is left to touch(). */
       drag(ev) {
         if (ev.pointerType === 'touch') return;
+        const r = this.$refs.canvas.getBoundingClientRect();
+        const at = { x: ev.clientX - r.left, y: ev.clientY - r.top };
+        if (this.aim) {
+          this.draws(ev, at);
+          return;
+        }
+        const port = !this.from && this.port(at);
+        this.$refs.canvas.style.cursor = port ? 'crosshair' : '';
+        if (ev.type === 'pointerdown' && ev.button === 0 && port) {
+          const { x, y } = port.renderedPosition();
+          this.wire(port.data('node'), port.data('text'));
+          this.aim = { x1: x, y1: y, x2: x, y2: y };
+          // Full screen pans by itself, and the release may come outside the canvas.
+          this.cy.userPanningEnabled(false);
+          this.$refs.canvas.setPointerCapture(ev.pointerId);
+          return;
+        }
         if (ev.type === 'pointerdown' && ev.button === 0) {
           this.from = { x: ev.clientX, y: ev.clientY };
           // A swipe before it says nothing about this click.
@@ -501,6 +532,70 @@
           return;
         }
         this.from = null;
+      },
+      /** The port of an outcome at a point of the canvas, in a plan that can be edited. */
+      port(at) {
+        if (!live || !this.cy || !this.graph.nodes[0].next) return null;
+        const far = (p) => Math.hypot(p.renderedPosition('x') - at.x, p.renderedPosition('y') - at.y);
+        return this.cy.nodes('.port').toArray().filter((p) => far(p) <= 12).sort((a, b) => far(a) - far(b))[0];
+      },
+      /** Begin a connection from an outcome: the steps it may lead to stay bright. */
+      wire(node, outcome, asked = false) {
+        this.wiring = { node, outcome, asked, says: this.graph.nodes.find((n) => n.id === node).says[outcome] };
+        this.offer();
+        if (!asked) return;
+        // The button asked is gone with the inspector; the way out takes its place.
+        this.$nextTick(() => {
+          this.fig.querySelector('[data-graph-unwire]').focus({ preventScroll: true });
+          this.$refs.canvas.scrollIntoView({ block: 'nearest' });
+        });
+      },
+      /** Whether the reader is asked to choose a step. Nothing around the drawing changes while a
+       * line is drawn: in full screen the drawing would move from under the pointer. */
+      asking() {
+        return this.wiring && !this.aim;
+      },
+      offer() {
+        this.cy.nodes('.node').forEach((n) => n.toggleClass('far', !this.leads(n.id())));
+      },
+      /** Whether the connection being drawn may lead to a step; the editor says which may follow. */
+      leads(id) {
+        return this.graph.nodes.find((n) => n.id === this.wiring.node).next.includes(id);
+      },
+      /** The line follows the pointer, and the release over a step connects it. A press and
+       * release in place leaves the choice open for the next click; a release elsewhere ends it. */
+      draws(ev, at) {
+        const over = this.cy.nodes('.node').toArray().find((n) => {
+          const b = n.renderedBoundingBox({ includeLabels: false });
+          return at.x >= b.x1 && at.x <= b.x2 && at.y >= b.y1 && at.y <= b.y2 && this.leads(n.id());
+        });
+        this.cy.nodes('.aim').removeClass('aim');
+        if (ev.type === 'pointermove') {
+          if (over) over.addClass('aim');
+          Object.assign(this.aim, { x2: at.x, y2: at.y });
+          return;
+        }
+        const moved = Math.hypot(at.x - this.aim.x1, at.y - this.aim.y1) > 12;
+        this.aim = null;
+        this.cy.userPanningEnabled(this.full);
+        if (over) this.connect(over.id());
+        else if (moved) this.unwire();
+      },
+      /** The chosen step ends the connection; the editor changes the plan and draws it again. */
+      connect(to) {
+        const { node, outcome } = this.wiring;
+        this.unwire();
+        // The step it starts at stays chosen, so what the editor says about it is in view.
+        this.select(node, false);
+        window.dispatchEvent(new CustomEvent('gf:wire', { detail: { node, outcome, to } }));
+      },
+      /** No connection is being drawn any more. */
+      unwire() {
+        const asked = this.wiring && this.wiring.asked;
+        this.wiring = null;
+        this.aim = null;
+        if (this.cy) this.cy.nodes().removeClass('far aim');
+        if (asked) this.$refs.canvas.focus({ preventScroll: true });
       },
       toggleFull() {
         this.full = !this.full;
@@ -539,6 +634,11 @@
       /** A reader chose a node (a tap, the text version, the inspector): select it and say so,
        * so a simulation on the page can move to the step on it. */
       pick(id, center) {
+        // While a connection is drawn, the choice is the step it leads to.
+        if (this.wiring) {
+          if (this.leads(id)) this.connect(id);
+          return;
+        }
         // Without the drawing the text version still moves the simulation.
         if (this.cy) this.select(id, center);
         window.dispatchEvent(new CustomEvent('gf:node', { detail: { node: id } }));

@@ -1,0 +1,143 @@
+// node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test, { after } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { check, main } from './api-gate.mjs';
+
+const SITE = 'https://x.test/s/';
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'gf-api-gate-'));
+after(() => fs.rmSync(TMP, { recursive: true }));
+const put = (dir, files) => {
+  for (const [f, body] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true });
+    fs.writeFileSync(path.join(dir, f), typeof body === 'string' ? body : JSON.stringify(body));
+  }
+};
+const api = (f) => `${SITE}api/v1/${f}`;
+const open = { type: 'object' };
+
+// One rule, one term and one scenario in two languages, complete and correct.
+function planted() {
+  const docs = { 'index.json': {}, 'schemas/index.json': { ...open }, 'schemas/tools.json': { ...open } };
+  const pages = {};
+  const content = {};
+  const kinds = { rules: 'r', terms: 't', scenarios: 's' };
+  for (const k of Object.keys(kinds)) docs[`schemas/${k}.json`] = { type: 'object', required: ['title', 'url'] };
+  for (const lang of ['cs', 'en']) {
+    const url = { rules: `${SITE}${lang}/r/`, terms: `${SITE}${lang}/g/#t`, scenarios: `${SITE}${lang}/r/?case=s` };
+    const items = [];
+    for (const [k, id] of Object.entries(kinds)) {
+      const file = `${lang}/${k}/${id}.json`;
+      const text = k === 'terms' ? { title: 'T', description: 'A term' } : { title: `${k} ${lang}`, description: 'D' };
+      docs[file] = { ...text, url: url[k], api: api(file), data: { see: `[r](${SITE}${lang}/r/)` } };
+      docs[`${lang}/${k}/index.json`] = { count: 1, items: [{ api: api(file) }] };
+      items.push({ api: api(file) });
+    }
+    docs[`${lang}/index.json`] = { count: 3, items };
+    docs[`${lang}/tools.json`] = { tools: [{ name: 'look', inputSchema: { type: 'object', properties: { id: { type: 'string' } } }, outputSchema: open, engine: ['simulate'], annotations: { readOnlyHint: true, consequentialHint: false } }] };
+    pages[`${lang}/r/index.html`] = `<link href="${api(`${lang}/rules/r.json`)}"><main><h1>rules ${lang}</h1></main>`;
+    pages[`${lang}/g/index.html`] = '<main><p id="t">T</p></main>';
+    content[`${lang}/r.md`] = `+++\ntitle = "rules ${lang}"\ndescription = "D"\n[extra]\nkind = "rule"\nid = "r"\nlang = "${lang}"\npath = "${lang}/r/"\n+++\n`;
+    content[`${lang}/g.md`] = `+++\ntitle = "G"\n[extra]\nkind = "glossary"\nlang = "${lang}"\npath = "${lang}/g/"\n[[extra.groups]]\n[[extra.groups.terms]]\nid = "t"\nname = "T"\ndefinition = "A term"\n+++\n`;
+  }
+  const lang = { name: 'lang', schema: { enum: ['cs', 'en'] } };
+  const get = (ref) => ({ get: { responses: { 200: { content: { 'application/json': { schema: ref ? { $ref: `./schemas/${ref}.json` } : open } } } } } });
+  const paths = { '/index.json': get(), '/openapi.json': get(), '/{lang}/index.json': { ...get('index'), parameters: [lang] }, '/{lang}/tools.json': { ...get('tools'), parameters: [lang] },
+    '/schemas/{name}.json': { ...get(), parameters: [{ name: 'name', schema: { enum: [...Object.keys(kinds), 'index', 'tools'] } }] } };
+  for (const [k, id] of Object.entries(kinds)) paths[`/{lang}/${k}/{id}.json`] = { ...get(k), parameters: [lang, { name: 'id', schema: { enum: [id, 'index'] } }] };
+  docs['openapi.json'] = { openapi: '3.1.1', servers: [{ url: `${SITE}api/v1` }], paths };
+  return { docs, pages, content, scenarios: { 's.scenario.json': {} } };
+}
+
+let n = 0;
+// The findings after one change to the planted site.
+function judged(change = () => {}) {
+  const t = planted();
+  change(t);
+  const root = path.join(TMP, String(n++));
+  put(path.join(root, 'public/api/v1'), t.docs);
+  put(path.join(root, 'public'), t.pages);
+  put(path.join(root, 'content'), t.content);
+  put(path.join(root, 'scenarios'), t.scenarios);
+  const at = { dir: path.join(root, 'public'), site: SITE, content: path.join(root, 'content'), scenarios: path.join(root, 'scenarios'), pageKinds: { rule: 'rules' } };
+  return { at, findings: check(at) };
+}
+const finds = (pattern, change) => {
+  const { findings } = judged(change);
+  assert.ok(findings.some((f) => pattern.test(f)), `${pattern} not in:\n${findings.join('\n')}`);
+};
+
+test('a complete API passes', () => assert.deepEqual(judged().findings, []));
+
+test('an entry without its document is refused, whatever kind it is', () => {
+  for (const f of ['en/rules/r.json', 'cs/terms/t.json', 'en/scenarios/s.json']) finds(new RegExp(`^${f}: the entry has no document`), (t) => delete t.docs[f]);
+  finds(/^cs\/scenarios\/new.json: the entry has no document/, (t) => { t.scenarios['new.scenario.json'] = {}; });
+  finds(/a page of kind moon has an id and no kind of document/, (t) => { t.content['en/m.md'] = t.content['en/r.md'].replace('"rule"', '"moon"').replace('en/r/', 'en/m/'); });
+  finds(/the site has no API/, (t) => delete t.docs['index.json']);
+});
+
+test('a document that is not what the page says is refused', () => {
+  const rule = (change) => (t) => change(t.docs['en/rules/r.json'], t);
+  finds(/its title is not the page's/, rule((d) => { d.title = 'Other'; }));
+  finds(/its description is not the page's/, rule((d) => { d.description = 'Other'; }));
+  finds(/its address is/, rule((d) => { d.url = `${SITE}en/g/`; }));
+  finds(/its page does not point to it/, rule((d, t) => { t.pages['en/r/index.html'] = '<main>rules en</main>'; }));
+  finds(/its page does not show its title/, rule((d, t) => { t.pages['en/r/index.html'] = `<link href="${d.api}"><main></main>`; }));
+});
+
+test('a list that misses a document, miscounts or names nothing is refused', () => {
+  finds(/en\/index.json does not list it/, (t) => { t.docs['en/index.json'].items.pop(); });
+  finds(/it counts 3 and lists 2/, (t) => { t.docs['en/index.json'].items.pop(); });
+  finds(/no page or fixture has this entry/, (t) => { t.docs['en/rules/x.json'] = t.docs['en/rules/r.json']; });
+  finds(/nothing answers .*gone\//, (t) => { t.docs['en/rules/r.json'].data = { url: `${SITE}en/gone/` }; });
+  finds(/nothing answers .*#gone/, (t) => { t.docs['en/rules/r.json'].data = { text: `see [x](${SITE}en/g/#gone)` }; });
+  finds(/nothing answers .*no.svg/, (t) => { t.docs['en/rules/r.json'].data = { url: `${SITE}no.svg` }; });
+});
+
+test('a document outside its schema and a schema nobody wrote are refused', () => {
+  finds(/en\/rules\/r.json: \/ must have required property 'extra'/, (t) => { t.docs['schemas/rules.json'].required.push('extra'); });
+  finds(/there is no schema rules/, (t) => { delete t.docs['schemas/rules.json']; });
+});
+
+test('an OpenAPI that describes other files is refused', () => {
+  const spec = (change) => (t) => change(t.docs['openapi.json']);
+  finds(/not OpenAPI 3.1/, spec((s) => { s.openapi = '3.0.0'; }));
+  finds(/there is no en\/rules\/more.json/, spec((s) => { s.paths['/{lang}/rules/{id}.json'].parameters[1].schema.enum.push('more'); }));
+  finds(/openapi.json does not describe it/, spec((s) => { delete s.paths['/{lang}/tools.json']; }));
+  finds(/no schema .\/schemas\/gone.json/, spec((s) => { s.paths['/index.json'].get.responses[200].content['application/json'].schema = { $ref: './schemas/gone.json' }; }));
+});
+
+test('a tool without a schema, with an effect or with a key is refused', () => {
+  const tool = (change) => (t) => ['cs', 'en'].forEach((l) => change(t.docs[`${l}/tools.json`].tools[0]));
+  finds(/tool look: inputSchema/, tool((t) => { delete t.inputSchema; }));
+  finds(/tool look: outputSchema/, tool((t) => { t.outputSchema = { type: 'nothing' }; }));
+  finds(/'release' names an effect or a secret/, tool((t) => { t.name = 'release_now'; }));
+  finds(/'key' names an effect or a secret/, tool((t) => { t.inputSchema.properties.private_key = { type: 'string' }; }));
+  finds(/it asks the engine to sign_test/, tool((t) => { t.engine = ['sign_test']; }));
+  finds(/not declared read-only/, tool((t) => { t.annotations.readOnlyHint = false; }));
+  finds(/the languages have different tools/, (t) => { t.docs['cs/tools.json'].tools = []; });
+});
+
+test('nothing private is published', () => {
+  const leak = (s, what) => finds(what, (t) => { t.docs['en/rules/r.json'].data = { s }; });
+  leak('/Users/someone/x', /a local path/);
+  leak('printer.local', /a machine name/);
+  leak('10.1.2.3', /a network address/);
+  leak('someone@mail.test', /a mail address/);
+});
+
+test('the command line reports and exits', () => {
+  const said = [];
+  const log = (s) => said.push(s);
+  assert.equal(main([], log, log), 2);
+  const good = judged().at;
+  const args = (at) => [at.dir, '--site', SITE, '--content', at.content, '--scenarios', at.scenarios];
+  assert.equal(main(args(good), log, log), 0);
+  assert.equal(main(args(judged((t) => delete t.docs['en/rules/r.json']).at), log, log), 1);
+  assert.match(said.at(-1), /finding\(s\)/);
+  assert.equal(spawnSync(process.execPath, [fileURLToPath(new URL('./api-gate.mjs', import.meta.url))]).status, 2);
+});

@@ -42,6 +42,13 @@ image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
+[[extra.audiences]]
+description = "Arjunova stanice u jezera posílá data sama, a plán proto její provoz nepovažuje za Arjunovu odpověď."
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -141,6 +148,26 @@ use_cases = ["forged-replies", "activity-not-proof", "regular-check-in"]
 [[extra.simulated_by]]
 kind = "typ důkazu"
 ref = "evidence.activity"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "rehearsal"
+path = "temata/zkouska-nanecisto/"
+title = "Zkouška nanečisto"
 
 [extra.text]
 configure = ["Zaregistruj zařízení nebo úlohu, která se má ozývat.", "Rozhodni, jestli má heartbeat sloužit jako zpráva o zdraví zařízení, nebo jen jako záznam v deníku.", "Nastav vedle něj skutečnou výzvu s podepsanou odpovědí."]

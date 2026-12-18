@@ -320,7 +320,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Emergency escalation"
-use_cases = ["friend-confirmation", "contact-outage", "cautious-policy"]
+use_cases = ["friend-confirmation", "contact-outage", "cautious-policy", "evening-walk"]
 visibility = "recipients"
 visibility_label = "recipients only"
 
@@ -772,6 +772,7 @@ state = "paused"
 state_label = "Paused: waiting for a person and a new authorized revision"
 timeline = "gen/timeline-cautious-policy.svg"
 trace_digest = "sha256:fe5a4b3a9e78d5bfd631822b07c124b7fd721b922621bd8e64c054d6cf15adb5"
+worded = "paused"
 
 [[extra.sim.intents]]
 at = "2027-01-04T09:00:00Z"
@@ -1116,4 +1117,14 @@ name = "Tomáš"
 paragraph = "Tomáš missed the first challenge, and the plan only closed the cycle and tried again. After 14 days a second challenge went out and again there was no answer. Only now did his friends get a request, with 5 days to sign. Ana and Ben signed that they could not reach Tomáš, and Cyril signed nothing. With the usual rule two signatures would do. Here it takes three, so the plan stopped and waits for a person."
 perex = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
 sentence = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 +++

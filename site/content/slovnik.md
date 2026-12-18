@@ -76,6 +76,10 @@ path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
 title = "Důvěryhodné kontakty"
 
@@ -176,6 +180,14 @@ title = "Běžné potvrzení: odpovíš a nic se neděje"
 [[extra.groups.terms.uses]]
 path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
+
+[[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
 
 [[extra.groups.terms.uses]]
 path = "funkce/duveryhodne-kontakty/"
@@ -390,6 +402,10 @@ path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
 
 [[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
 path = "funkce/pravidelne-vyzvy/"
 title = "Pravidelné výzvy"
 
@@ -494,6 +510,10 @@ path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups.terms.uses]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.groups.terms.uses]]
 path = "funkce/pravidelne-vyzvy/"
 title = "Pravidelné výzvy"
 
@@ -550,6 +570,10 @@ title = "Pozdní odpověď cyklus zastaví"
 [[extra.groups.terms.uses]]
 path = "scenare/bezne-potvrzeni/"
 title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/vedome-potvrzeni/"
@@ -780,6 +804,10 @@ path = "scenare/opatrna-politika/"
 title = "Stejné mlčení, opatrnější pravidlo"
 
 [[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
 path = "pravidla/neznamy-stav/"
 title = "Neznámý stav není mlčení"
 
@@ -852,6 +880,10 @@ path = "scenare/aktivita-neni-potvrzeni/"
 title = "Aktivita není potvrzení"
 
 [[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
 path = "pravidla/atestace-pritele/"
 title = "Přítel potvrzuje pod vlastní identitou"
 
@@ -900,6 +932,10 @@ path = "scenare/predani-projektu-nastupci/"
 title = "Předání projektu jmenovanému nástupci"
 
 [[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.groups.terms.uses]]
 path = "funkce/eskalace-a-ochranna-lhuta/"
 title = "Eskalace a ochranná lhůta"
 
@@ -932,6 +968,10 @@ other = "stand-down"
 [[extra.groups.terms.uses]]
 path = "scenare/predani-duverneho-balicku/"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.groups.terms.uses]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.groups.terms.uses]]
 path = "pravidla/vedome-potvrzeni/"
@@ -1090,4 +1130,24 @@ other = "test key"
 [[extra.groups.terms.uses]]
 path = "funkce/simulator/"
 title = "Simulátor s virtuálním časem"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "confirmation"
+path = "temata/potvrzeni/"
+title = "Vědomé potvrzení"
 +++

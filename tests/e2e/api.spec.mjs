@@ -1,0 +1,213 @@
+// The API page and its tools (I0065, I0080, rule project.public-data-has-an-api): the console
+// drives every tool by hand, a browser with WebMCP is offered the same tools on every page, one
+// without loads nothing for them, and the digest a reader sees is the engine's own.
+import { BASE, expect, siteText, test } from './fixtures.mjs';
+
+const PAGES = { cs: 'api/', en: 'en/api/' };
+const json = (rel) => JSON.parse(siteText(rel));
+const tools = json('api/v1/en/tools.json').tools;
+const scenario = tools.find((t) => t.name === 'simulate_scenario').example.scenario;
+const published = json(`sim/${scenario}.json`).expect.trace_digest;
+
+// WebMCP as the draft of 2026-12-16 defines it: window.toolManager, whose registerTool resolves,
+// and refuses a name it already holds.
+const fakeWebMcp = (refuse = false) => {
+  const held = new Map();
+  window.webmcp = { held, waited: 0 };
+  Object.defineProperty(window, 'toolManager', { value: {
+    waitForToolsUntil(p) { window.webmcp.waited += 1; p.catch(() => {}); },
+    async registerTool(tool) {
+      if (refuse) throw new DOMException('tools are not allowed here', 'NotAllowedError');
+      const { description, inputSchema, outputSchema } = tool.naturalLanguageProperties;
+      if (held.has(tool.name) || !description || !inputSchema || !outputSchema) throw new DOMException(tool.name, 'InvalidStateError');
+      held.set(tool.name, tool);
+    },
+  } });
+};
+const card = (page, name) => page.locator(`[data-tool="${name}"]`);
+const run = async (page, name) => {
+  await card(page, name).locator('[data-run]').click();
+  await expect(card(page, name).locator('[data-result]')).toBeVisible();
+  return JSON.parse(await card(page, name).locator('[data-raw]').textContent());
+};
+
+for (const [lang, path] of Object.entries(PAGES)) {
+  test(`api ${lang}: every kind has its count and its list, and the files exist`, async ({ page }) => {
+    await page.goto(BASE + path);
+    const index = json(`api/v1/${lang}/index.json`);
+    for (const k of index.kinds) {
+      const box = page.locator(`[data-kind="${k.kind}"]`);
+      await expect(box.locator('[data-count]')).toHaveText(String(k.count));
+      await expect(box.locator(`a[href="${k.api}"]`)).toHaveCount(1);
+    }
+    await expect(page.locator('[data-kind]')).toHaveCount(index.kinds.length);
+    for (const file of ['openapi', 'index', 'tools']) {
+      const href = await page.locator(`[data-file="${file}"]`).getAttribute('href');
+      expect(() => json(href.slice(BASE.length)), href).not.toThrow();
+    }
+    expect(JSON.parse(await page.locator('[data-config]').textContent()).mcpServers['grand-finale'].args).toContain(lang);
+    await expect(page.locator(`main a[href^="${BASE}${lang === 'cs' ? 'pravidla' : 'en/rules'}/"]`).first()).toBeVisible();
+    // Reached from the navigation of every page: the sidebar and the footer.
+    for (const part of ['#sidebar', 'footer']) await expect(page.locator(`${part} a[href="${BASE}${path}"]`)).toHaveCount(1);
+    expect(page.consoleErrors).toEqual([]);
+  });
+
+  test(`api ${lang}: without WebMCP the page says so and the tools run by hand`, async ({ page }) => {
+    const asked = [];
+    page.on('request', (r) => asked.push(r.url()));
+    await page.goto(BASE + path);
+    await expect(page.locator('[data-webmcp]')).toHaveAttribute('data-webmcp', 'webmcp_off');
+    await page.waitForLoadState('load');
+    expect(asked.filter((u) => /gf-webmcp|gf-tools|gf_wasm|api\/v1/.test(u)), 'nothing is fetched before a tool runs').toEqual([]);
+    const listed = await run(page, 'list_entities');
+    expect(listed.items).toEqual(json(`api/v1/${lang}/${listed.kind}/index.json`).items);
+    await expect(card(page, 'list_entities').locator('[data-result] li a')).toHaveCount(listed.count);
+    const doc = await run(page, 'get_entity');
+    expect(doc).toEqual(json(`api/v1/${lang}/${doc.kind}/${doc.id}.json`));
+    expect((await run(page, 'search_site')).count).toBeGreaterThan(0);
+    const told = await run(page, 'explain_run');
+    await expect(card(page, 'explain_run').locator('[data-step]')).toHaveCount(told.steps.length);
+    expect(told.trace_digest).toBe(published);
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
+test('the console plays a scenario to the published digest, and a cut run says it is cut', async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  const box = card(page, 'simulate_scenario');
+  expect((await run(page, 'simulate_scenario')).trace_digest).toBe(published);
+  await expect(box.locator('[data-digest]')).toHaveAttribute('data-digest', 'same');
+  await expect(box.locator('[data-state]')).toHaveText('Waiting for the next cycle or evidence');
+  await expect(box.locator('[data-trace-digest]')).toHaveText(published);
+  await box.locator('[name=until]').fill('1d12h');
+  await run(page, 'simulate_scenario');
+  await expect(box.locator('[data-digest]')).toHaveAttribute('data-digest', 'partial');
+  await expect(page).toHaveURL(new RegExp(`\\?tool=simulate_scenario&scenario=${scenario}&until=1d12h#tool-simulate_scenario$`));
+  // The address runs the same call again.
+  await page.reload();
+  await expect(box.locator('[data-digest]')).toHaveAttribute('data-digest', 'partial');
+  await box.locator('[name=until]').fill('soon');
+  await box.locator('[data-run]').click();
+  await expect(box.locator('[data-error]')).toContainText('until must match');
+  await expect(box.locator('[data-result]')).toBeHidden();
+});
+
+test('a run that differs from the published one is shown as different and is not explained', async ({ page }) => {
+  await page.route(`**/sim/${scenario}.json`, (route) => route.fulfill({
+    json: { ...json(`sim/${scenario}.json`), expect: { trace_digest: 'sha256:other' } },
+  }));
+  await page.goto(BASE + PAGES.en);
+  await run(page, 'simulate_scenario');
+  await expect(card(page, 'simulate_scenario').locator('[data-digest]')).toHaveAttribute('data-digest', 'differs');
+  await card(page, 'explain_run').locator('[data-run]').click();
+  await expect(card(page, 'explain_run').locator('[data-error]')).toContainText('its explanation does not apply');
+});
+
+test('a plan is checked in the browser and never enters the address', async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  const box = card(page, 'validate_plan');
+  expect((await run(page, 'validate_plan')).ok).toBe(false);
+  await expect(box.locator('[data-issue]').first()).toBeVisible();
+  await box.locator('[data-sample]').click();
+  await expect(box.locator('textarea')).toHaveValue(/"grand-finale\.plan\/v1"/);
+  expect(await run(page, 'validate_plan')).toMatchObject({ ok: true, authorization: 'valid' });
+  await expect(page).toHaveURL(/\?tool=validate_plan#tool-validate_plan$/);
+  await page.reload();
+  await expect(box.locator('textarea')).toHaveValue('{}');
+  await expect(box.locator('[data-result]')).toBeHidden();
+});
+
+test('a search narrows by kind and number, and nothing found is said', async ({ page }) => {
+  await page.goto(BASE + PAGES.en);
+  const box = card(page, 'search_site');
+  await box.locator('[name=query]').fill('plan');
+  await box.locator('[name=kind]').selectOption('connectors');
+  await box.locator('[name=limit]').fill('3');
+  const found = await run(page, 'search_site');
+  expect(found.items.map((i) => i.kind)).toEqual(['connectors', 'connectors', 'connectors']);
+  expect(JSON.parse(await box.locator('[data-call]').textContent()).arguments.limit).toBe(3);
+  await box.locator('[name=query]').fill('zzzz qqqq');
+  await run(page, 'search_site');
+  await expect(box.locator('[data-none]')).toBeVisible();
+  const entity = card(page, 'get_entity');
+  await entity.locator('[name=id]').fill('no-such-entry');
+  await entity.locator('[data-run]').click();
+  await expect(entity.locator('[data-error]')).toContainText("there is no 'no-such-entry'");
+});
+
+test('a file that fails to load is reported, and asked for again at the next run', async ({ page }) => {
+  let down = true;
+  await page.route('**/wasm/gf_wasm.wasm', (route) => (down ? route.fulfill({ status: 503, body: '' }) : route.fallback()));
+  await page.goto(BASE + PAGES.en);
+  const box = card(page, 'simulate_scenario');
+  await box.locator('[data-run]').click();
+  await expect(box.locator('[data-error]')).toContainText('503');
+  down = false;
+  expect((await run(page, 'simulate_scenario')).trace_digest).toBe(published);
+});
+
+test('a browser with WebMCP gets every tool, and the agent gets what a reader gets', async ({ page }) => {
+  await page.addInitScript(fakeWebMcp);
+  await page.goto(BASE + PAGES.en);
+  await expect(page.locator('[data-webmcp]')).toHaveAttribute('data-webmcp', 'webmcp_on');
+  await expect(page.locator('[data-webmcp-detail]')).toContainText(String(tools.length));
+  const offered = await page.evaluate(() => [...window.webmcp.held.values()].map((t) => ({ name: t.name, ...t.naturalLanguageProperties })));
+  expect(offered.map((t) => t.name)).toEqual(tools.map((t) => t.name));
+  for (const [i, t] of offered.entries()) {
+    expect([t.title, t.description, t.inputSchema, t.outputSchema]).toEqual([tools[i].title, tools[i].description, tools[i].inputSchema, tools[i].outputSchema]);
+    expect([t.annotations.readOnlyHint, t.annotations.consequentialHint]).toEqual([true, false]);
+  }
+  const use = (name, args, aborted = false) => page.evaluate(async ([n, a, stop]) => {
+    const signal = stop ? AbortSignal.abort() : new AbortController().signal;
+    try { return await window.webmcp.held.get(n).execute(a, { signal }); } catch (e) { return `${e.name}: ${e.message}`; }
+  }, [name, args, aborted]);
+  for (const t of tools) expect(await use(t.name, t.example), t.name).toBeInstanceOf(Object);
+  expect((await use('simulate_scenario', { scenario })).trace_digest).toBe(published);
+  expect(await use('simulate_scenario', { scenario: 'release' })).toContain('scenario must be one of');
+  expect(await use('list_entities', { kind: 'rules' }, true)).toContain('AbortError');
+  expect(await page.evaluate(() => window.webmcp.waited)).toBe(1);
+});
+
+test('WebMCP is offered on every page, in the language of the page', async ({ page }) => {
+  await page.addInitScript(fakeWebMcp);
+  await page.goto(`${BASE}pravidla/`);
+  await page.waitForFunction((n) => window.webmcp.held.size === n, tools.length);
+  expect(await page.evaluate(() => [...window.webmcp.held.values()][0].naturalLanguageProperties.title)).toBe(json('api/v1/cs/tools.json').tools[0].title);
+});
+
+test('a browser that refuses the tools is told, and the console still works', async ({ page }) => {
+  await page.addInitScript(fakeWebMcp, true);
+  await page.goto(BASE + PAGES.en);
+  await expect(page.locator('[data-webmcp]')).toHaveAttribute('data-webmcp', 'webmcp_failed');
+  await expect(page.locator('[data-webmcp-detail]')).toContainText('tools are not allowed here');
+  expect((await run(page, 'list_entities')).count).toBeGreaterThan(0);
+});
+
+test('an entry leads to its document', async ({ page }) => {
+  const doc = json('api/v1/en/rules/hold-and-stand-down.json');
+  await page.goto(doc.url.replace(/^https?:\/\/[^/]+/, new URL(BASE).origin));
+  await expect(page.locator('link[rel=alternate][type="application/json"]')).toHaveAttribute('href', doc.api);
+  await expect(page.locator('[data-page-as-data]')).toHaveAttribute('href', doc.api);
+});
+
+for (const colorScheme of ['light', 'dark']) {
+  test(`on a phone in ${colorScheme} nothing overflows and every control is a fair target`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ colorScheme });
+    await page.goto(BASE + PAGES.cs);
+    for (const t of ['simulate_scenario', 'explain_run', 'list_entities', 'validate_plan']) await run(page, t);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const small = await page.locator('main :is(button, input, select, textarea, summary, li a)').evaluateAll((els) => els
+      .filter((e) => e.getClientRects().length && e.getBoundingClientRect().height < 44).map((e) => e.outerHTML.slice(0, 120)));
+    expect(small).toEqual([]);
+  });
+}
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the tools are described and the files are linked', async ({ page }) => {
+    await page.goto(BASE + PAGES.en);
+    for (const t of tools) await expect(card(page, t.name)).toContainText(t.description);
+    await expect(page.locator('[data-file=openapi]')).toBeVisible();
+  });
+});

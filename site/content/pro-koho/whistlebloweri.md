@@ -323,18 +323,18 @@ path = "pro-koho/spravci-a-zakladatele/"
 title = "Projekt, který nezůstane bez správce"
 
 [[extra.related_audiences]]
+description = "Sdílí: Podvržená a znovu použitá odpověď · Předání důvěrného balíku a odvolání v ochranné lhůtě · Důkaz je vázaný na plán, cyklus, účel a výzvu · Ověření důkazů"
+id = "human-rights-defenders"
+image = "gen/audience-forgery.svg"
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.related_audiences]]
 description = "Sdílí: Ochranná lhůta a odvolání · Samostatné podmínky každého účinku · Předání šifrovaného balíku"
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
 title = "Digitální pozůstalost, kterou máš pod kontrolou"
-
-[[extra.related_audiences]]
-description = "Sdílí: Samostatné podmínky každého účinku"
-id = "motorcycle-riders"
-image = "gen/audience-ride.svg"
-path = "pro-koho/motorkari/"
-title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
 
 [[extra.rules]]
 description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
@@ -474,6 +474,21 @@ name = "Petra"
 paragraph = "Petra, vymyšlená postava, připravila důvěrný balík dokumentů pro editora a právníka. Oba si sama vybrala. Pak skončí v nemocnici bez telefonu a na výzvy ani přátele nereaguje. Když se vrátí, běží ještě ochranná lhůta. Je v pořádku a o předání chce rozhodnout sama."
 perex = "Petra připravila důvěrný balík pro editora a právníka. Pak skončí v nemocnici bez telefonu a plán se dá do pohybu. Vrátí se, když ještě běží ochranná lhůta. Stačí jeden její podpis a nic se nepředá."
 sentence = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
+
+[[extra.tags]]
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "evidence"
+path = "temata/dukazy-a-podpisy/"
+title = "Důkazy a podpisy"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [extra.use_case]
 description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."

@@ -10,6 +10,8 @@ alt = "pravidla/autorizovana-revize/"
 alt_lang = "cs"
 applied = []
 engine_rules = ["plan.unauthorized"]
+graph_alt = "Graph of the reference plan: Only an authorized plan revision runs"
+graph_src = "gen/graph/journalist.en.json"
 id = "authorized-revision"
 kind = "rule"
 lang = "en"
@@ -157,6 +159,11 @@ text = "An [unauthorized revision](/grand-finale/en/glossary/#authorization) = a
 key = "exceptions"
 label = "Exceptions"
 text = "Riskier changes (a shorter [window](/grand-finale/en/glossary/#window), a lower threshold) will need a cooling-off and a second [channel](/grand-finale/en/glossary/#channel): design."
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 
 [[extra.tests]]
 path = "crates/gf-engine/tests/semantics.rs"

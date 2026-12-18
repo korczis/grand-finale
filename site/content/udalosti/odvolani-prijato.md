@@ -255,6 +255,11 @@ path = "pravidla/ochranna-lhuta-a-odvolani/"
 status = "implemented"
 title = "Ochranná lhůta a odvolání"
 
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
 [[extra.trace]]
 id = "cancel.after_effect"
 label = "Odvolání po účinku: jen záznam"
