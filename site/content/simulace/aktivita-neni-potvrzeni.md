@@ -302,7 +302,7 @@ waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 
 [extra.steps.rule]
 path = "pravidla/shoda-pratel/"
-title = "Shoda přátel: k různých přátel s různými klíči"
+title = "Shoda přátel: dost různých přátel s různými klíči"
 
 [[extra.steps]]
 at = "2027-01-14T09:00:00Z"

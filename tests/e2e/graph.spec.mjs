@@ -127,12 +127,15 @@ test('the text version and the inspector select nodes and follow outcomes', asyn
   await page.goto(`${BASE}en/how-it-works/`);
   await ready(page);
   await page.locator('[data-graph-text] summary').click();
-  await page.locator('[data-graph-text] button', { hasText: '7-day answer window' }).click();
+  // The text version and the inspector word each node from its spec in the page's language; the
+  // plan's own label (the principal's text) is shown beside it as written.
+  await page.locator('[data-graph-text] button', { hasText: 'Time to reply: 7 days to answer' }).click();
   const inspector = page.locator('[data-graph-inspector]');
-  await expect(inspector.locator('h3')).toHaveText('7-day answer window');
+  await expect(inspector.locator('h3')).toHaveText('7 days to answer');
+  await expect(inspector.locator('[data-plan-label]')).toHaveText('7-day answer window');
   await expect(inspector).toContainText('evaluated by the engine');
   await inspector.locator('button', { hasText: 'elapsed' }).click();
-  await expect(inspector.locator('h3')).toHaveText('Escalation policy');
+  await expect(inspector.locator('h3')).toHaveText('a policy picks the route');
   await expect(inspector.locator('a[href$="how-it-works/#kind-branch"]')).toHaveCount(1);
   // A block body: an evaluate that returns the collection `emit` gives back serialises the
   // whole graph, seconds on a slow runner.
@@ -205,4 +208,14 @@ test('a library or a projection that fails to load is said, and the text version
   await page.route('**/gen/graph/*.json', (r) => r.fulfill({ status: 404, body: 'gone' }));
   await page.evaluate(() => document.querySelector('[data-graph]')._x_dataStack[0].mount());
   await expect(page.locator('[data-graph-error]')).toContainText('HTTP 404');
+});
+
+test('a Czech page draws and lists every node in Czech', async ({ page }) => {
+  await page.goto(`${BASE}jak-to-funguje/`);
+  await ready(page);
+  const texts = await page.evaluate(() => document.querySelector('[data-graph-canvas]').__gf.cy.nodes('.node').map((n) => n.data('text')));
+  expect(texts).toContain('Plán kontrol\njednou za 14 dní');
+  expect(texts).toContain('Čas na odpověď\n7 dní na odpověď');
+  for (const t of texts) expect(t, 'no English second line').not.toMatch(/\b(days?|friends?|answer|challenge|policy|Every)\b/);
+  await expect(page.locator('[data-graph-text] li').first()).toContainText('Plán kontrol: jednou za 14 dní');
 });

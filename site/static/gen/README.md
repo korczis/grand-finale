@@ -17,11 +17,17 @@ Generated and committed, so `cargo xtask gen --check` refuses a stale picture. S
 
 | File | What it is |
 |---|---|
+| [audience-archive-dark.svg](audience-archive-dark.svg) | — |
 | [audience-archive.svg](audience-archive.svg) | — |
+| [audience-bundle-dark.svg](audience-bundle-dark.svg) | — |
 | [audience-bundle.svg](audience-bundle.svg) | — |
+| [audience-friend-dark.svg](audience-friend-dark.svg) | — |
 | [audience-friend.svg](audience-friend.svg) | — |
+| [audience-nodes-dark.svg](audience-nodes-dark.svg) | — |
 | [audience-nodes.svg](audience-nodes.svg) | — |
+| [audience-outage-dark.svg](audience-outage-dark.svg) | — |
 | [audience-outage.svg](audience-outage.svg) | — |
+| [audience-partition-dark.svg](audience-partition-dark.svg) | — |
 | [audience-partition.svg](audience-partition.svg) | — |
 | [connector-api-token-handover-cs.svg](connector-api-token-handover-cs.svg) | — |
 | [connector-api-token-handover-en.svg](connector-api-token-handover-en.svg) | — |

@@ -11,6 +11,8 @@ use std::fmt::Write;
 
 const FONT: &str = "DejaVu Sans, Inter, Helvetica, Arial, sans-serif";
 const INK: &str = "#0b1020";
+/// A terminal panel, dark in both themes: it is outside the palette `dark` swaps.
+const TERMINAL: &str = "#0b1021";
 const MUTED: &str = "#64748b";
 const BRAND: &str = "#1d4ed8";
 const BRAND_SOFT: &str = "#dbe6ff";
@@ -376,6 +378,47 @@ pub fn hero() -> String {
     s
 }
 
+/// The dark-theme twin of a light illustration: every colour of the light palette, read as a
+/// quoted attribute value, is swapped once for its dark counterpart (no chained swaps), so the
+/// drawing keeps its shapes and meaning and stops being a white card on a dark page. A colour
+/// outside the palette is kept as it is.
+pub fn dark(svg: &str) -> String {
+    const SWAP: [(&str, &str); 14] = [
+        ("#fff", "#1e293b"),
+        ("#ffffff", "#1e293b"),
+        ("#f8fafc", "#0b1220"),
+        ("#e8eefc", "#111c33"),
+        ("#f6f8fc", "#0b1220"),
+        ("#0b1020", "#e2e8f0"),
+        ("#1d4ed8", "#60a5fa"),
+        ("#dbe6ff", "#1e3a8a"),
+        ("#64748b", "#94a3b8"),
+        ("#cbd5e1", "#475569"),
+        ("#047857", "#34d399"),
+        ("#b91c1c", "#f87171"),
+        ("#b45309", "#fbbf24"),
+        ("#6d28d9", "#a78bfa"),
+    ];
+    let mut out = String::with_capacity(svg.len());
+    let mut rest = svg;
+    while let Some(at) = rest.find("\"#") {
+        out.push_str(&rest[..=at]);
+        let value = &rest[at + 1..];
+        let end = value.find('"').unwrap_or(value.len());
+        let colour = &value[..end];
+        match SWAP
+            .iter()
+            .find(|(light, _)| light.eq_ignore_ascii_case(colour))
+        {
+            Some((_, dark)) => out.push_str(dark),
+            None => out.push_str(colour),
+        }
+        rest = &value[end..];
+    }
+    out.push_str(rest);
+    out
+}
+
 /// The illustration of an audience's deciding moment.
 pub fn motif(name: &str) -> Result<String, String> {
     let (w, h) = (640.0, 400.0);
@@ -449,7 +492,7 @@ pub fn motif(name: &str) -> Result<String, String> {
                 &mut s,
                 "M182 134 C220 134 220 199 248 199 M182 264 C220 264 220 230 248 230",
             );
-            let _ = writeln!(s, "<rect x=\"400\" y=\"120\" width=\"200\" height=\"150\" rx=\"10\" fill=\"{INK}\"/><text x=\"416\" y=\"152\" font-size=\"14\" fill=\"#93c5fd\" font-family=\"monospace\">$ grand-finale</text><text x=\"416\" y=\"176\" font-size=\"14\" fill=\"#e2e8f0\" font-family=\"monospace\">  check</text><text x=\"416\" y=\"206\" font-size=\"14\" fill=\"#86efac\" font-family=\"monospace\">ok  15/15</text>");
+            let _ = writeln!(s, "<rect x=\"400\" y=\"120\" width=\"200\" height=\"150\" rx=\"10\" fill=\"{TERMINAL}\" stroke=\"{MUTED}\"/><text x=\"416\" y=\"152\" font-size=\"14\" fill=\"#93c5fd\" font-family=\"monospace\">$ grand-finale</text><text x=\"416\" y=\"176\" font-size=\"14\" fill=\"#e2e8f0\" font-family=\"monospace\">  check</text><text x=\"416\" y=\"206\" font-size=\"14\" fill=\"#86efac\" font-family=\"monospace\">ok  15/15</text>");
         }
         other => {
             return Err(format!(
@@ -583,4 +626,35 @@ pub fn pipeline(family: &str, stages: &[String], own: usize, label: &str) -> Str
     );
     s.push_str("</svg>\n");
     s
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_dark_twin_swaps_each_palette_colour_once_and_keeps_the_rest() {
+        let light = "<rect fill=\"#fff\"/><path stroke=\"#0B1020\"/><stop stop-color=\"#e2e8f0\"/><circle fill=\"#123456\"/><text>#fff</text><a href=\"#top\"/><x y=\"#";
+        let d = dark(light);
+        assert_eq!(
+            d,
+            "<rect fill=\"#1e293b\"/><path stroke=\"#e2e8f0\"/><stop stop-color=\"#e2e8f0\"/><circle fill=\"#123456\"/><text>#fff</text><a href=\"#top\"/><x y=\"#"
+        );
+        let nodes = motif("nodes").unwrap();
+        assert!(
+            dark(&nodes).contains(&format!("fill=\"{TERMINAL}\"")),
+            "a terminal stays dark"
+        );
+        let motif = motif("friend").unwrap();
+        let twin = dark(&motif);
+        assert!(
+            !twin.contains("\"#fff\"") && !twin.contains("\"#f8fafc\""),
+            "no light surface stays"
+        );
+        assert_eq!(
+            twin.matches('<').count(),
+            motif.matches('<').count(),
+            "same shapes"
+        );
+    }
 }

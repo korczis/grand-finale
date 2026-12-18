@@ -97,7 +97,7 @@
   /** A node's height: the kind's name and the plan's label, wrapped to the node's width. */
   function textHeight(n, w, size) {
     const perLine = Math.max(8, Math.floor((w - 24) / (size.font * 0.56)));
-    const lines = Math.ceil(n.kind_name.length / perLine) + Math.ceil(n.label.length / perLine);
+    const lines = Math.ceil(n.kind_name.length / perLine) + Math.ceil(n.sub.length / perLine);
     return Math.max(size.h, Math.ceil(lines * size.font * 1.3 + 22));
   }
 
@@ -126,7 +126,7 @@
       const c = box.get(n.id);
       els.push({
         group: 'nodes',
-        data: { ...n, text: `${n.kind_name}\n${n.label}`, w: c.width, h: c.height, font: size.font },
+        data: { ...n, text: `${n.kind_name}\n${n.sub}`, w: c.width, h: c.height, font: size.font },
         position: centre(c),
         classes: `node kind-${n.kind}${n.status === 'simulated' ? ' simulated' : ''}`,
       });
