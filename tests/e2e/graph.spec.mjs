@@ -260,16 +260,20 @@ test('in full screen the line with the keys leaves the size the reader chose', a
   const full = page.locator('[data-graph-full]').first();
   await full.click();
   await expect.poll(async () => (await view(page)).full).toBe(true);
+  // A change of the canvas's size starts a new layout within a frame, and each has a number.
+  const frames = () => page.evaluate(() => new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(() => done(document.querySelector('[data-graph-canvas]').__gf.seq))); }));
   // The drawing is laid out for the screen first; the reader's own size comes after that.
-  await page.waitForTimeout(600);
+  await frames();
+  await page.evaluate(async () => { await document.querySelector('[data-graph-canvas]').__gf.draw(); });
   await page.locator('[data-graph-in]').first().click();
   await page.locator('[data-graph-in]').first().click();
   const chosen = await view(page);
   const height = (await page.locator('[data-graph-canvas]').first().boundingBox()).height;
+  const layouts = await frames();
   await full.focus();
   await page.keyboard.press('Tab');
   await expect(page.locator('[data-graph-keys]').first()).not.toHaveClass(/sr-only/);
-  await page.waitForTimeout(600);
+  expect(await frames(), 'no new layout').toBe(layouts);
   expect((await page.locator('[data-graph-canvas]').first().boundingBox()).height).toBe(height);
   expect((await view(page)).zoom).toBeCloseTo(chosen.zoom, 5);
 });
