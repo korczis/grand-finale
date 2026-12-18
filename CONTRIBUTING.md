@@ -14,7 +14,7 @@ README tree is rendered at <https://korczis.github.io/grand-finale/en/docs/>.
 ## What is on `main` today, and what is not yet
 
 Every statement below carries its real status (rule
-[`project.honest-status`](.ai/repo/rules/project/honest-status.v1.md)):
+[`project.honest-status`](.ai/repo/rules/project/honest-status.v2.md)):
 
 | Part | Where it is | Status |
 |---|---|---|
@@ -168,7 +168,7 @@ change.
   ([`project.silence-is-not-death`](.ai/repo/rules/project/silence-is-not-death.v1.md)).
 - **Status is stated, never inflated.** Use exactly one of proposed, illustrated, simulated,
   implemented, operationally verified; no invented testimonials, counts, audits, certifications
-  or integrations ([`project.honest-status`](.ai/repo/rules/project/honest-status.v1.md)).
+  or integrations ([`project.honest-status`](.ai/repo/rules/project/honest-status.v2.md)).
 - **Confidentiality is the default.** Public disclosure is never the first or automatic effect,
   and nothing promises that the system cannot be bypassed or coerced, or that it is a legal will
   ([`project.publication-safety`](.ai/repo/rules/project/publication-safety.v1.md)).

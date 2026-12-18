@@ -62,6 +62,7 @@ run('node', ['--test', 'scripts/cards.test.mjs']);
 run('node', ['scripts/cards.mjs', 'site/static']);
 run('node', ['scripts/readme-index.mjs', '--check']);
 run('node', ['scripts/illustrations.mjs', '--check']);
+run('node', ['--test', '--test-reporter=dot', 'scripts/docs-links.test.mjs']);
 const baseUrl = opt('--base-url');
 run('cargo', ['xtask', 'api', ...(baseUrl ? [baseUrl] : [])]);
 const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
