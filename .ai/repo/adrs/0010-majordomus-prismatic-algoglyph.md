@@ -47,6 +47,9 @@ sustainable, and widened if it proves itself. Every use passes these five condit
    digest and releases nothing.
 5. **It can be taken out.** One module per use (`gf_model::soonest`), behind the project's own types.
 
+**Enforced.** The public ecosystem page shows every use as a part with its source file, and the test
+`every_use_of_algoglyph_is_a_part_of_its_page` compares it with the files that import the kernels.
+
 The second use is a second opinion (I0227): `validate_plan`, the public tool, hands over the plan's
 graph as a ready question for AlgoGlyph's MCP tool `algoglyph_graph_dijkstra`. A client that has both
 servers connected asks there and compares. We call nothing, and an answer recorded from that server

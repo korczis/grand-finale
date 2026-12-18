@@ -10,6 +10,8 @@ why: "The owner, 2026-12-18: AlgoGlyph 'ruznymi zpusoby (optional, various chann
 scope:
   - "crates/gf-model/"
   - "registry/tools.toml"
+  - "registry/architecture.toml"
+  - "xtask/src/site.rs"
   - "site/static/js/gf-tools.js"
   - "scripts/tools.test.mjs"
   - "fixtures/algoglyph/"
@@ -19,6 +21,7 @@ depends_on: [I0225]
 acceptance_criteria:
   - "The question equals the one AlgoGlyph's server answered, and our time and route equal its answer"
   - "The tool asks nothing of AlgoGlyph: it returns data only, and the site makes no request to it"
+  - "The ecosystem page shows every use of AlgoGlyph with its source, and a test refuses a use it does not show"
   - "A plan the validator refuses gets no time and no question"
 validation:
   - "cargo test -p gf-model"

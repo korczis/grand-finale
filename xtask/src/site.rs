@@ -4677,6 +4677,56 @@ pub fn cards(root: &Path) -> Result<usize, String> {
 mod tests {
     use super::*;
 
+    /// Every source file that mentions `word`, below the folders of the crates.
+    fn files_with(root: &Path, dir: &Path, word: &str, out: &mut BTreeSet<String>) {
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                files_with(root, &path, word, out);
+            } else if path.extension().is_some_and(|x| x == "rs")
+                && std::fs::read_to_string(&path).unwrap().contains(word)
+            {
+                let rel = path.strip_prefix(root).unwrap();
+                out.insert(rel.to_string_lossy().into_owned());
+            }
+        }
+    }
+
+    /// ADR 0010: the ecosystem page shows every use of AlgoGlyph, each as a part with the file that
+    /// makes it, and no use that is not there. A file that starts calling a kernel fails here until
+    /// the page says so; a use that is taken out takes its part with it.
+    #[test]
+    fn every_use_of_algoglyph_is_a_part_of_its_page() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let reg = Registry::load(&root).unwrap();
+        let page = reg.arch.iter().find(|a| a.id == "ecosystem").unwrap();
+        let source = |id: &str| &page.node.iter().find(|n| n.id == id).unwrap().source;
+        let shown: BTreeSet<String> = page
+            .edge
+            .iter()
+            .filter(|e| e.from == "algoglyph")
+            .map(|e| source(&e.to).clone())
+            .collect();
+        let mut used = BTreeSet::new();
+        files_with(
+            &root,
+            &root.join("crates"),
+            "use algoglyph_kernels::",
+            &mut used,
+        );
+        assert!(used.len() > 2, "{used:?}");
+        assert_eq!(shown, used);
+        // The second opinion calls no kernel: its file holds the question for AlgoGlyph's server.
+        let asked = std::fs::read_to_string(root.join(source("second-opinion"))).unwrap();
+        assert!(asked.contains("algoglyph_graph_dijkstra"));
+        // The page names the revision that is compiled.
+        let cargo = std::fs::read_to_string(root.join("Cargo.toml")).unwrap();
+        let rev = cargo.split("korczis/algoglyph\", rev = \"").nth(1).unwrap();
+        for text in [&page.cs.body, &page.en.body] {
+            assert!(text.contains(&rev[..8]), "{}", &rev[..8]);
+        }
+    }
+
     /// The editor explains every code the validator can report and names every field it lets a
     /// reader change, in both languages: a new code or field without its words fails here.
     #[test]
