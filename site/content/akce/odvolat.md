@@ -53,6 +53,7 @@ node = "friends"
 node_kind = "attestation"
 node_name = "Dotaz na přátele"
 offset = "+8d"
+said = "Pozdní platná odpověď: odvolání"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 

@@ -53,6 +53,7 @@ node = "window"
 node_kind = "window"
 node_name = "Time to reply"
 offset = "+15d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 

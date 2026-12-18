@@ -123,6 +123,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -139,6 +140,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -167,6 +169,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -187,6 +190,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -207,6 +211,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -227,6 +232,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -255,6 +261,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+7d2h"
+said = "A friend attests: no contact"
 then = "Valid late reply: stand-down"
 waiting = "Valid late reply: stand-down (+8d)"
 
@@ -287,6 +294,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "Valid late reply: stand-down"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -307,6 +315,7 @@ n = 9
 node = ""
 node_kind = "schedule"
 offset = "+8d"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -373,6 +382,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -389,6 +399,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -405,6 +416,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -425,6 +437,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -445,6 +458,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -465,6 +479,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+7d2h)"
 
@@ -481,6 +496,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+7d2h"
+said = "A friend attests: no contact"
 then = "Valid late reply: stand-down"
 waiting = "Valid late reply: stand-down (+8d)"
 
@@ -501,6 +517,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "Valid late reply: stand-down"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -521,6 +538,7 @@ n = 9
 node = ""
 node_kind = "schedule"
 offset = "+8d"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 

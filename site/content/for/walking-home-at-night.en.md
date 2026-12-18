@@ -245,12 +245,12 @@ offset = "+1h30m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A node acknowledges the same state (server A)"
+label = "A node acknowledges the same state"
 offset = "+1h31m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A node acknowledges the same state (server B)"
+label = "A node acknowledges the same state"
 offset = "+1h32m"
 times = 1
 

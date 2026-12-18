@@ -53,6 +53,7 @@ node = "window"
 node_kind = "window"
 node_name = "Čas na odpověď"
 offset = "+15d"
+said = "Vědomé potvrzení přijato"
 then = "Okno skončilo potvrzením"
 waiting = "Čeká na další cyklus nebo důkaz"
 

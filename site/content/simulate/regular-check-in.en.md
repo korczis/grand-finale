@@ -141,6 +141,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+2d)"
 
@@ -157,6 +158,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+2d)"
 
@@ -185,6 +187,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+2d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
@@ -205,6 +208,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+2d"
+said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
@@ -225,6 +229,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+2d"
+said = "The cycle closes"
 then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
@@ -253,6 +258,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+15d)"
 
@@ -269,6 +275,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+15d)"
 
@@ -297,6 +304,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+15d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -317,6 +325,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d"
+said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -337,6 +346,7 @@ n = 10
 node = "confirmed"
 node_kind = "complete"
 offset = "+15d"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -403,6 +413,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+2d)"
 
@@ -419,6 +430,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+2d)"
 
@@ -435,6 +447,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+2d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
@@ -455,6 +468,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+2d"
+said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
@@ -475,6 +489,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+2d"
+said = "The cycle closes"
 then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
@@ -491,6 +506,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+15d)"
 
@@ -507,6 +523,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+15d)"
 
@@ -523,6 +540,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+15d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -543,6 +561,7 @@ n = 9
 node = "window"
 node_kind = "window"
 offset = "+15d"
+said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -563,6 +582,7 @@ n = 10
 node = "confirmed"
 node_kind = "complete"
 offset = "+15d"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 

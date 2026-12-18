@@ -21,6 +21,7 @@
       "path": "en/rules/friends-quorum/",
       "title": "Friends' quorum: at least as many friends as the plan asks"
     },
+    "said": "The friends' quorum is not met",
     "then": "The plan pauses",
     "waiting": "Paused: waiting for a person and a new authorized revision"
   },
@@ -150,6 +151,7 @@
       "node_kind": "schedule",
       "node_name": "The schedule",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -170,6 +172,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -194,6 +197,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
+      "said": "Verified silence: channels healthy all window",
       "then": "The policy chose the next step",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -218,6 +222,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy chose the next step",
       "then": "The policy set how long to wait for friends",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -242,6 +247,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how long to wait for friends",
       "then": "Registered friends asked",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -262,6 +268,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+7d",
+      "said": "Registered friends asked",
       "then": "A friend attests: no contact (Ana)",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -286,6 +293,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend attests: no contact",
       "then": "Evidence rejected (Ben)",
       "waiting": "Evidence rejected (+8d1h)"
     },
@@ -310,6 +318,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Evidence rejected",
       "then": "Evidence rejected (Cyril)",
       "waiting": "Evidence rejected (+8d2h)"
     },
@@ -334,6 +343,7 @@
         "path": "en/rules/evidence-binding/",
         "title": "Evidence is bound to plan, cycle, purpose and challenge"
       },
+      "said": "Evidence rejected",
       "then": "Evidence rejected (Mallory)",
       "waiting": "Evidence rejected (+8d3h)"
     },
@@ -358,6 +368,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "Evidence rejected",
       "then": "The friends' window ends",
       "waiting": "The friends' window ends (+10d)"
     },
@@ -378,6 +389,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+10d",
+      "said": "The friends' window ends",
       "then": "The policy set how many friends must agree",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -402,6 +414,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how many friends must agree",
       "then": "The friends' quorum is not met",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -426,6 +439,7 @@
         "path": "en/rules/friends-quorum/",
         "title": "Friends' quorum: at least as many friends as the plan asks"
       },
+      "said": "The friends' quorum is not met",
       "then": "The plan pauses",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -446,6 +460,7 @@
       "node_kind": "pause",
       "node_name": "Pause",
       "offset": "+10d",
+      "said": "The plan pauses",
       "then": "Paused: waiting for a person and a new authorized revision",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     }

@@ -54,6 +54,7 @@ node = "friends"
 node_kind = "attestation"
 node_name = "Dotaz na přátele"
 offset = "+8d"
+said = "Přítel potvrzuje: zastihl/a"
 then = "Přítel potvrdil kontakt, cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 

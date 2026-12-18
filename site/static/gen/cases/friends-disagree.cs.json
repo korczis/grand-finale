@@ -17,6 +17,7 @@
     "node_kind": "attestation",
     "node_name": "Dotaz na přátele",
     "offset": "+8d6h",
+    "said": "Přítel potvrzuje: zastihl/a",
     "then": "Přítel potvrdil kontakt, cyklus uzavřen",
     "waiting": "Čeká na další cyklus nebo důkaz"
   },
@@ -115,6 +116,7 @@
       "node_kind": "schedule",
       "node_name": "Plán kontrol",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -135,6 +137,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -159,6 +162,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
       "then": "Pravidlo vybralo další krok",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
@@ -183,6 +187,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo vybralo další krok",
       "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
@@ -207,6 +212,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
       "then": "Požádáni registrovaní přátelé",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
@@ -227,6 +233,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+7d",
+      "said": "Požádáni registrovaní přátelé",
       "then": "Přítel potvrzuje: nezastihl/a (Ana)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+8d)"
     },
@@ -251,6 +258,7 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Přítel potvrzuje: nezastihl/a",
       "then": "Přítel potvrzuje: zastihl/a (Ben)",
       "waiting": "Přítel potvrzuje: zastihl/a (+8d6h)"
     },
@@ -271,6 +279,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+8d6h",
+      "said": "Přítel potvrzuje: zastihl/a",
       "then": "Přítel potvrdil kontakt, cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -295,6 +304,7 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Přítel potvrdil kontakt, cyklus uzavřen",
       "then": "Cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -315,6 +325,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+8d6h",
+      "said": "Cyklus uzavřen",
       "then": "Čeká na další cyklus nebo důkaz",
       "waiting": "Čeká na další cyklus nebo důkaz"
     }

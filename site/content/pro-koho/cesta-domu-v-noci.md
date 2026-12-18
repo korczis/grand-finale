@@ -245,12 +245,12 @@ offset = "+1h30m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Server plánu potvrzuje stejný stav (server A)"
+label = "Server plánu potvrzuje stejný stav"
 offset = "+1h31m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Server plánu potvrzuje stejný stav (server B)"
+label = "Server plánu potvrzuje stejný stav"
 offset = "+1h32m"
 times = 1
 

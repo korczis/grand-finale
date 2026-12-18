@@ -100,6 +100,7 @@ node = "quorum"
 node_kind = "quorum"
 node_name = "Friends agree"
 offset = "+10d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

@@ -163,6 +163,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+1d)"
 
@@ -179,6 +180,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+1d)"
 
@@ -207,6 +209,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
@@ -227,6 +230,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
@@ -247,6 +251,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+1d"
+said = "The cycle closes"
 then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
@@ -275,6 +280,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
@@ -291,6 +297,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
@@ -319,6 +326,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+21d"
+said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -339,6 +347,7 @@ n = 9
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
+said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -359,6 +368,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -379,6 +389,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -407,6 +418,7 @@ n = 12
 node = "friends"
 node_kind = "attestation"
 offset = "+22d"
+said = "A friend attests: no contact"
 then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+22d6h)"
 
@@ -439,6 +451,7 @@ n = 13
 node = "friends"
 node_kind = "attestation"
 offset = "+22d6h"
+said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+24d)"
 
@@ -471,6 +484,7 @@ n = 14
 node = "friends"
 node_kind = "attestation"
 offset = "+24d"
+said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "A node acknowledges the same state (+24d1h)"
 
@@ -487,6 +501,7 @@ n = 15
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+said = "The policy set how many friends must agree"
 then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+24d1h)"
 
@@ -507,6 +522,7 @@ n = 16
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+said = "The friends' quorum is met"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+24d1h)"
 
@@ -527,6 +543,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+24d"
+said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+24d1h)"
 
@@ -555,6 +572,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+24d1h"
+said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
 waiting = "The principal stands down: nothing happens (+24d12h)"
 
@@ -571,6 +589,7 @@ n = 19
 node = "release"
 node_kind = "action"
 offset = "+24d1h"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "The principal stands down: nothing happens (+24d12h)"
 
@@ -587,6 +606,7 @@ n = 20
 node = "release"
 node_kind = "action"
 offset = "+24d1h"
+said = "The plan's nodes agree; the hold runs"
 then = "The principal stands down: nothing happens"
 waiting = "The principal stands down: nothing happens (+24d12h)"
 
@@ -619,6 +639,7 @@ n = 21
 node = "release"
 node_kind = "action"
 offset = "+24d12h"
+said = "The principal stands down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -639,6 +660,7 @@ n = 22
 node = ""
 node_kind = "schedule"
 offset = "+24d12h"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -720,12 +742,12 @@ offset = "+21d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A friend attests: no contact (Ana)"
+label = "A friend attests: no contact"
 offset = "+22d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A friend attests: no contact (Ben)"
+label = "A friend attests: no contact"
 offset = "+22d6h"
 times = 1
 
@@ -745,14 +767,9 @@ offset = "+24d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A node acknowledges the same state (server A)"
+label = "A node acknowledges the same state"
 offset = "+24d1h"
-times = 1
-
-[[extra.sheet.moments]]
-label = "A node acknowledges the same state (server B)"
-offset = "+24d1h"
-times = 1
+times = 2
 
 [[extra.sheet.moments]]
 label = "The plan's nodes agree; the hold runs"
@@ -852,6 +869,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Deliberate confirmation accepted (+1d)"
 
@@ -868,6 +886,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Deliberate confirmation accepted"
 waiting = "Deliberate confirmation accepted (+1d)"
 
@@ -884,6 +903,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1d"
+said = "Deliberate confirmation accepted"
 then = "The window ends confirmed"
 waiting = "A new cycle opens (+14d)"
 
@@ -904,6 +924,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+said = "The window ends confirmed"
 then = "The cycle closes"
 waiting = "A new cycle opens (+14d)"
 
@@ -924,6 +945,7 @@ n = 5
 node = "confirmed"
 node_kind = "complete"
 offset = "+1d"
+said = "The cycle closes"
 then = "A new cycle opens"
 waiting = "A new cycle opens (+14d)"
 
@@ -940,6 +962,7 @@ n = 6
 node = "schedule"
 node_kind = "schedule"
 offset = "+14d"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
@@ -956,6 +979,7 @@ n = 7
 node = "challenge"
 node_kind = "challenge"
 offset = "+14d"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+21d)"
 
@@ -972,6 +996,7 @@ n = 8
 node = "window"
 node_kind = "window"
 offset = "+21d"
+said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -992,6 +1017,7 @@ n = 9
 node = "policy"
 node_kind = "branch"
 offset = "+21d"
+said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -1012,6 +1038,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -1032,6 +1059,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+21d"
+said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+22d)"
 
@@ -1048,6 +1076,7 @@ n = 12
 node = "friends"
 node_kind = "attestation"
 offset = "+22d"
+said = "A friend attests: no contact"
 then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+22d6h)"
 
@@ -1068,6 +1097,7 @@ n = 13
 node = "friends"
 node_kind = "attestation"
 offset = "+22d6h"
+said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+24d)"
 
@@ -1088,6 +1118,7 @@ n = 14
 node = "friends"
 node_kind = "attestation"
 offset = "+24d"
+said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "A node acknowledges the same state (+24d1h)"
 
@@ -1104,6 +1135,7 @@ n = 15
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+said = "The policy set how many friends must agree"
 then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+24d1h)"
 
@@ -1124,6 +1156,7 @@ n = 16
 node = "quorum"
 node_kind = "quorum"
 offset = "+24d"
+said = "The friends' quorum is met"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+24d1h)"
 
@@ -1144,6 +1177,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+24d"
+said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+24d1h)"
 
@@ -1160,6 +1194,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+24d1h"
+said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
 waiting = "The principal stands down: nothing happens (+24d12h)"
 
@@ -1176,6 +1211,7 @@ n = 19
 node = "release"
 node_kind = "action"
 offset = "+24d1h"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "The principal stands down: nothing happens (+24d12h)"
 
@@ -1192,6 +1228,7 @@ n = 20
 node = "release"
 node_kind = "action"
 offset = "+24d1h"
+said = "The plan's nodes agree; the hold runs"
 then = "The principal stands down: nothing happens"
 waiting = "The principal stands down: nothing happens (+24d12h)"
 
@@ -1212,6 +1249,7 @@ n = 21
 node = "release"
 node_kind = "action"
 offset = "+24d12h"
+said = "The principal stands down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 
@@ -1232,6 +1270,7 @@ n = 22
 node = ""
 node_kind = "schedule"
 offset = "+24d12h"
+said = "The cycle closes"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 

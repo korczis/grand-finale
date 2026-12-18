@@ -53,6 +53,7 @@ node = "release"
 node_kind = "action"
 node_name = "A pre-approved effect"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 

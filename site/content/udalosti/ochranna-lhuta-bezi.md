@@ -53,6 +53,7 @@ node = "release"
 node_kind = "action"
 node_name = "Předem schválený účinek"
 offset = "+10d12h"
+said = "Tvoje odvolání: nic se nestane"
 then = "Cyklus uzavřen"
 waiting = "Čeká na další cyklus nebo důkaz"
 

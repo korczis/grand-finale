@@ -140,6 +140,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
 
@@ -156,6 +157,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
 
@@ -184,6 +186,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1h30m"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+1h31m)"
 
@@ -204,6 +207,7 @@ n = 4
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h30m"
+said = "Začíná kolo shody serverů"
 then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+1h31m)"
 
@@ -232,6 +236,7 @@ n = 5
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h31m"
+said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu potvrzuje stejný stav (server B)"
 waiting = "Server plánu potvrzuje stejný stav (+1h32m)"
 
@@ -260,6 +265,7 @@ n = 6
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -276,6 +282,7 @@ n = 7
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -296,6 +303,7 @@ n = 8
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -352,12 +360,12 @@ offset = "+1h30m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Server plánu potvrzuje stejný stav (server A)"
+label = "Server plánu potvrzuje stejný stav"
 offset = "+1h31m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Server plánu potvrzuje stejný stav (server B)"
+label = "Server plánu potvrzuje stejný stav"
 offset = "+1h32m"
 times = 1
 
@@ -453,6 +461,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
 
@@ -469,6 +478,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
 
@@ -485,6 +495,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1h30m"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+1h31m)"
 
@@ -505,6 +516,7 @@ n = 4
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h30m"
+said = "Začíná kolo shody serverů"
 then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+1h31m)"
 
@@ -521,6 +533,7 @@ n = 5
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h31m"
+said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu potvrzuje stejný stav (server B)"
 waiting = "Server plánu potvrzuje stejný stav (+1h32m)"
 
@@ -537,6 +550,7 @@ n = 6
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -553,6 +567,7 @@ n = 7
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -573,6 +588,7 @@ n = 8
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 

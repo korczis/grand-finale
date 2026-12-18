@@ -17,6 +17,7 @@
     "node_kind": "attestation",
     "node_name": "Friends are asked",
     "offset": "+8d6h",
+    "said": "A friend attests: contact",
     "then": "A friend confirmed contact; the cycle closes",
     "waiting": "Waiting for the next cycle or evidence"
   },
@@ -115,6 +116,7 @@
       "node_kind": "schedule",
       "node_name": "The schedule",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -135,6 +137,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -159,6 +162,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
+      "said": "Verified silence: channels healthy all window",
       "then": "The policy chose the next step",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -183,6 +187,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy chose the next step",
       "then": "The policy set how long to wait for friends",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -207,6 +212,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how long to wait for friends",
       "then": "Registered friends asked",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -227,6 +233,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+7d",
+      "said": "Registered friends asked",
       "then": "A friend attests: no contact (Ana)",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -251,6 +258,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend attests: no contact",
       "then": "A friend attests: contact (Ben)",
       "waiting": "A friend attests: contact (+8d6h)"
     },
@@ -271,6 +279,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+8d6h",
+      "said": "A friend attests: contact",
       "then": "A friend confirmed contact; the cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -295,6 +304,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend confirmed contact; the cycle closes",
       "then": "The cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -315,6 +325,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+8d6h",
+      "said": "The cycle closes",
       "then": "Waiting for the next cycle or evidence",
       "waiting": "Waiting for the next cycle or evidence"
     }

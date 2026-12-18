@@ -54,6 +54,7 @@ node = "release"
 node_kind = "action"
 node_name = "Předem schválený účinek"
 offset = "+12d"
+said = "Kolo bez shody"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 

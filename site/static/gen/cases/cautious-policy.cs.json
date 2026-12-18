@@ -21,6 +21,7 @@
       "path": "pravidla/shoda-pratel/",
       "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
     },
+    "said": "Shoda přátel nesplněna",
     "then": "Plán pozastaven",
     "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
   },
@@ -174,6 +175,7 @@
       "node_kind": "schedule",
       "node_name": "Plán kontrol",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -194,6 +196,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -218,6 +221,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
       "then": "Pravidlo vybralo další krok",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -242,6 +246,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo vybralo další krok",
       "then": "Cyklus uzavřen",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -262,6 +267,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+7d",
+      "said": "Cyklus uzavřen",
       "then": "Začíná nový cyklus",
       "waiting": "Začíná nový cyklus (+14d)"
     },
@@ -282,6 +288,7 @@
       "node_kind": "schedule",
       "node_name": "Plán kontrol",
       "offset": "+14d",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
     },
@@ -302,6 +309,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+14d",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+21d)"
     },
@@ -326,6 +334,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
       "then": "Pravidlo vybralo další krok",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d)"
     },
@@ -350,6 +359,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo vybralo další krok",
       "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d)"
     },
@@ -374,6 +384,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
       "then": "Požádáni registrovaní přátelé",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d)"
     },
@@ -394,6 +405,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+21d",
+      "said": "Požádáni registrovaní přátelé",
       "then": "Přítel potvrzuje: nezastihl/a (Ana)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d)"
     },
@@ -418,6 +430,7 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Přítel potvrzuje: nezastihl/a",
       "then": "Přítel potvrzuje: nezastihl/a (Ben)",
       "waiting": "Přítel potvrzuje: nezastihl/a (+22d6h)"
     },
@@ -442,6 +455,7 @@
         "path": "pravidla/atestace-pritele/",
         "title": "Přítel potvrzuje pod vlastní identitou"
       },
+      "said": "Přítel potvrzuje: nezastihl/a",
       "then": "Okno přátel skončilo",
       "waiting": "Okno přátel skončilo (+26d)"
     },
@@ -462,6 +476,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+26d",
+      "said": "Okno přátel skončilo",
       "then": "Pravidlo určilo, kolik přátel se musí shodnout",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -486,6 +501,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, kolik přátel se musí shodnout",
       "then": "Shoda přátel nesplněna",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -510,6 +526,7 @@
         "path": "pravidla/shoda-pratel/",
         "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
       },
+      "said": "Shoda přátel nesplněna",
       "then": "Plán pozastaven",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -530,6 +547,7 @@
       "node_kind": "pause",
       "node_name": "Pauza",
       "offset": "+26d",
+      "said": "Plán pozastaven",
       "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     }

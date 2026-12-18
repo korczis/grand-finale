@@ -159,6 +159,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -175,6 +176,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -203,6 +205,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Pravidlo vybralo další krok"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -223,6 +226,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+said = "Pravidlo vybralo další krok"
 then = "Pravidlo určilo, jak dlouho čekat na přátele"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -243,6 +247,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Pravidlo určilo, jak dlouho čekat na přátele"
 then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -263,6 +268,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Požádáni registrovaní přátelé"
 then = "Přítel potvrzuje: nezastihl/a (Ana)"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -291,6 +297,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "Přítel potvrzuje: nezastihl/a"
 then = "Přítel potvrzuje: nezastihl/a (Ben)"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
@@ -323,6 +330,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+said = "Přítel potvrzuje: nezastihl/a"
 then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
@@ -355,6 +363,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+said = "Okno přátel skončilo"
 then = "Pravidlo určilo, kolik přátel se musí shodnout"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -371,6 +380,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "Pravidlo určilo, kolik přátel se musí shodnout"
 then = "Shoda přátel splněna"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -391,6 +401,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "Shoda přátel splněna"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -411,6 +422,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+said = "Začíná kolo shody serverů"
 then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -439,6 +451,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu vidí jiný stav (server B)"
 waiting = "Kolo bez shody (+11d)"
 
@@ -455,6 +468,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "Server plánu vidí jiný stav"
 then = "Kolo bez shody (server B)"
 waiting = "Kolo bez shody (+11d)"
 
@@ -487,6 +501,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
+said = "Kolo bez shody"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
@@ -507,6 +522,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d"
+said = "Začíná kolo shody serverů"
 then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
@@ -535,6 +551,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu potvrzuje stejný stav (server B)"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -551,6 +568,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -567,6 +585,7 @@ n = 19
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -599,6 +618,7 @@ n = 20
 node = "release"
 node_kind = "action"
 offset = "+12d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 
@@ -688,6 +708,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "Začíná nový cyklus"
 then = "Výzva odeslána (simulovaně)"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -704,6 +725,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Výzva odeslána (simulovaně)"
 then = "Ověřené mlčení: kanály zdravé po celé okno"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -720,6 +742,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Ověřené mlčení: kanály zdravé po celé okno"
 then = "Pravidlo vybralo další krok"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -740,6 +763,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+said = "Pravidlo vybralo další krok"
 then = "Pravidlo určilo, jak dlouho čekat na přátele"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -760,6 +784,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Pravidlo určilo, jak dlouho čekat na přátele"
 then = "Požádáni registrovaní přátelé"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -780,6 +805,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Požádáni registrovaní přátelé"
 then = "Přítel potvrzuje: nezastihl/a (Ana)"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -796,6 +822,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "Přítel potvrzuje: nezastihl/a"
 then = "Přítel potvrzuje: nezastihl/a (Ben)"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d6h)"
 
@@ -816,6 +843,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+said = "Přítel potvrzuje: nezastihl/a"
 then = "Okno přátel skončilo"
 waiting = "Okno přátel skončilo (+10d)"
 
@@ -836,6 +864,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+said = "Okno přátel skončilo"
 then = "Pravidlo určilo, kolik přátel se musí shodnout"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -852,6 +881,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "Pravidlo určilo, kolik přátel se musí shodnout"
 then = "Shoda přátel splněna"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -872,6 +902,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "Shoda přátel splněna"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -892,6 +923,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+said = "Začíná kolo shody serverů"
 then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -908,6 +940,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu vidí jiný stav (server B)"
 waiting = "Kolo bez shody (+11d)"
 
@@ -924,6 +957,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "Server plánu vidí jiný stav"
 then = "Kolo bez shody (server B)"
 waiting = "Kolo bez shody (+11d)"
 
@@ -944,6 +978,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+11d"
+said = "Kolo bez shody"
 then = "Začíná kolo shody serverů"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
@@ -964,6 +999,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d"
+said = "Začíná kolo shody serverů"
 then = "Server plánu potvrzuje stejný stav (server A)"
 waiting = "Server plánu potvrzuje stejný stav (+11d1h)"
 
@@ -980,6 +1016,7 @@ n = 17
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+said = "Server plánu potvrzuje stejný stav"
 then = "Server plánu potvrzuje stejný stav (server B)"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -996,6 +1033,7 @@ n = 18
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+said = "Server plánu potvrzuje stejný stav"
 then = "Servery plánu se shodly, běží ochranná lhůta"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -1012,6 +1050,7 @@ n = 19
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+said = "Servery plánu se shodly, běží ochranná lhůta"
 then = "Simulovaný účinek (nic se neodešle)"
 waiting = "Simulovaný účinek (nic se neodešle) (+12d1h)"
 
@@ -1032,6 +1071,7 @@ n = 20
 node = "release"
 node_kind = "action"
 offset = "+12d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 

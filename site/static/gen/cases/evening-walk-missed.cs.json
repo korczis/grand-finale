@@ -17,6 +17,7 @@
     "node_kind": "action",
     "node_name": "Předem schválený účinek",
     "offset": "+1h32m",
+    "said": "Simulovaný účinek (nic se neodešle)",
     "then": "Simulovaný účinek proběhl, plán skončil",
     "waiting": "Simulovaný účinek proběhl, plán skončil"
   },
@@ -124,6 +125,7 @@
       "node_kind": "schedule",
       "node_name": "Plán kontrol",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
     },
@@ -144,6 +146,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+1h30m)"
     },
@@ -168,6 +171,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
       "then": "Začíná kolo shody serverů",
       "waiting": "Server plánu potvrzuje stejný stav (+1h31m)"
     },
@@ -188,6 +192,7 @@
       "node_kind": "action",
       "node_name": "Předem schválený účinek",
       "offset": "+1h30m",
+      "said": "Začíná kolo shody serverů",
       "then": "Server plánu potvrzuje stejný stav (server A)",
       "waiting": "Server plánu potvrzuje stejný stav (+1h31m)"
     },
@@ -208,6 +213,7 @@
       "node_kind": "action",
       "node_name": "Předem schválený účinek",
       "offset": "+1h31m",
+      "said": "Server plánu potvrzuje stejný stav",
       "then": "Server plánu potvrzuje stejný stav (server B)",
       "waiting": "Server plánu potvrzuje stejný stav (+1h32m)"
     },
@@ -228,6 +234,7 @@
       "node_kind": "action",
       "node_name": "Předem schválený účinek",
       "offset": "+1h32m",
+      "said": "Server plánu potvrzuje stejný stav",
       "then": "Servery plánu se shodly, běží ochranná lhůta",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     },
@@ -252,6 +259,7 @@
         "path": "pravidla/shoda-uzlu/",
         "title": "Shoda serverů na stejném stavu"
       },
+      "said": "Servery plánu se shodly, běží ochranná lhůta",
       "then": "Simulovaný účinek (nic se neodešle)",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     },
@@ -272,6 +280,7 @@
       "node_kind": "action",
       "node_name": "Předem schválený účinek",
       "offset": "+1h32m",
+      "said": "Simulovaný účinek (nic se neodešle)",
       "then": "Simulovaný účinek proběhl, plán skončil",
       "waiting": "Simulovaný účinek proběhl, plán skončil"
     }

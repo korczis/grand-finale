@@ -135,6 +135,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
@@ -151,6 +152,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Unknown: the observation is incomplete"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
@@ -179,6 +181,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -199,6 +202,7 @@ n = 4
 node = "review"
 node_kind = "pause"
 offset = "+7d"
+said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -248,6 +252,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
@@ -264,6 +269,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Unknown: the observation is incomplete"
 waiting = "Unknown: the observation is incomplete (+7d)"
 
@@ -280,6 +286,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Unknown: the observation is incomplete"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -300,6 +307,7 @@ n = 4
 node = "review"
 node_kind = "pause"
 offset = "+7d"
+said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

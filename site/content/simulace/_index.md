@@ -147,6 +147,11 @@ state = "effected"
 state_label = "Simulovaný účinek proběhl, plán skončil"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
 
+[extra.own]
+description = "Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i odvolání a engine každý podpis ověří. Předání zůstává simulované."
+path = "simulace/vlastni-klice/"
+title = "Projdi si předání s vlastními klíči"
+
 [[extra.tags]]
 id = "own-rules"
 path = "temata/vlastni-pravidla/"

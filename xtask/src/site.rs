@@ -38,7 +38,7 @@ use crate::util::{json_pretty, Out};
 use gf_engine::eval::{Event, Trace};
 use gf_engine::sim::{parse_scenario, run as run_scenario};
 use gf_model::plan::EffectClass;
-use gf_model::time::{format_span, parse_instant};
+use gf_model::time::{format_span, parse_instant, parse_span, DAY, HOUR};
 use gf_model::{NodeSpec, Plan, NODE_KINDS};
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
@@ -92,6 +92,7 @@ struct SiteFile {
     repo: String,
     home: Lang<HomeText>,
     how: Lang<HowText>,
+    own_keys: Lang<HowText>,
     sections: Lang<BTreeMap<String, String>>,
     ui: Lang<BTreeMap<String, String>>,
     faq: Vec<Faq>,
@@ -707,6 +708,8 @@ pub enum Kind {
     Rule,
     Simulate,
     Simulation,
+    /// One path run with keys the reader's browser makes, below the simulations.
+    OwnKeys,
     Architecture,
     ArchPage,
     Faq,
@@ -733,6 +736,52 @@ pub enum Kind {
     /// A list and an entry of the guide: their routes come from registry/catalog/.
     Catalog,
     CatalogEntry,
+}
+
+/// The scenario whose plan a reader can run with keys of their own (`Kind::OwnKeys`).
+const OWN_KEYS_RUN: &str = "maintainer-handover";
+
+/// Where that run can stand, as `stage()` in site/static/js/gf-keys.js names it.
+const OWN_KEYS_STAGES: [&str; 9] = [
+    "window",
+    "attestation",
+    "round",
+    "hold",
+    "confirmed",
+    "cancelled",
+    "paused",
+    "conflict",
+    "effected",
+];
+
+/// A text with the numbers of the plan it speaks about, so none is typed beside the plan.
+fn with_plan_numbers(text: &str, plan: &Value) -> String {
+    let nodes = plan["nodes"].as_array().expect("a plan has nodes");
+    let spec = |kind: &str| {
+        let of_kind = |n: &&Value| n["spec"]["type"] == kind;
+        &nodes.iter().find(of_kind).expect("the plan has the step")["spec"]
+    };
+    let span = |v: &Value| parse_span(v.as_str().expect("a span")).expect("validated");
+    let count = |v: &Value| v.as_array().expect("a list").len().to_string();
+    let round = &spec("action")["coordination"];
+    let filled = text
+        .replace(
+            "{days}",
+            &(span(&spec("window")["duration"]) / DAY).to_string(),
+        )
+        .replace("{quorum}", &spec("quorum")["threshold"].to_string())
+        .replace("{friends}", &count(&spec("attestation")["friends"]))
+        .replace("{acks}", &round["threshold"].to_string())
+        .replace("{nodes}", &count(&round["coordinators"]))
+        .replace(
+            "{hold}",
+            &(span(&spec("action")["hold"]) / HOUR).to_string(),
+        );
+    assert!(
+        !filled.contains('{'),
+        "no number of the plan fills '{filled}'"
+    );
+    filled
 }
 
 fn section_path(kind: Kind, lang: &str) -> &'static str {
@@ -792,6 +841,13 @@ fn section_path(kind: Kind, lang: &str) -> &'static str {
                 "simulace/"
             } else {
                 "en/simulate/"
+            }
+        }
+        Kind::OwnKeys => {
+            if cs {
+                "simulace/vlastni-klice/"
+            } else {
+                "en/simulate/own-keys/"
             }
         }
         Kind::Architecture | Kind::ArchPage => {
@@ -2252,6 +2308,13 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 "timeline_alt".into(),
                 json!(format!("{}: {}", ui("timeline"), t.title)),
             );
+            if u.scenario == OWN_KEYS_RUN {
+                let own = reg.site.own_keys.get(lang);
+                extra.insert(
+                    "own".into(),
+                    json!({"title": own.title, "path": route(Kind::OwnKeys, lang, None)}),
+                );
+            }
             let title = format!("{}: {}", sec("simulate"), t.title);
             // Its own description and card, derived from what the engine returned: the use case's
             // title, the number of steps and the outcome (unique per simulation, never the use
@@ -2308,7 +2371,55 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             );
             p.extra.insert("plan".into(), json!("sim/plan.json"));
             p.extra.insert("wasm".into(), json!("wasm/gf_wasm.wasm"));
+            let own = reg.site.own_keys.get(lang);
+            let own_path = route(Kind::OwnKeys, lang, None);
+            p.extra.insert(
+                "own".into(),
+                json!({"title": own.title, "description": own.description, "path": own_path}),
+            );
             pages.push(p);
+
+            // The same plan as the maintainer's simulation, with keys made in the browser.
+            let sim = &ctx.sims[OWN_KEYS_RUN];
+            let played = reg.use_cases.iter().find(|u| u.scenario == OWN_KEYS_RUN);
+            let played = played.expect("a story plays the maintainer's handover");
+            let mut extra = Map::new();
+            extra.insert("kind".into(), json!("own_keys"));
+            extra.insert("intro".into(), json!(own.intro));
+            extra.insert("graph_src".into(), json!(graph_src(sim, lang)));
+            extra.insert("run".into(), json!(format!("sim/{OWN_KEYS_RUN}.json")));
+            let says: Vec<Value> = OWN_KEYS_STAGES
+                .iter()
+                .map(|s| {
+                    json!({"stage": s, "title": ui(&format!("own_{s}_h")),
+                           "text": with_plan_numbers(&ui(&format!("own_{s}")), &sim.plan_json)})
+                })
+                .collect();
+            extra.insert("says".into(), json!(says));
+            let silence = with_plan_numbers(&ui("own_silence"), &sim.plan_json);
+            extra.insert("silence".into(), json!(silence));
+            let example = slug(lang, &played.slug_cs, &played.slug_en);
+            extra.insert(
+                "example".into(),
+                json!(route(Kind::Simulation, lang, Some(example))),
+            );
+            pages.push(Page {
+                kind: Kind::OwnKeys,
+                lang: lang.into(),
+                path: own_path,
+                alt: route(Kind::OwnKeys, other(lang), None),
+                title: own.title.clone(),
+                description: own.description.clone(),
+                template: "gf/own_keys.html",
+                weight: None,
+                crumbs: vec![
+                    home.clone(),
+                    crumb_section(reg, lang, Kind::Simulate, "simulate"),
+                ],
+                social: social("page", "own-keys", lang, own.title.clone()),
+                extra,
+                body: String::new(),
+            });
         }
 
         // Features.
@@ -4112,8 +4223,10 @@ pub fn cards(root: &Path) -> Result<usize, String> {
             &[],
         )?;
         let (about, paper) = (reg.about.about.get(lang), reg.about.paper.get(lang));
+        let own = reg.site.own_keys.get(lang);
         let api = reg.tools.page.get(lang);
         let project = [
+            ("page-own-keys", &own.title, &own.description),
             ("page-about", &about.title, &about.description),
             ("page-paper", &paper.title, &paper.description),
             ("page-api", &api.title, &api.description),

@@ -141,6 +141,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Evidence rejected (+3h)"
 
@@ -157,6 +158,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Evidence rejected"
 waiting = "Evidence rejected (+3h)"
 
@@ -185,6 +187,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+3h"
+said = "Evidence rejected"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+1d)"
 
@@ -217,6 +220,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+said = "Activity recorded, confirms nothing"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+2d)"
 
@@ -249,6 +253,7 @@ n = 5
 node = "window"
 node_kind = "window"
 offset = "+2d"
+said = "Activity recorded, confirms nothing"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+4d)"
 
@@ -281,6 +286,7 @@ n = 6
 node = "window"
 node_kind = "window"
 offset = "+4d"
+said = "Activity recorded, confirms nothing"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -313,6 +319,7 @@ n = 7
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "The friends' window ends (+10d)"
 
@@ -333,6 +340,7 @@ n = 8
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "The friends' window ends (+10d)"
 
@@ -353,6 +361,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "The friends' window ends (+10d)"
 
@@ -373,6 +382,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Registered friends asked"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
@@ -401,6 +411,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -417,6 +428,7 @@ n = 12
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The policy set how many friends must agree"
 then = "The friends' quorum is not met"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -437,6 +449,7 @@ n = 13
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -457,6 +470,7 @@ n = 14
 node = "review"
 node_kind = "pause"
 offset = "+10d"
+said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -516,6 +530,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Evidence rejected (+3h)"
 
@@ -532,6 +547,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Evidence rejected"
 waiting = "Evidence rejected (+3h)"
 
@@ -548,6 +564,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+3h"
+said = "Evidence rejected"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+1d)"
 
@@ -568,6 +585,7 @@ n = 4
 node = "window"
 node_kind = "window"
 offset = "+1d"
+said = "Activity recorded, confirms nothing"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+2d)"
 
@@ -588,6 +606,7 @@ n = 5
 node = "window"
 node_kind = "window"
 offset = "+2d"
+said = "Activity recorded, confirms nothing"
 then = "Activity recorded, confirms nothing"
 waiting = "Activity recorded, confirms nothing (+4d)"
 
@@ -608,6 +627,7 @@ n = 6
 node = "window"
 node_kind = "window"
 offset = "+4d"
+said = "Activity recorded, confirms nothing"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -628,6 +648,7 @@ n = 7
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "The friends' window ends (+10d)"
 
@@ -648,6 +669,7 @@ n = 8
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "The friends' window ends (+10d)"
 
@@ -668,6 +690,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "The friends' window ends (+10d)"
 
@@ -688,6 +711,7 @@ n = 10
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Registered friends asked"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
@@ -704,6 +728,7 @@ n = 11
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -720,6 +745,7 @@ n = 12
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The policy set how many friends must agree"
 then = "The friends' quorum is not met"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -740,6 +766,7 @@ n = 13
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The friends' quorum is not met"
 then = "The plan pauses"
 waiting = "Paused: waiting for a person and a new authorized revision"
 
@@ -760,6 +787,7 @@ n = 14
 node = "review"
 node_kind = "pause"
 offset = "+10d"
+said = "The plan pauses"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

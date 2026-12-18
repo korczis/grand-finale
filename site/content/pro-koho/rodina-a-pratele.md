@@ -571,7 +571,7 @@ offset = "+7d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "Přítel potvrzuje: zastihl/a (Ana)"
+label = "Přítel potvrzuje: zastihl/a"
 offset = "+8d"
 times = 1
 

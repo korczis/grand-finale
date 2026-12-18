@@ -21,6 +21,7 @@
       "path": "en/rules/hold-and-stand-down/",
       "title": "The hold and the stand-down"
     },
+    "said": "The principal stands down: nothing happens",
     "then": "The cycle closes",
     "waiting": "Waiting for the next cycle or evidence"
   },
@@ -146,6 +147,7 @@
       "node_kind": "schedule",
       "node_name": "The schedule",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -166,6 +168,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -190,6 +193,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
+      "said": "Verified silence: channels healthy all window",
       "then": "The policy chose the next step",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -214,6 +218,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy chose the next step",
       "then": "The policy set how long to wait for friends",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -238,6 +243,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how long to wait for friends",
       "then": "Registered friends asked",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -258,6 +264,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+7d",
+      "said": "Registered friends asked",
       "then": "A friend attests: no contact (Ana)",
       "waiting": "A friend attests: no contact (+8d)"
     },
@@ -282,6 +289,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend attests: no contact",
       "then": "A friend attests: no contact (Ben)",
       "waiting": "A friend attests: no contact (+8d6h)"
     },
@@ -306,6 +314,7 @@
         "path": "en/rules/friend-attestation/",
         "title": "A friend attests under their own identity"
       },
+      "said": "A friend attests: no contact",
       "then": "The friends' window ends",
       "waiting": "The friends' window ends (+10d)"
     },
@@ -326,6 +335,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+10d",
+      "said": "The friends' window ends",
       "then": "The policy set how many friends must agree",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
@@ -350,6 +360,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how many friends must agree",
       "then": "The friends' quorum is met",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
@@ -374,6 +385,7 @@
         "path": "en/rules/friends-quorum/",
         "title": "Friends' quorum: at least as many friends as the plan asks"
       },
+      "said": "The friends' quorum is met",
       "then": "A node-agreement round opens",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
@@ -394,6 +406,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+10d",
+      "said": "A node-agreement round opens",
       "then": "A node acknowledges the same state (server A)",
       "waiting": "A node acknowledges the same state (+10d1h)"
     },
@@ -414,6 +427,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+10d1h",
+      "said": "A node acknowledges the same state",
       "then": "A node acknowledges the same state (server B)",
       "waiting": "The principal stands down: nothing happens (+10d12h)"
     },
@@ -434,6 +448,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+10d1h",
+      "said": "A node acknowledges the same state",
       "then": "The plan's nodes agree; the hold runs",
       "waiting": "The principal stands down: nothing happens (+10d12h)"
     },
@@ -458,6 +473,7 @@
         "path": "en/rules/node-agreement/",
         "title": "Node agreement on the same state"
       },
+      "said": "The plan's nodes agree; the hold runs",
       "then": "The principal stands down: nothing happens",
       "waiting": "The principal stands down: nothing happens (+10d12h)"
     },
@@ -482,6 +498,7 @@
         "path": "en/rules/hold-and-stand-down/",
         "title": "The hold and the stand-down"
       },
+      "said": "The principal stands down: nothing happens",
       "then": "The cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -502,6 +519,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+10d12h",
+      "said": "The cycle closes",
       "then": "Waiting for the next cycle or evidence",
       "waiting": "Waiting for the next cycle or evidence"
     }

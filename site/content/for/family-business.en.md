@@ -261,7 +261,7 @@ offset = "+7d"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A friend attests: no contact (Ana)"
+label = "A friend attests: no contact"
 offset = "+7d2h"
 times = 1
 

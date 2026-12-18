@@ -147,6 +147,11 @@ state = "effected"
 state_label = "The simulated effect ran; the plan has ended"
 title = "An evening walk home: one notice and nothing more"
 
+[extra.own]
+description = "Your browser makes real signing keys. You sign the check-in, the friends’ answers and the stand-down; the engine verifies each one. The handover stays simulated."
+path = "en/simulate/own-keys/"
+title = "Walk a handover with your own keys"
+
 [[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"

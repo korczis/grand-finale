@@ -140,6 +140,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+1h30m)"
 
@@ -156,6 +157,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+1h30m)"
 
@@ -184,6 +186,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1h30m"
+said = "Verified silence: channels healthy all window"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+1h31m)"
 
@@ -204,6 +207,7 @@ n = 4
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h30m"
+said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+1h31m)"
 
@@ -232,6 +236,7 @@ n = 5
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h31m"
+said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
 waiting = "A node acknowledges the same state (+1h32m)"
 
@@ -260,6 +265,7 @@ n = 6
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -276,6 +282,7 @@ n = 7
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -296,6 +303,7 @@ n = 8
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -352,12 +360,12 @@ offset = "+1h30m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A node acknowledges the same state (server A)"
+label = "A node acknowledges the same state"
 offset = "+1h31m"
 times = 1
 
 [[extra.sheet.moments]]
-label = "A node acknowledges the same state (server B)"
+label = "A node acknowledges the same state"
 offset = "+1h32m"
 times = 1
 
@@ -453,6 +461,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+1h30m)"
 
@@ -469,6 +478,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+1h30m)"
 
@@ -485,6 +495,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+1h30m"
+said = "Verified silence: channels healthy all window"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+1h31m)"
 
@@ -505,6 +516,7 @@ n = 4
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h30m"
+said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+1h31m)"
 
@@ -521,6 +533,7 @@ n = 5
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h31m"
+said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
 waiting = "A node acknowledges the same state (+1h32m)"
 
@@ -537,6 +550,7 @@ n = 6
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -553,6 +567,7 @@ n = 7
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -573,6 +588,7 @@ n = 8
 node = "notice-contact"
 node_kind = "action"
 offset = "+1h32m"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 

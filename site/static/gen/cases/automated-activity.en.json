@@ -21,6 +21,7 @@
       "path": "en/rules/friends-quorum/",
       "title": "Friends' quorum: at least as many friends as the plan asks"
     },
+    "said": "The friends' quorum is not met",
     "then": "The plan pauses",
     "waiting": "Paused: waiting for a person and a new authorized revision"
   },
@@ -150,6 +151,7 @@
       "node_kind": "schedule",
       "node_name": "The schedule",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Evidence rejected (+3h)"
     },
@@ -170,6 +172,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Evidence rejected",
       "waiting": "Evidence rejected (+3h)"
     },
@@ -194,6 +197,7 @@
         "path": "en/rules/activity-is-not-confirmation/",
         "title": "Neither activity nor a link fetch is a confirmation"
       },
+      "said": "Evidence rejected",
       "then": "Activity recorded, confirms nothing",
       "waiting": "Activity recorded, confirms nothing (+1d)"
     },
@@ -218,6 +222,7 @@
         "path": "en/rules/activity-is-not-confirmation/",
         "title": "Neither activity nor a link fetch is a confirmation"
       },
+      "said": "Activity recorded, confirms nothing",
       "then": "Activity recorded, confirms nothing",
       "waiting": "Activity recorded, confirms nothing (+2d)"
     },
@@ -242,6 +247,7 @@
         "path": "en/rules/activity-is-not-confirmation/",
         "title": "Neither activity nor a link fetch is a confirmation"
       },
+      "said": "Activity recorded, confirms nothing",
       "then": "Activity recorded, confirms nothing",
       "waiting": "Activity recorded, confirms nothing (+4d)"
     },
@@ -266,6 +272,7 @@
         "path": "en/rules/activity-is-not-confirmation/",
         "title": "Neither activity nor a link fetch is a confirmation"
       },
+      "said": "Activity recorded, confirms nothing",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+7d)"
     },
@@ -290,6 +297,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
+      "said": "Verified silence: channels healthy all window",
       "then": "The policy chose the next step",
       "waiting": "The friends' window ends (+10d)"
     },
@@ -314,6 +322,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy chose the next step",
       "then": "The policy set how long to wait for friends",
       "waiting": "The friends' window ends (+10d)"
     },
@@ -338,6 +347,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how long to wait for friends",
       "then": "Registered friends asked",
       "waiting": "The friends' window ends (+10d)"
     },
@@ -358,6 +368,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+7d",
+      "said": "Registered friends asked",
       "then": "The friends' window ends",
       "waiting": "The friends' window ends (+10d)"
     },
@@ -378,6 +389,7 @@
       "node_kind": "attestation",
       "node_name": "Friends are asked",
       "offset": "+10d",
+      "said": "The friends' window ends",
       "then": "The policy set how many friends must agree",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -402,6 +414,7 @@
         "path": "en/rules/policy-proposes-host-enforces/",
         "title": "The policy proposes, the host enforces"
       },
+      "said": "The policy set how many friends must agree",
       "then": "The friends' quorum is not met",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -426,6 +439,7 @@
         "path": "en/rules/friends-quorum/",
         "title": "Friends' quorum: at least as many friends as the plan asks"
       },
+      "said": "The friends' quorum is not met",
       "then": "The plan pauses",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -446,6 +460,7 @@
       "node_kind": "pause",
       "node_name": "Pause",
       "offset": "+10d",
+      "said": "The plan pauses",
       "then": "Paused: waiting for a person and a new authorized revision",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     }

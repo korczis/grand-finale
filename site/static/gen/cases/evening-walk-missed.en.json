@@ -17,6 +17,7 @@
     "node_kind": "action",
     "node_name": "A pre-approved effect",
     "offset": "+1h32m",
+    "said": "Simulated effect (nothing is sent)",
     "then": "The simulated effect ran; the plan has ended",
     "waiting": "The simulated effect ran; the plan has ended"
   },
@@ -124,6 +125,7 @@
       "node_kind": "schedule",
       "node_name": "The schedule",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Verified silence: channels healthy all window (+1h30m)"
     },
@@ -144,6 +146,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Verified silence: channels healthy all window",
       "waiting": "Verified silence: channels healthy all window (+1h30m)"
     },
@@ -168,6 +171,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
+      "said": "Verified silence: channels healthy all window",
       "then": "A node-agreement round opens",
       "waiting": "A node acknowledges the same state (+1h31m)"
     },
@@ -188,6 +192,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+1h30m",
+      "said": "A node-agreement round opens",
       "then": "A node acknowledges the same state (server A)",
       "waiting": "A node acknowledges the same state (+1h31m)"
     },
@@ -208,6 +213,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+1h31m",
+      "said": "A node acknowledges the same state",
       "then": "A node acknowledges the same state (server B)",
       "waiting": "A node acknowledges the same state (+1h32m)"
     },
@@ -228,6 +234,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+1h32m",
+      "said": "A node acknowledges the same state",
       "then": "The plan's nodes agree; the hold runs",
       "waiting": "The simulated effect ran; the plan has ended"
     },
@@ -252,6 +259,7 @@
         "path": "en/rules/node-agreement/",
         "title": "Node agreement on the same state"
       },
+      "said": "The plan's nodes agree; the hold runs",
       "then": "Simulated effect (nothing is sent)",
       "waiting": "The simulated effect ran; the plan has ended"
     },
@@ -272,6 +280,7 @@
       "node_kind": "action",
       "node_name": "A pre-approved effect",
       "offset": "+1h32m",
+      "said": "Simulated effect (nothing is sent)",
       "then": "The simulated effect ran; the plan has ended",
       "waiting": "The simulated effect ran; the plan has ended"
     }

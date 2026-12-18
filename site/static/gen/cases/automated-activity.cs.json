@@ -21,6 +21,7 @@
       "path": "pravidla/shoda-pratel/",
       "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
     },
+    "said": "Shoda přátel nesplněna",
     "then": "Plán pozastaven",
     "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
   },
@@ -150,6 +151,7 @@
       "node_kind": "schedule",
       "node_name": "Plán kontrol",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Důkaz odmítnut (+3h)"
     },
@@ -170,6 +172,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Důkaz odmítnut",
       "waiting": "Důkaz odmítnut (+3h)"
     },
@@ -194,6 +197,7 @@
         "path": "pravidla/aktivita-neni-potvrzeni/",
         "title": "Aktivita ani otevření odkazu nejsou potvrzení"
       },
+      "said": "Důkaz odmítnut",
       "then": "Aktivita zaznamenána, nepotvrzuje",
       "waiting": "Aktivita zaznamenána, nepotvrzuje (+1d)"
     },
@@ -218,6 +222,7 @@
         "path": "pravidla/aktivita-neni-potvrzeni/",
         "title": "Aktivita ani otevření odkazu nejsou potvrzení"
       },
+      "said": "Aktivita zaznamenána, nepotvrzuje",
       "then": "Aktivita zaznamenána, nepotvrzuje",
       "waiting": "Aktivita zaznamenána, nepotvrzuje (+2d)"
     },
@@ -242,6 +247,7 @@
         "path": "pravidla/aktivita-neni-potvrzeni/",
         "title": "Aktivita ani otevření odkazu nejsou potvrzení"
       },
+      "said": "Aktivita zaznamenána, nepotvrzuje",
       "then": "Aktivita zaznamenána, nepotvrzuje",
       "waiting": "Aktivita zaznamenána, nepotvrzuje (+4d)"
     },
@@ -266,6 +272,7 @@
         "path": "pravidla/aktivita-neni-potvrzeni/",
         "title": "Aktivita ani otevření odkazu nejsou potvrzení"
       },
+      "said": "Aktivita zaznamenána, nepotvrzuje",
       "then": "Ověřené mlčení: kanály zdravé po celé okno",
       "waiting": "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
     },
@@ -290,6 +297,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
+      "said": "Ověřené mlčení: kanály zdravé po celé okno",
       "then": "Pravidlo vybralo další krok",
       "waiting": "Okno přátel skončilo (+10d)"
     },
@@ -314,6 +322,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo vybralo další krok",
       "then": "Pravidlo určilo, jak dlouho čekat na přátele",
       "waiting": "Okno přátel skončilo (+10d)"
     },
@@ -338,6 +347,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, jak dlouho čekat na přátele",
       "then": "Požádáni registrovaní přátelé",
       "waiting": "Okno přátel skončilo (+10d)"
     },
@@ -358,6 +368,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+7d",
+      "said": "Požádáni registrovaní přátelé",
       "then": "Okno přátel skončilo",
       "waiting": "Okno přátel skončilo (+10d)"
     },
@@ -378,6 +389,7 @@
       "node_kind": "attestation",
       "node_name": "Dotaz na přátele",
       "offset": "+10d",
+      "said": "Okno přátel skončilo",
       "then": "Pravidlo určilo, kolik přátel se musí shodnout",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -402,6 +414,7 @@
         "path": "pravidla/politika-navrhuje/",
         "title": "Politika navrhuje, hostitel rozhoduje"
       },
+      "said": "Pravidlo určilo, kolik přátel se musí shodnout",
       "then": "Shoda přátel nesplněna",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -426,6 +439,7 @@
         "path": "pravidla/shoda-pratel/",
         "title": "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
       },
+      "said": "Shoda přátel nesplněna",
       "then": "Plán pozastaven",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -446,6 +460,7 @@
       "node_kind": "pause",
       "node_name": "Pauza",
       "offset": "+10d",
+      "said": "Plán pozastaven",
       "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     }

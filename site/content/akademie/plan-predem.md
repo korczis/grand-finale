@@ -59,6 +59,7 @@ node = "release"
 node_kind = "action"
 node_name = "Předem schválený účinek"
 offset = "+11d1h"
+said = "Simulovaný účinek (nic se neodešle)"
 then = "Simulovaný účinek proběhl, plán skončil"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 

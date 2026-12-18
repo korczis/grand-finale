@@ -53,6 +53,7 @@ node = "release"
 node_kind = "action"
 node_name = "A pre-approved effect"
 offset = "+10d12h"
+said = "The principal stands down: nothing happens"
 then = "The cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 

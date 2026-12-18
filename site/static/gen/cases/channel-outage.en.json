@@ -21,6 +21,7 @@
       "path": "en/rules/unknown-is-not-silence/",
       "title": "Unknown is not silence"
     },
+    "said": "Unknown: the observation is incomplete",
     "then": "The plan pauses",
     "waiting": "Paused: waiting for a person and a new authorized revision"
   },
@@ -93,6 +94,7 @@
       "node_kind": "schedule",
       "node_name": "The schedule",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Unknown: the observation is incomplete (+7d)"
     },
@@ -113,6 +115,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Unknown: the observation is incomplete",
       "waiting": "Unknown: the observation is incomplete (+7d)"
     },
@@ -137,6 +140,7 @@
         "path": "en/rules/unknown-is-not-silence/",
         "title": "Unknown is not silence"
       },
+      "said": "Unknown: the observation is incomplete",
       "then": "The plan pauses",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     },
@@ -157,6 +161,7 @@
       "node_kind": "pause",
       "node_name": "Pause",
       "offset": "+7d",
+      "said": "The plan pauses",
       "then": "Paused: waiting for a person and a new authorized revision",
       "waiting": "Paused: waiting for a person and a new authorized revision"
     }

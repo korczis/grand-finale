@@ -21,6 +21,7 @@
       "path": "pravidla/vedome-potvrzeni/",
       "title": "Vědomé potvrzení uzavře cyklus"
     },
+    "said": "Vědomé potvrzení přijato",
     "then": "Okno skončilo potvrzením",
     "waiting": "Čeká na další cyklus nebo důkaz"
   },
@@ -106,6 +107,7 @@
         "path": "pravidla/vazba-dukazu/",
         "title": "Důkaz je vázaný na plán, cyklus, účel a výzvu"
       },
+      "said": "Duplicitní záznam započten jednou",
       "then": "Začíná nový cyklus",
       "waiting": "Začíná nový cyklus (+0m)"
     },
@@ -126,6 +128,7 @@
       "node_kind": "schedule",
       "node_name": "Plán kontrol",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Důkaz odmítnut (+1h)"
     },
@@ -146,6 +149,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Důkaz odmítnut",
       "waiting": "Důkaz odmítnut (+1h)"
     },
@@ -166,6 +170,7 @@
       "node_kind": "window",
       "node_name": "Čas na odpověď",
       "offset": "+1h",
+      "said": "Důkaz odmítnut",
       "then": "Duplicitní záznam započten jednou",
       "waiting": "Duplicitní záznam započten jednou (+1d)"
     },
@@ -190,6 +195,7 @@
         "path": "pravidla/vazba-dukazu/",
         "title": "Důkaz je vázaný na plán, cyklus, účel a výzvu"
       },
+      "said": "Duplicitní záznam započten jednou",
       "then": "Vědomé potvrzení přijato",
       "waiting": "Vědomé potvrzení přijato (+1d)"
     },
@@ -214,6 +220,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Vědomé potvrzení přijato",
       "then": "Okno skončilo potvrzením",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -238,6 +245,7 @@
         "path": "pravidla/vedome-potvrzeni/",
         "title": "Vědomé potvrzení uzavře cyklus"
       },
+      "said": "Okno skončilo potvrzením",
       "then": "Cyklus uzavřen",
       "waiting": "Čeká na další cyklus nebo důkaz"
     },
@@ -258,6 +266,7 @@
       "node_kind": "complete",
       "node_name": "Konec cyklu",
       "offset": "+1d",
+      "said": "Cyklus uzavřen",
       "then": "Čeká na další cyklus nebo důkaz",
       "waiting": "Čeká na další cyklus nebo důkaz"
     }

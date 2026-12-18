@@ -21,6 +21,7 @@
       "path": "en/rules/deliberate-confirmation/",
       "title": "A deliberate confirmation closes the cycle"
     },
+    "said": "Deliberate confirmation accepted",
     "then": "The window ends confirmed",
     "waiting": "Waiting for the next cycle or evidence"
   },
@@ -131,6 +132,7 @@
       "node_kind": "schedule",
       "node_name": "The schedule",
       "offset": "+0m",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Deliberate confirmation accepted (+2d)"
     },
@@ -151,6 +153,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+0m",
+      "said": "Challenge issued (simulated)",
       "then": "Deliberate confirmation accepted",
       "waiting": "Deliberate confirmation accepted (+2d)"
     },
@@ -175,6 +178,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "Deliberate confirmation accepted",
       "then": "The window ends confirmed",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -199,6 +203,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "The window ends confirmed",
       "then": "The cycle closes",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -219,6 +224,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+2d",
+      "said": "The cycle closes",
       "then": "A new cycle opens",
       "waiting": "A new cycle opens (+14d)"
     },
@@ -239,6 +245,7 @@
       "node_kind": "schedule",
       "node_name": "The schedule",
       "offset": "+14d",
+      "said": "A new cycle opens",
       "then": "Challenge issued (simulated)",
       "waiting": "Deliberate confirmation accepted (+15d)"
     },
@@ -259,6 +266,7 @@
       "node_kind": "challenge",
       "node_name": "A check-in request",
       "offset": "+14d",
+      "said": "Challenge issued (simulated)",
       "then": "Deliberate confirmation accepted",
       "waiting": "Deliberate confirmation accepted (+15d)"
     },
@@ -283,6 +291,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "Deliberate confirmation accepted",
       "then": "The window ends confirmed",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -307,6 +316,7 @@
         "path": "en/rules/deliberate-confirmation/",
         "title": "A deliberate confirmation closes the cycle"
       },
+      "said": "The window ends confirmed",
       "then": "The cycle closes",
       "waiting": "Waiting for the next cycle or evidence"
     },
@@ -327,6 +337,7 @@
       "node_kind": "complete",
       "node_name": "End of the cycle",
       "offset": "+15d",
+      "said": "The cycle closes",
       "then": "Waiting for the next cycle or evidence",
       "waiting": "Waiting for the next cycle or evidence"
     }

@@ -21,6 +21,7 @@
       "path": "pravidla/neznamy-stav/",
       "title": "Neznámý stav není mlčení"
     },
+    "said": "Neznámý stav: pozorování neúplné",
     "then": "Plán pozastaven",
     "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
   },
@@ -93,6 +94,7 @@
       "node_kind": "schedule",
       "node_name": "Plán kontrol",
       "offset": "+0m",
+      "said": "Začíná nový cyklus",
       "then": "Výzva odeslána (simulovaně)",
       "waiting": "Neznámý stav: pozorování neúplné (+7d)"
     },
@@ -113,6 +115,7 @@
       "node_kind": "challenge",
       "node_name": "Výzva k ozvání",
       "offset": "+0m",
+      "said": "Výzva odeslána (simulovaně)",
       "then": "Neznámý stav: pozorování neúplné",
       "waiting": "Neznámý stav: pozorování neúplné (+7d)"
     },
@@ -137,6 +140,7 @@
         "path": "pravidla/neznamy-stav/",
         "title": "Neznámý stav není mlčení"
       },
+      "said": "Neznámý stav: pozorování neúplné",
       "then": "Plán pozastaven",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     },
@@ -157,6 +161,7 @@
       "node_kind": "pause",
       "node_name": "Pauza",
       "offset": "+7d",
+      "said": "Plán pozastaven",
       "then": "Pozastaveno: čeká na člověka a novou autorizovanou revizi",
       "waiting": "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
     }

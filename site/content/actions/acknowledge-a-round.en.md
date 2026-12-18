@@ -54,6 +54,7 @@ node = "release"
 node_kind = "action"
 node_name = "A pre-approved effect"
 offset = "+12d"
+said = "The round fails"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
 

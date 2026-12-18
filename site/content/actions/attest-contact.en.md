@@ -53,6 +53,7 @@ node = "friends"
 node_kind = "attestation"
 node_name = "Friends are asked"
 offset = "+8d"
+said = "A friend attests: contact"
 then = "A friend confirmed contact; the cycle closes"
 waiting = "Waiting for the next cycle or evidence"
 

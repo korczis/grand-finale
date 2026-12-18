@@ -106,6 +106,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -122,6 +123,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -150,6 +152,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -170,6 +173,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -190,6 +194,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -210,6 +215,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -238,6 +244,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "A friend attests: no contact"
 then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+8d6h)"
 
@@ -270,6 +277,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
@@ -302,6 +310,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -318,6 +327,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The policy set how many friends must agree"
 then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -338,6 +348,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The friends' quorum is met"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -358,6 +369,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -386,6 +398,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
@@ -402,6 +415,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
@@ -418,6 +432,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
@@ -450,6 +465,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
@@ -560,6 +576,7 @@ n = 1
 node = "schedule"
 node_kind = "schedule"
 offset = "+0m"
+said = "A new cycle opens"
 then = "Challenge issued (simulated)"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -576,6 +593,7 @@ n = 2
 node = "challenge"
 node_kind = "challenge"
 offset = "+0m"
+said = "Challenge issued (simulated)"
 then = "Verified silence: channels healthy all window"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -592,6 +610,7 @@ n = 3
 node = "window"
 node_kind = "window"
 offset = "+7d"
+said = "Verified silence: channels healthy all window"
 then = "The policy chose the next step"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -612,6 +631,7 @@ n = 4
 node = "policy"
 node_kind = "branch"
 offset = "+7d"
+said = "The policy chose the next step"
 then = "The policy set how long to wait for friends"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -632,6 +652,7 @@ n = 5
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "The policy set how long to wait for friends"
 then = "Registered friends asked"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -652,6 +673,7 @@ n = 6
 node = "friends"
 node_kind = "attestation"
 offset = "+7d"
+said = "Registered friends asked"
 then = "A friend attests: no contact (Ana)"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -668,6 +690,7 @@ n = 7
 node = "friends"
 node_kind = "attestation"
 offset = "+8d"
+said = "A friend attests: no contact"
 then = "A friend attests: no contact (Ben)"
 waiting = "A friend attests: no contact (+8d6h)"
 
@@ -688,6 +711,7 @@ n = 8
 node = "friends"
 node_kind = "attestation"
 offset = "+8d6h"
+said = "A friend attests: no contact"
 then = "The friends' window ends"
 waiting = "The friends' window ends (+10d)"
 
@@ -708,6 +732,7 @@ n = 9
 node = "friends"
 node_kind = "attestation"
 offset = "+10d"
+said = "The friends' window ends"
 then = "The policy set how many friends must agree"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -724,6 +749,7 @@ n = 10
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The policy set how many friends must agree"
 then = "The friends' quorum is met"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -744,6 +770,7 @@ n = 11
 node = "quorum"
 node_kind = "quorum"
 offset = "+10d"
+said = "The friends' quorum is met"
 then = "A node-agreement round opens"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -764,6 +791,7 @@ n = 12
 node = "release"
 node_kind = "action"
 offset = "+10d"
+said = "A node-agreement round opens"
 then = "A node acknowledges the same state (server A)"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -780,6 +808,7 @@ n = 13
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "A node acknowledges the same state"
 then = "A node acknowledges the same state (server B)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
@@ -796,6 +825,7 @@ n = 14
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "A node acknowledges the same state"
 then = "The plan's nodes agree; the hold runs"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
@@ -812,6 +842,7 @@ n = 15
 node = "release"
 node_kind = "action"
 offset = "+10d1h"
+said = "The plan's nodes agree; the hold runs"
 then = "Simulated effect (nothing is sent)"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
@@ -832,6 +863,7 @@ n = 16
 node = "release"
 node_kind = "action"
 offset = "+11d1h"
+said = "Simulated effect (nothing is sent)"
 then = "The simulated effect ran; the plan has ended"
 waiting = "The simulated effect ran; the plan has ended"
 
