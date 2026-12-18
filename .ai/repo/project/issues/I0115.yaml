@@ -12,7 +12,7 @@ scope:
   - "crates/gf-engine/"
   - "registry/"
   - "site/"
-depends_on: ["I0112", "I0113"]
+depends_on: ["I0130", "I0132", "I0113"]
 acceptance_criteria:
   - "Scenarios for deviation, lost connectivity, incident candidate and its cancellation each end as specified; no page claims crash detection or a delivery"
 validation:

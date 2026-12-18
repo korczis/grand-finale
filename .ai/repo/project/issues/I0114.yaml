@@ -12,7 +12,7 @@ scope:
   - "crates/gf-engine/"
   - "registry/"
   - "site/"
-depends_on: ["I0112", "I0113"]
+depends_on: ["I0130", "I0132", "I0113"]
 acceptance_criteria:
   - "Scenarios for arrival, on-time, delayed and missed check-in, GPS unavailable, expiry and SOS each end as specified; a GPS-unavailable alert never implies danger"
 validation:

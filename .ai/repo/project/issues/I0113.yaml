@@ -11,7 +11,7 @@ scope:
   - "crates/gf-model/"
   - "crates/gf-engine/"
   - "registry/connectors.toml"
-depends_on: ["I0111"]
+depends_on: ["I0111", "I0124"]
 acceptance_criteria:
   - "A test refuses every path from a safety trigger to a sensitive or public effect, and the existing S1 and R1 tests pass unmodified"
 validation:

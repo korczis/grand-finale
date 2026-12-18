@@ -1,0 +1,20 @@
+id: I0124
+milestone: M014
+title: "A guardian grant that cannot widen what was signed"
+slug: guardian-grant
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "grand-finale.guardian-grant/v1: scoped, versioned, time-limited; material_change() is true when recipients, precision, scope or duration change."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
+scope:
+  - "crates/gf-model/"
+depends_on: ["I0111"]
+acceptance_criteria:
+  - "Tests refuse an expired grant and a grant that widens recipients, precision or duration, and material_change flags each changed field"
+validation:
+  - "cargo test -p gf-model"
+evidence_required:
+  - "the merged pull request and its green CI"
+created_at: 2026-12-18
+updated_at: 2026-12-18

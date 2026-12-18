@@ -1,22 +1,20 @@
 id: I0112
 milestone: M014
-title: "Geographic evidence evaluated in Rust"
-slug: geo-evidence
+title: "The geo observation contract, bound to one session"
+slug: geo-observation
 priority: p2
 profile: implementation
 parallel_safe: true
-objective: "grand-finale.geo-evidence/v1 with circle, polygon, corridor and zones in GeoJSON; enter, exit, dwell, arrival, deviation, stale, unavailable, revoked and implausible jump, with hysteresis, dwell, accuracy and deterministic ordering."
-why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015, proposed), built in the brief's order as the owner ordered through /orchestrate the same day."
+objective: "grand-finale.geo-evidence/v1 per ADR 0015 decision 8 (integers only), refused when its session or plan digest differs from the session it is evaluated in."
+why: "The owner's Safety Sessions and geofencing order of 2026-12-18 (ADR 0015), split into small steps on the owner's order the same day (rozdel si na mensi ukoly)."
 scope:
   - "crates/gf-model/"
-  - "crates/gf-engine/"
 depends_on: ["I0111"]
 acceptance_criteria:
-  - "Property tests hold for distance, containment, corridor proximity and hysteresis; a lost or stale fix at a boundary yields unknown, never exit"
+  - "A test refuses an observation replayed from another session or plan digest"
 validation:
-  - "cargo test"
-  - "npm run test:e2e"
+  - "cargo test -p gf-model"
 evidence_required:
-  - "the served commit and a real-browser check on production"
+  - "the merged pull request and its green CI"
 created_at: 2026-12-18
 updated_at: 2026-12-18
