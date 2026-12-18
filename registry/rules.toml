@@ -181,8 +181,8 @@ cs.deadline = "Termín každého kola; počet kol určuje plán."
 en.deadline = "Each round's deadline; the plan sets the number of rounds."
 cs.result = "`agreed` pokračuje do ochranné lhůty; jinak další kolo nebo pauza."
 en.result = "`agreed` continues into the hold; otherwise another round or a pause."
-cs.exceptions = "Produkční protokol shody, čas a úložiště svědků jsou návrh (ADR 0004)."
-en.exceptions = "The production agreement protocol, time and witness storage are a design (ADR 0004)."
+cs.exceptions = "Produkční protokol shody, čas a úložiště svědků jsou návrh (ADR 0008)."
+en.exceptions = "The production agreement protocol, time and witness storage are a design (ADR 0008)."
 
 [[rule]]
 id = "hold-and-stand-down"

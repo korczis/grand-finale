@@ -37,7 +37,7 @@ visibility_label = "jen příjemci"
 id = "action.encrypted_bundle"
 label = "plánovaný"
 status = "planned"
-summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0005)."
+summary = "Recipient-scoped encrypted bundles with threshold key release (ADR 0009)."
 
 [[extra.audiences]]
 description = "Co se děje při výpadku kontroly dosažitelnosti: jak systém rozliší mlčení, výpadek kanálu a neznámý stav."

@@ -22,8 +22,8 @@ title_tag = "Only an authorized plan revision runs · Grand Finale"
 
 [extra.adr]
 id = "0002"
-path = "docs/adr/0002-plan-model-and-authorization.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0002-plan-model-and-authorization.md"
+path = ".ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
 
 [[extra.audiences]]
 description = "Who can access a confidential bundle, who may decide its release, and how stand-downs and late events count."

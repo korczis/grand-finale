@@ -6,7 +6,7 @@ from `crates/gf-model/src/evidence.rs`, `crates/gf-model/src/crypto.rs` and
 `crates/gf-engine/src/eval.rs`; the evaluator's own documentation points here.
 
 > **Landing note.** The evidence model and evaluator land with PR #1 (`feat/engine-simulator`).
-> The decision is [ADR 0003](https://github.com/korczis/grand-finale/blob/main/docs/adr/0003-evidence-and-confirmation.md),
+> The decision is [ADR 0007](https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0007-evidence-and-confirmation.md),
 > landing with PR #2. In this release every log entry comes from the simulator
 > (`source: simulator`) and is signed with the published test keys.
 > The reader's version: [Threat model and privacy](https://korczis.github.io/grand-finale/en/architecture/threat-model/) in Mechanisms and principles.

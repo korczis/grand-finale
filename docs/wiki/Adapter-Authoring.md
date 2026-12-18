@@ -18,7 +18,7 @@ inert: they declare what they would need and refuse to be constructed.
 | The `Clock`, `Store`, `ActionSink` traits and the synthetic adapters | implemented |
 | What the synthetic adapters carry | simulated |
 | Real carriers and real actions | proposed (registered inert or planned) |
-| A plug-in boundary for third-party adapters | proposed (ADR 0001: a versioned WASM or subprocess boundary, with its own ADR) |
+| A plug-in boundary for third-party adapters | proposed (ADR 0005: a versioned WASM or subprocess boundary, with its own ADR) |
 
 ## The traits
 
@@ -54,7 +54,7 @@ labels of `project.honest-status`, a `synthetic` adapter is simulated, and an `i
 | `channel.git.signed` | evidence | inert | none | Signed responses on a Git host. Inert: key custody and host attestation pending. |
 | `channel.social` | evidence | inert | none | Social carriers may carry a signed response; activity never counts. |
 | `channel.chain` | evidence | inert | none | A chain may carry a signed response; public metadata leaks timing. |
-| `action.encrypted_bundle` | action | planned | none | Recipient-scoped encrypted bundles with threshold key release (ADR 0005). |
+| `action.encrypted_bundle` | action | planned | none | Recipient-scoped encrypted bundles with threshold key release (ADR 0009). |
 
 `construct(id)` returns the entry only for a synthetic adapter; for any other it fails with
 "adapter '<id>' is <status>: it cannot run in this release".
@@ -84,7 +84,7 @@ What can be added now is another **synthetic** adapter, for example a different 
 
 A **real** adapter is out of scope for this release. Before one can exist, its inert entry names
 what is missing (carrier health attestation, verified delivery receipts, key custody, host
-attestation), and each needs its own decision record. ADR 0001 rules out loading native dynamic
+attestation), and each needs its own decision record. ADR 0005 rules out loading native dynamic
 libraries at any time; a future extension point uses a versioned WASM or subprocess boundary.
 A real adapter will promise only what the service behind it allows.
 

@@ -22,9 +22,9 @@ status_label = "simulováno"
 title_tag = "Pravidelné kontroly a eskalace na vlastním počítači"
 
 [extra.adr]
-id = "0004"
-path = "docs/adr/0004-unknown-state-and-coordination.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0004-unknown-state-and-coordination.md"
+id = "0008"
+path = ".ai/repo/adrs/0008-unknown-state-and-coordination.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0008-unknown-state-and-coordination.md"
 
 [[extra.crumbs]]
 label = "Domů"

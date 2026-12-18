@@ -21,8 +21,8 @@ title_tag = "A safe path to an effect · Grand Finale"
 
 [extra.adr]
 id = "0002"
-path = "docs/adr/0002-plan-model-and-authorization.md"
-url = "https://github.com/korczis/grand-finale/blob/main/docs/adr/0002-plan-model-and-authorization.md"
+path = ".ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
+url = "https://github.com/korczis/grand-finale/blob/main/.ai/repo/adrs/0002-grand-finale-is-a-safeguard-for-when-a-person-cannot-act-not.md"
 
 [[extra.applied]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the servers agreeing and the hold."

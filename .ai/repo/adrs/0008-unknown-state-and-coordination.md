@@ -1,9 +1,17 @@
 ---
-title: "ADR 0004: Unknown is not silence; coordination rounds and partitions"
-description: "Silence counts only on verified healthy channels; independent nodes agree on one state per round or the plan pauses."
+schema: adr/v1
+id: adr-0008
+kind: adr
+title: "Unknown is not silence; coordination rounds and partitions"
+status: accepted
+date: 2026-12-17
+tags:
+  - engine
+provenance:
+  origin: authored
 ---
 
-# ADR 0004: Unknown is not silence; coordination rounds and partitions
+# 8. Unknown is not silence; coordination rounds and partitions
 
 - **Status:** accepted for the simulation; the production protocol is a design
 - **Date:** 2026-12-17
@@ -30,7 +38,9 @@ different prefixes of the evidence log during a network partition, and late even
 - The effect id is stable across rounds: `fx-` plus 16 hex characters of
   `sha256("gf-effect/v1|digest|cycle|node|kind")`. Execution is idempotent by effect id.
 
-## Open (milestones)
+## Consequences
+
+What this leaves open, each for a later milestone:
 
 - **Distribution:** the agreement protocol for independent self-hosted deployments, distributed time, and witness
   storage.

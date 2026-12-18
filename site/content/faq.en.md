@@ -50,7 +50,7 @@ id = "friends"
 q = "What do friends see and confirm?"
 
 [[extra.faq]]
-a = "An operator holding plaintext and a publishing credential can, which is why per-recipient encryption and threshold key release are the design (ADR 0005)."
+a = "An operator holding plaintext and a publishing credential can, which is why per-recipient encryption and threshold key release are the design (ADR 0009)."
 id = "operator"
 q = "Can the operator bypass the rules?"
 

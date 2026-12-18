@@ -604,14 +604,14 @@ impl Ctx<'_> {
     }
 
     fn adr_file(&self, n: &str) -> Option<String> {
-        let dir = self.root.join("docs/adr");
+        let dir = self.root.join(".ai/repo/adrs");
         let mut names: Vec<String> = std::fs::read_dir(dir)
             .ok()?
             .filter_map(|e| e.ok().map(|e| e.file_name().to_string_lossy().into_owned()))
             .filter(|f| f.starts_with(&format!("{n}-")) && f.ends_with(".md"))
             .collect();
         names.sort();
-        names.first().map(|f| format!("docs/adr/{f}"))
+        names.first().map(|f| format!(".ai/repo/adrs/{f}"))
     }
 
     fn gh(&self, rel: &str) -> String {
@@ -1838,7 +1838,7 @@ fn check_registry(ctx: &mut Ctx) {
             }
         }
         if ctx.adr_file(&r.adr).is_none() {
-            probs.push(format!("rule '{}': no docs/adr/{}-*.md", r.id, r.adr));
+            probs.push(format!("rule '{}': no .ai/repo/adrs/{}-*.md", r.id, r.adr));
         }
         for e in &r.engine_rules {
             let in_trace = ctx.sims.values().any(|s| {
@@ -1864,7 +1864,7 @@ fn check_registry(ctx: &mut Ctx) {
         }
         if ctx.adr_file(&a.adr).is_none() {
             probs.push(format!(
-                "architecture '{}': no docs/adr/{}-*.md",
+                "architecture '{}': no .ai/repo/adrs/{}-*.md",
                 a.id, a.adr
             ));
         }
