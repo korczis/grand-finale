@@ -191,12 +191,6 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         "fixtures/plans/maintainer-founder.plan.json",
         &json_pretty(&maintainer),
     )?;
-    let walk_home = authored(root, "walk-home")?;
-    out.write(
-        root,
-        "fixtures/plans/walk-home.plan.json",
-        &json_pretty(&walk_home),
-    )?;
     out.write(
         root,
         "fixtures/plans/journalist.plan.json",
@@ -215,8 +209,8 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     Ok(())
 }
 
-/// Safety fixtures (I0114): bind every `fixtures/safety/<name>.session.json` to the digest of the
-/// fixture plan it names, sign it with its authorizing parties' test keys, then replay each scenario in `fixtures/safety/<name>/` and record its trace
+/// Safety fixtures (I0114): sign the fixture plan every `fixtures/safety/<name>.session.json`
+/// names, bind the session to that plan's digest, sign it with its authorizing parties' test keys, then replay each scenario in `fixtures/safety/<name>/` and record its trace
 /// beside it as `<id>.trace.json`. A session that does not validate, or a scenario that fails its
 /// expectations or the rules no case may break, stops the generation.
 pub fn safety(root: &Path, out: &mut Out) -> Result<(), String> {
@@ -241,6 +235,11 @@ pub fn safety(root: &Path, out: &mut Out) -> Result<(), String> {
             serde_json::from_str(&text).map_err(|e| format!("{name}.session.json: {e}"))?;
         // the session authorizes exactly the fixture plan it names
         let plan = authored(root, &session.plan.id)?;
+        out.write(
+            root,
+            &format!("fixtures/plans/{}.plan.json", plan.id),
+            &json_pretty(&plan),
+        )?;
         session.plan.revision = plan.revision;
         session.plan.digest = plan_digest(&plan);
         let session = signed_fixture(session);

@@ -1,7 +1,7 @@
-//! I0114, I0139: the fixture sessions validate, and every scenario replays to its recorded trace
+//! I0114, I0139, I0115, I0141: the fixture sessions validate, and every scenario replays to its recorded trace
 //! and holds its expectations and the rules no case may break.
 
-use gf_model::safety::alert::check_alert;
+use gf_model::safety::alert::{check_alert, AlertEvent, Certainty};
 use gf_model::safety::evaluate::SafetyTrace;
 use gf_model::safety::lifecycle::Phase;
 use gf_model::safety::scenario::{amended, run_scenario, signed_fixture, SafetyScenario};
@@ -155,4 +155,63 @@ fn an_uncertain_state_is_never_shown_as_arrival_or_danger() {
         "{}",
         parent.render()
     );
+}
+
+#[test]
+fn the_motorcycle_ride_has_the_seven_outcomes() {
+    let all = scenarios("motorcycle-ride");
+    let ids: Vec<&str> = all.iter().map(|s| s.id.as_str()).collect();
+    assert_eq!(
+        ids,
+        [
+            "false-positive-cancellation",
+            "late-return",
+            "lost-connectivity",
+            "no-observer-available",
+            "normal-completion",
+            "possible-incident",
+            "route-deviation",
+        ]
+    );
+    let s = session("motorcycle-ride");
+    assert_eq!(s.checkin.heartbeat_s, Some(15 * 60));
+    assert_eq!(s.deadlines.escalate_after_s, 10 * 60);
+}
+
+#[test]
+fn lost_connectivity_reads_unknown_and_never_accident() {
+    for id in ["lost-connectivity", "no-observer-available"] {
+        let t = recorded("motorcycle-ride", id);
+        let reached: Vec<Phase> = timeline(&t).into_iter().map(|x| x.1).collect();
+        assert_eq!(reached[1], Phase::PausedUnknown, "{id}");
+        assert!(!t.alerts.is_empty(), "{id}");
+        for a in &t.alerts {
+            assert_eq!(a.event, AlertEvent::ContactLost, "{id}");
+            assert_eq!(a.certainty, Certainty::Unknown, "{id}");
+            let text = a.render();
+            assert!(text.contains("The cause is unknown."), "{id}: {text}");
+            for word in ["accident", "crash", "incident", "injur"] {
+                assert!(!text.to_lowercase().contains(word), "{id}: {text}");
+            }
+        }
+    }
+}
+
+#[test]
+fn the_ride_location_goes_only_to_the_partner() {
+    for sc in scenarios("motorcycle-ride") {
+        let t = recorded("motorcycle-ride", &sc.id);
+        for a in t.alerts.iter().filter(|a| a.recipient != "partner") {
+            assert_eq!(a.location, None, "{}", sc.id);
+        }
+    }
+    let t = recorded("motorcycle-ride", "route-deviation");
+    let told = t.alerts.iter().find(|a| a.recipient == "partner").unwrap();
+    assert_eq!(told.location.as_ref().unwrap().at, "2027-06-12T11:10:00Z");
+    // an incident stays a candidate, whatever the detector reports
+    let t = recorded("motorcycle-ride", "possible-incident");
+    for a in &t.alerts {
+        assert_eq!(a.certainty, Certainty::Unconfirmed);
+        assert!(a.render().contains("incident candidate"));
+    }
 }

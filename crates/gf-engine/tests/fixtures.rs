@@ -108,6 +108,10 @@ const PLANS: &[(&str, &str)] = &[
         "sha256:3fcea63e09e5b71271bc9fe4bf8ca0ec42413d5c3796d8751f911c6670f94a73",
     ),
     (
+        "motorcycle-ride",
+        "sha256:bc6f25f8a578f7303eb27a746607954792fa2c787bd1b2ac4868b4a827277c41",
+    ),
+    (
         "walk-home",
         "sha256:f98c4272c0eeb72868d3f5e4788ca1a7cf3cb0964280f63bb58e820a755f4d50",
     ),
@@ -185,7 +189,8 @@ fn every_existing_effect_stays_class_c() {
         assert!(e.class().guarded());
     }
     // the Safety Session plans came after effect classes; safety_plans.rs holds them to class A
-    for (id, _) in PLANS.iter().filter(|(id, _)| *id != "walk-home") {
+    let safety = ["motorcycle-ride", "walk-home"];
+    for (id, _) in PLANS.iter().filter(|(id, _)| !safety.contains(id)) {
         for n in &plan(id).nodes {
             if let NodeSpec::Action { effect, .. } = &n.spec {
                 assert_eq!(
