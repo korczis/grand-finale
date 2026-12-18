@@ -327,7 +327,7 @@ path = "en/for/family-and-friends/"
 title = "What a friend sees when asked to confirm"
 
 [extra.use_case]
-description = "How a trusted contact check-in works: after the window elapses, a friend attests she reached the principal."
+description = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
 id = "friend-confirmation"
 path = "en/use-cases/friend-confirmation/"
 sim = "en/simulate/friend-confirmation/"

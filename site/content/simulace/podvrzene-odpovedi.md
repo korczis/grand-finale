@@ -593,7 +593,7 @@ path = "pro-koho/rodina-a-pratele/"
 title = "Co uvidí přítel, když ho požádáš o potvrzení"
 
 [extra.use_case]
-description = "Útočník zopakuje starou odpověď, podepíše cizím klíčem, hádá kód a odpoví na jinou výzvu. Všechno se odmítne."
+description = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
 id = "forged-replies"
 path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"

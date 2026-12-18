@@ -17,7 +17,7 @@ import Typography from 'typography';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CONFIG = 'registry/typography.json';
 export const OUT = 'site/styles/typography.gen.css';
-const KEYS = ['baseFontSize', 'baseLineHeight', 'scaleRatio', 'headerWeight', 'bodyWeight', 'steps', 'prose'];
+const KEYS = ['baseFontSize', 'baseLineHeight', 'scaleRatio', 'headerWeight', 'bodyWeight', 'steps', 'print', 'prose'];
 
 export function load(text) {
   const c = JSON.parse(text);
@@ -28,6 +28,9 @@ export function load(text) {
   if (!('base' in c.steps)) throw new Error(`${CONFIG}: steps has no 'base'`);
   const order = Object.values(c.steps);
   if (order.some((v, i) => i && v <= order[i - 1])) throw new Error(`${CONFIG}: steps must grow`);
+  for (const [k, v] of Object.entries(c.print)) {
+    if (!/^\d+(\.\d+)?pt$/.test(v)) throw new Error(`${CONFIG}: print.${k} is no size in points: '${v}'`);
+  }
   for (const [h, s] of Object.entries(c.prose)) {
     if (!(s in c.steps)) throw new Error(`${CONFIG}: prose.${h} names no step '${s}'`);
   }
@@ -47,7 +50,7 @@ export function scale(c) {
     const s = t.scale(n);
     return [k, { fontSize: s.fontSize, lineHeight: s.lineHeight }];
   }));
-  return { root: c.baseFontSize, rhythm: t.rhythm(1), half: t.rhythm(0.5), steps, prose: c.prose, headerWeight: c.headerWeight };
+  return { root: c.baseFontSize, rhythm: t.rhythm(1), half: t.rhythm(0.5), steps, print: c.print, prose: c.prose, headerWeight: c.headerWeight };
 }
 
 export function render(s) {
@@ -59,7 +62,8 @@ export function render(s) {
     lines.push(`  --text-${k}: ${v.fontSize};`, `  --text-${k}--line-height: ${v.lineHeight};`);
   }
   lines.push(`  --spacing-rhythm: ${s.rhythm};`, '}', '');
-  lines.push('html {', `  font-size: ${s.root};`, '}', '', ':root {', `  --gf-rhythm: ${s.rhythm};`, `  --gf-rhythm-half: ${s.half};`, '}', '');
+  lines.push('html {', `  font-size: ${s.root};`, '}', '', ':root {', `  --gf-rhythm: ${s.rhythm};`, `  --gf-rhythm-half: ${s.half};`,
+    ...Object.entries(s.print).map(([k, v]) => `  --print-${k}: ${v};`), '}', '');
   // The prose of .format: heading sizes from the scale, one rhythm unit below every block.
   for (const [h, k] of Object.entries(s.prose)) {
     const v = s.steps[k];
@@ -85,7 +89,7 @@ export function typed(file, text) {
   text.split('\n').forEach((line, i) => {
     const code = line.replace(/\/\*.*?\*\//g, '');
     for (const m of code.matchAll(/(?<!-)font-size:\s*([^;}"]+)/g)) {
-      if (!/^var\(--text-[0-9a-z]+\)\s*$/.test(m[1])) found.push(`${file}:${i + 1}: font-size: ${m[1].trim()}`);
+      if (!/^var\(--(?:text|print)-[0-9a-z]+\)\s*$/.test(m[1])) found.push(`${file}:${i + 1}: font-size: ${m[1].trim()}`);
     }
     for (const m of code.matchAll(/text-\[(?:length:)?[\d.]+(?:px|r?em|vw|%)\]/g)) found.push(`${file}:${i + 1}: ${m[0]}`);
   });

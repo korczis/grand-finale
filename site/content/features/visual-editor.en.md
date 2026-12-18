@@ -176,7 +176,7 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"

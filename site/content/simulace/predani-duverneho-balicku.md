@@ -482,7 +482,7 @@ path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
 [extra.use_case]
-description = "Kdo smí rozhodnout o předání důvěrného balíku a jak podepsané odvolání během ochranné lhůty předání zastaví."
+description = "Petra se vrátí ve chvíli, kdy předání už čeká na konec lhůty, a jedním podpisem ho zastaví."
 id = "confidential-bundle"
 path = "scenare/predani-duverneho-balicku/"
 sim = "simulace/predani-duverneho-balicku/"

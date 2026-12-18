@@ -293,21 +293,21 @@ id = "q2"
 q = "Why does a failed procedure not retry by itself?"
 
 [[extra.use_cases]]
-description = "A more cautious rule: friends are asked only after the second missed cycle, and all of them must agree. Same plan, different behavior."
+description = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
 id = "cautious-policy"
 path = "en/use-cases/cautious-policy/"
 sim = "en/simulate/cautious-policy/"
 title = "The same silence, a more cautious rule"
 
 [[extra.use_cases]]
-description = "A divided network: one node unreachable, another with an older view. The round fails; after recovery a new round decides."
+description = "After a network outage the nodes of Amira's plan see different things, so the plan decides nothing and gives them one more round."
 id = "recovery-after-outage"
 path = "en/use-cases/recovery-after-lost-connection/"
 sim = "en/simulate/recovery-after-lost-connection/"
 title = "Recovery after a lost connection"
 
 [[extra.use_cases]]
-description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
+description = "Vít turns off two of three nodes, and the plan would rather stop than let one machine decide alone."
 id = "no-node-agreement"
 path = "en/use-cases/no-node-agreement/"
 sim = "en/simulate/no-node-agreement/"

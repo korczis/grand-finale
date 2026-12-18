@@ -39,38 +39,7 @@
 
 <section id="player" class="mt-10" aria-labelledby="player-h" x-ref="player">
   <h2 id="player-h" class="text-2xl font-bold text-heading">{{ trans(key="story_steps_h", lang=lang) }}</h2>
-  <div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
-    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 560 %}{% set g_player = true %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}
-      <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="graph_path", lang=lang) }}</p>
-    </div>
-    <aside class="self-start rounded-base border border-default bg-neutral-primary p-4 lg:sticky lg:top-20" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" data-narration>
-      {%- for s in ex.steps %}
-      <div {% if not loop.first %}x-cloak {% endif %}x-show="step === {{ s.n }}" data-narrate="{{ s.n }}">
-        <p class="text-sm text-body-subtle">{{ trans(key="sim_step", lang=lang) }} {{ s.n }} / {{ total }} · <span class="font-mono">{{ s.offset }}</span></p>
-        <dl class="mt-3 space-y-3 text-base">
-          <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="story_now", lang=lang) }}</dt><dd class="mt-0.5 font-semibold text-heading">{{ s.label }}</dd></div>
-          <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="sim_waiting", lang=lang) }}</dt><dd class="mt-0.5 text-body">{{ s.waiting }}</dd></div>
-          <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="sim_intervene", lang=lang) }}</dt><dd class="mt-0.5 text-body">{{ s.intervene }}</dd></div>
-          <div><dt class="text-xs font-semibold uppercase tracking-wide text-body-subtle">{{ trans(key="story_then", lang=lang) }}</dt><dd class="mt-0.5 text-body">{{ s.then }}</dd></div>
-        </dl>
-        {%- if s.rule %}<p class="mt-2"><a class="inline-flex min-h-11 items-center text-sm text-fg-brand hover:underline" href="{{ base }}{{ s.rule.path }}">{{ s.rule.title }} →</a></p>{% endif %}
-      </div>
-      {%- endfor %}
-    </aside>
-  </div>
-
-  <div class="sticky bottom-0 z-30 mt-3 rounded-base border border-default bg-neutral-primary/95 p-2 backdrop-blur lg:static [@media(max-height:500px)]:static" x-cloak x-show="ready" role="group" aria-label="{{ trans(key='sim_controls', lang=lang) }}" data-scrubber>
-    <p class="truncate px-1 pb-2 text-base text-heading lg:hidden" aria-hidden="true" data-bar-now><span class="font-mono text-sm" x-text="offsets[step - 1]"></span> <strong x-text="labels[step - 1]"></strong></p>
-    <div class="flex items-center gap-2">
-      <button type="button" @click="go(step - 1)" :disabled="step <= 1" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_prev', lang=lang) }}">←</button>
-      <button type="button" @click="play()" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base bg-brand text-white hover:bg-brand-strong" :aria-label="playing ? '{{ trans(key='story_pause', lang=lang) }}' : '{{ trans(key='story_play', lang=lang) }}'" aria-label="{{ trans(key='story_play', lang=lang) }}" data-play-small><span aria-hidden="true" x-text="playing ? '❚❚' : '▶'">▶</span></button>
-      <button type="button" @click="go(step + 1)" :disabled="step >= total" class="inline-flex size-11 shrink-0 items-center justify-center rounded-base border border-default text-heading hover:bg-neutral-secondary-soft disabled:opacity-40" aria-label="{{ trans(key='sim_next', lang=lang) }}">→</button>
-      <button type="button" @click="faster()" class="inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-base border border-default px-2 text-sm font-medium text-heading hover:bg-neutral-secondary-soft" :aria-label="`{{ trans(key='story_speed', lang=lang) }} ${speed}×`" aria-label="{{ trans(key='story_speed', lang=lang) }} 1×" data-speed><span x-text="`${speed}×`">1×</span></button>
-      <input type="range" min="1" max="{{ total }}" step="1" :value="step" @input="go(Number($event.target.value))" class="h-11 min-w-0 flex-1 cursor-pointer accent-[var(--color-brand)]" aria-label="{{ trans(key='story_scrub', lang=lang) }}" :aria-valuetext="`{{ trans(key='sim_step', lang=lang) }} ${step}, ${offsets[step - 1]}`" data-scrub>
-      <span class="hidden w-28 shrink-0 text-right text-sm text-body sm:inline" aria-hidden="true"><strong class="text-heading" x-text="step">1</strong>/{{ total }} · <span class="font-mono" x-text="offsets[step - 1]"></span></span>
-    </div>
-  </div>
-  <p class="mt-2 hidden text-sm text-body-subtle lg:block" x-cloak x-show="ready">{{ trans(key="story_keys", lang=lang) }}</p>
+  {% include "gf/parts/run_player.html" %}
 
   <h3 class="mt-8 text-lg font-semibold text-heading" id="record-h">{{ trans(key="story_record", lang=lang) }}</h3>
   <ol class="mt-3 space-y-2" aria-labelledby="record-h">
@@ -139,30 +108,10 @@
   <section class="rounded-base border border-default bg-neutral-primary p-5 md:p-6" aria-labelledby="verify-h" data-verify>
     <h2 id="verify-h" class="text-xl font-bold text-heading">{{ trans(key="story_verify_h", lang=lang) }}</h2>
     <p class="mt-2 max-w-3xl text-base text-body">{{ trans(key="story_verify_lead", lang=lang) }}</p>
-    <div class="mt-4 flex flex-wrap items-center gap-3">
-      <button type="button" @click="run()" class="inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-medium text-white hover:bg-brand-strong focus:outline-none focus:ring-4 focus:ring-brand-medium" data-run>{{ trans(key="sim_run", lang=lang) }}</button>
-      <span class="text-base" aria-live="polite" data-result>
-        <span x-show="busy" class="text-body">{{ trans(key="sim_loading", lang=lang) }}</span>
-        <span x-show="error" class="text-fg-danger-strong"><span>{{ trans(key="sim_error", lang=lang) }}: </span><span x-text="error"></span></span>
-        <span x-show="digest && match" class="text-fg-success-strong" data-match="true">✓ {{ trans(key="sim_match", lang=lang) }} (<span x-text="events"></span> {{ trans(key="sim_events", lang=lang) }})</span>
-        <span x-show="digest && !match" class="text-fg-danger-strong" data-match="false">✕ {{ trans(key="sim_mismatch", lang=lang) }} (<code x-text="digest.slice(0, 16)"></code>)</span>
-      </span>
-    </div>
-    <p class="mt-4 text-sm font-semibold text-heading">{{ trans(key="story_cli", lang=lang) }}</p>
-    <pre class="mt-1 overflow-x-auto rounded-base bg-neutral-secondary-medium p-3 text-sm text-heading"><code data-cli>{{ ex.cli }}</code></pre>
+    {% include "gf/parts/proof.html" %}
     <details class="mt-4" data-engineers>
       <summary class="inline-flex min-h-11 cursor-pointer items-center font-semibold text-heading">{{ trans(key="story_tech", lang=lang) }}</summary>
-      <dl class="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[12rem_1fr]">
-        <dt class="text-body-subtle">{{ trans(key="sim_state", lang=lang) }}</dt><dd class="text-body"><code class="rounded bg-neutral-secondary-medium px-1">{{ ex.sim.state }}</code> {{ ex.sim.reason }}</dd>
-        <dt class="text-body-subtle">{{ trans(key="sim_scenario", lang=lang) }}</dt><dd class="font-mono text-body" data-scenario>{{ ex.sim.scenario }}</dd>
-        <dt class="text-body-subtle">{{ trans(key="sim_digest", lang=lang) }}</dt><dd class="break-all font-mono text-body" data-expected-digest>{{ ex.sim.trace_digest }}</dd>
-        <dt class="text-body-subtle">{{ trans(key="sim_plan_digest", lang=lang) }}</dt><dd class="break-all font-mono text-body">{{ ex.sim.plan_digest }}</dd>
-        <dt class="text-body-subtle">{{ trans(key="sim_now", lang=lang) }}</dt><dd class="font-mono text-body">{{ ex.sim.now }}</dd>
-      </dl>
-      <h3 class="mt-4 font-semibold text-heading">{{ trans(key="sim_intents", lang=lang) }}</h3>
-      <ul class="mt-2 space-y-1 text-sm text-body">
-        {%- for i in ex.sim.intents %}<li><span class="font-mono">{{ i.offset }}</span> <code>{{ i.kind }}</code> → {{ i.recipients | join(sep=", ") }} <span class="break-all text-body-subtle">({{ i.effect_id }})</span></li>{% endfor %}
-      </ul>
+      {% include "gf/parts/facts.html" %}
       <ul class="mt-4 flex flex-wrap gap-2 text-sm">
         <li><a href="{{ base }}{{ ex.sim.data }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-fg-brand hover:bg-neutral-secondary-soft" data-input>{{ trans(key="story_input", lang=lang) }}</a></li>
         <li><a href="{{ base }}{{ ex.use_case.path }}" class="inline-flex min-h-11 items-center rounded-base border border-default px-3 text-fg-brand hover:bg-neutral-secondary-soft">{{ trans(key="full_use_case", lang=lang) }}</a></li>

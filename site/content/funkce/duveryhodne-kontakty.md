@@ -157,14 +157,14 @@ status = "implemented"
 title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.use_cases]]
-description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
+description = "Plán se přátel zeptá na Janu, Ana podepíše, že ji zastihla, a cyklus se tím zavře."
 id = "friend-confirmation"
 path = "scenare/potvrzeni-pritelem/"
 sim = "simulace/potvrzeni-pritelem/"
 title = "Potvrzení přítelem uzavře cyklus"
 
 [[extra.use_cases]]
-description = "Celá cesta od výzvy po předávací postup pro nástupce: ověřené ticho, potvrzení dvou ze tří strážců, shoda serverů a 72hodinová ochranná lhůta."
+description = "Marek se odmlčí a jmenovaný nástupce dostane předávací postup, ne klíče k projektu."
 id = "maintainer-handover"
 path = "scenare/predani-projektu-nastupci/"
 sim = "simulace/predani-projektu-nastupci/"

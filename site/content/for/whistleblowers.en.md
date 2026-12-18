@@ -33,7 +33,7 @@ path = "en/academy/recipient-and-control/"
 title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.also]]
-description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
+description = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
 id = "forged-replies"
 path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
@@ -358,7 +358,7 @@ status = "implemented"
 title = "Only an authorized plan revision runs"
 
 [extra.use_case]
-description = "Who may decide the handover of a confidential bundle, and how a signed stand-down during the hold stops it."
+description = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
 id = "confidential-bundle"
 path = "en/use-cases/confidential-bundle-release/"
 sim = "en/simulate/confidential-bundle-release/"

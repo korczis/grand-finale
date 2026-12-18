@@ -197,3 +197,47 @@ main code {
   h2, h3, figure, tr, blockquote { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
+
+/* A page with a story sheet prints that sheet alone, on one A4 page, whichever view is open and in
+   either theme (gf/parts/sheet.html). Everything that neither holds the sheet nor is in it goes. */
+@page sheet {
+  size: A4;
+  margin: 13mm 15mm;
+}
+@media print {
+  body:has([data-sheet]) *:not(:has([data-sheet]), [data-sheet], [data-sheet] *) {
+    display: none !important;
+  }
+  *:has([data-sheet]) {
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    background: #fff !important;
+  }
+  [data-sheet] {
+    page: sheet;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    font-size: var(--print-sm);
+    line-height: 1.4;
+  }
+  [data-sheet],
+  [data-sheet] * {
+    color: #000 !important;
+    background: #fff !important;
+    border-color: #bbb !important;
+  }
+  [data-sheet] h3 { font-size: var(--print-xl); line-height: 1.2; }
+  [data-sheet] h4 { font-size: var(--print-base); }
+  [data-sheet] [data-sheet-lead] { font-size: var(--print-lg); line-height: 1.4; }
+  [data-sheet] section { break-inside: avoid; }
+  [data-sheet] [data-sheet-part] { margin-top: 3mm; }
+  [data-sheet] [data-sheet-run] { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; padding-top: 3mm; }
+  [data-sheet] :is([data-sheet-moments], [data-sheet-else], [data-sheet-source]) { font-size: var(--print-xs); line-height: 1.35; }
+  [data-sheet] [data-sheet-source] { margin-top: 4mm; }
+}

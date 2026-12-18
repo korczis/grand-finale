@@ -9,7 +9,9 @@ weight = 9
 actors = ["Autor plánu", "Automaty a skenery"]
 alt = "en/use-cases/activity-is-not-proof/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/automated-activity.scenario.json --json"
 connectors_release = []
+editor = "simulace/"
 id = "activity-not-proof"
 inputs = ["Git commit", "Naplánovaný příspěvek", "Transakce na blockchainu", "Otevření odkazu skenerem"]
 kind = "use_case"
@@ -21,9 +23,10 @@ path = "scenare/aktivita-neni-potvrzeni/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/aktivita-neni-potvrzeni/"
 situation = "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví."
-table = [["Běžný průběh", "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví.", "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví."], ["Výjimka", "Podepsaná odpověď nesená commitem", "Platná, pokud je vázaná na výzvu"]]
+table = [["Běžný průběh", "Během okna probíhá běžná automatická aktivita, ale autor plánu vědomě neodpoví.", "Aktivita se zaznamená a ignoruje, otevření odkazu skenerem se odmítne; bez shody přátel se plán pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Podepsaná odpověď nesená commitem", "Platná, pokud je vázaná na výzvu", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
 title_tag = "Aktivita není potvrzení · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -194,6 +197,41 @@ description = "Že jsi byl online, četl poštu nebo poslal commit, plán zapí�
 id = "activity-ignored"
 path = "udalosti/aktivita-nepotvrzuje/"
 title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
+nodes = ["schedule", "challenge", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d", "+10d", "+10d", "+10d", "+10d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."
@@ -496,4 +534,69 @@ node_kind = "pause"
 offset = "+10d"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.story]
+course = "Skener otevřel odkaz a plán to odmítl jako automat. Commit, příspěvek a transakce se zapsaly jako aktivita. Cesty k Tomášovi po celou dobu fungovaly, a tak okno po 7 dnech skončilo jako ověřené ticho. Plán oslovil Anu, Bena a Cyrila. Ani jeden během 3 dnů nic nepodepsal. Bez jejich shody nejde pokračovat, a plán se proto zastavil."
+limit = "Plán netvrdí, že za aktivitou Tomáš nestál. Jen ji nepočítá. Commit, který nese podepsanou odpověď na výzvu, by naopak platil. A ani ticho, ani pauza neříkají nic o tom, co se s Tomášem děje."
+name = "Tomáš"
+paragraph = "Po 3 hodinách otevřel odkaz v e-mailu automatický skener. Pak přibyl commit, vyšel předem připravený příspěvek a proběhla transakce na blockchainu. Tomáš sám ale neodpověděl. Plán aktivitu zapsal a nepočítal ji ani pro něj, ani proti němu. Po 7 dnech se zeptal přátel, žádný podpis během 3 dnů nepřišel a plán se zastavil. Nic se nepředalo."
+perex = "V repozitáři přibývají commity a na síti vyšel příspěvek. Vypadá to, že je Tomáš v pořádku. Jenže to všechno umí běžet i bez něj, a plán proto čeká na vědomou odpověď."
+sentence = "Za Tomáše dál běží automaty, ale plán jejich aktivitu nepovažuje za odpověď."
+setup = "Plán rozlišuje odpověď a aktivitu. Odpověď je vědomá, patří k jedné výzvě a nese podpis nebo kód. Aktivita je všechno ostatní. Tu plán zapíše, aby bylo vidět, že o ní ví, ale cyklus jí nezavře. Kliknutí na odkaz také nestačí, protože odkazy v poště běžně otevírají skenery."
+stakes = "Tomáš, vymyšlená postava, má spoustu věcí nastavených dopředu: zálohy, příspěvky i pravidelné platby. Zvenku to vypadá, že pořád pracuje. Kdyby plán věřil takovým stopám, uklidnily by ho i ve chvíli, kdy Tomáš už dávno odpovědět nemůže."
+
+[[extra.story.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Důkaz odmítnut"
+offset = "+3h"
+times = 1
+
+[[extra.story.moments]]
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+1d"
+times = 1
+
+[[extra.story.moments]]
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+2d"
+times = 1
+
+[[extra.story.moments]]
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+4d"
+times = 1
+
+[[extra.story.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Okno přátel skončilo"
+offset = "+10d"
+times = 1
+
+[[extra.story.moments]]
+label = "Shoda přátel nesplněna"
+offset = "+10d"
+times = 1
+
+[[extra.story.moments]]
+label = "Plán pozastaven"
+offset = "+10d"
+times = 1
 +++

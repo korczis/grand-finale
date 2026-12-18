@@ -9,7 +9,9 @@ weight = 4
 actors = ["Principal (synthetic)", "Friends", "Nodes A, B, C", "Recipients: an editor and a lawyer (synthetic)"]
 alt = "scenare/predani-duverneho-balicku/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/cancel-during-hold.scenario.json --json"
 connectors_detection = []
+editor = "en/simulate/"
 id = "confidential-bundle"
 inputs = ["Verified silence and the friends' quorum", "Node agreement", "A signed stand-down during the hold"]
 kind = "use_case"
@@ -21,9 +23,10 @@ path = "en/use-cases/confidential-bundle-release/"
 recipients = "The recipients receive nothing."
 sim_path = "en/simulate/confidential-bundle-release/"
 situation = "Every condition holds and a 24-hour hold is running. The principal signs a stand-down."
-table = [["Normal course", "Every condition holds and a 24-hour hold is running. The principal signs a stand-down.", "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated."], ["Exception", "A stand-down signed with another key", "Rejected, the handover continues"], ["Exception", "A stand-down after the handover", "Recorded as late; history is not rewritten"]]
+table = [["Normal course", "Every condition holds and a 24-hour hold is running. The principal signs a stand-down.", "The stand-down wins; the cycle closes with no handover. The encrypted bundle is only proposed in this version; a synthetic document is simulated.", ["Stopped in time, nothing goes out"]], ["Exception", "A stand-down signed with another key", "Rejected, the handover continues", ["The handover happens (simulated)"]], ["Exception", "A stand-down after the handover", "Recorded as late; history is not rewritten", ["The handover happens (simulated)"]]]
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
 title_tag = "A confidential bundle and a stand-down in the hold · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
@@ -627,6 +630,37 @@ id = "stand-down-received"
 path = "en/activity/stand-down-received/"
 title = "Stand-down received: your signature stops the cycle"
 
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:met", "quorum:met", "quorum:met", "quorum:met", "quorum:met", ""]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "release", "release", "release", "release", "release", ""]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+10d12h", "+10d12h"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "met"
+
 [[extra.rules]]
 description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
 id = "hold-and-stand-down"
@@ -990,4 +1024,79 @@ node_kind = "schedule"
 offset = "+10d12h"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+course = "Ana and Ben signed that they could not reach Petra. When the friends' window ended, two nodes confirmed the same state and the hold began. Then 11 hours passed and a stand-down arrived. The plan checked that Petra's key had signed it, wrote it down and closed the cycle. There was no handover. The next challenge comes at its usual time."
+limit = "A stand-down must arrive before the hold ends. After a handover it is only written down and takes nothing back. Handing over an encrypted bundle is only proposed so far, and the simulation works with a made-up document. The plan does not protect Petra's anonymity and does not replace legal advice."
+name = "Petra"
+paragraph = "Petra did not answer for 7 days and two friends signed that they could not reach her. The nodes agreed as well, and a hold of 24 hours began. After 11 hours Petra got to her key. She is well and wants to decide about the bundle herself. She signed a stand-down, the plan accepted it and closed the cycle. Neither the editor nor the lawyer received anything, and Petra did not have to explain herself to anyone."
+perex = "Petra was away for more than ten days, and meanwhile every condition of her plan was met. Only the hold is left. It exists for exactly this moment: Petra signs a stand-down and the bundle goes nowhere."
+sentence = "Petra returns when the handover is only waiting for the hold to end, and stops it with one signature."
+setup = "The plan waits for 7 days of verified silence, for the signatures of two of three friends and for two of three nodes to agree. Even then it does not act at once. First comes a hold of 24 hours. If a stand-down signed with Petra's key arrives during it, the stand-down always wins. It does not matter how many conditions were already met."
+stakes = "Petra, a made-up character, prepared a confidential bundle for an editor and a lawyer. She chose both herself. Then she ended up in hospital without a phone and answered nobody. The worst outcome would be the bundle leaving when she is already back and wants to decide about it herself."
+
+[[extra.story.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "A friend attests: no contact"
+offset = "+8d"
+times = 1
+
+[[extra.story.moments]]
+label = "A friend attests: no contact"
+offset = "+8d6h"
+times = 1
+
+[[extra.story.moments]]
+label = "The friends' window ends"
+offset = "+10d"
+times = 1
+
+[[extra.story.moments]]
+label = "The friends' quorum is met"
+offset = "+10d"
+times = 1
+
+[[extra.story.moments]]
+label = "A node-agreement round opens"
+offset = "+10d"
+times = 1
+
+[[extra.story.moments]]
+label = "A node acknowledges the same state"
+offset = "+10d1h"
+times = 2
+
+[[extra.story.moments]]
+label = "The plan's nodes agree; the hold runs"
+offset = "+10d1h"
+times = 1
+
+[[extra.story.moments]]
+label = "The principal stands down: nothing happens"
+offset = "+10d12h"
+times = 1
+
+[[extra.story.moments]]
+label = "The cycle closes"
+offset = "+10d12h"
+times = 1
 +++

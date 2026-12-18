@@ -9,6 +9,8 @@ weight = 8
 actors = ["Principal", "Attacker (synthetic)"]
 alt = "scenare/podvrzene-odpovedi/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/forged-and-replayed.scenario.json --json"
+editor = "en/simulate/"
 id = "forged-replies"
 inputs = ["A replayed cycle-0 reply", "A signature by a foreign key", "A wrong code", "A wrong nonce, cycle and revision"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/forged-replies/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/forged-replies/"
 situation = "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive."
-table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses."], ["Exception", "The same reply delivered twice", "Counted once"]]
+table = [["Normal course", "Cycle 0 is properly confirmed. In cycle 1 only forgeries arrive.", "Every forgery is rejected with a specific reason; cycle 1 ends as silence without a friends' quorum and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The same reply delivered twice", "Counted once", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Forged and replayed replies · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
@@ -288,6 +291,59 @@ description = "An answer for another cycle, someone else's signature, a damaged 
 id = "evidence-rejected"
 path = "en/activity/evidence-rejected/"
 title = "Evidence rejected: an entry the plan does not count"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "Every signed statement carries the plan digest, cycle, nonce and expiry, so it cannot be reused later or elsewhere."
@@ -735,4 +791,104 @@ node_kind = "pause"
 offset = "+24d"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.story]
+course = "The forgeries came within 5 days. The plan saw the repeated answer as a second delivery. It rejected the other five: a stranger's key, a wrong code, another challenge, another cycle, another version of the plan. For the stranger's key and the other version it wrote down that the signature does not fit. So the window ended with no valid answer. The friends had 3 days and nobody signed. With no agreement among the friends, the plan stopped."
+limit = "The plan judges a signature and a code, not a person. It does not know who sent the forgeries and it pursues nobody. Anyone who got hold of Petra's key, or could read the code in her e-mail or SMS, could answer in her place. So she has to look after the key and the mailbox and, if in doubt, issue a new version of the plan."
+name = "Petra"
+paragraph = "Petra confirmed the first challenge with a signature after only 1 day. The next cycle began after 14 days, and this time somebody else wrote. They repeated her old answer, signed with a stranger's key, guessed a code and aimed at another challenge, another cycle and another version of the plan. None of it passed. The window ended as silence, the friends signed nothing within 3 days and the plan stopped. Nobody received anything."
+perex = "Petra answered properly a while ago. But in the next cycle only forgeries arrive: an old answer, a stranger's signature, a guessed code. The plan sorts them out one by one and writes down why."
+sentence = "Someone tries six times to answer for Petra, and the plan counts none of the attempts."
+setup = "Every challenge is different. A valid answer must belong to this one, to this cycle and to this version of the plan. And it must carry a signature with Petra's key, or the right code from the challenge. The sender's name and the tone of the message play no part. A copy of an old answer counts only once, and only where it belongs."
+stakes = """Petra, a made-up character, knows that someone could pretend to be her. A false "I am fine" would silence the whole plan just when she needs it. So she wants to know how the plan tells her answer from a stranger's."""
+
+[[extra.story.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Deliberate confirmation accepted"
+offset = "+1d"
+times = 1
+
+[[extra.story.moments]]
+label = "The window ends confirmed"
+offset = "+1d"
+times = 1
+
+[[extra.story.moments]]
+label = "The cycle closes"
+offset = "+1d"
+times = 1
+
+[[extra.story.moments]]
+label = "A new cycle opens"
+offset = "+14d"
+times = 1
+
+[[extra.story.moments]]
+label = "Challenge issued (simulated)"
+offset = "+14d"
+times = 1
+
+[[extra.story.moments]]
+label = "Duplicate entry counted once"
+offset = "+15d"
+times = 1
+
+[[extra.story.moments]]
+label = "Evidence rejected"
+offset = "+15d1h"
+times = 1
+
+[[extra.story.moments]]
+label = "Evidence rejected"
+offset = "+16d"
+times = 1
+
+[[extra.story.moments]]
+label = "Evidence rejected"
+offset = "+17d"
+times = 1
+
+[[extra.story.moments]]
+label = "Evidence rejected"
+offset = "+18d"
+times = 1
+
+[[extra.story.moments]]
+label = "Evidence rejected"
+offset = "+19d"
+times = 1
+
+[[extra.story.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+21d"
+times = 1
+
+[[extra.story.moments]]
+label = "Registered friends asked"
+offset = "+21d"
+times = 1
+
+[[extra.story.moments]]
+label = "The friends' window ends"
+offset = "+24d"
+times = 1
+
+[[extra.story.moments]]
+label = "The friends' quorum is not met"
+offset = "+24d"
+times = 1
+
+[[extra.story.moments]]
+label = "The plan pauses"
+offset = "+24d"
+times = 1
 +++

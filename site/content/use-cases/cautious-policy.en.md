@@ -9,6 +9,8 @@ weight = 10
 actors = ["Principal", "Friends", "The plan's rule"]
 alt = "scenare/opatrna-politika/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/cautious-policy.scenario.json --json"
+editor = "en/simulate/"
 id = "cautious-policy"
 inputs = ["Verified silence in two cycles", "Two no-contact attestations"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/cautious-policy/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/cautious-policy/"
 situation = "The same verified silence as in the archive handover, but the plan uses policy.cautious."
-table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses."], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause"]]
+table = [["Normal course", "The same verified silence as in the archive handover, but the plan uses policy.cautious.", "Cycle 0 only re-checks; cycle 1 needs all three friends; two are not enough and the plan pauses.", ["The system stops and waits for a person"]], ["Exception", "The policy proposes a lower threshold", "The host refuses, pause", ["The system stops and waits for a person"]]]
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "The same silence, a more cautious rule · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
@@ -585,6 +588,63 @@ id = "quorum-evaluated"
 path = "en/activity/quorum-evaluated/"
 title = "The friends' quorum is evaluated: met, unmet, or in conflict"
 
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:recheck", "", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
+nodes = ["schedule", "challenge", "window", "policy", "missed", "schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+14d", "+14d", "+21d", "+21d", "+21d", "+21d", "+22d", "+22d6h", "+26d", "+26d", "+26d", "+26d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "recheck"
+
+[[extra.player.path.cycles.path]]
+node = "missed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
+
 [[extra.rules]]
 description = "A Rhai policy picks a route and the friends' window and may raise a threshold. No clock, network, files or randomness; any failure is unknown and pauses."
 id = "policy-proposes-host-enforces"
@@ -951,4 +1011,79 @@ node_kind = "pause"
 offset = "+26d"
 then = "Paused: waiting for a person and a new authorized revision"
 waiting = "Paused: waiting for a person and a new authorized revision"
+
+[extra.story]
+course = "The first 7 days passed with no answer and the cycle closed as missed. Nobody else heard about it. The second cycle went the same way and the friends got a request. Ana signed after 1 day, Ben 6 hours later. Cyril did not answer within 5 days. The third signature was missing, the nodes were not asked and the plan stopped."
+limit = "A stricter rule has its price. If one friend does not answer, the plan stops even when a handover would be right. Nobody can decide for Tomáš what suits him. But he can play both rules in advance and compare them."
+name = "Tomáš"
+paragraph = "Tomáš missed the first challenge, and the plan only closed the cycle and tried again. After 14 days a second challenge went out and again there was no answer. Only now did his friends get a request, with 5 days to sign. Ana and Ben signed that they could not reach Tomáš, and Cyril signed nothing. With the usual rule two signatures would do. Here it takes three, so the plan stopped and waits for a person."
+perex = "The same steps, the same silence, another rule. Tomáš wants his friends asked only after a second missed cycle, and he wants all three to agree. Two signatures are not enough here."
+sentence = "Tomáš sets a stricter rule: two signatures that would do elsewhere are not enough here, and the plan stops."
+setup = "The steps stayed the same and the rule changed, so Tomáš had to sign the plan again. After a first missed cycle another challenge is tried. After a second one the plan asks the friends, gives them 5 days and waits for all three signatures. If there is only activity instead of an answer, such as a commit, the plan stops and waits for a person. The rule only proposes. The plan guards the limits: a rule may raise the number of signatures but never lower it."
+stakes = "Tomáš, a made-up character, goes on long trips and misses a challenge now and then. He does not want to trouble his friends after every delay. And when it comes to a serious decision, a majority should not be enough. He wants everyone he chose to agree."
+
+[[extra.story.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "The cycle closes"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "A new cycle opens"
+offset = "+14d"
+times = 1
+
+[[extra.story.moments]]
+label = "Challenge issued (simulated)"
+offset = "+14d"
+times = 1
+
+[[extra.story.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+21d"
+times = 1
+
+[[extra.story.moments]]
+label = "Registered friends asked"
+offset = "+21d"
+times = 1
+
+[[extra.story.moments]]
+label = "A friend attests: no contact"
+offset = "+22d"
+times = 1
+
+[[extra.story.moments]]
+label = "A friend attests: no contact"
+offset = "+22d6h"
+times = 1
+
+[[extra.story.moments]]
+label = "The friends' window ends"
+offset = "+26d"
+times = 1
+
+[[extra.story.moments]]
+label = "The friends' quorum is not met"
+offset = "+26d"
+times = 1
+
+[[extra.story.moments]]
+label = "The plan pauses"
+offset = "+26d"
+times = 1
 +++

@@ -32,6 +32,11 @@ html {
 :root {
   --gf-rhythm: 1.6rem;
   --gf-rhythm-half: 0.8rem;
+  --print-xs: 8.5pt;
+  --print-sm: 9.5pt;
+  --print-base: 10.5pt;
+  --print-lg: 11pt;
+  --print-xl: 17pt;
 }
 
 .format :where(h1) {

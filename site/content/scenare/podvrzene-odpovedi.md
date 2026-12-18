@@ -9,6 +9,8 @@ weight = 8
 actors = ["Autor plánu", "Útočník (vymyšlený)"]
 alt = "en/use-cases/forged-replies/"
 alt_lang = "en"
+cli = "grand-finale simulate fixtures/scenarios/forged-and-replayed.scenario.json --json"
+editor = "simulace/"
 id = "forged-replies"
 inputs = ["Zopakovaná odpověď z cyklu 0", "Podpis cizím klíčem", "Chybný kód", "Chybná výzva, cyklus a revize"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "scenare/podvrzene-odpovedi/"
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/podvrzene-odpovedi/"
 situation = "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy."
-table = [["Běžný průběh", "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy.", "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví."], ["Výjimka", "Duplicitní doručení stejné odpovědi", "Počítá se jednou"]]
+table = [["Běžný průběh", "Cyklus 0 je řádně potvrzený. V cyklu 1 přichází jen podvrhy.", "Každý podvrh se odmítne s konkrétním důvodem; cyklus 1 skončí jako mlčení bez shody přátel a plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Duplicitní doručení stejné odpovědi", "Počítá se jednou", ["Cyklus se v klidu uzavře"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Podvržená a znovu použitá odpověď"
 title_tag = "Podvržená a znovu použitá odpověď · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
@@ -288,6 +291,59 @@ description = "Odpověď pro jiný cyklus, cizí podpis, poškozený záznam neb
 id = "evidence-rejected"
 path = "udalosti/dukaz-odmitnut/"
 title = "Důkaz odmítnut: záznam, který plán nepočítá"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "challenge:issued", "window:confirmed", "", "schedule:due", "", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "friends:collected", "friends:collected", "quorum:unmet"]
+nodes = ["schedule", "challenge", "window", "window", "confirmed", "schedule", "challenge", "", "window", "window", "window", "window", "window", "window", "policy", "friends", "friends", "friends", "quorum", "quorum", "review"]
+offsets = ["+0m", "+0m", "+1d", "+1d", "+1d", "+14d", "+14d", "+15d", "+15d1h", "+16d", "+17d", "+18d", "+19d", "+21d", "+21d", "+21d", "+21d", "+24d", "+24d", "+24d", "+24d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "confirmed"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "collected"
+
+[[extra.player.path.cycles.path]]
+node = "quorum"
+outcome = "unmet"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [[extra.rules]]
 description = "Každé podepsané prohlášení nese otisk plánu, cyklus, výzvu a platnost, takže ho nejde použít znovu ani jinde."
@@ -735,4 +791,104 @@ node_kind = "pause"
 offset = "+24d"
 then = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
 waiting = "Pozastaveno: čeká na člověka a novou autorizovanou revizi"
+
+[extra.story]
+course = "Podvrhy chodily během 5 dnů. Zopakovanou odpověď plán poznal jako dvojí doručení. Dalších pět pokusů odmítl: cizí klíč, špatný kód, jiná výzva, jiný cyklus, jiná verze plánu. U cizího klíče i jiné verze zapsal, že podpis nesedí. Okno proto skončilo bez platné odpovědi. Přátelé dostali 3 dny a nepodepsal nikdo. Bez shody přátel se plán zastavil."
+limit = "Plán posuzuje podpis a kód, ne člověka. Neví, kdo podvrhy poslal, a nikoho nestíhá. Kdo by získal Petřin klíč nebo četl kód v jejím e-mailu či SMS, uměl by odpovědět místo ní. O klíč i schránku se proto musí starat ona a při podezření vydat novou verzi plánu."
+name = "Petra"
+paragraph = "První výzvu Petra potvrdila podpisem už po 1 dni. Další cyklus začal po 14 dnech a tentokrát se ozval někdo jiný. Zopakoval její starou odpověď, podepsal se cizím klíčem, hádal kód a mířil na jinou výzvu, jiný cyklus i jinou verzi plánu. Nic z toho neprošlo. Okno skončilo jako ticho, přátelé během 3 dnů nic nepodepsali a plán se zastavil. Nikdo nic nedostal."
+perex = "Petra nedávno odpověděla správně. V dalším cyklu už ale přicházejí jen podvrhy: stará odpověď, cizí podpis, uhodnutý kód. Plán je jeden po druhém vyřadí a u každého zapíše proč."
+sentence = "Někdo šestkrát zkusí odpovědět za Petru a plán ani jeden pokus nezapočítá."
+setup = "Každá výzva je jiná. Platná odpověď musí patřit právě k ní, k tomuto cyklu a k této verzi plánu. A musí nést podpis Petřiným klíčem, nebo správný kód z výzvy. Jméno odesílatele ani tón zprávy nehrají roli. Kopie staré odpovědi se počítá jen jednou, a to tam, kam patří."
+stakes = "Petra, vymyšlená postava, ví, že by se za ni mohl někdo vydávat. Falešná odpověď „jsem v pořádku“ by umlčela celý plán právě ve chvíli, kdy ho potřebuje. Proto chce vědět, podle čeho plán pozná její odpověď od cizí."
+
+[[extra.story.moments]]
+label = "Začíná nový cyklus"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Vědomé potvrzení přijato"
+offset = "+1d"
+times = 1
+
+[[extra.story.moments]]
+label = "Okno skončilo potvrzením"
+offset = "+1d"
+times = 1
+
+[[extra.story.moments]]
+label = "Cyklus uzavřen"
+offset = "+1d"
+times = 1
+
+[[extra.story.moments]]
+label = "Začíná nový cyklus"
+offset = "+14d"
+times = 1
+
+[[extra.story.moments]]
+label = "Výzva odeslána (simulovaně)"
+offset = "+14d"
+times = 1
+
+[[extra.story.moments]]
+label = "Duplicitní záznam započten jednou"
+offset = "+15d"
+times = 1
+
+[[extra.story.moments]]
+label = "Důkaz odmítnut"
+offset = "+15d1h"
+times = 1
+
+[[extra.story.moments]]
+label = "Důkaz odmítnut"
+offset = "+16d"
+times = 1
+
+[[extra.story.moments]]
+label = "Důkaz odmítnut"
+offset = "+17d"
+times = 1
+
+[[extra.story.moments]]
+label = "Důkaz odmítnut"
+offset = "+18d"
+times = 1
+
+[[extra.story.moments]]
+label = "Důkaz odmítnut"
+offset = "+19d"
+times = 1
+
+[[extra.story.moments]]
+label = "Ověřené mlčení: kanály zdravé po celé okno"
+offset = "+21d"
+times = 1
+
+[[extra.story.moments]]
+label = "Požádáni registrovaní přátelé"
+offset = "+21d"
+times = 1
+
+[[extra.story.moments]]
+label = "Okno přátel skončilo"
+offset = "+24d"
+times = 1
+
+[[extra.story.moments]]
+label = "Shoda přátel nesplněna"
+offset = "+24d"
+times = 1
+
+[[extra.story.moments]]
+label = "Plán pozastaven"
+offset = "+24d"
+times = 1
 +++

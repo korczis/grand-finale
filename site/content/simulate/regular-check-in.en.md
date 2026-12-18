@@ -346,7 +346,7 @@ outcome = "The window ends confirmed, the cycle closes, the friends hear nothing
 situation = "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code."
 
 [extra.use_case]
-description = "The most common path: a challenge arrives, you answer with a code or a signature, the cycle closes and the next one comes on schedule."
+description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"
 path = "en/use-cases/regular-check-in/"
 sim = "en/simulate/regular-check-in/"

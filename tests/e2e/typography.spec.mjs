@@ -28,6 +28,7 @@ test('the generated scale is current and a config it cannot derive is refused', 
   expect(bad({ scaleRatio: undefined })).toThrow(/'scaleRatio' is missing/);
   expect(bad({ steps: { sm: -1, lg: 1 } })).toThrow(/no 'base'/);
   expect(bad({ steps: { base: 0, sm: -1 } })).toThrow(/must grow/);
+  expect(bad({ print: { sm: '9px' } })).toThrow(/print.sm is no size in points/);
   expect(bad({ prose: { h1: 'huge' } })).toThrow(/prose.h1 names no step 'huge'/);
 });
 

@@ -81,7 +81,7 @@ pub fn path_taken(t: &Trace) -> Value {
 }
 
 /// The result of the last cycle the trace holds.
-fn ending(t: &Trace) -> String {
+pub fn ending(t: &Trace) -> String {
     t.cycles
         .last()
         .map(|c| c.result.clone())

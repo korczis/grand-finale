@@ -9,6 +9,8 @@ weight = 2
 actors = ["Principal (synthetic)", "Friend Ana"]
 alt = "scenare/potvrzeni-pritelem/"
 alt_lang = "cs"
+cli = "grand-finale simulate fixtures/scenarios/friend-confirms-contact.scenario.json --json"
+editor = "en/simulate/"
 id = "friend-confirmation"
 inputs = ["Channel health reports", "A signed contact attestation bound to the plan, cycle and the friends' challenge"]
 kind = "use_case"
@@ -20,9 +22,10 @@ path = "en/use-cases/friend-confirmation/"
 recipients = "Recipients receive nothing."
 sim_path = "en/simulate/friend-confirmation/"
 situation = "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal."
-table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule."], ["Exception", "Attestation for another plan revision", "Rejected"], ["Exception", "Attestation after the friends' window", "Not counted"], ["Exception", "The same friend attests both ways", "Abstention and a flag, pause"]]
+table = [["Normal course", "The window elapses with no reply; the channels were healthy. During the friends' window Ana signs that she reached the principal.", "The cycle closes as confirmed; no effect; the next challenge on schedule.", ["The cycle closes calmly"]], ["Exception", "Attestation for another plan revision", "Rejected", ["The system stops and waits for a person"]], ["Exception", "Attestation after the friends' window", "Not counted", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "not reached" and then "reached"', "Abstention and a flag, pause", ["The system stops and waits for a person"]], ["Exception", 'The same friend signs "reached" and then "not reached"', "The cycle is confirmed at once, the second signature changes nothing", ["The cycle closes calmly"]]]
 timeline_alt = "Timeline (derived from the simulation): A friend's confirmation closes the cycle"
 title_tag = "A friend's confirmation closes the cycle · Grand Finale"
+views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]
 description = "Understand the role of trusted people, the distinction between their attestations and node agreement, and why they are independent."
@@ -223,6 +226,37 @@ description = "After verified silence the plan asks your friends for a signed at
 id = "attestation-received"
 path = "en/activity/attestation-received/"
 title = "A friend's attestation: did they reach you or not?"
+
+[extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:elapsed", "policy:escalate", "policy:escalate", "policy:escalate", "policy:escalate", "friends:contact"]
+nodes = ["schedule", "challenge", "window", "policy", "friends", "friends", "friends", "friends", "confirmed"]
+offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d", "+8d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "elapsed"
+
+[[extra.player.path.cycles.path]]
+node = "policy"
+outcome = "escalate"
+
+[[extra.player.path.cycles.path]]
+node = "friends"
+outcome = "contact"
+
+[[extra.player.path.cycles.path]]
+node = "confirmed"
+outcome = "closed"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
@@ -432,4 +466,49 @@ node_kind = "complete"
 offset = "+8d"
 then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
+
+[extra.story]
+course = "The time to answer ended and the plan wrote to all three friends. Ana called Jana and signed the next day that she had reached her. The plan checked her signature: it belonged to a registered friend, to this plan and to this request. So the cycle closed as confirmed. The nodes were not asked, the hold never began and nobody received anything."
+limit = "The signature says only that Ana reached Jana. It does not say how Jana is, and the plan does not read that into it. It counts for one cycle and one request. And whether Ana tells the truth is something no program can check for her."
+name = "Ana"
+paragraph = "Jana did not manage to answer within 7 days, although the ways to reach her worked. So the plan asked Ana, Ben and Cyril to confirm. Ana got in touch with Jana and signed the next day that she had reached her. She kept her reason to herself; the plan holds only its digest. The cycle closed at once. Ben and Cyril no longer had to answer, nobody received anything, and the next challenge comes on schedule."
+perex = "Jana did not answer the challenge, so the plan turned to her friends. But Ana calls her and reaches her. One signature from Ana is enough, and nothing else happens."
+sentence = "The plan asks Jana's friends about her, Ana signs that she reached her, and that closes the cycle."
+setup = 'Jana chose three friends and each has their own key. The plan may ask them only after 7 days of verified silence, and it gives them 3 days to answer. A single signature saying "I reached her" closes the cycle. To go on, it would need two signatures saying they could not reach her. So Ana alone can set nothing off, but she alone can stop it all.'
+stakes = "Ana, a made-up character, is Jana's friend. One day she is asked to confirm whether she has reached Jana. She does not want to guess, and she does not want to spoil anything. She needs to know what she signs, what it says about Jana and what comes next. Jana, for her part, wants a plain delay to set off no more than it must."
+
+[[extra.story.moments]]
+label = "A new cycle opens"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Challenge issued (simulated)"
+offset = "+0m"
+times = 1
+
+[[extra.story.moments]]
+label = "Verified silence: channels healthy all window"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "Registered friends asked"
+offset = "+7d"
+times = 1
+
+[[extra.story.moments]]
+label = "A friend attests: contact"
+offset = "+8d"
+times = 1
+
+[[extra.story.moments]]
+label = "A friend confirmed contact; the cycle closes"
+offset = "+8d"
+times = 1
+
+[[extra.story.moments]]
+label = "The cycle closes"
+offset = "+8d"
+times = 1
 +++
