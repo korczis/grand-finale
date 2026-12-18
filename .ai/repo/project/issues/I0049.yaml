@@ -1,0 +1,25 @@
+id: I0049
+milestone: M008
+title: "Native tools first and honest limits: legacy-tool pointers, threat-model links, high-risk referrals"
+slug: native-tools-and-limits
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Scenarios point to the platforms' own legacy tools (Google, Apple, GitHub, Bitwarden) without claiming to replace them; every scenario and connector links its threat model; high-risk audiences see a not-a-substitute block with referrals and no publish template by default."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - "registry/"
+  - "site/templates/"
+  - "tests/e2e/"
+depends_on:
+  - "I0044"
+acceptance_criteria:
+  - "Every scenario names the native tools it relies on"
+  - "Every scenario and connector page links its limits"
+  - "High-risk audience pages carry the referral block"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

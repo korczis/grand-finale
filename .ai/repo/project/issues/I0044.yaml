@@ -1,0 +1,24 @@
+id: I0044
+milestone: M008
+title: "Every page declares its audience and view; the landing routes each audience to its default view"
+slug: audience-declared
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "The registry gives each audience its default view and format; pages carry them as data attributes and the landing cards deep-link ?view=<default>."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - "registry/audiences.toml"
+  - "site/templates/"
+  - "tests/e2e/"
+depends_on:
+  - "I0042"
+acceptance_criteria:
+  - "Every built page declares audience and view"
+  - "Each landing card links its audience's default view, checked in a browser"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

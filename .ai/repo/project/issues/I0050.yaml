@@ -1,0 +1,25 @@
+id: I0050
+milestone: M008
+title: "Continuity, not death: calm copy and plain language, checked"
+slug: calm-copy
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "No funeral imagery and no death words in heroes or headings; story, legal and family pages within LIX 40 in both languages; every term links to the glossary."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - "registry/"
+  - "site/"
+  - "scripts/"
+  - "tests/e2e/"
+depends_on:
+  - "I0043"
+acceptance_criteria:
+  - "A check refuses a listed death word in an h1 or h2 and a funeral motif in an illustration"
+  - "A LIX check per page and language with a shrink-only baseline"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

@@ -1,0 +1,27 @@
+id: I0047
+milestone: M008
+title: "Derived formats per scenario: JSON, Markdown, iCal check-ins, checklist, printable handover, Czech notary inventory"
+slug: derived-formats
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "cargo xtask gen derives every format from the scenario source; each output is watermarked with scenario id, version and hash and carries references only, never a secret."
+why: "The owner's order of 2026-12-18 (presentation-doctrine knowledge record), split into one deliverable per issue as the owner chose the same day."
+scope:
+  - "xtask/"
+  - "site/"
+  - "tests/e2e/"
+depends_on:
+  - "I0046"
+acceptance_criteria:
+  - "JSON validates against its schema"
+  - "Every format is watermarked and gen --check refuses a stale one"
+  - "A test refuses any credential-shaped string in a format"
+  - "The notary inventory is Czech and says it is not legal advice"
+validation:
+  - "cargo xtask gen --check"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
