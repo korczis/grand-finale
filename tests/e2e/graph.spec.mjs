@@ -217,11 +217,11 @@ for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en
     // The last control above the drawing, then Tab: the drawing takes the focus.
     await fig.locator('[data-graph-full]').focus();
     const keys = fig.locator('[data-graph-keys]');
-    await expect(keys).toHaveClass(/^sr-only *$/);
+    await expect(keys).toHaveClass(/(^| )sr-only/);
     await page.keyboard.press('Tab');
     await expect(canvas).toBeFocused();
     // Who sees the page but uses no mouse reads the keys too, and the drawing stays in its place.
-    await expect(keys).toHaveClass(/not-sr-only/);
+    await expect(keys).not.toHaveClass(/sr-only/);
     expect((await keys.boundingBox()).height).toBeGreaterThan(15);
     const at = () => canvas.evaluate((el) => ({ id: el.__gf.selected && el.__gf.selected.id, drawn: el.__gf.cy.$('.node:selected').map((n) => n.id()) }));
     const ids = await canvas.evaluate((el) => { el.__gf.select(null, false); return el.__gf.graph.nodes.map((n) => n.id); });
@@ -234,7 +234,7 @@ for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en
       await page.keyboard.press('Enter');
       await expect(inspector).toBeFocused();
       await expect(inspector).toHaveAccessibleName(lang === 'cs' ? 'O vybraném kroku' : 'About the chosen step');
-      await expect(keys).toHaveClass(/^sr-only *$/);
+      await expect(keys).toHaveClass(/(^| )sr-only/);
       const said = await canvas.evaluate((el) => el.__gf.selected.sub);
       await expect(inspector.locator('h3')).toHaveText(said);
       await canvas.focus();
@@ -252,6 +252,27 @@ for (const [lang, url, about] of [['cs', 'jak-to-funguje/', 'N a P'], ['en', 'en
     expect(left).toEqual({ taken: [], same: true, id: ids.at(-1) });
   });
 }
+
+test('in full screen the line with the keys leaves the size the reader chose', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${BASE}en/how-it-works/`);
+  await ready(page);
+  const full = page.locator('[data-graph-full]').first();
+  await full.click();
+  await expect.poll(async () => (await view(page)).full).toBe(true);
+  // The drawing is laid out for the screen first; the reader's own size comes after that.
+  await page.waitForTimeout(600);
+  await page.locator('[data-graph-in]').first().click();
+  await page.locator('[data-graph-in]').first().click();
+  const chosen = await view(page);
+  const height = (await page.locator('[data-graph-canvas]').first().boundingBox()).height;
+  await full.focus();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[data-graph-keys]').first()).not.toHaveClass(/sr-only/);
+  await page.waitForTimeout(600);
+  expect((await page.locator('[data-graph-canvas]').first().boundingBox()).height).toBe(height);
+  expect((await view(page)).zoom).toBeCloseTo(chosen.zoom, 5);
+});
 
 test('the text version and the inspector select nodes and follow outcomes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

@@ -111,12 +111,12 @@
         if (by) window.scrollBy({ top: by, behavior: reduce ? 'auto' : 'smooth' });
       },
       /** The next step on `node` after the current one (wrapping to the start); a node the
-       * trace never reached moves nothing. A reader who walks `back` never goes forward: without
-       * an earlier step on the node the run stays where it is. */
+       * trace never reached moves nothing. A reader who walks `back` never goes forward: the run
+       * stays where it is when it already stands on the node or was never on it before. */
       seek(node, back = false) {
         if (!node) return false;
         if (back && this.nodes.includes(node)) {
-          const before = this.nodes.slice(0, this.step - 1).lastIndexOf(node);
+          const before = this.nodes.slice(0, this.step).lastIndexOf(node);
           this.pause();
           if (before >= 0) this.go(before + 1);
           return true;

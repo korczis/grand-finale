@@ -844,9 +844,12 @@ test('the keys walk a plan with two steps of one name, and do nothing in a plan 
     change(plan);
     await page.locator('[data-editor=import]').setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(plan)) });
     await expect.poll(() => drawing.evaluate((el) => el.__gf.graph.nodes.map((n) => n.id).join())).toBe(plan.nodes.map((n) => n.id).join());
+    const names = [...new Set(plan.nodes.map((n) => n.id))];
+    // The projection comes a moment before its drawing; the keys are tried on the new one.
+    await expect.poll(() => drawing.evaluate((el) => el.__gf.cy.nodes('.node').length)).toBe(names.length);
     await drawing.evaluate((el) => el.__gf.select(null, false));
     await drawing.focus();
-    return [...new Set(plan.nodes.map((n) => n.id))];
+    return names;
   };
   const ids = await broken((p) => { p.nodes[2].id = p.nodes[1].id; });
   const walked = [];

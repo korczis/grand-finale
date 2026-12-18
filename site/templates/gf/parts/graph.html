@@ -28,8 +28,8 @@
     <svg x-cloak x-show="aim" class="pointer-events-none absolute inset-0 size-full text-fg-brand" aria-hidden="true" data-graph-line><line :x1="aim?.x1 ?? 0" :y1="aim?.y1 ?? 0" :x2="aim?.x2 ?? 0" :y2="aim?.y2 ?? 0" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/></svg>
     {%- endif %}
     <p x-cloak x-show="hint" x-transition.opacity class="pointer-events-none absolute inset-x-0 top-1/2 mx-auto w-fit -translate-y-1/2 rounded-base bg-neutral-primary-strong/90 px-4 py-2 text-base text-heading shadow" data-graph-hint>{{ trans(key="graph_hint", lang=lang) }}</p>
+    <p :id="$id('graph-keys')" class="sr-only text-base text-body" :class="{ 'sr-only': !keyed, 'mt-2': keyed && !full, 'pointer-events-none absolute inset-x-2 bottom-2 rounded-base bg-neutral-primary-strong/90 px-4 py-2 shadow': keyed && full }" data-graph-keys>{{ trans(key="graph_keys", lang=lang) }}</p>
   </div>
-  <p :id="$id('graph-keys')" class="sr-only" :class="keyed ? 'not-sr-only! mt-2! text-base text-body' : ''" data-graph-keys>{{ trans(key="graph_keys", lang=lang) }}</p>
   {%- if g_live is defined and g_live %}
   <div role="status" :class="asking() && 'mt-3 rounded-base border border-brand-subtle bg-brand-softer p-3'" data-graph-wiring><template x-if="asking()"><div class="gap-4 space-y-3 sm:flex sm:items-center sm:space-y-0"><p class="min-w-0 flex-1 text-base text-heading"><strong x-text="wiring.says"></strong> <code class="text-sm text-body" x-text="wiring.outcome"></code>: {{ trans(key="graph_wire_pick", lang=lang) }}</p>
     <button type="button" @click="unwire()" class="inline-flex min-h-11 items-center rounded-base border border-default-medium bg-neutral-primary px-4 text-base font-medium text-heading hover:bg-neutral-secondary-soft sm:text-sm" data-graph-unwire>{{ trans(key="graph_wire_cancel", lang=lang) }}</button></div></template></div>

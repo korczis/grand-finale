@@ -497,9 +497,11 @@ for (const id of ['timely-confirmation', 'early-stand-down', 'forged-and-replaye
     await canvas.focus();
     const back = [await at()];
     const ids = await canvas.evaluate((el) => el.__gf.graph.nodes.map((n) => n.id));
-    for (let i = 1; i < ids.length; i++) {
+    for (const chosen of ids.slice(0, -1).reverse()) {
       await page.keyboard.press('p');
-      back.push(await at());
+      const now = await at();
+      if (c.steps[back.at(-1) - 1].node === chosen) expect(now, `already on ${chosen}`).toBe(back.at(-1));
+      back.push(now);
     }
     expect(back, 'only back or still').toEqual([...back].sort((a, b) => b - a));
     expect(back.at(-1), 'and it did move').toBeLessThan(back[0]);
