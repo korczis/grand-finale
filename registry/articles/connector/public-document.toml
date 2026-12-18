@@ -1,0 +1,105 @@
+# Public document release: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "U každé věty si poznač, jestli jsi to viděl sám, nebo slyšel od někoho.",
+  "Spočítej, kolik lidí mohlo takový text napsat. Je-li jich pár, není anonymní.",
+  "Zeptej se těch, kdo se v textu poznají, co by jim zveřejnění udělalo.",
+  "Dej text editorovi nebo právníkovi dřív, než ho uvidí jakýkoli plán.",
+  "Projdi vlastnosti hotového souboru na svém počítači: jméno autora, místo a starší úpravy.",
+]
+en.checklist = [
+  "Mark each sentence: did you see it yourself, or hear it from someone?",
+  "Count how many people could have written such a text. If there are only a few, it is not anonymous.",
+  "Ask those who will recognise themselves in the text what publication would do to them.",
+  "Give the text to an editor or a lawyer before any plan sees it.",
+  "Go through the properties of the finished file on your own computer: author's name, place and earlier edits.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Jedna strana beze jmen, a přesto seznam"
+en.title = "One page without names, and still a list"
+cs.body = """
+Jana má sepsáno, co viděla v táboře na hranici. Klidný tón, žádná jména. Teď si to zkus přečíst jako někdo, kdo v tom táboře velí. Je z textu poznat, u které brány to bylo? Kdo měl zrovna službu? Kolik cizích lidí tudy toho dne prošlo? Z nevinné stránky je rázem seznam, na kterém stojí Jana, její kolega a všichni, kdo s ní mluvili.
+
+Jana může odjet domů, lidé z tábora ne. První čtenář by proto neměl hledat překlepy, ale místa, kde se někdo pozná. Hodí se k tomu ten, kdo tábor zná, i Ondra, který ho nezná a uvidí jen to, co je opravdu napsané.
+
+Z takového čtení často vzejdou verze dvě: přesná pro toho, kdo má věc vyšetřit, a obecnější pro veřejnost. A mnohdy se ukáže, že práci odvede ta první. Co všechno by muselo platit, než plán cokoli pustí z ruky, shrnuje téma [bezpečné předání](topic:handover).
+"""
+en.body = """
+Jana has written down what she saw in a border camp. A calm tone, no names. Now try to read it as someone who is in command there. Does the text show which gate it was? Who was on duty? How many outsiders came through that day? An innocent page is suddenly a list with Jana on it, her colleague, and everyone who talked to her.
+
+Jana can go home, the people in the camp cannot. So the first reader should look not for typing errors but for places where somebody can be recognised. It takes a person who knows the camp, and also Ondra, who does not, and who will see only what is really on the page.
+
+Such a reading often yields two versions: an exact one for whoever is to investigate, and a more general one for the public. And many a time it turns out that the first does the job. What would have to hold before the plan lets go of anything is summed up by the topic of [a safe handover](topic:handover).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Má pod textem být tvoje jméno?"
+en.title = "Should your name stand under it?"
+cs.body = """
+Podepsané prohlášení něco váží. Stojí za ním určitý člověk a novinář ví, koho se ptát. Zároveň je odtud blízko k tvé práci, k vízu i k příbuzným. Nepodepsané chrání víc, jenže se mu bude méně věřit. Otisk souboru tenhle rozpor nevyřeší. Dokáže, že všichni četli stejný text, ne kdo ho napsal ani že je pravdivý.
+
+Jestli jméno k věci patří a unese ho každý, koho se dotkne, je veřejné prohlášení poctivá cesta. Když ho tam dát nemůžeš, předej text raději [soukromě vybraným lidem](connector:private-document-handover). Editor se může zaručit, že autora zná, aniž by ho jmenoval. Platíš tím, že o dalším osudu textu rozhoduje [příjemce](guide:recipient), ne ty.
+
+A pokud chceš doložit víc než svoje slovo, nelep k prohlášení přílohy. Právě v nich bývá cizích lidí nejvíc. Na ty pamatuje [veřejný archiv důkazů](connector:public-evidence-archive) s vlastními, tvrdšími podmínkami.
+"""
+en.body = """
+A signed statement carries weight. A particular person stands behind it and a journalist knows whom to ask. It is also a short step from there to your job, your visa and your relatives. An unsigned one protects more, but it will be believed less. The file's fingerprint does not settle this. It proves that everyone read the same text, not who wrote it, nor that it is true.
+
+If the name belongs there, and everybody it touches can bear it, a public statement is an honest way. If you cannot put it there, rather hand the text over [privately to chosen people](connector:private-document-handover). An editor can vouch for knowing the author without naming them. Your price is that what happens to the text is now up to [the recipient](guide:recipient), not you.
+
+And if you want to prove more than your word, do not attach papers to the statement. They are where most of the other people are. [The public evidence archive](connector:public-evidence-archive) is made for those, with harder conditions of its own.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Den vydání prozradí autora"
+en.title = "The day it comes out gives the author away"
+cs.body = """
+Představ si, že Jana zvolí cestu beze jména. Soubor je čistý, styl uhlazený, a prohlášení má vyjít samo, až se ona přestane ozývat. Jenže kolegové vědí, kdo jim právě zmizel z dohledu. Stačí dát vedle sebe dvě data a autorka je známá. A s ní i okruh lidí, se kterými mluvila.
+
+Lepší čištění souboru to nespraví. Plyne to z celé myšlenky plánu: spouští ho ticho jednoho člověka. Anonymní text k takovému spouštěči nepatří. Buď ho podepiš, nebo ho dej někomu, kdo si den vydání zvolí sám a nezávisle na tobě.
+
+Ještě těžší je chvíle, kdy mlčíš, protože tě někdo drží. Hlasitý text ti tehdy může uškodit víc než ticho. Ty ho nezastavíš a [přátelé, kteří tě nezastihli](rule:friend-attestation), podepíšou pravdu, jenže tím plán posunou dál. Důvod tvého mlčení plán nerozliší, přiznává to i [model hrozeb](architecture:threat-model). Posoudit ho může jen člověk, který se v takových věcech vyzná. Pomáhají s tím třeba [Front Line Defenders](out:front-line-defenders), a nejlepší je promluvit si s nimi ještě před cestou.
+"""
+en.body = """
+Imagine that Jana chooses the way without a name. The file is clean, the style smoothed over, and the statement is to come out by itself once she stops answering. But her colleagues know who has just dropped out of sight. Put two dates side by side and the author is known. So is the circle of people she talked to.
+
+Cleaning the file better will not mend this. It follows from the whole idea of a plan: one person's silence sets it off. An anonymous text does not belong with such a trigger. Either sign it, or give it to somebody who will choose the day of publication themselves, without regard to you.
+
+Harder still is the time when you are silent because someone is holding you. A loud text may then do you more harm than quiet. You cannot stop it, and [friends who could not reach you](rule:friend-attestation) will sign the truth, and yet move the plan forward by it. The plan cannot tell why you are silent, and the [threat model](architecture:threat-model) says so too. Only a person who knows such situations can judge. [Front Line Defenders](out:front-line-defenders), for one, help with this, and it is best to talk to them before you travel.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Tři čtenáři a jedna zakázaná věta"
+en.title = "Three readers and one forbidden sentence"
+cs.body = """
+Plán dnes žádný dokument nezveřejní a simulace tenhle krok nemá. Nehotový je i podpis editora, bez kterého by Jana nic pustit nechtěla, a soubor za tebe nikdo nevyčistí. S ničím z toho tedy nepočítej, ani v duchu.
+
+Vyzkoušet můžeš zásadu, že bez jistoty se nic nestane. V [Tomášově opatrném běhu](simulation:cautious-policy) chybí jediný podpis a plán stojí. Udělej totéž s papírem v ruce. Dej text třem lidem, kterým věříš: tomu, kdo byl u toho, tomu, kdo rozumí právu, a někomu, kdo o věci nic neví. Čtěte ho spolu a kopii nikomu nenechávej. Od každého chceš jedinou věc, a to větu, kvůli které by text nevydal. Kdo žádnou nenajde, četl moc rychle.
+
+Škrtnuté věty nezahazuj. Ulož je zvlášť pro editora, protože v nich často leží to, co jde ověřit. A počítej s tím, že lidi z textu plán neochrání. Nechrání ani klienty a spisy [právničky z jiného příběhu](audience:human-rights-defenders), jen u ní pozná podvrženou odpověď. Když dva čtenáři nezávisle ukážou na stejnou větu, vyškrtni ji bez debaty.
+"""
+en.body = """
+Today the plan publishes no document, and the simulation does not have this step. The editor's signature, without which Jana would not want to let anything go, is not built either, and nobody will clean the file for you. So do not count on any of it, not even in your thoughts.
+
+What you can try is the principle that without certainty nothing happens. In [Tomáš's cautious run](simulation:cautious-policy) a single signature is missing and the plan stands still. Do the same with paper in hand. Give the text to three people you trust: one who was there, one who understands the law, and one who knows nothing of the matter. Read it together and leave nobody a copy. You want one thing from each, the sentence that would make them hold it back. Whoever finds none has read too fast.
+
+Do not throw away the sentences you cut. Keep them apart for the editor, because they often contain what can be checked. And bear in mind that the plan does not protect the people in the text. Nor does it protect the clients and files of [a lawyer from another story](audience:human-rights-defenders), it only recognises a forged answer in her case. When two readers point to the same sentence independently, cut it without debate.
+"""
+
+[[question]]
+cs.q = "Můžu prohlášení po vydání odvolat?"
+en.q = "Can I withdraw the statement after it is out?"
+cs.a = "Můžeš na stejném místě vydat opravu. Původní text ale koluje dál a k části čtenářů se oprava nedostane. Jestli už dnes tušíš větu, kterou bys chtěl jednou brát zpátky, vyškrtni ji hned."
+en.a = "You can publish a correction in the same place. But the original text keeps circulating, and the correction will not get to some of its readers. If you already sense a sentence that you would one day want to take back, cross it out now."
+
+[[question]]
+cs.q = "Proč ho neposlat rovnou všem redakcím?"
+en.q = "Why not send it straight to every newsroom?"
+cs.a = "Protože pak za něj neodpovídá nikdo. Každá redakce může spoléhat na to, že zdroje prověřila jiná, a vyhraje ta nejrychlejší. Vyber jednu, promluv si s ní a zeptej se, jak zachází s lidmi, které jde v textu poznat."
+en.a = "Because then nobody answers for it. Each newsroom may rely on another having checked the sources, and the quickest one wins. Choose one, talk to them, and ask how they treat people who can be recognised in a text."

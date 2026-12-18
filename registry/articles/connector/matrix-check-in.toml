@@ -1,0 +1,105 @@
+# Matrix check-in: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vypiš si, co všechno ti zhasne, když doma vypadne proud: server, router, hlídání i zálohy.",
+  "Přesuň hlídání serveru na jiné místo, než kde běží server sám.",
+  "Nastav v plánu, kolik ověřených cest chceš, tak, aby jich bylo dost i bez Matrixu.",
+  "Ověř zařízení, ze kterých opravdu píšeš, a stará ze svého účtu odstraň.",
+  "Vypni server na jeden večer a nech kamaráda zkusit, jestli tě sežene jinudy.",
+]
+en.checklist = [
+  "List everything that goes dark when the power fails at home: the server, the router, the monitoring and the backups.",
+  "Move the monitoring of your server to a place other than the one where the server runs.",
+  "Set the number of verified ways in the plan so that it still adds up without Matrix.",
+  "Verify the devices you really write from, and remove the old ones from your account.",
+  "Switch the server off for an evening and let a friend try whether they can reach you another way.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Sobotní restart se počítá"
+en.title = "A Saturday restart counts"
+cs.body = """
+Eva má server ve skříni a stará se o něj jako jiní o zahradu. V pondělí odejde výzva do soukromé místnosti, Eva ji uvidí na notebooku, opíše kód a je hotovo. Když pak v sobotu server aktualizuje a restartuje, nikomu to nevadí. Odpovězeno už má.
+
+Jenže si představ týden, kdy na výzvu zapomene. Okno trvá 7 dní a sobotní restart do něj spadne. Poctivý pozorovatel ho zapíše jako výpadek. Plán ale chce cestu, která fungovala [po celé okno bez mezery](guide:channel-health-recorded), a tak Matrix pro tentokrát ze součtu vypadne. Je jedno, že server chyběl jen chvilku.
+
+Pro majitele domácího serveru z toho plyne nezvyklá rada. Počítej s Matrixem jako s cestou, kterou odpovídáš, ne jako s cestou, která má dokázat, že tvoje ticho něco znamená. Na to potřebuješ ve vzorovém plánu jiné dvě, které nerestartuješ ty. Údržbu si pak nech na dny, kdy máš odpovězeno. Není to předpis, jen nejlevnější způsob, jak se s plánem nepotkat v půlce aktualizace.
+"""
+en.body = """
+Eva keeps a server in a cupboard and looks after it as others look after a garden. On Monday the check-in goes out to the private room, Eva sees it on her laptop, copies the code, and that is that. If she then updates and restarts the server on Saturday, nobody minds. She has already answered.
+
+But imagine a week in which she forgets. The window is 7 days long and Saturday's restart falls into it. An honest observer writes it down as an outage. The plan wants a way that worked [for the whole window without a gap](guide:channel-health-recorded), so this time Matrix drops out of the count. It makes no difference that the server was gone only briefly.
+
+For the owner of a home server this leads to unusual advice. Treat Matrix as a way to answer, not as a way that should prove your silence means something. For that the sample plan needs two others, ones you do not restart yourself. Then leave maintenance for the days when you have already answered. It is no regulation, just the cheapest way not to run into your plan halfway through an update.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Vlastní server, cizí server, nebo žádný"
+en.title = "Your own server, someone else's, or none"
+cs.body = """
+Účet na vlastním serveru ti dává kontrolu a bere klid. Ty rozhoduješ, kdo vidí provoz, a ty také vstáváš, když dojde místo na disku. Účet na velkém veřejném serveru je opačný obchod: o provoz se stará někdo jiný, ale ten někdo vidí, s kým a kdy si píšeš. Obsah místnosti se ze serveru nedá přečíst ani v jednom případě.
+
+[Telegram](connector:telegram-bot) proti tomu nedá skoro žádnou práci, jenže konverzaci s botem může číst i jeho provozovatel. [E-mail](connector:email-check-in) funguje všude a nikoho nemusíš přesvědčovat. Matrix dává smysl hlavně tomu, kdo ho už používá denně. Zakládat si ho jen kvůli plánu znamená přidat si aplikaci, kterou otevřeš párkrát za rok a pak nebudeš znát heslo.
+
+Kdo hledá spíš jistotu než soukromí, najde ji v podpisu. [Podepsaný commit](connector:git-signed-commit) nezávisí na tom, kdo provozuje server cestou, a v simulaci už ho plán umí ověřit. Matrix a podpis se ale nevylučují. Jen neplať za obojí, pokud ti stačí jedno.
+"""
+en.body = """
+An account on your own server gives you control and takes away your peace. You decide who sees the traffic, and you are also the one who gets up when the disk is full. An account on a big public server is the opposite bargain: somebody else looks after it, but that somebody sees whom you write to and when. In neither case can the content of the room be read from the server.
+
+By comparison, [Telegram](connector:telegram-bot) is hardly any work, but its operator can read the chat with the bot. [E-mail](connector:email-check-in) works everywhere and you need not talk anyone into it. Matrix makes sense above all for those who use it daily already. Setting it up only for the plan means adding an app that you open a few times a year, and by then you will not know the password.
+
+If you look for certainty rather than privacy, you will find it in a signature. A [signed commit](connector:git-signed-commit) does not depend on who runs the servers along the way, and in the simulation the plan can already verify it. Matrix and a signature do not exclude each other. Just do not pay for both if one is enough.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Server se vrátí, plán ne"
+en.title = "The server comes back, the plan does not"
+cs.body = """
+Když Evě vypadne proud a o Matrixu nejsou zprávy, záleží na tom, co v plánu zbylo. Pokud je ověřených cest míň, než plán žádá, skončí okno v [neznámém stavu](rule:unknown-is-not-silence) a plán se zastaví. Tady čeká překvapení. Elektřina naskočí, server naběhne, ale plán sám znovu nezačne. Stojí, dokud Eva [nepodepíše novou verzi](guide:revise-plan). Kdo to neví, žije dál v domnění, že se ho zase někdo zeptá.
+
+Druhá možnost je opačná. E-mail a SMS běžely celou dobu, takže plán má své dvě cesty a ticho se počítá. Evina odpověď zatím vězí ve frontě mezi servery. Napsala ji včas, jenže rozhoduje přijetí. Po obnovení spojení platí jako pozdní a cyklus zastaví, pokud ještě neskončila ochranná lhůta.
+
+Nejhorší sestava je všechno v jedné skříni: Matrix, jeho hlídání i samotný plán. Pak nemá kdo zapsat, že se něco děje. Poznáš to jednoduše. Zeptej se, odkud by ti přišla zpráva, že server nejede. Jestli z něj, nepřijde.
+"""
+en.body = """
+When Eva's power fails and there are no reports about Matrix, it depends on what is left in the plan. If fewer ways are verified than the plan asks for, the window ends in the [unknown state](rule:unknown-is-not-silence) and the plan stops. Here comes the surprise. The electricity returns, the server starts, but the plan does not begin again by itself. It stands still until Eva [signs a new version](guide:revise-plan). Whoever does not know this goes on believing that somebody will ask again.
+
+The other possibility is the reverse. E-mail and SMS ran the whole time, so the plan has its two ways and the silence counts. Eva's answer is meanwhile stuck in a queue between servers. She wrote it in time, but what decides is when it is received. Once the connection is back it counts as late, and it stops the cycle if the hold has not ended yet.
+
+The worst set-up is everything in one cupboard: Matrix, its monitoring and the plan itself. Then there is nobody to write down that something is going on. It is easy to tell. Ask where a message saying that the server is down would come from. If from that server, it will not come.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Vypni to dřív, než to vypne někdo jiný"
+en.title = "Switch it off before something else does"
+cs.body = """
+Napojení na Matrix zatím není, ani v podobě, kterou tahle verze jen simuluje. Nejblíž má [obnova po ztrátě spojení](simulation:recovery-after-outage). Pozor ale na slovo server, jsou v tom příběhu jiné než tvůj. Nenosí zprávy, rozhodují o plánu: jeden mlčel, druhý viděl starší stav a kolo propadlo. Teprve ve druhém se dva ze tří serverů shodly. Proč jeden nestačí, vysvětluje téma o [shodě serverů](topic:server-agreement).
+
+Doma si můžeš udělat zkoušku s opravdovou technikou. Vyber klidný večer, server vypni a požádej kamaráda, ať tě sežene. Za chvíli práce se dozvíš víc než z dokumentace: co běželo na stejném stroji, komu to chybí a jestli má někdo tvoje číslo.
+
+Pak projdi ověřená zařízení. Starý tablet v zásuvce je pořád tvůj a nový notebook možná ještě nikdo neověřil. Až bot vznikne, bude se ptát přesně na tohle. Celý pohled správce, včetně toho, co si má nechat běžet jinde, je na stránce pro ty, kdo si [systém provozují sami](audience:self-hosters).
+"""
+en.body = """
+There is no Matrix connection yet, not even in the form that this version only simulates. The closest thing is [recovery after a lost connection](simulation:recovery-after-outage). But mind the word server, the ones in that story are not like yours. They carry no messages, they decide about the plan: one was silent, another saw an older state and the round failed. Only in the second round did two of the three servers agree. Why one is not enough is explained by the topic of [servers that must agree](topic:server-agreement).
+
+At home you can hold a rehearsal with real equipment. Pick a quiet evening, switch the server off and ask a friend to get hold of you. A little work will teach you more than the manual: what ran on the same machine, who misses it, and whether anyone has your number.
+
+Then go through your verified devices. The old tablet in the drawer is still yours, and perhaps nobody has verified the new laptop yet. Once there is a bot, it will ask about exactly this. The whole view of an administrator, including what to keep running elsewhere, is on the page for people who [run the system themselves](audience:self-hosters).
+"""
+
+[[question]]
+cs.q = "Uvidí správce cizího serveru, že mám plán?"
+en.q = "Will the admin of a public server see that I have a plan?"
+cs.a = "Obsah místnosti nepřečte, ale uvidí, že si tvůj účet pravidelně píše s jiným účtem, a kdy. Podle jména bota by si mohl domyslet zbytek. Komu na tom záleží, ať zvolí vlastní server, nebo cestu, která takovou stopu nedělá."
+en.a = "They cannot read what is in the room, but they see that your account regularly exchanges messages with another one, and when. From the name of the bot they might guess the rest. If that matters to you, choose your own server or a way that leaves no such trace."
+
+[[question]]
+cs.q = "Co když ztratím všechna ověřená zařízení?"
+en.q = "What if I lose all my verified devices?"
+cs.a = "Touhle cestou pak neodpovíš, protože nové zařízení plán nemá za tvoje. Může se stát, že nepřečteš ani výzvu, když nemáš zálohu šifrovacích klíčů. Zachrání tě jiná cesta, proto musí fungovat bez počítače i telefonu, na kterých máš Matrix."
+en.a = "Then you cannot answer this way, because the plan does not know the new device as yours. You may not even be able to read the check-in if you have no backup of your encryption keys. Another way saves you, so it has to work without the computer and phone you use for Matrix."

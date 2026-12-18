@@ -74,15 +74,16 @@
         },
         "article": { "$ref": "#/$defs/article" }
       },
-      "if": { "properties": { "kind": { "enum": ["audience", "list-audiences"] } } },
+      "if": { "properties": { "kind": { "enum": ["audience", "list-audiences", "list-use_cases", "use_case", "connector", "connectors", "connectors-detection", "connectors-release", "glossary"] } } },
       "then": { "properties": { "article": true }, "required": ["article"] }
     },
     "article": {
-      "description": "The long text of a \"who it is for\" page, from registry/articles/ (rule project.audience-pages-meet-the-bar). xtask/src/articles.rs judges the words; this states the shape a page must have whoever wrote it.",
+      "description": "The long text of a page whose family registry/articles/skeletons.toml declares (rule project.long-texts-follow-a-skeleton). xtask/src/articles.rs judges the words; this states the shape a page must have whoever wrote it.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["minutes", "characters", "sections", "checklist", "questions", "links", "outside"],
+      "required": ["title", "minutes", "characters", "sections", "checklist", "questions", "links", "outside"],
       "properties": {
+        "title": { "type": "string", "minLength": 8, "maxLength": 80 },
         "minutes": { "type": "integer", "minimum": 2 },
         "characters": { "type": "integer", "minimum": 3600, "maximum": 16200 },
         "sections": {
@@ -96,9 +97,9 @@
             }
           }
         },
-        "checklist": { "type": "array", "minItems": 5, "maxItems": 8, "items": { "type": "string", "minLength": 20 } },
+        "checklist": { "type": "array", "minItems": 4, "maxItems": 8, "items": { "type": "string", "minLength": 20 } },
         "questions": {
-          "type": "array", "minItems": 3, "maxItems": 6,
+          "type": "array", "minItems": 2, "maxItems": 6,
           "items": {
             "type": "object", "additionalProperties": false, "required": ["q", "a"],
             "properties": {

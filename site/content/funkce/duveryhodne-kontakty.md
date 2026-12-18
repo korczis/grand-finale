@@ -385,6 +385,10 @@ title = "Co přátelé vidí a co potvrzují?"
 path = "pro-koho/"
 title = "Pro koho"
 
+[[extra.read_in]]
+path = "konektory/predani/nouzovy-pristup-spravce-hesel/"
+title = "Nouzový přístup ke správci hesel bez předání hesla"
+
 [[extra.rules]]
 description = "Přítel podepíše, zda autora plánu zastihl, vázáno na plán, cyklus a výzvu přátelům. Důvod pozorování zůstává u něj, ukládá se jen otisk."
 id = "friend-attestation"

@@ -53,6 +53,7 @@ characters = 8904
 checklist = ["Run the simulation with the nodes switched off, and at each step ask yourself whether you would have decided the same.", "List what your servers have in common: power, provider, account, the backup of their keys and the night they update.", "Ask one administrator outside the company whether they would host the third node one day.", "Try your own rule mainly on the cases where everything should stay put.", "Note what on your machines ends by itself when nobody looks after them for a longer time.", "Set up emergency access to your passwords. You need not wait for any plan to do that."]
 minutes = 9
 outside = ["https://bitwarden.com/help/emergency-access/", "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/maintaining-ownership-continuity-of-your-personal-accounts-repositories"]
+title = "In detail: how to go about it in your situation"
 
 [[extra.article.links]]
 path = "en/rules/node-agreement/"
@@ -837,6 +838,10 @@ view = "decisions"
 [[extra.read_in]]
 path = "en/for/"
 title = "Who it is for"
+
+[[extra.read_in]]
+path = "en/connectors/release/object-storage-delivery/"
+title = "Time-limited links to files in S3-compatible storage"
 
 [[extra.related_audiences]]
 description = "Shares: Missing node agreement leads to a pause · Node agreement on the same state · Self-hosted independent nodes · Simulator with virtual time"

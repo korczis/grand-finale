@@ -115,6 +115,10 @@ id = "window-closed"
 path = "en/activity/window-closed/"
 title = "The window closes: confirmed, verified silence, or unknown"
 
+[[extra.read_in]]
+path = "en/use-cases/cautious-policy/"
+title = "The same silence, a more cautious rule"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

@@ -1,0 +1,105 @@
+# PGP-signed challenge: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Najdi v klíči datum, kdy vyprší, a zapiš si ho do kalendáře s předstihem.",
+  "Vytvoř si odvolací certifikát a ulož ho jinam než samotný klíč.",
+  "Pošli kamarádovi stejný podepsaný text poštou i chatem a zeptej se, který podpis sedí.",
+  "Zkus podepsat krátkou větu na zařízení, které si bereš na cesty.",
+  "Rozmysli si, jestli smí být vidět, že odpovídá držitel právě tohohle klíče.",
+]
+en.checklist = [
+  "Find the date your key expires and put it in your calendar well ahead.",
+  "Create a revocation certificate and keep it somewhere other than the key itself.",
+  "Send a friend the same signed text by mail and by chat, and ask which signature checks out.",
+  "Try to sign a short sentence on the device you take travelling.",
+  "Think over whether it may be seen that the holder of this very key is answering.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Pár řádků, které unese i lísteček"
+en.title = "A few lines that fit on a slip of paper"
+cs.body = """
+Podepsaná odpověď je obyčejný text. Nahoře stojí výzva, pod ní shluk písmen, který vypadá jako rozbitá zpráva. Ondra ho vytvoří u stolu, když mu token zabliká, a pošle ho poštou. Za normálního týdne je to celé a trvá to asi jako odpovědět na pozvánku.
+
+Rozdíl přijde až ve dnech, které normální nejsou. Hotel pustí jen některé stránky, pošta se nepřipojí, telefon se nabíjí v jiném patře. Ondra vezme tentýž blok a uloží ho kolegovi na flešku. Ten ho vloží na stránku plánu, až bude mít spojení. Nemusí znát heslo ani klíč. Nese zapečetěný dopis, do kterého nic nepřipíše.
+
+Jednu věc předem připravit nejde. Podepsat se dá jen výzva, která už existuje. Zásoba odpovědí na celé léto by nepomohla, protože [každá patří k jediné výzvě](rule:evidence-binding). Ondra si tedy nejdřív musí nějak přečíst, na co se ho plán ptá, a teprve potom řešit, kudy to poslat zpátky.
+"""
+en.body = """
+A signed answer is ordinary text. The check-in stands at the top, and below it a clump of letters that looks like a broken message. Ondra makes it at his desk when his token blinks, and sends it by mail. In a normal week that is all, and it takes about as long as replying to an invitation.
+
+The difference shows on days that are not normal. The hotel lets only some pages through, the mail does not connect, the phone is charging on another floor. Ondra takes the same block and puts it on a colleague's memory stick. The colleague pastes it into the plan's page once they have a connection. They need neither his password nor his key. They carry a sealed letter and cannot add a word to it.
+
+One thing cannot be prepared ahead. You can only sign a check-in that already exists. A stock of answers for the whole summer would not help, because [each belongs to a single check-in](rule:evidence-binding). So Ondra first has to read somehow what the plan is asking, and only then work out which way to send it back.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Víš předem, kudy odpověď půjde?"
+en.title = "Do you know the route in advance?"
+cs.body = """
+Když ano, PGP nejspíš nepotřebuješ. Kdo odpovídá vždycky z téhož stolu do téhož repozitáře, tomu dá [podepsaný commit](connector:git-signed-commit) stejný důkaz a nemusí nic kopírovat. Kdo má vždycky po ruce telefon a otevřený web, bude spokojenější s [přístupovým klíčem](connector:passkey-webauthn). PGP si své místo zaslouží tam, kde trasu neznáš a kde ti ji může někdo přehradit.
+
+Cena se platí průběžně. Klíč má datum, po kterém přestane platit, potřebuje zálohu a certifikát pro případ, že ho ztratíš. Kdo se k němu vrací jednou za rok, pokaždé se to učí znovu. A dobře podepsaný text umí pokazit i pošta: stačí, když program zalomí řádky nebo z textu udělá formátovanou zprávu, a podpis přestane sedět.
+
+Podpis je navíc vizitka. Ve veřejném klíči bývá tvoje jméno a e-mailová adresa. Kdo zprávu cestou zachytí, nezmění ji, ale dozví se, kdo odpovídá. Novináři, který pod svými texty stejně podepsaný je, to vadit nemusí. Pro člověka, který chce zůstat stranou, je to důvod začít na stránce pro [oznamovatele](audience:whistleblowers) a klíč se svým jménem nechat doma.
+"""
+en.body = """
+If you do, you probably do not need PGP. Somebody who always answers from the same desk into the same repository gets the same proof from a [signed commit](connector:git-signed-commit) and has nothing to copy. Somebody who always has a phone and an open web at hand will be happier with a [passkey](connector:passkey-webauthn). PGP earns its place where you do not know the route and where somebody may bar it.
+
+You pay for it as you go. The key has a date after which it stops being valid, it needs a backup, and a certificate in case you lose it. Those who come back to it once a year learn it anew each time. And mail can spoil a properly signed text as well: the program only has to wrap the lines or turn the text into a formatted message, and the signature no longer fits.
+
+A signature is a business card too. A public key usually carries your name and e-mail address. Whoever catches the message on its way cannot change it, but they learn who is answering. A journalist who signs their articles anyway need not mind. For somebody who wants to stay out of sight, it is a reason to start with the page for [whistleblowers](audience:whistleblowers) and to leave the key with their name at home.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Odpověď v cizí kapse"
+en.title = "An answer in somebody else's pocket"
+cs.body = """
+Vrať se ke kolegovi s fleškou. Ondra podepsal v úterý, kolega našel připojení v sobotu. Okno je v ukázkovém plánu otevřené 7 dní, takže odpověď platí a cyklus se zavře. Co ale vlastně dokazuje? Že Ondra mohl podepisovat v úterý. O době mezi tím neříká podpis nic a plán to nepozná, protože zná jen čas přijetí.
+
+Podepsaný blok se chová jako hotovost. Kdo ho drží, rozhoduje, kdy ho použije. Může ho zapomenout v bundě, a plán se zatím začne ptát přátel. Může ho i schválně schovat a vytáhnout až po termínu. I tehdy zabere: [platná odpověď po okně](use_case:late-reply) cyklus zastaví, dokud neskončí ochranná lhůta. Na příští výzvu už se naštěstí nehodí.
+
+Poslovi proto řekni, do kdy má blok odeslat, a ať ti potom dá vědět. Když se neozve, pošli další podpis jinudy. Dvě platné odpovědi na tutéž výzvu ničemu nevadí. A neptej se jen sebe, jestli jsi podepsal. Zeptej se, jestli existuje [potvrzení o přijetí](guide:confirmation-receipt), protože teprve to znamená, že je hotovo.
+"""
+en.body = """
+Go back to the colleague with the memory stick. Ondra signed on Tuesday, the colleague found a connection on Saturday. In the sample plan the window is open for 7 days, so the answer is valid and the cycle closes. But what does it really prove? That Ondra was able to sign on Tuesday. Of the time in between the signature says nothing, and the plan cannot tell, because it knows only when the answer was received.
+
+A signed block behaves like cash. Whoever holds it decides when to use it. They may forget it in a jacket while the plan starts asking friends. They may also hide it on purpose and bring it out after the deadline. It still works then: a [valid answer after the window](use_case:late-reply) stops the cycle until the hold ends. Luckily it is no use for the next check-in.
+
+So tell your courier by when the block must be sent, and ask them to let you know. If you hear nothing, send another signature by another route. Two valid answers to the same check-in do no harm. And do not just ask yourself whether you have signed. Ask whether there is a [receipt for the answer](guide:confirmation-receipt), because only that means you are done.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Dopis, který má přežít cestu"
+en.title = "A letter that has to survive the journey"
+cs.body = """
+Plán podpis PGP zatím ověřit neumí a není ani mezi cestami, které dnešní verze simuluje. Zato samotný podpis má smysl zkoušet hned, protože potíže čekají i mimo plán.
+
+Podepiš krátkou větu a pošli ji kamarádovi dvakrát: v těle e-mailu a jako přílohu. Ať ověří obojí. Dost možná projde jen příloha, protože tělo zprávy někdo po cestě přeformátoval. Pak totéž zkus chatem. Za půl večera budeš vědět, která trasa text nepoškodí, a to je přesně ta znalost, kterou v hotelu nedoženeš. Základy bezpečné komunikace srozumitelně vysvětluje [příručka digitální sebeobrany od EFF](out:eff-self-defense).
+
+Nakonec si přehraj [odpovědi podvržené za Petru](simulation:forged-replies). Všimni si pokusu se starou, přitom pravou odpovědí: je to ten schovaný blok, který někdo vytáhl o cyklus později. Co z takové stopy plán vyvodí a co ne, rozebírá téma [důkazů a podpisů](topic:evidence).
+"""
+en.body = """
+The plan cannot check a PGP signature yet, nor is it among the ways that today's version simulates. But the signature itself is worth trying now, because trouble waits outside the plan too.
+
+Sign a short sentence and send it to a friend twice: in the body of an e-mail and as an attachment. Have them check both. Quite possibly only the attachment passes, because something reformatted the body on the way. Then try the same by chat. After half an evening you know which route leaves the text unharmed, and that is exactly the knowledge you cannot catch up on in a hotel. The basics of safe communication are explained in plain words in the [digital self-defence guide by EFF](out:eff-self-defense).
+
+Finally play the [answers forged for Petra](simulation:forged-replies). Look out for the attempt with an old but genuine answer: it is that hidden block, brought out a cycle later. What the plan concludes from such a trace and what it does not is taken apart in the topic of [evidence and signatures](topic:evidence).
+"""
+
+[[question]]
+cs.q = "Můžu odpověď nejen podepsat, ale i zašifrovat?"
+en.q = "Can I encrypt my answer as well as sign it?"
+cs.a = "Samotný podpis obsah neskrývá, jen dokazuje původ. Šifrování odpovědi by skrylo text před poskytovatelem pošty, ale ne to, kdo komu píše a kdy. Návrh s ním dnes nepočítá. Nespoléhej se proto na to, že tě podpis utají."
+en.a = "A signature by itself hides nothing, it only proves where the text comes from. Encrypting the answer would hide the text from the mail provider, but not who writes to whom and when. The design does not include it today. So do not count on a signature to keep you out of sight."
+
+[[question]]
+cs.q = "Co udělat, když klíč ztratím na cestě?"
+en.q = "What should I do if I lose the key while travelling?"
+cs.a = "Odpověz cestou s kódem, pokud ji v plánu máš, a klíč zneplatni certifikátem, který leží doma nebo u někoho blízkého. Potom je potřeba nová verze plánu s novým klíčem. Bez druhé cesty odpovědět nemůžeš, proto ji přidej ještě před odjezdem."
+en.a = "Answer by a way with a code, if your plan has one, and revoke the key with the certificate you left at home or with somebody close. After that the plan needs a new version that names a new key. Without a second way you cannot answer, so add one before you leave."

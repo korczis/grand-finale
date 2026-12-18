@@ -222,11 +222,6 @@ id = "confirmation"
 path = "en/topics/confirmation/"
 title = "Deliberate confirmation"
 
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"

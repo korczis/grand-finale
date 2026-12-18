@@ -1,0 +1,105 @@
+# Signed Git commit: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zkus, jestli se dá tvým podpisovým klíčem podepsat commit, aniž se čehokoli dotkneš.",
+  "Vypiš si podpis posledního commitu v hlavní větvi a přečti si, čí klíč na něm opravdu je.",
+  "Vyber pro odpovědi malý samostatný repozitář, kam nikdo jiný nezapisuje.",
+  "Nech v plánu i cestu s kódem, kterou zvládneš bez svého počítače.",
+  "Přehraj si podvržené odpovědi a u každé řekni, co v ní chybělo.",
+]
+en.checklist = [
+  "Try whether your signing key will sign a commit without you touching anything.",
+  "Print the signature of the latest commit on the main branch and read whose key is really on it.",
+  "Choose a small separate repository for the answers, one nobody else writes to.",
+  "Keep a way with a code in the plan too, one you can manage without your own computer.",
+  "Play the forged answers and say for each what it lacked.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Stovka podpisů a jeden, který platí"
+en.title = "A hundred signatures and one that counts"
+cs.body = """
+Kdo má v Gitu zapnuté podepisování, podepisuje všechno: opravu překlepu, novou verzi knihovny i commit s popiskem „teď už snad“. Podpis přestal být rozhodnutím, je to nastavení počítače. Plán proto u commitu nehledá jen klíč, ale i výzvu v jeho zprávě. Teprve ta z něj dělá [vědomou odpověď](rule:deliberate-confirmation).
+
+Klára v [běžném cyklu](use_case:regular-check-in) odpověděla po 2 dnech. Nová aplikace ani další heslo k tomu nebyly potřeba. Nemusíš ani měnit žádný soubor. Git umí i prázdný commit, takže si nemusíš vymýšlet úpravu, jen aby bylo co podepsat.
+
+Pozor na poslední krok. Commit, který zůstal v notebooku, nikdo neviděl. Kdo pracuje ve vlaku a změny odesílá až doma, má v historii páteční datum, ale plán počítá až chvíli, kdy commit přijme. U běžné práce je to jedno. Tady může neodeslaná větev vypadat stejně jako ticho.
+"""
+en.body = """
+If you have signing switched on in Git, you sign everything: a fixed typo, a new version of a library, and the commit labelled "this time for sure". The signature is no longer a decision, it is a setting of your computer. So with a commit the plan looks not only for the key but also for the check-in in its message. Only that makes it a [deliberate answer](rule:deliberate-confirmation).
+
+In an [ordinary cycle](use_case:regular-check-in) Klára answered after 2 days. It took no new app and no extra password. You need not even change a file. Git can make an empty commit, so there is no need to invent an edit just to have something to sign.
+
+Mind the last step. A commit that stayed on your laptop was seen by nobody. If you work on the train and push your changes at home, the history shows Friday's date, but the plan counts the moment it receives the commit. In everyday work that makes no difference. Here, a branch you never pushed can look exactly like silence.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Otevřeš repozitář i o dovolené?"
+en.title = "Do you open a repository on holiday?"
+cs.body = """
+Pro někoho je to směšná otázka, pro jiného bohužel ne. Na odpovědi ale záleží. Commit se hodí lidem, kteří mají počítač s klíčem po ruce i v týdnu, kdy nepracují. Ostatním ta cesta zmizí přesně se začátkem volna a vrátí se s první poradou.
+
+[Potvrzení e-mailem](connector:email-check-in) vyřídíš z půjčeného počítače, protože stačí opsat kód. S commitem to nejde. Bez svého klíče jsi na cizím stroji jen návštěva. Přicházíš tedy o volnost na cestách a získáváš odpověď, kterou za tebe nenapíše nikdo, kdo ti jen čte poštu. [Přístupový klíč](connector:passkey-webauthn) by podepisoval z telefonu a terminál by nechtěl. Je to ale zatím návrh, kdežto podepsanou odpověď přes Git už simulace ověřit umí.
+
+Často vyjde nejlíp mít commit na běžné týdny a kód na ty ostatní. Jen si tím nenamlouvej, že máš plán zamčený podpisem. Dokud v něm kód zůstává, stačí k odpovědi i ten.
+"""
+en.body = """
+For some people that is a silly question, for others sadly not. But the answer matters. A commit suits people who have the computer with their key at hand even in a week when they are not working. For everyone else this way disappears exactly when the holiday starts and comes back with the first meeting.
+
+An [e-mail check-in](connector:email-check-in) can be dealt with from a borrowed computer, because copying a code is enough. A commit cannot. Without your key you are only a guest on somebody else's machine. So you give up freedom on the road, and gain an answer that nobody who merely reads your mail can write for you. A [passkey](connector:passkey-webauthn) would sign from your phone and ask for no terminal. But it is still a proposal, while a signed answer through Git can already be checked in the simulation.
+
+Often it works best to have the commit for ordinary weeks and a code for the rest. Just do not tell yourself that the plan is then locked by a signature. As long as the code stays in it, the code is enough to answer too.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Text sedí, jméno sedí, podpis je cizí"
+en.title = "Right text, right name, somebody else's signature"
+cs.body = """
+Ondra má u hlavní větve pravidlo, že se do ní nezapisuje přímo. Odpověď na výzvu tedy pošle jako žádost o sloučení. Kolega ji schválí a web, na kterém repozitář leží, z ní při sloučení do jednoho commitu (squash) vyrobí nový. Zpráva je správná a autor je pořád Ondra. Jenže podpis teď patří provozovateli webu, nebo chybí úplně. Původní commit s Ondrovým klíčem do větve nevstoupil. Taková odpověď by podle návrhu neplatila, a přitom u ní může svítit zelená značka „ověřeno“.
+
+Přísnost je tu na místě. Jméno autora si v Gitu nastaví kdokoli, jak chce. [Důkaz se proto opírá o klíč](rule:evidence-binding), ne o jméno. Stejně dopadne větev, kterou někdo přeskládá: vzniknou nové commity a tvůj starý podpis na nich není.
+
+Všimneš si toho hned, když se po sloučení podíváš na podpis přímo ve sledované větvi. Ještě lepší je odpovídat do repozitáře, kde se nic neslučuje. A když na to přijdeš až po termínu, pošli správný commit stejně. [Platná pozdní odpověď](use_case:late-reply) cyklus zastaví, dokud neskončí ochranná lhůta.
+"""
+en.body = """
+Ondra's main branch has a rule that nobody writes to it directly. So he sends his answer as a pull request. A colleague approves it, and the site that hosts the repository squashes it into one new commit. The message is right and the author is still Ondra. But the signature now belongs to the site, or is missing altogether. The original commit with Ondra's key never entered the branch. By the design such an answer would not count, and yet it may carry a green "verified" mark.
+
+The strictness is in order. Anyone can set the author's name in Git to whatever they like. That is why [evidence rests on the key](rule:evidence-binding) and not on the name. A branch that somebody rebases ends the same way: new commits are made, and your old signature is not on them.
+
+You notice at once if you look at the signature on the watched branch itself after the merge. Better still, answer in a repository where nothing is ever merged. And if you find out only after the deadline, send the right commit all the same. A [valid late answer](use_case:late-reply) stops the cycle until the hold ends.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Zkouška s prázdným commitem"
+en.title = "A rehearsal with an empty commit"
+cs.body = """
+Opravdový repozitář zatím nikdo nesleduje, dnešní verze odpověď přes Git jen simuluje. Podepisování si ale vyzkoušíš s obyčejným Gitem. Založ soukromý repozitář, ulož do něj prázdný podepsaný commit a odešli ho. Pak ho stáhni na jiném počítači a nech si podpis ověřit. Možná zjistíš, že druhý počítač tvůj klíč nezná a neumí říct nic.
+
+Sleduj při tom vlastní ruce. Když se podpis vytvoří sám, zvládne to i skript, který se dostane k tvému účtu. U oprav překlepů to nevadí, u odpovědi plánu ano. Stojí proto za to [zaregistrovat pro plán jiný klíč](guide:register-key) než ten na každodenní práci, nejlépe na tokenu, který čeká na dotyk.
+
+Potom si pusť [podvrhy poslané za Petru](simulation:forged-replies). Jeden z nich nese cizí klíč, stejně jako Ondrův sloučený commit. Plán nepozná, jestli za tím stál útočník, nebo ochotný kolega. A pokud na tobě nevisí jen odpověď, ale i celý repozitář, čti dál u [správců a zakladatelů](audience:maintainers-founders).
+"""
+en.body = """
+Nobody watches a real repository yet, today's version only simulates an answer through Git. But you can try the signing with ordinary Git. Create a private repository, put an empty signed commit in it and push it. Then fetch it on another computer and have the signature checked. You may find that the other computer does not know your key and can tell you nothing.
+
+Watch your own hands while you do it. If the signature makes itself, a script that gets into your account can make it too. For fixed typos that is fine, for an answer to the plan it is not. So it is worth [registering another key for the plan](guide:register-key) than the one for daily work, best of all on a token that waits for a touch.
+
+Then play the [forgeries sent in Petra's name](simulation:forged-replies). One of them carries a foreign key, just like Ondra's merged commit. The plan cannot tell whether an attacker was behind it or a helpful colleague. And if it is not only an answer that depends on you but the whole repository, read on at [maintainers and founders](audience:maintainers-founders).
+"""
+
+[[question]]
+cs.q = "Můžu odpovědět z webového editoru, když nemám počítač?"
+en.q = "Can I answer from the web editor when I have no computer?"
+cs.a = "Počítej s tím, že ne. Commit vytvořený v prohlížeči podepisuje nanejvýš provozovatel webu, protože tvůj klíč k dispozici nemá. Plán by viděl cizí podpis a odpověď by nezapočítal. Na takovou chvíli měj v plánu cestu s kódem."
+en.a = "Assume that you cannot. A commit made in the browser is signed by the site at best, because your key is not there. The plan would see a foreign signature and would not count the answer. Keep a way with a code in the plan for such moments."
+
+[[question]]
+cs.q = "Stačí nový klíč nahrát k účtu, kde mám repozitář?"
+en.q = "Is it enough to add a new key to the account where my repository is?"
+cs.a = "Nestačí. Web pak sice tvoje commity ukáže jako ověřené, ale plán se řídí klíčem, který je zapsaný v něm. Nový klíč znamená novou verzi plánu a tvůj podpis pod ní. Vyřeš to dřív, než starý klíč zahodíš."
+en.a = "No. The site will show your commits as verified, but the plan goes by the key written in the plan itself. A new key means a new version of the plan with your signature under it. Settle that before you throw the old key away."

@@ -302,6 +302,18 @@ title = "A confidential bundle with its own handover conditions"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
+[[extra.read_in]]
+path = "en/connectors/detection/independent-witness/"
+title = "An independent witness with nothing to gain"
+
+[[extra.read_in]]
+path = "en/connectors/release/password-manager-emergency-access/"
+title = "Password manager emergency access, with no password handed over"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"

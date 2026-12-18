@@ -37,6 +37,97 @@ view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[extra.article]
+characters = 5407
+checklist = ["Choose the person who can be at your door within an hour, not the one who loves you most.", "Give them a spare key, or the number of somebody who has one.", "Tell them from which moment they should ring 112 and stop searching alone.", "Set up an emergency contact on the locked screen of your phone.", "After a break-up, a quarrel or a move, change the plan first and everything else afterwards."]
+minutes = 6
+outside = ["https://www.bkb.cz/pomoc-obetem/", "https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
+
+[[extra.article.links]]
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/evening-walk-home/"
+title = "An evening walk home: one notice and nothing more"
+
+[[extra.article.links]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/simulate/friend-confirmation/"
+title = "Simulation: A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/use-cases/contact-outage/"
+title = "Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/rules/unknown-is-not-silence/"
+title = "Unknown is not silence"
+
+[[extra.article.questions]]
+a = "They should ring. The operator will ask about what matters and advise what to do next. Your contact does not have to prove anything and should not wait for the plan. It helps if they know your address and floor, and who has the key."
+q = "What if my contact cannot get to me and does not know whether to ring 112?"
+
+[[extra.article.questions]]
+a = "Not from the text alone. Agree that your contact first rings you on the number they already have, and then goes only to your home. If a message sends them to some other place or asks for money, it is not genuine."
+q = "Can they tell that the message came from the plan and not from a fraudster?"
+
+[[extra.article.questions]]
+a = "The plan does not know your location and does not need it. If you share it with somebody, that is an agreement between the two of you. Bear in mind that sharing runs all the time, while a notice goes out only when you do not answer."
+q = "Should I also give my contact access to my phone's location?"
+
+[[extra.article.sections]]
+body = """
+The message is only the beginning. For Marek the evening looks like this: he reads that Lea is not answering, puts on his shoes and goes to her door. He rings. Nothing. And only now comes the question for which no message has room. Does he have a key? May he go in? Whom does he ring when a radio is playing inside and nobody opens?
+
+He must have the answers before his phone ever beeps. Lea can give them to him in a few minutes over coffee. "The caretaker has the key. If I do not open, unlock the door and call out to me from there. If I am in and not well, ring 112 at once." With that she has given him the most precious thing: leave not to hesitate.
+
+The wrong person for this role finds out only while reading the message. A daughter at the other end of the country would be just as afraid, only with nothing she could do. She can be in the [plan](/grand-finale/en/glossary/#plan) too, since the message goes to everyone at once, but at least one of the people you choose should be close to the door. How to arrange this if you also like to be left in peace is described on the page for those who [live alone](/grand-finale/en/for/living-alone/)."""
+id = "article-day"
+title = "Marek is at the door, ringing for the second time"
+
+[[extra.article.sections]]
+body = """
+The simulation knows two forms of this request, and they are easy to mix up. In the first the plan asks the [friends](/grand-finale/en/glossary/#friend). Ana has 3 days to find Jana, and her [signature saying that she did](/grand-finale/en/actions/attest-contact/) [closes the cycle](/grand-finale/en/glossary/#complete). The plan waits for her and does something with her answer. The price is preparation: Ana needs a key of her own and must know what she is signing.
+
+The second form is only a notice. Mai does not answer within 90 minutes on her way home, and [her sister and her flatmate get a message](/grand-finale/en/use-cases/evening-walk-home/). They sign nothing, and the plan wants nothing of them. It is quick, but one-way. Nor does it have a [hold](/grand-finale/en/glossary/#hold), because that belongs to a handover. Here Mai can still answer at the last moment only until the servers agree, and in her run that took 2 minutes.
+
+So ask what should come afterwards. If the next step depends on the answer, say the handover of an archive, the person belongs among the [friends who sign](/grand-finale/en/connectors/detection/trusted-friend-attestation/). If they should simply pick up the phone and go, a notice is enough. You cannot write its text yourself yet: the simulated notice says only that contact could not be made and that the reason is not known."""
+id = "article-choose"
+title = "Should they answer, or just run?"
+
+[[extra.article.sections]]
+body = """
+Two years ago your partner was the emergency contact, and it made sense. Today he is a former partner who will not take no for an answer. But the plan still has his name in it. One evening your phone runs flat and he gets a message that contact with you could not be made. Somebody you have been avoiding suddenly has a reason to stand at your door, and a feeling that it is his duty. The risk here is not a false alarm. It is a real meeting, and the message that set it off cannot be taken back.
+
+The plan cannot tell. It knows nothing of break-ups, quarrels or court orders. You can, on the day the relationship changes. The name in the plan belongs on the same list as changing the lock. [Sign the new version](/grand-finale/en/actions/revise-a-plan/) that very day. And if you are afraid of somebody, turn to the [White Circle of Safety](https://www.bkb.cz/pomoc-obetem/), which helps victims of crime in Czechia, not to the plan.
+
+A milder form of the same happens every summer: Marek is at the seaside. He reads the message on the beach, and all he can do is ring. With a notice, the plan does not wait for his answer, looks for no substitute, and ends once it has been sent. So have two people in the plan who do not go on holiday together."""
+id = "article-trouble"
+title = "A contact who should no longer be one"
+
+[[extra.article.sections]]
+body = """
+This version rings nobody and writes to nobody, it only simulates the notice. The best substitute is in your pocket. Most phones can show an emergency contact on the locked screen, so that even a stranger who meets you when you are unwell can find it. Setting it up takes a moment. When it is serious, ring the [emergency number 112](https://digital-strategy.ec.europa.eu/en/policies/112) and wait for no message.
+
+Then go and see your own Marek with the spare key and try it for real: ring him and ask him to come and look. You will find that the key is stiff, that he does not know the code of the front door, or that the bell has not worked for a year. The best plan in the world would solve none of that.
+
+After that, play two runs side by side. In the first [Ana gets hold of Jana](/grand-finale/en/simulate/friend-confirmation/) and one signature is enough. In the second the SMS gateway goes down, the plan has too few verified ways and [turns to nobody](/grand-finale/en/use-cases/contact-outage/). Show the second one to your contact. They should know that when nothing has come from the plan, [it does not mean that all is well](/grand-finale/en/rules/unknown-is-not-silence/)."""
+id = "article-today"
+title = "What works this very evening"
+
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
@@ -347,6 +438,10 @@ use_cases = ["cautious-policy", "archive-handover"]
 path = "en/for/motorcycle-riders/"
 title = "Riding alone: people you chose learn you did not check in"
 
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
 [[extra.related]]
 description = "A short SMS tells a named person that something is waiting for them and how to collect it securely. The SMS never carries the content itself."
 family = "release"
@@ -388,7 +483,7 @@ visibility = "recipients"
 visibility_label = "recipients only"
 
 [[extra.related]]
-description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
+description = "Write letters to the people you love now. Each letter belongs in a plan of its own and goes out only once that plan passes every condition and the hold."
 family = "release"
 group = "messages"
 group_label = "Messages and notices"
@@ -444,32 +539,22 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.simulated_by]]
-kind = "effect type"
-ref = "effect.simulated_notify"
+kind = "plan node"
+ref = "node.attestation"
 
 [[extra.tags]]
 id = "silence"
 path = "en/topics/silence-and-doubt/"
 title = "Silence and doubt"
 
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
-
-[[extra.tags]]
-id = "own-rules"
-path = "en/topics/your-own-rules/"
-title = "Your rules and their limits"
-
 [extra.task]
 path = "en/connectors/release/#alert-a-person-or-a-team"
 title = "Alert a person or a team"
 
 [extra.text]
-configure = ["Ask the contact whether they accept the role, and explain what the message means and what it does not.", "Write a calm message: that you are not answering, how to try to reach you, and how to tell the plan the outcome.", "Choose after how many missed cycles to escalate and how long the contact has.", "Try in the simulation how a friend's confirmation closes the cycle."]
+configure = ["Ask the contact whether they accept the role, and explain what the message means and what it does not.", "Agree with the contact beforehand how they will try to reach you and how they tell the plan the outcome; you cannot write a text of your own into the request today.", "Choose after how many missed cycles to escalate and how long the contact has.", "Try in the simulation how a friend's confirmation closes the cycle."]
 demo = "The friend confirmation simulation shows the escalation: the window expires on healthy channels, a friend, Ana, signs that she reached you, and the cycle closes with nothing handed over. The contact outage simulation shows that without verified silence nobody is alarmed."
-failure = "When the message cannot be delivered, the host records it and the plan continues under its own rule, for instance with another contact. When the contact reports nothing within the window, that proves nothing; the plan follows its other conditions, not an assumption."
+failure = "When the message cannot be delivered, the host records it and the plan waits for the other friends it asked at the same time. When the contact reports nothing within the window, that proves nothing; the plan follows its other conditions, not an assumption."
 inputs = ["verified silence on healthy channels", "a prewritten message and the emergency contact"]
 interacts = "Follows the channels that tried to reach you and comes before any handover. A contact's signed confirmation is an attestation, not an authorization: the plan decides."
 name = "Emergency escalation"
@@ -482,7 +567,7 @@ retention = "The effect log keeps the effect's id, the contact, the time of send
 story = "Lea lives alone and freelances, so nobody would notice a week of her silence. She chose her neighbour Marek as her emergency contact and explained beforehand what the message would mean. When Lea sleeps through two days of flu and misses the challenges, the plan asks Marek to ring her bell. Marek finds her in bed with a cup of tea and signs that he reached her. The cycle closes and nothing goes to anyone else."
 story_title = "The neighbour checks in"
 threats = "A false alarm frightens people who care about you, which is why only verified silence starts it, never a channel outage. The message must not reveal more than the contact needs: where you are, with whom, and what your plan does next do not belong in it. Someone who forges a message in the plan's name could lure a contact somewhere; the contact should know how to recognise the real one. A sent message cannot be taken back."
-timing = "The contact has a window to try to reach you. Their signed confirmation that they reached you closes the cycle and nothing else happens. The sent message stays with them; when you get back in touch yourself, the plan can send them a reassuring note."
+timing = "The contact has a window to try to reach you. Their signed confirmation that they reached you closes the cycle and nothing else happens. The sent message stays with them. When you get back in touch yourself, the plan does not tell them: write to them at once."
 valid = "Only verified silence starts it: the challenge expired with no reply and the channels were provably healthy for the whole window. When channel health is unknown, the plan pauses and alarms nobody. A more cautious plan also waits for a second missed cycle."
 visibility_note = "Only the emergency contact reads it. Nothing else is handed over and nothing is published."
 what = "Before anything is handed over, the plan writes to the person you chose as your emergency contact: you are not answering, please try to reach them. It is a request for help, not an announcement that something happened. Silence is not unreachability, and unreachability is not tragedy."

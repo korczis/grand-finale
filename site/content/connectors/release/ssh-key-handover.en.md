@@ -38,6 +38,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 
+[extra.article]
+characters = 5200
+checklist = ["Decide whether your successor could have an account with limited rights today.", "Read each other the fingerprint of their key and those of the servers when you meet.", "Let them sign in from their own computer and their own network while you sit beside them.", "Note where the servers can be entered from, who pays the provider and what waits for a password after a restart.", "Remove the old key only after the new one has really signed in."]
+minutes = 5
+outside = []
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/rules/authorized-revision/"
+title = "Only an authorized plan revision runs"
+
+[[extra.article.links]]
+path = "en/connectors/release/api-token-handover/"
+title = "API access for your successor: a new token, not yours"
+
+[[extra.article.links]]
+path = "en/connectors/release/operational-handover/"
+title = "Operational handover: who takes over your servers and services"
+
+[[extra.article.links]]
+path = "en/architecture/threat-model/"
+title = "Threat model and privacy"
+
+[[extra.article.links]]
+path = "en/simulate/contact-outage/"
+title = "Simulation: Contact outage: unknown, not escalation"
+
+[[extra.article.links]]
+path = "en/actions/revise-a-plan/"
+title = "Revise a plan: every change needs your new signature"
+
+[[extra.article.links]]
+path = "en/for/self-hosters/"
+title = "For integrators and self-hosters: one plan, one decision"
+
+[[extra.article.links]]
+path = "en/actions/register-a-key/"
+title = "Register a key: who may sign in the plan"
+
+[[extra.article.questions]]
+a = "Because the logs cannot tell you who signed in, and when one person leaves you have to change the key for everybody. With separate keys you delete a single line and the others do not notice. The same goes for keys in a plan: [everyone has their own](/grand-finale/en/actions/register-a-key/)."
+q = "Why not have one shared key for the whole team?"
+
+[[extra.article.questions]]
+a = "Yes. A key without one opens the servers to anybody who borrows her laptop for a moment. She should keep the passphrase to herself, and even Ondra does not need it. If she forgets it, she makes a new key and Ondra signs a new version of the plan."
+q = "Should Eva's key have a passphrase?"
+
+[[extra.article.sections]]
+body = """
+Nobody in the newsroom talks about servers. Articles open, the mail runs, and now and then Ondra writes that there will be a restart at night. His colleague Eva knows her way around a command line but has never signed in to his machines. If she had to step in this afternoon, she would not know which address to connect to, nor under what name.
+
+The key itself is the shortest part of the work. Eva creates a pair, keeps the private half and gives Ondra the public one. It is a line of text. It can lie in a [signed plan](/grand-finale/en/rules/authorized-revision/) for as long as you like, because nobody can work out the private half from it.
+
+What matters starts behind that line: what Eva may do with it. An account that can only restart the website is not the same as one that can do anything on the machine. Ondra decides this now, in peace. If he left it open, it would be decided by whoever happens to be in a hurry. And in a hurry everyone gets everything."""
+id = "article-day"
+title = "One line of text that opens nothing yet"
+
+[[extra.article.sections]]
+body = """
+It sounds like a jibe, but it is the most useful question. Anyone you would trust with all the servers one day can have a small account today. Eva learns where things are, and Ondra sees when she signed in. No [plan](/grand-finale/en/glossary/#plan) is needed for that. The price is one more live key that somebody has to look after.
+
+Waiting makes sense when she should not have access earlier, for instance because of the mail of the whole newsroom. Then you pay elsewhere. Whatever is to add the key at the right moment must itself be allowed onto the server. The plan would [hold](/grand-finale/en/glossary/#hold) the very power you have just refused Eva. So prepare the account in advance and leave the plan only the last small step.
+
+OpenSSH helps here. A key can be limited in where it may come from and what it may do, and access can also be issued as a certificate that expires by itself. A temporary administrator then does not remain one just because everybody forgot. For a paid service you do not enter over SSH, there is the [API token handover](/grand-finale/en/connectors/release/api-token-handover/). And no key will tell Eva what to do once inside. That belongs in the [operational handover](/grand-finale/en/connectors/release/operational-handover/)."""
+id = "article-choose"
+title = "Why not give her the access now?"
+
+[[extra.article.sections]]
+body = """
+Eva has everything the handover promised her. The key is on the server, she knows the address, and still the connection ends without a word. Ondra once allowed sign-ins only from his home address and forgot about it long ago. A password for administrator commands that nobody wrote down is just as much of a surprise, or a disk that waits for a password at the console after a restart. The key works and the person is still outside.
+
+A list will not show you this, only a try on her computer and in her network. At the first sign-in the program also asks about the server's fingerprint. If Eva has nothing to compare it with, she will accept anything, even a forged machine.
+
+Now the more serious part. Whoever has full rights on a server can read the mail, the drafts and the messages of people who confided in the newsroom. With the key removed they cannot sign in again. But what they copied stays with them, and they may have kept another way in. The [threat model](/grand-finale/en/architecture/threat-model/) states this limit openly. Whether Eva may see such data is not for Ondra or the plan to decide, but for the newsroom, its contracts and a lawyer."""
+id = "article-trouble"
+title = "The key fits, the network does not let you in"
+
+[[extra.article.sections]]
+body = """
+From her own computer Eva signs in to one server and finds out whether the website is running. That is the easy half. Then let her try what her account should not be able to do: list the folder with the newsroom's mail, or add another user. If it works, she was given more than Ondra intended, and the list of rights has to be corrected. Afterwards keep the account or close it, whichever you decided.
+
+The plan will not add a key for you today. This version only simulates the decision, and this step is missing from it even as a rehearsal. Still, the [outage that befell Tomáš](/grand-finale/en/simulate/contact-outage/) is useful. The SMS gateway went down after 2 days, there was no news of the way through Git, and the plan stopped. If Eva's access hung on it, she would not get it. Besides, only Ondra can sign [a new version of the plan](/grand-finale/en/actions/revise-a-plan/). What the newsroom needs every day has to be arranged in another way.
+
+Finally, find the account with the provider. A server nobody pays for disappears together with all its keys. You can add a second contact for the invoices right away. Other weak spots of running things yourself are gathered on the page for people who [look after their own servers](/grand-finale/en/for/self-hosters/)."""
+id = "article-today"
+title = "Try what Eva's key should not allow, too"
+
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 id = "self-hosters"
@@ -386,19 +473,9 @@ visibility = "restricted"
 visibility_label = "restricted"
 
 [[extra.tags]]
-id = "silence"
-path = "en/topics/silence-and-doubt/"
-title = "Silence and doubt"
-
-[[extra.tags]]
 id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "en/topics/people-you-trust/"
-title = "People you trust"
 
 [extra.task]
 path = "en/connectors/release/#hand-over-access-or-recovery"
@@ -407,7 +484,7 @@ title = "Hand over access or recovery"
 [extra.text]
 configure = ["List the servers your successor will take over and the rights they will need there.", "Check the fingerprint of their public key with them and register it in the plan.", "Prepare an account or entry on the servers that the plan only activates.", "In the channel outage simulation, confirm that silence on a broken channel starts nothing."]
 demo = "The contact outage simulation shows that silence on a channel not proven to be working ends as unknown and no access is added."
-failure = "When a server cannot be reached, the activation is recorded as unfinished and tried again; adding the same key twice changes nothing. Without enough evidence nothing is added."
+failure = "When a server cannot be reached, the activation is recorded as unfinished. Today's version cannot retry it; a later attempt would do no harm, because adding the same key twice changes nothing. Without enough evidence nothing is added."
 inputs = ["your successor's verified public key", "the list of servers and rights", "the plan's decision"]
 interacts = "Usually part of an operational handover and a recovery procedure. API tokens are handed over separately, each under its own rule."
 name = "SSH access handover"
@@ -417,7 +494,7 @@ payload = ["Access to the listed servers for your successor's public key.", "Ins
 permissions = ["Your successor's verified public key, registered in the plan.", "On the servers: a prepared, still inactive entry for their key, or an account with limited rights.", "No private key in the plan, the repository or on the web."]
 pipeline = ["Authorized plan", "Evidence evaluation", "Effect authorization", "Successor key activated", "Outcome record"]
 retention = "The log records the added public key's fingerprint, the servers and the time. Nobody stores a private key."
-story = "Ondra runs a small newsroom's servers on his own. He registers his colleague Eva's public key in the plan, after reading its fingerprint aloud with her over coffee. When his home connection drops for a whole weekend, the plan knows his channel was down and starts nothing. Eva's key stays inactive, and on Monday Ondra confirms the cycle."
+story = "Ondra runs a small newsroom's servers on his own. He registers his colleague Eva's public key in the plan, after reading its fingerprint aloud with her over coffee. When his home connection drops for a whole weekend, the plan cannot tell, but the window is longer than a weekend and nothing starts. Eva's key stays inactive, and on Monday Ondra confirms the cycle."
 story_title = "A server opens to another key"
 threats = "Whoever knows your private key is you, as far as a server can tell; so it is not handed over and your successor gets their own. A forged public key would open your servers to a stranger, so check it with your successor in person. Their access should carry only the rights they need. If your own key must go after all, it is encrypted for your successor on your device, then removed and replaced on every server after the handover."
 timing = "Your successor signs in with their key and takes over following the operational handover. Then they remove your key from the servers, so access stays with them and whoever they choose."

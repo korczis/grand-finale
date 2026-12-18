@@ -32,6 +32,93 @@ status_label = "documented"
 title_tag = "An emergency contact in your family reports what they know"
 view = "reference"
 
+[extra.article]
+characters = 5446
+checklist = ["Write the name and number of the person strangers should ring on a card in your wallet.", "Check that your emergency contact can be found on your phone even when it is locked.", 'Tell your contact that "I could not reach him" is not the same as "I know he is in hospital".', "Give them the numbers of the other friends in the plan, so that they can ring them at once.", "Name a second person who does not live with you."]
+minutes = 6
+outside = ["https://digital-strategy.ec.europa.eu/en/policies/112"]
+title = "In detail: when it fits and when it does not"
+
+[[extra.article.links]]
+path = "en/use-cases/a-trusted-person-gets-in-touch/"
+title = "Someone you trust gets in touch"
+
+[[extra.article.links]]
+path = "en/connectors/detection/trusted-friend-attestation/"
+title = "Friends you trust confirm whether they reached you"
+
+[[extra.article.links]]
+path = "en/connectors/release/emergency-escalation/"
+title = "Alerting your emergency contact when you stop answering"
+
+[[extra.article.links]]
+path = "en/feedback/quorum-reached/"
+title = "Quorum reached: enough people could not reach you, nothing more"
+
+[[extra.article.links]]
+path = "en/actions/attest-contact/"
+title = "Attest contact: a friend's signature closes the cycle"
+
+[[extra.article.links]]
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
+[[extra.article.links]]
+path = "en/simulate/friend-confirmation/"
+title = "Simulation: A friend's confirmation closes the cycle"
+
+[[extra.article.links]]
+path = "en/for/family-and-friends/"
+title = "What a friend sees when asked to confirm"
+
+[[extra.article.questions]]
+a = "If you are conscious and ask her to, it is still your answer, only by her hand. If you do not know about it, she should not. She has her own key and her own sentence that she can sign truthfully, and then the record shows who it was."
+q = "May my sister copy the code from my phone at my bedside?"
+
+[[extra.article.questions]]
+a = "It can be, but not as the only one. Whoever lives with you also sits in the same car and at the same airport. Write down somebody at another address too, a person who has keys to your home and whom your household would ring first."
+q = "Should it be the person I live with?"
+
+[[extra.article.sections]]
+body = """
+You already have an emergency contact, perhaps several. You write one on the form at a new job, on a child's application for summer camp, on the papers before an operation. Mostly you put down the same name, and that person never hears about it. It works, because nothing is asked of them. One day their phone may ring, that is all.
+
+In the [plan](/grand-finale/en/glossary/#plan) it is the other way round. Here the plan asks and your person answers, with a key of their own at that. A box on a form becomes a task. So sit down with them and tell them all of it: that in an ordinary week they will hear nothing about you, and that if you did not answer within your [window](/grand-finale/en/glossary/#window), they would get a question and a few days to reply.
+
+What such a day looks like when it is calm can be seen with Lenka. Her [sister Klára is in the mountains](/grand-finale/en/use-cases/a-trusted-person-gets-in-touch/) and has missed a check-in. Lenka simply rings, gets through and signs it. She need not explain anything or call anybody together. Above all, she need not reveal anything about Klára, for the plan asks only whether the two have talked."""
+id = "article-day"
+title = "The box you fill in without thinking"
+
+[[extra.article.sections]]
+body = """
+You choose a [friend](/grand-finale/en/glossary/#friend) for the plan by how well they can look for you. With an emergency contact something else decides: will they hear about it by themselves, without looking? The sister whose number is in your wallet will know about a broken leg before the plan does. The friend you write to every day may learn of it much later, because no stranger is going to ring him.
+
+So do not look for the closest person but for the one the news will really flow to. Sometimes it is your partner, sometimes your mum, sometimes the flatmate who opens the door. Besides, a hospital need not tell everything to everybody. It depends on whom you name yourself, and on the rules of the place you are in.
+
+The price lies in the closeness. Such a person often lives with you, goes on holiday with you and sometimes stands to inherit something. So add [friends who search by other routes](/grand-finale/en/connectors/detection/trusted-friend-attestation/). And mind the similar name: [emergency escalation](/grand-finale/en/connectors/release/emergency-escalation/) goes the opposite way. There the plan writes your person a plea, here it expects a signature from them."""
+id = "article-choose"
+title = "Whom would they ring if you could not speak?"
+
+[[extra.article.sections]]
+body = """
+The hospital rings your sister: we have him here, he is in surgery, he cannot talk. A little later the plan's request comes, asking whether she reached you. She is honest. She has neither spoken to you nor seen you, so she signs that she did not. But that signature counts among those that [move the plan towards a handover](/grand-finale/en/feedback/quorum-reached/). The one person who knows there is no reason to press on has just helped to do the opposite.
+
+Today's simulation knows only two answers, reached and not reached. It has no place for "he is in hospital". So agree that at such a moment your sister signs nothing, rings the other friends in the plan so that they wait too, and comes. Without that call they may sign "not reached", and in the sample plan two signatures are enough without hers. As soon as she sees you herself, she may truthfully [confirm that she reached you](/grand-finale/en/actions/attest-contact/), and the [cycle](/grand-finale/en/glossary/#cycle) ends.
+
+She has to manage it before the friends' window closes, though, which in the sample plan takes 3 days. If she has already signed that she did not, she should still sign the truth now: that does not close the cycle, but the plan sees the contradiction and stops, so nothing is handed over. After that her signature changes nothing and only you are left. So let her bring you your phone. The code from the check-in is enough [right up to the end of the hold](/grand-finale/en/topics/when-you-can-stop-it/), even if you should have sent it long ago. Tell her the part about not signing now. Nobody will think of it in a waiting room."""
+id = "article-trouble"
+title = "They know the most and sign the wrong thing"
+
+[[extra.article.sections]]
+body = """
+This version sends nothing to anybody, it is only a simulation. But the most useful part of an emergency contact needs no plan. Take a slip of paper the size of a business card, write a name and a number on it and put it in your wallet. A phone tends to be flat or broken at the very moment somebody wants to search it.
+
+Then try your locked phone. Most can show an emergency contact without being unlocked, only somebody has to fill it in first. Hand the phone to a friend and ask them to find the number. If they cannot, an ambulance crew will not find it either. And remind everyone at home that after an accident you ring [112, the European emergency number](https://digital-strategy.ec.europa.eu/en/policies/112), first, or the local one outside Europe, and the family after that.
+
+Finally, watch together [the signature with which Ana closes the cycle](/grand-finale/en/simulate/friend-confirmation/). Ask your person what they would do if they knew about you but had not talked to you yet. If they answer "I'd sign no", you have just found the most important thing to agree on. More questions about this role are on the page about [what a plan wants from a friend](/grand-finale/en/for/family-and-friends/)."""
+id = "article-today"
+title = "A card, a locked screen and one sentence"
+
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
 id = "family-friends"
@@ -559,6 +646,10 @@ use_cases = ["confidential-bundle", "archive-handover", "no-node-agreement", "ca
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.read_in]]
+path = "en/connectors/"
+title = "Connectors"
+
 [[extra.related]]
 description = "Friends you chose in advance sign what they know: we talked, or we cannot reach them. Agreement among several of them decides, never one voice."
 family = "detection"
@@ -662,6 +753,11 @@ id = "own-rules"
 path = "en/topics/your-own-rules/"
 title = "Your rules and their limits"
 
+[[extra.tags]]
+id = "stopping"
+path = "en/topics/when-you-can-stop-it/"
+title = "When you can stop it"
+
 [extra.task]
 path = "en/connectors/detection/#a-person-or-a-document"
 title = "A person or a document vouches"
@@ -679,10 +775,10 @@ payload = []
 permissions = ["The emergency contact's public key, registered in the plan.", "The contact's agreement to answer challenges.", "A channel the challenge reaches them on."]
 pipeline = ["Your emergency contact", "Their channel", "Signature check", "Challenge and role check", "The plan's rule"]
 retention = "The host writes what the contact signed, the check result and the time of receipt to an append-only log. Medical details do not belong there; a short statement is enough."
-story = "Tomáš breaks his leg and spends a week in hospital with a dead phone. After the missed challenge the plan asks Eva, his emergency contact. Eva signs a short statement: he is in hospital, I spoke with him this morning. The plan closes the cycle and does nothing more. When Tomáš charges his phone, he sees in the log what Eva wrote."
+story = "Tomáš breaks his leg and spends a week in hospital with a dead phone. After the missed challenge the plan asks Eva, his emergency contact. Eva signs a short statement: he is in hospital, I spoke with him this morning. The plan closes the cycle and does nothing more. When Tomáš charges his phone, he sees in the log that Eva signed for him; her words are not there, only a fingerprint."
 story_title = "Eva answers for Tomáš"
 threats = "An emergency contact is often also a beneficiary and may have a stake in the outcome. So their word alone is never enough for the plan to move towards effects: that takes agreement among other people or an independent witness. Someone who steals the contact's key can sign as them. Being in hospital is not being incapacitated, and incapacitated is not dead; the plan must never merge these states."
-timing = "The contact gets a challenge after a window closed without your reply, or reports on their own whenever they see fit. The host's time of receipt counts."
+timing = "The contact gets a challenge after a window closed without your reply, and can answer while the friends' window is open. The host's time of receipt counts."
 valid = "Only an answer signed by the key of a contact you registered beforehand, bound to the current cycle and a fresh challenge. The host's time of receipt counts. A report that you are fine or got in touch can close the cycle; a report of illness or an accident can only delay or tighten the plan, never start anything."
 what = "An emergency contact is the person who hears about you first: a partner, a sibling, a parent. You register them in the plan as an attester, and when challenged they can sign what they know. Perhaps that you are in hospital and cannot answer, or that you called them yesterday. The plan records it as evidence and, under its rules, may slow down or close the cycle."
 who = "Anyone with someone at home who would be first to hear of an illness or an accident. It matters most where the plan protects family documents or memories."

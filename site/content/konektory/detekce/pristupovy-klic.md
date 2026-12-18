@@ -39,6 +39,97 @@ id = "confirmation-is-evidence"
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
+[extra.article]
+characters = 4493
+checklist = ["Otevři v telefonu seznam uložených otisků a smaž ty, které nejsou tvoje.", "Zjisti, jestli se tvoje přístupové klíče synchronizují, a do kterého účtu.", "Projdi sdílené trezory ve správci hesel a podívej se, kdo do nich ještě vidí.", "Přihlas se přístupovým klíčem na cizím počítači, dokud o nic nejde.", "Ulož si stránky, kterým věříš, do záložek, abys na ně nechodil z e-mailu."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.article.links]]
+path = "konektory/detekce/potvrzeni-e-mailem/"
+title = "Pravidelné potvrzení e-mailem: odpověď na výzvu"
+
+[[extra.article.links]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.article.links]]
+path = "konektory/detekce/vyzva-podepsana-pgp/"
+title = "Potvrzení výzvy podpisem PGP klíčem"
+
+[[extra.article.links]]
+path = "pravidla/vazba-dukazu/"
+title = "Důkaz je vázaný na plán, cyklus, účel a výzvu"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "simulace/podvrzene-odpovedi/"
+title = "Simulace: Podvržená a znovu použitá odpověď"
+
+[[extra.article.links]]
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.article.links]]
+path = "pro-koho/rodina-a-pratele/"
+title = "Co uvidí přítel, když ho požádáš o potvrzení"
+
+[[extra.article.questions]]
+a = "Pro plán je to totéž, protože vidí jen to, že zařízení někoho ověřilo. Rozdíl je doma. PIN může někdo odkoukat a otisk může přidat každý, kdo PIN zná. Hlídej proto hlavně PIN a občas zkontroluj seznam otisků."
+q = "Je otisk prstu bezpečnější než PIN?"
+
+[[extra.article.questions]]
+a = "Ber to jako varování, ne jako závadu, kterou je třeba obejít. Nejdřív zkontroluj adresu a otevři stránku ze záložky. Teprve když nepomůže ani to, hledej příčinu v zařízení, třeba ve vypnuté synchronizaci. Heslo ani kód na takovou stránku nepiš."
+q = "Co když prohlížeč přístupový klíč nenabídne?"
+
+[[extra.article.sections]]
+body = """
+Eva má v mobilu záložku a v pondělí jí pípne krátká zpráva: [plán](/grand-finale/slovnik/#plan) se ptá. Žádný odkaz, žádný kód. Večer otevře záložku, přiloží prst a může si jít udělat čaj. Opsat nemusí nic, a tak se nemá ani kde splést.
+
+Ta prázdná připomínka je na celé věci nejlepší. Zpráva s kódem je sama o sobě cenná, protože kdo si ji přečte, může odpovědět. Tady by cizí čtenář zjistil jen to, že se má Eva ozvat. A když si zvykne chodit jen přes záložku, může každý odkaz v poště klidně ignorovat, pravý i falešný.
+
+Horší je víkend u rodičů, kde je jen starý počítač. I tam to může jít: na obrazovce se ukáže QR kód, Eva na něj namíří telefon a podepíše v telefonu. Oba přístroje k tomu ale potřebují Bluetooth, a když ho počítač nemá, odpoví rovnou z telefonu. Ten u sebe mít musí. Klíč je věc, i když vypadá jako funkce. [Odpověď na běžnou výzvu](/grand-finale/scenare/bezne-potvrzeni/) tak trvá chvilku, jen nesmíš zapomenout doma to jediné, co umí podepsat."""
+id = "article-day"
+title = "Připomínka, ve které není na co kliknout"
+
+[[extra.article.sections]]
+body = """
+Za slovem „přístupový klíč“ se skrývají dvě dost různé věci. Synchronizovaný klíč se s tebou stěhuje do nového telefonu a ztráta přístroje ho nezničí. Platíš tím, že skutečným klíčem je teď účet, přes který se kopíruje. Klíč v hardwarovém tokenu nezkopíruje nikdo. Ani ty, když ho utopíš.
+
+U jiných služeb se to řeší druhým tokenem v šuplíku. Tady to zatím nejde, protože plán zná jediný tvůj klíč. Kdo chce token, potřebuje vedle něj cestu s kódem, třeba [e-mail](/grand-finale/konektory/detekce/potvrzeni-e-mailem/). Tím si ale zase otevře dvířka, která chtěl tokenem zavřít. Pro rodinu proto dává větší smysl synchronizovaný klíč a pořádně zamčený účet. Token si nech pro případ, že se bojíš někoho, kdo umí účty přebírat.
+
+Nehledáš spíš něco, co se ti samo připomene? Pak je blíž [oznámení v aplikaci](/grand-finale/konektory/detekce/oznameni-v-telefonu/). A když nechceš záviset na žádné stránce, protože ti ji může někdo zablokovat, poslouží [podpis přes PGP](/grand-finale/konektory/detekce/vyzva-podepsana-pgp/), který projde kudykoli. Všechny tři jsou zatím jen návrhy, takže se dá rozhodovat v klidu."""
+id = "article-choose"
+title = "Smí se tvůj klíč kopírovat?"
+
+[[extra.article.sections]]
+body = """
+Doma leží tablet, do kterého sis kdysi uložil otisk. Pak ho tam přidalo dítě, aby si mohlo pustit pohádku, a nakonec i babička. Zařízení od té chvíle ví jen to, že ho odemkl někdo, koho zná. Nerozlišuje kdo. Kdyby v něm byl přístupový klíč k plánu, odpověděl by za tebe každý z nich, a ještě v dobré víře, že zavírá otravné [okno](/grand-finale/slovnik/#window).
+
+Méně nápadný je sdílený trezor hesel. Pár ho založí kvůli streamování a účtu za elektřinu, uloží do něj všechno a po rozchodu si rozdělí knihy, ale trezor zůstane. Bývalý partner tak může držet kopii klíče, o které už nevíš. Plán [pozná platný podpis](/grand-finale/pravidla/vazba-dukazu/), ne ruku, která ho vytvořila. A platný podpis ho umí umlčet i po termínu, dokud neskončí [ochranná lhůta](/grand-finale/slovnik/#hold).
+
+Jak si toho všimnout? Žádná zpráva o chybě se neukáže, protože k chybě nedošlo. Najdeš jen odpověď, na kterou si nevzpomínáš. Když se to stane, nestačí změnit heslo. Je potřeba [nová verze plánu](/grand-finale/akce/upravit-plan/) s klíčem, který se nikdy nesdílel."""
+id = "article-trouble"
+title = "Cizí prst na tvém tabletu"
+
+[[extra.article.sections]]
+body = """
+Stránka, která by přístupový klíč k plánu žádala, neexistuje. Tahle verze jen simuluje jiné cesty a tuhle ani nanečisto. Kdyby tě někdo jménem plánu vyzval, ať si klíč vytvoříš, zavři to.
+
+Přístupové klíče samotné ale fungují už dnes a leckterá poštovní služba je nabízí. Založ si jeden tam a hned ho podrob zkoušce. Přihlas se s ním na počítači u kamaráda. Podívej se, ve kterém účtu leží a čím se ten účet obnovuje. Možná zjistíš, že to nejmodernější přihlášení nakonec visí na starém e-mailu se slabým heslem. Oprava toho jediného místa ti pomůže víc než nový token.
+
+Proč nestačí jen tak ledajaký podpis, uvidíš na [pokusech odpovědět za Petru](/grand-finale/simulace/podvrzene-odpovedi/). Platný klíč nad starou [výzvou](/grand-finale/slovnik/#challenge) v nich neuspěje a cizí klíč taky ne. Krátká lekce o tom, [co je potvrzení a co jen stopa](/grand-finale/akademie/vedome-potvrzeni/), to doplní bez techniky. A jestli chceš podobnou věc vysvětlit rodičům, začni radši stránkou pro [rodinu a přátele](/grand-finale/pro-koho/rodina-a-pratele/) než slovem kryptografie."""
+id = "article-today"
+title = "Nanečisto u vlastní pošty"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
@@ -109,6 +200,14 @@ visibility_label = "jen příjemci"
 path = "pro-koho/whistlebloweri/"
 title = "Důvěrný balík s vlastními podmínkami předání"
 
+[[extra.read_in]]
+path = "konektory/"
+title = "Konektory"
+
+[[extra.read_in]]
+path = "konektory/detekce/podepsany-webhook/"
+title = "Potvrzení podepsaným webhookem z vlastního nástroje"
+
 [[extra.related]]
 description = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a podpisem v aplikaci. Samotné zobrazení oznámení nic nepotvrzuje."
 family = "detection"
@@ -178,19 +277,14 @@ id = "evidence"
 path = "temata/dukazy-a-podpisy/"
 title = "Důkazy a podpisy"
 
-[[extra.tags]]
-id = "confirmation"
-path = "temata/potvrzeni/"
-title = "Vědomé potvrzení"
-
 [extra.task]
 path = "konektory/detekce/#potvrdit-podepsanou-odpovedi"
 title = "Potvrdit podepsanou odpovědí"
 
 [extra.text]
-configure = ["Na stránce plánu vytvoř přístupový klíč a pojmenuj ho.", "Přidej druhý klíč na jiném zařízení nebo bezpečnostním klíči jako zálohu.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Nastav kanál, kterým ti připomenutí výzvy přijde, třeba e-mail."]
+configure = ["Na stránce plánu vytvoř přístupový klíč a pojmenuj ho.", "Přidej druhý kanál, na kterém odpovíš kódem, pro případ, že o klíč přijdeš.", "Zvol, jak často výzva přijde a jak dlouho máš na odpověď.", "Nastav kanál, kterým ti připomenutí výzvy přijde, třeba e-mail."]
 demo = "Tento konektor zatím simulace nepokrývá. Jak hostitel odmítne podpis cizím klíčem i starý podpis na minulou výzvu, ukazuje simulace podvržených a zopakovaných odpovědí na simulovaném e-mailu, SMS a Gitu."
-failure = "Když stránka plánu nebo hostitel nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podpis přijatý po zavření okna se zapíše jako pozdní. Podpis neznámým klíčem, bez ověření uživatele nebo pro jinou adresu se odmítne."
+failure = "Když stránka plánu nebo hostitel nejsou dostupné a pozorovatel to zaznamená, okno skončí stavem neznámo a plán počká. Podpis přijatý po zavření okna cyklus nepotvrdí, ale platný ho ještě zastaví, dokud neskončí ochranná lhůta. Podpis neznámým klíčem, bez ověření uživatele nebo pro jinou adresu se odmítne."
 inputs = ["výzva s otiskem plánu, číslem cyklu a nonce", "podpis přístupovým klíčem s ověřením uživatele"]
 interacts = "Výzvu ti připomene jiný kanál, třeba e-mail nebo oznámení v telefonu; potvrzením je ale až podpis přístupovým klíčem. Stejný druh klíče používá i oznámení v aplikaci."
 name = "Přístupový klíč (passkey)"
@@ -202,14 +296,14 @@ pipeline = ["Ty a tvůj přístupový klíč", "Stránka plánu", "Ověření po
 retention = "Do neměnného deníku se zapíše identifikátor klíče, výsledek ověření podpisu a čas přijetí. Biometrické údaje nikdy neopustí tvé zařízení a plán je nevidí."
 story = "Eva dostane e-mail, který vypadá jako připomenutí od plánu, ale odkaz vede na podvodnou stránku. Prohlížeč jí tam přístupový klíč vůbec nenabídne, protože adresa nesedí. Eva zpozorní, otevře stránku plánu ze záložky a potvrdí výzvu otiskem prstu. Cyklus se uzavře a podvodník nemá nic."
 story_title = "Odkaz, který vedl jinam"
-threats = "Podvodná stránka podpis nezíská, protože je vázaný na adresu skutečné stránky plánu. Synchronizovaný přístupový klíč žije i ve tvém účtu u Applu, Googlu nebo správce hesel: kdo převezme ten účet, může odpovídat za tebe, proto ho chraň a zvaž hardwarový bezpečnostní klíč. Zopakovaný starý podpis neprojde, protože patří k jiné výzvě. Ztracené zařízení bez druhého klíče znamená, že se nebudeš moci ozvat."
+threats = "Podvodná stránka podpis nezíská, protože je vázaný na adresu skutečné stránky plánu. Synchronizovaný přístupový klíč žije i ve tvém účtu u Applu, Googlu nebo správce hesel: kdo převezme ten účet, může odpovídat za tebe, proto ho chraň a zvaž hardwarový bezpečnostní klíč. Zopakovaný starý podpis neprojde, protože patří k jiné výzvě. Plán zná jen jeden tvůj klíč: když o něj přijdeš a nemáš druhý kanál, nebudeš se moci ozvat."
 timing = "Podpis je hotový za pár vteřin. Okno počítá s časem, kdy ho hostitel přijal."
 valid = "Platí jen podpis klíčem, který jsi do plánu zaregistroval předem, nad výzvou s otiskem plánu, číslem cyklu a nonce, s ověřením uživatele (otisk, obličej nebo PIN) a pro adresu stránky plánu. Rozhoduje čas, kdy podpis přijal hostitel. Pouhé otevření stránky nebo přihlášení bez výzvy nic nepotvrzuje."
 what = "Otevřeš stránku plánu a potvrdíš výzvu přístupovým klíčem, stejně jako se přihlašuješ do banky nebo k e-mailu. Zařízení podepíše čerstvou výzvu a adresu stránky klíčem, který z něj nikdy neodejde. Plán z podpisu pozná, že jsi to byl ty, teď a na správné stránce."
-who = "Pro každého, kdo už přístupové klíče používá nebo nechce řešit hesla: rodiny, lidé bez technického zázemí i novináři, kteří chtějí ochranu proti phishingu. Kdo se nechce spoléhat na jedno zařízení, zaregistruje dva klíče."
+who = "Pro každého, kdo už přístupové klíče používá nebo nechce řešit hesla: rodiny, lidé bez technického zázemí i novináři, kteří chtějí ochranu proti phishingu. Kdo se nechce spoléhat na jedno zařízení, přidá druhý kanál, kde odpoví kódem."
 
 [[extra.text.faq]]
-a = "Proto si zaregistruj aspoň dva klíče, třeba v telefonu a na bezpečnostním klíči. Bez zálohy se ozveš jiným kanálem, který máš v plánu."
+a = "Ozveš se kódem na jiném kanálu, který máš v plánu. Plán zná jen jeden tvůj klíč, nový do něj proto dostaneš až podepsanou novou verzí."
 id = "q1"
 q = "Co když ztratím telefon?"
 

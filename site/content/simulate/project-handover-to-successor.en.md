@@ -447,6 +447,14 @@ title = "A regular check-in: you answer and nothing happens"
 path = "en/for/maintainers-and-founders/"
 title = "A project that is not left without a maintainer"
 
+[[extra.read_in]]
+path = "en/use-cases/project-handover-to-successor/"
+title = "Handing a project to a named successor"
+
+[[extra.read_in]]
+path = "en/connectors/release/"
+title = "Release connectors"
+
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
 id = "unknown-is-not-silence"

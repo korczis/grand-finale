@@ -1,0 +1,105 @@
+# Photo and video delivery: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Vyřaď z výběru snímky obrazovky a vyfocené doklady, než začneš vybírat ty hezké.",
+  "Pusť si každé video až do konce a se zapnutým zvukem.",
+  "U dětí, které už vyrostly, se zeptej, jestli chtějí, aby jejich snímky někdo dostal.",
+  "Uzavřené album dej příjemci už teď a otevřete ho spolu na jeho počítači.",
+  "Na jedné kopii ověř, že z ní poloha opravdu zmizela.",
+]
+en.checklist = [
+  "Take screenshots and photographed documents out of the selection before you start picking the nice ones.",
+  "Play every video to the end, with the sound on.",
+  "Ask children who have since grown up whether they want somebody to be given their pictures.",
+  "Give a finished album to its recipient now, and open it together on their computer.",
+  "Check on one copy that the location has really gone from it.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Mezi svátky u jednoho disku"
+en.title = "Between the holidays, at one drive"
+cs.body = """
+Ondra si mezi svátky sedne k disku a vybírá pro Marka další rok. První večer jde po tom, co se povedlo: ostrost, světlo, západ slunce. Druhý večer mu dojde, že Marek bude jednou hledat něco jiného. Jak vypadal starý byt. Co leželo na stole. Jaké auto stálo před domem. Obyčejné snímky stárnou nejlíp, a přitom je člověk při výběru vyhazuje jako první.
+
+U alba pro sestru Evu narazí na svatbu rodičů a na muže, kterého nezná. Zavolá jí. Eva se rozpovídá, muž má najednou jméno a Ondra si připíše půl stránky. Výběr už pro ni nebude překvapení, zato bude vědět, na co se dívá. Takový telefonát má větší cenu než další stovka obrázků. Za rok už by si to jméno možná nevybavila ani ona.
+
+Zbývá poslední krok a na ten se po svátcích zapomíná. Přidaný rok je změna a ta platí, až když ji Ondra schválí. [Nový podpis upraveného plánu](guide:revise-plan) tedy patří ke stejnému večeru jako výběr.
+"""
+en.body = """
+Between the holidays Ondra sits down at the drive and picks another year for Marek. On the first evening he goes by what turned out well: focus, light, a sunset. On the second it dawns on him that Marek will one day look for something else. What the old flat was like. What lay on the table. Which car stood in front of the house. Ordinary pictures age best, and yet they are the first to be thrown out when people choose.
+
+In the album for his sister Eva he comes across their parents' wedding and a man he does not know. He rings her. Eva starts talking, the man suddenly has a name, and Ondra notes down half a page. The selection will no longer be a surprise to her, but she will know what she is looking at. A call like that is worth more than another hundred pictures. A year from now she might not have remembered the name either.
+
+One last step remains, and after the holidays it gets forgotten. An added year is a change, and it counts only once Ondra has approved it. So [signing the edited plan again](guide:revise-plan) belongs to the same evening as the choosing.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Je to album hotové, nebo ještě roste?"
+en.title = "Is the album finished, or is it still growing?"
+cs.body = """
+Markovo dětství je uzavřené. Nic v něm nepřibude. Takové album snese kopii a klidně ji může dostat hned, protože čekáním nezíská nic. Plán má smysl, jen když je důvod, proč to nechceš předat teď. Platíš za to tím, že po předání už nic neopravíš, ani špatný popisek.
+
+Rodinné album, do kterého pořád někdo přidává, je jiný případ. Jeho kopie zestárne hned první neděli. Příjemce by dostal stav z posledního podpisu, a kdybys jedno přidávání vynechal, nikdo na to neupozorní. Tady se víc hodí [přístup ke sdílené složce](connector:cloud-drive-delegation), kde je vidět dnešní stav. Nastavíš ho ale jen přímo u služby, plán ho neumí ani v simulaci. Cena je opačná: spolu s novými snímky uvidí příjemce i ty, na které jsi při sdílení nemyslel, a přístup může skončit dřív, než si je uloží.
+
+Hrubé záběry z kamery, které se nevejdou nikam, jsou úkol pro někoho, kdo zvládne [odkazy do úložiště](connector:object-storage-delivery). Ty jsou v plánu zatím jen jako návrh. A video, ve kterém mluvíš na jednoho člověka, do alba nepatří. To je [osobní nahrávka](connector:personal-recording) a zaslouží si jiné zacházení než pláž a dort.
+"""
+en.body = """
+Marek's childhood is closed. Nothing will be added to it. An album like that can bear being copied, and he may as well have it now, because it gains nothing by waiting. A plan makes sense only if there is a reason not to hand it over yet. You pay for it in that nothing can be corrected after the handover, not even a wrong caption.
+
+A family album that somebody keeps adding to is another case. A copy of it is out of date by the first Sunday. The recipient would get its state as of your last signature, and if you skipped one round of adding, nothing would point it out. [Access to a shared folder](connector:cloud-drive-delegation) suits this better, because it shows today's state. But you can set it up only with the service itself, the plan cannot do it even in the simulation. The price runs the other way: along with new pictures the recipient will also see ones you were not thinking of when you shared it, and the access may end before they have saved them.
+
+Raw camera footage that fits nowhere is a job for somebody who can handle [links into storage](connector:object-storage-delivery). In the plan these are only a proposal so far. And a video in which you speak to one person does not belong in an album. That is a [personal recording](connector:personal-recording), and it deserves other treatment than the beach and the cake.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "V galerii nejsou jen fotky"
+en.title = "A gallery holds more than photographs"
+cs.body = """
+Ondra chce Markovi dát „celé to léto“. Označí všechno od června do srpna. Mezi pláží a zmrzlinou tak odjede i vyfocená občanka, lékařská zpráva, kterou poslal ženě, a snímek konverzace o Markově učitelce. Telefon to všechno ukládá na jednu hromadu a v náhledu to vypadá jako šedé obdélníky, které přejedeš prstem.
+
+Ještě hůř se hledá zvuk. Na videu z oslavy fouká dítě svíčky a za ním se v kuchyni dva dospělí baví o rozvodu. Obraz je v pořádku, zvuk ne. Některé telefony navíc natočí kousek zvuku i k obyčejné fotce.
+
+Komu to ublíží? Těm, kdo o albu nevědí: hostům v kuchyni, nebo holčičce v bazénku, která je dnes dospělá. Plán hlídá jen cestu [k prvnímu příjemci](guide:recipient). Co pak Marek pošle bratrancům, nevrátí nikdo. Ani tvoje [slovo před koncem ochranné lhůty](rule:hold-and-stand-down) tu nepomůže, protože o chybě nebudeš vědět. Najdeš ji jen tak, že si výběr pustíš na velké obrazovce, se zvukem a nejlíp vedle někoho, kdo se bude ptát.
+"""
+en.body = """
+Ondra wants to give Marek "that whole summer". He marks everything from June to August. So among the beach and the ice cream go a photographed identity card, a medical report he sent to his wife, and a screenshot of a chat about Marek's teacher. The phone keeps it all in one heap, and in the preview it looks like grey rectangles that your finger slides past.
+
+Sound is even harder to find. In the video from the party a child blows out candles, and behind, in the kitchen, two adults are talking about a divorce. The picture is fine, the sound is not. Some phones also record a bit of sound with an ordinary photograph.
+
+Whom does it hurt? Those who know nothing of the album: the guests in the kitchen, or the little girl in the paddling pool who is an adult today. The plan guards only the way [to the first recipient](guide:recipient). What Marek then sends to his cousins, nobody can bring back. Nor will [your word before the hold ends](rule:hold-and-stand-down) help here, because you will not know about the mistake. You find it only by playing the selection on a big screen, with sound, and best of all next to somebody who asks questions.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Jedno album na gauči"
+en.title = "One album on the sofa"
+cs.body = """
+Tahle verze žádné fotky nepřevezme. Jen simuluje: v [předání archivu, které si můžeš pustit](simulation:archive-handover), dostane jediný příjemce vymyšlený dokument. Jeden plán dá všem příjemcům totéž, takže výběr pro Marka a výběr pro Evu by dnes znamenaly dva plány. Krok, ve kterém by se vybíralo album nebo mazala poloha, v ní nenajdeš.
+
+Začni proto albem, které je hotové. Přines ho na disku tomu, komu patří, a otevřete ho u něj. Hned se ukáže, jestli jeho počítač snímky z tvého telefonu umí zobrazit, a o čem bude chtít vyprávět. Pár nejdůležitějších nech vytisknout a na zadní stranu napiš tužkou, kdo na nich je. Papír nepotřebuje účet ani heslo a rodina k němu má cestu i bez plánu.
+
+Polohu vymaž na kopii, originál si nech. V podrobnostech souboru pak zkontroluj, že místo opravdu chybí, protože některé programy ho jen přestanou ukazovat. A u fotek, které leží v účtu Google, nastav [předání dat při neaktivitě](out:google-inactive-account), to funguje už dnes. Kdo má vedle fotek i dopisy a staré nahrávky, najde celý postup na stránce o [digitálním odkazu](audience:digital-legacy).
+"""
+en.body = """
+This version takes no photographs from you. It only simulates: in the [archive handover you can play](simulation:archive-handover) a single recipient gets a made-up document. One plan gives all its recipients the same thing, so a selection for Marek and one for Eva would today mean two plans. You will not find a step in it for choosing an album or removing a location.
+
+So begin with an album that is finished. Take it on a drive to the person it belongs to and open it at their place. You will see at once whether their computer can show pictures from your phone, and what they will want to tell you about. Have a few of the most important ones printed, and write on the back in pencil who is in them. Paper needs no account and no password, and the family can get to it without any plan.
+
+Remove the location on a copy and keep the original. Then check in the details of the file that the place is really gone, because some programs merely stop showing it. And for photos kept in a Google account, set up [passing on data after inactivity](out:google-inactive-account), which works today. Anyone who has letters and old recordings beside the photographs will find the whole approach on the page about a [digital legacy](audience:digital-legacy).
+"""
+
+[[question]]
+cs.q = "Co s fotkami, na kterých je bývalý partner?"
+en.q = "What about photos with a former partner in them?"
+cs.a = "Z dětství vašeho dítěte ho nemaž, pro dítě je to pořád rodič. Vyřaď ale snímky, které patřily jen vám dvěma. Když si nejsi jistý, zeptej se toho, kdo na nich je. Po předání už o tom nerozhoduje ani jeden z vás."
+en.a = "Do not delete them from your child's early years: to the child they are still a parent. But take out the pictures that belonged only to the two of you. If you are not sure, ask the person in them. After a handover neither of you decides about it any more."
+
+[[question]]
+cs.q = "Nestačí dát Markovi heslo k celému disku?"
+en.q = "Is it not enough to give Marek the password to the whole drive?"
+cs.a = "Dostal by všechno najednou, i album pro Evu a ty šedé obdélníky s doklady. A kdo má k disku heslo, může v něm i mazat. Pokud ti jde hlavně o to, aby disk nezůstal zamčený, řeš přístup zvlášť a výběr nech výběrem."
+en.a = "He would get everything at once, including Eva's album and those grey rectangles with documents. And whoever has the password to a drive can also delete things on it. If your main worry is that the drive stays locked, deal with access separately and let the selection be a selection."

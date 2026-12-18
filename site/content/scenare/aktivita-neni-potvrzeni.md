@@ -36,6 +36,143 @@ id = "confirmation-is-evidence"
 path = "akademie/vedome-potvrzeni/"
 title = "Odpověď je víc než aktivita na internetu"
 
+[extra.article]
+characters = 6521
+checklist = ["Sepiš si, co všechno za tebe běží samo: zálohy, příspěvky, platby, odpovědi v nepřítomnosti.", "U každé položky se zeptej, jestli by běžela dál, kdybys měsíc nesedl k počítači.", "Zapamatuj si, že kliknout na odkaz není odpověď. Hotovo máš, až když plán přijme kód nebo podpis.", "Přátelům řekni, že čerstvý příspěvek není důvod podepsat, že tě zastihli.", "Než si nastavíš pravidlo, které se při aktivitě zastaví, spočítej, jak často by se u tebe zastavilo."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "pravidla/aktivita-neni-potvrzeni/"
+title = "Aktivita ani otevření odkazu nejsou potvrzení"
+
+[[extra.article.links]]
+path = "udalosti/aktivita-nepotvrzuje/"
+title = "Aktivita zaznamenána, ale nic nepotvrzuje"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "pravidla/vedome-potvrzeni/"
+title = "Vědomé potvrzení uzavře cyklus"
+
+[[extra.article.links]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "scenare/vypadek-kontaktu/"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+
+[[extra.article.links]]
+path = "scenare/potvrzeni-pritelem/"
+title = "Potvrzení přítelem uzavře cyklus"
+
+[[extra.article.links]]
+path = "pro-koho/vyzkumnici-v-terenu/"
+title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
+
+[[extra.article.links]]
+path = "simulace/aktivita-neni-potvrzeni/"
+title = "Simulace: Aktivita není potvrzení"
+
+[[extra.article.links]]
+path = "funkce/overeni-dukazu/"
+title = "Ověření důkazů"
+
+[[extra.article.links]]
+path = "akce/odvolat/"
+title = "Odvolat: tvůj podpis zastaví cyklus až do konce lhůty"
+
+[[extra.article.links]]
+path = "konektory/detekce/podepsany-git-commit/"
+title = "Potvrzení podepsaným Git commitem"
+
+[[extra.article.links]]
+path = "funkce/rhai-politiky/"
+title = "Vlastní pravidla plánu"
+
+[[extra.article.questions]]
+a = "Ne. Zastaví ho jen odpověď na výzvu nebo [odvolání podepsané tvým klíčem](/grand-finale/akce/odvolat/), a to do konce ochranné lhůty. Když jsi online a víš, že plán běží, nespoléhej na to, že tě někde uvidí. Odpověz mu."
+q = "Zastaví moje aktivita aspoň předání?"
+
+[[extra.article.questions]]
+a = "Protože z něj nejde poznat, že víš o výzvě. Mohl vzniknout před měsícem a odejít až dnes. Přidej do repozitáře podepsanou odpověď a je hotovo. Jak na to, ukazuje [odpověď podepsaným commitem](/grand-finale/konektory/detekce/podepsany-git-commit/)."
+q = "Commit jsem ale opravdu napsal já. Proč se nepočítá?"
+
+[[extra.article.questions]]
+a = "Ne. Plán z toho nedělá závěr, že ho přehlížíš, ani že se něco stalo. Žádost přátelům se kvůli tomu nezmění a tvoje pozdní odpověď platí stejně jako jindy. Aktivita zůstane jen jako řádek v záznamu."
+q = "Počítá se proti mně, že jsem byl aktivní a neodpověděl?"
+
+[[extra.article.questions]]
+a = "Aby se později nikdo nemusel dohadovat, jestli o ní věděl. Řádek v záznamu ukazuje, že commit viděl a proč na něm nestavěl. A počet takových stop může číst i [tvoje vlastní pravidlo](/grand-finale/funkce/rhai-politiky/), pokud chceš, aby při nich byl plán opatrnější."
+q = "Proč plán aktivitu zapisuje, když ji nepočítá?"
+
+[[extra.article.sections]]
+body = """
+Nejdůležitější [stopa](/grand-finale/slovnik/#trace) přišla jako první a je ze všech nejméně nápadná. Už 3 hodiny po začátku [cyklu](/grand-finale/slovnik/#cycle) něco navštívilo odkaz z e-mailu. Člověk u toho nebyl, jen skener, který prověřuje poštu dřív, než ji kdokoli uvidí.
+
+Představ si teď plán, kterému by otevřený odkaz stačil. Cyklus by se toho rána zavřel a Tomáš by k tomu nemusel hnout prstem. Za 14 dní znovu. A pak zase. Takový plán by byl navždy spokojený a nikdy by se na nic nezeptal, protože skener je spolehlivější než kterýkoli člověk. Chyba by přitom nebyla vidět, všechno by svítilo zeleně.
+
+V tomhle okamžiku se rozhoduje, jestli plán hlídá Tomáše, nebo jeho poštovní server. Pravidlo, že [aktivita není potvrzení](/grand-finale/pravidla/aktivita-neni-potvrzeni/), tu není přísnost navíc. Bez něj by zbytek plánu neměl co dělat."""
+id = "article-point"
+title = "Tři hodiny a stroj je hotov"
+
+[[extra.article.sections]]
+body = """
+Commit, příspěvek a platbu plán zapsal a nechal být. Otevřený odkaz odmítl. Ten rozdíl má smysl: první tři s [výzvou](/grand-finale/slovnik/#challenge) vůbec nesouvisí, kdežto skener se jí dotkl, a mohl by tak vypadat jako odpověď. Podrobněji to popisuje stránka o [zaznamenané aktivitě](/grand-finale/udalosti/aktivita-nepotvrzuje/).
+
+Otevřený odkaz navíc neříká ani to, že Tomáš o zprávě ví. Říká jen, že si ji prohlédl poštovní server. Mohla skončit mezi nevyžádanou poštou nebo se ztratit pod padesáti jinými a skener by odkaz navštívil stejně. Kdo by z toho vyvodil, že ji Tomáš četl a nechal být, křivdil by mu. Plán takový závěr nedělá a nedělej ho ani ty, až budeš podobný záznam číst.
+
+Všimni si, že plán netvrdí, že za tím Tomáš nebyl. Mohl být. Jen to nejde poznat, a tak se volí mezi dvěma omyly. Když se aktivita započítá neprávem, nikdo se nikdy nic nedozví. Když se nezapočítá neprávem, tři [přátelé](/grand-finale/slovnik/#friend) dostanou zbytečnou otázku. Ten druhý omyl spraví jeden telefonát.
+
+Nabízí se námitka: jedna stopa je málo, ale co tři dohromady? Jenže stopy se sčítají, jen když na sobě nezávisí. Commit, příspěvek i platba mohou pocházet z jediného počítače, který někdo jednou nastavil a od té doby ho nevypnul. Pak nejde o tři svědky, ale o jednoho, který mluví třikrát. Plán to zvenku nerozliší, a proto nezačne věřit ani desáté stopě.
+
+Po 7 dnech proto platilo obojí zároveň: kolem Tomáše bylo rušno a Tomáš mlčel. Cesty k němu fungovaly, takže to ticho se počítalo. Pravidlo vzorového plánu o třech stopách vědělo a přátel se zeptalo i tak. Opatrnější pravidlo by se při stejném rozporu zastavilo a přátel se neptalo vůbec. Jak takové uvažování vypadá u jiného případu, najdeš ve [scénáři](/grand-finale/slovnik/#scenario) s [opatrnou variantou plánu](/grand-finale/scenare/opatrna-politika/)."""
+id = "article-reasons"
+title = "Dvě chyby, z nichž jedna je mnohem dražší"
+
+[[extra.article.sections]]
+body = """
+Zvenku byl Tomáš celý týden vidět. Kdo sledoval jeho repozitář, viděl práci. Kdo sledoval jeho profil na sociální síti, viděl příspěvek. Plán k tomu nepřidal žádné znamení, že něco nesedí, protože o tom ví jen jeho záznam.
+
+Ana, Ben a Cyril dostali žádost, která tomu na první pohled odporovala. Nikdo z nich nic nepodepsal. Proč, to plán neví. Možná je uklidnil nový commit, možná byli pryč, možná to odložili na zítřek. Všechny tři důvody vypadají v záznamu stejně: prázdné místo. Plán si do něj nedosadil ani „zastihli ho“, ani „nezastihli ho“, a proto se zastavil.
+
+Nejošidnější je pohled samotného Tomáše. Řekněme, že by zprávu otevřel on, klikl na odkaz a v tu chvíli by ho někdo vyrušil. Plán by to odmítl úplně stejně jako skener, protože ty dva od sebe nerozezná. Tomáš by ale měl pocit, že odpověděl. O omylu by se dozvěděl až od přátel. Vyplatí se proto vědět, [co všechno odpověď musí splnit](/grand-finale/pravidla/vedome-potvrzeni/)."""
+id = "article-seen"
+title = "Kdyby na odkaz klikl Tomáš sám"
+
+[[extra.article.sections]]
+body = """
+Commit v tomhle příběhu nebyl k ničemu. O kousek vedle by přitom rozhodl. Kdyby Tomáš do téhož repozitáře uložil podepsanou odpověď na výzvu, cyklus by se zavřel a ostatní stopy by byly jen šum okolo. Přesně to udělá Klára ve scénáři [běžného potvrzení](/grand-finale/scenare/bezne-potvrzeni/). Nezáleží na místě ani na nástroji. Záleží na tom, jestli se zpráva hlásí k položené otázce.
+
+Druhým směrem to může zaskočit. Kdyby dva přátelé podepsali, že Tomáše nezastihli, plán by šel dál k serverům a k [ochranné lhůtě](/grand-finale/slovnik/#hold). Commity by mezitím mohly vesele přibývat a nezastavily by vůbec nic. Cestu, kterou by se vydal, vidíš u [předání rodinného archivu](/grand-finale/scenare/predani-digitalniho-archivu/).
+
+Hluk kolem Tomáše nepomohl ani v něčem, co by se čekalo. Čerstvý commit nedokládá, že cesta přes repozitář po celé [okno](/grand-finale/slovnik/#window) fungovala. To plánu hlásí někdo jiný. Kdyby taková hlášení u dvou cest chyběla, skončilo by okno jako [neznámé](/grand-finale/slovnik/#unknown) a přátel by se nikdo neptal, stejně jako při [výpadku kontaktu](/grand-finale/scenare/vypadek-kontaktu/).
+
+A nejobyčejnější konec? Cyril zvedne telefon, Tomáš se zasměje, že na to zapomněl, a Cyril to podepíše. [Jeden takový podpis](/grand-finale/scenare/potvrzeni-pritelem/) by stačil."""
+id = "article-otherwise"
+title = "Stejný repozitář, ale s odpovědí uvnitř"
+
+[[extra.article.sections]]
+body = """
+Zkus na chvíli přemýšlet o sobě jako o cizím člověku. Co z toho, co po tobě za poslední dny zbylo, jsi opravdu udělal ty? Noční záloha ne. Plánovaný příspěvek také ne. Možná zbude překvapivě málo. A čím víc věcí máš zautomatizovaných, tím hůř se z nich dá poznat, jak na tom doopravdy jsi.
+
+Z toho plyne i volba pravidla. Zastavit se při každém rozporu zní rozumně. Jenže když máš noční zálohu, rozpor je v každém okně. Po prvním zmeškání by se takový plán vždycky zastavil a přátel by se nezeptal nikdy. Pro člověka s hlučnými automaty je proto vzorové pravidlo lepší než to opatrné.
+
+Automat si navíc nesmí půjčit tvůj podpis. Jak oddělit vlastní klíč od klíče přístrojů, popisuje stránka pro [výzkumníky](/grand-finale/pro-koho/vyzkumnici-v-terenu/), kteří to řeší s měřicí stanicí.
+
+Tahle verze jen simuluje. Na tvoje účty se nedívá a všechny stopy v běhu jsou vymyšlené. Projdi si je [v simulaci](/grand-finale/simulace/aktivita-neni-potvrzeni/) a ke každé si dosaď něco svého. [Ověření důkazů](/grand-finale/funkce/overeni-dukazu/) ti pak vysvětlí, proč by neprošlo ani to."""
+id = "article-yours"
+title = "Kolik hluku za sebou necháváš"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
@@ -185,7 +322,7 @@ label = "Scénáře"
 path = "scenare/"
 
 [[extra.features]]
-description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
+description = "Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě a nést tvůj podpis nebo správný kód. Aktivita na účtu ani otevřený odkaz nic nepotvrdí."
 id = "evidence-verification"
 path = "funkce/overeni-dukazu/"
 status = "implemented"
@@ -587,6 +724,26 @@ offsets = ["+0m", "+0m", "+3h", "+1d", "+2d", "+4d", "+7d", "+7d", "+7d", "+7d",
 [[extra.read_in]]
 path = "pro-koho/rodinna-firma/"
 title = "Rodinná firma: pozdní odpověď nic nepokazí"
+
+[[extra.read_in]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.read_in]]
+path = "scenare/bezne-potvrzeni/"
+title = "Běžné potvrzení: odpovíš a nic se neděje"
+
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
+[[extra.read_in]]
+path = "konektory/detekce/"
+title = "Konektory detekce"
+
+[[extra.read_in]]
+path = "konektory/predani/zverejneni-github-pages/"
+title = "Stránka projektu na GitHub Pages, zveřejněná plánem"
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."

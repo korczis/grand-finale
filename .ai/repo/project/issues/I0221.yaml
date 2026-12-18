@@ -1,0 +1,23 @@
+id: I0221
+milestone: M001
+title: "An answer read too early does not silence the same answer sent again in time"
+slug: early-answer-sent-again
+priority: p2
+profile: implementation
+parallel_safe: true
+objective: "A valid response that arrives before its cycle opens, where nothing reads it, does not make the identical response inside the window a duplicate."
+why: "Found while the scenario texts were checked against the engine (2026-12-18, I0220) and confirmed in crates/gf-engine/src/eval.rs: every identical entry after the first is dropped as evidence.duplicate, except a stand-down, an SOS and a channel health report. A response is not excepted. So a principal who signed an answer too early and sends it again in time is read as silent, and friends are asked."
+scope:
+  - "crates/gf-engine/"
+  - "fixtures/"
+acceptance_criteria:
+  - "A response received before its cycle opens and again inside the window confirms the cycle"
+  - "A response repeated inside one window is still counted once"
+  - "A scenario in fixtures/ shows it, and its trace names both entries"
+validation:
+  - "cargo test -p gf-engine"
+  - "cargo xtask gen --check"
+evidence_required:
+  - "the trace of the new scenario"
+created_at: 2026-12-18
+updated_at: 2026-12-18

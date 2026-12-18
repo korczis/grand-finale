@@ -1,0 +1,105 @@
+# Public evidence archive: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Ke každému souboru napiš, kolik lidí k němu mělo přístup. Kde je jich pár, tam se zastav.",
+  "Zkus z vyčerněného dokumentu zkopírovat text. Když to jde, jména v něm pořád jsou.",
+  "Vyřaď všechno, co jen dokresluje a nic nedokazuje.",
+  "Originály nech u právníka a do výběru dávej jen kopie.",
+  "Zeptej se právníka, co se stane tobě i ostatním, když veřejně nevyjde nic.",
+]
+en.checklist = [
+  "Next to each file write how many people had access to it. Where there are only a few, stop.",
+  "Try to copy the text out of a blacked-out document. If you can, the names are still in it.",
+  "Remove everything that only adds colour and proves nothing.",
+  "Leave the originals with your lawyer and put only copies in the selection.",
+  "Ask your lawyer what happens to you and to others if nothing is made public.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Nejdřív jeden list, potom možná druhý"
+en.title = "One sheet first, then perhaps a second"
+cs.body = """
+Ondra má složku s kopiemi faktur a láká ho vystavit ji celou, ať si každý udělá obrázek sám. Vypadá to poctivě. Jenže cizí člověk v hromadě souborů příběh nenajde. Zato v ní snadno najde účetní, která jen přepisovala čísla.
+
+Zkus to obráceně. Polož na stůl jediný list a řekni nahlas, co dokazuje. Další přidej, jen když bez něj ta věta nestojí. Obvykle skončíš u tenkého svazku, ve kterém dokážeš odpovědět za každé jméno. Zbytek nemusí zmizet. Jen nemá co dělat na internetu.
+
+S tenkým svazkem se i s právničkou Leou mluví jinak. Může říct: tenhle list chce úřad, tenhle soud a tenhle veřejnosti nic nepoví. Možná z toho vyjde, že k nápravě není potřeba zveřejnit vůbec nic. Pro lidi, jejichž jména ve fakturách stojí, je to ta nejmírnější cesta, a proto má dostat přednost. Jak takové [soukromé předání dokumentů](connector:private-document-handover) má fungovat, je popsané zvlášť.
+"""
+en.body = """
+Ondra has a folder with copies of invoices, and it is tempting to put up the whole of it and let everyone form their own opinion. It looks honest. But a stranger will not find the story in a heap of files. What they will easily find there is the clerk who only copied out the figures.
+
+Try it the other way round. Put a single sheet on the table and say aloud what it proves. Add another only if the sentence does not stand without it. You usually end up with a thin bundle in which you can answer for every name. The rest need not disappear. It just has no business on the internet.
+
+A thin bundle changes the talk with Lea, the lawyer, too. She can say: the authority wants this sheet, a court that one, and this one tells the public nothing. Perhaps it will turn out that putting things right takes no publication at all. For the people whose names are in the invoices that is the gentlest way, so it should come first. How such a [private handover of documents](connector:private-document-handover) is meant to work is described separately.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Obstojí věc i bez veřejných příloh?"
+en.title = "Does the case stand without public files?"
+cs.body = """
+Na tuhle otázku má odpovědět Lea a záleží na ní skoro vše. Když ano, stačí [krátké prohlášení](connector:public-document) a věta, že podklady leží u právničky. Veřejnost ví dost, vyšetřovatel ví, kde se ptát, a žádná kolegyně nehledá svoje jméno ve vyhledávači.
+
+O penězích z dotací má navíc někdo rozhodovat z úřední povinnosti a listiny patří nejdřív jemu. V Česku přijímá podněty [ministerstvo spravedlnosti na webu pro oznamovatele](out:czech-whistleblower-office). S úvahou, kam se obrátit, můžeš začít i u [Transparency International](out:transparency-cz). Bude to trvat a výsledek ti nikdo neslíbí, ale nevystavíš tím nikoho davu.
+
+Veřejný archiv přichází na řadu, až když úřad i redakce mlčí nebo jsou samy součástí potíží. A i tehdy jen tehdy, když každý soubor obstojí sám. Budou ho číst obě strany. Kdo chce tvůj případ shodit, začne u nejslabšího listu, ne u nejsilnějšího.
+"""
+en.body = """
+That is a question for Lea, and nearly everything depends on it. If it does, [a short statement](connector:public-document) is enough, with a sentence saying that the papers are with a lawyer. The public knows enough, an investigator knows where to ask, and no colleague has to look for their own name in a search engine.
+
+Besides, with subsidy money it is somebody's official duty to decide, and the papers belong to them first. In Czechia reports are taken by [the Ministry of Justice on its site for whistleblowers](out:czech-whistleblower-office). If you are weighing where to turn, you can also start with [Transparency International](out:transparency-cz). It will take time and nobody can promise you a result, but you expose no one to a crowd.
+
+A public archive has its turn only when the authority and the newsrooms stay silent or are part of the trouble themselves. And even then, only if each file can stand alone. Both sides will read it. Whoever wants to bring your case down will begin with the weakest sheet, not with the strongest.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Seznam souborů je seznam podezřelých"
+en.title = "A list of files is a list of suspects"
+cs.body = """
+Dvě jména jsou začerněná a archiv vypadá čistě. Zbývá něco, co na žádné stránce nestojí. Fakturu měla v ruce účtárna, smlouvu vedení, výpis z banky jen pár lidí. Kdo viděl všechno troje? Firma nemusí číst ani řádek. Porovná přístupy a zbude jí jméno nebo dvě. Ondra s tím možná počítá. Kolega od vedlejšího stolu, který měl stejná práva a o ničem neví, ne.
+
+Posuzuj proto celek, ne jen jednotlivé listy: kdo mohl mít právě tuhle sbírku? Někdy stačí jeden soubor vynechat. Když nepomůže ani to, archiv vyjít nemá.
+
+Zrádné je i samo černění. Obdélník nakreslený přes jméno ho v mnoha souborech jen zakryje a text pod ním jde dál zkopírovat. Otisky takovou chybu věrně potvrdí: každý má zaručeně tu verzi, ve které jméno zůstalo. A [odvolání, které přijde až po účinku](rule:hold-and-stand-down), už nikomu nepomůže.
+"""
+en.body = """
+Two names are blacked out and the archive looks clean. What remains is something that stands on no page. The accounts office handled the invoice, the management the contract, and only a few people the bank statement. Who saw all three? The company need not read a line. It compares the access lists and is left with a name or two. Ondra may have reckoned with that. The colleague at the next desk, who had the same rights and knows nothing, has not.
+
+So judge the whole, not just the single sheets: who could have had this very collection? Sometimes leaving out one file is enough. If even that does not help, the archive should not come out.
+
+The blacking out is treacherous as well. In many files a rectangle drawn over a name merely covers it, and the text underneath can still be copied. The fingerprints confirm such a mistake faithfully: everyone is certain to have the version in which the name remained. And [a stand-down that comes after the effect](rule:hold-and-stand-down) no longer helps anybody.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Cvič na starém účtu za elektřinu"
+en.title = "Practise on an old electricity bill"
+cs.body = """
+Veřejný archiv je pouhý návrh a nezná ho ani simulace. Podpis právničky jako poslední podmínka neexistuje a na stavbu čeká i [předání šifrovaného balíku](feature:encrypted-bundle). Skutečné důkazy sem proto nedávej. Přehrát si můžeš, co následuje, když [se servery neshodnou](simulation:no-node-agreement): ticho sedí, přátelé podepsali, a přesto neodejde nic. Všimni si i druhé strany. Kdyby na těch listinách závisel něčí osud, zastavený plán ho nezachrání. Potřebuješ k nim tedy i cestu, která vede přes člověka.
+
+Na čištění se dá cvičit bez rizika. Vezmi starý účet za elektřinu, začerni adresu a pošli ho kamarádovi s úkolem zjistit ji. Ať zkusí kopírování, vlastnosti souboru i starší verze. Budete o tom vědět víc než po přečtení návodu.
+
+S opravdovou složkou pak zajdi za právníkem osobně. Ujasni si také, [kdo by obsah mohl číst po cestě](guide:operator), a srovnej svou situaci s [Petřiným důvěrným balíkem](audience:whistleblowers). Ten měl jmenované příjemce a veřejnost mezi nimi nebyla.
+"""
+en.body = """
+The public archive is only a proposal. The simulation does not know it, a lawyer's signature as the last condition does not exist, and [handing over an encrypted bundle](feature:encrypted-bundle) is still waiting to be built. So put no real evidence here. What you can play is what follows when [the nodes do not agree](simulation:no-node-agreement): the silence holds, the friends have signed, and still nothing leaves. Notice the other side of it too. If somebody's fate hung on those papers, a stopped plan would not save them. So you also need a way to them that leads through a person.
+
+Cleaning files can be practised without risk. Take an old electricity bill, black out the address and send it to a friend with the task of finding it. Let them try copying, the file's properties and older versions. You will both know more than any manual would tell you.
+
+Then take the real folder to a lawyer in person. Be clear as well about [who could read the content along the way](guide:operator), and compare your situation with [Petra's confidential bundle](audience:whistleblowers). Hers had named recipients, and the public was not among them.
+"""
+
+[[question]]
+cs.q = "Mám si nechat originály, když jsou jména začerněná?"
+en.q = "Should I keep the originals once the names are blacked out?"
+cs.a = "Ano, ale ne na ploše domácího počítače. Otisk začerněné kopie na originál nesedí, takže u soudu nebo úřadu bude potřeba obojí. Ulož originál u právníka a sepište spolu, co je zakryté a proč."
+en.a = "Yes, but not on the desktop of your computer at home. The fingerprint of the blacked-out copy does not match the original, so a court or an authority will need both. Leave the original with your lawyer and write down together what is covered and why."
+
+[[question]]
+cs.q = "Co když mi někdo vyhrožuje, že archiv nesmí vyjít?"
+en.q = "What if someone threatens me so that the archive never comes out?"
+cs.a = "Neřeš to plánem. Řekni to hned právničce a zvaž i policii, a nikomu nepotvrzuj, kolik kopií máš a kde. Plán jde zablokovat a před vyhrožováním tě neochrání. Otevřeně to přiznává stránka o [roli protivníka](guide:adversary)."
+en.a = "Do not settle it with a plan. Tell your lawyer at once, consider the police too, and confirm to nobody how many copies you have or where. A plan can be blocked, and it does not shield you from threats. The page on [the adversary's part](guide:adversary) admits it openly."

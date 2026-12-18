@@ -38,6 +38,93 @@ view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[extra.article]
+characters = 4053
+checklist = ["Sepiš, co v repozitáři opravdu nepočká do tvého návratu.", "Zjisti, ke kterým tajemstvím se dostane automatizace, když ji upraví někdo s právem zápisu.", "Vyndej z repozitáře vzorky, ve kterých jsou skuteční lidé.", "Nech kolegu opravit jednu chybu, dokud se na něj můžeš dívat.", "Po návratu zkontroluj nejen seznam lidí, ale i změny v automatizaci."]
+minutes = 4
+outside = []
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "pro-koho/novinari/"
+title = "Novinář v terénu: výpadek brány není mlčení"
+
+[[extra.article.links]]
+path = "scenare/planovana-nepritomnost/"
+title = "Plánovaná nepřítomnost: odvolání předem nestačí"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.article.links]]
+path = "architektura/model-hrozeb/"
+title = "Model hrozeb a soukromí"
+
+[[extra.article.links]]
+path = "simulace/opatrna-politika/"
+title = "Simulace: Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "funkce/rhai-politiky/"
+title = "Vlastní pravidla plánu"
+
+[[extra.article.links]]
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.article.questions]]
+a = "Může, ale podepisoval by něco, z čeho sám dostane přístup. Lepší jsou [lidé, kteří z předání nic nemají](/grand-finale/temata/lide-kterym-veris/). Ondra může pomoct jinak: když Leu zastihne, ať jí připomene, že na ni čeká [výzva](/grand-finale/slovnik/#challenge). Odpovědět na ni musí ona."
+q = "Může být spolupracovník zároveň přítelem, který podepisuje?"
+
+[[extra.article.questions]]
+a = "Podívej se na dvě místa: do záznamu plánu a do seznamu lidí u repozitáře. Ten druhý je důležitější. Ukazuje, kdo má přístup teď, i kdyby mu ho dal někdo jiný než plán. Nečekej, že ti to plán sám ohlásí."
+q = "Jak po návratu zjistím, že pozvánka odešla?"
+
+[[extra.article.sections]]
+body = """
+Lea je pryč a nástroj, kterým redakce čte dokumenty, odmítne nový typ souboru. Ondra příčinu najde do oběda. Opravu má na svém počítači, ale uložit ji do společného repozitáře nesmí. Tak ji pošle kolegům jako přílohu. Druhý den už v redakci běží dvě verze a nikdo neví, která je ta správná.
+
+Pozvánka řeší přesně tohle. Ondra nedostane projekt ani právo o něm rozhodovat. Může jen dokončit práci na místě, kde ji Lea po návratu uvidí a případně vrátí.
+
+Háček je jinde než v kódu. U nástroje na uniklé dokumenty bývají v repozitáři vzorky, na kterých se zkoušel. Stačí kousek skutečné smlouvy a s přístupem ke kódu dostane Ondra i [stopu](/grand-finale/slovnik/#trace) ke zdroji. Co si jednou stáhne, to mu odebráním práv nevezmeš. Proč je na to redakce citlivá, ukazuje stránka pro [novináře](/grand-finale/pro-koho/novinari/)."""
+id = "article-day"
+title = "Oprava na tři řádky, kterou nemá kdo uložit"
+
+[[extra.article.sections]]
+body = """
+U převodu nebo zveřejnění je horší brzy. Tady to bývá naopak. Omylem poslanou pozvánku Lea zruší, kdežto pozvánka po jejím návratu nepomohla nikomu. Opatrnost, která chrání jiné kroky, tu může škodit. V ukázce s přísnějším pravidlem se [plán](/grand-finale/slovnik/#plan) [přátel](/grand-finale/slovnik/#friend) zeptá až po druhém zmeškaném [cyklu](/grand-finale/slovnik/#cycle) a nechá jim 5 dní. Kdo je pryč kratší dobu, je mezitím doma.
+
+Když o cestě víš předem, plán na to nepotřebuješ. Dej Ondrovi před odjezdem právo zápisu a po návratu mu ho vezmi. Pozvánka z plánu má smysl pro absenci, kterou nikdo nečekal. Klářin příběh ukazuje, proč ani [předem ohlášená nepřítomnost](/grand-finale/scenare/planovana-nepritomnost/) sama plán nezastaví.
+
+Někdy přístup nepotřebuje ani on. Má-li nástroj jen znovu spustit, stačí mu [příručka k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/). A co když se Lea k nástroji vracet nechce? Pak je poctivější [převod na nástupce](/grand-finale/konektory/predani/predani-repozitare-nastupci/), protože na pozvánce se projekt řídit nedá."""
+id = "article-choose"
+title = "Co je horší: pozvat ho brzy, nebo pozdě?"
+
+[[extra.article.sections]]
+body = """
+Lea vybrala malou roli a má klid: Ondra nic nesmaže ani nezveřejní. Jenže v repozitáři leží i předpis, podle kterého se nástroj sestaví a nahraje na server. Na mnoha službách ho smí změnit každý, kdo smí zapisovat, a předpis pracuje s uloženými klíči. Kdo ho upraví, může si nechat klíče vypsat nebo na server poslat cokoli. Nemusí to být Ondra. Stačí, když mu někdo ukradne notebook. Nejvíc by to odnesli lidé, o kterých se v dokumentech píše, protože na server se dostanou všechny.
+
+Poznáš to předem, když si projdeš nastavení automatizace a u každého tajemství se zeptáš, kdo ho může použít. Nasazení pak podmiň souhlasem druhého člověka. Na koho ještě myslet, rozepisuje [model hrozeb](/grand-finale/architektura/model-hrozeb/).
+
+Stejné místo zkontroluj po návratu. Odebráním přístupu zmizí Ondra ze seznamu, ale úloha, kterou mezitím přidal, může běžet dál. Nemusí v tom být zlý úmysl. Třeba si jen nechával posílat hlášení o chybách, a ta teď odcházejí někomu, kdo už je číst nemá."""
+id = "article-trouble"
+title = "Právo zápisu, které dosáhne až na server"
+
+[[extra.article.sections]]
+body = """
+Plán dnes nikoho nepozve, pozvánku ani nesimuluje. Pustit si ale můžeš [opatrnější pravidlo v simulaci](/grand-finale/simulace/opatrna-politika/). Dva přátelé v ní podepíšou, třetí ne, a plán se zastaví. Kdyby na konci čekala pozvánka, Ondra by ji nedostal a redakce by měla dál dvě verze. Zvaž, jestli by ti pro takový krok nestačilo mírnější [pravidlo plánu](/grand-finale/funkce/rhai-politiky/).
+
+Bez plánu udělej tohle. Vyber malou chybu a nech ji Ondru opravit od začátku do konce, s přesně tou rolí, kterou by jednou dostal. Nepomáhej mu. Zapisuj si, kde se zasekl: chybí mu heslo, testovací data, nebo jen neví, komu dát vědět?
+
+Až bude hotovo, práva mu zase vezmi a podívej se, co po něm zbylo. Při té příležitosti se domluvte i na tom, koho se zeptá, když si nebude jistý. Přístup bez takového člověka svádí k tomu, rozhodovat za tebe."""
+id = "article-today"
+title = "Jedna společná oprava před odjezdem"
+
 [[extra.audiences]]
 description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 id = "self-hosters"
@@ -188,6 +275,18 @@ status_label = "navrženo"
 title = "Doklad o úmrtí"
 use_cases = ["cautious-policy", "archive-handover"]
 
+[[extra.read_in]]
+path = "konektory/predani/"
+title = "Konektory předání"
+
+[[extra.read_in]]
+path = "konektory/predani/vydani-na-githubu/"
+title = "Poslední vydání projektu na GitHubu, připravené předem"
+
+[[extra.read_in]]
+path = "konektory/predani/predani-api-tokenu/"
+title = "Přístup k API pro nástupce: nový token místo tvého"
+
 [[extra.related]]
 description = "Plán požádá forge o převod vybraných repozitářů na nástupce, kterého jsi určil. Převod proběhne podle pravidel forge a nástupce ho musí sám přijmout."
 family = "release"
@@ -267,11 +366,6 @@ title = "Předání domény a DNS"
 use_cases = ["archive-handover", "cautious-policy", "no-node-agreement"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
-
-[[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
 
 [[extra.tags]]
 id = "own-rules"

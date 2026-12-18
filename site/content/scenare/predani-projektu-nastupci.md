@@ -30,6 +30,157 @@ title_tag = "Předání projektu jmenovanému nástupci · Grand Finale"
 view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
+[extra.article]
+characters = 6192
+checklist = ["Změř, jak dlouho ti trvá dostat se na cestách ke klíči nebo aspoň k poště. Ochranná lhůta má být delší.", "Polož si otázku, jestli bys unesl, kdyby nástupce postup dostal a ty ses druhý den vrátil.", "Přečti si plán a u každého dokumentu ověř, jestli ho opravdu některý krok předává.", "Dohodni s nástupcem, že se ti před prvním krokem ještě jednou pokusí dovolat.", "Přehraj si běh až do konce a pojmenuj, kdo všechno ho mohl zastavit.", "Zapiš si, že po předání plán končí a další je potřeba teprve podepsat."]
+minutes = 6
+outside = []
+title = "Rozbor: proč to dopadlo právě takhle"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "pravidla/neznamy-stav/"
+title = "Neznámý stav není mlčení"
+
+[[extra.article.links]]
+path = "pravidla/shoda-pratel/"
+title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
+
+[[extra.article.links]]
+path = "pravidla/shoda-uzlu/"
+title = "Shoda serverů na stejném stavu"
+
+[[extra.article.links]]
+path = "pravidla/bezpecna-cesta-k-ucinku/"
+title = "Bezpečná cesta k účinku"
+
+[[extra.article.links]]
+path = "scenare/predani-digitalniho-archivu/"
+title = "Předání digitálního archivu určenému příjemci"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "zpetna-vazba/simulovany-ucinek/"
+title = "Simulovaný účinek: co by se stalo, ale nestalo"
+
+[[extra.article.links]]
+path = "scenare/predani-duverneho-balicku/"
+title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
+
+[[extra.article.links]]
+path = "scenare/opatrna-politika/"
+title = "Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "simulace/predani-projektu-nastupci/"
+title = "Simulace: Předání projektu jmenovanému nástupci"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-repozitare-nastupci/"
+title = "Převod repozitáře na nástupce podle pravidel forge"
+
+[[extra.article.links]]
+path = "funkce/samostatne-podminky-ucinku/"
+title = "Samostatné podmínky každého účinku"
+
+[[extra.article.links]]
+path = "akce/upravit-plan/"
+title = "Upravit plán: každá změna potřebuje tvůj nový podpis"
+
+[[extra.article.links]]
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.article.links]]
+path = "funkce/duveryhodne-kontakty/"
+title = "Důvěryhodné kontakty"
+
+[[extra.article.links]]
+path = "funkce/simulator/"
+title = "Simulátor s virtuálním časem"
+
+[[extra.article.links]]
+path = "funkce/pravidelne-vyzvy/"
+title = "Pravidelné výzvy"
+
+[[extra.article.questions]]
+a = "Projekt mu patří dál, žádná práva se nezměnila. Nástupce ale postup má a plán už neběží. Marek by si měl s nástupcem promluvit, vyměnit v postupu to, co nemá zůstat známé, a [podepsat novou verzi plánu](/grand-finale/akce/upravit-plan/), pokud ho chce mít i dál."
+q = "Co když se Marek vrátí druhý den po předání?"
+
+[[extra.article.questions]]
+a = "Ne. V plánu nemá žádný klíč, takže nemůže nic podepsat ani potvrdit. Kdyby přemluvil jednoho strážce, chyběl by druhý podpis. Kdyby přemluvil oba, pořád zbývá lhůta pro Marka. Proto má jako strážce smysl vybrat [lidi, kteří na předání nic nezískají](/grand-finale/temata/lide-kterym-veris/)."
+q = "Mohl by nástupce předání uspíšit?"
+
+[[extra.article.questions]]
+a = "Protože dva podpisy „nezastihl jsem ho“ může do konce okna vyvrátit třetí člověk. [Důvěryhodné kontakty](/grand-finale/funkce/duveryhodne-kontakty/) mají každý svůj čas a Gita ho měla také. Ušetřené hodiny by plán zaplatil tím, že by nevyslechl toho, kdo možná ví nejvíc."
+q = "Proč plán po dvou podpisech nepřeskočil zbytek okna?"
+
+[[extra.article.questions]]
+a = "Nanečisto ano. [Simulátor](/grand-finale/funkce/simulator/) přehraje vzorový běh a ty k němu posaď nástupce i strážce. U každé [výzvy v rozvrhu](/grand-finale/funkce/pravidelne-vyzvy/) a každého podpisu ať řeknou, co by v tu chvíli udělali. Nejvíc se dozvíš z míst, kde každý čekal něco jiného."
+q = "Dá se takové předání vyzkoušet s vlastními lidmi?"
+
+[[extra.article.sections]]
+body = """
+Zkus v tomhle běhu najít člověka, který předání spustil. Eva a Filip jen podepsali, že Marka nezastihli. Servery potvrdily, že vidí stejný záznam. Nástupce o nic nežádal. A poslední krok neudělal vůbec nikdo: 72 hodin se nestalo nic, a právě proto se postup předal.
+
+Rozhodující okamžik je tedy konec [ochranné lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/). Do té chvíle včetně měl Marek poslední slovo a jeho podpis by přebil všechno, co se do té doby nasbíralo. O vteřinu později už by se jen zapsal.
+
+Stojí za to si to uvědomit, protože u plánu pro případ ticha si lidé představují spínač: nikdo se neozve, cvak, a je to venku. Tady bylo ticho jen první z podmínek. O dalších rozhodovali strážci a servery a nakonec dostal slovo ještě jednou sám Marek. K předání tedy vedlo několik souhlasů a jedno nevyužité právo říct ne. Jiné běhy narazí na poruchu nebo na nedostatek podpisů. Tenhle se liší tím, že nikde důvod k zastavení nenašel."""
+id = "article-point"
+title = "Předání, které nikdo nespustil"
+
+[[extra.article.sections]]
+body = """
+Plán si postupně musel odpovědět na pět věcí a ke každé potřeboval někoho jiného:
+
+- **Měl Marek jak odpovědět?** Ano, všechny tři cesty celých 7 dní prokazatelně fungovaly. Bez toho by [neznámý stav](/grand-finale/pravidla/neznamy-stav/) běh ukončil.
+- **Neví o něm někdo víc?** Nevěděl. Dva ze tří strážců podepsali, že ho nezastihli, a Gita nic nenamítla. [Dost podpisů](/grand-finale/pravidla/shoda-pratel/) ale neznamená, že ho mají přestat hledat.
+- **Vidí to stroje stejně?** Ano, [dva servery potvrdily stejný stav](/grand-finale/pravidla/shoda-uzlu/) do 1 hodiny.
+- **Nevrátil se Marek mezitím?** Nevrátil, lhůta uplynula bez [odvolání](/grand-finale/slovnik/#stand-down).
+- **Nevynechal plán něco?** Ne. [Bezpečná cesta](/grand-finale/pravidla/bezpecna-cesta-k-ucinku/) se kontroluje při podpisu i za běhu.
+
+Nejdřív se tedy ptá na to, co se dá změřit, potom lidí, pak strojů a nakonec znovu Marka. Dokud nejsou cesty k Markovi ověřené, strážci žádnou žádost nedostanou, a lhůta nezačne dřív, než má smysl.
+
+Proč 72 hodin, když [Janin rodinný archiv](/grand-finale/scenare/predani-digitalniho-archivu/) měl 24? Delší lhůta nic navíc neověří. Je to jen víc místa pro návrat, protože na Markově knihovně závisejí cizí lidé, kteří si o změně správce nic předem nedomluvili."""
+id = "article-reasons"
+title = "Každý krok odpověděl na jinou otázku"
+
+[[extra.article.sections]]
+body = """
+Nástupce dostal vymyšlený postup a nic jiného. Text napsal Marek předem, takže z něj nejde poznat, kdo se podepsal, jak dlouho se čekalo, ani že Gita neodpověděla. [Příjemce](/grand-finale/lide/prijemce/) tedy drží návod, ne vysvětlení. Na otázku „co se stalo Markovi“ mu plán neodpoví a nikdo by to neměl chtít ani po nástupci.
+
+Eva a Filip vědí, co podepsali. Jestli podepsal i ten druhý, jestli se shodly servery a jestli došlo k předání, jim plán neoznámil. Gita možná žádost přehlédla, možná Marka ještě sháněla. Plán zná jen výsledek: do konce [okna](/grand-finale/slovnik/#window) nepřišlo nic. Kdyby ho našla až během lhůty, její podpis už by nepomohl, ale mohla by mu připomenout, ať předání zastaví sám.
+
+Lidé, kteří knihovnu používají, nepoznali vůbec žádnou změnu. Repozitář, registr i nasazení zůstaly, jak byly. Tohle je totiž jen simulace. I při skutečném předání by ale první viditelný krok, třeba zprávu uživatelům, musel udělat člověk. Zbytek příběhu si kdokoli oprávněný přečte v [záznamu o simulovaném účinku](/grand-finale/zpetna-vazba/simulovany-ucinek/)."""
+id = "article-seen"
+title = "Nástupce zná výsledek, strážci jen svou část"
+
+[[extra.article.sections]]
+body = """
+Změň jednu věc: Marek se poslední večer lhůty dostane ke své poště a opíše kód z původní výzvy. Přišel pozdě, ale platí, a [cyklus](/grand-finale/slovnik/#cycle) se zavře. Nástupce nedostane nic a nikdo se nedozví, jak málo scházelo. Totéž dokáže podepsané odvolání. Zblízka to uvidíš u Petry, která svůj [balík zastavila během lhůty](/grand-finale/scenare/predani-duverneho-balicku/).
+
+Stejný kód ale poslouží i cizímu. Kdo se dostane do Markovy pošty, může předání zastavit také, a to pokaždé znovu. Způsobit ho tím nemůže. Je to nepříjemnost, se kterou se počítá raději než s opakem.
+
+Ostatní odbočky leží dřív. Kdyby nepodepsal Filip, zůstal by jeden podpis a plán by se zastavil. Co udělá chybějící podpis, ukazuje [Tomášův plán s přísnějším pravidlem](/grand-finale/scenare/opatrna-politika/). Kdyby Gita Marka zastihla, skončilo by všechno jejím podpisem. Všimni si, jak je to nevyvážené: zastavit běh mohl Marek i kterýkoli strážce, který by ho zastihl. Rozběhnout ho sám nemohl nikdo. Projdi si [celé předání v simulaci](/grand-finale/simulace/predani-projektu-nastupci/) a u každého kroku si řekni, kdo tam tu možnost měl."""
+id = "article-otherwise"
+title = "Jediný kód z e-mailu by to zastavil"
+
+[[extra.article.sections]]
+body = """
+Délku lhůty urči podle jediné otázky: jak dlouho ti trvá dostat se ke svému klíči nebo k poště, když jsi daleko. Marek má 3 dny. Pro někoho, kdo bývá na delší dobu úplně mimo dosah, je to málo a sebelepší postup na tom nic nezmění. A nespoléhej na to, že tě někdo na začátek lhůty upozorní. Tato verze nic neposílá a v simulaci takové upozornění není.
+
+Pak se vrať k tomu, co předáváš. Po předání plán skončí. Další výzvu už nevydá, pozdní odvolání jen zapíše a nástupci postup nevezme. Zeptej se proto, jestli bys unesl, kdyby to přišlo o týden dřív, než mělo. Postup ano, přístupová práva asi ne. Jejich [převod na nástupce](/grand-finale/konektory/predani/predani-repozitare-nastupci/) je samostatný krok, který tu nikdo neprovádí.
+
+A nakonec zkontroluj, že předáváš, co si myslíš. V Markově plánu leží i archiv zdrojového kódu, ale žádný krok ho nikomu nedává. Není to chyba, jen to musí vědět on i nástupce. Dva dokumenty s různými podmínkami v jednom cyklu dnes nejdou, [samostatné podmínky účinků](/grand-finale/funkce/samostatne-podminky-ucinku/) jsou teprve návrh."""
+id = "article-yours"
+title = "Nastav si lhůtu podle návratu, ne podle strachu"
+
 [[extra.audiences]]
 description = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 id = "maintainers-founders"
@@ -565,6 +716,10 @@ edges = ["", "", "challenge:window", "window:policy", "policy:friends", "policy:
 nodes = ["challenge", "challenge", "window", "policy", "friends", "friends", "step-7", "step-8", "friends.2", "quorum", "quorum", "release", "step-13", "step-14", "release.2", "release.3"]
 offsets = ["+0m", "+0m", "+7d", "+7d", "+7d", "+7d", "+8d", "+8d6h", "+10d", "+10d", "+10d", "+10d", "+10d1h", "+10d1h", "+10d1h", "+13d1h"]
 
+[[extra.read_in]]
+path = "scenare/"
+title = "Scénáře"
+
 [[extra.rules]]
 description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
 id = "unknown-is-not-silence"
@@ -1077,11 +1232,6 @@ path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
 id = "silence"
 path = "temata/ticho-a-nejistota/"
 title = "Ticho a nejistota"
@@ -1090,4 +1240,9 @@ title = "Ticho a nejistota"
 id = "handover"
 path = "temata/bezpecne-predani/"
 title = "Bezpečné předání"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 +++

@@ -1,0 +1,105 @@
+# Repository transfer to a successor: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Zeptej se nástupce, kolik času na projekt má, ne jen jestli mu rozumí.",
+  "Domluv se s ním, že ti ohlásí každou změnu jména svého účtu.",
+  "Převeď na něj zkušební repozitář a nech si ho vrátit.",
+  "Sepiš, jaké klíče a propojení na repozitáři visí, a nepotřebné zruš.",
+  "Nastav nástupce přímo u služby, kde projekt leží, pokud to umí.",
+]
+en.checklist = [
+  "Ask your successor how much time they have for the project, not only whether they understand it.",
+  "Agree that they will tell you about every change of their account name.",
+  "Transfer a trial repository to them and have it transferred back.",
+  "Write down which keys and connections hang on the repository, and remove those you do not need.",
+  "Name a successor directly with the service that holds the project, if it offers that.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Jana nezdědí kód, ale frontu otázek"
+en.title = "Jana inherits a queue of questions, not code"
+cs.body = """
+Někdo ze spolku napíše, že nástroj hlásí chybu. Tomáš ji večer opraví a nikdo další se o ní nedozví. Takhle to chodí, dokud je na to sám. Po převodu by stejné hlášení přišlo Janě. K němu žádost o přístup od člověka, kterého nezná, a upozornění, že jedna z použitých knihoven má díru.
+
+Vlastnit repozitář tedy hlavně znamená odpovídat. Tomáš by se měl Jany zeptat, jestli na to má čas, a co udělá, až ho mít nebude. Slušně projekt zavřít je také přijatelná odpověď, jen ji musí znát předem. V plánu má roli [příjemce](guide:recipient), takže v něm nic nepodepisuje a o chvíli převodu nerozhoduje.
+
+A ještě někoho se to týká. Členové spolku psali do hlášení Tomášovi. Převodem se jejich zprávy ocitnou u Jany, aniž by se jich kdo ptal. Jestli v nich jsou jména nebo adresy, ukliď je dřív.
+"""
+en.body = """
+Somebody from the association writes that a tool shows an error. Tomáš fixes it in the evening and nobody else hears of it. That is how it goes while he is the only one. After a transfer the same report would come to Jana. With it would come a request for access from a person she does not know, and a warning that one of the libraries in use has a hole.
+
+Owning a repository, then, mostly means answering. Tomáš should ask Jana whether she has time for it, and what she will do once she has none. Closing the project decently is an acceptable answer too, she only has to know it in advance. In the plan she is a [recipient](guide:recipient), so she signs nothing in it and does not decide when the transfer comes.
+
+It concerns somebody else as well. The members wrote their reports to Tomáš. With the transfer their messages end up with Jana, and nobody asked them. If there are names or addresses in them, tidy them up first.
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Záleží na adrese, nebo na kódu?"
+en.title = "Does the address matter, or the code?"
+cs.body = """
+Kdyby Jana dostala jen kopii a založila si vlastní repozitář, co by se rozbilo? Jestli nic, stačí jí [archiv zdrojového kódu](connector:source-archive). Převod se vyplatí tehdy, když na starou adresu míří instalační návody, odkazy a programy cizích lidí. Kód se dá zkopírovat. Adresa ne, a právě kvůli ní se převádí.
+
+Cena je vysoká. Po přijetí patří projekt Janě a Tomáš by ji o něj po návratu musel prosit. Zbude mu jen takový přístup, jaký mu Jana sama nechá, a to i k chybám, které by opravil nejrychleji. [Pozvaný spolupracovník](connector:collaborator-access) opraví chybu stejně dobře a přístup mu jde zase vzít. Na převod sáhni až tam, kde oprava nestačí: někdo musí měnit nastavení, přibírat lidi a rozhodovat, co bude dál.
+
+Nástroje navíc patří spíš spolku než Tomášovi. Může je přesunout pod organizaci hned a přidat do ní druhého správce. Pak není co převádět ani na co čekat. Jak o podobné volbě uvažuje člověk, na kterém stojí cizí projekty, popisuje stránka pro [správce a zakladatele](audience:maintainers-founders).
+"""
+en.body = """
+If Jana received only a copy and started a repository of her own, what would break? If nothing, a [source code archive](connector:source-archive) is enough for her. A transfer pays off when installation guides, links and other people's programs point to the old address. Code can be copied. An address cannot, and it is the address you transfer for.
+
+The price is high. Once accepted, the project belongs to Jana, and on his return Tomáš would have to ask her for it. He keeps only the access Jana chooses to leave him, even for the bugs he would fix fastest. An [invited collaborator](connector:collaborator-access) fixes a bug just as well, and that access can be taken away again. Turn to a transfer only where a fix is not enough: someone has to change settings, bring in people and decide what comes next.
+
+Besides, the tools belong to the association more than to Tomáš. He can move them under an organisation now and add a second administrator. Then there is nothing to transfer and nothing to wait for. How somebody with other people's projects resting on them thinks about such a choice is described on the page for [maintainers and founders](audience:maintainers-founders).
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Jana si přejmenovala účet"
+en.title = "Jana has renamed her account"
+cs.body = """
+Tomáš si Janin účet poctivě ověřil a jeho jméno zapsal do plánu. Jana si ho později změnila. Na řadě služeb se staré jméno uvolní a může si ho vzít kdokoli. Plán o tom neví. Požádal by o převod na jméno, které zná, a cizímu člověku by stačilo žádost přijmout. Nikdo by přitom nic neprolomil.
+
+Pomůže obyčejná domluva: Jana ví, že je v plánu zapsaná, a změnu ohlásí. Tomáš se na její profil podívá před každým podpisem a zavolá jí, jestli je pořád její. Opravené jméno platí, až když [podepíše novou verzi plánu](rule:authorized-revision).
+
+Druhá past čeká na toho, kdo se vrátí. Stará adresa po převodu obvykle přesměruje na novou. Jakmile si ale Tomáš ze zvyku založí repozitář stejného jména, přesměrování může skončit a všechny odkazy povedou do jeho prázdné složky. Dřív než cokoli založí, ať zavolá Janě.
+"""
+en.body = """
+Tomáš verified Jana's account with care and wrote its name into the plan. Later Jana changed it. On many services the old name becomes free and anyone can take it. The plan does not know. It would ask for a transfer to the name it has, and a stranger would only need to accept. Nobody would have broken into anything.
+
+An ordinary agreement helps: Jana knows that she is named in the plan and reports the change. Before every signature Tomáš looks at her profile and rings her to ask whether it is still hers. A corrected name counts only once he [signs a new version of the plan](rule:authorized-revision).
+
+The second trap waits for the one who comes back. After a transfer the old address usually leads on to the new one. But if Tomáš, out of habit, starts a repository with the same name, that redirect may end and every link will lead to his empty folder. Before he starts anything, he should ring Jana.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Převeďte si jeden repozitář nanečisto"
+en.title = "Transfer one repository as a rehearsal"
+cs.body = """
+Žádný repozitář dnes plán nepřevede. Jen simuluje, a to předání dokumentu. Celou cestu uvidíš u [vymyšleného rodinného archivu](simulation:archive-handover). Nejblíž tvé situaci je [Markova knihovna](use_case:maintainer-handover), kde nástupce dostane sepsaný postup a práva zůstanou, kde byla.
+
+Skutečný převod si ale můžeš s nástupcem vyzkoušet ručně. Založ repozitář, na kterém nezáleží, dej do něj jedno hlášení a převeď ho. Uvidíte, kam mu přijde žádost, jak dlouho platí, co se stane se starou adresou a co mu najednou chybí. Potom ať ti ho převede zpátky. I to je dobré vědět: vrátit projekt umí jen on.
+
+Nakonec se podívej, co nabízí sama služba. GitHub má pro osobní účty [vlastní nastavení nástupce](out:github-successor). Přečti si, kterých repozitářů se týká a co bude po nástupci chtít. Na žádný plán to nečeká.
+"""
+en.body = """
+The plan transfers no repository today. It only simulates, and what it simulates is handing over a document. You can see the whole path with a [made-up family archive](simulation:archive-handover). Closest to your situation is [Marek's library](use_case:maintainer-handover), where the successor gets a written procedure and the rights stay where they were.
+
+A real transfer, though, is something you can try with your successor by hand. Start a repository that does not matter, put one report in it and transfer it. You will both see where the request turns up, how long it stays valid, what happens to the old address and what your successor suddenly lacks. Then have them transfer it back. That is worth knowing too: only they can return a project.
+
+Finally, see what the service itself offers. GitHub has [its own successor setting](out:github-successor) for personal accounts. Read which repositories it covers and what it will want from the successor. It waits for no plan.
+"""
+
+[[question]]
+cs.q = "Přejdou s repozitářem i klíče k nasazení?"
+en.q = "Do the deployment keys go along with the repository?"
+cs.a = "Počítej s tím, že mohou. Na GitHubu zůstávají u převedeného repozitáře propojení, uložená tajemství i klíče pro nasazení. Nástupce tak může získat cestu na server nebo k vydávání balíčků, o které jste vůbec nemluvili. Co přejít nemá, zruš předem."
+en.a = "Assume that they can. On GitHub, webhooks, stored secrets and deploy keys stay with a transferred repository. Your successor may thus gain a way to a server, or the power to publish packages, that you never spoke about. Remove in advance whatever should not go along."
+
+[[question]]
+cs.q = "Dokdy můžu převod zastavit?"
+en.q = "Until when can I stop the transfer?"
+cs.a = "Plán zastavíš do konce [ochranné lhůty](rule:hold-and-stand-down), odvoláním nebo platnou pozdní odpovědí. Markova lhůta má 72 hodin. Stejný kód z tvé pošty ale může poslat i ten, kdo ji čte. Po lhůtě už rozhoduje jen to, jestli nástupce žádost přijal."
+en.a = "You can stop the plan until the [hold](rule:hold-and-stand-down) ends, with a stand-down or a valid late answer. Marek's hold lasts 72 hours. But the same code from your mail can also be sent by whoever reads it. After that, all that counts is whether the successor has accepted the request."

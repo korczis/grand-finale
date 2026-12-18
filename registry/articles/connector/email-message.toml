@@ -1,0 +1,105 @@
+# Email message: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Napiš předmět a první větu tak, aby dávaly smysl na displeji telefonu.",
+  "Vyškrtni všechno, co prozrazuje prázdný byt nebo cestu dovnitř.",
+  "Zeptej se lidí, jejichž jména a čísla v textu uvádíš, jestli s tím souhlasí.",
+  "Připiš na konec, komu má příjemce zavolat, protože na e-mail mu nikdo neodpoví.",
+  "Pošli hned dnes tu část, která nemusí na nic čekat.",
+]
+en.checklist = [
+  "Write the subject and the first sentence so that they make sense on a phone screen.",
+  "Cross out everything that gives away an empty flat or a way into it.",
+  "Ask the people whose names and numbers you quote whether they agree.",
+  "Add at the end whom the recipient should ring, because nobody will answer their e-mail.",
+  "Send today the part that does not need to wait for anything.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Eva ho otevře v tramvaji"
+en.title = "Eva will open it on the tram"
+cs.body = """
+Jana píše doma u stolu, s čajem a v klidu. Její sestra Eva by zprávu otevřela úplně jinde: v tramvaji, jednou rukou, cestou do práce. Uvidí předmět a první dva řádky a podle nich se rozhodne, jestli číst dál. „Důležité sdělení“ vypadá jako podvod. „Evo, píše Jana: tři věci, se kterými potřebuju pomoct“ otevře.
+
+Druhé překvapení je čas. V ukázkovém plánu běží nejdřív 7 dní na odpověď, potom 3 dny pro přátele, pak se shodují servery a nakonec trvá 24 hodin ochranná lhůta. Text sám je možná ještě z jara. Věty jako „teď jsem na hřebeni“ nebo „zítra měl přijít instalatér“ proto Evu jen spletou. Piš tak, aby to platilo kterýkoli den, a nahoru dej datum, kdy jsi to psal.
+
+Taková zpráva také není lehčí verze předání. Simulovaný vzkaz s vlastním textem musí projít stejnými kroky jako [archiv pro Janina bratra](use_case:archive-handover), i přes podpisy přátel. Na rychlé „zavolej jí“ se tedy nehodí.
+"""
+en.body = """
+Jana writes at home at the table, calmly, over a cup of tea. Her sister Eva would open the message somewhere quite different: on the tram, with one hand, on her way to work. She sees the subject and the first two lines, and decides by them whether to read on. "Important notice" looks like a scam. "Eva, this is Jana: three things I need your help with" gets opened.
+
+The other surprise is time. In the sample plan there are first 7 days to answer, then 3 days for the friends, then the servers agree, and at the end the hold lasts 24 hours. The text itself may date from the spring. So sentences like "I am up on the ridge now" or "the plumber was due tomorrow" only confuse Eva. Write it so that it is true on any day, and put the date of writing at the top.
+
+Nor is such a message a lighter kind of handover. A simulated message with your own wording has to pass the same steps as the [archive for Jana's brother](use_case:archive-handover), including the friends' signatures. It is no good for a quick "give her a ring".
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Bude se k tomu někdo vracet?"
+en.title = "Will anybody come back to it?"
+cs.body = """
+E-mail vyhrává v jediné věci, zato důležité: dá se najít. Eva si ho může za měsíc vyhledat, vytisknout a odškrtávat v něm, co už zařídila. Komu zavolat kvůli nájmu, kdo se stará o kočku, u koho je pojistka. Jestli je tvoje zpráva seznam, se kterým bude někdo pracovat, jsi tu správně.
+
+Když má zpráva jen zazvonit a říct „něco na tebe čeká“, stačí [krátká SMS](connector:sms-retrieval-notice). Té si člověk všimne dřív a nic v ní nehledá. Když jde naopak o věty, které se čtou jednou a o samotě, patří do [osobního dopisu](connector:personal-letters). Mezi účtenkami by působily divně.
+
+Dohledatelnost má svou cenu. Co najde Eva, najde i ten, kdo se k její poště dostane za pět let. Zkus proto u každého řádku jednoduchou otázku: vadilo by mi, kdyby tohle leželo v cizí schránce ještě dlouho po tom, co přestalo platit? Pokud ano, dej to mezi [dokumenty předané stranou](connector:private-document-handover), nebo to neposílej vůbec.
+"""
+en.body = """
+E-mail wins at one thing only, but an important one: it can be found again. Eva can look it up a month later, print it and tick off what she has already done. Whom to ring about the rent, who looks after the cat, who keeps the insurance policy. If your message is a list somebody will work with, you are in the right place.
+
+When a message only has to ring the bell and say "something is waiting for you", a [short text message](connector:sms-retrieval-notice) will do. People notice it sooner and do not search through it. And sentences that are read once, and alone, belong in a [personal letter](connector:personal-letters). Among receipts they would feel out of place.
+
+Being easy to find has its price. What Eva can find can also be found by whoever gets into her mail years from now. So try a simple question on every line: would I mind if this lay in someone else's mailbox long after it stopped being true? If so, put it among the [documents handed over separately](connector:private-document-handover), or do not send it at all.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Nejmilejší věta je návod pro zloděje"
+en.title = "The kindest sentence is a guide for a burglar"
+cs.body = """
+„Klíče jsou pod květináčem.“ Jana to myslí dobře. Jenže ta věta říká i to, že je byt prázdný a jak se do něj dostat. Eva ji v dobré víře přepošle tetě, ať zajde zalít kytky, a teta strýci. Od té chvíle nikdo neví, kdo všechno ji četl. Poškodit to přitom může i lidi, kteří o žádném plánu neslyšeli: souseda s náhradními klíči nebo kamarádku, o jejíž nemoci se Jana zmínila. Přeposlanou kopii nevezme zpátky Jana ani Eva. Napiš raději „klíče má ten, na kom jsme se domluvily“.
+
+Druhá nečekaná chvíle přijde hned potom. Eva klepne na Odpovědět a napíše: „Jano, kde jsi?“ Její zpráva odejde na adresu plánu a Janě do schránky nepřijde. Plán si z ní navíc nic nevezme, protože [za odpověď se počítá jen tvoje](rule:deliberate-confirmation). Eva čeká a má strach.
+
+A když se Jana za pár dní vrátí, druhý e-mail s omluvou sám neodejde. Předáním plán skončil. Uklidnit Evu musí Jana sama a zavolat jí dřív, než začne vybalovat.
+"""
+en.body = """
+"The keys are under the flowerpot." Jana means well. But the sentence also says that the flat is empty and how to get in. Eva, in good faith, forwards it to an aunt so that she can water the plants, and the aunt forwards it to an uncle. From then on nobody knows who has read it. It may harm people who never heard of any plan: the neighbour with the spare keys, or the friend whose illness Jana mentioned. Neither Jana nor Eva can call a forwarded copy back. Better write "the keys are with the person we agreed on".
+
+The second surprise comes right after. Eva taps Reply and writes: "Jana, where are you?" Her message goes to the plan's address and not to Jana's mailbox. Nor does the plan take anything from it, because [only your own answer counts](rule:deliberate-confirmation). Eva waits, and is afraid.
+
+And when Jana comes back a few days later, no second e-mail with an apology goes out by itself. The plan ended with the handover. Jana has to calm Eva herself, and ring her before she starts unpacking.
+"""
+
+[[section]]
+id = "today"
+cs.title = "Půlku té zprávy pošli rovnou"
+en.title = "Send half of that message right away"
+cs.body = """
+Tahle verze e-maily jen simuluje, takže Evě dnes nic neodejde. Přesto stojí za to zprávu napsat. Vezmi hotový text a u každé věty si řekni, proč by ji příjemce nemohl vědět už teď. Číslo na pojišťovnu, jméno veterináře, den, kdy se platí nájem: to všechno může Eva dostat dnes večer obyčejným e-mailem. Kdo má náhradní klíče, jí řekni radši po telefonu. Co zbude, je opravdová náplň plánu, a bývá toho překvapivě málo.
+
+Pokud máš účet Google, umí [správce neaktivního účtu](out:google-inactive-account) poslat tvůj vzkaz vybraným lidem, když účet dlouho nikdo nepoužívá. To už funguje. Měj ale na paměti, že hlídá používání účtu, ne tebe. A [provoz na účtu není odpověď](rule:activity-is-not-confirmation), třeba když se o tvoji poštu stará kolega.
+
+Nakonec si pusť [předání rodinného archivu](simulation:archive-handover) a u posledního kroku si místo archivu představ svůj text. Dával by v tu chvíli ještě smysl? Co všechno si má člověk před odesláním ujasnit, projde s tebou lekce [o příjemci a o tom, kdo má poslední slovo](lesson:recipient-and-control).
+"""
+en.body = """
+This version only simulates e-mail, so nothing goes out to Eva today. Writing the message is worth it all the same. Take the finished text and ask of every sentence why the recipient could not know it now. The insurer's number, the name of the vet, the day the rent is due: Eva can have all of that tonight in an ordinary e-mail. Who has the spare keys is better told over the phone. What remains is the real content of the plan, and there is often surprisingly little of it.
+
+If you have a Google account, its [Inactive Account Manager](out:google-inactive-account) can send your message to chosen people when nobody has used the account for a long time. That works already. But bear in mind that it watches the use of the account, not you. And [traffic on an account is not an answer](rule:activity-is-not-confirmation), for instance when a colleague takes care of your mail.
+
+Finally, play the [handover of the family archive](simulation:archive-handover) and at the last step imagine your text in place of the archive. Would it still make sense at that moment? What else to settle before sending is covered by the lesson [on the recipient and who has the last word](lesson:recipient-and-control).
+"""
+
+[[question]]
+cs.q = "Co když zpráva skončí ve spamu?"
+en.q = "What if the message ends up in spam?"
+cs.a = "Plán to nepozná. Ví jen, že se zpráva odeslala, ne kam ji pošta zařadila. Domluvte si proto jedno neobvyklé slovo do předmětu. Příjemce ho může hledat i ve spamu, až mu někdo řekne, že se neozýváš."
+en.a = "The plan cannot tell. It knows only that the message was sent, not where the mail service filed it. So agree on one unusual word for the subject. The recipient can look for it in the spam folder too, once somebody tells them that you are not answering."
+
+[[question]]
+cs.q = "Můžu v e-mailu napsat, co se mi stalo?"
+en.q = "Can I write in the e-mail what happened to me?"
+cs.a = "Nemůžeš, protože to při psaní nevíš a plán to neví nikdy. Doložit umí jen to, že jsi neodpověděl a že tě přátelé nezastihli. Napiš to příjemci přesně takhle, ať si důvod nedomýšlí."
+en.a = "No, because you do not know it while you are writing, and the plan never does. It can show only that you did not answer and that your friends could not reach you. Say exactly that to the recipient, so that they do not make up a reason."

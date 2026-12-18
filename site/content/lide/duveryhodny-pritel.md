@@ -114,6 +114,14 @@ title = "Autor plánu (ty): píše plán a může zastavit každý jeho cyklus"
 path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
+[[extra.read_in]]
+path = "konektory/detekce/oznameni-v-telefonu/"
+title = "Potvrzení přes oznámení v mobilu jedním dotykem"
+
+[[extra.read_in]]
+path = "konektory/detekce/pozorovatel-zdravi-poskytovatele/"
+title = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
+
 [[extra.related]]
 key = "people"
 title = "Lidé a role"

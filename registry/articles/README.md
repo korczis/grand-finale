@@ -26,7 +26,11 @@ Check one while you write it: `cargo xtask articles audience/journalists`, or a 
 | Folder | What it holds |
 |---|---|
 | [audience/](audience/README.md) | The long text of every "who it is for" page, one file per audience. |
+| [connector/](connector/README.md) | The long text of every connector: an ordinary week with it, the choice against its neighbours, the hard case and what to do today. |
+| [connector-hub/](connector-hub/README.md) | The long texts of the connector atlas and its two families: how to choose. |
+| [glossary/](glossary/README.md) | The long text of the glossary: how to read its words and which ones people confuse. |
 | [hub/](hub/README.md) | The long text of the lists that open a page family: which page answers which question. |
+| [use_case/](use_case/README.md) | The long text of every scenario: why the plan decided as it did, and which one change would have ended it differently. |
 
 | File | What it is |
 |---|---|

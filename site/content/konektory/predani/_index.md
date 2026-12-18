@@ -18,6 +18,181 @@ readers = ["everyone"]
 title_tag = "Konektory předání · Grand Finale"
 view = "overview"
 
+[extra.article]
+characters = 7241
+checklist = ["Vyber jednu věc, která by někomu opravdu chyběla, a napiš k ní jedno jméno.", "Dopiš, co má ten člověk druhý den udělat. Když to nevíš, předání ještě není hotové.", "Zjisti, jestli ti totéž nenabízí přímo služba, kde věc leží, a nastav to tam.", "Pošli příjemci neškodný soubor stejného druhu a nech si ukázat, že ho otevřel.", "Projdi obsah očima cizího člověka: čí jméno, tvář nebo adresa v něm nemá být?", "Řekni příjemci, od koho zpráva přijde a co v ní nikdy nebude.", "Napiš si do kalendáře, kdy obsah znovu přečteš."]
+minutes = 7
+outside = ["https://support.google.com/accounts/answer/3036546", "https://support.apple.com/en-us/102631", "https://bitwarden.com/help/emergency-access/", "https://www.nkcr.cz/"]
+title = "Jak si vybrat"
+
+[[extra.article.links]]
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.article.links]]
+path = "scenare/vecerni-cesta-domu/"
+title = "Večerní cesta domů: jedno upozornění a nic víc"
+
+[[extra.article.links]]
+path = "konektory/predani/e-mailova-zprava/"
+title = "Automatický e-mail blízkým, když se přestaneš ozývat"
+
+[[extra.article.links]]
+path = "konektory/predani/sms-oznameni-o-vyzvednuti/"
+title = "SMS, která řekne, kde si zprávu bezpečně vyzvednout"
+
+[[extra.article.links]]
+path = "konektory/predani/oznameni-tymu/"
+title = "Oznámení týmu ve Slacku nebo Discordu, když vypadneš"
+
+[[extra.article.links]]
+path = "konektory/predani/upozorneni-tymu/"
+title = "Upozornění týmu, když se člen přestane ozývat"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "konektory/predani/osobni-dopisy/"
+title = "Dopisy na rozloučenou, které dostane jen ten, komu patří"
+
+[[extra.article.links]]
+path = "konektory/predani/sifrovany-archiv/"
+title = "Šifrovaný archiv důkazů pro novináře nebo právníka"
+
+[[extra.article.links]]
+path = "konektory/predani/delegace-cloudoveho-disku/"
+title = "Přístup blízkých ke složce na cloudovém disku"
+
+[[extra.article.links]]
+path = "konektory/predani/pristup-spolupracovnika/"
+title = "Přístup k repozitářům pro důvěryhodného spolupracovníka"
+
+[[extra.article.links]]
+path = "konektory/predani/balicek-pro-obnovu/"
+title = "Šifrovaný balíček pro obnovu přístupů"
+
+[[extra.article.links]]
+path = "konektory/predani/obsahove-adresovane-uloziste/"
+title = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+
+[[extra.article.links]]
+path = "konektory/predani/provozni-prirucka-infrastruktury/"
+title = "Provozní příručka k serverům pro toho, kdo je převezme"
+
+[[extra.article.links]]
+path = "konektory/predani/balicek-pro-vice-prijemcu/"
+title = "Šifrovaný balíček s jinou částí pro každého příjemce"
+
+[[extra.article.links]]
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+title = "Ochranná lhůta a odvolání"
+
+[[extra.article.links]]
+path = "funkce/sifrovany-balik/"
+title = "Předání šifrovaného balíku"
+
+[[extra.article.links]]
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
+[[extra.article.links]]
+path = "simulace/predani-projektu-nastupci/"
+title = "Simulace: Předání projektu jmenovanému nástupci"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "scenare/obnova-po-ztrate-spojeni/"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+
+[[extra.article.questions]]
+a = "Od plánu ne, dokud se nic nepředává. Řekni mu to ale sám. Kdo nic neví, může zprávu považovat za podvod nebo se polekat. Co k němu přijde a co ne, si můžete spolu přečíst na stránce o [roli příjemce](/grand-finale/lide/prijemce/)."
+q = "Dozví se příjemce, že ho mám v plánu?"
+
+[[extra.article.questions]]
+a = "Dnes nikde, protože žádné skutečné věci plán nepřijímá. Simulace pracuje s vymyšleným dokumentem. Originály si nech tam, kde jsou, a do zkoušky piš jen názvy, které nic neprozradí. Pozor, krátkou větu jde z jejího otisku uhodnout."
+q = "Kde moje věci leží, než se předají?"
+
+[[extra.article.questions]]
+a = "V simulaci ne. Každý účinek má stálé označení, a i když se servery rozpadnou a zase spojí, [zapíše se právě jednou](/grand-finale/scenare/obnova-po-ztrate-spojeni/). U skutečných služeb to bude těžší slib: zprávu, kterou pošta doručí dvakrát, plán nevidí."
+q = "Může se předání spustit dvakrát?"
+
+[[extra.article.questions]]
+a = "Není. Plán předá obsah, ne majetek ani práva k němu. Předaná kopie závěti také závěť nenahradí. Kdo potřebuje rozhodnout o dědictví, ať jde k notáři. V Česku ho najde v [seznamu Notářské komory](https://www.nkcr.cz/)."
+q = "Je předání přes plán totéž co závěť?"
+
+[[extra.article.sections]]
+body = """
+U předání se snadno přemýšlí o sobě: co chci vzkázat, co mám kde uložené. Užitečnější je přeskočit o kousek dál. Předání proběhlo, je ráno a někdo drží v ruce to, co jsi mu nechal. **Co s tím udělá a co z toho už nikdo nevezme zpátky?**
+
+Z té otázky vyrostou tři jednodušší. Kdo všechno to uvidí: jeden člověk, tým, nebo každý? Dá se to později odebrat? A má příjemce dost na to, aby s tím něco svedl? Podle nich se tu vybírá líp než podle toho, jestli jde o soubor, nebo o účet.
+
+Řekněme rovnou i to nepříjemné. V celém seznamu není nic, co by šlo vrátit úplně. Některé přístupy se dají později zrušit, ale co si někdo mezitím přečetl, to už ví. Proto před předáním běží [ochranná lhůta, ve které můžeš všechno zastavit](/grand-finale/temata/kdy-jde-vse-zastavit/). Poslední pohodlná chvíle na změnu názoru je před ní a během ní, ne po ní. Pouhé upozornění ale takovou pojistku nemá. [Zpráva o tom, že se Mai neozvala](/grand-finale/scenare/vecerni-cesta-domu/), odejde v simulaci hned po [shodě serverů](/grand-finale/slovnik/#node-agreement), a proto v ní nesmí být nic, co bys chtěl brát zpátky.
+
+Dnes je to celé jen nanečisto. Simulace zapíše vymyšlený dokument do vlastního šuplíku a nikomu nepošle nic."""
+id = "article-why"
+title = "Představ si den poté"
+
+[[extra.article.sections]]
+body = """
+**Něco říct.** Zpráva jen informuje a neotvírá žádné dveře. [E-mail blízkým](/grand-finale/konektory/predani/e-mailova-zprava/) unese souvislosti. [SMS o vyzvednutí](/grand-finale/konektory/predani/sms-oznameni-o-vyzvednuti/) má jen říct, že něco čeká na známém místě. Pozor na dvě týmové varianty: [zpráva do společného kanálu](/grand-finale/konektory/predani/oznameni-tymu/) jde všem, kdo v něm zrovna jsou, kdežto [upozornění vybraným kolegům](/grand-finale/konektory/predani/upozorneni-tymu/) jen jmenovaným. Simulace zná základ všech zpráv, skutečné odesílání neexistuje.
+
+**Něco dát.** Příjemce má vlastní kopii a ta je jeho. [Soukromé dokumenty](/grand-finale/konektory/predani/predani-soukromych-dokumentu/) poslouží doma, [osobní dopisy](/grand-finale/konektory/predani/osobni-dopisy/) patří jednomu čtenáři, [šifrovaný archiv](/grand-finale/konektory/predani/sifrovany-archiv/) se má hodit na citlivý materiál. V simulaci si přehraješ jen předání vymyšleného dokumentu. Dopisy a archiv jsou popsané, ale žádný příklad je nepoužívá, a šifrování hotové není. Nic citlivého sem tedy nepatří.
+
+**Někoho pustit dovnitř.** Věc zůstane u tebe a příjemce k ní dostane přístup. Tak mají fungovat [sdílená složka na disku](/grand-finale/konektory/predani/delegace-cloudoveho-disku/) nebo [pozvánka do repozitáře](/grand-finale/konektory/predani/pristup-spolupracovnika/). Přístup půjde odebrat, stažené soubory ne. Obojí je zatím jen návrh a v simulaci to nenajdeš.
+
+**Předat klíče.** Nejcitlivější skupina. Hesla, kódy i tokeny jsou pouhé návrhy a jediná věc se základem v simulaci je [balíček pro obnovu](/grand-finale/konektory/predani/balicek-pro-obnovu/).
+
+**Zveřejnit nebo spustit.** Web, článek, příspěvek, otevřený repozitář, převod domény i automatický postup: samé návrhy. Zveřejnění uvidí kdokoli a [uložení do sítě, odkud nejde mazat](/grand-finale/konektory/predani/obsahove-adresovane-uloziste/), je jeho nejtvrdší podoba."""
+id = "article-choose"
+title = "Říct, dát, pustit dovnitř, zveřejnit"
+
+[[extra.article.sections]]
+body = """
+Nejlepší kombinace je nenápadná: zpráva řekne, že něco čeká, a obsah leží jinde. Kdo zachytí SMS, dozví se, že existuje dopis, ne co v něm stojí. Podobně spolu drží [příručka k provozu](/grand-finale/konektory/predani/provozni-prirucka-infrastruktury/) a přístupy. Příručka popisuje, co běží, a na hesla jen odkáže. Když unikne jedna část, druhá tím nepadne.
+
+Tři kombinace naopak jen vypadají bezpečně:
+
+- **Archiv a klíč stejnou cestou.** Zámek, ke kterému přiložíš klíč do téže obálky, nic nezamyká.
+- **Dva příjemci pro jistotu.** Zvýšíš šanci, že se to k někomu dostane, a stejně tak i šanci, že to unikne. Pokud má každý vědět něco jiného, je na to [balíček rozdělený podle lidí](/grand-finale/konektory/predani/balicek-pro-vice-prijemcu/).
+- **Zveřejnění jako záloha předání.** Když soukromé předání selže, je potřeba druhý příjemce, ne celý svět.
+
+Počítej také s tím, že dnešní [cyklus](/grand-finale/slovnik/#cycle) končí nejvýš jedním [účinkem](/grand-finale/slovnik/#action). Zpráva hned a dokument později, každý za jiných podmínek, to je zatím jen [záměr](/grand-finale/slovnik/#intent).
+
+K té volbě patří i délka lhůty. U Janina archivu, který čeká na jednoho bratra, je [ochranná lhůta](/grand-finale/slovnik/#hold) 24 hodin. Marek má 72 hodin, protože by se předání dotklo mnoha projektů. Čím víc lidí to zasáhne, tím víc času si nech. U prosté prosby o zavolání by ale dlouhé čekání jen škodilo."""
+id = "article-together"
+title = "Zpráva, obsah a přístup zvlášť"
+
+[[extra.article.sections]]
+body = """
+Nejčastější omyl není únik, ale neporozumění. Otec dostane soubor, který jeho tablet neotevře. Kolegyně dostane popis serverů a netuší, co je naléhavé. Sestra uvidí zprávu od neznámého odesílatele a rozumně ji smaže, protože vypadá jako podvod. [Plán](/grand-finale/slovnik/#plan) v tu chvíli zapíše, že účinek proběhl. O tom, jestli pomohl, neví nic.
+
+S tím souvisí stáří. Návod, který platil při podpisu plánu, může za rok posílat nástupce na server, který už neběží. Starý popis je horší než žádný, protože mu člověk věří. Napiš do něj datum a jméno někoho, kdo se v tom vyzná a komu se dá zavolat. Takový řádek často pomůže víc než dalších deset stránek.
+
+Druhý omyl se skrývá v obsahu. Na fotkách jsou cizí děti, v archivu smlouvy třetích lidí, ve starém kódu heslo, na které všichni zapomněli. Ty jsi s předáním souhlasil, oni ne. U soukromého předání to poškodí pár lidí, u zveřejnění to už nikdo neuhlídá. Projdi to předem, dokud stačí mazat.
+
+A pak je tu slovo „odvolatelné“. Svádí k tomu, dát přístup velkoryse a spoléhat, že se pak zase vezme. Jenže kdo to udělá, když právě ty nejsi k zastižení? Ber [odvolání](/grand-finale/slovnik/#stand-down) přístupu jako úklid, ne jako brzdu. Brzda je [tvoje slovo před koncem lhůty](/grand-finale/pravidla/ochranna-lhuta-a-odvolani/), a tím může být odvolání i obyčejná pozdní odpověď.
+
+Ještě jedna věc pro ty, kdo předávají citlivé věci. Dokud není hotové [šifrování balíku pro příjemce](/grand-finale/funkce/sifrovany-balik/), mohl by si ho přečíst i ten, kdo by plán provozoval. Skutečný materiál sem proto zatím nedávej."""
+id = "article-trouble"
+title = "Předat neznamená, že to umí použít"
+
+[[extra.article.sections]]
+body = """
+Začni tím, co nemusí počkat na nás. Pokud jde o účet Google, nastav si [správce neaktivního účtu](https://support.google.com/accounts/answer/3036546). Na zařízeních Apple je to [kontakt pro odkaz účtu](https://support.apple.com/en-us/102631). Hesla často vyřeší [nouzový přístup přímo ve správci hesel](https://bitwarden.com/help/emergency-access/). Tyhle cesty fungují dnes a heslo přitom nikomu nediktuješ. Na seznamu ti pak zbude jen to, co žádná služba nepokryje.
+
+Z toho zbytku vezmi jedinou věc a sepiš k ní dvě věty: co to je a co s tím. Když se ti do dvou vět nevejde, je to nejspíš víc předání najednou. Rozhodnout, co je soukromé a co už veřejné, ti pomůže lekce o [příjemci a kontrole](/grand-finale/akademie/prijemce-a-kontrola/).
+
+Pak se podívej, jak předání vypadá v běhu. Dobře to ukazuje [předání projektu Markovu nástupci](/grand-finale/simulace/predani-projektu-nastupci/), kde si všimni hlavně toho, co nástupce nedostal. Porovnej si s tím svůj seznam: kolik z něj je obsah a kolik jsou práva, která musí převést někdo jiný?
+
+Nakonec pozvi příjemce na kávu a ukaž mu, jak bude zpráva vypadat. Je to možná divný hovor, ale lepší než překvapení. A pokud odmítne, víš to včas a můžeš vybrat někoho dalšího."""
+id = "article-start"
+title = "Jedna věc, jeden člověk, jedna zkouška"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""
@@ -551,7 +726,7 @@ status_label = "popsáno"
 title = "Upozornění týmu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Potvrzení přítelem uzavře cyklus", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "friend-confirmation", "no-node-agreement"]
-valid = "Pravidlo tohoto efektu, obvykle mírnější než u předání: prokázané ticho, souhlas koordinátorů a krátká ochranná lhůta. Tým může dostat zprávu dřív než nástupce, protože upozornění samo nic nevydá."
+valid = "Stejné podmínky jako u předání: prokázané ticho, podpisy přátel, souhlas koordinátorů a ochranná lhůta. Má-li tým dostat zprávu dřív než nástupce, potřebuje vlastní plán s kratším oknem."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Redakce, malá firma nebo humanitární tým potřebuje vědět, že se člen odmlčel, dřív, než začne hádat. Plán týmu pošle zprávu, kterou jsi napsal předem: co se ví, co se neví a kdo je teď kontaktní osoba. Zpráva nic neprozradí, nic nepředává a nic nespouští."
@@ -632,10 +807,10 @@ status_label = "popsáno"
 title = "Balíček pro více příjemců"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Části s citlivějším obsahem můžeš dát pod přísnější vlastní pravidlo."
+valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta, během níž tvé podepsané odvolání vyhrává. Pravidlo platí pro všechny části stejně; citlivější obsah patří do vlastního plánu."
 visibility = "recipients"
 visibility_label = "jen příjemci"
-what = "Pokyny pro různé lidi se často liší a nemají se míchat. Balíček pro více příjemců rozdělí, co kdo dostane, a každou část zašifruje na tvém zařízení zvlášť pro jejího příjemce. Plán rozhodne jednou, ale každý uvidí jen svou část; nikdo nečte cizí."
+what = "Pokyny pro různé lidi se často liší a nemají se míchat. Balíček pro více příjemců rozdělí, co kdo dostane, a každou část zašifruje na tvém zařízení zvlášť pro jejího příjemce. Plán rozhodne jednou a celý balíček dostanou všichni příjemci, každý v něm ale otevře jen svou část."
 who = "Několik jmenovaných lidí, každý s vlastním klíčem: rodina, společník, právník, editor. Každý dostane jen to, co je určené jemu."
 words = "Balíček pro více příjemců Multi-recipient package Balíček pro více příjemců · Šifrovaný balíček s jinou částí pro každého příjemce · Multi-recipient package · An encrypted package with a separate part for each recipient Výstupní konektory Soukromě doručit obsah"
 
@@ -662,7 +837,7 @@ use_cases = ["archive-handover", "recovery-after-outage", "no-node-agreement"]
 valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda nezávislých serverů a ochranná lhůta bez odvolání. Neshoda serverů znamená, že se nic nestane."
 visibility = "recipients"
 visibility_label = "jen příjemci"
-what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Ke každému určíš příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou, každému jen to, co je pro něj."
+what = "Vybereš dokumenty, které mají tví blízcí mít po ruce: kde je závěť, pojistky, smlouvy, praktické pokyny k domácnosti nebo k redakčnímu materiálu. Určíš i příjemce. Plán je předá, teprve až projde všemi podmínkami a ochrannou lhůtou. Jeden plán dnes předá všem příjemcům totéž; kdo má dostat něco jiného, potřebuje vlastní plán."
 who = "Lidé, které v plánu jmenuješ u konkrétních dokumentů: partner, dospělé dítě, právník, redaktor. Dostanou soubory nebo přístup k nim podle toho, jak předání nastavíš, a nic, co patří někomu jinému."
 words = "Předání soukromých dokumentů Private document handover Předání soukromých dokumentů · Předání závěti, smluv a pokynů jmenovaným lidem · Private document handover · Handing your will, contracts and instructions to named people Výstupní konektory Soukromě doručit obsah"
 
@@ -694,7 +869,7 @@ who = "Redaktor, právník nebo nezávislý správce, kterého jmenuješ. Každ�
 words = "Šifrovaný archiv Encrypted archive Šifrovaný archiv · Šifrovaný archiv důkazů pro novináře nebo právníka · Encrypted archive · An encrypted evidence archive for an editor or a lawyer Výstupní konektory Soukromě doručit obsah"
 
 [[extra.items]]
-description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Každý jen to, co jsi vybral pro něj, a každý jen jednou."
+description = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde všemi podmínkami. Jeden výběr patří do jednoho plánu a předá se jen jednou."
 family = "release"
 group = "documents"
 group_label = "Dokumenty a média"
@@ -716,7 +891,7 @@ use_cases = ["archive-handover", "recovery-after-outage", "confidential-bundle"]
 valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility = "recipients"
 visibility_label = "jen příjemci"
-what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Ke každému výběru určíš příjemce. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta."
+what = "Vybereš alba a videa, která mají zůstat lidem, na kterých ti záleží: dětství dětí, svatbu, cesty. Určíš i příjemce; jeden plán dnes předá všem totéž, takže jiný výběr pro někoho dalšího znamená další plán. Plán je předá, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta."
 who = "Rodina a přátelé, které jmenuješ u konkrétních alb. Dostanou kopii vybraných fotek a videí nebo časově omezený přístup k nim; nic dalšího z tvého úložiště neuvidí."
 words = "Předání fotek a videí Photo and video delivery Předání fotek a videí · Rodinné fotky a videa pro blízké, až nebudeš moct · Photo and video delivery · Family photos and videos for your people, when you no longer can Výstupní konektory Soukromě doručit obsah"
 
@@ -743,7 +918,7 @@ use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta bez odvolání."
 visibility = "recipients"
 visibility_label = "jen příjemci"
-what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce nejdřív dostane oznámení, že na něj vzkaz čeká, a pustí si ho, až bude chtít."
+what = "Někdy je hlas víc než dopis. Nahraješ vzkaz pro konkrétního člověka a plán ho drží zavřený. Předá ho, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Příjemce si ho pustí, až bude chtít; že na něj jednou může čekat, mu řekni předem sám."
 who = "Lidé, pro které vzkaz nahraješ: děti, partner, rodiče, přátelé. Každý dostane jen svou nahrávku. Dobré je, když o ní nejdřív dostanou oznámení, ne rovnou přehrávání."
 words = "Osobní nahrávka Personal recording Osobní nahrávka · Zvukový nebo video vzkaz pro blízké na později · Personal recording · A voice or video message for your people, for later Výstupní konektory Soukromě doručit obsah"
 
@@ -821,10 +996,10 @@ status_label = "popsáno"
 title = "E-mailová zpráva"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Bezpečnostní upozornění u večerní procházky je jiný účinek: má podmínky mírnější, ale pevně daný text. Aktivita na tvých účtech, kliknutí na odkaz ani potvrzení o přečtení nic nespouští a nic nepotvrzují."
 visibility = "recipients"
 visibility_label = "jen příjemci"
-what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé servery a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Každý příjemce dostane svou zprávu jednou."
+what = "Zprávu napíšeš teď, v klidu, a určíš, komu patří. Plán ji odešle, teprve až ověří tvé mlčení, shodnou se přátelé i nezávislé servery a uplyne ochranná lhůta, během níž to celé můžeš podepsaným odvoláním zastavit. Příjemci jednoho plánu dostanou stejnou zprávu a jen jednou; zpráva pro někoho dalšího patří do vlastního plánu."
 who = "Dostanou ji lidé, které v plánu jmenuješ: partner, sestra, redaktor, právník. Každý dostane jen text určený jemu. Kdo v plánu není, nedostane nic, ani kopii. Příjemci uvidí obyčejný e-mail z adresy, kterou plán používá, ne z tvé schránky."
 words = "E-mailová zpráva Email message E-mailová zpráva · Automatický e-mail blízkým, když se přestaneš ozývat · Email message · An automatic email to your people if you stop checking in · e-mail · email · mail · pošta Výstupní konektory Upozornit člověka nebo tým"
 
@@ -848,7 +1023,7 @@ status_label = "popsáno"
 title = "SMS s oznámením o vyzvednutí"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Předání důvěrného balíku a odvolání v ochranné lhůtě", "Nedosažená shoda serverů vede na pauzu"]
 use_cases = ["archive-handover", "confidential-bundle", "no-node-agreement"]
-valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku, obvykle spolu s předáním, na které upozorňuje: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
+valid = "Spustí ji jen rozhodnutí plánu podle pravidla tohoto účinku. Jeden cyklus dnes provede jediný účinek, proto SMS upozorňuje na něco, co už na domluveném místě leží. Platí pro ni: ověřené mlčení, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Doručenka od operátora neznamená, že si to příjemce přečetl, a nic nepotvrzuje."
 visibility = "recipients"
 visibility_label = "jen příjemci"
 what = "SMS je jen zvonek u dveří. Řekne příjemci, že pro něj něco čeká, a připomene mu, kde a jak si to vyzvedne: na místě, které zná z dřívější domluvy, a s něčím, co má jen on. Samotná zpráva, dopis ani dokument v SMS nikdy nejsou."
@@ -902,7 +1077,7 @@ status_label = "popsáno"
 title = "Oznámení týmu"
 use_case_titles = ["Předání digitálního archivu určenému příjemci", "Nedosažená shoda serverů vede na pauzu", "Stejné mlčení, opatrnější pravidlo"]
 use_cases = ["archive-handover", "no-node-agreement", "cautious-policy"]
-valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku. Pro tým bývá podmínka mírnější než pro předání osobních věcí, ale pořád platí: ověřené mlčení na zdravých kanálech a ochranná lhůta. Tvoje neaktivita ve Slacku sama nic nespouští."
+valid = "Spustí ho jen rozhodnutí plánu podle pravidla tohoto účinku. Podmínky jsou stejné jako pro předání: ověřené mlčení na zdravých kanálech, shoda přátel, shoda serverů a ochranná lhůta bez odvolání. Tvoje neaktivita ve Slacku sama nic nespouští."
 visibility = "restricted"
 visibility_label = "omezený okruh"
 what = "Plán pošle do kanálu tvého týmu předem připravenou zprávu: že nejsi k zastižení, kdo teď co přebírá a kde je postup pro předání služeb. Tým tak neztratí dny hádáním, proč neodpovídáš."
@@ -937,7 +1112,7 @@ who = "Jeden nebo dva lidé, kteří tě znají a mohou tě rychle zkontrolovat:
 words = "Nouzová eskalace Emergency escalation Nouzová eskalace · Upozornění nouzovému kontaktu, že se neozýváš · Emergency escalation · Alerting your emergency contact when you stop answering Výstupní konektory Upozornit člověka nebo tým"
 
 [[extra.items]]
-description = "Napiš dopisy svým blízkým teď. Každý dopis dostane jen jeho adresát a jen tehdy, když plán projde všemi podmínkami a ochrannou lhůtou."
+description = "Napiš dopisy svým blízkým teď. Každý dopis patří do vlastního plánu a odejde jen tehdy, když ten projde všemi podmínkami a ochrannou lhůtou."
 family = "release"
 group = "messages"
 group_label = "Zprávy a upozornění"
@@ -959,7 +1134,7 @@ use_cases = ["archive-handover", "confidential-bundle", "recovery-after-outage"]
 valid = "Spustí je jen rozhodnutí plánu podle pravidla tohoto účinku: ověřené mlčení na zdravých kanálech, potvrzení přátel podle prahu, shoda serverů a ochranná lhůta, která uplynula bez odvolání. Pro dopisy si můžeš nastavit přísnější podmínky než pro praktické vzkazy."
 visibility = "recipients"
 visibility_label = "jen příjemci"
-what = "Napíšeš dopisy lidem, na kterých ti záleží, každý zvlášť. Plán je drží zavřené a předá je, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Každý dopis dostane jen jeho adresát, jednou."
+what = "Napíšeš dopisy lidem, na kterých ti záleží, každý zvlášť. Plán je drží zavřené a předá je, teprve až ověří tvé mlčení, shodnou se přátelé i servery a uplyne ochranná lhůta. Aby dopis četl jen jeho adresát, patří každý do vlastního plánu: jeden plán dnes předá všem příjemcům totéž."
 who = "Děti, partner, rodiče, přátelé: každý adresát dostane svůj dopis a nic víc. O dopisech ostatních se nedozví, pokud mu to sám nenapíšeš."
 words = "Osobní dopisy Personal letters Osobní dopisy · Dopisy na rozloučenou, které dostane jen ten, komu patří · Personal letters · Farewell letters that reach only the person they are for Výstupní konektory Soukromě doručit obsah"
 
@@ -1310,7 +1485,7 @@ use_cases = ["archive-handover", "cautious-policy", "friend-confirmation"]
 valid = "Pravidlo tohoto efektu: prokázané ticho, potvrzení přátel, souhlas koordinátorů a ochranná lhůta. Teprve pak plán kontaktu napíše. Samotný přístup pak ještě hlídá čekací lhůta správce hesel."
 visibility = "restricted"
 visibility_label = "omezený okruh"
-what = "Řada správců hesel umí nouzový přístup: určíš důvěryhodnou osobu, ta může o přístup k trezoru požádat a po čekací lhůtě, kterou jsi nastavil, ho dostane, pokud žádost mezitím neodmítneš. Plán tu nic nepředává. Jen jmenované osobě ve správný chvíli řekne, že je čas o přístup požádat, a správce hesel pak rozhodne podle vlastních pravidel."
+what = "Řada správců hesel umí nouzový přístup: určíš důvěryhodnou osobu, ta může o přístup k trezoru požádat a po čekací lhůtě, kterou jsi nastavil, ho dostane, pokud žádost mezitím neodmítneš. Plán tu nic nepředává. Jen jmenované osobě ve správnou chvíli řekne, že je čas o přístup požádat, a správce hesel pak rozhodne podle vlastních pravidel."
 who = "Nouzový kontakt, kterého jsi nastavil přímo ve správci hesel a který má u téže služby vlastní účet."
 words = "Nouzový přístup ke správci hesel Password manager emergency access Nouzový přístup ke správci hesel · Nouzový přístup ke správci hesel bez předání hesla · Password manager emergency access · Password manager emergency access, with no password handed over · heslo · password · hesel · hesla · přihlašovací údaje Výstupní konektory Předat přístup nebo obnovu"
 
@@ -1346,19 +1521,14 @@ path = "konektory/detekce/"
 title = "Konektory detekce"
 
 [[extra.tags]]
-id = "trusted-people"
-path = "temata/lide-kterym-veris/"
-title = "Lidé, kterým věříš"
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
 
 [[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "silence"
-path = "temata/ticho-a-nejistota/"
-title = "Ticho a nejistota"
+id = "handover"
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
 
 [[extra.tree]]
 alt = "alert-a-person-or-a-team"

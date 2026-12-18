@@ -170,6 +170,10 @@ id = "simulate-plan"
 path = "en/actions/simulate-a-plan/"
 title = "Simulate a plan: a whole cycle as a dry run, step by step"
 
+[[extra.read_in]]
+path = "en/connectors/detection/scheduled-heartbeat/"
+title = "A scheduled heartbeat, and why automation cannot confirm you"
+
 [[extra.related]]
 key = "people"
 title = "People and roles"
@@ -247,7 +251,7 @@ key = "features"
 title = "Features"
 
 [[extra.related.items]]
-description = "Every reply must belong to your plan, this cycle and this challenge, signed with your key. Account activity or an opened link confirms nothing."
+description = "Every reply must belong to your plan, this cycle and this challenge, and carry your signature or the right code. Account activity or an opened link confirms nothing."
 id = "evidence-verification"
 path = "en/features/evidence-verification/"
 status = "implemented"

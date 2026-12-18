@@ -1,0 +1,105 @@
+# GitHub release: the long text of the page (rule project.long-texts-follow-a-skeleton).
+schema = "grand-finale.article/v1"
+
+cs.checklist = [
+  "Rozhodni, jestli chceš vydat program, nebo jen napsat lidem vzkaz.",
+  "Nech připravené soubory nainstalovat někoho, kdo projekt nikdy neviděl.",
+  "Po každém vlastním vydání se podívej, co starého ještě leží v plánu.",
+  "Ověř použité knihovny na známé chyby těsně před podpisem.",
+  "Zjisti, odkud lidé tvůj program doopravdy stahují.",
+]
+en.checklist = [
+  "Decide whether you want to release a program or only leave people a message.",
+  "Have the prepared files installed by someone who has never seen the project.",
+  "After each release of your own, look at what old one still lies in the plan.",
+  "Check the libraries you use for known flaws just before you sign.",
+  "Find out where people really download your program from.",
+]
+
+[[section]]
+id = "day"
+cs.title = "Večer, kdy Eva zůstává u počítače"
+en.title = "The evening Eva stays at her computer"
+cs.body = """
+Když Eva vydá novou verzi, nikam ten večer nejde. Ví, že první hlášení chodí brzy. Jednou se převod map zasekne na starém systému, jindy v balíčku chybí soubor. Opraví to, nebo vydání stáhne, a většina lidí si ničeho nevšimne. Tahle hlídka k vydání patří, i když ji nikdo nikde nepopisuje.
+
+Vydání z plánu by vyšlo bez ní. Program by se dostal ke stovkám lidí přesně ve chvíli, kdy na hlášení nemá kdo odpovědět. Někomu přepíše pracovní soubory a on napíše do prázdna. Kdo má instalaci zautomatizovanou, pozná novou verzi až podle toho, že něco přestalo fungovat. Smazat vydání nepomůže, u něj už nainstalované je.
+
+Do plánu proto patří jen to, co už hlídku přežilo. Nejlepší kandidát je verze, kterou lidé nějakou dobu používají, s novým vzkazem. Nejhorší je ta, do které Eva na poslední chvíli přidala všechno, co nestihla. Jak vypadá zkouška, kterou má smysl opakovat, popisuje lekce o [procvičení plánu předem](lesson:rehearse-then-review).
+"""
+en.body = """
+When Eva publishes a new version, she goes nowhere that evening. She knows the first reports come early. Once the map conversion gets stuck on an old system, another time a file is missing from the package. She fixes it or withdraws the release, and most people notice nothing. This watch is part of a release, although nobody describes it anywhere.
+
+A release from the plan would go out without it. The program would get to hundreds of people at the very moment when there is nobody to answer their reports. It overwrites somebody's working files, and they write into the void. Those who have automated the installation learn of the new version only when something stops working. Deleting the release does not help them, on their computer it is already installed.
+
+So only what has already survived such a watch belongs in the plan. The best candidate is a version people have been using for some time, with a new message. The worst is one into which Eva put, at the last moment, everything she had not got round to. What kind of trial is worth repeating is described in the lesson on [practising a plan beforehand](lesson:rehearse-then-review).
+"""
+
+[[section]]
+id = "choose"
+cs.title = "Vydáváš program, nebo vzkaz?"
+en.title = "Are you releasing a program or a message?"
+cs.body = """
+Vydání umí dvě věci najednou a často je potřeba jen jedna. Chceš-li uživatelům říct, že projekt převzal Marek, nepotřebuješ k tomu nové soubory ke stažení. Postačí [stránka projektu](connector:pages-publication) nebo věta v popisu repozitáře. Tu si přečte i člověk, který o vydáních nic neví, a nikomu se kvůli ní nic nespustí.
+
+Program vydávej, jen když je v něm oprava, bez které se lidé neobejdou. I pak si polož otázku, proč by to měl dělat plán. Marek může dostat [přístup k repozitáři](connector:collaborator-access), opravy vydat sám a zůstat u toho, když se něco pokazí. Má oči, plán ne.
+
+Pro plán mluví jediný případ: nikdo další není a hotová verze by jinak nikdy nevyšla. Jenže pak je nejlevnější vydat ji hned. Oprava, která leží v plánu, zatím nikomu nepomáhá. A dokud je Eva na příjmu, může ještě sama opravit to, co se při vydání pokazí.
+"""
+en.body = """
+A release can do two things at once, and often only one is needed. If you want to tell users that Marek has taken the project over, you need no new files to download for that. The [project's page](connector:pages-publication) or a sentence in the repository's description will do. It can be read by somebody who knows nothing of releases, and it makes nothing run on anyone's computer.
+
+Release a program only if it holds a fix people cannot do without. Even then, ask why a plan should do it. Marek can be given [access to the repository](connector:collaborator-access), publish the fixes himself and stay around when something goes wrong. He has eyes, the plan has none.
+
+One case speaks for the plan: there is nobody else, and the finished version would otherwise never come out. But then the cheapest thing is to release it now. A fix lying in a plan helps nobody in the meantime. And while Eva is around, she can still repair by herself whatever goes wrong with the release.
+"""
+
+[[section]]
+id = "trouble"
+cs.title = "Verze 3.0 vyjde až po verzi 3.1"
+en.title = "Version 3.0 comes out after version 3.1"
+cs.body = """
+Eva uloží verzi 3.0 do plánu. Ozývá se dál, projekt žije a na jaře vydá 3.1, která opravuje vážnou chybu. Na plán si nevzpomene. Kdyby se pak odmlčela, vyšla by jako poslední stará trojka, i s tou chybou. Kdo stahuje to nejnovější podle data, vrátí se o krok zpátky a bude přesvědčený, že si polepšil.
+
+Kontrola otisku tomu nezabrání. Ta hlídá, že se soubory od podpisu nezměnily, ne že jsou pořád dobré. Stejně potichu zestárne i použitá knihovna, ve které se mezitím našla díra. Připravené vydání je přesně tak bezpečné jako v den, kdy vzniklo.
+
+Pomůže jediný zvyk: plán otevři vždy ve stejný den jako nové vydání. Starou verzi z něj buď vyhoď, nebo ji vyměň a [plán znovu podepiš](rule:authorized-revision). Když na to zapomeneš, zbývá už jen [odvolání v ochranné lhůtě](guide:stand-down).
+"""
+en.body = """
+Eva puts version 3.0 into the plan. She keeps checking in, the project is alive, and in spring she publishes 3.1, which fixes a serious bug. She does not think of the plan. If she then fell silent, the old 3.0 would be the last to come out, bug and all. Anyone who takes whatever is newest by date goes a step back and believes they have moved forward.
+
+The fingerprint check does not prevent it. It makes sure the files have not changed since the signature, not that they are still good. A library in use ages just as quietly when a hole is found in it. A prepared release is exactly as safe as on the day it was made.
+
+One habit helps: open the plan on the same day as you publish something new. Either throw the old version out, or replace it and [sign the plan again](rule:authorized-revision). If you forget, all that is left is a [stand-down during the hold](guide:stand-down).
+"""
+
+[[section]]
+id = "today"
+cs.title = "Koncept, který si nainstaluje někdo cizí"
+en.title = "A draft installed by a stranger"
+cs.body = """
+Tahle verze žádné vydání nezveřejní a ani ho nesimuluje. V ukázce [Petra zastaví předání během lhůty](simulation:confidential-bundle), a to je pohyb, který by se Evě hodil: zastavit něco, co už je připravené odejít ven.
+
+Samotné vydání si připrav už dnes. GitHub umí uložit vydání jako koncept. Veřejnost ho nevidí, lidé s právem zápisu do repozitáře ano. Nahraj tam soubory. Pak je i s poznámkami pošli někomu, kdo projekt nezná, ať je nainstaluje jen podle nich. Koncept sám neuvidí a právo zápisu mu kvůli zkoušce nedávej. Nic mu neříkej. Místo, kde se poprvé zeptá, je věta, která v poznámkách chybí.
+
+Pak poznámky přečti očima člověka, který na tom nástroji stojí. Potřebuje vědět, co funguje, co už opravovat nikdo neslíbil a kde se ptát. O Markovi napiš jen to, na co kývl. Převzetí projektu, o kterém se Marek dozví z vydání, není předání. Co všechno s ním probrat, rozebírá stránka pro [správce projektů](audience:maintainers-founders).
+"""
+en.body = """
+This version publishes no release and does not even simulate one. In the sample run [Petra stops a handover during the hold](simulation:confidential-bundle), and that is a move Eva could use: stopping something that is all set to go out.
+
+The release itself you can prepare today. GitHub can save a release as a draft. The public does not see it, people with write access to the repository do. Upload the files there. Then send them with the notes to someone who does not know the project, to install by the notes alone. They cannot see the draft itself, and do not give them write access for a trial. Tell them nothing. The point where they first ask is the sentence missing from your notes.
+
+Then read the notes with the eyes of somebody who relies on the tool. They need to know what works, what nobody has promised to fix any more, and where to ask. Write about Marek only what he has agreed to. A takeover that Marek learns of from a release is no handover. What to go through with him is covered on the page for [project maintainers](audience:maintainers-founders).
+"""
+
+[[question]]
+cs.q = "Dostane se vydání i k lidem, kteří instalují z registru balíčků?"
+en.q = "Will the release get to people who install from a package registry too?"
+cs.a = "Samo od sebe nemusí. Registr je jiné místo s vlastními právy a vydání na GitHubu do něj balíček nahraje, jen když to máš zautomatizované. Kdo další smí vydávat tam, nastav zvlášť. Na crates.io třeba [přidáním dalšího vlastníka](out:cargo-owners)."
+en.a = "Not necessarily by itself. A registry is another place with rights of its own, and a GitHub release uploads a package there only if you have automated it. Set up separately who else may publish there. On crates.io, for instance, you [add another owner](out:cargo-owners)."
+
+[[question]]
+cs.q = "Mám v poznámkách vysvětlit, proč se neozývám?"
+en.q = "Should the notes explain why I am not responding?"
+cs.a = "Ne. Až to budeš psát, důvod znát nebudeš, a čtenáři by tvůj odhad vzali jako zprávu. Ani plán důvod nezná, ví jen, že [tě dost lidí nezastihlo](guide:quorum-reached). Napiš to, co bude platit v každém případě: co od projektu čekat a co už ne."
+en.a = "No. When you write them you will not know the reason, and readers would take your guess for news. The plan does not know it either, only that [enough people could not get hold of you](guide:quorum-reached). Write what will be true in any case: what to expect of the project and what not to."

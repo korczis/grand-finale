@@ -44,6 +44,93 @@ id = "recipient-and-control"
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
 
+[extra.article]
+characters = 4231
+checklist = ["U každé věty si poznač, jestli jsi to viděl sám, nebo slyšel od někoho.", "Spočítej, kolik lidí mohlo takový text napsat. Je-li jich pár, není anonymní.", "Zeptej se těch, kdo se v textu poznají, co by jim zveřejnění udělalo.", "Dej text editorovi nebo právníkovi dřív, než ho uvidí jakýkoli plán.", "Projdi vlastnosti hotového souboru na svém počítači: jméno autora, místo a starší úpravy."]
+minutes = 4
+outside = ["https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders"]
+title = "Podrobně: kdy se hodí a kdy ne"
+
+[[extra.article.links]]
+path = "temata/bezpecne-predani/"
+title = "Bezpečné předání"
+
+[[extra.article.links]]
+path = "konektory/predani/predani-soukromych-dokumentu/"
+title = "Předání závěti, smluv a pokynů jmenovaným lidem"
+
+[[extra.article.links]]
+path = "lide/prijemce/"
+title = "Příjemce: ten, komu je účinek určený"
+
+[[extra.article.links]]
+path = "konektory/predani/verejny-archiv-dukazu/"
+title = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+
+[[extra.article.links]]
+path = "pravidla/atestace-pritele/"
+title = "Přítel potvrzuje pod vlastní identitou"
+
+[[extra.article.links]]
+path = "architektura/model-hrozeb/"
+title = "Model hrozeb a soukromí"
+
+[[extra.article.links]]
+path = "simulace/opatrna-politika/"
+title = "Simulace: Stejné mlčení, opatrnější pravidlo"
+
+[[extra.article.links]]
+path = "pro-koho/obhajci-lidskych-prav/"
+title = "Obhájci lidských práv: cizí odpověď neprojde"
+
+[[extra.article.questions]]
+a = "Můžeš na stejném místě vydat opravu. Původní text ale koluje dál a k části čtenářů se oprava nedostane. Jestli už dnes tušíš větu, kterou bys chtěl jednou brát zpátky, vyškrtni ji hned."
+q = "Můžu prohlášení po vydání odvolat?"
+
+[[extra.article.questions]]
+a = "Protože pak za něj neodpovídá nikdo. Každá redakce může spoléhat na to, že zdroje prověřila jiná, a vyhraje ta nejrychlejší. Vyber jednu, promluv si s ní a zeptej se, jak zachází s lidmi, které jde v textu poznat."
+q = "Proč ho neposlat rovnou všem redakcím?"
+
+[[extra.article.sections]]
+body = """
+Jana má sepsáno, co viděla v táboře na hranici. Klidný tón, žádná jména. Teď si to zkus přečíst jako někdo, kdo v tom táboře velí. Je z textu poznat, u které brány to bylo? Kdo měl zrovna službu? Kolik cizích lidí tudy toho dne prošlo? Z nevinné stránky je rázem seznam, na kterém stojí Jana, její kolega a všichni, kdo s ní mluvili.
+
+Jana může odjet domů, lidé z tábora ne. První čtenář by proto neměl hledat překlepy, ale místa, kde se někdo pozná. Hodí se k tomu ten, kdo tábor zná, i Ondra, který ho nezná a uvidí jen to, co je opravdu napsané.
+
+Z takového čtení často vzejdou verze dvě: přesná pro toho, kdo má věc vyšetřit, a obecnější pro veřejnost. A mnohdy se ukáže, že práci odvede ta první. Co všechno by muselo platit, než [plán](/grand-finale/slovnik/#plan) cokoli pustí z ruky, shrnuje téma [bezpečné předání](/grand-finale/temata/bezpecne-predani/)."""
+id = "article-day"
+title = "Jedna strana beze jmen, a přesto seznam"
+
+[[extra.article.sections]]
+body = """
+Podepsané prohlášení něco váží. Stojí za ním určitý člověk a novinář ví, koho se ptát. Zároveň je odtud blízko k tvé práci, k vízu i k příbuzným. Nepodepsané chrání víc, jenže se mu bude méně věřit. Otisk souboru tenhle rozpor nevyřeší. Dokáže, že všichni četli stejný text, ne kdo ho napsal ani že je pravdivý.
+
+Jestli jméno k věci patří a unese ho každý, koho se dotkne, je veřejné prohlášení poctivá cesta. Když ho tam dát nemůžeš, předej text raději [soukromě vybraným lidem](/grand-finale/konektory/predani/predani-soukromych-dokumentu/). Editor se může zaručit, že autora zná, aniž by ho jmenoval. Platíš tím, že o dalším osudu textu rozhoduje [příjemce](/grand-finale/lide/prijemce/), ne ty.
+
+A pokud chceš doložit víc než svoje slovo, nelep k prohlášení přílohy. Právě v nich bývá cizích lidí nejvíc. Na ty pamatuje [veřejný archiv důkazů](/grand-finale/konektory/predani/verejny-archiv-dukazu/) s vlastními, tvrdšími podmínkami."""
+id = "article-choose"
+title = "Má pod textem být tvoje jméno?"
+
+[[extra.article.sections]]
+body = """
+Představ si, že Jana zvolí cestu beze jména. Soubor je čistý, styl uhlazený, a prohlášení má vyjít samo, až se ona přestane ozývat. Jenže kolegové vědí, kdo jim právě zmizel z dohledu. Stačí dát vedle sebe dvě data a autorka je známá. A s ní i okruh lidí, se kterými mluvila.
+
+Lepší čištění souboru to nespraví. Plyne to z celé myšlenky plánu: spouští ho ticho jednoho člověka. Anonymní text k takovému spouštěči nepatří. Buď ho podepiš, nebo ho dej někomu, kdo si den vydání zvolí sám a nezávisle na tobě.
+
+Ještě těžší je chvíle, kdy mlčíš, protože tě někdo drží. Hlasitý text ti tehdy může uškodit víc než ticho. Ty ho nezastavíš a [přátelé, kteří tě nezastihli](/grand-finale/pravidla/atestace-pritele/), podepíšou pravdu, jenže tím plán posunou dál. Důvod tvého mlčení plán nerozliší, přiznává to i [model hrozeb](/grand-finale/architektura/model-hrozeb/). Posoudit ho může jen člověk, který se v takových věcech vyzná. Pomáhají s tím třeba [Front Line Defenders](https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders), a nejlepší je promluvit si s nimi ještě před cestou."""
+id = "article-trouble"
+title = "Den vydání prozradí autora"
+
+[[extra.article.sections]]
+body = """
+Plán dnes žádný dokument nezveřejní a simulace tenhle krok nemá. Nehotový je i podpis editora, bez kterého by Jana nic pustit nechtěla, a soubor za tebe nikdo nevyčistí. S ničím z toho tedy nepočítej, ani v duchu.
+
+Vyzkoušet můžeš zásadu, že bez jistoty se nic nestane. V [Tomášově opatrném běhu](/grand-finale/simulace/opatrna-politika/) chybí jediný podpis a plán stojí. Udělej totéž s papírem v ruce. Dej text třem lidem, kterým věříš: tomu, kdo byl u toho, tomu, kdo rozumí právu, a někomu, kdo o věci nic neví. Čtěte ho spolu a kopii nikomu nenechávej. Od každého chceš jedinou věc, a to větu, kvůli které by text nevydal. Kdo žádnou nenajde, četl moc rychle.
+
+Škrtnuté věty nezahazuj. Ulož je zvlášť pro editora, protože v nich často leží to, co jde ověřit. A počítej s tím, že lidi z textu plán neochrání. Nechrání ani klienty a spisy [právničky z jiného příběhu](/grand-finale/pro-koho/obhajci-lidskych-prav/), jen u ní pozná podvrženou odpověď. Když dva čtenáři nezávisle ukážou na stejnou větu, vyškrtni ji bez debaty."""
+id = "article-today"
+title = "Tři čtenáři a jedna zakázaná věta"
+
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
@@ -319,41 +406,26 @@ id = "trusted-people"
 path = "temata/lide-kterym-veris/"
 title = "Lidé, kterým věříš"
 
-[[extra.tags]]
-id = "own-rules"
-path = "temata/vlastni-pravidla/"
-title = "Tvoje pravidla a meze"
-
-[[extra.tags]]
-id = "stopping"
-path = "temata/kdy-jde-vse-zastavit/"
-title = "Kdy jde vše zastavit"
-
-[[extra.tags]]
-id = "handover"
-path = "temata/bezpecne-predani/"
-title = "Bezpečné předání"
-
 [extra.task]
 path = "konektory/predani/#zverejnit-pripraveny-obsah"
 title = "Zveřejnit připravený obsah"
 
 [extra.text]
-configure = ["Napiš dokument a nech ho přečíst editora nebo právníka.", "Odstraň metadata souborů a podrobnosti, podle kterých by šlo poznat zdroje nebo jiné lidi.", "Nastav nejdřív soukromé předání a zveřejnění až po něm.", "Nastav pro zveřejnění přísnější a nezávislé podmínky, třeba potvrzení editora.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
+configure = ["Napiš dokument a nech ho přečíst editora nebo právníka.", "Odstraň metadata souborů a podrobnosti, podle kterých by šlo poznat zdroje nebo jiné lidi.", "Soukromé předání dej do vlastního plánu s kratším oknem; jeden cyklus dnes provede jediný účinek.", "Nastav pro zveřejnění přísnější a nezávislé podmínky, třeba potvrzení editora.", "Vyzkoušej v simulaci opatrnou politiku, která v nejasné situaci zvolí bezpečnější cestu."]
 demo = "Simulace opatrné politiky ukazuje, jak pravidlo plánu v nejasné situaci zvolí bezpečnější cestu a nic nezveřejní. Samotné zveřejnění simulace zatím nemodeluje."
 failure = "Když místo zveřejnění nahrání odmítne nebo je nedostupné, nic se nezveřejní a plán zapíše výsledek s důvodem. Když se obsah neshoduje s otiskem v plánu, efekt se nespustí. Plán nehledá jiné místo sám od sebe."
 inputs = ["schválený plán s pravidlem pro tento efekt", "očištěný dokument s otiskem obsahu"]
 interacts = "Přichází po soukromém předání dokumentů editorovi nebo právníkovi. Rozsáhlejší materiál s přílohami patří do veřejného archivu důkazů, krátký odkaz může nést článek nebo příspěvek."
 name = "Zveřejnění dokumentu"
-not_built = "Konektor je zatím jen navržený: simulace zveřejnění dokumentu nemodeluje a skutečný nosič neexistuje, takže nic nevyjde. Automatické odstranění metadat také ještě není postavené."
+not_built = "Konektor je zatím jen navržený: simulace zveřejnění dokumentu nemodeluje a skutečný nosič neexistuje, takže nic nevyjde. Podepsaný souhlas editora, rozdělení klíčů mezi víc lidí ani automatické odstranění metadat také ještě nejsou postavené."
 outputs = ["veřejný dokument s otiskem k ověření", "záznam v deníku efektů s odpovědí místa zveřejnění"]
 payload = ["prohlášení, otevřený dopis nebo zpráva", "otisk obsahu, podle kterého si čtenáři ověří pravost"]
 permissions = ["Přístup k místu zveřejnění s právem nahrát jen tento dokument.", "Přístupový údaj je zašifrovaný pro hostitele plánu a nikdy neleží na veřejné stránce.", "Dokument čeká zašifrovaný; v čitelné podobě existuje až ve chvíli zveřejnění."]
 pipeline = ["Schválený plán", "Vyhodnocení důkazů", "Nezávislá autorizace", "Zveřejnění dokumentu", "Záznam výsledku"]
 retention = "Do neměnného deníku efektů se zapíše otisk dokumentu, kde vyšel, čas, důkazy a odpověď místa zveřejnění. Každý efekt se zapíše jen jednou."
-story = "Jana pracuje pro humanitární organizaci a má sepsané prohlášení o tom, co viděla v táboře na hranici. Plán nastaví tak, aby prohlášení nejdřív dostal soukromě editor Ondra, a zveřejnilo se až s jeho podepsaným souhlasem. Ondra při čtení upozorní, že soubor v metadatech nese jméno jejího kolegy z tábora. Jana soubor očistí a teprve tu verzi zapíše do plánu."
+story = "Jana pracuje pro humanitární organizaci a má sepsané prohlášení o tom, co viděla v táboře na hranici. Chce, aby ho nejdřív četl editor Ondra a aby se bez jeho podepsaného souhlasu nezveřejnilo; takový souhlas zatím existuje jen jako návrh, a tak mu text pošle sama. Ondra při čtení upozorní, že soubor v metadatech nese jméno jejího kolegy z tábora. Jana soubor očistí a teprve tu verzi zapíše do plánu."
 story_title = "Prohlášení, které čeká na editora"
-threats = "Zveřejnění je nevratné: dokument se stáhne, ocituje a zrcadlí a pozdější smazání kopie nevrátí. Dokument může prozradit zdroje nebo další lidi: jména, podrobnosti, styl psaní, ale i metadata souboru, jako je autor, historie úprav nebo poloha ve fotkách; před schválením je očisti. Někdo tě může nutit, aby dokument vyšel dřív, nebo naopak, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním, rozdělení klíčů mezi víc lidí před druhým. Podvržená verze nepůjde vydávat za tvou, protože otisk schváleného dokumentu je v plánu."
+threats = "Zveřejnění je nevratné: dokument se stáhne, ocituje a zrcadlí a pozdější smazání kopie nevrátí. Dokument může prozradit zdroje nebo další lidi: jména, podrobnosti, styl psaní, ale i metadata souboru, jako je autor, historie úprav nebo poloha ve fotkách; před schválením je očisti. Někdo tě může nutit, aby dokument vyšel dřív, nebo naopak, aby nevyšel; nezávislé podmínky a podepsané odvolání během zadržení chrání před prvním; před druhým by chránilo rozdělení klíčů mezi víc lidí, které je zatím jen návrh. Podvržená verze nepůjde vydávat za tvou, protože otisk schváleného dokumentu je v plánu."
 timing = "Dokument je veřejný hned po nahrání. Plán už nic dalšího nedělá; zda ho někdo převezme nebo okomentuje, neovlivní."
 valid = "Spustí ho jen schválený plán, když jeho pravidlo pro tento efekt řekne ano: ticho na kanálech s prokázaným zdravím, potvrzení přátel v kvoru, shoda nezávislých koordinátorů a uplynulá lhůta zadržení. Pro zveřejnění si nastav přísnější a nezávislé podmínky, třeba potvrzení od editora, který materiál už soukromě dostal."
 visibility_note = "Veřejné pro kohokoli. Stažené a zrcadlené kopie zůstanou i po smazání."
