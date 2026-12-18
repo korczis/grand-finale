@@ -23,6 +23,8 @@ mod exceptions;
 mod stories;
 #[path = "glossary.rs"]
 mod glossary;
+#[path = "lessons.rs"]
+mod lessons;
 #[path = "templates.rs"]
 pub mod templates;
 
@@ -543,6 +545,8 @@ struct Lesson {
     features: Vec<String>,
     audiences: Vec<String>,
     connectors: Vec<String>,
+    choice: Vec<lessons::Choice>,
+    proof: lessons::Proof,
     cs: LessonText,
     en: LessonText,
 }
@@ -554,7 +558,6 @@ struct LessonText {
     description: String,
     body: String,
     prompt: String,
-    answer: String,
 }
 
 struct Registry {
@@ -2495,7 +2498,31 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
             extra.insert("id".into(), json!(lesson.id));
             extra.insert("minutes".into(), json!(lesson.minutes));
             extra.insert("prompt".into(), json!(t.prompt));
-            extra.insert("answer".into(), json!(t.answer));
+            // The question's answers, and the recorded step that decides it.
+            let proof = reg
+                .use_cases
+                .iter()
+                .find(|u| u.id == lesson.proof.use_case)
+                .expect("checked");
+            let n = lessons::deciding_step(&lesson.proof, &ctx.sims[&proof.scenario].trace.events)
+                .expect("checked");
+            let link = ctx.link_use_case(&proof.id, lang);
+            let step = steps(ctx, &proof.scenario, lang).swap_remove(n - 1);
+            extra.insert(
+                "choices".into(),
+                json!(lesson
+                    .choice
+                    .iter()
+                    .map(|c| json!({"text": c.get(lang).text, "why": c.get(lang).why, "right": c.right}))
+                    .collect::<Vec<_>>()),
+            );
+            extra.insert(
+                "proof".into(),
+                json!({"title": link["title"], "path": format!("{}?step={n}#s{n}", link["sim"].as_str().unwrap_or_default()),
+                       "offset": step["offset"], "label": step["label"],
+                       "timeline": sim_summary(ctx, &proof.scenario, lang)["timeline"],
+                       "alt": format!("{}: {}", reg.ui(lang, "timeline"), link["title"].as_str().unwrap_or_default())}),
+            );
             // Each rehearsed situation is played on the page itself, from its own engine run.
             let mut cases: Vec<Value> = Vec::new();
             for id in &lesson.use_cases {
@@ -2861,9 +2888,18 @@ fn check_registry(ctx: &mut Ctx) {
                 }
             }
         }
+        let events = reg
+            .use_cases
+            .iter()
+            .find(|u| u.id == lesson.proof.use_case)
+            .and_then(|u| ctx.sims.get(&u.scenario))
+            .map(|s| s.trace.events.as_slice());
+        for p in lessons::problems(&lesson.choice, &lesson.proof, events) {
+            probs.push(format!("lesson '{}': {p}", lesson.id));
+        }
         for lang in LANGS {
             let t = lesson.get(lang);
-            if [&t.title, &t.description, &t.body, &t.prompt, &t.answer]
+            if [&t.title, &t.description, &t.body, &t.prompt]
                 .iter()
                 .any(|text| text.trim().is_empty())
             {

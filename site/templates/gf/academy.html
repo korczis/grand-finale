@@ -1,5 +1,6 @@
-{#- A lesson: educational copy, one no-JS self-check and its situations played in place: each card
-    and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). -#}
+{#- A lesson: educational copy, a question whose answers explain themselves without JavaScript, the
+    engine step that decides it, and its situations played in place: each card and each graph path
+    comes from that situation's own engine run (gfCases in js/gf-sim.js). -#}
 {% extends "base.html" %}
 {% block content %}
 {% include "gf/parts/crumbs.html" %}
@@ -15,10 +16,26 @@
     <section class="mt-8 rounded-xl border border-default bg-neutral-primary p-6" aria-labelledby="self-check-h" data-academy-self-check>
       <h2 id="self-check-h" class="text-xl font-bold text-heading">{{ trans(key="academy_question", lang=lang) }}</h2>
       <p class="mt-3 text-lg text-heading">{{ ex.prompt }}</p>
-      <details class="mt-4 rounded-base border border-default bg-neutral-secondary-soft p-4">
-        <summary class="min-h-11 cursor-pointer py-2 font-semibold text-fg-brand">{{ trans(key="academy_show_answer", lang=lang) }}</summary>
-        <p class="mt-3 leading-relaxed text-body">{{ ex.answer }}</p>
-      </details>
+      <p class="mt-2 text-base text-body">{{ trans(key="academy_pick", lang=lang) }}</p>
+      <ul class="mt-4 grid gap-3">
+        {%- for c in ex.choices %}
+        <li>
+          <details name="lesson-choice" class="rounded-base border border-default bg-neutral-secondary-soft open:bg-neutral-primary {% if c.right %}open:border-success{% else %}open:border-danger{% endif %}" data-academy-choice="{% if c.right %}right{% else %}wrong{% endif %}">
+            <summary class="flex min-h-11 cursor-pointer items-center rounded-base px-4 py-3 text-base font-medium text-heading focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium">{{ c.text }}</summary>
+            <div class="px-4 pb-4">
+              <p class="leading-relaxed text-body"><strong class="text-heading">{% if c.right %}{{ trans(key="academy_right", lang=lang) }}{% else %}{{ trans(key="academy_wrong", lang=lang) }}{% endif %}.</strong> {{ c.why }}</p>
+              {%- if c.right %}
+              <figure class="mt-4" data-academy-proof>
+                <figcaption class="text-base text-body">{{ trans(key="academy_proof", lang=lang) }}: <span class="font-mono">{{ ex.proof.offset }}</span> <strong class="text-heading">{{ ex.proof.label }}</strong></figcaption>
+                <img src="{{ base }}{{ ex.proof.timeline }}" alt="{{ ex.proof.alt }}" width="960" height="200" loading="lazy" class="mt-3 hidden w-full rounded-base border border-default sm:block">
+              </figure>
+              <a href="{{ base }}{{ ex.proof.path }}" class="mt-3 inline-flex min-h-11 items-center rounded-base bg-brand px-4 text-base font-semibold text-white hover:bg-brand-strong" data-academy-proof-link>{{ trans(key="academy_proof_open", lang=lang) }}</a>
+              {%- endif %}
+            </div>
+          </details>
+        </li>
+        {%- endfor %}
+      </ul>
     </section>
   </div>
   <aside class="min-w-0 xl:col-span-4">

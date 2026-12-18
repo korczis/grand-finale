@@ -8,7 +8,6 @@ weight = 6
 [extra]
 alt = "en/academy/rehearse-and-review/"
 alt_lang = "en"
-answer = "Ne. Simulace dokládá chování v testovaném scénáři se syntetickými daty, nikoli připravenost produkční služby."
 graphs = ["gen/graph/journalist-cautious.cs.json", "gen/graph/journalist.cs.json"]
 id = "rehearse-then-review"
 kind = "academy-lesson"
@@ -175,6 +174,21 @@ path = "scenare/vypadek-kontaktu/"
 sim = "simulace/vypadek-kontaktu/"
 title = "Výpadek kontaktu: neznámý stav místo eskalace"
 
+[[extra.choices]]
+right = false
+text = "Ano, engine rozhoduje pokaždé stejně."
+why = "Stejný vstup dá stejný výsledek, ale jen pro tuto situaci. Skutečné kanály ani šifrování simulace nepoužívá."
+
+[[extra.choices]]
+right = true
+text = "Ne, dokládá jen chování v této situaci."
+why = "Simulace dokládá chování v testovaném scénáři se syntetickými daty, nikoli připravenost produkční služby. I předání na konci je jen zápis, nic se neposílá."
+
+[[extra.choices]]
+right = false
+text = "Ano, když projdou všechny scénáře."
+why = "Ani všechny scénáře neověří to, co neobsahují: skutečné poskytovatele, klíče a lidi."
+
 [[extra.connectors]]
 description = "Skript, který se ozve každou hodinu, dokazuje jen to, že běží skript. Plán heartbeat zapíše jako činnost a za tvé potvrzení ho nikdy nepovažuje."
 id = "scheduled-heartbeat"
@@ -281,6 +295,14 @@ id = "recipient-and-control"
 minutes = 6
 path = "akademie/prijemce-a-kontrola/"
 title = "Urči příjemce, hranice a možnost odvolání"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+label = "Simulovaný účinek (nic se neodešle)"
+offset = "+12d1h"
+path = "simulace/obnova-po-ztrate-spojeni/?step=20#s20"
+timeline = "gen/timeline-partition-recovery.svg"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 
 [[extra.rules]]
 description = "Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru) podpis zneplatní a runtime se pozastaví."

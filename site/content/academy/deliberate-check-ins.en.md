@@ -8,7 +8,6 @@ weight = 2
 [extra]
 alt = "akademie/vedome-potvrzeni/"
 alt_lang = "cs"
-answer = "No. It does not prove a deliberate reply from an authorized person to this particular challenge and cycle."
 graphs = ["gen/graph/journalist.en.json"]
 id = "confirmation-is-evidence"
 kind = "academy-lesson"
@@ -175,6 +174,21 @@ path = "en/use-cases/forged-replies/"
 sim = "en/simulate/forged-replies/"
 title = "Forged and replayed replies"
 
+[[extra.choices]]
+right = false
+text = "Yes, the post proves you are fine."
+why = "The post may have been scheduled weeks ahead. It shows nothing about who wrote it or when."
+
+[[extra.choices]]
+right = false
+text = "Yes, but only if the account is yours."
+why = "Your own account is not enough. The post does not answer this cycle's challenge, and anyone with access to the account could have sent it."
+
+[[extra.choices]]
+right = true
+text = "No, it does not answer this cycle's challenge."
+why = "It does not prove a deliberate reply from an authorized person to this particular challenge and cycle. The engine records such activity and keeps waiting."
+
 [[extra.connectors]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 id = "email-check-in"
@@ -328,6 +342,14 @@ id = "plan-before-an-absence"
 minutes = 4
 path = "en/academy/plan-ahead/"
 title = "Make your decisions before you make a plan"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Activity is not confirmation"
+label = "Activity recorded, confirms nothing"
+offset = "+1d"
+path = "en/simulate/activity-is-not-proof/?step=4#s4"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Activity is not confirmation"
 
 [[extra.rules]]
 description = "A confirmation counts only when it answers a fresh challenge of this plan, cycle and purpose and carries the code or the registered key's signature."

@@ -8,7 +8,6 @@ weight = 2
 [extra]
 alt = "en/academy/deliberate-check-ins/"
 alt_lang = "en"
-answer = "Ne. Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu."
 graphs = ["gen/graph/journalist.cs.json"]
 id = "confirmation-is-evidence"
 kind = "academy-lesson"
@@ -175,6 +174,21 @@ path = "scenare/podvrzene-odpovedi/"
 sim = "simulace/podvrzene-odpovedi/"
 title = "Podvržená a znovu použitá odpověď"
 
+[[extra.choices]]
+right = false
+text = "Ano, příspěvek dokazuje, že jsi v pořádku."
+why = "Příspěvek se mohl naplánovat týdny předem. O tom, kdo a kdy ho napsal, nic nedokládá."
+
+[[extra.choices]]
+right = false
+text = "Ano, ale jen když je to tvůj účet."
+why = "Ani vlastní účet nestačí. Příspěvek neodpovídá na konkrétní výzvu tohoto cyklu a mohl ho odeslat kdokoli s přístupem k účtu."
+
+[[extra.choices]]
+right = true
+text = "Ne, neodpovídá na výzvu tohoto cyklu."
+why = "Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu. Engine takovou aktivitu zapíše a pokračuje v čekání."
+
 [[extra.connectors]]
 description = "Plán ti pošle výzvu e-mailem a ty na ni odpovíš. Otevření zprávy ani kliknutí na odkaz nic nepotvrzuje; platí jen odpověď na tuto výzvu."
 id = "email-check-in"
@@ -328,6 +342,14 @@ id = "plan-before-an-absence"
 minutes = 4
 path = "akademie/plan-predem/"
 title = "Nejdřív rozhodni, potom nastav plán"
+
+[extra.proof]
+alt = "Časová osa (odvozená ze simulace): Aktivita není potvrzení"
+label = "Aktivita zaznamenána, nepotvrzuje"
+offset = "+1d"
+path = "simulace/aktivita-neni-potvrzeni/?step=4#s4"
+timeline = "gen/timeline-automated-activity.svg"
+title = "Aktivita není potvrzení"
 
 [[extra.rules]]
 description = "Potvrzení platí, jen když odpovídá na čerstvou výzvu daného plánu, cyklu a účelu a nese kód nebo podpis registrovaného klíče."

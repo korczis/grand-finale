@@ -33,10 +33,18 @@ for (const [lang, index, first, simulation, counterpart] of [
       await expect(heading).not.toHaveAttribute('aria-label', /.*/);
       expect((await heading.boundingBox()).height).toBeGreaterThanOrEqual(44);
     }
-    const details = page.locator('[data-academy-self-check] details');
-    await expect(details.locator('p')).toBeHidden();
-    await details.locator('summary').click();
-    await expect(details.locator('p')).toBeVisible();
+    // The question: every answer is closed until it is chosen, and opening one closes the other.
+    const wrong = page.locator('[data-academy-choice=wrong]');
+    const right = page.locator('[data-academy-choice=right]');
+    expect(await wrong.count()).toBeGreaterThan(1);
+    await expect(right).toHaveCount(1);
+    await expect(right.locator('p').first()).toBeHidden();
+    await wrong.first().locator('summary').click();
+    await expect(wrong.first().locator('p')).toBeVisible();
+    await right.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(right.locator('p').first()).toBeVisible();
+    await expect(wrong.first().locator('p')).toBeHidden();
     await page.locator('[data-academy-next]').click();
     expect(page.url()).not.toBe(BASE + first);
     await page.goto(BASE + first);
@@ -146,6 +154,32 @@ test.describe('a lesson on a phone', () => {
   });
 });
 
+// The right answer is the engine's: its step exists in the linked simulation, at the same time and
+// under the same name, and the simulation opens on it.
+for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
+  test(`academy ${lang}: every right answer opens the engine step that decides it`, async ({ page }) => {
+    await page.goto(BASE + index);
+    const lessons = await page.locator('[data-academy-lesson]').evaluateAll((links) => [...new Set(links.map((a) => a.href))]);
+    expect(lessons.length).toBeGreaterThan(1);
+    for (const lesson of lessons) {
+      await page.goto(lesson);
+      const right = page.locator('[data-academy-choice=right]');
+      await right.locator('summary').click();
+      const offset = await right.locator('[data-academy-proof] figcaption span').innerText();
+      const label = await right.locator('[data-academy-proof] figcaption strong').innerText();
+      await expect(right.locator('[data-academy-proof] img')).toHaveJSProperty('complete', true);
+      expect(await right.locator('[data-academy-proof] img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+      await right.locator('[data-academy-proof-link]').click();
+      const n = new URL(page.url()).searchParams.get('step');
+      const step = page.locator(`[data-step="${n}"]`);
+      await expect(step).toHaveClass(/ring-4/);
+      await expect(step.locator('strong').first()).toHaveText(label);
+      await expect(step).toContainText(offset);
+    }
+    expect(page.consoleErrors).toEqual([]);
+  });
+}
+
 test.describe('academy on a phone without JavaScript', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, javaScriptEnabled: false });
   test('the complete learning path remains navigable and readable', async ({ page }) => {
@@ -158,8 +192,15 @@ test.describe('academy on a phone without JavaScript', () => {
       await links.nth(i).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
       await expect(page.locator('[data-academy-article]')).toBeVisible();
-      await page.locator('[data-academy-self-check] summary').click();
-      await expect(page.locator('[data-academy-self-check] details p')).toBeVisible();
+      for (const choice of await page.locator('[data-academy-choice]').all()) {
+        await choice.locator('summary').click();
+        await expect(choice.locator('p').first()).toBeVisible();
+        // The timeline's labels are unreadable at this width: the step is named in words instead.
+        if (await choice.locator('[data-academy-proof]').count()) {
+          await expect(choice.locator('[data-academy-proof] figcaption')).toBeVisible();
+          await expect(choice.locator('[data-academy-proof] img')).toBeHidden();
+        }
+      }
       await expect(page.locator('[data-academy-simulation]').first()).toBeVisible();
     }
   });

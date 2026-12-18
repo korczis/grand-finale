@@ -2,7 +2,7 @@
 // situation, a moment, a step or a node of the graph moves all of them together; what the page
 // shows is checked against the engine's own trace, never against typed numbers.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, expect, ROOT, test } from './fixtures.mjs';
 
@@ -30,6 +30,11 @@ const MISSION = {
   'channel-outage': 'paused', 'friend-confirms-contact': 'confirmed', 'friends-disagree': 'confirmed', 'conflicting-attestations': 'paused',
   'no-agreement': 'paused', 'cancel-during-hold': 'cancelled', 'early-stand-down': 'cancelled', 'partition-recovery': 'effected',
 };
+
+const REFERENCE = 'journalist';
+const ON_PLAN = readdirSync(path.join(ROOT, 'fixtures/scenarios')).filter((f) => f.endsWith('.scenario.json'))
+  .map((f) => JSON.parse(readFileSync(path.join(ROOT, 'fixtures/scenarios', f), 'utf8')))
+  .filter((s) => s.plan === REFERENCE).map((s) => s.id).sort();
 
 // One test per situation, so they run side by side. Each starts at the situation before it, so the
 // change from one to the next is played too.
@@ -353,7 +358,8 @@ test.describe('no JavaScript', () => {
     for (const [lang, url] of PAGES) {
       await page.goto(BASE + url);
       const rows = page.locator('[data-compare-row]');
-      await expect(rows).toHaveCount(15);
+      // Every situation the engine plays on the plan this page explains.
+      expect((await rows.evaluateAll((all) => all.map((r) => r.dataset.compareRow))).sort()).toEqual(ON_PLAN);
       for (const id of Object.keys(MISSION)) {
         const c = kase(id, lang);
         const row = page.locator(`[data-compare-row="${id}"]`);

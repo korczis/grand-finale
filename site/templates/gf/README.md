@@ -19,7 +19,7 @@ Every value they show comes from generated front matter; `parts/` holds the shar
 |---|---|
 | [about.html](about.html) | The About page: the project at five lengths, from registry/about.toml (xtask/src/about.rs). |
 | [academy-index.html](academy-index.html) | The bilingual learning path. |
-| [academy.html](academy.html) | A lesson: educational copy, one no-JS self-check and its situations played in place: each card and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). |
+| [academy.html](academy.html) | A lesson: educational copy, a question whose answers explain themselves without JavaScript, the engine step that decides it, and its situations played in place: each card and each graph path comes from that situation's own engine run (gfCases in js/gf-sim.js). |
 | [architecture.html](architecture.html) | A technical detail: the question it answers, its status, the text and the sources. |
 | [audience.html](audience.html) | An audience: how it helps, the story, the deciding moment, three consequences, its plan templates, the way into the simulation and the exact rules; and the same story on one A4 sheet (?view=a4). |
 | [catalog.html](catalog.html) | A catalogue kind's index (xtask/src/catalog.rs): its lead, tabs to every other kind of the guide with their counts, and a card per entry. |

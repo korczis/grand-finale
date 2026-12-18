@@ -8,7 +8,6 @@ weight = 1
 [extra]
 alt = "akademie/plan-predem/"
 alt_lang = "cs"
-answer = "Not necessarily. Each effect can have its own conditions, recipient and waiting period. Separating them reduces unintended delivery."
 graphs = ["gen/graph/family-legacy.en.json"]
 id = "plan-before-an-absence"
 kind = "academy-lesson"
@@ -89,6 +88,21 @@ id = "archive-handover"
 path = "en/use-cases/digital-archive-handover/"
 sim = "en/simulate/digital-archive-handover/"
 title = "Passing a digital archive to a designated recipient"
+
+[[extra.choices]]
+right = false
+text = "Yes, one condition is easier to follow."
+why = "A shared condition sends the letter and the archive together every time, even when one of them should wait or should not go at all."
+
+[[extra.choices]]
+right = true
+text = "Not necessarily, each handover can have its own conditions."
+why = "Each effect can have its own conditions, recipient and waiting period. The plan in the simulation hands over only the archive and only to the brother; the letter to the daughter would be a plan of its own."
+
+[[extra.choices]]
+right = false
+text = "The conditions do not matter, the friends decide."
+why = "Friends attest only whether they are in contact with you. What is handed over, to whom and when is what you set in the plan beforehand."
 
 [[extra.connectors]]
 description = "Write letters to the people you love now. Each letter goes only to its addressee, and only once the plan passes every condition and the hold."
@@ -204,6 +218,14 @@ id = "confirmation-is-evidence"
 minutes = 4
 path = "en/academy/deliberate-check-ins/"
 title = "A check-in is more than online activity"
+
+[extra.proof]
+alt = "Timeline (derived from the simulation): Passing a digital archive to a designated recipient"
+label = "Simulated effect (nothing is sent)"
+offset = "+11d1h"
+path = "en/simulate/digital-archive-handover/?step=16#s16"
+timeline = "gen/timeline-family-archive-handover.svg"
+title = "Passing a digital archive to a designated recipient"
 
 [[extra.rules]]
 description = "Every path to an action passes verified silence and a met friends' quorum, never an unknown edge. The validator checks it; the runtime re-checks the path taken."
