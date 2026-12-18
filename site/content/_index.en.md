@@ -193,6 +193,7 @@ kind_label = "request"
 label = "Challenge issued (simulated)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Verified silence: channels healthy all window (+7d)"
 
@@ -207,6 +208,7 @@ kind_label = "outcome"
 label = "Verified silence: channels healthy all window"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -225,6 +227,7 @@ kind_label = "request"
 label = "Registered friends asked"
 n = 6
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "A friend attests: no contact (+8d)"
 
@@ -239,6 +242,7 @@ kind_label = "outcome"
 label = "The friends' quorum is met"
 n = 11
 node = "quorum"
+node_kind = "quorum"
 offset = "+10d"
 waiting = "A node acknowledges the same state (+10d1h)"
 
@@ -257,6 +261,7 @@ kind_label = "outcome"
 label = "The plan's servers agree; the hold runs"
 n = 15
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "Simulated effect (nothing is sent) (+11d1h)"
 
@@ -275,6 +280,7 @@ kind_label = "effect intent"
 label = "Simulated effect (nothing is sent)"
 n = 16
 node = "release"
+node_kind = "action"
 offset = "+11d1h"
 waiting = "The simulated effect ran; the plan has ended"
 

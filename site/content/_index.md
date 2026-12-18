@@ -193,6 +193,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -207,6 +208,7 @@ kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -225,6 +227,7 @@ kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
 n = 6
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "Přítel potvrzuje: nezastihl/a (+8d)"
 
@@ -239,6 +242,7 @@ kind_label = "výsledek"
 label = "Shoda přátel splněna"
 n = 11
 node = "quorum"
+node_kind = "quorum"
 offset = "+10d"
 waiting = "Server plánu potvrzuje stejný stav (+10d1h)"
 
@@ -257,6 +261,7 @@ kind_label = "výsledek"
 label = "Servery plánu se shodly, běží ochranná lhůta"
 n = 15
 node = "release"
+node_kind = "action"
 offset = "+10d1h"
 waiting = "Simulovaný účinek (nic se neodešle) (+11d1h)"
 
@@ -275,6 +280,7 @@ kind_label = "záměr účinku"
 label = "Simulovaný účinek (nic se neodešle)"
 n = 16
 node = "release"
+node_kind = "action"
 offset = "+11d1h"
 waiting = "Simulovaný účinek proběhl, plán skončil"
 

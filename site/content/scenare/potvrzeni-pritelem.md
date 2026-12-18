@@ -230,6 +230,7 @@ kind_label = "cyklus"
 label = "Začíná nový cyklus"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -244,6 +245,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Ověřené mlčení: kanály zdravé po celé okno (+7d)"
 
@@ -258,6 +260,7 @@ kind_label = "výsledek"
 label = "Ověřené mlčení: kanály zdravé po celé okno"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+7d"
 waiting = "Přítel potvrzuje: zastihl/a (+8d)"
 
@@ -276,6 +279,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 4
 node = "policy"
+node_kind = "branch"
 offset = "+7d"
 waiting = "Přítel potvrzuje: zastihl/a (+8d)"
 
@@ -294,6 +298,7 @@ kind_label = "politika"
 label = "Pravidlo navrhuje, hostitel ověřil meze"
 n = 5
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "Přítel potvrzuje: zastihl/a (+8d)"
 
@@ -312,6 +317,7 @@ kind_label = "požadavek"
 label = "Požádáni registrovaní přátelé"
 n = 6
 node = "friends"
+node_kind = "attestation"
 offset = "+7d"
 waiting = "Přítel potvrzuje: zastihl/a (+8d)"
 
@@ -326,6 +332,7 @@ kind_label = "přijato"
 label = "Přítel potvrzuje: zastihl/a"
 n = 7
 node = "friends"
+node_kind = "attestation"
 offset = "+8d"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -340,6 +347,7 @@ kind_label = "výsledek"
 label = "Přítel potvrdil kontakt, cyklus uzavřen"
 n = 8
 node = "friends"
+node_kind = "attestation"
 offset = "+8d"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -358,6 +366,7 @@ kind_label = "výsledek"
 label = "Cyklus uzavřen"
 n = 9
 node = "confirmed"
+node_kind = "complete"
 offset = "+8d"
 waiting = "Čeká na další cyklus nebo důkaz"
 +++

@@ -90,6 +90,7 @@ kind_label = "cyklus"
 label = "Začíná nový cyklus"
 n = 1
 node = "schedule"
+node_kind = "schedule"
 offset = "+0m"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
@@ -104,6 +105,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 2
 node = "challenge"
+node_kind = "challenge"
 offset = "+0m"
 waiting = "Vědomé potvrzení přijato (+2d)"
 
@@ -118,6 +120,7 @@ kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
 n = 3
 node = "window"
+node_kind = "window"
 offset = "+2d"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -136,6 +139,7 @@ kind_label = "výsledek"
 label = "Okno skončilo potvrzením"
 n = 4
 node = "window"
+node_kind = "window"
 offset = "+2d"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -154,6 +158,7 @@ kind_label = "výsledek"
 label = "Cyklus uzavřen"
 n = 5
 node = "confirmed"
+node_kind = "complete"
 offset = "+2d"
 waiting = "Začíná nový cyklus (+14d)"
 
@@ -168,6 +173,7 @@ kind_label = "cyklus"
 label = "Začíná nový cyklus"
 n = 6
 node = "schedule"
+node_kind = "schedule"
 offset = "+14d"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
@@ -182,6 +188,7 @@ kind_label = "požadavek"
 label = "Výzva odeslána (simulovaně)"
 n = 7
 node = "challenge"
+node_kind = "challenge"
 offset = "+14d"
 waiting = "Vědomé potvrzení přijato (+15d)"
 
@@ -196,6 +203,7 @@ kind_label = "přijato"
 label = "Vědomé potvrzení přijato"
 n = 8
 node = "window"
+node_kind = "window"
 offset = "+15d"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -214,6 +222,7 @@ kind_label = "výsledek"
 label = "Okno skončilo potvrzením"
 n = 9
 node = "window"
+node_kind = "window"
 offset = "+15d"
 waiting = "Čeká na další cyklus nebo důkaz"
 
@@ -232,6 +241,7 @@ kind_label = "výsledek"
 label = "Cyklus uzavřen"
 n = 10
 node = "confirmed"
+node_kind = "complete"
 offset = "+15d"
 waiting = "Čeká na další cyklus nebo důkaz"
 
