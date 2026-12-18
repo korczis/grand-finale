@@ -118,7 +118,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title = "Potvrzení od důvěryhodných přátel"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.other_family]]
 description = "Svědek, který nepatří mezi obdarované ani mezi ty, o nichž plán mluví. Jeho podpis brání tomu, aby o tobě rozhodli jen lidé se zájmem na výsledku."
@@ -227,6 +227,26 @@ title = "Článek na blogu"
 use_cases = ["archive-handover", "confidential-bundle", "cautious-policy"]
 visibility = "public"
 visibility_label = "veřejné"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "stopping"
+path = "temata/kdy-jde-vse-zastavit/"
+title = "Kdy jde vše zastavit"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
 
 [extra.text]
 configure = ["Vyber jen to, co je pro věc nutné, a ke každému souboru spočítej otisk.", "Odstraň metadata, začerni tváře, jména a podrobnosti, podle kterých by šlo poznat zdroje.", "Nastav nejdřív soukromé předání právníkovi nebo redakci.", "Vyžaduj pro zveřejnění nezávislé potvrzení od příjemce soukromé kopie.", "Vyzkoušej v simulaci, že bez shody koordinátorů se nic nestane."]

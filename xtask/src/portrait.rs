@@ -28,6 +28,8 @@ pub struct Persona {
 pub enum Hair {
     Short,
     Long,
+    /// A bob: ends at the jaw, with a fringe.
+    Bob,
     Bun,
     Curly,
     Hooded,
@@ -42,6 +44,14 @@ pub enum Wear {
     Hoodie,
     Scarf,
     Shirt,
+    /// An open collar and lapels over a shirt: an overshirt, a mountain or a waxed jacket.
+    Coat,
+    /// Lapels over a light blouse.
+    Blazer,
+    /// A linen apron with straps over a shirt.
+    Apron,
+    /// A winter coat with a navy scarf.
+    CoatScarf,
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -49,6 +59,10 @@ pub enum Extra {
     None,
     Glasses,
     Beard,
+    /// A short beard and glasses.
+    Scholar,
+    /// The straps of a backpack.
+    Straps,
     Headset,
 }
 
@@ -61,7 +75,20 @@ pub enum Badge {
     Partition,
     Terminal,
     Branch,
+    /// A book of the workshop.
+    Book,
+    /// A measuring station that sends by itself.
+    Station,
+    /// A refused stamp: a reply that is not hers.
+    Refused,
+    /// Ridges and a path.
+    Ridge,
+    /// A lit street lamp.
+    Lamp,
 }
+
+/// White hair; the brows are drawn darker, or they would vanish on a light face.
+const WHITE_HAIR: &str = "#dedbd5";
 
 /// The person of an audience motif (`registry/audiences.toml` `motif`).
 pub fn persona(motif: &str) -> Result<Persona, String> {
@@ -148,14 +175,74 @@ pub fn persona(motif: &str) -> Result<Persona, String> {
             B::Terminal,
         ),
         "successor" => p(
-            "#d9a07a",
-            "#4a3426",
-            "#41556b",
+            "#c99a74",
+            "#17120f",
+            "#3b2416",
             H::Curly,
-            "#334155",
-            W::Hoodie,
-            E::Glasses,
+            "#2f4a3a",
+            W::Coat,
+            E::None,
             B::Branch,
+        ),
+        "steady" => p(
+            "#f0cdb2",
+            WHITE_HAIR,
+            "#5b7896",
+            H::Short,
+            "#1e3a5f",
+            W::Cardigan,
+            E::None,
+            B::Confirm,
+        ),
+        "workshop" => p(
+            "#7a4b30",
+            "#4b4643",
+            "#2e1c12",
+            H::Short,
+            "#3b6ea5",
+            W::Apron,
+            E::None,
+            B::Book,
+        ),
+        "station" => p(
+            "#b07b52",
+            "#1a1512",
+            "#3b2416",
+            H::Short,
+            "#5b5a35",
+            W::Coat,
+            E::Scholar,
+            B::Station,
+        ),
+        "forgery" => p(
+            "#cf9a72",
+            "#2a1a13",
+            "#4a2f1c",
+            H::Long,
+            "#1b2a4a",
+            W::Blazer,
+            E::None,
+            B::Refused,
+        ),
+        "ridge" => p(
+            "#f2c9ab",
+            "#8a3f1d",
+            "#4f7a5c",
+            H::Bun,
+            "#22406b",
+            W::Coat,
+            E::Straps,
+            B::Ridge,
+        ),
+        "lamplight" => p(
+            "#f0c8a2",
+            "#12100f",
+            "#2e1c12",
+            H::Bob,
+            "#b98a56",
+            W::CoatScarf,
+            E::None,
+            B::Lamp,
         ),
         // The roles of the guide (registry/catalog/people.toml), keyed by entry id.
         "principal" => p(
@@ -414,7 +501,7 @@ fn paint(s: &mut String, p: &Persona, x: f64, with_badge: bool) {
 </g>");
     hair_front(s, p);
     face(s, p, &skin_lo, &skin_lo2, &skin_hi, &lip, &lip_dk, &lip_hi);
-    if p.extra == Extra::Beard {
+    if [Extra::Beard, Extra::Scholar].contains(&p.extra) {
         beard(s, p);
     }
     if p.hair_style == Hair::Hooded {
@@ -439,6 +526,14 @@ fn behind_head(s: &mut String, p: &Persona) {
             w!(s, "<path d=\"M126 250 C110 160 178 134 222 134 C282 134 336 164 318 250 C326 330 346 410 338 480 L102 480 C94 410 116 330 126 250 Z\" fill=\"url(#phair)\"/>");
             strands(s, p, "pback", 300.0, 120);
         }
+        Hair::Bob => {
+            let d = "M128 250 C114 166 176 138 222 138 C276 138 330 166 316 250 C322 300 326 336 320 362 C306 376 286 372 280 350 L160 350 C154 372 134 376 122 362 C116 336 122 300 128 250 Z";
+            w!(
+                s,
+                "<clipPath id=\"pback\"><path d=\"{d}\"/></clipPath><path d=\"{d}\" fill=\"url(#phair)\"/>"
+            );
+            strands(s, p, "pback", 160.0, 90);
+        }
         Hair::Hooded => {
             w!(s, "<path d=\"M92 304 C80 168 158 114 222 114 C294 114 364 168 350 304 C346 386 322 444 300 474 L140 474 C116 444 96 386 92 304 Z\" fill=\"url(#pcloth)\"/>");
             w!(s, "<path d=\"M110 230 C130 170 170 140 210 132 M330 240 C318 190 290 150 250 136\" fill=\"none\" stroke=\"{}\" stroke-width=\"8\" opacity=\"0.35\" filter=\"url(#pb3)\"/>", shade(p.cloth, 0.5));
@@ -460,6 +555,7 @@ fn hair_front(s: &mut String, p: &Persona) {
     let top = match p.hair_style {
         Hair::Short => "M136 264 C126 186 172 146 222 146 C280 146 320 184 306 264 C300 232 290 214 272 206 C250 198 230 204 214 212 C196 220 170 214 156 228 C146 240 140 252 136 264 Z",
         Hair::Long => "M134 278 C124 190 170 148 222 148 C278 148 318 186 308 278 C302 236 288 212 266 200 C232 194 200 204 180 222 C160 240 144 258 134 278 Z",
+        Hair::Bob => "M132 290 C122 190 170 146 222 146 C278 146 322 188 310 290 C308 262 304 240 296 226 C270 240 190 242 152 224 C142 240 136 262 132 290 Z",
         Hair::Bun => "M134 258 C128 184 176 154 222 154 C270 154 316 184 308 258 C298 222 272 204 222 200 C176 202 146 222 134 258 Z",
         Hair::Hooded => "M150 236 C160 200 190 186 222 186 C256 186 284 200 292 236 C270 220 246 214 222 214 C196 214 170 220 150 236 Z",
         Hair::Curly => {
@@ -519,7 +615,7 @@ fn face(
     lip_dk: &str,
     lip_hi: &str,
 ) {
-    let brow = if p.hair == "#b9b7b4" {
+    let brow = if ["#b9b7b4", WHITE_HAIR].contains(&p.hair) {
         shade(p.hair, 0.62)
     } else {
         shade(p.hair, 0.95)
@@ -594,19 +690,48 @@ fn wear(s: &mut String, p: &Persona) {
         Wear::Shirt => {
             w!(s, "<path d=\"M186 452 L220 500 L254 452 L238 444 L220 472 L202 444 Z\" fill=\"#f8fafc\"/><path d=\"M220 500 V630\" stroke=\"#000\" stroke-width=\"2\" opacity=\"0.15\"/>");
         }
+        Wear::Coat => {
+            lapels(s, p.cloth, "#d6d3cb");
+            for y in [588.0, 618.0] {
+                w!(
+                    s,
+                    "<circle cx=\"236\" cy=\"{y}\" r=\"4\" fill=\"{}\"/>",
+                    shade(p.cloth, 0.45)
+                );
+            }
+        }
+        Wear::Blazer => lapels(s, p.cloth, "#f4f1ec"),
+        Wear::Apron => {
+            let (linen, seam) = ("#d9cbb2", "#a8977a");
+            w!(s, "<path d=\"M186 452 L220 492 L254 452\" fill=\"none\" stroke=\"{}\" stroke-width=\"9\" stroke-linejoin=\"round\"/>", shade(p.cloth, 0.7));
+            w!(s, "<path d=\"M150 452 L162 540 M290 452 L278 540\" stroke=\"{linen}\" stroke-width=\"15\"/><path d=\"M138 536 H302 L322 630 H118 Z\" fill=\"{linen}\"/><path d=\"M142 548 H298\" stroke=\"{seam}\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/>");
+        }
+        Wear::CoatScarf => {
+            lapels(s, p.cloth, "#1e2d4d");
+            w!(s, "<path d=\"M158 440 Q220 482 282 440 Q296 470 274 490 Q220 514 166 490 Q144 470 158 440 Z\" fill=\"#1e2d4d\"/><path d=\"M172 466 Q220 494 268 466\" fill=\"none\" stroke=\"#0b1326\" stroke-width=\"4\" opacity=\"0.5\" filter=\"url(#pb1)\"/>");
+        }
     }
 }
 
-/// Glasses or a headset.
+/// Two lapels of `cloth` over a shirt front of the colour `under`.
+fn lapels(s: &mut String, cloth: &str, under: &str) {
+    let (lit, dark) = (shade(cloth, 0.86), shade(cloth, 0.5));
+    w!(s, "<path d=\"M178 450 L220 590 L262 450 L240 440 L200 440 Z\" fill=\"{under}\"/><path d=\"M180 448 L146 512 L176 528 L164 546 L220 596 Z M260 448 L294 512 L264 528 L276 546 L220 596 Z\" fill=\"{lit}\" stroke=\"{dark}\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M220 596 V630\" stroke=\"{dark}\" stroke-width=\"4\"/>");
+}
+
+/// Glasses, a headset or the straps of a backpack.
 fn accessory(s: &mut String, p: &Persona) {
     match p.extra {
-        Extra::Glasses => {
+        Extra::Glasses | Extra::Scholar => {
             w!(s, "<g fill=\"#cfe3ff\" fill-opacity=\"0.12\" stroke=\"#2b3440\" stroke-width=\"3\"><rect x=\"166\" y=\"256\" width=\"46\" height=\"34\" rx=\"11\"/><rect x=\"228\" y=\"256\" width=\"46\" height=\"34\" rx=\"11\"/></g><path d=\"M212 270 Q220 264 228 270 M166 268 L136 262 M274 268 L304 262\" fill=\"none\" stroke=\"#2b3440\" stroke-width=\"3\"/><path d=\"M174 262 l10 -2 M236 262 l10 -2\" stroke=\"#fff\" stroke-width=\"2\" opacity=\"0.55\" stroke-linecap=\"round\"/>");
         }
         Extra::Headset => {
             w!(s, "<path d=\"M124 282 C116 168 324 168 316 282\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M132 240 C150 190 200 176 228 176\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\" opacity=\"0.7\"/>");
             w!(s, "<rect x=\"110\" y=\"262\" width=\"28\" height=\"48\" rx=\"11\" fill=\"#0f172a\"/><rect x=\"302\" y=\"262\" width=\"28\" height=\"48\" rx=\"11\" fill=\"#0f172a\"/><rect x=\"116\" y=\"268\" width=\"6\" height=\"30\" rx=\"3\" fill=\"#475569\"/>");
             w!(s, "<path d=\"M126 308 Q138 356 188 354\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"192\" cy=\"354\" r=\"7\" fill=\"#0f172a\"/>");
+        }
+        Extra::Straps => {
+            w!(s, "<path d=\"M118 470 C112 520 116 580 124 630 M322 470 C328 520 324 580 316 630\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"20\"/><path d=\"M124 566 H316\" stroke=\"#0f172a\" stroke-width=\"8\"/><rect x=\"206\" y=\"558\" width=\"28\" height=\"16\" rx=\"4\" fill=\"#94a3b8\"/>");
         }
         Extra::None | Extra::Beard => {}
     }
@@ -647,6 +772,21 @@ fn badge(s: &mut String, b: Badge) {
             // A branch handed on: the line that forks to the successor's commit.
             let _ = writeln!(s, "<path d=\"M52 28 V80 M52 62 C52 40 100 52 100 34\" fill=\"none\" stroke=\"{ink}\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"52\" cy=\"26\" r=\"9\" fill=\"#fff\" stroke=\"{ink}\" stroke-width=\"4\"/><circle cx=\"52\" cy=\"82\" r=\"9\" fill=\"#fff\" stroke=\"{ink}\" stroke-width=\"4\"/><circle cx=\"100\" cy=\"32\" r=\"9\" fill=\"#047857\"/>");
         }
+        Badge::Book => {
+            w!(s, "<path d=\"M75 32 C60 22 40 22 28 26 V80 C40 76 60 76 75 86 C90 76 110 76 122 80 V26 C110 22 90 22 75 32 Z\" fill=\"#fff\" stroke=\"{ink}\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M75 32 V86\" stroke=\"{ink}\" stroke-width=\"3\"/><path d=\"M94 24 V52 L102 45 L110 52 V24\" fill=\"#1d4ed8\"/>");
+        }
+        Badge::Station => {
+            w!(s, "<path d=\"M52 88 L64 44 L76 88 M56 72 H72\" fill=\"none\" stroke=\"{ink}\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"38\" r=\"7\" fill=\"#1d4ed8\"/><path d=\"M80 28 a18 18 0 0 1 0 22 M92 20 a32 32 0 0 1 0 38\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M104 74 h16\" stroke=\"#64748b\" stroke-width=\"5\" stroke-linecap=\"round\"/>");
+        }
+        Badge::Refused => {
+            w!(s, "<path d=\"M30 78 C42 46 52 92 64 58 C70 44 78 84 90 62\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"106\" cy=\"44\" r=\"20\" fill=\"#b91c1c\"/><path d=\"M98 36 l16 16 M114 36 l-16 16\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\"/>");
+        }
+        Badge::Ridge => {
+            w!(s, "<path d=\"M20 84 L54 36 L74 62 L94 30 L130 84 Z\" fill=\"#dbe6ff\" stroke=\"{ink}\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M60 84 C66 72 84 74 82 62\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"4\" stroke-dasharray=\"5 5\"/><circle cx=\"116\" cy=\"24\" r=\"8\" fill=\"#b45309\"/>");
+        }
+        Badge::Lamp => {
+            w!(s, "<path d=\"M60 90 V34 C60 18 92 18 92 34\" fill=\"none\" stroke=\"{ink}\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M92 46 L72 90 H118 Z\" fill=\"#fbbf24\" opacity=\"0.45\"/><path d=\"M80 46 a12 12 0 0 1 24 0 Z\" fill=\"{ink}\"/>");
+        }
     }
     s.push_str("</g>\n");
 }
@@ -657,24 +797,18 @@ mod tests {
 
     #[test]
     fn every_audience_motif_has_a_distinct_persona() {
-        let motifs = [
-            "archive",
-            "friend",
-            "away",
-            "outage",
-            "bundle",
-            "partition",
-            "nodes",
-            "successor",
-        ];
-        let mut seen = Vec::new();
-        for m in motifs {
+        let motifs = crate::site::motifs();
+        let (mut seen, mut pictures) = (Vec::new(), Vec::new());
+        for m in &motifs {
             let p = persona(m).unwrap();
             let mut s = String::new();
             group(&mut s, &[&p], 760.0);
             assert!(s.starts_with("<defs>") && s.ends_with("</g>\n"), "{m}");
             assert!(!seen.contains(&s), "{m} draws the same as another persona");
             seen.push(s);
+            let drawn = crate::svg::motif(m).unwrap();
+            assert!(!pictures.contains(&drawn), "{m} reuses a picture");
+            pictures.push(drawn);
         }
         assert!(persona("unknown").is_err());
     }

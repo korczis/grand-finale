@@ -319,6 +319,26 @@ label = "simulated"
 path = "en/connectors/detection/status/simulated/"
 value = "simulated"
 
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
+
 [[extra.use_cases]]
 description = "Klára answers the challenge, the cycle closes and nobody else hears a thing."
 id = "regular-check-in"

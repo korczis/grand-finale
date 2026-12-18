@@ -4,9 +4,12 @@
 //!   traces, schemas, docs references, wiki pages, diagrams, site data and content). `--check` writes nothing and fails on drift.
 //! - `cards`: the social cards (SVG) of every site page into site/static/social/ (ignored);
 //!   scripts/site-build.mjs rasterizes them.
+//! - `api [<base url>]`: the public data as a static JSON API with its OpenAPI description and the tools, into
+//!   site/static/api/ (ignored).
 
 mod fixtures;
 mod portrait;
+mod presence;
 mod scene;
 mod site;
 mod svg;
@@ -59,7 +62,12 @@ fn main() {
             })
         }
         Some("cards") => site::cards(&root).map(|n| println!("cards: {n} social card(s) written")),
-        _ => Err("usage: cargo xtask gen [--check] | cargo xtask cards".into()),
+        Some("api") => site::api(&root, args.get(1).map(String::as_str))
+            .map(|n| println!("api: {n} document(s) written")),
+        _ => Err(
+            "usage: cargo xtask gen [--check] | cargo xtask cards | cargo xtask api [<base url>]"
+                .into(),
+        ),
     };
     if let Err(e) = result {
         eprintln!("xtask: {e}");

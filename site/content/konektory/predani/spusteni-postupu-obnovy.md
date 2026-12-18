@@ -260,6 +260,21 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
 [extra.text]
 configure = ["Sepiš kroky obnovy a u každého, jestli jde vrátit.", "Nevratné kroky dej na konec a oddel je vlastním, přísnějším pravidlem.", "Připrav oprávnění jen na tyto kroky a domluv s nástupcem, co udělá potom.", "Vyzkoušej si v simulaci obnovu po výpadku: zpožděné události se zpracují ve správném pořadí."]
 demo = "Simulace obnovy po výpadku ukáže, že když se síť znovu spojí, zpožděné události se zpracují v pořadí přijetí a rozhodnutí stojí jen na nich, ne na tom, co si kdo myslel během výpadku."

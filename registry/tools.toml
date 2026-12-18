@@ -1,0 +1,477 @@
+# The public tools and the page that explains them (I0065, I0080): one record per tool, read by
+# xtask/src/api.rs, which writes api/v1/<lang>/tools.json. The browser (WebMCP), the console on
+# the page and the MCP server (scripts/mcp-server.mjs) all read that file and run the same code
+# (site/static/js/gf-tools.js), so a tool exists on all three or on none.
+#
+# A tool only reads. `engine` lists the engine operations it may ask for, and the generator accepts
+# `validate` and `simulate` only; a tool that could release, sign, send or hand out a key is refused
+# by its name, its parameters or its operations (rule project.public-data-has-an-api).
+#
+# A parameter's `fill` takes its allowed values from the site: kinds, langs or scenarios.
+# `output` is the JSON Schema of the result.
+
+[[tool]]
+name = "list_entities"
+engine = []
+untrusted = false
+example = { kind = "rules" }
+cs.title = "Vypsat záznamy"
+en.title = "List the entries"
+cs.description = "Vypíše všechny záznamy jednoho druhu (třeba pravidla nebo konektory) s názvem, popisem a adresou stránky."
+en.description = "Lists every entry of one kind (rules or connectors, say) with its title, description and the address of its page."
+output = '''
+{"type": "object", "required": ["kind", "lang", "count", "items"], "additionalProperties": false,
+ "properties": {
+  "kind": {"type": "string"}, "lang": {"type": "string"}, "count": {"type": "integer"},
+  "items": {"type": "array", "items": {"type": "object", "required": ["kind", "id", "title", "description", "url", "api"],
+   "additionalProperties": false, "properties": {
+    "kind": {"type": "string"}, "id": {"type": "string"}, "title": {"type": "string"},
+    "description": {"type": "string"}, "url": {"type": "string"}, "api": {"type": "string"}}}}}}
+'''
+
+[[tool.param]]
+name = "kind"
+type = "string"
+required = true
+fill = "kinds"
+cs.label = "Druh"
+en.label = "Kind"
+cs.help = "Který druh záznamů vypsat."
+en.help = "Which kind of entries to list."
+
+[[tool.param]]
+name = "lang"
+type = "string"
+fill = "langs"
+cs.label = "Jazyk"
+en.label = "Language"
+cs.help = "Jazyk textů; bez volby jazyk stránky."
+en.help = "The language of the texts; the page's own when left out."
+
+[[tool]]
+name = "get_entity"
+engine = []
+untrusted = false
+example = { kind = "rules", id = "hold-and-stand-down" }
+cs.title = "Načíst jeden záznam"
+en.title = "Read one entry"
+cs.description = "Vrátí celý dokument jednoho záznamu: text jeho stránky, odkazy na související záznamy a adresu stránky v obou jazycích."
+en.description = "Returns the whole document of one entry: what its page says, links to related entries and the page's address in both languages."
+output = '''
+{"type": "object", "required": ["schema", "kind", "id", "lang", "title", "description", "url", "api", "alternate", "links", "data"],
+ "properties": {
+  "schema": {"const": "grand-finale.api-entity/v1"}, "kind": {"type": "string"}, "id": {"type": "string"},
+  "lang": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"},
+  "url": {"type": "string"}, "api": {"type": "string"}, "alternate": {"type": "object"},
+  "links": {"type": "array"}, "data": {"type": "object"}}}
+'''
+
+[[tool.param]]
+name = "kind"
+type = "string"
+required = true
+fill = "kinds"
+cs.label = "Druh"
+en.label = "Kind"
+cs.help = "Druh záznamu."
+en.help = "The kind of the entry."
+
+[[tool.param]]
+name = "id"
+type = "string"
+required = true
+pattern = "^[a-z0-9][a-z0-9.-]{0,79}$"
+cs.label = "Označení"
+en.label = "Id"
+cs.help = "Označení záznamu, jak je vrací vypsání nebo hledání."
+en.help = "The entry's id, as listing or searching returns it."
+
+[[tool.param]]
+name = "lang"
+type = "string"
+fill = "langs"
+cs.label = "Jazyk"
+en.label = "Language"
+cs.help = "Jazyk textů; bez volby jazyk stránky."
+en.help = "The language of the texts; the page's own when left out."
+
+[[tool]]
+name = "search_site"
+engine = []
+untrusted = false
+example = { query = "quorum" }
+example_cs = { query = "shoda" }
+cs.title = "Hledat"
+en.title = "Search"
+cs.description = "Najde záznamy, jejichž název, popis nebo označení obsahuje všechna hledaná slova. Na velikosti písmen a diakritice nezáleží."
+en.description = "Finds the entries whose title, description or id holds every word you give. Letter case and accents do not matter."
+output = '''
+{"type": "object", "required": ["query", "lang", "count", "items"], "additionalProperties": false,
+ "properties": {
+  "query": {"type": "string"}, "lang": {"type": "string"},
+  "count": {"type": "integer", "description": "How many entries match, before the limit."},
+  "items": {"type": "array", "items": {"type": "object", "required": ["kind", "id", "title", "description", "url", "api"],
+   "additionalProperties": false, "properties": {
+    "kind": {"type": "string"}, "id": {"type": "string"}, "title": {"type": "string"},
+    "description": {"type": "string"}, "url": {"type": "string"}, "api": {"type": "string"}}}}}}
+'''
+
+[[tool.param]]
+name = "query"
+type = "string"
+required = true
+min_length = 2
+max_length = 120
+cs.label = "Hledaná slova"
+en.label = "Words to find"
+cs.help = "Jedno nebo více slov."
+en.help = "One word or more."
+
+[[tool.param]]
+name = "kind"
+type = "string"
+fill = "kinds"
+cs.label = "Jen druh"
+en.label = "Only this kind"
+cs.help = "Zúží hledání na jeden druh."
+en.help = "Narrows the search to one kind."
+
+[[tool.param]]
+name = "limit"
+type = "integer"
+minimum = 1
+maximum = 50
+cs.label = "Nejvýše výsledků"
+en.label = "At most"
+cs.help = "Nejvýše kolik záznamů vrátit; bez volby 20."
+en.help = "The most entries to return; 20 when left out."
+
+[[tool.param]]
+name = "lang"
+type = "string"
+fill = "langs"
+cs.label = "Jazyk"
+en.label = "Language"
+cs.help = "Jazyk textů; bez volby jazyk stránky."
+en.help = "The language of the texts; the page's own when left out."
+
+[[tool]]
+name = "validate_plan"
+engine = ["validate"]
+untrusted = true
+example = { plan = "{}" }
+cs.title = "Zkontrolovat plán"
+en.title = "Check a plan"
+cs.description = "Zkontroluje plán stejným kódem jako příkazová řádka: chyby, varování, otisk plánu a zda je schválený. Plán nikam neodesílá ani neukládá."
+en.description = "Checks a plan with the same code as the command line: errors, warnings, the plan's digest and whether it is authorized. The plan is neither sent nor stored."
+output = '''
+{"type": "object", "required": ["ok", "digest", "authorization", "errors", "warnings"], "additionalProperties": false,
+ "properties": {
+  "ok": {"type": "boolean"}, "digest": {"type": ["string", "null"]},
+  "authorization": {"enum": ["valid", "missing", "invalid"]},
+  "errors": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
+  "warnings": {"type": "array", "items": {"$ref": "#/$defs/issue"}}},
+ "$defs": {"issue": {"type": "object", "required": ["code", "path", "message"], "additionalProperties": false,
+  "properties": {"code": {"type": "string"}, "path": {"type": "string"}, "message": {"type": "string"}}}}}
+'''
+
+[[tool.param]]
+name = "plan"
+type = "plan"
+required = true
+max_length = 200000
+cs.label = "Plán (JSON)"
+en.label = "Plan (JSON)"
+cs.help = "Plán podle schématu grand-finale.plan/v1, jako objekt nebo jako text."
+en.help = "A plan in the grand-finale.plan/v1 schema, as an object or as text."
+
+[[tool]]
+name = "simulate_scenario"
+engine = ["simulate"]
+untrusted = false
+example = { scenario = "late-confirmation" }
+cs.title = "Přehrát situaci"
+en.title = "Run a scenario"
+cs.description = "Přehraje jednu z ukázkových situací skutečným jádrem. Vrátí, jak skončila, co by plán simulovaně udělal, a otisk průběhu, který musí sedět s příkazovou řádkou. Nic se nikam neposílá."
+en.description = "Runs one of the sample scenarios through the real engine. Returns how it ended, what the plan would do (simulated) and the digest of the run, which must equal the command line's. Nothing is sent anywhere."
+output = '''
+{"type": "object", "required": ["scenario", "plan", "plan_digest", "trace_digest", "as_published", "now", "state", "reason", "cycles", "simulated_effects", "url"],
+ "additionalProperties": false, "properties": {
+  "scenario": {"type": "string"}, "plan": {"type": "string"},
+  "plan_digest": {"type": "string"}, "trace_digest": {"type": "string"},
+  "as_published": {"type": ["boolean", "null"], "description": "Whether the digest equals the one the site was built with; null when the run was cut short with `until`."},
+  "now": {"type": "string"}, "state": {"type": "string"}, "reason": {"type": "string"},
+  "cycles": {"type": "array", "items": {"type": "object", "required": ["cycle", "result"], "additionalProperties": false,
+   "properties": {"cycle": {"type": "integer"}, "result": {"type": "string"}}}},
+  "simulated_effects": {"type": "array", "items": {"type": "object", "required": ["at", "cycle", "kind", "reason"], "additionalProperties": false,
+   "properties": {"at": {"type": "string"}, "cycle": {"type": "integer"}, "kind": {"type": "string"}, "reason": {"type": "string"}}}},
+  "url": {"type": "string"}}}
+'''
+
+[[tool.param]]
+name = "scenario"
+type = "string"
+required = true
+fill = "scenarios"
+cs.label = "Situace"
+en.label = "Scenario"
+cs.help = "Která ukázková situace se má přehrát."
+en.help = "Which sample scenario to run."
+
+[[tool.param]]
+name = "until"
+type = "string"
+pattern = "^([0-9]{1,4}[smhd]){1,4}$"
+cs.label = "Zastavit po"
+en.label = "Stop after"
+cs.help = "Doba od první výzvy, třeba 9d nebo 1d12h; bez volby běží do konce."
+en.help = "Time since the first challenge, such as 9d or 1d12h; runs to the end when left out."
+
+[[tool]]
+name = "explain_run"
+engine = ["simulate"]
+untrusted = false
+example = { scenario = "late-confirmation" }
+cs.title = "Vysvětlit průběh"
+en.title = "Explain a run"
+cs.description = "Přehraje situaci a krok za krokem řekne běžnými slovy, co se stalo, které pravidlo rozhodlo a kdo ještě mohl zasáhnout. Vysvětlení vydá, jen když otisk průběhu sedí."
+en.description = "Runs a scenario and says step by step in plain words what happened, which rule decided and who could still step in. It explains only when the digest of the run matches."
+output = '''
+{"type": "object", "required": ["scenario", "title", "end", "trace_digest", "decided", "steps", "url"], "additionalProperties": false,
+ "properties": {
+  "scenario": {"type": "string"}, "title": {"type": "string"}, "end": {"type": "string"}, "trace_digest": {"type": "string"},
+  "decided": {"$ref": "#/$defs/step"}, "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}, "url": {"type": "string"}},
+ "$defs": {"step": {"type": "object", "required": ["n", "at", "offset", "what", "where", "then", "who_can_step_in", "engine_rule"], "additionalProperties": false,
+  "properties": {"n": {"type": "integer"}, "at": {"type": "string"}, "offset": {"type": "string"}, "what": {"type": "string"}, "where": {"type": "string"},
+   "then": {"type": "string"}, "who_can_step_in": {"type": "string"}, "engine_rule": {"type": "string"},
+   "rule": {"type": "object", "required": ["title", "url"], "additionalProperties": false, "properties": {"title": {"type": "string"}, "url": {"type": "string"}}}}}}}
+'''
+
+[[tool.param]]
+name = "scenario"
+type = "string"
+required = true
+fill = "scenarios"
+cs.label = "Situace"
+en.label = "Scenario"
+cs.help = "Která ukázková situace se má vysvětlit."
+en.help = "Which sample scenario to explain."
+
+[[tool.param]]
+name = "lang"
+type = "string"
+fill = "langs"
+cs.label = "Jazyk"
+en.label = "Language"
+cs.help = "Jazyk textů; bez volby jazyk stránky."
+en.help = "The language of the texts; the page's own when left out."
+
+# The kinds of entries the API publishes, in the order the page shows them. `from` is the page kind
+# whose pages are the entries; terms and scenarios have no page kind of their own.
+# A family of pages with ids and no record here joins too, named by the page that lists it.
+[[kind]]
+id = "audiences"
+from = "audience"
+cs.name = "Pro koho to je"
+en.name = "Audiences"
+cs.text = "Lidé, pro které plán je, s jejich příběhem."
+en.text = "The people a plan is for, with their story."
+
+[[kind]]
+id = "use-cases"
+from = "use_case"
+cs.name = "Scénáře použití"
+en.name = "Use cases"
+cs.text = "Situace ze života a to, jak v nich plán rozhodne."
+en.text = "Situations from life and how the plan decides in them."
+
+[[kind]]
+id = "simulations"
+from = "simulation"
+cs.name = "Simulace"
+en.name = "Simulations"
+cs.text = "Průběh každého scénáře použití krok za krokem."
+en.text = "The run of every use case, step by step."
+
+[[kind]]
+id = "scenarios"
+cs.name = "Ukázkové situace"
+en.name = "Sample scenarios"
+cs.text = "Vstupy, které jádro přehrává, s výsledkem a otiskem průběhu."
+en.text = "The inputs the engine runs, with the outcome and the digest of the run."
+
+[[kind]]
+id = "features"
+from = "feature"
+cs.name = "Funkce"
+en.name = "Features"
+cs.text = "Co plán umí a co je zatím návrh."
+en.text = "What the plan can do and what is still a design."
+
+[[kind]]
+id = "rules"
+from = "rule"
+cs.name = "Pravidla"
+en.name = "Rules"
+cs.text = "Co jádro vynucuje a kterým testem je to doložené."
+en.text = "What the engine enforces and which test proves it."
+
+[[kind]]
+id = "architecture"
+from = "architecture"
+cs.name = "Architektura"
+en.name = "Architecture"
+cs.text = "Technické části a rozhodnutí za nimi."
+en.text = "The technical parts and the decisions behind them."
+
+[[kind]]
+id = "connectors"
+from = "connector"
+cs.name = "Konektory"
+en.name = "Connectors"
+cs.text = "Čím se plán dozví, že jsi v pořádku, a co smí předat, vždy se skutečným stavem."
+en.text = "How the plan learns you are all right and what it may hand over, always with the real status."
+
+[[kind]]
+id = "lessons"
+from = "academy-lesson"
+cs.name = "Lekce"
+en.name = "Lessons"
+cs.text = "Krátké lekce s otázkou a pokusem."
+en.text = "Short lessons with a question and something to try."
+
+[[kind]]
+id = "guide"
+from = "entry"
+cs.name = "Průvodce"
+en.name = "Guide"
+cs.text = "Lidé, akce, zprávy a události, které v plánu potkáš."
+en.text = "The people, actions, messages and events you meet in a plan."
+
+[[kind]]
+id = "terms"
+cs.name = "Slovník"
+en.name = "Glossary terms"
+cs.text = "Každý pojem jednou větou a kde se používá."
+en.text = "Every term in one sentence and where it is used."
+
+# Page kinds that are no entry of their own, each with the reason it has no document.
+[page_kinds]
+home = "the landing page is a signpost to the entries"
+how = "the explanation of one run; its situations are the scenarios"
+faq = "answers that point to rules and features"
+glossary = "the list of the terms, which are entries"
+about = "the project's own story, not an entry of the data"
+paper = "the project's own story, not an entry of the data"
+api = "the page that explains this API"
+catalog = "a list; its entries are the guide"
+connectors = "a list; its entries are the connectors"
+connectors-detection = "a list; its entries are the connectors"
+connectors-release = "a list; its entries are the connectors"
+connector-facet = "a filter over the connectors, published in data/connectors.json"
+connector-facet-value = "a filter over the connectors, published in data/connectors.json"
+
+[page]
+cs.nav = "API a nástroje"
+en.nav = "API and tools"
+cs.title = "API a nástroje pro umělou inteligenci"
+en.title = "API and tools for AI assistants"
+cs.description = "Všechna veřejná data webu jako JSON, nástroje pro prohlížeč i asistenta a místo, kde si každý z nich vyzkoušíš sám. Nástroje jen čtou a simulují."
+en.description = "All public data of the site as JSON, tools for a browser or an assistant, and a place to try each one yourself. The tools only read and simulate."
+cs.lead = "Co čteš na stránkách, si může přečíst i program. Stejná data, stejná pravidla a stejný simulátor jsou dostupné třemi způsoby: jako soubory JSON, jako nástroje v prohlížeči a jako místní server pro asistenta."
+en.lead = "What you read on these pages, a program can read too. The same data, the same rules and the same simulator are available in three ways: as JSON files, as tools in the browser and as a local server for an assistant."
+cs.limit = "Žádný nástroj neumí nic předat, podepsat, odeslat ani vydat klíč. Umí jen číst veřejná data a počítat simulaci nad smyšlenými údaji."
+en.limit = "No tool can hand anything over, sign, send or give out a key. They only read public data and compute a simulation on made-up data."
+
+[words]
+cs.scenario = "Skončí takto: {end}. Rozhodlo: {decided}. Počet kroků: {n}."
+en.scenario = "It ends like this: {end}. What decided: {decided}. Number of steps: {n}."
+cs.ways = "Tři cesty ke stejným datům"
+en.ways = "Three ways to the same data"
+cs.way_files = "Soubory JSON"
+en.way_files = "JSON files"
+cs.way_files_text = "Každý záznam má svůj dokument na stálé adrese, v češtině i angličtině, a odkaz na svou stránku. Popis celého rozhraní je v OpenAPI 3.1."
+en.way_files_text = "Every entry has its own document at a stable address, in Czech and English, with a link to its page. The whole interface is described in OpenAPI 3.1."
+cs.way_browser = "Nástroje v prohlížeči"
+en.way_browser = "Tools in the browser"
+cs.way_browser_text = "Pokud tvůj prohlížeč podporuje WebMCP, stránka mu nástroje sama nabídne a asistent v prohlížeči je může použít. Jinak si je vyzkoušíš níže ručně."
+en.way_browser_text = "If your browser supports WebMCP, the page offers it the tools and an assistant in the browser can use them. Otherwise try them by hand below."
+cs.way_server = "Místní server MCP"
+en.way_server = "Local MCP server"
+cs.way_server_text = "Asistent na tvém počítači spustí server z tohoto repozitáře. Server čte jen sestavené soubory, nepřipojuje se k síti a nic nezapisuje."
+en.way_server_text = "An assistant on your computer starts the server from this repository. The server only reads the built files, connects to no network and writes nothing."
+cs.openapi = "Popis rozhraní (OpenAPI)"
+en.openapi = "Interface description (OpenAPI)"
+cs.index = "Seznam všech záznamů"
+en.index = "Index of every entry"
+cs.tools_file = "Popis nástrojů"
+en.tools_file = "Tool descriptions"
+cs.endpoints = "Co je v API"
+en.endpoints = "What the API holds"
+cs.endpoints_text = "Každý druh má seznam a v něm jeden dokument na záznam. Počty se počítají při sestavení webu."
+en.endpoints_text = "Every kind has a list and one document per entry in it. The counts are computed when the site is built."
+cs.entries = "Záznamů"
+en.entries = "Entries"
+cs.list = "Seznam JSON"
+en.list = "List as JSON"
+cs.example = "Ukázka"
+en.example = "Example"
+cs.console = "Vyzkoušej nástroje"
+en.console = "Try the tools"
+cs.console_text = "Každý formulář volá přesně ten nástroj, který dostane asistent. Vše běží ve tvém prohlížeči."
+en.console_text = "Each form calls exactly the tool an assistant gets. Everything runs in your browser."
+cs.no_script = "Bez JavaScriptu nástroje nespustíš; soubory JSON výše fungují dál."
+en.no_script = "The tools need JavaScript; the JSON files above work without it."
+cs.webmcp_on = "Tvůj prohlížeč podporuje WebMCP. Nabídnutých nástrojů:"
+en.webmcp_on = "Your browser supports WebMCP. Tools offered:"
+cs.webmcp_off = "Tvůj prohlížeč WebMCP zatím nenabízí. Všechny nástroje si vyzkoušíš tady."
+en.webmcp_off = "Your browser does not offer WebMCP yet. You can try every tool here."
+cs.webmcp_failed = "Prohlížeč nástroje nepřijal:"
+en.webmcp_failed = "The browser did not accept the tools:"
+cs.optional = "nepovinné"
+en.optional = "optional"
+cs.any = "nevybráno"
+en.any = "not chosen"
+cs.run = "Spustit"
+en.run = "Run"
+cs.running = "Běží…"
+en.running = "Running…"
+cs.sample = "Vložit ukázkový plán"
+en.sample = "Insert the sample plan"
+cs.result = "Výsledek"
+en.result = "Result"
+cs.raw = "Celá odpověď (JSON)"
+en.raw = "The whole reply (JSON)"
+cs.call = "Volání (JSON)"
+en.call = "The call (JSON)"
+cs.failed = "Nástroj odmítl:"
+en.failed = "The tool refused:"
+cs.none = "Nic neodpovídá."
+en.none = "Nothing matches."
+cs.valid = "Plán je v pořádku."
+en.valid = "The plan is valid."
+cs.invalid = "Plán má chyby:"
+en.invalid = "The plan has errors:"
+cs.same = "Otisk průběhu sedí s tím, který vyšel při sestavení webu."
+en.same = "The digest of the run equals the one computed when the site was built."
+cs.partial = "Průběh je zkrácený, proto se jeho otisk neporovnává."
+en.partial = "The run was cut short, so its digest is not compared."
+cs.differs = "Otisk průběhu nesedí s tím, který vyšel při sestavení webu."
+en.differs = "The digest of the run differs from the one computed when the site was built."
+cs.server_how = "Nastavení asistenta"
+en.server_how = "Setting up an assistant"
+cs.server_how_text = "Stáhni repozitář, sestav web a přidej tento server do nastavení asistenta:"
+en.server_how_text = "Get the repository, build the site and add this server to your assistant's settings:"
+cs.promise = "Co nástroje nesmějí"
+en.promise = "What the tools must not do"
+cs.rests = "Na čem nástroje stojí"
+en.rests = "What the tools rest on"
+cs.more = "Pro techniky"
+en.more = "For engineers"
+
+# Where the page leads besides the tools: the rules and features the tools rest on, and section keys
+# of the navigation.
+[more]
+rules = ["safe-path-to-action", "evidence-binding"]
+features = ["simulator"]
+keys = ["simulate", "rules", "connectors", "architecture"]

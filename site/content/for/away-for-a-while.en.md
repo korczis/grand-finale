@@ -112,11 +112,11 @@ path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.related_audiences]]
-description = "Shares: Escalation and grace periods"
-id = "digital-legacy"
-image = "gen/audience-archive.svg"
-path = "en/for/digital-legacy/"
-title = "A digital legacy you stay in control of"
+description = "Shares: Unknown is not silence · Regular check-ins · Trusted contacts"
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
 
 [[extra.rules]]
 description = "A friend signs whether they reached the principal, bound to the plan, cycle and the friends' challenge. The basis stays with them; only a digest is stored."
@@ -219,6 +219,16 @@ name = "Klára"
 paragraph = "Klára, a made-up character, is crossing the mountains alone for a month. There is signal in the valleys but not on the ridges. She set up something simple: a challenge goes out every 14 days and she has 7 days to answer. Missing it should raise no alarm. Someone she trusts should just get in touch: her sister Lenka, her friend Ondra or her neighbour Hana."
 perex = "Klára will spend a month in the mountains with hardly any signal. She does not want her family to worry at once, nor her silence to go unnoticed. So the plan waits for her first, and only then asks her sister, a friend and a neighbour to call."
 sentence = "Klára is going to the mountains for a month and wants someone close to call her if she misses a check-in."
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "en/topics/people-you-trust/"
+title = "People you trust"
 
 [[extra.templates]]
 editor = "en/simulate/?template=trusted-person-reaches#editor"

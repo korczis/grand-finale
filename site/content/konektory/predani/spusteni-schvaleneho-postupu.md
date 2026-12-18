@@ -228,6 +228,21 @@ use_cases = ["archive-handover", "contact-outage", "cautious-policy"]
 visibility = "restricted"
 visibility_label = "omezený okruh"
 
+[[extra.tags]]
+id = "own-rules"
+path = "temata/vlastni-pravidla/"
+title = "Tvoje pravidla a meze"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
+
+[[extra.tags]]
+id = "server-agreement"
+path = "temata/shoda-serveru/"
+title = "Servery se musí shodnout"
+
 [extra.text]
 configure = ["Popiš jeden krok, který má postup udělat, a co je na něm nevratné.", "Připrav ve svém systému oprávnění jen na tento krok.", "Nastav pravidlo přísněji: vyšší práh potvrzení a koordinátorů, delší ochrannou lhůtu.", "Vyzkoušej si v simulaci, že bez shody koordinátorů se nespustí nic."]
 demo = "Simulace, ve které se koordinátoři neshodnou, ukáže, že bez shody se nic nespustí a plán zůstane stát."

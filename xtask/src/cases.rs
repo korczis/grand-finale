@@ -110,7 +110,11 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         v["node_name"] = json!(reg.ui(lang, &format!("nodename_{kind}")));
         v["edge"] = json!(edge);
         v["gate"] = json!(gate);
-        v["gate_label"] = json!(reg.ui(lang, &format!("gate_{gate}")));
+        let word = match gate {
+            "released" if super::worded(sim, "effected") == "notified" => "notified",
+            g => g,
+        };
+        v["gate_label"] = json!(reg.ui(lang, &format!("gate_{word}")));
     }
     let story = reg.use_cases.iter().find(|u| u.scenario == scenario);
     let end = ending(&sim.trace);
@@ -119,7 +123,7 @@ pub fn project(ctx: &mut Ctx, scenario: &str, lang: &str) -> Value {
         "id": scenario,
         "title": reg.ui(lang, &format!("case_{scenario}")),
         "end": end,
-        "end_label": reg.ui(lang, &format!("case_end_{end}")),
+        "end_label": reg.ui(lang, &format!("case_end_{}", super::worded(sim, &end))),
         "data": summary["data"],
         "graph": graph_src(sim, lang),
         "path": path_taken(&sim.trace),

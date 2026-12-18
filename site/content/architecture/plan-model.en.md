@@ -105,6 +105,16 @@ url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/val
 [[extra.sources]]
 path = "crates/gf-model/src/canonical.rs"
 url = "https://github.com/korczis/grand-finale/blob/main/crates/gf-model/src/canonical.rs"
+
+[[extra.tags]]
+id = "handover"
+path = "en/topics/safe-handover/"
+title = "Safe handover"
+
+[[extra.tags]]
+id = "own-rules"
+path = "en/topics/your-own-rules/"
+title = "Your rules and their limits"
 +++
 **Declared** are identity and keys, [channels](/grand-finale/en/glossary/#channel), the [schedule](/grand-finale/en/glossary/#schedule), deadlines, Rhai rules, recipients, [action](/grand-finale/en/glossary/#action) permissions, thresholds and coordination. They are fields of the `grand-finale.plan/v1` document; an [unknown](/grand-finale/en/glossary/#unknown) field is refused.
 

@@ -287,6 +287,8 @@
         // A graph the page hides has no width to lay out for; showing it fires this again.
         this.ro = new ResizeObserver(() => this.cy && this.$refs.canvas.clientWidth && this.draw());
         window.addEventListener('gf:step', (ev) => {
+          // A graph opened on its own step explains that step, whatever a player beside it does.
+          if (focus && !live) return;
           // The inspector explains the node the reader chose; a step elsewhere ends that choice.
           if (this.selected && this.selected.id !== ev.detail.node) this.select('', false);
           this.mark(ev.detail.node, ev.detail.edge);

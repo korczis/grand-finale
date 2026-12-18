@@ -5,9 +5,11 @@ description: "Original editorial WebP photography and generated SVG illustration
 
 # img
 
-The customer landing and audience pages use original AI-generated editorial photographs, created on 2026-12-18 with the built-in image generation tool. Subjects are invented, not real customers or testimonials. These static photographs communicate a human situation rather than technical facts; the interactive simulator, generated SVGs and traces explain the actual mechanics. Hero variants are responsive WebP (1672 px desktop, 960 px medium, 768 px mobile); six fictional persona images are locally optimized WebP. No remote image requests, licensed source files, or personal data.
+The customer landing and audience pages use original AI-generated editorial photographs, created on 2026-12-18 with the built-in image generation tool. Subjects are invented, not real customers or testimonials. These static photographs communicate a human situation rather than technical facts; the interactive simulator, generated SVGs and traces explain the actual mechanics. Hero variants are responsive WebP (1672 px desktop, 960 px medium, 768 px mobile); each `persona-<audience>.webp` is one fictional persona, 768x480, locally optimized WebP. No remote image requests, licensed source files, or personal data.
 
 Prompt direction: premium restrained natural photography, a family looking toward the future, and individual fictional scenarios (a thoughtful, concerned mother sorting family photographs; trusted friends; reporter; professional with a sealed document; aid worker; infrastructure operator). No logos, words, or actual people represented.
+
+Seven of the personas (the maintainer, the older man living alone, the bookbinder, the field scientist, the human rights lawyer, the solo hiker and the woman walking home) were AI-generated the same day, 2026-12-18, with Codex's image tool in the style of the first six. They are invented people too: no photograph of a real person was used, and they are not customers or testimonials.
 
 
 
@@ -34,9 +36,16 @@ Prompt direction: premium restrained natural photography, a family looking towar
 | [cycle-4-release-light.svg](cycle-4-release-light.svg) | — |
 | [persona-conflict-zones.webp](persona-conflict-zones.webp) | — |
 | [persona-digital-legacy.webp](persona-digital-legacy.webp) | — |
+| [persona-family-business.webp](persona-family-business.webp) | — |
 | [persona-family-friends.webp](persona-family-friends.webp) | — |
+| [persona-human-rights-defenders.webp](persona-human-rights-defenders.webp) | — |
 | [persona-journalists.webp](persona-journalists.webp) | — |
+| [persona-living-alone.webp](persona-living-alone.webp) | — |
+| [persona-maintainers-founders.webp](persona-maintainers-founders.webp) | — |
+| [persona-researchers.webp](persona-researchers.webp) | — |
 | [persona-self-hosters.webp](persona-self-hosters.webp) | — |
+| [persona-solo-travellers.webp](persona-solo-travellers.webp) | — |
+| [persona-walking-home.webp](persona-walking-home.webp) | — |
 | [persona-whistleblowers.webp](persona-whistleblowers.webp) | — |
 | [terminal-dark.svg](terminal-dark.svg) | — |
 | [terminal-light.svg](terminal-light.svg) | — |

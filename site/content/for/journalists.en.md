@@ -176,7 +176,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title = "Trusted friend attestation"
-use_cases = ["friend-confirmation", "archive-handover", "contact-outage"]
+use_cases = ["friend-confirmation", "archive-handover", "contact-outage", "planned-absence"]
 
 [[extra.connectors_detection]]
 description = "A witness who is neither a beneficiary nor anyone the plan is about. Their signature keeps people with a stake in the outcome from deciding about you alone."
@@ -524,6 +524,13 @@ text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
 
 [[extra.related_audiences]]
+description = "Shares: Activity is not confirmation · Contact outage: unknown, not escalation · Neither activity nor a link fetch is a confirmation · Evidence verification · Regular check-ins"
+id = "researchers"
+image = "gen/audience-station.svg"
+path = "en/for/field-researchers/"
+title = "A field scientist: the station sends, but not your answer"
+
+[[extra.related_audiences]]
 description = "Shares: Contact outage: unknown, not escalation · Unknown is not silence · Regular check-ins"
 id = "away-for-a-while"
 image = "gen/audience-away.svg"
@@ -531,18 +538,11 @@ path = "en/for/away-for-a-while/"
 title = "Away for a while: someone you trust gets in touch"
 
 [[extra.related_audiences]]
-description = "Shares: Evidence verification"
-id = "whistleblowers"
-image = "gen/audience-bundle.svg"
-path = "en/for/whistleblowers/"
-title = "A confidential bundle with its own handover conditions"
-
-[[extra.related_audiences]]
-description = "Shares: Unknown is not silence"
-id = "conflict-zones"
-image = "gen/audience-partition.svg"
-path = "en/for/conflict-zones/"
-title = "When infrastructure fails and then comes back"
+description = "Shares: Unknown is not silence · Regular check-ins"
+id = "living-alone"
+image = "gen/audience-steady.svg"
+path = "en/for/living-alone/"
+title = "Living alone: answer now and then, and keep your peace"
 
 [[extra.rules]]
 description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
@@ -630,6 +630,21 @@ name = "Tomáš"
 paragraph = "Tomáš, a made-up character, is on assignment far from the newsroom. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false alarm would mean his friends start looking for him and his editor and lawyer receive his dossier, and all that only because a gateway broke."
 perex = "Tomáš is on assignment and the gateway for his SMS is down. The plan does not guess whether it is him or the network: it stops and asks no friends. But if the ways worked and only Tomáš had no signal, it would count as silence."
 sentence = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
+
+[[extra.tags]]
+id = "confirmation"
+path = "en/topics/confirmation/"
+title = "Deliberate confirmation"
+
+[[extra.tags]]
+id = "silence"
+path = "en/topics/silence-and-doubt/"
+title = "Silence and doubt"
+
+[[extra.tags]]
+id = "evidence"
+path = "en/topics/evidence-and-signatures/"
+title = "Evidence and signatures"
 
 [[extra.templates]]
 editor = "en/simulate/?template=channel-outage#editor"

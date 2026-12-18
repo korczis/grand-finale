@@ -1,5 +1,5 @@
 //! Fixture plans: embed the Rhai sources, fill test public keys, derive the cautious, the
-//! family-legacy and the maintainer-founder variants and sign every plan with the principal's
+//! family-legacy, the maintainer-founder and the evening-walk variants and sign every plan with the principal's
 //! published test key. Deterministic: Ed25519 signatures are deterministic (RFC 8032), so a
 //! second run writes identical bytes.
 
@@ -177,6 +177,50 @@ fn maintainer(base: &Plan) -> Plan {
     p
 }
 
+/// The evening-walk variant of the walk-home plan: the same cycle, but for an adult who signs
+/// for themselves. Its only effects are class A safety notices to two people chosen in advance;
+/// it holds no document and no friends' quorum, because it releases nothing.
+fn evening(walk: &Plan) -> Plan {
+    let mut p = walk.clone();
+    p.id = "evening-walk".into();
+    p.title =
+        "Synthetic evening walk: a missed check-in or an SOS raises only a safety notice".into();
+    for v in &mut p.verifiers {
+        if v.id == p.principal.verifier {
+            v.id = "key.principal".into();
+            v.label = "Principal's signing key".into();
+        }
+    }
+    p.principal.verifier = "key.principal".into();
+    p.principal.label = "Synthetic principal (walking home at night)".into();
+    let told = [
+        ("rcpt.sister", "Synthetic sister"),
+        ("rcpt.flatmate", "Synthetic flatmate"),
+    ];
+    p.recipients = told
+        .iter()
+        .map(|(id, label)| Recipient {
+            id: (*id).into(),
+            label: (*label).into(),
+        })
+        .collect();
+    for n in &mut p.nodes {
+        match &mut n.spec {
+            NodeSpec::Schedule { first, .. } => {
+                *first = "2027-03-05T22:30:00Z".into();
+                n.label = "Every Friday at 22:30".into();
+            }
+            NodeSpec::Window { .. } => n.label = "90 minutes to check in".into(),
+            NodeSpec::Action {
+                effect: Effect::SafetyNotice { recipients, .. },
+                ..
+            } => *recipients = told.iter().map(|(id, _)| (*id).to_string()).collect(),
+            _ => {}
+        }
+    }
+    p
+}
+
 pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
     let path = root.join("fixtures/plans/journalist.plan.json");
     let text = std::fs::read_to_string(&path).map_err(|e| e.to_string())?;
@@ -192,6 +236,12 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         root,
         "fixtures/plans/away-for-a-while.plan.json",
         &json_pretty(&away),
+    )?;
+    let evening = finish(evening(&authored(root, "walk-home")?), root)?;
+    out.write(
+        root,
+        "fixtures/plans/evening-walk.plan.json",
+        &json_pretty(&evening),
     )?;
     out.write(
         root,

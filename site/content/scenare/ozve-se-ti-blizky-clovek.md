@@ -208,6 +208,7 @@ state = "awaiting"
 state_label = "Čeká na další cyklus nebo důkaz"
 timeline = "gen/timeline-trusted-person-reaches.svg"
 trace_digest = "sha256:f1d45f0ed9354d2d5dd03721f7beba2aa737a698b3ee9bf296046bea108ba22a"
+worded = "awaiting"
 
 [[extra.sim.intents]]
 at = "2027-06-07T09:00:00Z"
@@ -354,4 +355,14 @@ name = "Klára"
 paragraph = "Výzva odešla e-mailem a SMS a Klára na ni do 7 dní neodpověděla. Cesty k ní přitom fungovaly, takže nešlo o výpadek. Plán proto požádal sestru Lenku, kamaráda Ondru a sousedku Hanu, aby se jí ozvali, a dal jim na to 3 dny. Lenka jí druhý den zavolala, dovolala se a podepsala, že ji zastihla. Cyklus se hned zavřel. Nikdo nic nedostal a další výzva odejde podle plánu. Všechno proběhlo jen v simulaci."
 perex = "Klára je v horách a na výzvu včas neodpověděla. Plán z toho nic nevyvozuje, jen požádá tři blízké lidi, aby se jí ozvali. Sestra Lenka se jí dovolá a jedním podpisem cyklus zavře."
 sentence = "Klára v horách zmešká výzvu, plán požádá její blízké a sestra Lenka ji po telefonu zastihne."
+
+[[extra.tags]]
+id = "silence"
+path = "temata/ticho-a-nejistota/"
+title = "Ticho a nejistota"
+
+[[extra.tags]]
+id = "trusted-people"
+path = "temata/lide-kterym-veris/"
+title = "Lidé, kterým věříš"
 +++

@@ -1,0 +1,164 @@
+// The public tools over the built site (rule project.public-data-has-an-api): every tool does what
+// its schemas say on every entry and every scenario, the command line gives the same digests, and
+// no tool can reach further than its record. scripts/site-build.mjs runs this after the build.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import Ajv2020 from 'ajv/dist/2020.js';
+import { ToolError, problems, toolbox } from '../site/static/js/gf-tools.js';
+import { engineFrom } from '../site/static/js/gf-wasm.js';
+import { open } from './mcp-server.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = path.join(ROOT, 'site/public');
+const ajv = new Ajv2020({ strict: true, strictRequired: false, allowUnionTypes: true });
+const boxes = Object.fromEntries(['cs', 'en'].map((l) => [l, open(SITE, l)]));
+const shape = (lang) => Object.fromEntries(boxes[lang].registry.tools.map((t) => [t.name, ajv.compile(t.outputSchema)]));
+const shapes = { cs: shape('cs'), en: shape('en') };
+// Calls a tool and holds its result to the schema it promises.
+const call = async (name, args, lang = 'en') => {
+  const out = await boxes[lang].box.call(name, args);
+  assert.ok(shapes[lang][name](out), `${name}: ${JSON.stringify(shapes[lang][name].errors)}`);
+  return out;
+};
+const refuses = (name, args, why) => assert.rejects(boxes.en.box.call(name, args), (e) => e instanceof ToolError && why.test(e.message));
+const enumOf = (tool, param) => boxes.en.registry.tools.find((t) => t.name === tool).inputSchema.properties[param].enum;
+const scenarios = enumOf('simulate_scenario', 'scenario');
+
+test('every example of every tool runs in both languages', async () => {
+  for (const lang of ['cs', 'en']) for (const t of boxes[lang].registry.tools) await call(t.name, t.example, lang);
+});
+
+test('every entry is listed and read, in both languages', async () => {
+  for (const lang of ['cs', 'en']) for (const kind of enumOf('list_entities', 'kind')) {
+    const list = await call('list_entities', { kind }, lang);
+    assert.ok(list.count > 0 && list.count === list.items.length, kind);
+    for (const i of list.items) {
+      const doc = await call('get_entity', { kind, id: i.id, lang });
+      assert.deepEqual([doc.title, doc.url, doc.api, doc.lang], [i.title, i.url, i.api, lang]);
+    }
+  }
+  await refuses('get_entity', { kind: 'rules', id: 'no-such-rule' }, /there is no 'no-such-rule' among rules/);
+});
+
+test('a search finds an entry by its own title, whatever the case and accents', async () => {
+  const { items } = await call('list_entities', { kind: 'rules' }, 'cs');
+  for (const i of items) {
+    const found = await call('search_site', { query: i.title.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase().slice(0, 120), limit: 50 }, 'cs');
+    assert.ok(found.items.some((x) => x.api === i.api), i.title);
+  }
+  const all = await call('search_site', { query: 'plan' });
+  assert.equal(all.items.length, Math.min(20, all.count));
+  assert.ok(all.count > 20);
+  const few = await call('search_site', { query: 'plan', kind: 'connectors', limit: 3 });
+  assert.deepEqual([...new Set(few.items.map((i) => i.kind)), few.items.length], ['connectors', 3]);
+  assert.equal((await call('search_site', { query: 'zzzz qqqq' })).count, 0);
+});
+
+test('the command line and the WASM engine give the same digest for every scenario', async () => {
+  if (!process.env.GF_CLI) execFileSync('cargo', ['build', '--quiet', '--locked', '-p', 'gf-cli'], { cwd: ROOT, stdio: 'inherit' });
+  const cli = process.env.GF_CLI || path.join(process.env.CARGO_TARGET_DIR || path.join(ROOT, 'target'), 'debug/grand-finale');
+  assert.ok(scenarios.length > 0);
+  assert.deepEqual([...scenarios], fs.readdirSync(path.join(ROOT, 'fixtures/scenarios')).filter((f) => f.endsWith('.scenario.json')).map((f) => f.replace('.scenario.json', '')).sort());
+  for (const scenario of scenarios) {
+    const said = JSON.parse(execFileSync(cli, ['simulate', `fixtures/scenarios/${scenario}.scenario.json`, '--json'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }));
+    const run = await call('simulate_scenario', { scenario });
+    assert.equal(run.trace_digest, (said.trace ?? said).trace_digest, scenario);
+    assert.equal(run.as_published, true);
+    const told = await call('explain_run', { scenario });
+    assert.equal(told.trace_digest, run.trace_digest);
+    assert.ok(told.steps.some((s) => s.n === told.decided.n), scenario);
+  }
+  const cut = await call('simulate_scenario', { scenario: 'late-confirmation', until: '1d12h' });
+  assert.equal(cut.as_published, null);
+});
+
+test('a plan is checked, signed, unsigned, broken or given as text, and never signed here', async () => {
+  const plan = JSON.parse(fs.readFileSync(path.join(SITE, 'sim/plan.json'), 'utf8'));
+  const good = await call('validate_plan', { plan });
+  assert.deepEqual([good.ok, good.authorization, good.errors], [true, 'valid', []]);
+  assert.deepEqual(await call('validate_plan', { plan: JSON.stringify(plan) }), good);
+  const { authorization, ...bare } = plan;
+  const unsigned = await call('validate_plan', { plan: bare });
+  assert.deepEqual([unsigned.authorization, unsigned.digest], ['missing', good.digest]);
+  assert.ok(authorization);
+  assert.equal((await call('validate_plan', { plan: 'nonsense' })).ok, false);
+});
+
+test('arguments outside the schema are refused with the reason', async () => {
+  await refuses('nothing', {}, /there is no tool/);
+  await refuses('list_entities', undefined, /kind is required/);
+  await refuses('list_entities', [], /must be an object/);
+  await refuses('list_entities', { kind: 'secrets' }, /kind must be one of/);
+  await refuses('list_entities', { kind: 'rules', more: 1 }, /no parameter more/);
+  await refuses('list_entities', { kind: 'rules', constructor: 1 }, /no parameter constructor/);
+  await refuses('get_entity', { kind: 'rules', id: '../../sim/plan' }, /id must match/);
+  await refuses('search_site', { query: 'a' }, /at least 2 characters/);
+  await refuses('search_site', { query: 'a'.repeat(121) }, /at most 120 characters/);
+  await refuses('search_site', { query: 'plan', limit: 0 }, /limit must be at least 1/);
+  await refuses('search_site', { query: 'plan', limit: 51 }, /limit must be at most 50/);
+  await refuses('search_site', { query: 'plan', limit: '3' }, /limit must be integer/);
+  await refuses('validate_plan', { plan: 1 }, /plan must be object or string/);
+  assert.throws(() => problems({ required: [], properties: { a: { format: 'uri' } } }, { a: 'x' }), /unknown schema keyword 'format'/);
+});
+
+// The small validator must judge as a full one does.
+test('the argument check agrees with a complete JSON Schema validator', () => {
+  const values = [undefined, null, 0, 1, 50, 51, 1.5, '', 'a', 'ab', 'cs', 'rules', 'late-confirmation', '9d', '9 d', 'A', 'x'.repeat(130), {}, []];
+  for (const t of boxes.en.registry.tools) {
+    const full = ajv.compile(t.inputSchema);
+    for (const name of [...Object.keys(t.inputSchema.properties), 'other']) for (const v of values) {
+      const args = { ...t.example, [name]: v };
+      if (v === undefined) delete args[name];
+      assert.equal(problems(t.inputSchema, args).length === 0, full(args), `${t.name} ${JSON.stringify(args)}`);
+    }
+  }
+});
+
+test('a tool reaches only what its record declares', async () => {
+  const { registry } = boxes.en;
+  const changed = (name, change) => ({ ...registry, tools: registry.tools.map((t) => (t.name === name ? { ...t, ...change } : t)) });
+  const asked = [];
+  const engine = async () => (request) => { asked.push(request.op); return {}; };
+  const read = async () => ({ items: [], plan: {}, scenario: {}, expect: {} });
+  const mute = toolbox({ registry: changed('simulate_scenario', { engine: [] }), read, engine });
+  await assert.rejects(mute.call('simulate_scenario', { scenario: 'late-confirmation' }), /may not ask the engine to simulate/);
+  assert.deepEqual(asked, []);
+  const loose = toolbox({ registry: changed('list_entities', { inputSchema: { required: [], properties: { kind: { type: 'string' } } } }), read, engine });
+  for (const kind of ['../../../wasm', 'a/../../..', 'Key', 'https://example.org']) {
+    await assert.rejects(loose.call('list_entities', { kind }), /may not read/, kind);
+  }
+  assert.throws(() => toolbox({ registry: { ...registry, tools: registry.tools.slice(1) }, read, engine }), /are not the written ones/);
+  assert.throws(() => toolbox({ registry: { ...registry, tools: [...registry.tools, { name: 'release_now' }] }, read, engine }), /release_now/);
+});
+
+test('no tool asks the engine for anything but validate and simulate, and no code reaches out', () => {
+  for (const t of boxes.en.registry.tools) for (const op of t.engine) assert.ok(['validate', 'simulate'].includes(op), `${t.name} ${op}`);
+  const runtime = fs.readFileSync(path.join(ROOT, 'site/static/js/gf-tools.js'), 'utf8');
+  assert.doesNotMatch(runtime, /\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|import\s*\(|require)\b/);
+  assert.doesNotMatch(runtime, /sign_test|test_public_key|safety_/);
+  const server = fs.readFileSync(path.join(ROOT, 'scripts/mcp-server.mjs'), 'utf8');
+  const modules = [...server.matchAll(/from '([^']+)'/g)].map((m) => m[1]).sort();
+  assert.deepEqual(modules, ['../site/static/js/gf-tools.js', '../site/static/js/gf-wasm.js', 'node:fs', 'node:path', 'node:readline', 'node:url']);
+  assert.doesNotMatch(server, /\bfetch\s*\(|writeFile|appendFile|import\s*\(/);
+});
+
+test('a run whose digest is not the published one is not explained', async () => {
+  const { registry } = boxes.en;
+  const read = (f) => {
+    const doc = JSON.parse(fs.readFileSync(path.join(SITE, f), 'utf8'));
+    return f.startsWith('sim/') ? { ...doc, expect: { trace_digest: 'sha256:other' } } : doc;
+  };
+  const engine = () => engineFrom(fs.readFileSync(path.join(SITE, 'wasm/gf_wasm.wasm')));
+  const box = toolbox({ registry, read, engine });
+  await assert.rejects(box.call('explain_run', { scenario: 'late-confirmation' }), /its explanation does not apply/);
+  assert.equal((await box.call('simulate_scenario', { scenario: 'late-confirmation' })).as_published, false);
+  await assert.rejects(box.call('simulate_scenario', { scenario: 'late-confirmation', until: '9999d9999d9999d9999d' }), Error);
+});
+
+test('a cancelled call stops', async () => {
+  await assert.rejects(boxes.en.box.call('list_entities', { kind: 'rules' }, { signal: AbortSignal.abort() }), { name: 'AbortError' });
+});
