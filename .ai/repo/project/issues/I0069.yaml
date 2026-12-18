@@ -1,0 +1,24 @@
+id: I0069
+milestone: M011
+title: "Graph projection and layout service: worker, stale-result guard, deterministic SVG"
+slug: graph-projection-layout
+priority: p0
+profile: implementation
+parallel_safe: false
+objective: "A typed projection (plan and trace to nodes, ports and labelled edges), an ELK worker adapter that discards stale results, layout modes, and a deterministic SVG export used by README, wiki and no-JavaScript readers."
+why: "The owner's Visual Graph Engine mission of 2026-12-18 (knowledge visual-graph-mission-2026-12-18, ADR 0012), its milestone M2."
+scope:
+  - "site/"
+  - "scripts/"
+  - "xtask/"
+depends_on: [I0068]
+acceptance_criteria:
+  - "The projection adds no transition and keeps every semantic id (property tests)"
+  - "SVG export is byte-stable and drift-checked"
+validation:
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18
