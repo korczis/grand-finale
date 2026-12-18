@@ -8,7 +8,7 @@ weight = 5
 [extra]
 alt = "temata/kdy-jde-vse-zastavit/"
 alt_lang = "cs"
-count = 34
+count = 35
 graphs = ["gen/graph/run-cancel-during-hold.en.json", "gen/graph/run-late-confirmation.en.json", "gen/graph/run-early-stand-down.en.json"]
 id = "stopping"
 kind = "topic"
@@ -208,6 +208,11 @@ title = "Grand Finale: if you stop checking in, what should happen?"
 [[extra.groups]]
 at = "en/for/"
 title = "Who it is for"
+
+[[extra.groups.items]]
+description = "Riding alone and not writing on the way? If you do not check in on time, the plan prepares a simulated notice for people you chose. It never guesses the cause."
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
 
 [[extra.groups.items]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."

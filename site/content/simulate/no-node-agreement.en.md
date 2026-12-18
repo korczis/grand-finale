@@ -3,7 +3,7 @@
 description = "Missing node agreement leads to a pause: 18 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Missing node agreement leads to a pause"
-weight = 7
+weight = 8
 
 [extra]
 alt = "simulace/nedosazena-shoda-uzlu/"

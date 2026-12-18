@@ -3,7 +3,7 @@
 description = "The check-in after a walk home is missing. Two people chosen in advance get a simulated notice that contact is lost; no document moves."
 template = "gf/use_case.html"
 title = "An evening walk home: one notice and nothing more"
-weight = 15
+weight = 16
 
 [extra]
 actors = ["Mai (a made-up character)", "Nodes A, B, C (simulated)", "Her sister and her flatmate (made up)"]

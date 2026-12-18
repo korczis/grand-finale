@@ -3,7 +3,7 @@
 description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."
 template = "gf/use_case.html"
 title = "Missing node agreement leads to a pause"
-weight = 7
+weight = 8
 
 [extra]
 actors = ["Node A", "Unreachable nodes B and C"]

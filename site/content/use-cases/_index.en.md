@@ -28,6 +28,13 @@ state_label = "Waiting for the next cycle or evidence"
 title = "Someone you trust gets in touch"
 
 [[extra.items]]
+description = "Jonas does not answer after a motorcycle ride and, once the nodes agree, the plan records a simulated notice for two people close to him."
+path = "en/use-cases/no-answer-after-a-ride/"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "No answer after a motorcycle ride"
+
+[[extra.items]]
 description = "Jana does not answer and her brother receives the family archive, but only after two friends sign, the nodes agree and the hold ends."
 path = "en/use-cases/digital-archive-handover/"
 state = "effected"

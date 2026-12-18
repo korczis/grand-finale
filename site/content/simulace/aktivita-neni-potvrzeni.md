@@ -3,7 +3,7 @@
 description = "Aktivita není potvrzení: počet kroků 14, výsledek „pauza“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Aktivita není potvrzení"
-weight = 10
+weight = 11
 
 [extra]
 alt = "en/simulate/activity-is-not-proof/"

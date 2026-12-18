@@ -3,7 +3,7 @@
 description = "Po cestě domů chybí potvrzení. Dva předem vybraní lidé dostanou simulované upozornění, že kontakt chybí; žádný dokument se nepředá."
 template = "gf/use_case.html"
 title = "Večerní cesta domů: jedno upozornění a nic víc"
-weight = 15
+weight = 16
 
 [extra]
 actors = ["Mai (vymyšlená postava)", "Servery A, B, C (simulované)", "Sestra a spolubydlící (vymyšlené)"]

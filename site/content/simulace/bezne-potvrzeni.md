@@ -3,7 +3,7 @@
 description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
-weight = 12
+weight = 13
 
 [extra]
 alt = "en/simulate/regular-check-in/"

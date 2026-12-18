@@ -3,7 +3,7 @@
 description = "Měřicí stanice dál nahrává data, i když se vědec neozval. Proč plán automatickou aktivitu zapíše, ale nikdy ji nepočítá jako odpověď."
 template = "gf/audience.html"
 title = "Vědec v terénu: stanice vysílá, ale neodpovídá za tebe"
-weight = 11
+weight = 12
 
 [extra]
 alt = "en/for/field-researchers/"
@@ -188,18 +188,18 @@ path = "pro-koho/novinari/"
 title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.related_audiences]]
+description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Vědomé potvrzení uzavře cyklus · Pravidelné výzvy"
+id = "motorcycle-riders"
+image = "gen/audience-ride.svg"
+path = "pro-koho/motorkari/"
+title = "Sám na motorce: když se neozveš, blízcí se to dozvědí"
+
+[[extra.related_audiences]]
 description = "Sdílí: Vědomé potvrzení uzavře cyklus · Shoda přátel: aspoň tolik přátel, kolik plán žádá · Ověření důkazů"
 id = "human-rights-defenders"
 image = "gen/audience-forgery.svg"
 path = "pro-koho/obhajci-lidskych-prav/"
 title = "Obhájci lidských práv: cizí odpověď neprojde"
-
-[[extra.related_audiences]]
-description = "Sdílí: Výpadek kontaktu: neznámý stav místo eskalace · Pravidelné výzvy"
-id = "away-for-a-while"
-image = "gen/audience-away.svg"
-path = "pro-koho/na-cas-mimo-kontakt/"
-title = "Na čas mimo kontakt: ozve se ti někdo, komu věříš"
 
 [[extra.rules]]
 description = "Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus nepotvrdí; zaznamenají se a ignorují."

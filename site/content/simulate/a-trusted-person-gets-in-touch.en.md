@@ -194,10 +194,10 @@ then = "Waiting for the next cycle or evidence"
 waiting = "Waiting for the next cycle or evidence"
 
 [extra.next]
-path = "en/simulate/digital-archive-handover/"
+path = "en/simulate/no-answer-after-a-ride/"
 state = "effected"
-state_label = "Handed over"
-title = "Passing a digital archive to a designated recipient"
+state_label = "People told"
+title = "No answer after a motorcycle ride"
 
 [extra.player]
 edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "friends:friends.2", "friends.2:confirmed"]

@@ -3,7 +3,7 @@
 description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."
 template = "gf/use_case.html"
 title = "Pozdní odpověď cyklus zastaví"
-weight = 8
+weight = 9
 
 [extra]
 actors = ["Ty (autor plánu)", "Přátelé"]

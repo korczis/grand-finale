@@ -1,21 +1,26 @@
 id: I0181
 milestone: M016
-title: "Guardians and riders have a page once their session runs"
+title: "The rider's page shows his ride minute by minute, from the recorded session"
 slug: safety-audience-pages
 priority: p1
 profile: implementation
 parallel_safe: true
-objective: "Publish audience pages for parents and guardians and for motorcycle riders from the safety session fixtures, at the same bar as the other audience pages."
-why: "Mission section 4C. The pages follow the fixtures of I0114 and I0115 and never promise unattended monitoring."
+objective: "On the motorcycle rider's page a reader chooses what happens on the way, moves the time and sees the position on the agreed route, the state and who is told what, all from the recorded safety session."
+why: "Mission section 4C, and the owner's brief of 2026-12-18 (section 4): show what happens when the rider leaves the zone, when the position is unavailable and when a check-in is missed. The page itself came with I0206. The guardian's page stays a follow-up: the brief asks for the child's template only once its path is verified the same way."
 scope:
   - "registry/"
   - "fixtures/"
+  - "crates/"
+  - "site/"
+  - "docs/wiki/"
   - "xtask/src/"
   - "tests/e2e/"
-depends_on: [I0114, I0115]
+depends_on: [I0114, I0115, I0119, I0206]
 acceptance_criteria:
-  - "Each page's story is a recorded session trace"
-  - "Each page says that a browser tab is not an unattended safety monitor and that nothing is delivered"
+  - "Each case is a recorded session trace, and the page, the browser and the command line read it through one function"
+  - "Leaving the route tells the contacts, an unavailable position is unknown and tells nobody, and a missed check-in reminds the rider before the contacts are told"
+  - "The whole record is in the page without JavaScript, in Czech and English"
+  - "The page says that an open browser page follows nobody and that nothing is delivered"
   - "No page or address carries a real place, name or contact"
 validation:
   - "cargo xtask gen --check"

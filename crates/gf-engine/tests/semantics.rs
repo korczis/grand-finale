@@ -1436,9 +1436,9 @@ fn a_weaker_quorum_behind_a_failed_one_is_reported() {
 
 /// The promise of every page and of the README: the principal stops the plan at any moment before
 /// the hold ends, by a signed stand-down or by a valid reply, whatever the servers are doing. It is
-/// swept hour by hour over every fixture that ends in an effect, a release or a safety notice alike,
-/// and over rounds in which a server
-/// saw a different position or voted hold, because the rest of such a round once went unread.
+/// swept over every fixture that ends in an effect, a release or a safety notice alike, and over
+/// rounds in which a server saw a different position or voted hold, because the rest of such a round
+/// once went unread. The step is an hour, and shorter in a plan that takes only hours.
 #[test]
 fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     const EFFECTS: [&str; 2] = ["simulated_release", "simulated_safety_notice"];
@@ -1468,20 +1468,22 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
             .find(|i| EFFECTS.contains(&i.kind.as_str()));
         let at = parse_instant(&effect.expect("ends in an effect").at).unwrap();
         let channel = &p.channels.last().expect("a channel to answer on").id;
-        for hour in 0..=(at - first(&p)) / HOUR {
+        let lasts = at - first(&p);
+        let step = HOUR.min(lasts / 24 / 60 * 60) as usize;
+        for minute in (0..=lasts).step_by(step).map(|t| t / 60) {
             for act in [
                 serde_json::json!({"do": "cancel"}),
                 serde_json::json!({"do": "confirm", "channel": channel}),
             ] {
                 let mut event = act.clone();
                 event["cycle"] = 0.into();
-                event["after"] = format!("{hour}h").into();
+                event["after"] = format!("{minute}m").into();
                 let mut s = base.clone();
                 // A stand-down the fixture itself holds is not what is tested here.
                 s.events.retain(|e| !matches!(e.act, Act::Cancel { .. }));
                 s.events.push(serde_json::from_value(event).unwrap());
                 if releases(&run(&p, &s).trace) > 0 {
-                    lost.push(format!("{name}: {} at +{hour}h", act["do"]));
+                    lost.push(format!("{name}: {} at +{minute}m", act["do"]));
                 }
             }
         }

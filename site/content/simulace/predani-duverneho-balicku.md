@@ -3,7 +3,7 @@
 description = "Předání důvěrného balíku a odvolání v ochranné lhůtě: počet kroků 17, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Předání důvěrného balíku a odvolání v ochranné lhůtě"
-weight = 5
+weight = 6
 
 [extra]
 alt = "en/simulate/confidential-bundle-release/"

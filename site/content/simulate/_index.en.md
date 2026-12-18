@@ -33,6 +33,15 @@ state_label = "Waiting for the next cycle or evidence"
 title = "Someone you trust gets in touch"
 
 [[extra.items]]
+description = "If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose."
+path = "en/simulate/no-answer-after-a-ride/"
+plan = "motorcycle-ride"
+scenario = "ride-without-a-return"
+state = "effected"
+state_label = "The simulated effect ran; the plan has ended"
+title = "No answer after a motorcycle ride"
+
+[[extra.items]]
 description = "The whole path from a challenge to a family archive reaching its one recipient: verified silence, the friends agreeing, the nodes agreeing and the hold."
 path = "en/simulate/digital-archive-handover/"
 plan = "family-legacy"

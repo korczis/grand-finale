@@ -3,7 +3,7 @@
 description = "An evening walk home: one notice and nothing more: 8 steps, outcome “simulated effect”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: An evening walk home: one notice and nothing more"
-weight = 15
+weight = 16
 
 [extra]
 alt = "simulace/vecerni-cesta-domu/"

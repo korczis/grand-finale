@@ -80,7 +80,7 @@ href = "en/features/regular-check-ins/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 7
+count = 8
 href = "en/features/regular-check-ins/#use-cases"
 surface = "situations"
 
@@ -95,7 +95,7 @@ href = "en/features/regular-check-ins/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 6
+count = 7
 href = "en/features/regular-check-ins/#audiences"
 surface = "audiences"
 
@@ -295,12 +295,12 @@ status_label = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.groups.items.presence]]
-count = 7
+count = 4
 href = "en/features/separate-effect-conditions/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 6
 href = "en/features/separate-effect-conditions/#use-cases"
 surface = "situations"
 
@@ -315,7 +315,7 @@ href = "en/features/separate-effect-conditions/#tests"
 surface = "tests"
 
 [[extra.groups.items.presence]]
-count = 4
+count = 5
 href = "en/features/separate-effect-conditions/#audiences"
 surface = "audiences"
 
@@ -384,12 +384,12 @@ status_label = "implemented in the simulated core"
 title = "Simulator with virtual time"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 3
 href = "en/features/simulator/#moments"
 surface = "moments"
 
 [[extra.groups.items.presence]]
-count = 6
+count = 7
 href = "en/features/simulator/#use-cases"
 surface = "situations"
 
@@ -426,7 +426,7 @@ status_label = "proposed"
 title = "Self-hosted independent nodes"
 
 [[extra.groups.items.presence]]
-count = 5
+count = 3
 href = "en/features/self-hosting/#moments"
 surface = "moments"
 
@@ -473,7 +473,7 @@ href = "en/features/regular-check-ins/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 7
+count = 8
 href = "en/features/regular-check-ins/#use-cases"
 surface = "situations"
 
@@ -488,7 +488,7 @@ href = "en/features/regular-check-ins/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 6
+count = 7
 href = "en/features/regular-check-ins/#audiences"
 surface = "audiences"
 
@@ -636,12 +636,12 @@ status_label = "proposed"
 title = "Separate conditions per effect"
 
 [[extra.items.presence]]
-count = 7
+count = 4
 href = "en/features/separate-effect-conditions/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 5
+count = 6
 href = "en/features/separate-effect-conditions/#use-cases"
 surface = "situations"
 
@@ -656,7 +656,7 @@ href = "en/features/separate-effect-conditions/#tests"
 surface = "tests"
 
 [[extra.items.presence]]
-count = 4
+count = 5
 href = "en/features/separate-effect-conditions/#audiences"
 surface = "audiences"
 
@@ -720,12 +720,12 @@ status_label = "implemented in the simulated core"
 title = "Simulator with virtual time"
 
 [[extra.items.presence]]
-count = 5
+count = 3
 href = "en/features/simulator/#moments"
 surface = "moments"
 
 [[extra.items.presence]]
-count = 6
+count = 7
 href = "en/features/simulator/#use-cases"
 surface = "situations"
 
@@ -846,7 +846,7 @@ status_label = "proposed"
 title = "Self-hosted independent nodes"
 
 [[extra.items.presence]]
-count = 5
+count = 3
 href = "en/features/self-hosting/#moments"
 surface = "moments"
 

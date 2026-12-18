@@ -33,6 +33,15 @@ state_label = "Čeká na další cyklus nebo důkaz"
 title = "Ozve se ti člověk, kterému věříš"
 
 [[extra.items]]
+description = "Když se Jonas po sobotní jízdě do 3 hodin neozve a cesta k němu fungovala, plán v simulaci připraví upozornění pro dva lidi, které si vybral."
+path = "simulace/po-jizde-se-neozval/"
+plan = "motorcycle-ride"
+scenario = "ride-without-a-return"
+state = "effected"
+state_label = "Simulovaný účinek proběhl, plán skončil"
+title = "Po jízdě na motorce se neozval"
+
+[[extra.items]]
 description = "Celá cesta od výzvy po předání rodinného archivu jedinému příjemci: ověřené ticho, souhlas přátel, shoda serverů a ochranná lhůta."
 path = "simulace/predani-digitalniho-archivu/"
 plan = "family-legacy"

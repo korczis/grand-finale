@@ -81,6 +81,9 @@
 {%- if ex.graph_src is defined or ex.graphs is defined or (ex.kind is defined and (ex.kind == "simulation" or ex.kind == "use_case")) %}
 <script defer src="{{ get_url(path='js/gf-graph.js', cachebust=true) }}"></script>
 {%- endif %}
+{%- if ex.session is defined %}
+<script defer src="{{ get_url(path='js/gf-session.js', cachebust=true) }}"></script>
+{%- endif %}
 {%- if ex.kind is defined and ex.kind == "own_keys" %}
 <script defer src="{{ get_url(path='js/gf-sim.js', cachebust=true) }}"></script>
 <script defer src="{{ get_url(path='js/gf-keys.js', cachebust=true) }}"></script>

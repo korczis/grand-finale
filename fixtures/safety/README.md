@@ -26,7 +26,7 @@ Every alert in them is SIMULATED; nothing is ever sent.
 
 | Folder | What it holds |
 |---|---|
-| [motorcycle-ride/](motorcycle-ride/README.md) | A two-hour motorcycle ride with a heartbeat every 15 minutes: the seven outcomes of the Grand Finale Safety brief, each with its recorded trace. |
+| [motorcycle-ride/](motorcycle-ride/README.md) | A two-hour motorcycle ride with a heartbeat every 15 minutes: the nine outcomes a page shows minute by minute, each with its recorded trace. |
 | [walk-home/](walk-home/README.md) | A child walks home, 15:00 to 15:40: the ten cases of the Grand Finale Safety brief, each with its recorded trace. |
 
 | File | What it is |

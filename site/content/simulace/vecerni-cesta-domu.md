@@ -3,7 +3,7 @@
 description = "Večerní cesta domů: jedno upozornění a nic víc: počet kroků 8, výsledek „simulovaný účinek“. Stejný engine jako příkazová řádka, v prohlížeči."
 template = "gf/simulation.html"
 title = "Simulace: Večerní cesta domů: jedno upozornění a nic víc"
-weight = 15
+weight = 16
 
 [extra]
 alt = "en/simulate/evening-walk-home/"

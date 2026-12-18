@@ -3,7 +3,7 @@
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 template = "gf/audience.html"
 title = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
-weight = 7
+weight = 8
 
 [extra]
 alt = "en/for/self-hosters/"

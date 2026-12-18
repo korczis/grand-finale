@@ -29,6 +29,8 @@ mod lessons;
 mod nav;
 #[path = "runs.rs"]
 mod runs;
+#[path = "sessions.rs"]
+mod sessions;
 #[path = "stories.rs"]
 mod stories;
 #[path = "templates.rs"]
@@ -654,6 +656,8 @@ struct Registry {
     tools: api::ToolsFile,
     /// One plan template per fixture plan (`registry/templates.toml`), steps keyed by node id.
     pub templates: Vec<templates::Template>,
+    /// The safety sessions a page shows minute by minute, replayed (`registry/sessions.toml`).
+    sessions: Vec<sessions::Session>,
 }
 
 fn load<T: for<'de> Deserialize<'de>>(root: &Path, file: &str) -> Result<T, String> {
@@ -682,6 +686,7 @@ impl Registry {
             nav: nav::load(root)?,
             exercised: connectors::exercised(root)?,
             templates: templates::load(root)?,
+            sessions: sessions::load(root)?,
             tools: api::load(root)?,
         })
     }
@@ -2184,6 +2189,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 json!(templates::for_audience(ctx, &a.id, lang)),
             );
             extra.insert("at_risk".into(), json!(a.at_risk));
+            if let Some(session) = sessions::for_audience(ctx, &a.id, lang) {
+                extra.insert("session".into(), session);
+            }
             let st = steps(ctx, &uc.scenario, lang);
             let told = a.told(lang);
             let mut sheet = told.sheet(&st, ui);
@@ -4036,6 +4044,7 @@ fn assemble<'a>(root: &'a Path, reg: &'a Registry) -> Result<(Ctx<'a>, Vec<Page>
     connectors::check(&mut ctx);
     catalog::check(&mut ctx);
     templates::check(&mut ctx)?;
+    sessions::check(&mut ctx);
     for p in nav::problems(&reg.nav, reg, &ctx.sims) {
         ctx.problem(p);
     }
@@ -4222,6 +4231,9 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         "site/static/sim/templates.json",
         &json_pretty(&templates::emitted(&ctx)),
     )?;
+    for (file, data) in sessions::emitted(&ctx) {
+        out.write(root, &file, &json_pretty(&data))?;
+    }
     for a in &reg.arch {
         for lang in LANGS {
             out.write(

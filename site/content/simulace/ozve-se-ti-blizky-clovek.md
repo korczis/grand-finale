@@ -194,10 +194,10 @@ then = "Čeká na další cyklus nebo důkaz"
 waiting = "Čeká na další cyklus nebo důkaz"
 
 [extra.next]
-path = "simulace/predani-digitalniho-archivu/"
+path = "simulace/po-jizde-se-neozval/"
 state = "effected"
-state_label = "Předáno"
-title = "Předání digitálního archivu určenému příjemci"
+state_label = "Upozorněno"
+title = "Po jízdě na motorce se neozval"
 
 [extra.player]
 edges = ["", "", "challenge:window", "window:friends", "step-5:friends.2", "friends:friends.2", "friends.2:confirmed"]

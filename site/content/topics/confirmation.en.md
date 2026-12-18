@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "temata/potvrzeni/"
 alt_lang = "cs"
-count = 52
+count = 54
 graphs = ["gen/graph/run-forged-and-replayed.en.json", "gen/graph/run-automated-activity.en.json", "gen/graph/run-timely-confirmation.en.json"]
 id = "confirmation"
 kind = "topic"
@@ -211,6 +211,11 @@ at = "en/for/"
 title = "Who it is for"
 
 [[extra.groups.items]]
+description = "Riding alone and not writing on the way? If you do not check in on time, the plan prepares a simulated notice for people you chose. It never guesses the cause."
+path = "en/for/motorcycle-riders/"
+title = "Riding alone: people you chose learn you did not check in"
+
+[[extra.groups.items]]
 description = "What happens when check-in status is unknown: how the system tells silence, a channel outage and an unknown state apart."
 path = "en/for/journalists/"
 title = "A journalist in the field: a gateway outage is not silence"
@@ -238,6 +243,11 @@ title = "Who it is for"
 [[extra.groups]]
 at = "en/use-cases/"
 title = "Use cases"
+
+[[extra.groups.items]]
+description = "If Jonas does not answer within 3 hours of setting out and the way to him worked, the plan prepares a simulated notice for two people he chose."
+path = "en/use-cases/no-answer-after-a-ride/"
+title = "No answer after a motorcycle ride"
 
 [[extra.groups.items]]
 description = "Commits, scheduled posts, transactions and a scanner opening the e-mail link: none of it confirms the cycle."

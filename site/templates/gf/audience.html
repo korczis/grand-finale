@@ -42,6 +42,10 @@
   </ol>
 </section>
 
+{%- if ex.session is defined %}
+{% include "gf/parts/session.html" %}
+{%- endif %}
+
 <section class="mt-10 rounded-base border-s-4 border-brand bg-neutral-primary p-5" id="decision" aria-labelledby="decision-h">
   <h2 id="decision-h" class="text-xl font-bold text-heading">{{ trans(key="decision", lang=lang) }}</h2>
   <p class="mt-2 text-body">{{ ex.decision }}</p>

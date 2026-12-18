@@ -3,7 +3,7 @@
 description = "Jak funguje potvrzení důvěryhodnou osobou: po vypršení okna potvrdí přítelkyně, že autora plánu zastihla."
 template = "gf/use_case.html"
 title = "Potvrzení přítelem uzavře cyklus"
-weight = 3
+weight = 4
 
 [extra]
 actors = ["Autor plánu (vymyšlený)", "Přítelkyně Ana"]

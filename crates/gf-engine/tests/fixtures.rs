@@ -102,6 +102,11 @@ const TRACES: &[(&str, &str, &str)] = &[
         "sha256:176b5333d330a8b4545fb7ba23878617e31e0d9d679924d333f012b0c049ccc7",
     ),
     (
+        "ride-without-a-return",
+        "effected",
+        "sha256:f5342bf109565faeafcda8f38dd7b083f189d567741839f1cc5c16059b60f1e2",
+    ),
+    (
         "silent-release",
         "effected",
         "sha256:52b226d0b56466db1291bc2dff8389ae260972b54241f36114d8e463f650ffa8",

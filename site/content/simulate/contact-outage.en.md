@@ -3,7 +3,7 @@
 description = "Contact outage: unknown, not escalation: 4 steps, outcome “paused”. The command line's engine, in your browser."
 template = "gf/simulation.html"
 title = "Simulation: Contact outage: unknown, not escalation"
-weight = 4
+weight = 5
 
 [extra]
 alt = "simulace/vypadek-kontaktu/"
