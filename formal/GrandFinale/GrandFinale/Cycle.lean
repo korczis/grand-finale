@@ -99,6 +99,13 @@ theorem inv_routeUnknown {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {ki
 theorem inv_stop {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {e : End} (h : Inv cfg k base s) :
     Inv cfg k base (Res.stop e s).state := h
 
+theorem inv_unlessWithdrawn {cfg : Cfg} {k : Nat} {base : List Intent} {vs : List Vouched}
+    {l : List Entry} {r : Res} {s : St} (hr : Inv cfg k base r.state) (hs : Inv cfg k base s) :
+    Inv cfg k base (unlessWithdrawn vs l r s).state := by
+  unfold unlessWithdrawn; split
+  · exact hr
+  · exact hs
+
 theorem challengeStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {cs : List Ident} {p : Ident}
     (h : Inv cfg k base s) : Inv cfg k base (challengeStep cfg k s cs p).state := by
   unfold challengeStep; dsimp only
@@ -160,24 +167,30 @@ theorem windowStep_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {c : 
     · split
       · exact h
       · split
+        · exact h
         · split
-          · exact h
-          · exact h
-        · rename_i t got hgot
-          split
-          · exact h
           · split
-            · rename_i hh
-              apply inv_advance h
-              refine ⟨fun hk => by simp at hk, fun _ _ => ⟨n, c, d, req, mh, hn, hsp, ch.channels,
-                s.t, _, ?_, hh⟩⟩
-              intro e he
-              rcases List.mem_append.mp he with he | he
-              · exact (List.mem_filter.mp he).1
-              · have := settled_got _ _ _ _ hgot e he
-                simp only [List.not_mem_nil, false_or] at this
-                exact (List.mem_filter.mp this).1
-            · exact inv_advance h (stepOK_trivial (Or.inl (by simp)) (Or.inr (by simp)))
+            · exact h
+            · exact h
+          · rename_i t got hgot
+            split
+            · exact h
+            · split
+              · rename_i hh
+                have hv : Inv cfg k base { s with vouched := ⟨s.node, s.t, s.t + d,
+                    ch.channels.filter (fun c => healthy c s.t (s.t + d)
+                      (cfg.log.filter (fun e => decide (e.recv < s.t + d)) ++ got)), mh⟩ :: s.vouched } :=
+                  ⟨⟨h.1.path, h.1.attests, h.1.challenges⟩, h.2⟩
+                apply inv_advance hv
+                refine ⟨fun hk => by simp at hk, fun _ _ => ⟨n, c, d, req, mh, hn, hsp, ch.channels,
+                  s.t, _, ?_, hh⟩⟩
+                intro e he
+                rcases List.mem_append.mp he with he | he
+                · exact (List.mem_filter.mp he).1
+                · have := settled_got _ _ _ _ hgot e he
+                  simp only [List.not_mem_nil, false_or] at this
+                  exact (List.mem_filter.mp this).1
+              · exact inv_advance h (stepOK_trivial (Or.inl (by simp)) (Or.inr (by simp)))
 
 theorem branchStep_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} {rs : List Ident} (h : Inv cfg k base s) :
     Inv cfg k base (branchStep cfg k m s rs).state := by
@@ -281,9 +294,11 @@ theorem attestStep_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} {fs
           refine Or.inr ⟨rfl, fun hk => by simp at hk, fun _ => ⟨rfl, n, fs, d, g, lo, hi, ct, hn, hsp, rfl⟩,
             fun hk => by simp at hk⟩
     split
-    · exact h1
-    · exact inv_advance h1 (stepOK_trivial (Or.inl (by simp)) (Or.inl (by simp)))
+    · exact inv_unlessWithdrawn h1 h1
+    · exact inv_unlessWithdrawn
+        (inv_advance h1 (stepOK_trivial (Or.inl (by simp)) (Or.inl (by simp)))) h1
     · rename_i res hres
+      apply inv_unlessWithdrawn _ h1
       split
       · exact h1
       · apply inv_advance _ (stepOK_trivial (Or.inl (by simp)) (Or.inl (by simp)))
@@ -335,25 +350,15 @@ theorem actionEval_intents (cfg : Cfg) (k : Nat) (s : St) (eff : Effect) (coord 
     (hold : Span) :
     (actionEval cfg k s eff coord hold).state.intents = s.intents ∨
     ∃ he s', actionEval cfg k s eff coord hold = .stop (.effected he) s' := by
-  unfold actionEval
-  split
-  · exact Or.inl rfl
-  · split
-    · exact Or.inl rfl
-    · exact Or.inl rfl
-    · exact Or.inl rfl
-    · dsimp only
-      split
-      · exact Or.inl rfl
-      · split
-        · exact Or.inl rfl
-        · exact Or.inr ⟨_, _, rfl⟩
+  unfold actionEval unlessWithdrawn; dsimp only
+  repeat' split
+  all_goals first | exact Or.inl rfl | exact Or.inr ⟨_, _, rfl⟩
 
 theorem actionEval_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {eff : Effect} {coord : Coordination}
     {hold : Span} {n : Node} (hn : cfg.plan.node? s.node = some n)
     (hsp : n.spec = .action eff coord hold) (h : Inv cfg k base s) :
     Inv cfg k base (actionEval cfg k s eff coord hold).state := by
-  obtain ⟨hp, -, -, hc, ha⟩ := actionEval_state cfg k s eff coord hold
+  obtain ⟨hp, -, -, hc, ha, -⟩ := actionEval_state cfg k s eff coord hold
   refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
   · rw [hp]; exact h.1.path
   · rw [ha]; exact h.1.attests
@@ -361,7 +366,7 @@ theorem actionEval_inv {cfg : Cfg} {k : Nat} {base : List Intent} {s : St} {eff 
   · rcases actionEval_intents cfg k s eff coord hold with hi | ⟨he, s', hr⟩
     · unfold IntentsInv; rw [hi]; exact h.2
     · rw [hr]
-      obtain ⟨-, agreed, r, -, -, -, -, rfl⟩ := actionEval_effected hr
+      obtain ⟨-, agreed, r, -, -, -, -, -, rfl⟩ := actionEval_effected hr
       intro i hmem
       rcases List.mem_append.mp hmem with hmem | hmem
       · exact h.2 i hmem
@@ -387,6 +392,120 @@ theorem stepNode_inv {cfg : Cfg} {k m : Nat} {base : List Intent} {s : St} (h : 
     · rename_i hsp; exact attestStep_inv hn hsp h
     · rename_i hsp; exact quorumStep_inv hn hsp h
     · rename_i hsp; exact actionEval_inv hn hsp h
+    · exact h
+    · exact h
+
+/-- Every window step passed by `elapsed` left behind what its silence stands on: as many verified
+channels as that window's node needs, over a span of its duration. -/
+def VouchInv (cfg : Cfg) (s : St) : Prop :=
+  ∀ st ∈ s.path, st.kind = .window → st.outcome = .elapsed → ∃ v ∈ s.vouched, v.node = st.node ∧
+    ∃ n c d req, cfg.plan.node? st.node = some n ∧ n.spec = .window c d req v.need ∧ v.b = v.a + d
+
+theorem vouch_same {cfg : Cfg} {s s' : St} (h : VouchInv cfg s) (hp : s'.path = s.path)
+    (hv : s'.vouched = s.vouched) : VouchInv cfg s' := by
+  unfold VouchInv; rw [hp, hv]; exact h
+
+theorem vouch_cons {cfg : Cfg} {s s' : St} {st : Step} (h : VouchInv cfg s)
+    (ho : st.kind ≠ .window ∨ st.outcome ≠ .elapsed) (hp : s'.path = st :: s.path)
+    (hv : s'.vouched = s.vouched) : VouchInv cfg s' := by
+  unfold VouchInv; rw [hp, hv]
+  intro x hx hk he
+  rcases List.mem_cons.mp hx with rfl | hx
+  · rcases ho with ho | ho
+    · exact absurd hk ho
+    · exact absurd he ho
+  · exact h x hx hk he
+
+theorem advance_vouched (cfg : Cfg) (s : St) (kind : Kind) (o : Outcome) (t : Instant) :
+    (advance cfg s kind o t).state.vouched = s.vouched := by
+  unfold advance; dsimp only; split <;> rfl
+
+theorem vouch_advance {cfg : Cfg} {s : St} {kind : Kind} {o : Outcome} {t : Instant}
+    (h : VouchInv cfg s) (ho : kind ≠ .window ∨ o ≠ .elapsed) :
+    VouchInv cfg (advance cfg s kind o t).state :=
+  vouch_cons h (st := ⟨s.node, kind, o⟩) ho (advance_state cfg s kind o t).1
+    (advance_vouched cfg s kind o t)
+
+theorem vouch_routeUnknown {cfg : Cfg} {s : St} {kind : Kind} (h : VouchInv cfg s) :
+    VouchInv cfg (routeUnknown cfg s kind).state :=
+  vouch_cons h (st := ⟨s.node, kind, .unknown⟩) (Or.inr (by simp)) (routeUnknown_state cfg s kind).1
+    (by unfold routeUnknown; dsimp only; repeat' split
+        all_goals rfl)
+
+theorem vouch_unlessWithdrawn {cfg : Cfg} {vs : List Vouched} {l : List Entry} {r : Res} {s : St}
+    (hr : VouchInv cfg r.state) (hs : VouchInv cfg s) :
+    VouchInv cfg (unlessWithdrawn vs l r s).state := by
+  unfold unlessWithdrawn; split
+  · exact hr
+  · exact hs
+
+theorem windowStep_vouch {cfg : Cfg} {k : Nat} {s : St} {c : Ident} {d : Span} {req mh : Nat}
+    {n : Node} (hn : cfg.plan.node? s.node = some n) (hsp : n.spec = .window c d req mh)
+    (h : VouchInv cfg s) : VouchInv cfg (windowStep cfg k s c d req mh).state := by
+  unfold windowStep; dsimp only
+  split
+  · exact vouch_routeUnknown h
+  · split
+    · exact h
+    · exact vouch_advance h (Or.inr (by simp))
+    · split
+      · exact h
+      · split
+        · exact h
+        · split
+          · split
+            · exact h
+            · exact h
+          · split
+            · exact h
+            · split
+              · unfold VouchInv
+                rw [(advance_state ..).1, advance_vouched]
+                intro x hx hk he
+                rcases List.mem_cons.mp hx with rfl | hx
+                · exact ⟨_, List.mem_cons_self, rfl, n, c, d, req, hn, hsp, rfl⟩
+                · obtain ⟨v, hv, hrest⟩ := h x hx hk he
+                  exact ⟨v, List.mem_cons_of_mem _ hv, hrest⟩
+              · exact vouch_advance h (Or.inr (by simp))
+
+/-- The step function keeps what every elapsed window stands on. -/
+theorem stepNode_vouch {cfg : Cfg} {k m : Nat} {s : St} (h : VouchInv cfg s) :
+    VouchInv cfg (stepNode cfg k m s).state := by
+  unfold stepNode
+  split
+  · exact h
+  · rename_i n hn
+    split
+    · exact vouch_advance h (Or.inl (by simp))
+    · unfold challengeStep; dsimp only
+      split
+      · exact vouch_advance h (Or.inl (by simp))
+      · exact vouch_advance (vouch_same h rfl rfl) (Or.inl (by simp))
+    · rename_i hsp; exact windowStep_vouch hn hsp h
+    · unfold branchStep
+      repeat' split
+      all_goals exact vouch_advance h (Or.inl (by simp))
+    · unfold attestStep; dsimp only
+      split
+      · exact vouch_routeUnknown h
+      · have h1 : ∀ (b : Bool) (x : List Intent),
+            VouchInv cfg (if b = true then s else { s with intents := x }) := by
+          intro b x; split
+          · exact h
+          · exact vouch_same h rfl rfl
+        split
+        · exact vouch_unlessWithdrawn (h1 _ _) (h1 _ _)
+        · exact vouch_unlessWithdrawn (vouch_advance (h1 _ _) (Or.inl (by simp))) (h1 _ _)
+        · apply vouch_unlessWithdrawn _ (h1 _ _)
+          split
+          · exact h1 _ _
+          · exact vouch_advance (vouch_same (h1 _ _) rfl rfl) (Or.inl (by simp))
+    · unfold quorumStep
+      repeat' split
+      all_goals exact vouch_advance h (Or.inl (by simp))
+    · rename_i eff coord hold _
+      obtain ⟨hp, -, -, -, -, hv⟩ := actionEval_state cfg k s eff coord hold
+      exact vouch_same h hp hv
     · exact h
     · exact h
 

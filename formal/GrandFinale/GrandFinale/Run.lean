@@ -44,13 +44,55 @@ theorem runCycle_effected {cfg : Cfg} {k m : Nat} {base : List Intent} {fuel : N
       n.spec = .action eff coord hold ∧
       runRounds cfg k s'.node coord s'.t s'.challenges coord.rounds 0 = .agreed agreed r ∧
       findCancel cfg k s'.challenges (entriesInIncl cfg.log agreed (agreed + hold)) = none ∧
+      allStand s'.vouched (cfg.log.filter (fun e => decide (e.recv < agreed)) ++
+        entriesInIncl cfg.log agreed (agreed + hold)) = true ∧
       he = agreed + hold ∧ he ≤ cfg.now := by
   obtain ⟨s, hs, hst⟩ := runCycle_effected_step h0 h
   obtain ⟨n, eff, coord, hold, hn, hsp, ha⟩ := stepNode_effected hst
-  obtain ⟨hr1, agreed, r, hrr, hfc, hhe, hnow, rfl⟩ := actionEval_effected ha
+  obtain ⟨hr1, agreed, r, hrr, hfc, hall, hhe, hnow, rfl⟩ := actionEval_effected ha
   have hinv : Inv cfg k base (runCycle cfg k m fuel s0).2 := runCycle_inv fuel s0 h0
   rw [h] at hinv
-  exact ⟨hinv, hr1, n, eff, coord, hold, agreed, r, hn, hsp, hrr, hfc, hhe, hnow⟩
+  exact ⟨hinv, hr1, n, eff, coord, hold, agreed, r, hn, hsp, hrr, hfc, hall, hhe, hnow⟩
+
+/-- An entry that does not deny a channel and speaks of it within the span says it was healthy and seen
+completely. -/
+theorem healthy_of_not_denies {c : Ident} {a b f x : Instant} {st : HealthStatus} {complete : Bool}
+    {e : Entry} (h : denies c a b e = false)
+    (hev : e.ev = .channelHealth c (some f) (some x) st complete) (hx : a < x) (hf : f < b) :
+    st = .healthy ∧ complete = true := by
+  simp only [denies, hev, beq_self_eq_true, Bool.true_and, hx, hf, decide_true] at h
+  cases st <;> cases complete <;> simp_all
+
+/-- An effect stands on silence that nothing contradicts: for every window the cycle passed by
+`elapsed`, at least as many channels as that window needs are left of which every entry received by the
+moment of the effect says, for the span of the window, only that they were healthy and seen completely
+(ADR 0017). -/
+theorem runCycle_effected_silence {cfg : Cfg} {k m fuel : Nat} {sched : Ident} {opn he : Instant}
+    {ints : List Intent} {s' : St}
+    (h : runCycle cfg k m fuel (St.init sched opn ints) = (.effected he, s')) :
+    ∀ w ∈ s'.path, w.kind = .window → w.outcome = .elapsed →
+      ∃ n c d req mh, cfg.plan.node? w.node = some n ∧ n.spec = .window c d req mh ∧
+        ∃ (a : Instant) (left : List Ident), mh ≤ left.length ∧ ∀ c ∈ left, ∀ e ∈ cfg.log,
+          e.recv ≤ he → ∀ f x st complete,
+            e.ev = .channelHealth c (some f) (some x) st complete → a < x → f < a + d →
+            st = .healthy ∧ complete = true := by
+  intro w hw hk ho
+  have hv : VouchInv cfg (runCycle cfg k m fuel (St.init sched opn ints)).2 :=
+    runCycle_state (VouchInv cfg) (fun _ hs => stepNode_vouch hs) fuel _ (by simp [VouchInv, St.init])
+  rw [h] at hv
+  obtain ⟨v, hvm, -, n, c, d, req, hn, hsp, hb⟩ := hv w hw hk ho
+  obtain ⟨-, -, _, _, _, _, agreed, _, -, -, -, -, hall, hhe, -⟩ :=
+    runCycle_effected (inv_init cfg k sched opn ints) h
+  have hst := List.all_eq_true.mp hall v hvm
+  simp only [Vouched.stands, decide_eq_true_eq, List.countP_eq_length_filter] at hst
+  refine ⟨n, c, d, req, v.need, hn, hsp, v.a, _, hst, ?_⟩
+  intro ch hch e hel her f x st complete hev hx hf
+  have hno := (List.mem_filter.mp hch).2
+  simp only [Bool.not_eq_true', List.any_eq_false, Bool.not_eq_true] at hno
+  refine healthy_of_not_denies (hno e ?_) hev hx (by rw [hb]; exact hf)
+  rcases Int.lt_or_le e.recv agreed with hlt | hge
+  · exact List.mem_append_left _ (List.mem_filter.mpr ⟨hel, by simpa using hlt⟩)
+  · exact List.mem_append_right _ (entriesInIncl_mem.mpr ⟨hel, hge, by rw [← hhe]; exact her⟩)
 
 /-- Every intent the cycle loop produces is `IntentOK`. -/
 theorem evalCycles_intents (cfg : Cfg) (sched : Ident) (first every : Instant) :

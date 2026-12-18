@@ -415,7 +415,7 @@ Hrozby jsou vedené jako data a kontrola odmítne řádek, který se odvolává 
 | Odpověď přehraná z dřívějšího cyklu | Každá odpověď je svázaná s cyklem a nonce; shodný záznam se počítá jednou | simulováno |
 | Restart, který přehraje záznam | Záměry účinků jsou idempotentní: záznam se přehraje na tytéž záměry a evidence každý spustí jednou | simulováno |
 | Povolená revize plánu, která znovu vyhodnotí minulý cyklus | Potvrzení přátel i koordinátorů se vážou na otisk plánu, takže opakovaný účinek je nepravděpodobný | popsáno |
-| Výpadek poskytovatele, který vypadá jako mlčení | Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno a hlášení platí jen do chvíle, kdy přišlo; jinak je okno nerozhodnutelné a plán se pozastaví | simulováno |
+| Výpadek poskytovatele, který vypadá jako mlčení | Mlčení se počítá jen na kanálech ověřených jako zdravé a úplné po celé okno a hlášení platí jen do chvíle, kdy přišlo; jinak je okno nerozhodnutelné a plán se pozastaví. Přijde-li zpráva o výpadku v okně až později, ale před účinkem, mlčení přestane platit a plán se pozastaví | simulováno |
 | Odvolaný nebo ukradený klíč použitý po odvolání | Navrženo: odvolání klíčů; dnes se neplatné důkazy odmítají, ale engine odvolání nemá | navrženo |
 | Veřejné testovací klíče | Testovací klíče neplatí u žádné služby a nechrání nic skutečného; správa a rotace skutečných klíčů jsou otevřené (ADR 0008) | popsáno |
 | Odříznutý nebo zastaralý koordinátor | Potvrzení koordinátorů se vážou na pozici v důkazech; neshoda kolo shodí | simulováno |

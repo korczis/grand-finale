@@ -93,8 +93,19 @@ structure Step where
   outcome : Outcome
   deriving DecidableEq, Repr
 
+/-- `eval.rs`, `Vouched`: what a window's `elapsed` stands on. The channels that were verified healthy
+over `[a, b)`, and how many of them the plan needs. -/
+structure Vouched where
+  node : Ident
+  a : Instant
+  b : Instant
+  channels : List Ident
+  need : Nat
+  deriving DecidableEq, Repr
+
 /-- The state of the cycle being evaluated: current node and time, the path taken (newest first),
-the challenges issued in this cycle, the collected attestations, and every intent so far. -/
+the challenges issued in this cycle, the collected attestations, every intent so far, and the windows
+passed as verified silence. -/
 structure St where
   node : Ident
   t : Instant
@@ -102,6 +113,7 @@ structure St where
   challenges : List (Ident × ChallengeInfo)
   attests : List (Ident × AttestResult)
   intents : List Intent
+  vouched : List Vouched
   deriving DecidableEq, Repr
 
 /-- `eval.rs`, `End`: how a cycle ends. -/
@@ -126,7 +138,7 @@ def insertId (c : Ident) (l : List Ident) : List Ident := if l.contains c then l
 def entriesIn (log : List Entry) (a b : Instant) : List Entry :=
   log.filter (fun e => decide (a ≤ e.recv) && decide (e.recv < b))
 
-/-- `Ev::find_cancel`'s range: entries received in `[a, b]` (a tie goes to the stand-down). -/
+/-- `Ev::stop_among`'s range: entries received in `[a, b]` (a tie goes to the stand-down). -/
 def entriesInIncl (log : List Entry) (a b : Instant) : List Entry :=
   log.filter (fun e => decide (a ≤ e.recv) && decide (e.recv ≤ b))
 
@@ -243,6 +255,23 @@ def observed (c : Ident) (a b : Instant) (seen : List Entry) : Option Bool :=
 /-- Channel `c` is verifiably healthy and complete for all of `[a, b)` by the entries `seen`. -/
 def healthy (c : Ident) (a b : Instant) (seen : List Entry) : Bool := observed c a b seen == some true
 
+/-- `Ev::withdraw`: the entry says that channel `c` was not healthy, or not seen completely, at some
+moment of `[a, b)`. -/
+def denies (c : Ident) (a b : Instant) (e : Entry) : Bool :=
+  match e.ev with
+  | .channelHealth ch (some f) (some x) st complete =>
+    ch == c && decide (a < x) && decide (f < b) && (st != .healthy || !complete)
+  | _ => false
+
+/-- A window's silence still stands by the entries `l`: enough of its verified channels are left that
+no entry denies. The engine reads only the entries its decision had not read; the ones before deny no
+channel it counted, so reading them again changes nothing. -/
+def Vouched.stands (v : Vouched) (l : List Entry) : Bool :=
+  decide (v.need ≤ v.channels.countP (fun c => !l.any (denies c v.a v.b)))
+
+/-- Every window the cycle passed as verified silence still stands by the entries `l`. -/
+def allStand (vs : List Vouched) (l : List Entry) : Bool := vs.all (fun v => v.stands l)
+
 /-- `HEALTH_SETTLE`: how long after its end a window waits for the reports that cover it. -/
 def healthSettle : Span := 3600
 
@@ -320,15 +349,34 @@ def scanWindow (cfg : Cfg) (k : Nat) (ch : ChallengeInfo) (we : Instant) (requir
       else scanWindow cfg k ch we required rest conf
     | _ => scanWindow cfg k ch we required rest conf
 
-/-- `Ev::find_cancel`: the first stand-down in the list. -/
+/-- `Ev::stand_down` over a list: the first stand-down in it. -/
 def findCancel (cfg : Cfg) (k : Nat) (chs : List (Ident × ChallengeInfo)) : List Entry → Option Instant
   | [] => none
   | e :: rest => if standDown cfg k chs e.ev == some true then some e.recv else findCancel cfg k chs rest
 
+/-- `Ev::stop_among`: the first entry of the list that stops the cycle, after the entries `pre`: a
+stand-down cancels it, an outage that leaves a window's silence unverified pauses it. -/
+def stopAmong (cfg : Cfg) (k : Nat) (s : St) : List Entry → List Entry → Option End
+  | _, [] => none
+  | pre, e :: rest =>
+    if standDown cfg k s.challenges e.ev == some true then some (.cancelled e.recv)
+    else if allStand s.vouched (pre ++ [e]) then stopAmong cfg k s (pre ++ [e]) rest
+    else some (.paused s.node)
+
+/-- The entries before the first stand-down received from `s.t` on. -/
+def beforeStandDown (cfg : Cfg) (k : Nat) (s : St) : List Entry :=
+  cfg.log.takeWhile (fun e => !(decide (s.t ≤ e.recv) && standDown cfg k s.challenges e.ev == some true))
+
+/-- `Ev::pause_unverified`: the step's end `r`, unless an entry of `l`, all received before it, left a
+window's silence unverified: then the cycle paused there (`s'` is the state it paused in). -/
+def unlessWithdrawn (vs : List Vouched) (l : List Entry) (r : Res) (s' : St) : Res :=
+  if allStand vs l then r else .stop (.paused s'.node) s'
+
 /-- `run_cycle`, `NodeSpec::Window`: confirmed, pending, `elapsed` only when at least
 `minHealthy` challenged channels were verified healthy and complete for the whole window by the
 entries the decision read, and `unknown` otherwise. A stand-down among the entries read after the
-window's end ends the cycle. -/
+window's end ends the cycle. An outage in a window passed earlier pauses it at this window's end, or
+when it is read after that. An elapsed window remembers the channels it stands on. -/
 def windowStep (cfg : Cfg) (k : Nat) (s : St) (challenge : Ident) (dur : Span) (required : Nat)
     (minHealthy : Nat) : Res :=
   match lk challenge s.challenges with
@@ -342,18 +390,21 @@ def windowStep (cfg : Cfg) (k : Nat) (s : St) (challenge : Ident) (dur : Span) (
     | .silent =>
       if we > cfg.now then .stop (.pending s.node we) s else
       let early := cfg.log.filter (fun e => decide (e.recv < we))
+      if !allStand s.vouched early then .stop (.paused s.node) s else
       let limit := we + healthSettle
       match settled ch.channels ws we limit cfg.now early we [] (entriesIn cfg.log we limit) with
       | none =>
-        match findCancel cfg k s.challenges (cfg.log.filter (fun e => decide (we ≤ e.recv))) with
-        | some at_ => .stop (.cancelled at_) s
+        match stopAmong cfg k s early (cfg.log.filter (fun e => decide (we ≤ e.recv))) with
+        | some e => .stop e s
         | none => .stop (.pending s.node limit) s
       | some (t, got) =>
-        match findCancel cfg k s.challenges got with
-        | some at_ => .stop (.cancelled at_) s
+        match stopAmong cfg k s early got with
+        | some e => .stop e s
         | none =>
-          if (ch.channels.filter (fun c => healthy c ws we (early ++ got))).length ≥ minHealthy
-          then advance cfg s .window .elapsed t
+          let ok := ch.channels.filter (fun c => healthy c ws we (early ++ got))
+          if ok.length ≥ minHealthy
+          then advance cfg { s with vouched := ⟨s.node, ws, we, ok, minHealthy⟩ :: s.vouched }
+            .window .elapsed t
           else advance cfg s .window .unknown t
 
 /-- `run_cycle`, `NodeSpec::Branch`: the policy proposes a route; an undeclared route or a
@@ -423,7 +474,9 @@ def graceSpan (cfg : Cfg) (k missed : Nat) (node : Ident) (dur : Span) (grace : 
     | none => none
   else some dur
 
-/-- `run_cycle`, `NodeSpec::Attestation`. -/
+/-- `run_cycle`, `NodeSpec::Attestation`. An outage that leaves the silence unverified pauses the cycle,
+unless a stand-down or a friend's contact came first. (Received at one instant, the order of the log
+decides in the engine and the contact goes first here; neither ends with an effect.) -/
 def attestStep (cfg : Cfg) (k missed : Nat) (s : St) (friends : List Ident) (dur : Span)
     (grace : Bool) (lo hi : Span) (ct : Nat) : Res :=
   match graceSpan cfg k missed s.node dur grace lo hi with
@@ -437,11 +490,16 @@ def attestStep (cfg : Cfg) (k missed : Nat) (s : St) (friends : List Ident) (dur
     let s1 := if s.intents.any (fun i => i.kind == .escalationNotice && i.cycle == k &&
         i.node == s.node) then s else { s with intents := s.intents ++ [notice] }
     match scanAttest cfg k friends nonce ee ct s.challenges (entriesIn cfg.log es ee) [] ⟨[], []⟩ with
-    | .cancelled at_ => .stop (.cancelled at_) s1
-    | .contact at_ => advance cfg s1 .attestation .contact at_
+    | .cancelled at_ =>
+      unlessWithdrawn s.vouched (beforeStandDown cfg k s) (.stop (.cancelled at_) s1) s1
+    | .contact at_ =>
+      unlessWithdrawn s.vouched (cfg.log.filter (fun e => decide (e.recv < at_)))
+        (advance cfg s1 .attestation .contact at_) s1
     | .collected res =>
-      if ee > cfg.now then .stop (.pending s.node ee) s1
-      else advance cfg { s1 with attests := (s.node, res) :: s1.attests } .attestation .collected ee
+      unlessWithdrawn s.vouched (cfg.log.filter (fun e => decide (e.recv < ee)))
+        (if ee > cfg.now then .stop (.pending s.node ee) s1
+         else advance cfg { s1 with attests := (s.node, res) :: s1.attests } .attestation .collected ee)
+        s1
 
 /-- The quorum's need: the threshold, or the policy's raise within `[threshold, friends]`;
 `none` is indeterminate. -/
@@ -554,18 +612,22 @@ def effectParts : Effect → IntentKind × List Ident × Option Ident
   | .notify rs => (.notify, rs, none)
 
 /-- `Ev::action`: R1 on the path taken, then coordination rounds, then the hold. A stand-down
-received at or before the end of the hold wins; only then is the effect intent produced. -/
+received at or before the end of the hold wins, and so does an outage that leaves a window's silence
+unverified, whichever the log holds first; only then is the effect intent produced. -/
 def actionEval (cfg : Cfg) (k : Nat) (s : St) (effect : Effect) (coord : Coordination)
     (hold : Span) : Res :=
   if !r1 s.path then .stop (.paused s.node) s else
   match runRounds cfg k s.node coord s.t s.challenges coord.rounds 0 with
-  | .cancelled at_ => .stop (.cancelled at_) s
-  | .pending d => .stop (.pending s.node d) s
+  | .cancelled at_ =>
+    unlessWithdrawn s.vouched (beforeStandDown cfg k s) (.stop (.cancelled at_) s) s
+  | .pending d => unlessWithdrawn s.vouched cfg.log (.stop (.pending s.node d) s) s
   | .failed => .stop (.paused s.node) s
   | .agreed at_ _ =>
     let he := at_ + hold
-    match findCancel cfg k s.challenges (entriesInIncl cfg.log at_ he) with
-    | some c => .stop (.cancelled c) s
+    let before := cfg.log.filter (fun e => decide (e.recv < at_))
+    if !allStand s.vouched before then .stop (.paused s.node) s else
+    match stopAmong cfg k s before (entriesInIncl cfg.log at_ he) with
+    | some e => .stop e s
     | none =>
       if he > cfg.now then .stop (.pending s.node he) s else
       let parts := effectParts effect
@@ -600,7 +662,7 @@ def runCycle (cfg : Cfg) (k missed : Nat) : Nat → St → End × St
 
 /-- The state a cycle opens with (`run_cycle`: the schedule node, no challenges). -/
 def St.init (sched : Ident) (opn : Instant) (intents : List Intent) : St :=
-  ⟨sched, opn, [], [], [], intents⟩
+  ⟨sched, opn, [], [], [], intents, []⟩
 
 /-- `eval.rs`, `MAX_CYCLES`. -/
 def MAX_CYCLES : Nat := 520

@@ -87,3 +87,6 @@ one with its future time (I0210).
   `a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens`.
 - `registry/exceptions.toml`: `contact-outage`, rows `outage-said-late` (the friends, the rounds, the
   hold) and `outage-said-after`.
+- `formal/GrandFinale/GrandFinale/Run.lean`: `runCycle_effected_silence` proves that an effect stands on
+  silence no entry received by then contradicts; INV-003 (4) states it, and `Witnesses.lean` runs the
+  late report among the friends, in a round, in the hold, at its very end and after the effect.

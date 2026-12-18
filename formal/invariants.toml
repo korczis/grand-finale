@@ -50,9 +50,13 @@ rust_tests = [
   "runtime_invariant_r1_holds_even_if_validation_is_bypassed",
   "every_fixture_scenario_meets_its_expectation",
   "a_report_vouches_for_no_moment_after_it_was_received",
+  "an_outage_reported_at_any_hour_before_the_effect_pauses_the_cycle",
+  "an_outage_reported_after_the_effect_is_recorded_and_changes_nothing",
+  "a_later_window_reads_an_outage_in_an_earlier_one_and_still_listens",
 ]
 scenarios = ["channel-outage"]
-# simulated: channel-outage drives Observed to unknown and a pause on a simulated channel;
+# simulated: channel-outage drives Observed to unknown and a pause on a simulated channel, and the
+# late-outage tests report the outage at every hour up to the effect (ADR 0017);
 # no real channel health is measured in this release.
 status = "simulated"
 
@@ -162,7 +166,7 @@ rust_tests = [
 scenarios = ["cancel-during-hold",
   "cancel-after-effect",
   "late-confirmation"]
-# simulated: the ordering test and three scenarios exercise find_cancel's inclusive end on a
+# simulated: the ordering test and three scenarios exercise stop_among's inclusive end on a
 # simulated release; the Lean witness checks the tie at exactly the end of the hold.
 status = "simulated"
 

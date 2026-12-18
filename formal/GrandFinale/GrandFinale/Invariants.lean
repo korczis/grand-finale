@@ -16,7 +16,7 @@ namespace GrandFinale
 
 /-- **INV-001 No effect without authorization (runtime invariant R1).**
 Models `crates/gf-engine/src/eval.rs`, fn `Ev::action` (R1 on the path taken, the coordination
-rounds, `Ev::find_cancel` over the hold), reached through fn `Ev::run_cycle`.
+rounds, `Ev::stop_among` over the hold), reached through fn `Ev::run_cycle`.
 
 If a cycle ends with an effect, then the path it took passed a window by `elapsed` and a quorum
 by `met` and took no `unknown` outcome; the node is an action; some round `r` among the plan's
@@ -41,7 +41,7 @@ theorem inv001_no_effect_without_authorization {cfg : Cfg} {k m fuel : Nat} {sch
       he = agreed + hold ∧ he ≤ cfg.now ∧
       ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ he →
         standDown cfg k s'.challenges e.ev ≠ some true := by
-  obtain ⟨-, hr1, n, eff, coord, hold, agreed, r, hn, hsp, hrr, hfc, hhe, hnow⟩ :=
+  obtain ⟨-, hr1, n, eff, coord, hold, agreed, r, hn, hsp, hrr, hfc, -, hhe, hnow⟩ :=
     runCycle_effected (inv_init cfg k sched opn ints) h
   obtain ⟨hw, hq, hu⟩ := r1_spec hr1
   obtain ⟨-, hlt, hscan⟩ := runRounds_agreed _ _ _ _ hrr
@@ -86,7 +86,11 @@ pauses.** Models `crates/gf-engine/src/eval.rs`, fn `Observed` and the window br
 completeness is not established, makes the channel unverified for the window. (2) A channel is
 verified only by a healthy and complete report received when the window was over, never by silence
 and never by a report that promised the rest of it. (3) When no health
-report in the log is healthy and complete, no cycle ends with an effect. Hypothesis of (3):
+report in the log is healthy and complete, no cycle ends with an effect. (4) An effect stands on
+silence that nothing contradicts: for every window the cycle passed by `elapsed`, as many channels as
+that window needs are left of which every entry received by the moment of the effect says only that
+they were healthy and seen completely. So a report of an outage that comes after the window decided,
+and leaves too few, rules the effect out (ADR 0017). Hypothesis of (3):
 windows last a positive span and need at least one healthy channel (`validate.rs`, fn
 `validate`: `span(duration, HOUR, ..)`, `bad_health_threshold`). -/
 theorem inv003_unknown_completeness_pauses (cfg : Cfg) :
@@ -98,8 +102,16 @@ theorem inv003_unknown_completeness_pauses (cfg : Cfg) :
       ∃ e ∈ seen, ∃ f x, e.ev = .channelHealth c (some f) (some x) .healthy true ∧ b ≤ e.recv) ∧
     (WindowsPositive cfg.plan → ¬ VerifiedReport cfg →
       ∀ (k m fuel : Nat) (sched : Ident) (opn he : Instant) (ints : List Intent) (s' : St),
-        runCycle cfg k m fuel (St.init sched opn ints) ≠ (.effected he, s')) := by
-  refine ⟨?_, ?_, ?_⟩
+        runCycle cfg k m fuel (St.init sched opn ints) ≠ (.effected he, s')) ∧
+    (∀ (k m fuel : Nat) (sched : Ident) (opn he : Instant) (ints : List Intent) (s' : St),
+      runCycle cfg k m fuel (St.init sched opn ints) = (.effected he, s') →
+      ∀ w ∈ s'.path, w.kind = .window → w.outcome = .elapsed →
+        ∃ n c d req mh, cfg.plan.node? w.node = some n ∧ n.spec = .window c d req mh ∧
+          ∃ (a : Instant) (left : List Ident), mh ≤ left.length ∧ ∀ c ∈ left, ∀ e ∈ cfg.log,
+            e.recv ≤ he → ∀ f x st complete,
+              e.ev = .channelHealth c (some f) (some x) st complete → a < x → f < a + d →
+              st = .healthy ∧ complete = true) := by
+  refine ⟨?_, ?_, ?_, fun _ _ _ _ _ _ _ _ h => runCycle_effected_silence h⟩
   · intro c a b seen e f x st complete he hev hx hf hbad
     exact healthy_false_of_unverified c a b seen e he hev hx hf hbad
   · intro c a b seen h hab
@@ -372,30 +384,61 @@ theorem inv010_private_never_implies_public :
   ⟨fun _ _ h => permits_public_private_only h, fun _ _ _ h => permits_append_private h,
    fun _ => rfl⟩
 
+/-- The action ends without its effect: cancelled, or paused because a window's silence no longer
+stands; and cancelled whenever the silence stands by the whole log. -/
+def StandsDown (cfg : Cfg) (k : Nat) (s : St) (eff : Effect) (coord : Coordination) (hold : Span) :
+    Prop :=
+  ((∃ c, actionEval cfg k s eff coord hold = .stop (.cancelled c) s) ∨
+    actionEval cfg k s eff coord hold = .stop (.paused s.node) s) ∧
+  (allStand s.vouched cfg.log = true →
+    ∃ c, actionEval cfg k s eff coord hold = .stop (.cancelled c) s)
+
 /-- **INV-011 Cancel before the end of the hold wins; the linearization point is the end of the
-hold.** Models `crates/gf-engine/src/eval.rs`, fn `Ev::action` and fn `Ev::find_cancel` (an
+hold.** Models `crates/gf-engine/src/eval.rs`, fn `Ev::action` and fn `Ev::stop_among` (an
 inclusive end: a tie goes to the stand-down), with fn `Ev::stand_down` (a signed cancel, or a
 valid late response to this cycle's challenge).
 
 Once coordinators agree at `agreed` and R1 holds, any stand-down received in `[agreed, agreed +
-hold]` makes the action end `cancelled`, never `effected`; in particular one received exactly at
-the end of the hold (the tie) wins, given a non-negative hold (`validate.rs`: at least an hour). -/
+hold]` makes the action end `cancelled`, or `paused` when an outage had left the silence unverified
+before it, and never `effected`. While the silence stands by the whole log it ends `cancelled`. In
+particular one received exactly at the end of the hold (the tie) wins, given a non-negative hold
+(`validate.rs`: at least an hour). -/
 theorem inv011_cancel_before_hold_end_wins (cfg : Cfg) (k : Nat) (s : St) (eff : Effect)
     (coord : Coordination) (hold : Span) (agreed : Instant) (r : Nat)
     (hr1 : r1 s.path = true)
     (hrr : runRounds cfg k s.node coord s.t s.challenges coord.rounds 0 = .agreed agreed r) :
     (∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ agreed + hold →
       standDown cfg k s.challenges e.ev = some true →
-      ∃ c, actionEval cfg k s eff coord hold = .stop (.cancelled c) s) ∧
+      StandsDown cfg k s eff coord hold) ∧
     (0 ≤ hold → ∀ e ∈ cfg.log, e.recv = agreed + hold →
       standDown cfg k s.challenges e.ev = some true →
-      ∃ c, actionEval cfg k s eff coord hold = .stop (.cancelled c) s) := by
+      StandsDown cfg k s eff coord hold) := by
   have key : ∀ e ∈ cfg.log, agreed ≤ e.recv → e.recv ≤ agreed + hold →
       standDown cfg k s.challenges e.ev = some true →
-      ∃ c, actionEval cfg k s eff coord hold = .stop (.cancelled c) s := by
+      StandsDown cfg k s eff coord hold := by
     intro e he h1 h2 hs
     obtain ⟨c, hc⟩ := findCancel_some _ e (entriesInIncl_mem.mpr ⟨he, h1, h2⟩) hs
-    exact ⟨c, by simp [actionEval, hr1, hrr, hc]⟩
+    have hin : ∀ x ∈ cfg.log.filter (fun e => decide (e.recv < agreed)) ++
+        entriesInIncl cfg.log agreed (agreed + hold), x ∈ cfg.log := by
+      intro x hx
+      rcases List.mem_append.mp hx with hx | hx
+      · exact (List.mem_filter.mp hx).1
+      · exact (entriesInIncl_mem.mp hx).1
+    cases hst : stopAmong cfg k s (cfg.log.filter (fun e => decide (e.recv < agreed)))
+        (entriesInIncl cfg.log agreed (agreed + hold)) with
+    | none => rw [(stopAmong_none _ _ hst).1] at hc; simp at hc
+    | some end_ =>
+      constructor
+      · by_cases hb : allStand s.vouched (cfg.log.filter (fun e => decide (e.recv < agreed))) = true
+        · rcases stopAmong_end _ _ _ hst with ⟨c', rfl⟩ | rfl
+          · exact Or.inl ⟨c', by simp [actionEval, hr1, hrr, hb, hst]⟩
+          · exact Or.inr (by simp [actionEval, hr1, hrr, hb, hst])
+        · exact Or.inr (by simp [actionEval, hr1, hrr, hb])
+      · intro hall
+        have hb := allStand_sub (l := cfg.log.filter (fun e => decide (e.recv < agreed)))
+          (fun x hx => (List.mem_filter.mp hx).1) hall
+        obtain ⟨c', rfl⟩ := stopAmong_cancels _ _ _ hst hin hall
+        exact ⟨c', by simp [actionEval, hr1, hrr, hb, hst]⟩
   refine ⟨key, ?_⟩
   intro hh e he heq hs
   refine key e he ?_ (by rw [heq]; exact Int.le_refl _) hs

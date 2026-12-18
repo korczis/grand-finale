@@ -84,6 +84,29 @@ example : (runCycle (cfgAt logPromise 3700) 0 0 9 (St.init 1 0 [])).1 = .paused 
 example : (runCycle (cfgAt (logPromise ++ [cancelAt 250]) 3700) 0 0 9 (St.init 1 0 [])).1 =
     .cancelled 250 := by decide
 
+/-! An outage in the window that is reported only later: while the friends are asked, while the
+coordinators agree, in the hold and at its very end it pauses the cycle at the step it stands at;
+after the effect it changes nothing, and an outage after the window says nothing about it. A stand-down
+that came first still cancels. -/
+
+/-- Channel 20 was down during the window [0, 100), reported at `t`. -/
+def outageAt (t : Instant) : Entry := ⟨9, t, .channelHealth 20 (some 40) (some 50) .down false⟩
+
+example : (runCycle (cfgAt (log.take 2 ++ [outageAt 155] ++ log.drop 2) 300) 0 0 9 (St.init 1 0 [])).1 =
+    .paused 4 := by decide
+example : (runCycle (cfgAt (log.take 3 ++ [outageAt 205] ++ log.drop 3) 300) 0 0 9 (St.init 1 0 [])).1 =
+    .paused 6 := by decide
+example : (runCycle (cfgAt (log ++ [outageAt 215]) 300) 0 0 9 (St.init 1 0 [])).1 = .paused 6 := by decide
+example : (runCycle (cfgAt (log ++ [outageAt 220]) 300) 0 0 9 (St.init 1 0 [])).1 = .paused 6 := by decide
+example : (runCycle (cfgAt (log ++ [outageAt 221]) 300) 0 0 9 (St.init 1 0 [])).1 = .effected 220 := by
+  decide
+example : (runCycle (cfgAt (log ++ [⟨9, 215, .channelHealth 20 (some 100) (some 120) .down false⟩]) 300)
+    0 0 9 (St.init 1 0 [])).1 = .effected 220 := by decide
+example : (runCycle (cfgAt (log ++ [cancelAt 212, outageAt 215]) 300) 0 0 9 (St.init 1 0 [])).1 =
+    .cancelled 212 := by decide
+example : (runCycle (cfgAt (log ++ [outageAt 212, cancelAt 215]) 300) 0 0 9 (St.init 1 0 [])).1 =
+    .paused 6 := by decide
+
 /-! ### INV-004: a verification function satisfying `Crypto.Binding` under which a cancel for
 another digest and an acknowledgment for another digest verify; an injective nonce hash. -/
 
