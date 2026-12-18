@@ -17,6 +17,12 @@ path = "en/simulate/confidential-bundle-release/"
 timeline_alt = "Timeline (derived from the simulation): A confidential bundle and a stand-down in the hold"
 title_tag = "Simulation: A confidential bundle and a stand-down in the hold"
 
+[[extra.academy_links]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+id = "recipient-and-control"
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

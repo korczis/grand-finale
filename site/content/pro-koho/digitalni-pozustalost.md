@@ -19,9 +19,21 @@ lang = "cs"
 og_alt = "Digitální pozůstalost, kterou máš pod kontrolou"
 og_image = "social/cs/audience-digital-legacy.png"
 path = "pro-koho/digitalni-pozustalost/"
-situation = "Jana (syntetická postava) chce, aby se dopis pro dceru a rodinný fotoarchiv nedostaly ven omylem. Dopis má jít jen dceři, archiv bratrovi, a ani jedno dřív, než to Jana skutečně nemůže zastavit."
+situation = "Jana třídí rodinné fotografie a připravuje osobní dopis pro dceru. Chce, aby se archiv dostal k bratrovi a dopis jen k dceři – ale nikdy omylem nebo bez splnění jejích podmínek."
 steps = ["Každých 14 dní Janě přijde výzva (dnes jen v simulaci; později e-mailem, SMS nebo do Git repozitáře).", "Jana má sedm dní na vědomou odpověď kódem nebo podpisem.", "Když neodpoví a cesty k ní prokazatelně fungovaly, plán se zeptá tří jejích přátel.", "Až když se přátelé shodnou, servery se shodnou a uplyne ochranná lhůta, dostane archiv bratr (zatím jen v simulaci)."]
 title_tag = "Digitální pozůstalost, kterou máš pod kontrolou · Grand Finale"
+
+[[extra.academy_links]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+id = "plan-before-an-absence"
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
 
 [[extra.also]]
 description = "Zmeškáš okno, ale ještě během dotazu na přátele odpovíš na stejnou výzvu. Platná pozdní odpověď cyklus uzavře."

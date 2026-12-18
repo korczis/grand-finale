@@ -106,6 +106,18 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Visual plan editor · Grand Finale"
 
+[[extra.academy_links]]
+description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+id = "plan-before-an-absence"
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [[extra.audiences]]
 description = "Self-hosted check-in and escalation workflows: run it yourself, read every rule, and see what happens when your nodes disagree."
 id = "self-hosters"

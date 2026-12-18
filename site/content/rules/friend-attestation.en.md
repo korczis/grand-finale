@@ -19,6 +19,12 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A friend attests under their own identity · Grand Finale"
 
+[[extra.academy_links]]
+description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+id = "trusted-people"
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
 [extra.adr]
 id = "0003"
 path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"

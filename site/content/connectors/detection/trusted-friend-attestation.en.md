@@ -28,6 +28,12 @@ status = "simulated"
 status_label = "simulated"
 title_tag = "Friends you trust confirm whether they reached you · Grand Finale"
 
+[[extra.academy_links]]
+description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+id = "trusted-people"
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
 [[extra.audiences]]
 description = "How a trusted contact check-in works: what a friend confirms, by when, and how the answer affects the cycle."
 id = "family-friends"

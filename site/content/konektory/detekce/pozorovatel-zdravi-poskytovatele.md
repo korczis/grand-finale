@@ -28,6 +28,18 @@ status = "simulated"
 status_label = "simulováno"
 title_tag = "Když spadne pošta nebo SMS brána: ticho se nepočítá"
 
+[[extra.academy_links]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
+[[extra.academy_links]]
+description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
+id = "rehearse-then-review"
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
+
 [[extra.audiences]]
 description = "Systém pravidelných kontrol na tvých vlastních serverech: přečteš každé pravidlo a vidíš, co se stane, když se servery neshodnou."
 id = "self-hosters"

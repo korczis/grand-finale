@@ -28,6 +28,12 @@ status = "simulated"
 status_label = "simulated"
 title_tag = "SMS check-in: reply with the code from the challenge"
 
+[[extra.academy_links]]
+description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
+id = "unknown-is-a-state"
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
+
 [extra.adapter]
 id = "channel.sms.gateway"
 label = "registered, inert"

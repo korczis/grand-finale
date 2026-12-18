@@ -23,6 +23,18 @@ situation = "Provozovatel chce ověřit, že CLI i prohlížeč vykládají stej
 steps = ["Plán je jeden podepsaný dokument; každá změna podpis zruší.", "Vlastní pravidla jen navrhují; plán hlídá meze.", "Servery B a C jsou v obou kolech nedostupné.", "Jedno potvrzení nestačí: plán se pozastaví."]
 title_tag = "Provozuješ si systém sám? Jeden plán, stejné rozhodnutí"
 
+[[extra.academy_links]]
+description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
+id = "confirmation-is-evidence"
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.academy_links]]
+description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
+id = "rehearse-then-review"
+path = "akademie/zkouska-a-revize/"
+title = "Procvič plán dřív, než mu začneš věřit"
+
 [[extra.also]]
 description = "Opatrnější pravidlo: přátelé se ptají až po druhém zmeškaném cyklu a musí souhlasit všichni. Stejný plán, jiné chování."
 id = "cautious-policy"

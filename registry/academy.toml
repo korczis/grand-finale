@@ -1,0 +1,290 @@
+# The learning path: a stable ordered registry, localized copy and links by entity ID.
+schema = "grand-finale.academy/v1"
+
+[[lesson]]
+id = "plan-before-an-absence"
+slug_cs = "plan-predem"
+slug_en = "plan-ahead"
+minutes = 4
+use_cases = ["archive-handover"]
+rules = ["safe-path-to-action"]
+features = ["visual-editor", "separate-effect-conditions"]
+audiences = ["digital-legacy", "family-friends"]
+connectors = ["personal-letters", "photo-video-delivery", "encrypted-archive"]
+cs.title = "Nejdřív rozhodni, potom nastav plán"
+en.title = "Make your decisions before you make a plan"
+cs.description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+en.description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+cs.prompt = "Chceš, aby dopis dostala dcera a rodinný archiv bratr. Stačí pro obojí jedna podmínka?"
+en.prompt = "Your daughter should receive a letter and your brother the family archive. Should one decision govern both?"
+cs.answer = "Ne nutně. Každý účinek může mít vlastní podmínky, příjemce i lhůtu. Oddělením omezíš nechtěné předání."
+en.answer = "Not necessarily. Each effect can have its own conditions, recipient and waiting period. Separating them reduces unintended delivery."
+cs.body = """
+## Začni lidmi, ne technologií
+
+Napiš si tři věci, které stojí za to uchovat nebo předat: například osobní dopis, rodinné fotografie nebo instrukce pro tým. U každé zvaž, kdo ji má dostat, kdo ji rozhodně dostat nemá a za jakých okolností se má plán zastavit.
+
+## Přelož přání do pravidel
+
+1. Urči pravidelnou kontrolu dosažitelnosti a čas na odpověď.
+2. Vyber důvěryhodné osoby a přesně popiš, co smějí potvrdit.
+3. Definuj vlastní podmínky pro každý zamýšlený účinek.
+4. Promysli, co se stane při nejistotě a kdy můžeš plán odvolat.
+
+## Tvoje první zkouška
+
+Projdi modelový scénář předání archivu. Sleduj, kdo má jaké oprávnění a jak se rozhodnutí mění od výzvy až po případné předání. Používej výhradně smyšlené údaje; dostupná verze nic skutečně nedoručuje.
+"""
+en.body = """
+## Start with people, not technology
+
+List three things worth preserving or passing on: perhaps a personal letter, family photographs or instructions for your team. For each, consider who should receive it, who must not receive it and what circumstances should stop the plan.
+
+## Turn wishes into rules
+
+1. Choose a recurring check-in and a response window.
+2. Choose trusted people and describe precisely what they may attest to.
+3. Give every intended effect its own conditions.
+4. Consider what happens during uncertainty and when you may cancel.
+
+## Your first rehearsal
+
+Explore the model archive handover. Observe who has which authority and how the decision evolves from the check-in to a possible delivery. Use fictional data only; the available version delivers nothing for real.
+"""
+
+[[lesson]]
+id = "confirmation-is-evidence"
+slug_cs = "vedome-potvrzeni"
+slug_en = "deliberate-check-ins"
+minutes = 4
+use_cases = ["regular-check-in", "activity-not-proof", "forged-replies"]
+rules = ["deliberate-confirmation", "activity-is-not-confirmation", "evidence-binding"]
+features = ["regular-challenges", "evidence-verification"]
+audiences = ["journalists", "self-hosters"]
+connectors = ["email-check-in", "git-signed-commit", "passkey-webauthn"]
+cs.title = "Odpověď je víc než aktivita na internetu"
+en.title = "A check-in is more than online activity"
+cs.description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
+en.description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+cs.prompt = "Během čekání se na sociální síti objevil naplánovaný příspěvek. Uzavře tím plán cyklus?"
+en.prompt = "A scheduled social media post appears during the waiting window. Does it close the cycle?"
+cs.answer = "Ne. Neprokazuje úmyslnou odpověď oprávněné osoby na konkrétní výzvu v tomto cyklu."
+en.answer = "No. It does not prove a deliberate reply from an authorized person to this particular challenge and cycle."
+cs.body = """
+## Vědomá odpověď
+
+Cílem kontroly není sledovat člověka. Cílem je doložit, že na konkrétní výzvu v konkrétním cyklu úmyslně odpověděl. Kanál, který výzvu přenáší, není sám o sobě důkazem identity.
+
+## Co se při ověření rozlišuje
+
+- Odpověď pro tuto výzvu, nebo zpráva z minulého cyklu?
+- Oprávněná identita, nebo kdokoli s přístupem ke kanálu?
+- Úmyslná odpověď, nebo automatická aktivita?
+
+## Zkus porovnání
+
+Spusť běžné potvrzení a poté scénář automatické aktivity. Výsledek se může lišit, i když se v obou případech objeví zpráva.
+"""
+en.body = """
+## A deliberate response
+
+A check-in is not meant to track a person. It is intended to establish that they deliberately answered a particular challenge in a particular cycle. The channel carrying that challenge is not proof of identity by itself.
+
+## What verification distinguishes
+
+- A response to this challenge, or a message from a past cycle?
+- An authorized identity, or anyone who can access the channel?
+- A deliberate reply, or routine automated activity?
+
+## Compare the outcomes
+
+Run the regular check-in and then the automated-activity scenario. Their outcomes may differ even though both include an incoming message.
+"""
+
+[[lesson]]
+id = "unknown-is-a-state"
+slug_cs = "ticho-a-nejistota"
+slug_en = "silence-and-uncertainty"
+minutes = 5
+use_cases = ["contact-outage", "recovery-after-outage"]
+rules = ["unknown-is-not-silence", "node-agreement"]
+features = ["escalation-grace", "evidence-verification"]
+audiences = ["journalists", "conflict-zones"]
+connectors = ["sms-check-in", "monitoring-window-observer", "provider-health-observer"]
+cs.title = "Ticho není důkaz: co když vypadne spojení?"
+en.title = "Silence is not proof: what if contact fails?"
+cs.description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+en.description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
+cs.prompt = "SMS brána byla mimo provoz a nikdo neodpověděl. Je důvod zahájit předání?"
+en.prompt = "The SMS gateway was down and nobody replied. Is that grounds to start a delivery?"
+cs.answer = "Ne. Pozorování může být neúplné. Výchozí bezpečná reakce je označit stav jako neznámý a počkat."
+en.answer = "No. Observation may be incomplete. The safe default is to mark the state unknown and wait."
+cs.body = """
+## Neznámý stav
+
+Když člověk neodpovídá, stále může být v pořádku. Porucha telefonu, výpadek poskytovatele nebo izolovaná síť mění schopnost systému pozorovat, nikoliv stav člověka.
+
+## Při nejistotě postupuj opatrně
+
+Ověřeně uplynulé pozorovací okno a neúplné pozorování nejsou totéž. Pokud schází důkaz o zdraví kanálů, z časového limitu nelze odvodit závěr o člověku.
+
+## Sleduj důvod rozhodnutí
+
+Ve scénáři při výpadku sleduj pozastavení. V navazujícím scénáři obnovy zjistíš, jak se projeví opožděné události a obnovená shoda. Ani tento průvodce, ani simulátor nejsou ochranou pro skutečné krizové situace.
+"""
+en.body = """
+## An unknown state
+
+A person who has not replied may still be fine. A broken phone, provider outage or partitioned network changes the system's ability to observe, not the person's condition.
+
+## Treat uncertainty carefully
+
+A verified completed observation window and incomplete observation are not the same. Without evidence of channel health, a timeout does not establish anything about the person.
+
+## Follow the reason for the decision
+
+Watch the outage scenario pause. Then explore how delayed events and renewed agreement affect the recovery scenario. Neither this guide nor the simulator provides protection in a real emergency.
+"""
+
+[[lesson]]
+id = "trusted-people"
+slug_cs = "duveryhodni-lide"
+slug_en = "trusted-people"
+minutes = 5
+use_cases = ["friend-confirmation", "no-node-agreement"]
+rules = ["friend-attestation", "quorum-of-friends", "node-agreement"]
+features = ["trusted-contacts"]
+audiences = ["family-friends", "journalists"]
+connectors = ["trusted-friend-attestation", "distributed-node-observation"]
+cs.title = "Co mohou potvrdit lidé, kterým věříš"
+en.title = "What the people you trust can confirm"
+cs.description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+en.description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+cs.prompt = "Dva servery se shodují, ale žádný přítel nepotvrdil kontakt. Je strojová shoda svědectvím?"
+en.prompt = "Two servers agree, but no friend has attested to contact. Does machine agreement count as human testimony?"
+cs.answer = "Ne. Shoda serverů řeší koordinaci. Svědectví přítele je samostatný důkaz od oprávněné osoby."
+en.answer = "No. Server agreement addresses coordination. A friend's attestation is distinct evidence from an authorized person."
+cs.body = """
+## Souhlas s rolí
+
+Předem se domluv s lidmi, kterým důvěřuješ. Rozumějí tomu, co potvrzují? Mají možnost odmítnout? Vědí, jak může jejich odpověď ovlivnit rozhodnutí?
+
+## Dvě různé otázky
+
+Svědectví člověka říká, co ví a k čemu je oprávněn se vyjádřit. Shoda nezávislých serverů říká, že se technické uzly shodly na rozhodném stavu. Jedno nenahrazuje druhé.
+
+## Přehraj roli přítele
+
+Sleduj scénář, ve kterém se příteli podaří autora plánu zastihnout. Potom porovnej situaci, ve které systémové uzly potřebné shody nedosáhnou.
+"""
+en.body = """
+## Agree on the role
+
+Speak with the people you trust in advance. Do they understand what they attest to? Can they decline? Do they know how their response may affect a decision?
+
+## Two different questions
+
+A human attestation describes what a person knows and is authorized to report. Independent server agreement says the technical nodes have reached a consistent decision state. Neither substitutes for the other.
+
+## Rehearse a friend's part
+
+Follow the scenario where a friend manages to reach the plan's author. Then compare a situation where the system nodes do not achieve the required agreement.
+"""
+
+[[lesson]]
+id = "recipient-and-control"
+slug_cs = "prijemce-a-kontrola"
+slug_en = "recipient-and-control"
+minutes = 6
+use_cases = ["confidential-bundle", "late-reply"]
+rules = ["hold-and-stand-down", "safe-path-to-action"]
+features = ["separate-effect-conditions", "encrypted-bundle", "escalation-grace"]
+audiences = ["digital-legacy", "whistleblowers"]
+connectors = ["private-document-handover", "encrypted-archive", "public-document"]
+cs.title = "Urči příjemce, hranice a možnost odvolání"
+en.title = "Choose the recipient, boundaries and right to cancel"
+cs.description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+en.description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+cs.prompt = "Ověření proběhla, ale v ochranné lhůtě dorazí platné odvolání. Má předání pokračovat?"
+en.prompt = "Checks have passed, but a valid cancellation arrives during the hold. Should delivery continue?"
+cs.answer = "Ne. Platné odvolání v ochranné lhůtě předání zastavuje. Po skutečném předání nelze automaticky vzít zpět všechny následky."
+en.answer = "No. A valid cancellation during the hold stops the handover. After real delivery, not every consequence can be automatically reversed."
+cs.body = """
+## Soukromé předání není publikace
+
+Osobní dopis obvykle míří ke konkrétnímu člověku. Veřejné zveřejnění má širší, často nevratné důsledky. Jde o rozdílné účinky, které vyžadují vlastní předem autorizovaná pravidla.
+
+## Vždy počítej s omylem
+
+Zvaž metadata, omylem určeného příjemce, ztracené oprávnění a lidský nátlak. Během ochranné lhůty má mít oprávněná osoba možnost platně předání odvolat. Po odeslání není možné slíbit, že všechny následky uzavřeš zpět.
+
+## Proveď bezpečnou zkoušku
+
+Otevři scénář důvěrného balíku a sleduj odvolání. Grand Finale zde simuluje účinky; skutečné šifrování balíku ani doručování tato veřejná verze neposkytuje. Nezadávej přihlašovací údaje ani citlivý obsah.
+"""
+en.body = """
+## Private delivery is not publication
+
+A personal letter usually goes to a particular person. Public disclosure has broader, often irreversible consequences. These are different effects, each needing its own previously authorized rules.
+
+## Expect mistakes
+
+Consider metadata, an incorrectly chosen recipient, lost authorization and coercion. During the hold, an appropriately authorized person must be able to cancel delivery. After sending, it is not possible to promise that every consequence can be undone.
+
+## Rehearse safely
+
+Open the confidential-bundle scenario and follow the cancellation. Grand Finale simulates effects here; the public version provides neither real bundle encryption nor delivery. Never enter credentials or sensitive material.
+"""
+
+[[lesson]]
+id = "rehearse-then-review"
+slug_cs = "zkouska-a-revize"
+slug_en = "rehearse-and-review"
+minutes = 6
+use_cases = ["cautious-policy", "forged-replies", "contact-outage"]
+rules = ["authorized-revision", "policy-proposes-host-enforces"]
+features = ["simulator", "visual-editor"]
+audiences = ["self-hosters", "family-friends"]
+connectors = ["scheduled-heartbeat", "provider-health-observer"]
+cs.title = "Procvič plán dřív, než mu začneš věřit"
+en.title = "Rehearse your plan before you trust it"
+cs.description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."
+en.description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+cs.prompt = "Jeden scénář prošel. Dokládá to, že jsou produkční kanály a šifrované předání bezpečné?"
+en.prompt = "One scenario passed. Does that establish that production channels and encrypted delivery are secure?"
+cs.answer = "Ne. Simulace dokládá chování v testovaném scénáři se syntetickými daty, nikoli připravenost produkční služby."
+en.answer = "No. A simulation demonstrates behaviour in the tested case with synthetic data, not production readiness."
+cs.body = """
+## Testuj i to, co nechceš zažít
+
+Nestačí projít scénář, který vypadá správně. U každého zamýšleného výsledku si stanov i scénář, ve kterém se věc nesmí stát.
+
+## Kontrolní seznam
+
+- Včasná platná odpověď.
+- Opožděný nebo podvržený důkaz.
+- Výpadek kanálu a neznámý stav.
+- Chybějící shoda nezávislých uzlů.
+- Odvolání před zamýšleným účinkem.
+
+## Přečti důvod, nikoli jen výsledek
+
+Vyzkoušej připravené scénáře a sleduj jejich rozhodovací stopu. Před skutečným provozem by bylo nutné zvlášť ověřit reálné adaptéry, bezpečnost, obnovu a provozní předpoklady. Dnešní web je učebna a simulátor, nikoli aktivovaná pojistka.
+"""
+en.body = """
+## Test what you hope never happens
+
+Do more than walk a scenario that looks right. For each intended outcome, define an example in which it must not occur.
+
+## Review checklist
+
+- A timely, valid response.
+- Late or forged evidence.
+- Channel outage and an unknown state.
+- Lack of agreement among independent nodes.
+- Cancellation before the intended effect.
+
+## Read the reasons, not just the outcome
+
+Try the supplied scenarios and follow their decision traces. Real operation would separately require verification of real adapters, security, recovery and operational assumptions. Today's website is a learning environment and simulator, not an activated safety net.
+"""

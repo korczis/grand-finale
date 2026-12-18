@@ -33,6 +33,12 @@ title_tag = "Family photos and videos for your people, when you no longer can"
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.academy_links]]
+description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+id = "plan-before-an-absence"
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
 [[extra.audiences]]
 description = "Decide in advance who receives a personal letter or a family archive, and under which conditions, if you stop checking in."
 id = "digital-legacy"

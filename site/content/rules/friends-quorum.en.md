@@ -19,6 +19,12 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Friends' quorum: k distinct friends with distinct keys"
 
+[[extra.academy_links]]
+description = "Understand the role of trusted people, the distinction between their attestations and server agreement, and why they are independent."
+id = "trusted-people"
+path = "en/academy/trusted-people/"
+title = "What the people you trust can confirm"
+
 [extra.adr]
 id = "0004"
 path = ".ai/repo/adrs/0004-the-public-site-sells-the-product-to-the-customer-the-techno.md"

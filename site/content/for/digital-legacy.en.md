@@ -19,9 +19,21 @@ lang = "en"
 og_alt = "A digital legacy you stay in control of"
 og_image = "social/en/audience-digital-legacy.png"
 path = "en/for/digital-legacy/"
-situation = "Jana (a synthetic character) wants a letter for her daughter and the family photo archive never to leave by mistake. The letter goes only to her daughter, the archive only to her brother, and neither before Jana truly cannot stop it."
+situation = "Jana is sorting family photographs and preparing a personal letter for her daughter. She wants her brother to receive the archive and only her daughter to receive the letter – never by mistake or before her own conditions are met."
 steps = ["Every 14 days a challenge reaches Jana (in the simulation today; later by email, SMS or a Git repository).", "Jana has seven days for a deliberate reply with a code or a signature.", "If she does not answer and the ways to reach her verifiably worked, the plan asks three of her friends.", "Only when the friends agree, the servers agree and a hold passes does her brother receive the archive (simulated for now)."]
 title_tag = "A digital legacy you stay in control of · Grand Finale"
+
+[[extra.academy_links]]
+description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+id = "plan-before-an-absence"
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.academy_links]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+id = "recipient-and-control"
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.also]]
 description = "The principal misses the window but answers the same challenge during the escalation to friends. A valid late reply closes the cycle."

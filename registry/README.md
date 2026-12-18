@@ -17,6 +17,7 @@ description: "The site's registry: audiences, use cases, features, rules, archit
 
 | File | What it is |
 |---|---|
+| [academy.toml](academy.toml) | The learning path: a stable ordered registry, localized copy and links by entity ID. |
 | [architecture.toml](architecture.toml) | Technical detail pages (cs /architektura/<slug_cs>/, en /en/architecture/<slug_en>/). |
 | [audiences.toml](audiences.toml) | Audiences ("cílovky"): who a page speaks to. |
 | [features.toml](features.toml) | Features: one page pair each (cs /funkce/<slug_cs>/, en /en/features/<slug_en>/). |

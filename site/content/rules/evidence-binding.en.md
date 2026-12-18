@@ -19,6 +19,12 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Evidence is bound to plan, cycle, purpose and challenge"
 
+[[extra.academy_links]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
 [extra.adr]
 id = "0003"
 path = ".ai/repo/adrs/0003-the-content-atlas-is-a-typed-bilingual-registry-projected-in.md"
