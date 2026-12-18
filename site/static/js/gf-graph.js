@@ -576,6 +576,7 @@
         if (!asked) return;
         // The button asked is gone with the inspector; the way out takes its place.
         this.$nextTick(() => {
+          if (!this.asking()) return; // A step was chosen already, or a line is being drawn.
           this.fig.querySelector('[data-graph-unwire]').focus({ preventScroll: true });
           this.$refs.canvas.scrollIntoView({ block: 'nearest' });
         });

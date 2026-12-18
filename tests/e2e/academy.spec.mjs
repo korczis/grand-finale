@@ -3,7 +3,7 @@
 // every situation a lesson offers plays in place on its own graph path, taken from its own run.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { BASE, expect, ROOT, sitemapUrls, test } from './fixtures.mjs';
+import { BASE, expect, ROOT, siteText, sitemapUrls, test } from './fixtures.mjs';
 
 const kase = (id, lang) => JSON.parse(readFileSync(path.join(ROOT, `site/static/gen/cases/${id}.${lang}.json`), 'utf8'));
 /** What the visible graph shows: its projection, the nodes marked as taken and the current one. */
@@ -107,14 +107,14 @@ for (const [lang, index] of [['cs', 'akademie/'], ['en', 'en/academy/']]) {
   }
 }
 
-test('a lesson whose situations run on two plans shows the graph of the chosen one, and the browser confirms it', async ({ page }) => {
-  await page.goto(`${BASE}en/academy/`);
-  const lessons = await page.locator('[data-academy-lesson]').evaluateAll((all) => [...new Set(all.map((a) => a.href))]);
-  let found = false;
-  for (const url of lessons) {
+// One test per lesson: together they outlast the time limit on a busy runner.
+const onTwoPlans = sitemapUrls().filter((u) => u.startsWith(`${BASE}en/academy/`)
+  && siteText(`${u.slice(BASE.length)}index.html`).split('data-case-graph=').length > 2);
+test('some lessons have situations on two plans', () => { expect(onTwoPlans.length).toBeGreaterThan(0); });
+for (const url of onTwoPlans) {
+  test(`${url.slice(BASE.length)} shows the graph of the chosen situation, and the browser confirms it`, async ({ page }) => {
     await page.goto(url);
-    if (await page.locator('[data-case-graph]').count() < 2) continue;
-    found = true;
+    expect(await page.locator('[data-case-graph]').count()).toBeGreaterThan(1);
     for (const id of await page.locator('[data-practice]').evaluateAll((all) => all.map((l) => l.dataset.practice).reverse())) {
       await page.locator(`[data-practice="${id}"] [data-academy-play]`).click();
       await expect(page.locator('[data-case-title]')).toHaveText(kase(id, 'en').title);
@@ -124,9 +124,8 @@ test('a lesson whose situations run on two plans shows the graph of the chosen o
       await expect(page.locator('[data-match=true]')).toBeVisible();
       await expect(page.locator('body')).toHaveAttribute('data-sim-digest', kase(id, 'en').trace_digest);
     }
-  }
-  expect(found).toBe(true);
-});
+  });
+}
 
 test('a full simulation shows the path of its own run before anything is pressed', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
