@@ -316,7 +316,7 @@ outcome = "Cyklus je odvolaný, předání se nespustí."
 situation = "Okno vypršelo jako ověřené mlčení a přátelé byli osloveni. Jeden den poté přijde podepsaná odpověď."
 
 [extra.story.audience]
-description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"

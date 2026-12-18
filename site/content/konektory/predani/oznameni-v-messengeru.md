@@ -34,11 +34,11 @@ visibility = "recipients"
 visibility_label = "jen příjemci"
 
 [[extra.audiences]]
-description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
-title = "Novinář bez signálu: výpadek není mlčení"
+title = "Novinář v terénu: výpadek brány není mlčení"
 
 [[extra.audiences]]
 description = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."

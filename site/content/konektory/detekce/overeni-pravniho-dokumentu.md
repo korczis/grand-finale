@@ -30,7 +30,7 @@ status_label = "navrženo"
 title_tag = "Právní dokument jako podmínka plánu, nikdy jako povolení"
 
 [[extra.audiences]]
-description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"

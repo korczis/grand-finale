@@ -10,7 +10,7 @@ alt = "en/for/self-hosters/"
 alt_lang = "en"
 at_risk = false
 decision = "Rozhoduje práh shody serverů (2 ze 3) v rámci kola; po posledním kole bez shody nastává pauza."
-helps = "Totéž rozhodovací jádro běží na serveru, v příkazové řádce i v prohlížeči a dojde ke stejnému výsledku do posledního bitu. Oprávnění hlídá plán při běhu, ne formulář."
+helps = "Totéž rozhodovací jádro běží v příkazové řádce i v prohlížeči a dojde ke stejnému výsledku do posledního bitu. Oprávnění hlídá plán při běhu, ne formulář. Servery plánu jsou zatím jen simulované."
 id = "self-hosters"
 image = "gen/audience-nodes.svg"
 image_alt = "Ilustrace: dva servery potvrzují stejný stav, třetí drží pauzu, vedle terminál s kontrolou scénářů."
@@ -680,7 +680,7 @@ title = "Bezpečná cesta k účinku"
 
 [extra.sheet]
 else_title = "Co se může stát"
-lead = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
+lead = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne v simulaci dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
 name = "Vít"
 source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
@@ -773,12 +773,12 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."]
+text = ["Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce jednou provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["Totéž rozhodovací jádro běží na serveru, v příkazové řádce i v prohlížeči a dojde ke stejnému výsledku do posledního bitu. Oprávnění hlídá plán při běhu, ne formulář."]
+text = ["Totéž rozhodovací jádro běží v příkazové řádce i v prohlížeči a dojde ke stejnému výsledku do posledního bitu. Oprávnění hlídá plán při běhu, ne formulář. Servery plánu jsou zatím jen simulované."]
 title = "Jak plán pomáhá"
 
 [[extra.sheet.parts]]
@@ -802,9 +802,9 @@ scenario = "no-agreement"
 
 [extra.story]
 name = "Vít"
-paragraph = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."
-perex = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
-sentence = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
+paragraph = "Vít, vymyšlená postava, spravuje servery a repozitáře malé firmy. Plán chce jednou provozovat na vlastních strojích. Než mu svěří cokoli skutečného, chce ověřit, že CLI i prohlížeč čtou stejný plán stejně. A chce vidět, co se stane, když dva ze tří serverů nejsou dostupné."
+perex = "Vít nevěří systému, který si nemůže přečíst. Než mu svěří něco skutečného, vypne v simulaci dva ze tří serverů a sleduje, co plán udělá. Zastaví se. Jeden server sám rozhodnout nesmí."
+sentence = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 
 [extra.use_case]
 description = "Vít vypne dva ze tří serverů a plán se raději zastaví, než aby rozhodl jeden stroj sám."

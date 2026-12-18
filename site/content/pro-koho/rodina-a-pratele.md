@@ -523,7 +523,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [extra.sheet]
 else_title = "Co se může stát"
-lead = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana s ní včera mluvila, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
+lead = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana jí zavolá, zastihne ji, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
 name = "Ana"
 source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
@@ -576,7 +576,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."]
+text = ["Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana jí zavolá a zastihne ji. Ví, co potvrzuje, o kom to je a že její podpis platí jen pro tento cyklus."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
@@ -605,8 +605,8 @@ scenario = "friend-confirms-contact"
 
 [extra.story]
 name = "Ana"
-paragraph = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana s ní včera mluvila. Ví, co potvrzuje, za koho mluví a že její podpis platí jen pro tento cyklus."
-perex = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana s ní včera mluvila, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
+paragraph = "Ana, vymyšlená postava, dostane od plánu své kamarádky Jany žádost: do tří dnů potvrď, jestli jsi ji zastihla. Jana sedm dní neodpověděla, ačkoli cesty k ní fungovaly. Ana jí zavolá a zastihne ji. Ví, co potvrzuje, o kom to je a že její podpis platí jen pro tento cyklus."
+perex = "Janin plán se Any zeptá na jediné: zastihla jsi ji? Ana jí zavolá, zastihne ji, a tak to podepíše. Tím se cyklus uzavře. Její podpis neříká nic víc, než co Ana sama ví."
 sentence = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."
 
 [extra.use_case]

@@ -188,9 +188,9 @@ test('the stories end honestly: what happens to late messages, the letter, and w
   await page.goto(`${BASE}pro-koho/digitalni-pozustalost/`);
   await expect(page.locator('[data-consequence=effect]')).toContainText('Dopis tento plán nepředá nikomu');
   await expect(page.locator('[data-own-limit]')).toContainText('není závěť');
-  // Journalists: the stakes of a false escalation are stated.
+  // Journalists: the stakes of a false alarm are stated.
   await page.goto(`${BASE}en/for/journalists/`);
-  await expect(page.locator('#story ~ p').first()).toContainText('A false escalation would mean');
+  await expect(page.locator('#story ~ p').first()).toContainText('A false alarm would mean');
   // Whistleblowers: Petra's stand-down has its motive, and the story never calls the handover a release.
   await page.goto(`${BASE}en/for/whistleblowers/`);
   await expect(page.locator('#story ~ p').first()).toContainText('wants to decide about the handover herself');

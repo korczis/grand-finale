@@ -58,11 +58,11 @@ n = 6
 offset = "+4d"
 
 [[extra.audiences]]
-description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
-title = "A journalist off the grid: an outage is not silence"
+title = "A journalist in the field: a gateway outage is not silence"
 
 [[extra.crumbs]]
 label = "Home"

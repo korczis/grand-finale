@@ -21,7 +21,7 @@ label = "Home"
 path = "en/"
 
 [[extra.items]]
-description = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
+description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 fiction = "made-up character"
 image = "gen/audience-archive.svg"
 path = "en/for/digital-legacy/"
@@ -39,13 +39,13 @@ title = "What a friend sees when asked to confirm"
 you_if = "This is you if someone close asked you to confirm, and you want to know what your signature means and what it does not."
 
 [[extra.items]]
-description = "Tomáš is on assignment with a weak signal when the SMS gateway fails in the middle of the week."
+description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 fiction = "made-up character"
 image = "gen/audience-outage.svg"
 path = "en/for/journalists/"
 persona = "Journalist · Tomáš"
-title = "A journalist off the grid: an outage is not silence"
-you_if = "This is you if you work where the signal drops out, and you do not want an outage read as your silence."
+title = "A journalist in the field: a gateway outage is not silence"
+you_if = "This is you if you work in the field, and you do not want a broken message gateway read as your silence."
 
 [[extra.items]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
@@ -66,7 +66,7 @@ title = "When infrastructure fails and then comes back"
 you_if = "This is you if you work in an unstable region and want to know what the plan does when its nodes lose each other for a while."
 
 [[extra.items]]
-description = "Vít switches off two of his three nodes to see what the plan does before he trusts it with anything."
+description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
 fiction = "made-up character"
 image = "gen/audience-nodes.svg"
 path = "en/for/self-hosters/"

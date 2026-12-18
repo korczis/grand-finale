@@ -91,7 +91,9 @@ A scenario page is generated from four files, and `cargo xtask gen` refuses a ga
    sentence goes on cards, the lead under the title, the paragraph into the story view, and the
    four parts (`stakes`, `setup`, `course`, `limit`) onto a sheet that prints on one A4 page.
 
-A story reads at LIX 40 or less and states only durations that its plan or its run has. It never
+A story reads at LIX 40 or less and states only durations that its plan or its run has. The hold
+and every "two of three" are compared with the plan itself, a challenge is sent and never said to
+have arrived, and an effect is called simulated. It never
 says why someone is silent. The sheet's timeline, exceptions and source line are derived.
 
 An audience in `registry/audiences.toml` tells its own story of the same run. Write its `sentence`

@@ -278,7 +278,7 @@ title = "Běží jen autorizovaná revize plánu"
 
 [extra.sheet]
 else_title = "Co se může stát"
-lead = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá jeho, pak strážců, a nakonec mu nechá ještě 72 hodin, aby vše zastavil."
+lead = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá Marka, pak strážců, a nakonec Markovi nechá ještě 72 hodin, aby vše zastavil."
 name = "Marek"
 source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
@@ -386,7 +386,7 @@ scenario = "maintainer-handover"
 [extra.story]
 name = "Marek"
 paragraph = "Marek, vymyšlená postava, spravuje sám knihovnu a stojí na ní desítky dalších projektů. Práva k forge, registru balíčků i nasazení má jen on. Když se odmlčí, nová verze nevyjde. A kdo se přihlásí jako nový správce, nemusí být ten, za koho se vydává."
-perex = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá jeho, pak strážců, a nakonec mu nechá ještě 72 hodin, aby vše zastavil."
+perex = "Na Markově knihovně stojí desítky projektů a práva k ní má jen on. Nástupce proto jmenuje předem. Plán se nejdřív ptá Marka, pak strážců, a nakonec Markovi nechá ještě 72 hodin, aby vše zastavil."
 sentence = "Marek se stará sám o knihovnu, na které stojí desítky projektů, a jednou se přestane ozývat."
 
 [[extra.templates]]

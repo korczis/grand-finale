@@ -11,8 +11,10 @@
 #            way" table and its source line are derived from the engine's run, never typed here.
 #
 # `cargo xtask gen` (xtask/src/stories.rs) refuses a missing story, a length outside its limits, a
-# text harder to read than LIX 40, a duration the plan and its run do not have, and any word that
-# would turn silence into a claim about the person's life.
+# text harder to read than LIX 40, a duration the plan and its run do not have, a hold or a "two of
+# three" that is not the plan's, a challenge said to have arrived (the plan knows only that the way
+# to the person worked), an effect not called simulated, and any word that would turn silence into
+# a claim about the person's life.
 
 [[story]]
 use_case = "archive-handover"

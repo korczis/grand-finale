@@ -350,7 +350,7 @@ title = "Neznámý stav není mlčení"
 
 [extra.sheet]
 else_title = "Co se může stát"
-lead = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned. Počká na nové kolo, ve kterém se dva ze tří serverů shodnou."
+lead = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned a dá jim ještě jedno kolo. Když se v něm dva ze tří serverů shodnou, pokračuje. Když ne, zastaví se."
 name = "Amira"
 source = "Časy a tento otisk pocházejí ze simulovaného běhu:"
 
@@ -448,7 +448,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."]
+text = ["Amira, vymyšlená postava, jezdí s humanitárním konvojem. Cesty k ní po celé okno prokazatelně fungovaly, ona ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."]
 title = "O co jde"
 
 [[extra.sheet.parts]]
@@ -477,8 +477,8 @@ scenario = "partition-recovery"
 
 [extra.story]
 name = "Amira"
-paragraph = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Výzvy k ní po celé okno prokazatelně docházely, ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
-perex = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned. Počká na nové kolo, ve kterém se dva ze tří serverů shodnou."
+paragraph = "Amira, vymyšlená postava, jezdí s humanitárním konvojem. Cesty k ní po celé okno prokazatelně fungovaly, ona ale neodpověděla, a dva ze tří přátel potvrdí, že ji nezastihli. Pak se rozpadne síť mezi třemi servery jejího plánu: server C je nedostupný a server B vidí starší stav důkazů."
+perex = "Amira se neozvala a přátelé ji nezastihli. Vtom se rozpadne síť mezi servery jejího plánu a každý vidí něco jiného. Plán proto nerozhodne hned a dá jim ještě jedno kolo. Když se v něm dva ze tří serverů shodnou, pokračuje. Když ne, zastaví se."
 sentence = "Amira jezdí s konvojem a síť mezi servery jejího plánu se rozpadne v nejhorší chvíli."
 
 [extra.use_case]

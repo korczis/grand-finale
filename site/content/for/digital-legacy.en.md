@@ -21,7 +21,7 @@ og_alt = "A digital legacy you stay in control of – A Grand Finale card illust
 og_image = "social/en/audience-digital-legacy.png"
 path = "en/for/digital-legacy/"
 portrait = "img/persona-digital-legacy.webp"
-steps = ["Every 14 days a challenge reaches Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
+steps = ["Every 14 days a challenge goes out to Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
 title_tag = "A digital legacy you stay in control of · Grand Finale"
 views = ["story", "a4"]
 
@@ -640,7 +640,7 @@ title = "How the plan helps"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Every 14 days a challenge reaches Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
+text = ["Every 14 days a challenge goes out to Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
 title = "Step by step"
 
 [[extra.sheet.parts]]
@@ -661,7 +661,7 @@ scenario = "family-archive-handover"
 name = "Jana"
 paragraph = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
 perex = "Jana has been sorting the family archive for years and knows who should have it one day. She does not want anything to move just because she is quiet for a while. The plan asks her first, then her friends, and until the hold ends the last word is hers."
-sentence = "Jana has been sorting the family archive for years and fears that one day it might set off by mistake."
+sentence = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 
 [[extra.templates]]
 editor = "en/simulate/?template=family-archive-handover#editor"

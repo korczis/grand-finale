@@ -21,7 +21,7 @@ prompt = "Chceš, aby dopis dostala dcera a rodinný archiv bratr. Stačí pro o
 title_tag = "Nejdřív rozhodni, potom nastav plán · Grand Finale"
 
 [[extra.audiences]]
-description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 id = "digital-legacy"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"

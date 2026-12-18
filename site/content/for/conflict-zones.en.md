@@ -350,7 +350,7 @@ title = "Unknown is not silence"
 
 [extra.sheet]
 else_title = "What can happen"
-lead = "Amira has not been in touch and her friends could not reach her. Then the network between her plan's nodes splits and each sees something different. So the plan does not decide at once. It waits for a new round in which two of three nodes agree."
+lead = "Amira has not been in touch and her friends could not reach her. Then her plan's nodes lose each other and see different things. The plan gives them one more round. If two of three nodes agree in it, the plan goes on. If not, it stops."
 name = "Amira"
 source = "The times and this digest come from the simulated run:"
 
@@ -448,7 +448,7 @@ times = 1
 
 [[extra.sheet.parts]]
 key = "stakes"
-text = ["Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."]
+text = ["Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."]
 title = "What is at stake"
 
 [[extra.sheet.parts]]
@@ -477,8 +477,8 @@ scenario = "partition-recovery"
 
 [extra.story]
 name = "Amira"
-paragraph = "Amira, a made-up character, travels with a humanitarian convoy. The challenges verifiably reached her for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
-perex = "Amira has not been in touch and her friends could not reach her. Then the network between her plan's nodes splits and each sees something different. So the plan does not decide at once. It waits for a new round in which two of three nodes agree."
+paragraph = "Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
+perex = "Amira has not been in touch and her friends could not reach her. Then her plan's nodes lose each other and see different things. The plan gives them one more round. If two of three nodes agree in it, the plan goes on. If not, it stops."
 sentence = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 
 [extra.use_case]

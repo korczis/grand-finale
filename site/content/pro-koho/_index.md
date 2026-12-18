@@ -21,7 +21,7 @@ label = "Domů"
 path = ""
 
 [[extra.items]]
-description = "Jana roky třídí rodinný archiv a bojí se, že se jednou vydá na cestu omylem."
+description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."
 fiction = "vymyšlená postava"
 image = "gen/audience-archive.svg"
 path = "pro-koho/digitalni-pozustalost/"
@@ -39,13 +39,13 @@ title = "Co uvidí přítel, když ho požádáš o potvrzení"
 you_if = "Tohle jsi ty, pokud tě někdo blízký požádal o potvrzení a chceš vědět, co tvůj podpis znamená a co ne."
 
 [[extra.items]]
-description = "Tomáš je na reportáži se slabým signálem, když uprostřed týdne přestane fungovat SMS brána."
+description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."
 fiction = "vymyšlená postava"
 image = "gen/audience-outage.svg"
 path = "pro-koho/novinari/"
 persona = "Novinář · Tomáš"
-title = "Novinář bez signálu: výpadek není mlčení"
-you_if = "Tohle jsi ty, pokud pracuješ tam, kde signál vypadává, a nechceš, aby výpadek někdo vykládal jako tvé mlčení."
+title = "Novinář v terénu: výpadek brány není mlčení"
+you_if = "Tohle jsi ty, pokud pracuješ v terénu a nechceš, aby rozbitou bránu na zprávy někdo vyložil jako tvé mlčení."
 
 [[extra.items]]
 description = "Petra skončí v nemocnici bez telefonu, zatímco se její důvěrný balík chystá na cestu."
@@ -66,7 +66,7 @@ title = "Když vypadne infrastruktura a pak se obnoví"
 you_if = "Tohle jsi ty, pokud pracuješ v nejisté oblasti a chceš vědět, co plán udělá, když se jeho servery na čas ztratí."
 
 [[extra.items]]
-description = "Vít vypne dva ze tří svých serverů, aby viděl, co plán udělá, než mu něco svěří."
+description = "Vít v simulaci vypne dva ze tří serverů, aby viděl, co plán udělá, než mu něco svěří."
 fiction = "vymyšlená postava"
 image = "gen/audience-nodes.svg"
 path = "pro-koho/integratori/"

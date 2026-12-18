@@ -10,7 +10,7 @@ alt = "pro-koho/spravci-a-zakladatele/"
 alt_lang = "cs"
 at_risk = false
 decision = "The end of the 72-hour hold decides. Until then Marek stops everything with a signed stand-down or a valid, even late, reply."
-helps = "You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts confirming, the plan's servers agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."
+helps = "You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts signing, the nodes agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."
 id = "maintainers-founders"
 image = "gen/audience-successor.svg"
 image_alt = "Illustration: the check-in pulse breaks, an hourglass marks the hold, then a repository branch passes along a pre-agreed path to one named successor."
@@ -21,7 +21,7 @@ og_alt = "A project that is not left without a maintainer – A Grand Finale car
 og_image = "social/en/audience-maintainers-founders.png"
 path = "en/for/maintainers-and-founders/"
 portrait = "gen/persona-successor.svg"
-steps = ["Every 14 days a challenge reaches Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
+steps = ["Every 14 days a challenge goes out to Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
 title_tag = "A project that is not left without a maintainer · Grand Finale"
 views = ["story", "a4"]
 
@@ -278,7 +278,7 @@ title = "Only an authorized plan revision runs"
 
 [extra.sheet]
 else_title = "What can happen"
-lead = "Dozens of projects depend on Marek's library and only he holds the rights to it. So he names a successor in advance. The plan asks him first, then his trusted contacts, and finally leaves him another 72 hours to stop it."
+lead = "Dozens of projects depend on Marek's library and only he holds the rights to it. So he names a successor in advance. The plan asks Marek first, then his trusted contacts, and finally leaves Marek another 72 hours to stop it."
 name = "Marek"
 source = "The times and this digest come from the simulated run:"
 
@@ -361,12 +361,12 @@ title = "What is at stake"
 
 [[extra.sheet.parts]]
 key = "setup"
-text = ["You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts confirming, the plan's servers agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."]
+text = ["You decide who and when. You name the successor in advance, and the handover rests on evidence: verified silence, two of three trusted contacts signing, the nodes agreeing and a hold. Silence alone proves nothing. Taking over a project can itself be an attack, so no single voice can start it. A single voice can stop it, though: once one trusted contact confirms having reached Marek, the cycle closes and nothing is handed over."]
 title = "How the plan helps"
 
 [[extra.sheet.parts]]
 key = "course"
-text = ["Every 14 days a challenge reaches Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
+text = ["Every 14 days a challenge goes out to Marek (in the simulation today; later by email, SMS or a signed response in a Git repository).", "If he does not answer within 7 days and at least two of the three ways to reach him verifiably worked, the plan asks Eva, Filip and Gita. They have 3 days to answer.", "Only when two of them confirm they could not reach him and the plan's servers agree does a 72-hour hold begin.", "Only after it does the successor receive the handover runbook (simulated for now). The forge, the registry and the deploys stay unchanged."]
 title = "Step by step"
 
 [[extra.sheet.parts]]
@@ -386,7 +386,7 @@ scenario = "maintainer-handover"
 [extra.story]
 name = "Marek"
 paragraph = "Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
-perex = "Dozens of projects depend on Marek's library and only he holds the rights to it. So he names a successor in advance. The plan asks him first, then his trusted contacts, and finally leaves him another 72 hours to stop it."
+perex = "Dozens of projects depend on Marek's library and only he holds the rights to it. So he names a successor in advance. The plan asks Marek first, then his trusted contacts, and finally leaves Marek another 72 hours to stop it."
 sentence = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 
 [[extra.templates]]
