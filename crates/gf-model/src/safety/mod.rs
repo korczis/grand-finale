@@ -9,6 +9,7 @@
 //! - [`trig`]: the engine's own trigonometry, so native code and WASM compute identical bits.
 //! - [`point`]: integer positions and spherical distance.
 //! - [`session`]: the session contract `grand-finale.safety-session/v1` and its validation.
+//! - [`geojson`]: geofences as GeoJSON Features for map editors, with an exact round trip.
 //! - [`grant`]: the guardian grant `grand-finale.guardian-grant/v1` and material changes.
 //! - [`observe`]: geo observations `grand-finale.geo-evidence/v1`, bound to one session.
 //! - [`contain`]: inside, outside or unknown, given a fix's accuracy and the fence's hysteresis.
@@ -16,6 +17,7 @@
 
 pub mod contain;
 pub mod fence;
+pub mod geojson;
 pub mod grant;
 pub mod observe;
 pub mod point;
