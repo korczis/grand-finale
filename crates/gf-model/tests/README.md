@@ -20,6 +20,7 @@ Integration tests of `gf-model`. The simulation-only guards read the versioned f
 |---|---|
 | [safety_contain.rs](safety_contain.rs) | Inside, outside or unknown (I0127): containment does not depend on where a ring starts or which way it runs, a hole is outside, and a fix whose accuracy and hysteresis band straddles the boundary is always unknown. |
 | [safety_fences.rs](safety_fences.rs) | Geofence shapes and their validation (I0126): a test per refusal, each message checked. |
+| [safety_geojson.rs](safety_geojson.rs) | Geofences as GeoJSON (I0131): every kind round-trips exactly through text, polygon rings are closed on export and opened on import, and a mismatched kind, a shape in properties, an unknown property or a bad coordinate is refused. |
 | [safety_grant.rs](safety_grant.rs) | The guardian grant (I0124): a guardian organizes a session only within the grant a principal gave, which is time-limited and cannot be widened; material_changes names each changed field. |
 | [safety_observation.rs](safety_observation.rs) | The geo observation contract (I0112): an observation is evaluated only in the session and plan it names; a replay from another session or plan digest, an unknown observer, a malformed shape and a forged signature are refused with their own codes. |
 | [safety_session.rs](safety_session.rs) | The safety session contract and its validation (I0111): every invalid session is refused, a changed session needs a new signature, and every plan/v1 fixture keeps its digest. |
