@@ -16,6 +16,10 @@ what is tested, where, and how to reproduce a result yourself. Every scenario is
 
 ## Continuous integration
 
+On `main` the Pages workflow (`.github/workflows/pages.yml`) calls the Rust gates (`ci.yml`) and the
+proofs (`lean.yml`) and deploys only when both and the site job passed, so a commit with a red test
+or proof never reaches production. `scripts/deploy-gates.test.mjs` refuses a deploy that skips one.
+
 `.github/workflows/ci.yml`, job `rust`, in this order:
 
 1. `Cargo.lock` names only crates.io and the pinned AlgoGlyph repository.

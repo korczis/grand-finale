@@ -19,6 +19,7 @@ Repository scripts: the README signpost generator, the site build and vendored t
 |---|---|
 | [api-gate.mjs](api-gate.mjs) | The gate of the public API and the tools on the built site (rule project.public-data-has-an-api). |
 | [api-gate.test.mjs](api-gate.test.mjs) | node --test scripts/api-gate.test.mjs: the API gate on a small planted site, each defect alone. |
+| [deploy-gates.test.mjs](deploy-gates.test.mjs) | Production gets nothing a gate refused (I0059): the deploy of pages.yml needs the job that built the site and every other workflow that judges a change, each called from pages.yml, so it also runs once on main. |
 | [e2e-engine.test.mjs](e2e-engine.test.mjs) | Every job that runs the Playwright suite builds the engine it compares the views with and names it in GF_CLI (I0208). |
 | [front-matter.mjs](front-matter.mjs) | Every page under site/content carries front matter that site/front-matter.schema.json accepts, plus what no schema can state about one page alone: no two pages share a title tag, description, social card or card text; a page's language counterpart exists and points back; the card is in the page's own language. |
 | [front-matter.test.mjs](front-matter.test.mjs) | The front-matter gate refuses each kind of bad page on its own fixture and passes a sound pair. |

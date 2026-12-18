@@ -40,7 +40,7 @@ adapters are registered as inert and refuse to be constructed.
   target); the minimum supported version is 1.90 (`rust-version` in `Cargo.toml`).
 
 Dependencies install from the public registries only. CI refuses a `package-lock.json` entry
-that resolves outside `registry.npmjs.org`, and (on the engine branch) a `Cargo.lock` source
+that resolves outside `registry.npmjs.org`, and a `Cargo.lock` source
 outside crates.io and `github.com/korczis/algoglyph`. If your machine points npm at a mirror,
 install with `--registry https://registry.npmjs.org` so the lockfile does not change.
 
@@ -115,11 +115,10 @@ git config core.hooksPath .githooks
 Never bypass them with `--no-verify`. When a hook refuses a commit, fix the cause and make a new
 commit.
 
-## The engine (lands with pull request #1)
+## The engine
 
-These commands exist on the branch `feat/engine-simulator` and are what its CI
-(`.github/workflows/ci.yml` on that branch) runs. They work on `main` only after pull request #1
-is merged.
+These are the commands CI runs (`.github/workflows/ci.yml`). A pull request and every deploy wait
+for them.
 
 ```sh
 cargo fmt --all --check

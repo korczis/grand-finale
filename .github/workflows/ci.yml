@@ -1,11 +1,11 @@
 # The Rust gates: format, lint, tests, the MSRV, the browser build, generated-file drift and every
 # fixture scenario. The toolchain comes from rust-toolchain.toml (rustup reads it), so CI, the wasm
-# build and local checks use one pin.
+# build and local checks use one pin. On main the Pages workflow calls it, so a deploy waits for it
+# (I0059) and it runs once per change.
 name: ci
 
 on:
-  push:
-    branches: [main]
+  workflow_call:
   pull_request:
   workflow_dispatch:
 
