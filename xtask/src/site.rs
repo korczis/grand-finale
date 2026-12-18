@@ -240,6 +240,10 @@ struct Audience {
     /// protects no one yet.
     #[serde(default)]
     at_risk: bool,
+    /// The people the project looks for as design partners first (ADR 0013): their page carries
+    /// the call.
+    #[serde(default)]
+    partner: bool,
     /// The story's made-up character, named on the hub's card beside the persona.
     name: String,
     cs: AudienceText,
@@ -2285,6 +2289,9 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                     .collect::<Vec<_>>()),
             );
             extra.insert("limit".into(), json!(t.limit));
+            if a.partner {
+                extra.insert("partner".into(), json!(true));
+            }
             extra.insert(
                 "related_audiences".into(),
                 json!(related_audiences(ctx, reg, a, lang)),
