@@ -19,6 +19,12 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The hold and the stand-down · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+id = "recipient-and-control"
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
 [extra.adr]
 id = "0003"
 path = "docs/adr/0003-evidence-and-confirmation.md"

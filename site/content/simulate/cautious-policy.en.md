@@ -17,6 +17,12 @@ path = "en/simulate/cautious-policy/"
 timeline_alt = "Timeline (derived from the simulation): The same silence, a more cautious rule"
 title_tag = "Simulation: The same silence, a more cautious rule · Grand Finale"
 
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

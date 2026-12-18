@@ -19,6 +19,12 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Ochranná lhůta a odvolání · Grand Finale"
 
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
 [extra.adr]
 id = "0003"
 path = "docs/adr/0003-evidence-and-confirmation.md"

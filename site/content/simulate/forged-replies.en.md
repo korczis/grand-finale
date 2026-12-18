@@ -17,6 +17,18 @@ path = "en/simulate/forged-replies/"
 timeline_alt = "Timeline (derived from the simulation): Forged and replayed replies"
 title_tag = "Simulation: Forged and replayed replies · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [[extra.crumbs]]
 label = "Home"
 path = "en/"

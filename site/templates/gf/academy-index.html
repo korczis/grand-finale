@@ -1,0 +1,35 @@
+{#- The bilingual learning path. Every lesson and its order comes from the Academy registry. -#}
+{% extends "base.html" %}
+{% block content %}
+{% include "gf/parts/crumbs.html" %}
+<header class="mb-10 rounded-2xl border border-default bg-neutral-primary p-6 sm:p-10">
+  <p class="mb-3 text-base font-semibold text-fg-brand">{{ ex.items | length }} {{ trans(key="academy_count", lang=lang) }} · {{ ex.total_minutes }} {{ trans(key="academy_minutes", lang=lang) }}</p>
+  <h1 class="text-4xl font-extrabold tracking-tight text-heading md:text-5xl">{{ ctx.title }}</h1>
+  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-body">{{ ctx.description }}</p>
+  <div class="mt-6">
+    {% set first = ex.items | first %}
+    <a href="{{ base }}{{ first.path }}" class="inline-flex min-h-12 items-center rounded-base bg-brand px-6 text-base font-semibold text-white hover:bg-brand-strong" data-academy-start>
+      {{ trans(key="academy_start", lang=lang) }}
+    </a>
+  </div>
+</header>
+<section aria-labelledby="academy-curriculum">
+  <h2 id="academy-curriculum" class="mb-5 text-2xl font-bold text-heading">{{ trans(key="academy_index", lang=lang) }}</h2>
+  <ol class="grid gap-4 md:grid-cols-2" data-academy-curriculum>
+    {%- for lesson in ex.items %}
+    <li class="flex">
+      <a href="{{ base }}{{ lesson.path }}" class="group flex w-full flex-col gap-3 rounded-xl border border-default bg-neutral-primary p-6 shadow-xs hover:border-brand hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" data-academy-lesson="{{ lesson.id }}">
+        <span class="flex items-center justify-between gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-softer text-base font-bold text-fg-brand dark:bg-brand-soft dark:text-white">{{ loop.index }}</span>
+          <span class="text-base text-body">{{ lesson.minutes }} {{ trans(key="academy_minutes", lang=lang) }}</span>
+        </span>
+        <span class="text-xl font-bold text-heading group-hover:text-fg-brand">{{ lesson.title }}</span>
+        <span class="text-base leading-relaxed text-body">{{ lesson.description }}</span>
+        <span class="mt-auto inline-flex items-center gap-2 font-semibold text-fg-brand">{{ trans(key="academy_open", lang=lang) }} <span aria-hidden="true">→</span></span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+<div class="mt-10 rounded-xl border border-warning-subtle bg-warning-soft p-5 text-body" role="note">{{ trans(key="status_simulated", lang=lang) }} · {{ trans(key="at_risk_text", lang=lang) }}</div>
+{% endblock content %}

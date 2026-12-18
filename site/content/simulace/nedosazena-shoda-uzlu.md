@@ -17,6 +17,12 @@ path = "simulace/nedosazena-shoda-uzlu/"
 timeline_alt = "Časová osa (odvozená ze simulace): Nedosažená shoda serverů vede na pauzu"
 title_tag = "Simulace: Nedosažená shoda serverů vede na pauzu · Grand Finale"
 
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

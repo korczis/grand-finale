@@ -20,6 +20,12 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A deliberate confirmation closes the cycle · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
 [extra.adr]
 id = "0003"
 path = "docs/adr/0003-evidence-and-confirmation.md"

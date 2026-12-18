@@ -19,9 +19,27 @@ lang = "cs"
 og_alt = "Novinář bez signálu: zmeškaná výzva není výpadek"
 og_image = "social/cs/audience-journalists.png"
 path = "pro-koho/novinari/"
-situation = "Tomáš (syntetický) je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
+situation = "Tomáš je na reportáži. Uprostřed týdne přestane fungovat SMS brána a monitor Git kanálu nic nehlásí. Důvěryhodná osoba potřebuje vědět, jestli Tomáš mlčí, nebo jestli se jen nedá ověřit."
 steps = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví místo eskalace."]
 title_tag = "Novinář bez signálu: zmeškaná výzva není výpadek · Grand Finale"
+
+[[extra.academy_links]]
+description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."
+id = "confirmation-is-evidence"
+path = "akademie/vedome-potvrzeni/"
+title = "Odpověď je víc než aktivita na internetu"
+
+[[extra.academy_links]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
 
 [[extra.also]]
 description = "Commity, naplánované příspěvky, transakce a skener, který otevře odkaz v e-mailu: nic z toho cyklus nepotvrdí."

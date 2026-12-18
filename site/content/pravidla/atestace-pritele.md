@@ -19,6 +19,12 @@ status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Přítel potvrzuje pod vlastní identitou · Grand Finale"
 
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
 [extra.adr]
 id = "0003"
 path = "docs/adr/0003-evidence-and-confirmation.md"

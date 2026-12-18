@@ -33,6 +33,18 @@ title_tag = "An encrypted evidence archive for an editor or a lawyer"
 visibility = "recipients"
 visibility_label = "recipients only"
 
+[[extra.academy_links]]
+description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
+id = "plan-before-an-absence"
+path = "en/academy/plan-ahead/"
+title = "Make your decisions before you make a plan"
+
+[[extra.academy_links]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+id = "recipient-and-control"
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
+
 [extra.adapter]
 id = "action.encrypted_bundle"
 label = "planned"

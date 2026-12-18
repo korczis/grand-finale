@@ -28,6 +28,12 @@ status = "simulated"
 status_label = "simulováno"
 title_tag = "Když se neozveš: potvrzení od přátel, kterým věříš · Grand Finale"
 
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
 [[extra.audiences]]
 description = "Jak funguje potvrzení důvěryhodnou osobou: co přítel potvrzuje, do kdy a jak jeho odpověď ovlivní cyklus."
 id = "family-friends"

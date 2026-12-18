@@ -19,6 +19,18 @@ status = "simulated"
 status_label = "simulováno"
 title_tag = "Shoda uzlů na stejném stavu · Grand Finale"
 
+[[extra.academy_links]]
+description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."
+id = "unknown-is-a-state"
+path = "akademie/ticho-a-nejistota/"
+title = "Ticho není důkaz: co když vypadne spojení?"
+
+[[extra.academy_links]]
+description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."
+id = "trusted-people"
+path = "akademie/duveryhodni-lide/"
+title = "Co mohou potvrdit lidé, kterým věříš"
+
 [extra.adr]
 id = "0004"
 path = "docs/adr/0004-unknown-state-and-coordination.md"

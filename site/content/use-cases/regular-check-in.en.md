@@ -26,6 +26,12 @@ table = [["Normal course", "The principal receives a challenge by e-mail, SMS an
 timeline_alt = "Timeline (derived from the simulation): A regular check-in: you answer and nothing happens"
 title_tag = "A regular check-in: you answer and nothing happens · Grand Finale"
 
+[[extra.academy_links]]
+description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."
+id = "confirmation-is-evidence"
+path = "en/academy/deliberate-check-ins/"
+title = "A check-in is more than online activity"
+
 [[extra.connectors_detection]]
 description = "The plan emails you a challenge and you answer it. Opening the message or clicking a link confirms nothing; only a reply to this challenge counts."
 family = "detection"

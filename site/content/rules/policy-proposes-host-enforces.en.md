@@ -19,6 +19,12 @@ status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "The policy proposes, the host enforces · Grand Finale"
 
+[[extra.academy_links]]
+description = "Test normal confirmation, forgery, outages, late replies and your own expectations; distinguish what does not run in today's release."
+id = "rehearse-then-review"
+path = "en/academy/rehearse-and-review/"
+title = "Rehearse your plan before you trust it"
+
 [extra.adr]
 id = "0001"
 path = "docs/adr/0001-rhai-policies-no-native-libraries.md"

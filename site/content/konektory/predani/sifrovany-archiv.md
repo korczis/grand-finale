@@ -33,6 +33,18 @@ title_tag = "Šifrovaný archiv důkazů pro novináře nebo právníka · Grand
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
+[[extra.academy_links]]
+description = "Ujasni si osobu, materiál, podmínky a příjemce. Nauč se rozdělit své přání na samostatné, zkušebně ověřitelné kroky."
+id = "plan-before-an-absence"
+path = "akademie/plan-predem/"
+title = "Nejdřív rozhodni, potom nastav plán"
+
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
 [extra.adapter]
 id = "action.encrypted_bundle"
 label = "plánovaný"

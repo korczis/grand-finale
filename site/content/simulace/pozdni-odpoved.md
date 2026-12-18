@@ -17,6 +17,12 @@ path = "simulace/pozdni-odpoved/"
 timeline_alt = "Časová osa (odvozená ze simulace): Pozdní odpověď cyklus zastaví"
 title_tag = "Simulace: Pozdní odpověď cyklus zastaví · Grand Finale"
 
+[[extra.academy_links]]
+description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."
+id = "recipient-and-control"
+path = "akademie/prijemce-a-kontrola/"
+title = "Urči příjemce, hranice a možnost odvolání"
+
 [[extra.crumbs]]
 label = "Domů"
 path = ""

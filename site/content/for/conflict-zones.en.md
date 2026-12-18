@@ -19,9 +19,15 @@ lang = "en"
 og_alt = "When infrastructure fails and then comes back"
 og_image = "social/en/audience-conflict-zones.png"
 path = "en/for/conflict-zones/"
-situation = "Amira (synthetic) travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
+situation = "Amira travels with a humanitarian convoy. When the region's network goes down, nobody can verify what is happening to her. One of her three servers is unreachable, another sees an older state. After recovery, delayed messages arrive."
 steps = ["Server C is unreachable; server B acknowledges an older state of the evidence.", "The first round fails because the servers each see something different.", "The network recovers; the second round sees the same state on every server.", "Only agreement and the hold allow the simulated effect."]
 title_tag = "When infrastructure fails and then comes back · Grand Finale"
+
+[[extra.academy_links]]
+description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."
+id = "unknown-is-a-state"
+path = "en/academy/silence-and-uncertainty/"
+title = "Silence is not proof: what if contact fails?"
 
 [[extra.also]]
 description = "Two of three nodes are unreachable in both rounds. One acknowledgment is not enough, and no irreversible step starts."

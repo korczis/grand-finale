@@ -19,9 +19,15 @@ lang = "en"
 og_alt = "A confidential bundle with its own release conditions"
 og_image = "social/en/audience-whistleblowers.png"
 path = "en/for/whistleblowers/"
-situation = "Petra (synthetic) prepared a bundle for one specific journalist. She wants nobody to release it before every condition holds, and to be able to stop it at any point during the hold."
+situation = "Petra prepared a bundle for one specific journalist. She wants nobody to release it before every condition holds, and to be able to stop it at any point during the hold."
 steps = ["The plan is signed with Petra's key; every change needs a new signature.", "The window elapses, the friends reach a quorum, the plan's servers agree.", "A 24-hour hold runs.", "Petra signs a stand-down: nothing is released."]
 title_tag = "A confidential bundle with its own release conditions"
+
+[[extra.academy_links]]
+description = "Learn to distinguish private handover from publication and why a hold, precise authorization and review of risks all matter."
+id = "recipient-and-control"
+path = "en/academy/recipient-and-control/"
+title = "Choose the recipient, boundaries and right to cancel"
 
 [[extra.also]]
 description = "An attacker replays an old reply, signs with a foreign key, guesses a code and answers another challenge. Everything is rejected."
