@@ -594,22 +594,35 @@ impl<'p> Ev<'p> {
                     );
                     return Some(at);
                 }
-                Some(Err(code)) => {
-                    let rule = format!("evidence.rejected.{code}");
-                    self.ev(
-                        at,
-                        Some(cycle),
-                        Some(node),
-                        "rejected",
-                        &rule,
-                        "cancellation does not verify for this cycle",
-                        Some(seq),
-                    );
-                }
+                Some(Err(code)) => self.refuse_stand_down(cycle, node, i, &code),
                 None => {}
             }
         }
         None
+    }
+
+    /// A stand-down that does not verify stops nothing, and the trace says so in every step of the
+    /// cycle, or its sender could believe that it worked (I0188). Two steps that meet in one second
+    /// both read what came in it; it is told once.
+    fn refuse_stand_down(&mut self, cycle: u32, node: &str, position: usize, code: &str) {
+        let (seq, at) = (self.log[position].seq, self.log[position].at);
+        let second = format_instant(at);
+        let told = (self.events.iter().rev())
+            .take_while(|e| e.at == second)
+            .any(|e| e.evidence == Some(seq));
+        if told {
+            return;
+        }
+        let rule = format!("evidence.rejected.{code}");
+        self.ev(
+            at,
+            Some(cycle),
+            Some(node),
+            "rejected",
+            &rule,
+            "cancellation does not verify for this cycle",
+            Some(seq),
+        );
     }
 
     fn check_response(
@@ -856,8 +869,8 @@ impl<'p> Ev<'p> {
                         // so an outage in an earlier one is noted here and acts at the end.
                         self.note_outage(k, Some(&node), i);
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
-                        if let Some(r) = self.cancel_valid(k, ev) {
-                            if r.is_ok() {
+                        match self.cancel_valid(k, ev) {
+                            Some(Ok(())) => {
                                 self.ev(
                                     at,
                                     Some(k),
@@ -869,6 +882,11 @@ impl<'p> Ev<'p> {
                                 );
                                 return End::Cancelled { at };
                             }
+                            // One for another cycle is named by `note_unopened_stand_downs`.
+                            Some(Err(code)) if code != "wrong_cycle" => {
+                                self.refuse_stand_down(k, &node, i, &code)
+                            }
+                            _ => {}
                         }
                         if let Some(r) = self.sos_valid(k, ev) {
                             match r {
@@ -1235,17 +1253,23 @@ impl<'p> Ev<'p> {
                     let mut contact_at = None;
                     for i in self.entries_in(es, ee) {
                         let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
-                        if let Some(Ok((rule, detail))) = self.stand_down(k, ev) {
-                            self.ev(
-                                at,
-                                Some(k),
-                                Some(&node),
-                                "accepted",
-                                rule,
-                                detail,
-                                Some(seq),
-                            );
-                            return End::Cancelled { at };
+                        match self.stand_down(k, ev) {
+                            Some(Ok((rule, detail))) => {
+                                self.ev(
+                                    at,
+                                    Some(k),
+                                    Some(&node),
+                                    "accepted",
+                                    rule,
+                                    detail,
+                                    Some(seq),
+                                );
+                                return End::Cancelled { at };
+                            }
+                            Some(Err(code)) if code != "wrong_cycle" => {
+                                self.refuse_stand_down(k, &node, i, &code)
+                            }
+                            _ => {}
                         }
                         if let Some(paused) = self.outage(k, &node, i, summary) {
                             return paused;
@@ -1721,9 +1745,15 @@ impl<'p> Ev<'p> {
             let mut disputed = None;
             for i in self.entries_in(open, deadline) {
                 let (seq, at, ev) = (self.log[i].seq, self.log[i].at, self.log[i].ev);
-                if let Some(Ok((rule, detail))) = self.stand_down(k, ev) {
-                    self.ev(at, Some(k), Some(node), "accepted", rule, detail, Some(seq));
-                    return End::Cancelled { at };
+                match self.stand_down(k, ev) {
+                    Some(Ok((rule, detail))) => {
+                        self.ev(at, Some(k), Some(node), "accepted", rule, detail, Some(seq));
+                        return End::Cancelled { at };
+                    }
+                    Some(Err(code)) if code != "wrong_cycle" => {
+                        self.refuse_stand_down(k, node, i, &code)
+                    }
+                    _ => {}
                 }
                 if let Some(paused) = self.outage(k, node, i, summary) {
                     return paused;

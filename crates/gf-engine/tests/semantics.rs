@@ -1495,6 +1495,48 @@ fn a_stand_down_at_any_hour_before_the_hold_ends_prevents_the_release() {
     );
 }
 
+/// I0188: a stand-down signed with another key stops nothing, and the trace names it once, whatever
+/// the cycle is doing when it arrives: the answer window, the friends' time, a round or the hold.
+/// It came and went without a word everywhere but in the hold. The run itself does not change.
+#[test]
+fn a_refused_stand_down_is_named_once_at_any_hour_and_moves_nothing() {
+    let mut wrong = Vec::new();
+    for id in ["silent-release", "partition-recovery"] {
+        let base = scenario(id);
+        let p = plan(&base.plan);
+        let plain = run(&p, &base).trace;
+        let effect = plain.intents.iter().find(|i| i.kind == "simulated_release");
+        let at = parse_instant(&effect.expect("ends in an effect").at).unwrap();
+        let mut phases = std::collections::BTreeSet::new();
+        for minute in (0..=at - first(&p)).step_by(HOUR as usize).map(|t| t / 60) {
+            let mut s = base.clone();
+            s.events.push(
+                serde_json::from_value(serde_json::json!({
+                    "do": "cancel", "tamper": "wrong_key", "cycle": 0, "after": format!("{minute}m")
+                }))
+                .unwrap(),
+            );
+            let r = run(&p, &s);
+            let forged = (r.log.iter())
+                .find(|e| matches!(e.evidence, Evidence::Cancel { .. }))
+                .expect("the forged stand-down is in the log");
+            let named: Vec<&Event> = (r.trace.events.iter())
+                .filter(|e| e.evidence == Some(forged.seq))
+                .collect();
+            let rules: Vec<&str> = named.iter().map(|e| e.rule.as_str()).collect();
+            if rules != ["evidence.rejected.signature_mismatch"] {
+                wrong.push(format!("{id} at +{minute}m: {rules:?}"));
+            }
+            phases.extend(named.iter().filter_map(|e| e.node.clone()));
+            if r.trace.cycles[0].path != plain.cycles[0].path {
+                wrong.push(format!("{id} at +{minute}m: the cycle took another path"));
+            }
+        }
+        assert!(phases.len() >= 3, "{id}: only {phases:?} were tried");
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
+}
+
 /// Every fixture scenario, and two whose rounds end in a dispute, which no fixture holds: the first
 /// round only, and every round.
 fn runs_with_disputes() -> Vec<(String, Scenario)> {
