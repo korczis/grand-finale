@@ -28,7 +28,7 @@ title_tag = "Friends asked: try to reach them and sign the result"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
+end_label = "The cycle closes calmly"
 graph = "gen/graph/journalist.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
@@ -43,9 +43,9 @@ cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
 edge = "policy:escalate"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: contact"

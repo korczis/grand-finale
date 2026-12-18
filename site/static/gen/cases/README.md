@@ -15,16 +15,16 @@ description: "The situations of the how-it-works page: every engine run on the r
 |---|---|
 | [automated-activity.cs.json](automated-activity.cs.json) | Běží jen automat |
 | [automated-activity.en.json](automated-activity.en.json) | Only automation is active |
-| [cancel-after-effect.cs.json](cancel-after-effect.cs.json) | Zastavíš to až po předání |
-| [cancel-after-effect.en.json](cancel-after-effect.en.json) | You stop it after the handover |
+| [cancel-after-effect.cs.json](cancel-after-effect.cs.json) | Zkusíš to zastavit až po předání |
+| [cancel-after-effect.en.json](cancel-after-effect.en.json) | You try to stop it after the handover |
 | [cancel-during-hold.cs.json](cancel-during-hold.cs.json) | Zastavíš to v ochranné lhůtě |
 | [cancel-during-hold.en.json](cancel-during-hold.en.json) | You stop it during the hold |
 | [cautious-policy.cs.json](cautious-policy.cs.json) | Opatrnější pravidlo plán zastaví |
 | [cautious-policy.en.json](cautious-policy.en.json) | A more cautious rule stops the plan |
-| [channel-outage.cs.json](channel-outage.cs.json) | Vypadne operátor |
+| [channel-outage.cs.json](channel-outage.cs.json) | Vypadne poskytovatel spojení |
 | [channel-outage.en.json](channel-outage.en.json) | A provider goes down |
-| [conflicting-attestations.cs.json](conflicting-attestations.cs.json) | Přátelé si odporují |
-| [conflicting-attestations.en.json](conflicting-attestations.en.json) | Friends contradict each other |
+| [conflicting-attestations.cs.json](conflicting-attestations.cs.json) | Přítel si protiřečí |
+| [conflicting-attestations.en.json](conflicting-attestations.en.json) | A friend contradicts themselves |
 | [family-archive-handover.cs.json](family-archive-handover.cs.json) | Archiv převezme určený příjemce |
 | [family-archive-handover.en.json](family-archive-handover.en.json) | The designated recipient gets the archive |
 | [forged-and-replayed.cs.json](forged-and-replayed.cs.json) | Někdo podvrhne tvou odpověď |
@@ -33,18 +33,20 @@ description: "The situations of the how-it-works page: every engine run on the r
 | [forged-attestations.en.json](forged-attestations.en.json) | Someone poses as your friends |
 | [friend-confirms-contact.cs.json](friend-confirms-contact.cs.json) | Přítel tě zastihne |
 | [friend-confirms-contact.en.json](friend-confirms-contact.en.json) | A friend reaches you |
+| [friends-disagree.cs.json](friends-disagree.cs.json) | Přátelé se neshodnou |
+| [friends-disagree.en.json](friends-disagree.en.json) | Friends disagree |
 | [late-confirmation.cs.json](late-confirmation.cs.json) | Odpovíš pozdě |
 | [late-confirmation.en.json](late-confirmation.en.json) | You reply late |
 | [maintainer-handover.cs.json](maintainer-handover.cs.json) | Projekt převezme jmenovaný nástupce |
 | [maintainer-handover.en.json](maintainer-handover.en.json) | The named successor takes over the project |
 | [malformed-and-duplicates.cs.json](malformed-and-duplicates.cs.json) | Přijde poškozená a zdvojená zpráva |
 | [malformed-and-duplicates.en.json](malformed-and-duplicates.en.json) | A damaged message and a duplicate arrive |
-| [no-agreement.cs.json](no-agreement.cs.json) | Servery se neshodnou |
-| [no-agreement.en.json](no-agreement.en.json) | The servers do not agree |
+| [no-agreement.cs.json](no-agreement.cs.json) | Odpoví příliš málo serverů |
+| [no-agreement.en.json](no-agreement.en.json) | Too few servers answer |
 | [partition-recovery.cs.json](partition-recovery.cs.json) | Síť se rozdělí a zase spojí |
 | [partition-recovery.en.json](partition-recovery.en.json) | The network splits and heals |
-| [silent-release.cs.json](silent-release.cs.json) | Nikdo tě nezastihne |
-| [silent-release.en.json](silent-release.en.json) | Nobody can reach you |
+| [silent-release.cs.json](silent-release.cs.json) | Dva přátelé tě nezastihnou |
+| [silent-release.en.json](silent-release.en.json) | Two friends cannot reach you |
 | [timely-confirmation.cs.json](timely-confirmation.cs.json) | Ozveš se včas |
 | [timely-confirmation.en.json](timely-confirmation.en.json) | You reply in time |
 

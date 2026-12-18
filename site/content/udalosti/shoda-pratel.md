@@ -43,8 +43,8 @@ cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
 edge = "friends:collected"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"
@@ -217,7 +217,7 @@ title = "Shoda přátel: aspoň tolik přátel, kolik plán žádá"
 
 [[extra.trace]]
 id = "quorum.conflict"
-label = "Rozpor mezi přáteli"
+label = "Potvrzení si odporují, shodu nelze určit"
 
 [[extra.trace]]
 id = "quorum.met"

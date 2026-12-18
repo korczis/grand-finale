@@ -1128,6 +1128,61 @@ fn status_label(reg: &Registry, lang: &str, status: &str) -> String {
     reg.ui(lang, &format!("status_{status}"))
 }
 
+/// What has happened in the cycle of step `i` once everything at its instant has: the one reading
+/// that both the gate and who can intervene are derived from, so steps that share an instant share
+/// the answer and the two never contradict each other. An event that names no cycle (a duplicate)
+/// belongs to the cycle the plan stands in.
+pub fn so_far(events: &[Event], i: usize) -> Vec<&Event> {
+    let cycle = events[..=i].iter().rev().find_map(|x| x.cycle);
+    events
+        .iter()
+        .enumerate()
+        .filter(|(j, x)| {
+            (*j <= i || x.at == events[i].at) && (x.cycle.is_none() || x.cycle == cycle)
+        })
+        .map(|(_, x)| x)
+        .collect()
+}
+
+/// Who can still change the outcome after step `i`, as the key of its `intervene_*` text. It is
+/// read from where the cycle then stands, never from the step's own node: after an effect, a closed
+/// cycle or a safe pause nobody is offered something that can no longer work.
+fn who_can(sim: &Sim, i: usize) -> String {
+    let past = so_far(&sim.trace.events, i);
+    let seen = |f: &dyn Fn(&Event) -> bool| past.iter().any(|x| f(x));
+    if seen(&|x| x.kind == "intent" && x.rule.starts_with("effect.")) {
+        return "after_effected".into();
+    }
+    if paused(&sim.trace.events, &past) {
+        return "after_paused".into();
+    }
+    if seen(&|x| x.rule.starts_with("cycle.")) {
+        return "complete".into();
+    }
+    if seen(&|x| x.rule == "coordination.agreed") {
+        return "hold".into();
+    }
+    past.iter()
+        .rev()
+        .find_map(|x| node_kind(&sim.plan, x.node.as_deref()))
+        .unwrap_or("schedule")
+        .into()
+}
+
+/// Whether the cycle of `past` has safely paused by then. The engine names the pause of an action
+/// without agreement at the action's start, before the rounds it speaks of, so that one counts
+/// only once no later step of the rounds is left.
+pub fn paused(events: &[Event], past: &[&Event]) -> bool {
+    let Some(last) = past.last() else {
+        return false;
+    };
+    past.iter().any(|x| x.rule.starts_with("pause."))
+        || (past.iter().any(|x| x.rule == "coordination.pause")
+            && !events.iter().any(|x| {
+                x.cycle == last.cycle && x.at > last.at && x.rule.starts_with("coordination.")
+            }))
+}
+
 /// Steps of a simulation as shown on its page: label, offset, kind, node, rule link, who can
 /// intervene and what comes next, all derived from the trace.
 fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
@@ -1163,16 +1218,7 @@ fn steps(ctx: &mut Ctx, sim_id: &str, lang: &str) -> Vec<Value> {
             ),
             None => reg.ui(lang, &format!("state_{}", sim.trace.status.state)),
         };
-        let terminal = next.is_none()
-            && matches!(
-                sim.trace.status.state.as_str(),
-                "effected" | "paused" | "invalid"
-            );
-        let intervene = if terminal {
-            reg.ui(lang, &format!("intervene_after_{}", sim.trace.status.state))
-        } else {
-            reg.ui(lang, &format!("intervene_{kind}"))
-        };
+        let intervene = reg.ui(lang, &format!("intervene_{}", who_can(sim, i)));
         let mut v = json!({
             "n": i + 1,
             "at": e.at,
@@ -1260,6 +1306,19 @@ fn sim_summary(ctx: &Ctx, sim_id: &str, lang: &str) -> Value {
         "cycles": sim.trace.cycles.len(),
     })
 }
+
+/// The prefixes of the strings `gen/words.<lang>.json` carries to the plan editor.
+const EDITOR_WORDS: [&str; 9] = [
+    "nodename_",
+    "node_",
+    "graph_sub_",
+    "unit_",
+    "field_",
+    "issue_",
+    "story_",
+    "result_",
+    "wire_",
+];
 
 /// An audience's portrait: its editorial photograph when one exists, else the invented person of
 /// its motif that `cargo xtask gen` draws (`svg::portrait`).
@@ -1894,6 +1953,11 @@ fn build_pages(ctx: &mut Ctx) -> Vec<Page> {
                 home.clone(),
             );
             p.template = "gf/simulate.html";
+            // The editor's drawing before the engine loads: the reference plan it opens with.
+            p.extra.insert(
+                "graph_src".into(),
+                json!(graph_src(&ctx.sims["silent-release"], lang)),
+            );
             p.extra.insert("plan".into(), json!("sim/plan.json"));
             p.extra.insert("wasm".into(), json!("wasm/gf_wasm.wasm"));
             pages.push(p);
@@ -3114,13 +3178,29 @@ pub fn run(root: &Path, out: &mut Out) -> Result<(), String> {
         let source = format!("fixtures/plans/{stem}.plan.json");
         let digest = gf_model::validate::plan_digest(&sim.plan);
         for lang in ["cs", "en"] {
-            let g = crate::graph::project(&sim.plan, &digest, &source, |k| reg.ui(lang, k));
+            let g = gf_model::graph::project(&sim.plan, &digest, &source, |k| reg.ui(lang, k));
             out.write(
                 root,
                 &format!("site/static/gen/graph/{stem}.{lang}.json"),
                 &json_pretty(&g),
             )?;
         }
+    }
+    // The strings the plan editor needs in the browser: how the projection words a node, a
+    // field's name and what a validator code means.
+    for lang in ["cs", "en"] {
+        let words: BTreeMap<&String, &String> = reg
+            .site
+            .ui
+            .get(lang)
+            .iter()
+            .filter(|(k, _)| EDITOR_WORDS.iter().any(|p| k.starts_with(p)))
+            .collect();
+        out.write(
+            root,
+            &format!("site/static/gen/words.{lang}.json"),
+            &json_pretty(&json!(words)),
+        )?;
     }
     out.write(
         root,
@@ -3407,6 +3487,70 @@ pub fn cards(root: &Path) -> Result<usize, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The editor explains every code the validator can report and names every field it lets a
+    /// reader change, in both languages: a new code or field without its words fails here.
+    #[test]
+    fn the_editor_has_words_for_every_code_and_field() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let read = |p: &str| std::fs::read_to_string(root.join(p)).unwrap();
+        let site: SiteFile = toml::from_str(&read("registry/site.toml")).unwrap();
+        let validator = read("crates/gf-model/src/validate.rs");
+        // A code is named where the issue is raised, or in the `(code, message)` pair passed to it.
+        let mut keys: BTreeSet<String> = validator
+            .split("issue(")
+            .skip(1)
+            .chain(validator.split("((").skip(1))
+            .filter_map(|s| s.trim_start().strip_prefix('"')?.split('"').next())
+            .map(|code| format!("issue_{code}"))
+            .collect();
+        assert!(keys.len() > 40, "the codes are read from the validator");
+        // Every outcome a kind of step declares; a policy's own routes keep the names they have.
+        keys.extend(
+            gf_model::NODE_KINDS
+                .iter()
+                .flat_map(|k| k.outcomes)
+                .map(|o| format!("wire_{o}")),
+        );
+        // The fields the editor leaves out, read from the editor itself.
+        let script = read("site/static/js/gf-sim.js");
+        let skip = script
+            .split("const SKIP = new Set([")
+            .nth(1)
+            .and_then(|s| s.split("])").next())
+            .expect("gf-sim.js names the fields it leaves out");
+        let hidden: Vec<&str> = skip
+            .split(',')
+            .map(|s| s.trim().trim_matches('\''))
+            .collect();
+        assert!(hidden.contains(&"type"), "{hidden:?}");
+        for f in std::fs::read_dir(root.join("fixtures/plans")).unwrap() {
+            let path = f.unwrap().path();
+            if !path.to_string_lossy().ends_with(".plan.json") {
+                continue;
+            }
+            let plan: Value =
+                serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+            for n in plan["nodes"].as_array().unwrap() {
+                for (k, v) in n["spec"].as_object().unwrap() {
+                    let text_list = v
+                        .as_array()
+                        .is_some_and(|a| a.iter().all(|x| x.is_string()));
+                    if (v.is_string() || v.is_number() || text_list) && !hidden.contains(&&**k) {
+                        keys.insert(format!("field_{k}"));
+                    }
+                }
+            }
+        }
+        for lang in ["cs", "en"] {
+            let ui = site.ui.get(lang);
+            let missing: Vec<&String> = keys
+                .iter()
+                .filter(|k| ui.get(*k).is_none_or(|w| w.trim().is_empty()))
+                .collect();
+            assert!(missing.is_empty(), "{lang}: {missing:?}");
+        }
+    }
 
     fn audiences_toml() -> String {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");

@@ -34,7 +34,7 @@ nodes = ["schedule", "challenge", "window", "review"]
 released = []
 src = "gen/cases/channel-outage.cs.json"
 start = 3
-title = "Vypadne operátor"
+title = "Vypadne poskytovatel spojení"
 
 [extra.cases.decided]
 at = "2027-01-11T09:00:00Z"
@@ -42,8 +42,8 @@ cycle = 0
 detail = "no confirmation; channels verified healthy and complete for the whole window: 1/3 (2 needed); activity 0, rejected 0"
 edge = "challenge:issued"
 engine_rule = "window.unknown_observation"
-gate = "shut"
-gate_label = "Nic nesmí odejít"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"

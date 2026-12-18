@@ -27,7 +27,7 @@ title_tag = "Challenge notice: the plan asks whether you are well"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
+end_label = "The cycle closes calmly"
 graph = "gen/graph/journalist.en.json"
 id = "timely-confirmation"
 nodes = ["schedule", "challenge", "window", "confirmed"]
@@ -42,9 +42,9 @@ cycle = 1
 detail = "deliberate response on ch.sms answers this cycle's challenge"
 edge = "challenge:issued"
 engine_rule = "evidence.accepted.deliberate_confirmation"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (with a code or signature until the window ends)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "Deliberate confirmation accepted"

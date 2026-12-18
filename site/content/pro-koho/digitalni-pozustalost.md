@@ -569,6 +569,7 @@ status = "implemented"
 title = "Bezpečná cesta k účinku"
 
 [[extra.templates]]
+editor = "simulace/?template=family-archive-handover#editor"
 id = "family-legacy"
 persona = "Jana (vymyšlená postava) připravuje rodinný archiv pro bratra a osobní dopis pro dceru. Chce předem rozhodnout, kdo co dostane a co musí platit, než se cokoli pohne."
 status = "simulated"

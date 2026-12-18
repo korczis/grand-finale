@@ -218,8 +218,8 @@ A plan is a `grand-finale.plan/v1` document with a typed directed acyclic graph.
 | A check-in request | `challenge` | on 3 channels | Issues a fresh, cycle-bound challenge on the chosen channels. |
 | Time to reply | `window` | 7 days to answer | Waits for deliberate confirmation; silence counts only with channel health verified for the whole window. |
 | A rule decides | `branch` | a policy picks the route | Your rule picks one of the routes set in advance; any failure means unknown. |
-| Friends are asked | `attestation` | 3 friends, 3 days | Escalates to registered friends and collects their signed attestations. |
-| Friends agree | `quorum` | 2 of 3 needed | As many distinct friends as the plan asks for attested no contact. |
+| Friends are asked | `attestation` | 3 friends, 1 day to 7 days, set by the policy | Escalates to registered friends and collects their signed attestations. |
+| Friends agree | `quorum` | at least 2 of 3, the policy may ask for more | As many distinct friends as the plan asks for attested no contact. |
 | A pre-approved effect | `action` | hold 1 day, 2 recipients | A pre-authorized simulated effect behind node agreement and a hold. |
 | Pause | `pause` | waits safely | Stops the plan safely until a new authorized revision. |
 | End of the cycle | `complete` | confirmed, cycle closes | Closes the cycle: confirmed resets the miss counter, missed increments it. |
@@ -311,22 +311,22 @@ The table below is the whole trace of the situation in which nobody reaches the 
 
 | When | Step | What happened | Engine rule | What may leave |
 |---|---|---|---|---|
-| +0m | The schedule | A new cycle opens | `schedule.due` | Nothing may leave |
-| +0m | A check-in request | Challenge issued (simulated) | `challenge.issued` | Nothing may leave |
-| +7d | Time to reply | Verified silence: channels healthy all window | `window.elapsed_healthy` | Nothing may leave |
-| +7d | A rule decides | The policy proposes, the host checked bounds | `rhai.policy.escalate.route` | Nothing may leave |
-| +7d | Friends are asked | The policy proposes, the host checked bounds | `rhai.policy.escalate.grace_hours` | Nothing may leave |
-| +7d | Friends are asked | Registered friends asked | `attestation.escalated` | Nothing may leave |
-| +8d | Friends are asked | A friend attests: no contact | `attestation.no_contact` | Nothing may leave |
-| +8d6h | Friends are asked | A friend attests: no contact | `attestation.no_contact` | Nothing may leave |
-| +10d | Friends are asked | The friends' window ends | `attestation.collected` | Nothing may leave |
-| +10d | Friends agree | The policy proposes, the host checked bounds | `rhai.policy.escalate.threshold` | Nothing may leave |
-| +10d | Friends agree | The friends' quorum is met | `quorum.met` | Nothing may leave |
-| +10d | A pre-approved effect | A node-agreement round opens | `coordination.round_opened` | Waits for the servers to agree and for the hold; nothing has left |
-| +10d1h | A pre-approved effect | A node acknowledges the same state | `coordination.ack` | Waits for the servers to agree and for the hold; nothing has left |
-| +10d1h | A pre-approved effect | A node acknowledges the same state | `coordination.ack` | Waits for the servers to agree and for the hold; nothing has left |
-| +10d1h | A pre-approved effect | The plan's nodes agree; the hold runs | `coordination.agreed` | Waits for the servers to agree and for the hold; nothing has left |
-| +11d1h | A pre-approved effect | Simulated effect (nothing is sent) | `effect.simulated_release` | The simulated effect ran |
+| +0m | The schedule | A new cycle opens | `schedule.due` | No, its conditions are not met yet |
+| +0m | A check-in request | Challenge issued (simulated) | `challenge.issued` | No, its conditions are not met yet |
+| +7d | Time to reply | Verified silence: channels healthy all window | `window.elapsed_healthy` | No, its conditions are not met yet |
+| +7d | A rule decides | The policy proposes, the host checked bounds | `rhai.policy.escalate.route` | No, its conditions are not met yet |
+| +7d | Friends are asked | The policy proposes, the host checked bounds | `rhai.policy.escalate.grace_hours` | No, its conditions are not met yet |
+| +7d | Friends are asked | Registered friends asked | `attestation.escalated` | No, its conditions are not met yet |
+| +8d | Friends are asked | A friend attests: no contact | `attestation.no_contact` | No, its conditions are not met yet |
+| +8d6h | Friends are asked | A friend attests: no contact | `attestation.no_contact` | No, its conditions are not met yet |
+| +10d | Friends are asked | The friends' window ends | `attestation.collected` | Not yet: it waits for the servers to agree, then the hold runs |
+| +10d | Friends agree | The policy proposes, the host checked bounds | `rhai.policy.escalate.threshold` | Not yet: it waits for the servers to agree, then the hold runs |
+| +10d | Friends agree | The friends' quorum is met | `quorum.met` | Not yet: it waits for the servers to agree, then the hold runs |
+| +10d | A pre-approved effect | A node-agreement round opens | `coordination.round_opened` | Not yet: it waits for the servers to agree, then the hold runs |
+| +10d1h | A pre-approved effect | A node acknowledges the same state | `coordination.ack` | Not yet: the servers agreed and the hold is running |
+| +10d1h | A pre-approved effect | A node acknowledges the same state | `coordination.ack` | Not yet: the servers agreed and the hold is running |
+| +10d1h | A pre-approved effect | The plan's nodes agree; the hold runs | `coordination.agreed` | Not yet: the servers agreed and the hold is running |
+| +11d1h | A pre-approved effect | Simulated effect (nothing is sent) | `effect.simulated_release` | It went out (in the simulation only) |
 
 Three things matter in the trace. First, days pass between the end of the window and the effect, not minutes: friends get time, and after the servers agree a hold still runs. Second, until the friends agree nothing at all may leave. Third, every row names the rule by which the engine decided, so a particular step can be disputed, not only the result.
 
@@ -419,27 +419,28 @@ The most serious open threat is **the operator**. The quorum and the agreement a
 
 ## 13. Simulation results {#results}
 
-The engine is checked against 17 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 17 situations this site plays. Every value comes from the engine's traces, not from the text.
+The engine is checked against 18 scenarios. Each states in advance how its cycles must end, how many effects may occur and which rules must apply. The trace digests are part of the published files, and another check refuses a change after which they no longer match. The table shows the 18 situations this site plays. Every value comes from the engine's traces, not from the text.
 
 | Situation | How it ended | What decided | When | Trace digest |
 |---|---|---|---|---|
 | [Only automation is active](https://korczis.github.io/grand-finale/en/how-it-works/?case=automated-activity) | The system stops and waits for a person | The friends' quorum is not met | +10d | `34dcc6fd707d` |
-| [You stop it after the handover](https://korczis.github.io/grand-finale/en/how-it-works/?case=cancel-after-effect) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `a03db5bd9335` |
+| [You try to stop it after the handover](https://korczis.github.io/grand-finale/en/how-it-works/?case=cancel-after-effect) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `a03db5bd9335` |
 | [You stop it during the hold](https://korczis.github.io/grand-finale/en/how-it-works/?case=cancel-during-hold) | Stopped by you | The principal stands down: nothing happens | +10d12h | `655c81e25e2c` |
 | [A more cautious rule stops the plan](@/simulate/cautious-policy.en.md) | The system stops and waits for a person | The friends' quorum is not met | +26d | `fe5a4b3a9e78` |
 | [A provider goes down](https://korczis.github.io/grand-finale/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d | `5af73f77a1cc` |
-| [Friends contradict each other](https://korczis.github.io/grand-finale/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | Conflict among friends | +10d | `ac49ba14fae9` |
+| [A friend contradicts themselves](https://korczis.github.io/grand-finale/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |
 | [Someone forges your reply](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `3e4538d52f46` |
 | [Someone poses as your friends](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-attestations) | The system stops and waits for a person | The friends' quorum is not met | +10d | `4ba3349cddd9` |
-| [A friend reaches you](https://korczis.github.io/grand-finale/en/how-it-works/?case=friend-confirms-contact) | The cycle closes, all is well | A friend attests: contact | +8d | `cca47b75173a` |
+| [A friend reaches you](https://korczis.github.io/grand-finale/en/how-it-works/?case=friend-confirms-contact) | The cycle closes calmly | A friend attests: contact | +8d | `cca47b75173a` |
+| [Friends disagree](https://korczis.github.io/grand-finale/en/how-it-works/?case=friends-disagree) | The cycle closes calmly | A friend attests: contact | +8d6h | `0fb24368dc89` |
 | [You reply late](https://korczis.github.io/grand-finale/en/how-it-works/?case=late-confirmation) | Stopped by you | Valid late reply: stand-down | +8d | `659da8acd88c` |
 | [The named successor takes over the project](@/simulate/project-handover-to-successor.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +13d1h | `396c72eba151` |
-| [A damaged message and a duplicate arrive](https://korczis.github.io/grand-finale/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes, all is well | Deliberate confirmation accepted | +1d | `872a91efa657` |
-| [The servers do not agree](https://korczis.github.io/grand-finale/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `363e680e083a` |
+| [A damaged message and a duplicate arrive](https://korczis.github.io/grand-finale/en/how-it-works/?case=malformed-and-duplicates) | The cycle closes calmly | Deliberate confirmation accepted | +1d | `872a91efa657` |
+| [Too few servers answer](https://korczis.github.io/grand-finale/en/how-it-works/?case=no-agreement) | The system stops and waits for a person | The round fails | +12d | `363e680e083a` |
 | [The network splits and heals](https://korczis.github.io/grand-finale/en/how-it-works/?case=partition-recovery) | The handover happens (simulated) | Simulated effect (nothing is sent) | +12d1h | `176b5333d330` |
-| [Nobody can reach you](https://korczis.github.io/grand-finale/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
-| [You reply in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=timely-confirmation) | The cycle closes, all is well | Deliberate confirmation accepted | +15d | `ea24defc3706` |
+| [Two friends cannot reach you](https://korczis.github.io/grand-finale/en/how-it-works/?case=silent-release) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `52b226d0b564` |
+| [You reply in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=timely-confirmation) | The cycle closes calmly | Deliberate confirmation accepted | +15d | `ea24defc3706` |
 
 The table shows that only a narrow path leads to a handover. A forged reply, an outage, a contradiction between friends and servers that do not agree all end in a pause. Property tests complete the picture: they feed the engine random noise and verify that no handover happens without the whole path.
 

@@ -35,7 +35,7 @@ nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "rele
 released = []
 src = "gen/cases/no-agreement.cs.json"
 start = 15
-title = "Servery se neshodnou"
+title = "Odpoví příliš málo serverů"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
@@ -43,8 +43,8 @@ cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
 edge = "quorum:met"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Čeká na shodu serverů a ochrannou lhůtu, zatím nic neodešlo"
+gate = "stopped"
+gate_label = "Ne, cyklus skončil bez předání"
 intervene = "Jen ty, novou autorizovanou revizí plánu"
 kind = "outcome"
 kind_label = "výsledek"

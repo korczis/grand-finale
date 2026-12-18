@@ -36,7 +36,7 @@ title = "A journalist off the grid: an outage is not silence"
 
 [[extra.cases]]
 end = "confirmed"
-end_label = "The cycle closes, all is well"
+end_label = "The cycle closes calmly"
 graph = "gen/graph/journalist.en.json"
 id = "friend-confirms-contact"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "confirmed"]
@@ -50,9 +50,9 @@ cycle = 0
 detail = "friend.ana attests deliberate contact with the principal"
 edge = "policy:escalate"
 engine_rule = "attestation.contact"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "The principal (late reply) and the registered friends (attestation)"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "A friend attests: contact"
@@ -85,7 +85,7 @@ id = "no-agreement"
 nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/no-agreement.en.json"
-title = "The servers do not agree"
+title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
@@ -93,9 +93,9 @@ cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
 edge = "quorum:met"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"

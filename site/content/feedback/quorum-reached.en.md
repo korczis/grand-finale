@@ -35,7 +35,7 @@ nodes = ["schedule", "challenge", "window", "policy", "friends", "quorum", "rele
 released = []
 src = "gen/cases/no-agreement.en.json"
 start = 11
-title = "The servers do not agree"
+title = "Too few servers answer"
 
 [extra.cases.decided]
 at = "2027-01-16T09:00:00Z"
@@ -43,9 +43,9 @@ cycle = 0
 detail = "round 1 failed: 1/2 acknowledgments by the deadline"
 edge = "quorum:met"
 engine_rule = "coordination.round_failed"
-gate = "waiting"
-gate_label = "Waits for the servers to agree and for the hold; nothing has left"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The round fails"
@@ -237,7 +237,7 @@ label = "A node-agreement round opens"
 
 [[extra.trace]]
 id = "quorum.conflict"
-label = "Conflict among friends"
+label = "The attestations conflict; the quorum cannot be decided"
 
 [[extra.trace]]
 id = "quorum.met"

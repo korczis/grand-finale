@@ -43,9 +43,9 @@ cycle = 1
 detail = "2 of 3 required; a missing quorum never authorizes"
 edge = "friends:collected"
 engine_rule = "quorum.unmet"
-gate = "shut"
-gate_label = "Nothing may leave"
-intervene = "Only the principal, with a new authorized plan revision"
+gate = "stopped"
+gate_label = "No, the cycle ended without it"
+intervene = "Only you, with a new authorized plan revision"
 kind = "outcome"
 kind_label = "outcome"
 label = "The friends' quorum is not met"
@@ -217,7 +217,7 @@ title = "Friends' quorum: at least as many friends as the plan asks"
 
 [[extra.trace]]
 id = "quorum.conflict"
-label = "Conflict among friends"
+label = "The attestations conflict; the quorum cannot be decided"
 
 [[extra.trace]]
 id = "quorum.met"

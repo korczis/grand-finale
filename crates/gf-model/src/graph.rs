@@ -1,11 +1,13 @@
 //! The graph projection `grand-finale.graph/v1`: a plan as the nodes and labelled edges the
-//! site's graph component draws, one file per plan and language under `site/static/gen/graph/`.
+//! site's graph component draws. `cargo xtask gen` writes one file per fixture plan and language
+//! under `site/static/gen/graph/`, and the browser engine projects the plan being edited
+//! (gf-wasm, op `project`), so a drawing made ahead and one made live cannot differ.
 //! It is derived from the typed plan and gf-model's node-kind registry, never written by hand,
 //! and carries no layout: the browser lays it out with ELK, and the plan's `ui` positions (which
 //! the authorized digest excludes) are not read, so no visual field can reach authorization.
 
-use gf_model::time::parse_span;
-use gf_model::{CycleResult, Effect, NodeSpec, Plan, NODE_KINDS};
+use crate::time::parse_span;
+use crate::{CycleResult, Effect, NodeSpec, Plan, NODE_KINDS};
 use serde_json::{json, Value};
 
 /// The contract name every projection file carries.
@@ -111,19 +113,32 @@ pub fn sub(spec: &NodeSpec, plan: &Plan, ui: &impl Fn(&str) -> String) -> String
             fill("graph_sub_window", &[("duration", span(duration))])
         }
         NodeSpec::Branch { .. } => ui("graph_sub_branch"),
+        // A `grace` policy replaces the default wait within its bounds, so the bounds are what
+        // holds; the default alone would name a time the engine may not keep.
         NodeSpec::Attestation {
-            friends, duration, ..
+            friends,
+            duration,
+            grace,
+            min_grace,
+            max_grace,
+            ..
         } => fill(
-            "graph_sub_attestation",
+            if grace.is_some() {
+                "graph_sub_attestation_policy"
+            } else {
+                "graph_sub_attestation"
+            },
             &[
                 ("friends", count(friends.len() as i64, &ui("unit_friend"))),
                 ("duration", span(duration)),
+                ("min", span(min_grace)),
+                ("max", span(max_grace)),
             ],
         ),
         NodeSpec::Quorum {
             attestation,
             threshold,
-            ..
+            raise,
         } => {
             let n = plan
                 .node(attestation)
@@ -133,7 +148,11 @@ pub fn sub(spec: &NodeSpec, plan: &Plan, ui: &impl Fn(&str) -> String) -> String
                 })
                 .unwrap_or_default();
             fill(
-                "graph_sub_quorum",
+                if raise.is_some() {
+                    "graph_sub_quorum_policy"
+                } else {
+                    "graph_sub_quorum"
+                },
                 &[("threshold", threshold.to_string()), ("n", n.to_string())],
             )
         }
@@ -185,7 +204,7 @@ mod tests {
     use super::*;
 
     fn reference() -> Plan {
-        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let text =
             std::fs::read_to_string(root.join("fixtures/plans/journalist.plan.json")).unwrap();
         serde_json::from_str(&text).unwrap()
@@ -250,7 +269,7 @@ mod tests {
         assert_eq!(line(public), "graph_sub_public");
         let notice = Effect::SafetyNotice {
             recipients: vec!["a".into(), "b".into()],
-            reason: gf_model::plan::NoticeReason::Sos,
+            reason: crate::plan::NoticeReason::Sos,
         };
         assert!(line(notice).starts_with("2 "));
     }
@@ -265,7 +284,11 @@ mod tests {
                 ("graph_sub_challenge", true) => "na {channels}",
                 ("graph_sub_window", true) => "{duration} na odpověď",
                 ("graph_sub_attestation", true) => "{friends}, {duration}",
-                ("graph_sub_quorum", true) => "stačí {threshold} z {n}",
+                ("graph_sub_attestation_policy", true) => {
+                    "{friends}, {min} až {max} podle politiky"
+                }
+                ("graph_sub_quorum", true) => "aspoň {threshold} z {n}",
+                ("graph_sub_quorum_policy", true) => "aspoň {threshold} z {n}, i víc",
                 ("graph_sub_action", true) => "lhůta {hold}, {recipients}",
                 ("unit_day", true) => "den|dny|dní",
                 ("unit_day", false) => "day|days|days",
@@ -312,6 +335,30 @@ mod tests {
         }
     }
 
+    /// Where a policy may move a value, the drawing says so instead of naming the default alone.
+    #[test]
+    fn a_value_a_policy_may_move_is_drawn_as_its_bounds() {
+        let mut plan = reference();
+        let line = |plan: &Plan, kind: &str| {
+            let n = plan.nodes.iter().find(|n| n.spec.kind() == kind).unwrap();
+            sub(&n.spec, plan, &words("cs"))
+        };
+        assert_eq!(
+            line(&plan, "attestation"),
+            "3 přátelé, 1 den až 7 dní podle politiky"
+        );
+        assert_eq!(line(&plan, "quorum"), "aspoň 2 z 3, i víc");
+        for n in &mut plan.nodes {
+            match &mut n.spec {
+                NodeSpec::Attestation { grace, .. } => *grace = None,
+                NodeSpec::Quorum { raise, .. } => *raise = None,
+                _ => {}
+            }
+        }
+        assert_eq!(line(&plan, "attestation"), "3 přátelé, 3 dny");
+        assert_eq!(line(&plan, "quorum"), "aspoň 2 z 3");
+    }
+
     #[test]
     fn counts_take_their_form_and_spans_their_unit() {
         let forms = "den|dny|dní";
@@ -342,7 +389,7 @@ mod tests {
 
     #[test]
     fn reader_text_names_the_threshold_in_words() {
-        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../registry");
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../registry");
         for file in ["site.toml", "rules.toml"] {
             let text = std::fs::read_to_string(root.join(file)).unwrap();
             let words: Vec<&str> = text
