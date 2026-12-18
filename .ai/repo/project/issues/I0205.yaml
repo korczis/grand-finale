@@ -1,0 +1,24 @@
+id: I0205
+title: "Pages and printed stories fit a reader whose font is wider than the author's"
+slug: pages-fit-a-wider-font
+milestone: M008
+priority: p1
+profile: implementation
+parallel_safe: true
+objective: "Every story prints on one A4 page and the plan editor fits a 390 px phone in a font as wide as the one a Linux reader gets, and no test walks every scenario inside one time limit."
+why: "The site names its fonts (Inter first) and ships none, so each reader gets the font of their own system. The site check of #100 on GitHub's Linux runner (run 50252954388, 2026-12-18) failed where the same tests passed on a Mac: the story forged-replies printed on two pages, the editor was 414 px wide on a 390 px phone, and the test that opens every scenario's flow ran out of its 30 seconds. Reproduced on a Mac with Verdana: the sheet was 1042 px high where 1024 fit, and the label of the scenario choice could not shrink."
+scope:
+  - "site/styles/app.css"
+  - "site/templates/gf/simulate.html"
+  - "tests/e2e/"
+depends_on: [I0193, I0194]
+acceptance_criteria:
+  - "Every scenario and audience sheet prints on exactly one A4 page in its own font and in a wider one"
+  - "The editor is no wider than a 390 px phone in both fonts and both languages"
+  - "Each test that covers every scenario page is one test per page"
+validation:
+  - "npm run test:e2e"
+evidence_required:
+  - "the merged pull request with a green site check on the Linux runner"
+created_at: 2026-12-18
+updated_at: 2026-12-18
