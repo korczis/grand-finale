@@ -8,7 +8,7 @@ weight = 1
 [extra]
 alt = "en/topics/confirmation/"
 alt_lang = "en"
-count = 54
+count = 52
 graphs = ["gen/graph/run-forged-and-replayed.cs.json", "gen/graph/run-automated-activity.cs.json", "gen/graph/run-timely-confirmation.cs.json"]
 id = "confirmation"
 kind = "topic"
@@ -261,11 +261,6 @@ description = "Běžné potvrzení: odpovíš a nic se neděje: počet kroků 10
 path = "simulace/bezne-potvrzeni/"
 title = "Simulace: Běžné potvrzení: odpovíš a nic se neděje"
 
-[[extra.groups.items]]
-description = "Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 22, výsledek „čeká“. Stejný engine jako příkazová řádka, v prohlížeči."
-path = "simulace/planovana-nepritomnost/"
-title = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
-
 [[extra.groups]]
 at = "funkce/"
 title = "Funkce"
@@ -345,11 +340,6 @@ title = "Otázky"
 description = "Krátké odpovědi na časté otázky o Grand Finale: smrt, pozdní odpověď, výpadky, přátelé a provozovatel."
 path = "otazky/"
 title = "Otázky"
-
-[[extra.groups.items]]
-description = "Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách se pojem používá."
-path = "slovnik/"
-title = "Slovník pojmů"
 
 [[extra.groups]]
 at = "konektory/"

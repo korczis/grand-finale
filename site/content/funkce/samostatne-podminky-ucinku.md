@@ -515,11 +515,11 @@ coverage_label = "Ještě není postavené, běh ukazuje rozhodnutí před ním"
 coverage_text = "V simulaci ho nehledej. Uvidíš, na jaké rozhodnutí by čekal."
 id = "planned-absence"
 label = "Servery plánu se shodly, běží ochranná lhůta"
-n = 20
+n = 21
 offset = "+24d1h"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
-step = "simulace/planovana-nepritomnost/?step=20#s20"
+step = "simulace/planovana-nepritomnost/?step=21#s21"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Servery plánu se shodly, běží ochranná lhůta"
 +++

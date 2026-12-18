@@ -149,6 +149,7 @@ node = [
   { id = "agreed", kind = "component", cs = "Servery se shodly", en = "The servers agreed", status = "simulated" },
   { id = "hold", kind = "window", cs = "Ochranná lhůta běží", en = "The hold is running" },
   { id = "stop", kind = "you", cs = "Tvoje podepsané odvolání", en = "Your signed stand-down", rule = "cancel.stand_down" },
+  { id = "early", kind = "control", cs = "Odvolání pro cyklus, který neběží, nic nezastaví", en = "A stop for a cycle that is not running stops nothing", rule = "cancel.cycle_not_open" },
   { id = "late", kind = "you", cs = "Pozdní odpověď na výzvu", en = "A late answer to the challenge", rule = "evidence.accepted.late_confirmation" },
   { id = "nothing", kind = "complete", cs = "Nic se nepředá", en = "Nothing is handed over" },
   { id = "effect", kind = "effect", cs = "Účinek nastane", en = "The effect happens", status = "simulated" },
@@ -157,6 +158,8 @@ node = [
 edge = [
   { from = "agreed", to = "hold", cs = "čekat", en = "wait" },
   { from = "hold", to = "stop", cs = "odvoláš", en = "you stop it" },
+  { from = "hold", to = "early", cs = "jiný cyklus", en = "another cycle" },
+  { from = "early", to = "hold", cs = "lhůta běží dál", en = "the hold goes on" },
   { from = "hold", to = "late", cs = "ozveš se", en = "you answer" },
   { from = "hold", to = "effect", cs = "lhůta uplyne", en = "it runs out" },
   { from = "stop", to = "nothing", cs = "má přednost", en = "wins" },

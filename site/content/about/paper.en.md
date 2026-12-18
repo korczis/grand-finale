@@ -449,7 +449,7 @@ The engine is checked against 21 scenarios. Each states in advance how its cycle
 | [A more cautious rule stops the plan](@/simulate/cautious-policy.en.md) | The system stops and waits for a person | The friends' quorum is not met | +26d | `fe5a4b3a9e78` |
 | [A provider goes down](https://korczis.github.io/grand-finale/en/how-it-works/?case=channel-outage) | The system stops and waits for a person | Unknown: the observation is incomplete | +7d1h | `222e329e3eaf` |
 | [A friend contradicts themselves](https://korczis.github.io/grand-finale/en/how-it-works/?case=conflicting-attestations) | The system stops and waits for a person | The attestations conflict; the quorum cannot be decided | +10d | `ac49ba14fae9` |
-| [You send the stand-down early, then again in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=early-stand-down) | Stopped by you | You stand down: nothing happens | +24d12h | `a2c4aeb6a7d6` |
+| [You send the stand-down early, then again in time](https://korczis.github.io/grand-finale/en/how-it-works/?case=early-stand-down) | Stopped by you | You stand down: nothing happens | +24d12h | `8376250d3b85` |
 | [You do not check in after a walk home, and your people get a notice](@/simulate/evening-walk-home.en.md) | The chosen people get a notice (simulated) | Simulated effect (nothing is sent) | +1h32m | `9ba1823ef14c` |
 | [The designated recipient gets the archive](@/simulate/digital-archive-handover.en.md) | The handover happens (simulated) | Simulated effect (nothing is sent) | +11d1h | `56c39fb425e0` |
 | [Someone forges your reply](https://korczis.github.io/grand-finale/en/how-it-works/?case=forged-and-replayed) | The system stops and waits for a person | The friends' quorum is not met | +24d | `9aad5c92b46f` |

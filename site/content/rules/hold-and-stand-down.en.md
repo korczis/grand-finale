@@ -8,7 +8,7 @@ weight = 8
 [extra]
 alt = "pravidla/ochranna-lhuta-a-odvolani/"
 alt_lang = "cs"
-engine_rules = ["cancel.stand_down", "cancel.after_effect", "evidence.accepted.late_confirmation"]
+engine_rules = ["cancel.stand_down", "cancel.cycle_not_open", "cancel.after_effect", "evidence.accepted.late_confirmation"]
 graph_alt = "How it decides: The hold and the stand-down"
 graph_focus = ""
 graph_src = "gen/graph/rule-hold-and-stand-down.en.json"
@@ -66,8 +66,13 @@ sim = "en/simulate/planned-absence/"
 title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.applied.steps]]
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [[extra.audiences]]
@@ -221,14 +226,14 @@ id = "early-stand-down"
 nodes = ["schedule", "challenge", "window", "confirmed", "policy", "friends", "quorum", "release"]
 released = []
 src = "gen/cases/early-stand-down.en.json"
-start = 21
+start = 6
 title = "You send the stand-down early, then again in time"
 
 [extra.cases.decided]
 at = "2027-01-28T21:00:00Z"
 cycle = 1
 detail = "the principal's signed stand-down for this cycle"
-edge = "step-21:release.3"
+edge = "step-22:release.3"
 engine_rule = "cancel.stand_down"
 gate = "stopped"
 gate_label = "No, the cycle ended without it"
@@ -236,8 +241,8 @@ intervene = "Nobody: the cycle is closed; the next comes on schedule"
 kind = "accepted"
 kind_label = "accepted"
 label = "You stand down: nothing happens"
-n = 21
-node = "step-21"
+n = 22
+node = "step-22"
 node_kind = "action"
 node_name = "Accepted"
 offset = "+24d12h"
@@ -250,8 +255,13 @@ path = "en/rules/hold-and-stand-down/"
 title = "The hold and the stand-down"
 
 [[extra.cases.hits]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+n = 6
+offset = "+2d"
+
+[[extra.cases.hits]]
 label = "You stand down: nothing happens"
-n = 21
+n = 22
 offset = "+24d12h"
 
 [extra.cases.story]
@@ -385,7 +395,7 @@ text = "`cancelled` without [effect](/grand-finale/en/glossary/#action), or the 
 [[extra.table]]
 key = "exceptions"
 label = "Exceptions"
-text = "History is not rewritten: a stand-down after the effect undoes nothing."
+text = "History is not rewritten: a stand-down after the effect undoes nothing. One for a cycle that is not running stops nothing, and the [trace](/grand-finale/en/glossary/#trace) says so."
 
 [[extra.tags]]
 id = "stopping"

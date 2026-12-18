@@ -465,11 +465,11 @@ coverage_label = "Běh ukazuje stejné pravidlo"
 coverage_text = "Krok, který se otevře, ukazuje pravidlo, kterým se tahle část řídí, ne ji samotnou při práci."
 id = "planned-absence"
 label = "Tvoje odvolání: nic se nestane"
-n = 21
+n = 22
 offset = "+24d12h"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
-step = "simulace/planovana-nepritomnost/?step=21#s21"
+step = "simulace/planovana-nepritomnost/?step=22#s22"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
 +++

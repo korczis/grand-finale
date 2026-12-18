@@ -535,11 +535,11 @@ coverage_label = "Běh to skutečně používá"
 coverage_text = "Krok, který se otevře, vznikl právě touto částí plánu."
 id = "planned-absence"
 label = "Tvoje odvolání: nic se nestane"
-n = 21
+n = 22
 offset = "+24d12h"
 path = "scenare/planovana-nepritomnost/"
 sim = "simulace/planovana-nepritomnost/"
-step = "simulace/planovana-nepritomnost/?step=21#s21"
+step = "simulace/planovana-nepritomnost/?step=22#s22"
 title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 watch = "Totéž odvolání, poslané znovu během ochranné lhůty, plán zastaví a nic se nepředá."
 +++

@@ -190,6 +190,11 @@ cs = "Tvoje odvolání: nic se nestane"
 en = "You stand down: nothing happens"
 
 [[label]]
+id = "cancel.cycle_not_open"
+cs = "Odvolání pro cyklus, který neběží: nic nezastaví"
+en = "Stand-down for a cycle that is not running: it stops nothing"
+
+[[label]]
 id = "cancel.after_effect"
 cs = "Odvolání po účinku: jen záznam"
 en = "Stand-down after the effect: recorded only"

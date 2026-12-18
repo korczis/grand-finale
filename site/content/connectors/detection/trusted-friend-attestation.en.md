@@ -1064,11 +1064,11 @@ coverage_label = "The run really uses it"
 coverage_text = "The step that opens is the work of this very part of the plan."
 id = "planned-absence"
 label = "A friend attests: no contact (Ana)"
-n = 12
+n = 13
 offset = "+22d"
 path = "en/use-cases/planned-absence/"
 sim = "en/simulate/planned-absence/"
-step = "en/simulate/planned-absence/?step=12#s12"
+step = "en/simulate/planned-absence/?step=13#s13"
 title = "A planned absence: a stand-down ahead is not enough"
 watch = "A friend attests: no contact (Ana)"
 

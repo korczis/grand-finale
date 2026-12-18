@@ -259,6 +259,11 @@ offset = "+1d"
 times = 1
 
 [[extra.sheet.moments]]
+label = "Stand-down for a cycle that is not running: it stops nothing"
+offset = "+2d"
+times = 1
+
+[[extra.sheet.moments]]
 label = "A new cycle opens"
 offset = "+14d"
 times = 1
@@ -349,7 +354,7 @@ text = ["Grand Finale does not replace mountain rescue or a word with people at 
 title = "Where the guarantee ends"
 
 [extra.sheet.run]
-digest = "sha256:a2c4aeb6a7d6d75b7b663e14c9380ab9c11a13f0165c024a84e61602370bd077"
+digest = "sha256:8376250d3b8576273c605cf79e58bdf95894168c3ac06787540b6477520d25df"
 scenario = "early-stand-down"
 
 [extra.story]

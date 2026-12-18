@@ -189,7 +189,7 @@ id = "hold-and-stand-down"
 slug_cs = "ochranna-lhuta-a-odvolani"
 slug_en = "hold-and-stand-down"
 status = "implemented"
-engine_rules = ["cancel.stand_down", "cancel.after_effect", "evidence.accepted.late_confirmation"]
+engine_rules = ["cancel.stand_down", "cancel.cycle_not_open", "cancel.after_effect", "evidence.accepted.late_confirmation"]
 source = "crates/gf-engine/src/eval.rs"
 tests = ["crates/gf-engine/tests/semantics.rs", "fixtures/scenarios/cancel-during-hold.scenario.json", "fixtures/scenarios/early-stand-down.scenario.json", "fixtures/scenarios/late-confirmation.scenario.json"]
 adr = "0007"
@@ -207,8 +207,8 @@ cs.deadline = "Konec ochranné lhůty; odvolání, které přijde přesně v tu 
 en.deadline = "The end of the hold; a tie goes to the stand-down."
 cs.result = "`cancelled` bez účinku, nebo účinek a pozdní odvolání `late`."
 en.result = "`cancelled` without effect, or the effect and a `late` stand-down."
-cs.exceptions = "Historie se nepřepisuje: odvolání po účinku nic nevrátí."
-en.exceptions = "History is not rewritten: a stand-down after the effect undoes nothing."
+cs.exceptions = "Historie se nepřepisuje: odvolání po účinku nic nevrátí. Odvolání pro cyklus, který neběží, nic nezastaví a stopa to řekne."
+en.exceptions = "History is not rewritten: a stand-down after the effect undoes nothing. One for a cycle that is not running stops nothing, and the trace says so."
 
 [[rule]]
 id = "safe-path-to-action"

@@ -139,7 +139,7 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Shoda přátel splněna"
-n = 16
+n = 17
 offset = "+24d"
 
 [[extra.audiences]]

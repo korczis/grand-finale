@@ -335,7 +335,7 @@ status_label = "navrženo"
 title = "Předání šifrovaného balíku"
 
 [[extra.groups.items.presence]]
-count = 3
+count = 4
 href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 
@@ -676,7 +676,7 @@ status_label = "navrženo"
 title = "Předání šifrovaného balíku"
 
 [[extra.items.presence]]
-count = 3
+count = 4
 href = "funkce/sifrovany-balik/#moments"
 surface = "moments"
 

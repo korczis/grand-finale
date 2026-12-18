@@ -129,7 +129,7 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "The plan's nodes agree; the hold runs"
-n = 20
+n = 21
 offset = "+24d1h"
 
 [[extra.applied]]

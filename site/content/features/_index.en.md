@@ -335,7 +335,7 @@ status_label = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.groups.items.presence]]
-count = 3
+count = 4
 href = "en/features/encrypted-bundle/#moments"
 surface = "moments"
 
@@ -676,7 +676,7 @@ status_label = "proposed"
 title = "Encrypted bundle handover"
 
 [[extra.items.presence]]
-count = 3
+count = 4
 href = "en/features/encrypted-bundle/#moments"
 surface = "moments"
 

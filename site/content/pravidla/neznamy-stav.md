@@ -192,7 +192,7 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Ověřené mlčení: kanály zdravé po celé okno"
-n = 8
+n = 9
 offset = "+21d"
 
 [[extra.applied]]

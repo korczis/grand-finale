@@ -129,7 +129,7 @@ title = "Plánovaná nepřítomnost: odvolání předem nestačí"
 
 [[extra.applied.steps]]
 label = "Servery plánu se shodly, běží ochranná lhůta"
-n = 20
+n = 21
 offset = "+24d1h"
 
 [[extra.applied]]

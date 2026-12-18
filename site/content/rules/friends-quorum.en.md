@@ -139,7 +139,7 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "The friends' quorum is met"
-n = 16
+n = 17
 offset = "+24d"
 
 [[extra.audiences]]

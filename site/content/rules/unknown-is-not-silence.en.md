@@ -192,7 +192,7 @@ title = "A planned absence: a stand-down ahead is not enough"
 
 [[extra.applied.steps]]
 label = "Verified silence: channels healthy all window"
-n = 8
+n = 9
 offset = "+21d"
 
 [[extra.applied]]
