@@ -20,4 +20,18 @@ validation:
 evidence_required:
   - "the page on the published wiki"
 created_at: 2026-12-18
-updated_at: 2026-12-18
+updated_at: 2026-12-18T19:37:11Z
+started_at: 2026-12-18T19:37:03Z
+started_event: sha256:e5ddf6adf0d36bf9c7702a008f8e56e0da8c16a7da4764ae61f678ce030b4aba
+verified_at: 2026-12-18T19:37:06Z
+verified_event: sha256:8ad9bcbb26c159f0da40391d9eafd39dd79af66f20c7feb0539b7d0076648507
+completed_at: 2026-12-18T19:37:11Z
+completed_event: sha256:139d104d6d21da4d9a1bee89c9846bdf5f9354c890ca042a28b962cfb7920f2a
+evidence:
+  - covers: "the page on the published wiki"
+    type: manual
+    command: "bash scripts/wiki-sync.sh, run on main at 78f724e6; then the raw page read back from the public wiki"
+    result: "wiki commit 20e005af0d9b of 2026-12-18 publishes One-Plan-in-Browser-and-CLI; the page answers 200 and carries the same plan and trace digest as the guide in the repository. The browser and the command line gave those digests on production of 78f724e6 and of a6a5814e (first-person.spec, cs and en, 9 of 9 with words.spec); wiki self-test 38 of 38; no page under docs/ calls pull request 1 or 2 open."
+    artifact: "https://github.com/korczis/grand-finale/wiki/One-Plan-in-Browser-and-CLI"
+    commit: 78f724e60bd138fcfaad69343ed97d0a56b8492f
+    recorded_at: 2026-12-18T19:37:09Z
