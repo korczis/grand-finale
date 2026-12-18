@@ -143,20 +143,52 @@ label = "Try the simulation"
 path = "en/simulate/"
 
 [[extra.promises]]
+id = "silence-is-not-death"
 text = "A missed reply is only a state. If the ways to reach you cannot be shown to have worked, the plan waits."
 title = "Silence is not death"
 
+[extra.promises.link]
+description = "An elapsed window is verified silence only if the channels were verifiably healthy for the whole window. Otherwise the state is unknown and the plan pauses."
+id = "unknown-is-not-silence"
+path = "en/rules/unknown-is-not-silence/"
+status = "implemented"
+title = "Unknown is not silence"
+
 [[extra.promises]]
+id = "each-effect-has-its-rule"
 text = "A letter, an archive and an access grant each have their own conditions and their own recipients."
 title = "Each effect has its own rule"
 
+[extra.promises.link]
+description = "A private message, a bundle handover and a public release each need their own conditions. Today one action per path; several per cycle is a design."
+id = "separate-effect-conditions"
+path = "en/features/separate-effect-conditions/"
+status = "proposed"
+title = "Separate conditions per effect"
+
 [[extra.promises]]
+id = "your-stop-wins"
 text = "Before any effect a hold runs. Your signed stop during it always counts."
 title = "Your stop wins"
 
+[extra.promises.link]
+description = "A hold runs between agreement and the effect. A signed stand-down or a valid late reply up to and including its end cancels the effect; later it is only recorded."
+id = "hold-and-stand-down"
+path = "en/rules/hold-and-stand-down/"
+status = "implemented"
+title = "The hold and the stand-down"
+
 [[extra.promises]]
+id = "try-everything-first"
 text = "Walk every decision in the simulation and see why, step by step."
 title = "Try everything first"
+
+[extra.promises.link]
+description = "A scenario plays the principal, friends, channel monitors and nodes; the same data runs in the CLI and the browser and gives the same trace digest."
+id = "simulator"
+path = "en/features/simulator/"
+status = "implemented"
+title = "Simulator with virtual time"
 
 [[extra.sections]]
 description = "One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and what the runtime guards."

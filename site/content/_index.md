@@ -143,20 +143,52 @@ label = "Vyzkoušet simulaci"
 path = "simulace/"
 
 [[extra.promises]]
+id = "silence-is-not-death"
 text = "Zmeškaná odpověď je jen stav. Když nejde doložit, že cesty k tobě fungovaly, plán počká."
 title = "Ticho není smrt"
 
+[extra.promises.link]
+description = "Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně zdravé a úplné. Jinak je stav neznámý a plán se pozastaví."
+id = "unknown-is-not-silence"
+path = "pravidla/neznamy-stav/"
+status = "implemented"
+title = "Neznámý stav není mlčení"
+
 [[extra.promises]]
+id = "each-effect-has-its-rule"
 text = "Dopis, archiv i přístup mají vlastní podmínky a vlastní příjemce."
 title = "Každý účinek má své pravidlo"
 
+[extra.promises.link]
+description = "Soukromá zpráva, předání balíku a zveřejnění mají mít vlastní podmínky. Dnes má každá akce svou koordinaci a lhůtu; víc akcí v cyklu je návrh."
+id = "separate-effect-conditions"
+path = "funkce/samostatne-podminky-ucinku/"
+status = "proposed"
+title = "Samostatné podmínky každého účinku"
+
 [[extra.promises]]
+id = "your-stop-wins"
 text = "Před každým účinkem běží ochranná lhůta. Tvoje podepsané zastavení v ní platí vždy."
 title = "Tvoje stop vyhraje"
 
+[extra.promises.link]
+description = "Mezi shodou a účinkem běží ochranná lhůta. Podepsané odvolání nebo platná pozdní odpověď do jejího konce (včetně) účinek zruší; později se jen zaznamená."
+id = "hold-and-stand-down"
+path = "pravidla/ochranna-lhuta-a-odvolani/"
+status = "implemented"
+title = "Ochranná lhůta a odvolání"
+
 [[extra.promises]]
+id = "try-everything-first"
 text = "Každé rozhodnutí si projdeš v simulaci a uvidíš proč, krok po kroku."
 title = "Všechno jde předem vyzkoušet"
+
+[extra.promises.link]
+description = "Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v prohlížeči a dávají stejný otisk stopy."
+id = "simulator"
+path = "funkce/simulator/"
+status = "implemented"
+title = "Simulátor s virtuálním časem"
 
 [[extra.sections]]
 description = "Jeden cyklus krok za krokem: výzva, okno, ověřené mlčení, přátelé, shoda serverů, ochranná lhůta. Co rozhoduješ ty a co hlídá systém."

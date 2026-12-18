@@ -27,14 +27,47 @@ cs.today = "Dnes je to simulace: nic se neposílá a všechna data jsou vymyšle
 en.today = "Today a simulation: nothing is sent, all data is made up."
 cs.promises_title = "Co platí v každém plánu"
 en.promises_title = "What every plan keeps"
-cs.promises = [["Ticho není smrt", "Zmeškaná odpověď je jen stav. Když nejde doložit, že cesty k tobě fungovaly, plán počká."], ["Každý účinek má své pravidlo", "Dopis, archiv i přístup mají vlastní podmínky a vlastní příjemce."], ["Tvoje stop vyhraje", "Před každým účinkem běží ochranná lhůta. Tvoje podepsané zastavení v ní platí vždy."], ["Všechno jde předem vyzkoušet", "Každé rozhodnutí si projdeš v simulaci a uvidíš proč, krok po kroku."]]
-en.promises = [["Silence is not death", "A missed reply is only a state. If the ways to reach you cannot be shown to have worked, the plan waits."], ["Each effect has its own rule", "A letter, an archive and an access grant each have their own conditions and their own recipients."], ["Your stop wins", "Before any effect a hold runs. Your signed stop during it always counts."], ["Try everything first", "Walk every decision in the simulation and see why, step by step."]]
 cs.connectors_title = "Jak se plán dozví, že jsi v pořádku, a co pak smí předat"
 en.connectors_title = "How the plan learns you are fine, and what it may then deliver"
 cs.connectors_lead = "Konektory detekce sbírají signály, konektory předání doručují. Každý má svůj příběh, rizika a poctivě uvedený stav."
 en.connectors_lead = "Detection connectors collect signals, release connectors deliver. Each comes with its story, its risks and an honest status."
 cs.not_death = "Zmeškaná odpověď je stav scénáře, ne závěr o tvém životě."
 en.not_death = "A missed reply is a state of the scenario, not a conclusion about your life."
+
+# The promises every plan keeps, shown as cards on the home page. Each card leads to the
+# one rule or feature whose page explains it.
+
+[[promise]]
+id = "silence-is-not-death"
+rule = "unknown-is-not-silence"
+cs.title = "Ticho není smrt"
+cs.text = "Zmeškaná odpověď je jen stav. Když nejde doložit, že cesty k tobě fungovaly, plán počká."
+en.title = "Silence is not death"
+en.text = "A missed reply is only a state. If the ways to reach you cannot be shown to have worked, the plan waits."
+
+[[promise]]
+id = "each-effect-has-its-rule"
+feature = "separate-effect-conditions"
+cs.title = "Každý účinek má své pravidlo"
+cs.text = "Dopis, archiv i přístup mají vlastní podmínky a vlastní příjemce."
+en.title = "Each effect has its own rule"
+en.text = "A letter, an archive and an access grant each have their own conditions and their own recipients."
+
+[[promise]]
+id = "your-stop-wins"
+rule = "hold-and-stand-down"
+cs.title = "Tvoje stop vyhraje"
+cs.text = "Před každým účinkem běží ochranná lhůta. Tvoje podepsané zastavení v ní platí vždy."
+en.title = "Your stop wins"
+en.text = "Before any effect a hold runs. Your signed stop during it always counts."
+
+[[promise]]
+id = "try-everything-first"
+feature = "simulator"
+cs.title = "Všechno jde předem vyzkoušet"
+cs.text = "Každé rozhodnutí si projdeš v simulaci a uvidíš proč, krok po kroku."
+en.title = "Try everything first"
+en.text = "Walk every decision in the simulation and see why, step by step."
 
 [how]
 cs.title = "Jak to funguje"
