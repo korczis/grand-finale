@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Citlivost: kritická citlivost · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto…"
 og_image = "social/cs/facet-detection-sensitivity-critical.png"
 path = "konektory/detekce/citlivost/kriticka-citlivost/"
+readers = ["everyone"]
 title_tag = "Citlivost: kritická citlivost · Konektory detekce · Grand Finale"
 value = "critical"
 value_label = "kritická citlivost"
 value_text = "Únik by byl nevratný a mohl by ohrozit lidi nebo celé systémy. Proto nejpřísnější podmínky a nejužší okruh."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

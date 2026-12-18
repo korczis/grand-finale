@@ -21,6 +21,7 @@ lead = "Úmrtní list může být podmínkou pro účinky, které nelze vzít zp
 og_alt = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Úmrtní list může být podmínkou pro účinky, které nelze vzít…"
 og_image = "social/cs/connector-death-record-evidence.png"
 path = "konektory/detekce/doklad-o-umrti/"
+readers = ["digital-legacy", "family-friends"]
 role = "evidence"
 role_label = "vnější důkaz"
 role_text = "Dokument nebo záznam zvenčí. Může zpřísnit podmínky, ale sám nikdy nic nespustí."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Doklad o úmrtí: citlivá podmínka pro nevratné účinky"
+view = "reference"
 
 [[extra.audiences]]
 description = "Jana roky třídí rodinný archiv a bojí se, že ho jednou někdo dostane omylem."

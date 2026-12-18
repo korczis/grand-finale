@@ -29,9 +29,11 @@ limits = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 og_alt = "Simulátor s virtuálním časem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Scénář přehraje autora plánu, přátele, hlídání kanálů i servery; stejná data běží v CLI i v…"
 og_image = "social/cs/feature-simulator.png"
 path = "funkce/simulator/"
+readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Simulátor s virtuálním časem · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."

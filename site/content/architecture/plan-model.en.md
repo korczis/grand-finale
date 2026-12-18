@@ -17,9 +17,11 @@ og_alt = "What you declare, what is inferred and what the runtime enforces – A
 og_image = "social/en/architecture-plan-model.png"
 path = "en/architecture/plan-model/"
 question = "Who decides: the form, the graph or the runtime?"
+readers = ["self-hosters", "maintainers-founders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "What you declare, what is inferred and what the runtime enforces"
+view = "developer"
 
 [extra.adr]
 id = "0006"

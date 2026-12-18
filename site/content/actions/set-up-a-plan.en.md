@@ -25,8 +25,10 @@ og_alt = "Set up a plan: a schedule, people and a rule for every effect – A Gr
 og_image = "social/en/actions-set-up-plan.png"
 path = "en/actions/set-up-a-plan/"
 position = [7, 10]
+readers = ["everyone"]
 steps = ["Choose the challenge schedule, the channels and the length of the answer window.", "Pick the friends, how many must agree, and the coordinators with their threshold.", "Write a rule for each effect and set the hold.", "Have the plan checked, try it in the simulation, and sign it."]
 title_tag = "Set up a plan: a schedule, people and a rule for every effect"
+view = "reference"
 
 [[extra.cases]]
 end = "effected"

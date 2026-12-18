@@ -36,9 +36,11 @@ limits = "Real e-mail, SMS and Git channels are inert."
 og_alt = "Regular check-ins – A Grand Finale card illustrating the made-up people the page is for: Every N days the plan issues a fresh challenge bound to the plan, cycle and purpose, by e-mail, SMS or in a…"
 og_image = "social/en/feature-regular-challenges.png"
 path = "en/features/regular-check-ins/"
+readers = ["away-for-a-while", "journalists", "living-alone", "researchers", "solo-travellers", "walking-home"]
 status = "simulated"
 status_label = "simulated"
 title_tag = "Regular check-ins · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

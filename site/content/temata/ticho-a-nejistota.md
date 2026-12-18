@@ -17,7 +17,9 @@ lead = "Ticho něco znamená, jen když cesty k tobě po celou dobu prokazateln�
 og_alt = "Ticho a nejistota – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Kdy se ticho počítá, kdy je stav neznámý a proč plán při pochybnosti raději zastaví."
 og_image = "social/cs/topic-silence.png"
 path = "temata/ticho-a-nejistota/"
+readers = ["everyone"]
 title_tag = "Ticho a nejistota · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "confirmed"

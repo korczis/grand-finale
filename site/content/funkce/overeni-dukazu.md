@@ -46,9 +46,11 @@ limits = "Hlídání zdraví skutečných [kanálů](/grand-finale/slovnik/#chan
 og_alt = "Ověření důkazů – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Každá odpověď musí patřit k tvému plánu, k tomuto cyklu a k této výzvě, podepsaná tvým klíčem. Aktivita na účtu…"
 og_image = "social/cs/feature-evidence-verification.png"
 path = "funkce/overeni-dukazu/"
+readers = ["journalists", "whistleblowers", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Ověření důkazů · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

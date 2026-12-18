@@ -17,7 +17,9 @@ lead = "Every answer carries a signature and belongs to one plan, cycle and chal
 og_alt = "Evidence and signatures – A Grand Finale card illustrating the made-up people the page is for: How the plan tells a real answer from a forged, late or repeated one, and what it writes down."
 og_image = "social/en/topic-evidence.png"
 path = "en/topics/evidence-and-signatures/"
+readers = ["everyone"]
 title_tag = "Evidence and signatures · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "paused"

@@ -22,6 +22,7 @@ lead = "Plán zveřejní článek, který sis předem připravil a schválil, na
 og_alt = "Připravený článek na blogu nebo v CMS, zveřejněný plánem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní článek, který sis předem připravil a…"
 og_image = "social/cs/connector-blog-post.png"
 path = "konektory/predani/clanek-na-blogu/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Připravený článek na blogu nebo v CMS, zveřejněný plánem"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Běží jen autorizovaná revize plánu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Autor plán podepisuje přes otisk GF-CJ1. Jakákoli změna obsahu (ne rozložení v editoru)…"
 og_image = "social/cs/rule-authorized-revision.png"
 path = "pravidla/autorizovana-revize/"
+readers = ["whistleblowers", "maintainers-founders"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Běží jen autorizovaná revize plánu · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Otestuj běžné potvrzení, podvrh, výpadek, pozdní odpověď a vlastní očekávání; zjisti, co v dnešní verzi vůbec neběží."

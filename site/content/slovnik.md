@@ -13,7 +13,9 @@ lang = "cs"
 og_alt = "Slovník pojmů – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co přesně znamená výzva, ověřené mlčení, shoda přátel nebo ochranná lhůta, jednou větou, a na kterých stránkách…"
 og_image = "social/cs/page-glossary.png"
 path = "slovnik/"
+readers = ["everyone"]
 title_tag = "Slovník pojmů · Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Domů"

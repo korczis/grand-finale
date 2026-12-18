@@ -22,6 +22,7 @@ lead = "Plán zveřejní připravený obsah do úložiště, kde adresa vzniká 
 og_alt = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán zveřejní připravený obsah do úložiště, kde adresa…"
 og_image = "social/cs/connector-content-addressed-storage.png"
 path = "konektory/predani/obsahove-adresovane-uloziste/"
+readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Zveřejnění do IPFS a jiných úložišť, odkud nic nesmažeš"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Technické pozorování · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co hlídá okna, kanály a servery, a co z toho nesmí vyvodit. Bez pozorování…"
 og_image = "social/cs/facet-detection-group-observation.png"
 path = "konektory/detekce/skupina/technicke-pozorovani/"
+readers = ["everyone"]
 title_tag = "Skupina: Technické pozorování · Konektory detekce · Grand Finale"
 value = "observation"
 value_label = "Technické pozorování"
 value_text = "Co hlídá okna, kanály a servery, a co z toho nesmí vyvodit. Bez pozorování je ticho jen neznámý stav."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

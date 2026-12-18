@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Documents and media · Release connectors – A Grand Finale card illustrating the made-up people the page is for: What hands files, archives, photos or recordings to named people, or opens…"
 og_image = "social/en/facet-release-group-documents.png"
 path = "en/connectors/release/group/documents/"
+readers = ["everyone"]
 title_tag = "Group: Documents and media · Release connectors · Grand Finale"
 value = "documents"
 value_label = "Documents and media"
 value_text = "What hands files, archives, photos or recordings to named people, or opens access to them."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

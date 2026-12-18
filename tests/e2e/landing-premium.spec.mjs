@@ -45,7 +45,7 @@ for (const [locale, home, audience, academy] of [
       const landingAcademy = page.locator('[data-home-academy]');
       await expect(landingAcademy).toHaveAttribute('href', BASE + academy);
       const face = await portrait.getAttribute('src');
-      await first.locator('a').last().click();
+      await first.locator('a[data-read-story]').click();
       await expect(page).toHaveURL(BASE + audience);
       await expect(page.locator('#story')).toBeVisible();
       await expect(page.locator(`header img[src="${face}"]`), 'the story shows the person of the card').toBeVisible();

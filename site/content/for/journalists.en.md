@@ -21,8 +21,10 @@ og_alt = "A journalist in the field: a gateway outage is not silence – A Grand
 og_image = "social/en/audience-journalists.png"
 path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
+readers = ["journalists"]
 steps = ["The challenge goes out on all three channels.", "The SMS gateway fails after two days; the Git monitor is silent.", "The window ends with no reply, but only e-mail is verified healthy.", "The state is unknown: the plan pauses, the friends are not asked and nothing is handed over."]
 title_tag = "A journalist in the field: a gateway outage is not silence"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -522,6 +524,12 @@ title = "Regular check-ins"
 path = "en/features/evidence-verification/"
 text = "Watching the health of real channels is still only proposed."
 title = "Evidence verification"
+
+[extra.opens]
+label = "Flow"
+path = "en/use-cases/contact-outage/?view=flow"
+title = "Contact outage: unknown, not escalation"
+view = "flow"
 
 [[extra.related_audiences]]
 description = "Shares: Activity is not confirmation · Contact outage: unknown, not escalation · Neither activity nor a link fetch is a confirmation · Evidence verification · Regular check-ins"

@@ -23,11 +23,13 @@ og_alt = "If you stop checking in, what should happen? – A Grand Finale card i
 og_image = "social/en/page-home.png"
 path = "en/"
 promises_title = "What every plan keeps"
+readers = ["everyone"]
 status_note = "The project is at the simulation stage: every channel and effect is simulated, all data is synthetic. Do not use it to protect people at risk."
 timeline_sim = "en/simulate/digital-archive-handover/"
 timeline_title = "From check-in to decision"
 title_tag = "Grand Finale: if you stop checking in, what should happen?"
 today = "Today a simulation: nothing is sent, all data is made up."
+view = "story"
 
 [[extra.academy_lessons]]
 description = "Choose what matters, the people involved, the conditions and the recipients. Turn your wishes into separate steps that you can rehearse."
@@ -60,6 +62,12 @@ portrait = "gen/persona-away.svg"
 situation = "Klára, a made-up character, is crossing the mountains alone for a month. There is signal in the valleys but not on the ridges. She set up something simple: a challenge goes out every 14 days and she has 7 days to answer. Missing it should raise no alarm. Someone she trusts should just get in touch: her sister Lenka, her friend Ondra or her neighbour Hana."
 title = "Away for a while: someone you trust gets in touch"
 
+[extra.audiences.opens]
+label = "Story"
+path = "en/use-cases/a-trusted-person-gets-in-touch/?view=story"
+title = "Someone you trust gets in touch"
+view = "story"
+
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."
 id = "digital-legacy"
@@ -69,6 +77,12 @@ path = "en/for/digital-legacy/"
 portrait = "img/persona-digital-legacy.webp"
 situation = "Jana, a made-up character, is sorting family photographs and writing a personal letter for her daughter. One day her brother should receive the archive and nobody else; the letter is for her daughter alone. She does not want anything to move just because she is quiet for a while: silence alone proves nothing. She decides who and when."
 title = "A digital legacy you stay in control of"
+
+[extra.audiences.opens]
+label = "Story"
+path = "en/use-cases/digital-archive-handover/?view=story"
+title = "Passing a digital archive to a designated recipient"
+view = "story"
 
 [[extra.audiences]]
 description = "Jana's plan asks Ana for a signature, because Jana has not answered for seven days."
@@ -80,6 +94,12 @@ portrait = "img/persona-family-friends.webp"
 situation = "Ana, a made-up character, receives a request from her friend Jana's plan: confirm within three days whether you reached her. Jana has not answered for seven days, although the ways to reach her worked. Ana calls her and reaches her. She knows what she confirms, whom it is about, and that her signature counts for this cycle only."
 title = "What a friend sees when asked to confirm"
 
+[extra.audiences.opens]
+label = "Story"
+path = "en/use-cases/friend-confirmation/?view=story"
+title = "A friend's confirmation closes the cycle"
+view = "story"
+
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."
 id = "journalists"
@@ -89,6 +109,12 @@ path = "en/for/journalists/"
 portrait = "img/persona-journalists.webp"
 situation = "Tomáš, a made-up character, is on assignment far from the newsroom. Mid-week the SMS gateway fails and the Git channel's monitor reports nothing. A false alarm would mean his friends start looking for him and his editor and lawyer receive his dossier, and all that only because a gateway broke."
 title = "A journalist in the field: a gateway outage is not silence"
+
+[extra.audiences.opens]
+label = "Flow"
+path = "en/use-cases/contact-outage/?view=flow"
+title = "Contact outage: unknown, not escalation"
+view = "flow"
 
 [[extra.audiences]]
 description = "Petra ends up in hospital without her phone while her confidential bundle is getting ready to leave."
@@ -100,6 +126,12 @@ portrait = "img/persona-whistleblowers.webp"
 situation = "Petra, a made-up character, prepared a confidential bundle of documents for an editor and a lawyer she chose herself. Then she ends up in hospital without her phone and answers neither the challenges nor her friends. When she is back, the hold is still running. She is well and wants to decide about the handover herself."
 title = "A confidential bundle with its own handover conditions"
 
+[extra.audiences.opens]
+label = "Story"
+path = "en/use-cases/confidential-bundle-release/?view=story"
+title = "A confidential bundle and a stand-down in the hold"
+view = "story"
+
 [[extra.audiences]]
 description = "Amira travels with a convoy, and the network between her plan's nodes splits at the worst moment."
 id = "conflict-zones"
@@ -109,6 +141,12 @@ path = "en/for/conflict-zones/"
 portrait = "img/persona-conflict-zones.webp"
 situation = "Amira, a made-up character, travels with a humanitarian convoy. The ways to reach her verifiably worked for the whole window, but she did not answer, and two of three friends attest they could not reach her. Then the network between her plan's three nodes splits: node C is unreachable and node B sees an older state of the evidence."
 title = "When infrastructure fails and then comes back"
+
+[extra.audiences.opens]
+label = "Story"
+path = "en/use-cases/recovery-after-lost-connection/?view=story"
+title = "Recovery after a lost connection"
+view = "story"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."
@@ -120,6 +158,12 @@ portrait = "img/persona-self-hosters.webp"
 situation = "Vít, a made-up character, runs the servers and repositories of a small company and wants to run the plan on his own machines one day. Before trusting it with anything real, he wants to verify that the CLI and the browser read the same plan the same way, and to see what happens when two of three nodes are unreachable."
 title = "For integrators and self-hosters: one plan, one decision"
 
+[extra.audiences.opens]
+label = "Decisions"
+path = "en/use-cases/no-node-agreement/?view=decisions"
+title = "Missing node agreement leads to a pause"
+view = "decisions"
+
 [[extra.audiences]]
 description = "Marek alone looks after a library that dozens of projects depend on, and one day he stops answering."
 id = "maintainers-founders"
@@ -129,6 +173,12 @@ path = "en/for/maintainers-and-founders/"
 portrait = "img/persona-maintainers-founders.webp"
 situation = "Marek, a made-up character, maintains a library on his own that dozens of other projects depend on. Only he holds the forge, package registry and deploy rights. If he goes quiet, releases stop – and whoever steps up as the new maintainer may not be who they claim to be."
 title = "A project that is not left without a maintainer"
+
+[extra.audiences.opens]
+label = "For developers"
+path = "en/use-cases/project-handover-to-successor/?view=developer"
+title = "Handing a project to a named successor"
+view = "developer"
 
 [[extra.audiences]]
 description = "Karel likes his peace, so instead of a daily phone call he answers a short challenge now and then."
@@ -140,6 +190,12 @@ portrait = "img/persona-living-alone.webp"
 situation = "Karel, a made-up character, lives alone, grows plants and makes his tea in his grandmother's pot. His children would like to call each morning, but to him that feels like being watched. He also knows that if he went quiet for long, nobody would notice at once. He wanted something in between: a short question he can answer when he has a moment."
 title = "Living alone: answer now and then, and keep your peace"
 
+[extra.audiences.opens]
+label = "Timeline"
+path = "en/use-cases/regular-check-in/?view=timeline"
+title = "A regular check-in: you answer and nothing happens"
+view = "timeline"
+
 [[extra.audiences]]
 description = "Ester has her hands full before the fair, answers the challenge late, and her signature still stops everything."
 id = "family-business"
@@ -149,6 +205,12 @@ path = "en/for/family-business/"
 portrait = "img/persona-family-business.webp"
 situation = "Ester, a made-up character, runs a bookbinding workshop she took over from her parents. The open orders, the paper prices and the way into the accounts are in her head alone. If she were out of touch for long, someone should know what comes next. But before the fair she works from morning to night and her phone lies under a pile of paper. A missed deadline must not look as if she were closing the shop."
 title = "A family business: a late reply breaks nothing"
+
+[extra.audiences.opens]
+label = "Story"
+path = "en/use-cases/late-reply/?view=story"
+title = "A late reply stops the cycle"
+view = "story"
 
 [[extra.audiences]]
 description = "Arjun's station by the lake sends its data by itself, so the plan does not take its traffic for an answer from Arjun."
@@ -160,6 +222,12 @@ portrait = "img/persona-researchers.webp"
 situation = "Arjun, a made-up character, measures the water of a lake far from town. The station uploads its values by itself, his posts about the project are written in advance, and the storage is paid for automatically. So his colleagues at home see lively traffic even when Arjun himself has been out of contact for some time. He wants the plan to tell apart what a device did and what he did."
 title = "A field scientist: the station sends, but not your answer"
 
+[extra.audiences.opens]
+label = "Decisions"
+path = "en/use-cases/activity-is-not-proof/?view=decisions"
+title = "Activity is not confirmation"
+view = "decisions"
+
 [[extra.audiences]]
 description = "A stranger tries to answer Lucía's challenge, and the plan refuses each attempt and writes down why."
 id = "human-rights-defenders"
@@ -169,6 +237,12 @@ path = "en/for/human-rights-defenders/"
 portrait = "img/persona-human-rights-defenders.webp"
 situation = "Lucía, a made-up character, has a small law office and helps people nobody else wants to help. It would suit some if her silence raised no questions. So she wants a plan that a message from someone else cannot calm, and whose record her office can check."
 title = "Human rights defenders: a forged answer does not pass"
+
+[extra.audiences.opens]
+label = "Story"
+path = "en/use-cases/forged-replies/?view=story"
+title = "Forged and replayed replies"
+view = "story"
 
 [[extra.audiences]]
 description = "Klára stands the plan down before her hike, but only the stand-down she sends from the hut stops it."
@@ -180,6 +254,12 @@ portrait = "img/persona-solo-travellers.webp"
 situation = "Klára, a made-up character, hikes alone and likes it that way. Before a longer trip she signed in advance that the next cycle should do nothing, like telling people at home when you will be back. But a stand-down counts only for a cycle that is running."
 title = "Travelling solo: a stand-down sent ahead is not enough"
 
+[extra.audiences.opens]
+label = "Timeline"
+path = "en/use-cases/planned-absence/?view=timeline"
+title = "A planned absence: a stand-down ahead is not enough"
+view = "timeline"
+
 [[extra.audiences]]
 description = "Mai does not check in after her Friday shift, and two people close to her get a single private notice."
 id = "walking-home"
@@ -189,6 +269,12 @@ path = "en/for/walking-home-at-night/"
 portrait = "img/persona-walking-home.webp"
 situation = "Mai, a made-up character, finishes late on Fridays and has a short walk home. She knows the way and enjoys it. Still, she agreed with the people close to her that they would want to know if she did not check in. She does not want to share her position or write to each of them. Tonight the confirmation is missing. The plan does not know why and claims nothing about it."
 title = "Walking home at night: a missed check-in tells your people"
+
+[extra.audiences.opens]
+label = "Timeline"
+path = "en/use-cases/evening-walk-home/?view=timeline"
+title = "An evening walk home: one notice and nothing more"
+view = "timeline"
 
 [[extra.connector_families]]
 count = 21

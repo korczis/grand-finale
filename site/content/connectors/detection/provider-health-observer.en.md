@@ -21,6 +21,7 @@ lead = "It checks whether email, SMS or a messenger really delivers. When a prov
 og_alt = "When mail or the SMS gateway is down, silence does not count – A Grand Finale card illustrating the made-up people the page is for: Simulated. It checks whether email, SMS or a messenger really…"
 og_image = "social/en/connector-provider-health-observer.png"
 path = "en/connectors/detection/provider-health-observer/"
+readers = ["self-hosters", "conflict-zones", "journalists"]
 role = "observer"
 role_label = "observation"
 role_text = "Watches whether the channels and the watching itself worked. Without it, silence is only unknown."
@@ -29,6 +30,7 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "When mail or the SMS gateway is down, silence does not count"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."

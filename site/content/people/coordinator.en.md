@@ -25,8 +25,10 @@ og_image = "social/en/people-coordinator.png"
 path = "en/people/coordinator/"
 portrait = "gen/person-coordinator.svg"
 position = [3, 7]
+readers = ["everyone"]
 steps = ["The friends' quorum is met on a safe path to an effect; the plan opens a round.", 'Each coordinator signs "proceed" or "hold", bound to the same six values.', """Enough matching "proceed" votes before the round's deadline mean agreement; otherwise another round follows.""", "After the last failed round the plan pauses."]
 title_tag = "Coordinator (a plan server): checks that everyone sees the same"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

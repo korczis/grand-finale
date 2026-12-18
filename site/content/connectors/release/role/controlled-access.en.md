@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: controlled access · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Sends nothing: it opens access the recipient uses themselves, limited and…"
 og_image = "social/en/facet-release-role-controlled-access.png"
 path = "en/connectors/release/role/controlled-access/"
+readers = ["everyone"]
 title_tag = "What it does: controlled access · Release connectors"
 value = "controlled-access"
 value_label = "controlled access"
 value_text = "Sends nothing: it opens access the recipient uses themselves, limited and recorded."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

@@ -17,7 +17,9 @@ lang = "cs"
 og_alt = "Vratnost · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jestli jde účinek vzít zpět. Co vrátit nejde, potřebuje silnější důkazy a delší ochrannou lhůtu…"
 og_image = "social/cs/facet-release-reversibility.png"
 path = "konektory/predani/vratnost/"
+readers = ["everyone"]
 title_tag = "Vratnost · Konektory předání · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

@@ -18,9 +18,11 @@ model_path = "en/architecture/plan-model/"
 og_alt = "How it works – A Grand Finale card illustrating the made-up people the page is for: One cycle step by step: check-in, window, verified silence, friends, node agreement, the hold. What you decide and…"
 og_image = "social/en/page-how.png"
 path = "en/how-it-works/"
+readers = ["everyone"]
 reference = "silent-release"
 rules_path = "en/rules/"
 title_tag = "How it works · Grand Finale"
+view = "flow"
 
 [[extra.cases]]
 end = "confirmed"

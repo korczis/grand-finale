@@ -22,6 +22,7 @@ lead = "The plan starts one workflow you authorized in advance, such as safely s
 og_alt = "Running one pre-authorized automated workflow – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan starts one workflow you authorized in advance, such as safely…"
 og_image = "social/en/connector-authorized-workflow.png"
 path = "en/connectors/release/authorized-workflow-execution/"
+readers = ["self-hosters", "whistleblowers"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Running one pre-authorized automated workflow · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "restricted"
 

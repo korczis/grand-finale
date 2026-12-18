@@ -21,6 +21,7 @@ lead = "Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běž
 og_alt = "Potvrzení zprávou podepsanou klíčem peněženky – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Odpovíš na výzvu zprávou podepsanou klíčem své peněženky. Běžná…"
 og_image = "social/cs/connector-blockchain-signed-message.png"
 path = "konektory/detekce/podepsana-zprava-na-blockchainu/"
+readers = ["self-hosters"]
 role = "authenticator"
 role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
@@ -29,6 +30,7 @@ sensitivity_label = "střední citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Potvrzení zprávou podepsanou klíčem peněženky · Grand Finale"
+view = "reference"
 
 [extra.adapter]
 id = "channel.chain"

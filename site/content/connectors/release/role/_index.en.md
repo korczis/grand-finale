@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "What it does · Release connectors – A Grand Finale card illustrating the made-up people the page is for: What the connector does in the plan: it carries, proves, attests, watches, delivers or…"
 og_image = "social/en/facet-release-role.png"
 path = "en/connectors/release/role/"
+readers = ["everyone"]
 title_tag = "What it does · Release connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

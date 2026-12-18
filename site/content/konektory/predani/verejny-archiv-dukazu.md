@@ -22,6 +22,7 @@ lead = "Očištěný soubor důkazů s otisky ke každému souboru, zveřejněn�
 og_alt = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Očištěný soubor důkazů s otisky ke každému souboru…"
 og_image = "social/cs/connector-public-evidence-archive.png"
 path = "konektory/predani/verejny-archiv-dukazu/"
+readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Veřejný archiv důkazů s otisky, za nejpřísnějších podmínek"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

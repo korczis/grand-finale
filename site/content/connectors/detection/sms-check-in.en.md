@@ -21,6 +21,7 @@ lead = "The challenge comes as a text message and you reply with the code in it.
 og_alt = "SMS check-in: reply with the code from the challenge – A Grand Finale card illustrating the made-up people the page is for: Simulated. The challenge comes as a text message and you reply with the…"
 og_image = "social/en/connector-sms-check-in.png"
 path = "en/connectors/detection/sms-check-in/"
+readers = ["family-friends", "digital-legacy", "conflict-zones", "living-alone", "solo-travellers", "walking-home"]
 role = "transport"
 role_label = "transport"
 role_text = "Carries the challenge out and the reply back. It proves nothing by itself; it only carries."
@@ -29,6 +30,7 @@ sensitivity_label = "low sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "SMS check-in: reply with the code from the challenge"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."

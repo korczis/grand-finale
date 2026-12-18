@@ -21,9 +21,11 @@ og_alt = "Když vypadne infrastruktura a pak se obnoví – Karta Grand Finale s
 og_image = "social/cs/audience-conflict-zones.png"
 path = "pro-koho/konfliktni-oblasti/"
 portrait = "img/persona-conflict-zones.webp"
+readers = ["conflict-zones"]
 steps = ["Server C je nedostupný, server B potvrzuje starší stav důkazů.", "První kolo do svého termínu selže, protože servery vidí každý něco jiného.", "Síť se obnoví; ve druhém kole vidí dva ze tří serverů stejný stav a shodnou se.", "Uplyne 24hodinová ochranná lhůta bez odvolání a proběhne simulovaný účinek."]
 templates = []
 title_tag = "Když vypadne infrastruktura a pak se obnoví · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -323,6 +325,12 @@ title = "Nezávislé servery, které si provozuješ sám"
 path = "funkce/simulator/"
 text = "Testovací klíče jsou veřejné a neplatí pro žádnou službu."
 title = "Simulátor s virtuálním časem"
+
+[extra.opens]
+label = "Příběh"
+path = "scenare/obnova-po-ztrate-spojeni/?view=story"
+title = "Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Sdílí: Nedosažená shoda serverů vede na pauzu · Shoda serverů na stejném stavu · Nezávislé servery, které si provozuješ sám · Simulátor s virtuálním časem"

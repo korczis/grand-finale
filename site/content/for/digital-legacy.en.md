@@ -21,8 +21,10 @@ og_alt = "A digital legacy you stay in control of – A Grand Finale card illust
 og_image = "social/en/audience-digital-legacy.png"
 path = "en/for/digital-legacy/"
 portrait = "img/persona-digital-legacy.webp"
+readers = ["digital-legacy"]
 steps = ["Every 14 days a challenge goes out to Jana by e-mail, SMS and in a Git repository (only simulated today).", "Jana does not answer for seven days, although all three ways to reach her verifiably worked.", "The plan asks three of her friends; two of three attest they could not reach her.", "Two of three nodes agree, a 24-hour hold passes, and her brother receives the archive (simulated for now)."]
 title_tag = "A digital legacy you stay in control of · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -532,6 +534,12 @@ title = "Encrypted bundle handover"
 path = "en/features/escalation-and-grace/"
 text = "A rule sees no clock and nothing outside the plan, so nobody can sway it from outside."
 title = "Escalation and grace periods"
+
+[extra.opens]
+label = "Story"
+path = "en/use-cases/digital-archive-handover/?view=story"
+title = "Passing a digital archive to a designated recipient"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Separate conditions per effect · Escalation and grace periods"

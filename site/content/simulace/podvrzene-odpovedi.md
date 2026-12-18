@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Podvržená a znovu použitá odpověď – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Podvržená a znovu použitá odpověď: počet kroků 21, výsledek „pauza“. Stejný engine jako…"
 og_image = "social/cs/simulation-forged-replies.png"
 path = "simulace/podvrzene-odpovedi/"
+readers = ["family-friends"]
 timeline_alt = "Časová osa (odvozená ze simulace): Podvržená a znovu použitá odpověď"
 title_tag = "Simulace: Podvržená a znovu použitá odpověď · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

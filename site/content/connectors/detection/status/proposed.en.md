@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Status: proposed · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Designed in words, nothing built yet. It describes what the connector would do, not what…"
 og_image = "social/en/facet-detection-status-proposed.png"
 path = "en/connectors/detection/status/proposed/"
+readers = ["everyone"]
 title_tag = "Status: proposed · Detection connectors · Grand Finale"
 value = "proposed"
 value_label = "proposed"
 value_text = "Designed in words, nothing built yet. It describes what the connector would do, not what it can already do."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

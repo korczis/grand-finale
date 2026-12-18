@@ -22,6 +22,7 @@ lead = "A short SMS tells a named person that something is waiting for them and 
 og_alt = "An SMS that says where to collect a message securely – A Grand Finale card illustrating the made-up people the page is for: Documented. A short SMS tells a named person that something is waiting for…"
 og_image = "social/en/connector-sms-retrieval-notice.png"
 path = "en/connectors/release/sms-retrieval-notice/"
+readers = ["family-friends", "conflict-zones", "digital-legacy", "walking-home"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "medium sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "An SMS that says where to collect a message securely"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

@@ -17,7 +17,9 @@ og_alt = "Choose the recipient, boundaries and right to cancel – A Grand Final
 og_image = "social/en/lesson-recipient-and-control.png"
 path = "en/academy/recipient-and-control/"
 prompt = "Checks have passed, but a valid cancellation arrives during the hold. Should delivery continue?"
+readers = ["digital-legacy", "whistleblowers"]
 title_tag = "Choose the recipient, boundaries and right to cancel"
+view = "story"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."

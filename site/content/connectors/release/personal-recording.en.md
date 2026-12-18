@@ -22,6 +22,7 @@ lead = "Record a voice or video message for one person. They receive it once the
 og_alt = "A voice or video message for your people, for later – A Grand Finale card illustrating the made-up people the page is for: Documented. Record a voice or video message for one person. They receive it…"
 og_image = "social/en/connector-personal-recording.png"
 path = "en/connectors/release/personal-recording/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "A voice or video message for your people, for later"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

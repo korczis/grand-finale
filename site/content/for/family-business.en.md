@@ -21,9 +21,11 @@ og_alt = "A family business: a late reply breaks nothing – A Grand Finale card
 og_image = "social/en/audience-family-business.png"
 path = "en/for/family-business/"
 portrait = "img/persona-family-business.webp"
+readers = ["family-business"]
 steps = ["The challenge goes out by e-mail, SMS and in a Git repository (only simulated today).", "Ester has a full workshop and does not answer for 7 days, although the ways to her verifiably worked.", "The plan asks three friends. Ana signs after only 2 hours that she could not contact Ester.", "Ester signs her answer 1 day after the deadline. It is late but valid: the cycle closes and nothing is handed over."]
 templates = []
 title_tag = "A family business: a late reply breaks nothing · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.also]]
@@ -186,6 +188,12 @@ title = "Escalation and grace periods"
 path = "en/features/trusted-contacts/"
 text = "Rotating friends' keys mid-cycle is a design."
 title = "Trusted contacts"
+
+[extra.opens]
+label = "Story"
+path = "en/use-cases/late-reply/?view=story"
+title = "A late reply stops the cycle"
+view = "story"
 
 [[extra.related_audiences]]
 description = "Shares: A late reply stops the cycle · The hold and the stand-down · Escalation and grace periods"

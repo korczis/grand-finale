@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: node agreement · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Several independent nodes must reach the same conclusion. Machines agreeing…"
 og_image = "social/en/facet-detection-role-agreement.png"
 path = "en/connectors/detection/role/agreement/"
+readers = ["everyone"]
 title_tag = "What it does: node agreement · Detection connectors"
 value = "agreement"
 value_label = "node agreement"
 value_text = "Several independent nodes must reach the same conclusion. Machines agreeing is not people attesting."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

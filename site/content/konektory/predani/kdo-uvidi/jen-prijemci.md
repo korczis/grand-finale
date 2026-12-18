@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Kdo uvidí: jen příjemci · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Výsledek uvidí jen lidé, které jsi jmenovitě určil. Šifrování pro ně je zatím…"
 og_image = "social/cs/facet-release-visibility-recipients.png"
 path = "konektory/predani/kdo-uvidi/jen-prijemci/"
+readers = ["everyone"]
 title_tag = "Kdo uvidí: jen příjemci · Konektory předání · Grand Finale"
 value = "recipients"
 value_label = "jen příjemci"
 value_text = "Výsledek uvidí jen lidé, které jsi jmenovitě určil. Šifrování pro ně je zatím návrh."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

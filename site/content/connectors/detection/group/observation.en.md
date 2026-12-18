@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Technical observation · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: What watches the windows, the channels and the servers, and what it may not…"
 og_image = "social/en/facet-detection-group-observation.png"
 path = "en/connectors/detection/group/observation/"
+readers = ["everyone"]
 title_tag = "Group: Technical observation · Detection connectors"
 value = "observation"
 value_label = "Technical observation"
 value_text = "What watches the windows, the channels and the servers, and what it may not conclude. Without it, silence is only unknown."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

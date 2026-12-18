@@ -21,6 +21,7 @@ lead = "Přátelé, které sis vybral předem, podepíšou, co o tobě vědí: m
 og_alt = "Když se neozveš: potvrzení od přátel, kterým věříš – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Přátelé, které sis vybral předem, podepíšou, co o tobě vědí…"
 og_image = "social/cs/connector-trusted-friend-attestation.png"
 path = "konektory/detekce/potvrzeni-od-duveryhodnych-pratel/"
+readers = ["family-friends", "digital-legacy", "journalists", "conflict-zones", "maintainers-founders", "living-alone", "family-business", "solo-travellers", "human-rights-defenders"]
 role = "attestation"
 role_label = "svědectví člověka"
 role_text = "Člověk, kterému věříš, podepíše, co ví: že tě zastihl, nebo že ne. Je to svědectví, ne rozhodnutí."
@@ -29,6 +30,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Když se neozveš: potvrzení od přátel, kterým věříš · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."

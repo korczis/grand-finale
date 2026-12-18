@@ -22,6 +22,7 @@ lead = "Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenované
 og_alt = "Předání PGP a kryptografických klíčů nástupci – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Soukromý PGP nebo jiný kryptografický klíč předáš jen jmenovanému…"
 og_image = "social/cs/connector-crypto-key-handover.png"
 path = "konektory/predani/predani-kryptografickych-klicu/"
+readers = ["digital-legacy"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Předání PGP a kryptografických klíčů nástupci · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

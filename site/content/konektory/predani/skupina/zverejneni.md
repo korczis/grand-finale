@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Zveřejnění · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Weby, příspěvky, dokumenty a archivy pro kohokoli. Zveřejnění nejde vzít zpět, proto…"
 og_image = "social/cs/facet-release-group-publication.png"
 path = "konektory/predani/skupina/zverejneni/"
+readers = ["everyone"]
 title_tag = "Skupina: Zveřejnění · Konektory předání · Grand Finale"
 value = "publication"
 value_label = "Zveřejnění"
 value_text = "Weby, příspěvky, dokumenty a archivy pro kohokoli. Zveřejnění nejde vzít zpět, proto má nejpřísnější podmínky."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

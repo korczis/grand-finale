@@ -22,6 +22,7 @@ lead = "Chosen albums and videos go to the people you name once the plan passes 
 og_alt = "Family photos and videos for your people, when you no longer can – A Grand Finale card illustrating the made-up people the page is for: Simulated. Chosen albums and videos go to the people you name…"
 og_image = "social/en/connector-photo-video-delivery.png"
 path = "en/connectors/release/photo-and-video-delivery/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "simulated"
 status_label = "simulated"
 title_tag = "Family photos and videos for your people, when you no longer can"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

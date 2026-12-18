@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Messages and notices · Release connectors – A Grand Finale card illustrating the made-up people the page is for: What tells a named person that something happened: an email, an SMS, a…"
 og_image = "social/en/facet-release-group-messages.png"
 path = "en/connectors/release/group/messages/"
+readers = ["everyone"]
 title_tag = "Group: Messages and notices · Release connectors · Grand Finale"
 value = "messages"
 value_label = "Messages and notices"
 value_text = "What tells a named person that something happened: an email, an SMS, a messenger note or a team alert."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

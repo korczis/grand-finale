@@ -17,7 +17,9 @@ og_alt = "Ticho není důkaz: co když vypadne spojení? – Karta Grand Finale 
 og_image = "social/cs/lesson-unknown-is-a-state.png"
 path = "akademie/ticho-a-nejistota/"
 prompt = "SMS brána byla mimo provoz a nikdo neodpověděl. Je důvod zahájit předání?"
+readers = ["journalists", "conflict-zones"]
 title_tag = "Ticho není důkaz: co když vypadne spojení? · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Tomáš je na reportáži, když uprostřed týdne přestane fungovat brána, kterou mu chodí SMS."

@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Pozdní odpověď cyklus zastaví – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Pozdní odpověď cyklus zastaví: počet kroků 9, výsledek „čeká“. Stejný engine jako příkazová…"
 og_image = "social/cs/simulation-late-reply.png"
 path = "simulace/pozdni-odpoved/"
+readers = ["digital-legacy"]
 timeline_alt = "Časová osa (odvozená ze simulace): Pozdní odpověď cyklus zastaví"
 title_tag = "Simulace: Pozdní odpověď cyklus zastaví · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."

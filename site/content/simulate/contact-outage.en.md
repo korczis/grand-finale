@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "Contact outage: unknown, not escalation – A Grand Finale card illustrating the made-up people the page is for: Contact outage: unknown, not escalation: 4 steps, outcome “paused”. The command line's…"
 og_image = "social/en/simulation-contact-outage.png"
 path = "en/simulate/contact-outage/"
+readers = ["away-for-a-while"]
 timeline_alt = "Timeline (derived from the simulation): Contact outage: unknown, not escalation"
 title_tag = "Simulation: Contact outage: unknown, not escalation"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."

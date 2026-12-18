@@ -25,8 +25,10 @@ og_alt = "Svědectví přítele: zastihl tě, nebo nezastihl? – Karta Grand Fi
 og_image = "social/cs/activity-attestation-received.png"
 path = "udalosti/svedectvi-pritele/"
 position = [7, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Svědectví přítele: zastihl tě, nebo nezastihl? · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

@@ -19,9 +19,11 @@ og_alt = "Threat model and privacy – A Grand Finale card illustrating the made
 og_image = "social/en/architecture-threat-model.png"
 path = "en/architecture/threat-model/"
 question = "What does Grand Finale protect against, and what not?"
+readers = ["self-hosters", "maintainers-founders"]
 status = "proposed"
 status_label = "proposed"
 title_tag = "Threat model and privacy · Grand Finale"
+view = "developer"
 
 [extra.adr]
 id = "0009"

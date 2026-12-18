@@ -27,7 +27,7 @@ specific reader, and never sells more than the evidence supports.
 
 | # | Line | Check | Lands with |
 |---|---|---|---|
-| 1 | Audience first: every page declares audience and view; the landing routes each audience to its default view | `gf.page-declares-audience-and-view`, `gf.audience-default-view`, `gf.audience-coverage` | I0044, I0045 |
+| 1 | Audience first: every page declares audience and view; the landing routes each audience to its default view | `gf.page-declares-audience-and-view`, `gf.audience-default-view` (both in `tests/e2e/audience-view.spec.mjs`; `view_problems` in `xtask/src/site.rs`), `gf.audience-coverage` | I0044, I0045 |
 | 2 | One scenario, many views (story, flow, timeline, decision table, audit, legal, developer) from one source, `?view=` deep links | `gf.scenario-has-views`, `gf.views-share-one-source` | I0046 |
 | 3 | One scenario, many formats (JSON, Markdown, iCal, checklist, print handover, Czech notary inventory), no secret in any | `gf.scenario-has-derived-formats`, `gf.no-secrets-in-formats`, `gf.print-is-self-sufficient` | I0047 |
 | 4 | Status is derived, never implied: the seven labels of `project.honest-status`, one evidence dashboard | `gf.claim-has-status-badge`, `gf.status-is-evidenced`, `gf.evidence-dashboard-complete` | I0048 |

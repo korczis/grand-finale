@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "A planned absence: a stand-down ahead is not enough – A Grand Finale card illustrating the made-up people the page is for: A planned absence: a stand-down ahead is not enough: 23 steps, outcome…"
 og_image = "social/en/simulation-planned-absence.png"
 path = "en/simulate/planned-absence/"
+readers = ["solo-travellers"]
 timeline_alt = "Timeline (derived from the simulation): A planned absence: a stand-down ahead is not enough"
 title_tag = "Simulation: A planned absence: a stand-down ahead is not enough"
+view = "flow"
 
 [[extra.counter]]
 path = "en/simulate/contact-outage/"

@@ -22,6 +22,7 @@ lead = "A private PGP or other cryptographic key goes only to a named recipient,
 og_alt = "Handing over PGP and cryptographic keys to a successor – A Grand Finale card illustrating the made-up people the page is for: Proposed. A private PGP or other cryptographic key goes only to a named…"
 og_image = "social/en/connector-crypto-key-handover.png"
 path = "en/connectors/release/cryptographic-key-handover/"
+readers = ["digital-legacy"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Handing over PGP and cryptographic keys to a successor"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

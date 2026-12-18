@@ -14,7 +14,7 @@ function page(lang, p, alt, over = {}) {
     kind: 'page', lang, alt_lang: lang === 'cs' ? 'en' : 'cs', path: p, alt,
     title_tag: `Title ${p || 'home'} · GF`, crumbs: [{ label: 'Home', path: '' }],
     og_image: `social/${lang}/page-${(p || 'home').replace(/\W/g, '')}.png`,
-    og_alt: `The card of ${p || 'home'} in ${lang}`, tags: [{ id: 'topic', title: 'Topic', path: 'topics/topic/' }], ...over.extra,
+    og_alt: `The card of ${p || 'home'} in ${lang}`, tags: [{ id: 'topic', title: 'Topic', path: 'topics/topic/' }], readers: ['everyone'], view: 'reference', ...over.extra,
   };
   const top = { title: `Title ${p}`, description: `${DESC} ${lang} ${p}`, template: 'page.html', ...over.top };
   const toml = (v) => JSON.stringify(v);
@@ -55,6 +55,8 @@ test('each kind of bad page is refused with its reason', () => {
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { top: { surprise: 1 } }) }, /must NOT have additional properties 'surprise'/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { og_image: 'social/cs/X.png' } }) }, /og_image must match pattern/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { tags: undefined } }) }, /must have required property 'tags'/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { readers: undefined } }) }, /must have required property 'readers'/],
+    [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { view: 'poster' } }) }, /view must be equal to one of the allowed values/],
     [{ ...SOUND, 'b.md': page('cs', 'b/', 'en/b/', { extra: { tags: [{ id: 'x', title: 'Topic', path: 'Bad Path' }] } }) }, /tags\/0\/path must match pattern/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { alt_lang: 'cs' } }), 'en/_index.md': page('en', 'en/', '') }, /alt_lang equals lang/],
     [{ '_index.md': page('cs', '', 'en/', { extra: { og_image: 'social/en/x.png' } }), 'en/_index.md': page('en', 'en/', '') }, /not in the page's language/],

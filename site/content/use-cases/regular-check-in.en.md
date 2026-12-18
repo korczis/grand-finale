@@ -20,12 +20,14 @@ og_alt = "A regular check-in: you answer and nothing happens – A Grand Finale 
 og_image = "social/en/use-case-regular-check-in.png"
 outcome = "The window ends confirmed, the [cycle closes](/grand-finale/en/glossary/#complete), the [friends](/grand-finale/en/glossary/#friend) hear nothing and nothing is sent."
 path = "en/use-cases/regular-check-in/"
+readers = ["living-alone", "walking-home"]
 recipients = "Nobody receives anything; neither friends nor recipients learn about the cycle."
 sim_path = "en/simulate/regular-check-in/"
 situation = "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code."
 table = [["Normal course", "The principal receives a challenge by e-mail, SMS and in a Git repository and answers within the window with a signed commit or the challenge code.", "The window ends confirmed, the cycle closes, the friends hear nothing and nothing is sent.", ["The cycle closes calmly"]], ["Exception", "A reply to an old challenge", "Not counted; the window keeps running", ["The cycle keeps running"]], ["Exception", "Only activity (a commit without the challenge signature)", "Confirms nothing; the window keeps running", ["The cycle keeps running"]]]
 timeline_alt = "Timeline (derived from the simulation): A regular check-in: you answer and nothing happens"
 title_tag = "A regular check-in: you answer and nothing happens · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

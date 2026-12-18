@@ -17,7 +17,9 @@ lang = "cs"
 og_alt = "Citlivost · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Jak velká škoda by vznikla, kdyby se signál nebo obsah dostal do nepovolaných rukou. Čím vyšší…"
 og_image = "social/cs/facet-detection-sensitivity.png"
 path = "konektory/detekce/citlivost/"
+readers = ["everyone"]
 title_tag = "Citlivost · Konektory detekce · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

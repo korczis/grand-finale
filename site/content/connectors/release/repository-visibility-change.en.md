@@ -22,6 +22,7 @@ lead = "A private repository goes public only when the plan allows it and it pas
 og_alt = "Making a private repository public if you go silent – A Grand Finale card illustrating the made-up people the page is for: Proposed. A private repository goes public only when the plan allows it and…"
 og_image = "social/en/connector-repository-visibility.png"
 path = "en/connectors/release/repository-visibility-change/"
+readers = ["self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Making a private repository public if you go silent"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

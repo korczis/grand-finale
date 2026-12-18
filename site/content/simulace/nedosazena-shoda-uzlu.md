@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Nedosažená shoda serverů vede na pauzu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Nedosažená shoda serverů vede na pauzu: počet kroků 18, výsledek „pauza“. Stejný engine…"
 og_image = "social/cs/simulation-no-node-agreement.png"
 path = "simulace/nedosazena-shoda-uzlu/"
+readers = ["conflict-zones"]
 timeline_alt = "Časová osa (odvozená ze simulace): Nedosažená shoda serverů vede na pauzu"
 title_tag = "Simulace: Nedosažená shoda serverů vede na pauzu · Grand Finale"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Pochop roli důvěryhodných osob, rozdíl mezi jejich svědectvím a shodou serverů a proč musí být obojí nezávislé."

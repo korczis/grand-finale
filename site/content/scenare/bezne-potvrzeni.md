@@ -20,12 +20,14 @@ og_alt = "Běžné potvrzení: odpovíš a nic se neděje – Karta Grand Finale
 og_image = "social/cs/use-case-regular-check-in.png"
 outcome = "Okno skončí [potvrzením](/grand-finale/slovnik/#confirmation), [cyklus se uzavře](/grand-finale/slovnik/#complete), [přátelé](/grand-finale/slovnik/#friend) se nic nedozví a nic se neodešle."
 path = "scenare/bezne-potvrzeni/"
+readers = ["living-alone", "walking-home"]
 recipients = "Nikdo nic nedostane; přátelé ani příjemci se o cyklu nedozví."
 sim_path = "simulace/bezne-potvrzeni/"
 situation = "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy."
 table = [["Běžný průběh", "Dostaneš výzvu e-mailem, SMS a do Git repozitáře a během okna odpovíš podepsaným commitem nebo kódem z výzvy.", "Okno skončí potvrzením, cyklus se uzavře, přátelé se nic nedozví a nic se neodešle.", ["Cyklus se v klidu uzavře"]], ["Výjimka", "Odpověď na starou výzvu", "Nepočítá se, okno běží dál", ["Cyklus běží dál"]], ["Výjimka", "Jen aktivita (commit bez podpisu výzvy)", "Nepotvrzuje, okno běží dál", ["Cyklus běží dál"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Běžné potvrzení: odpovíš a nic se neděje"
 title_tag = "Běžné potvrzení: odpovíš a nic se neděje · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

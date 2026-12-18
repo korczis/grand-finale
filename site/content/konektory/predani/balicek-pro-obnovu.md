@@ -22,6 +22,7 @@ lead = "Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíč
 og_alt = "Šifrovaný balíček pro obnovu přístupů – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Popsáno. Všechno, co nástupce potřebuje k převzetí účtů, v jednom balíčku zašifrovaném…"
 og_image = "social/cs/connector-recovery-package.png"
 path = "konektory/predani/balicek-pro-obnovu/"
+readers = ["digital-legacy", "family-friends", "self-hosters"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "kritická citlivost"
 status = "documented"
 status_label = "popsáno"
 title_tag = "Šifrovaný balíček pro obnovu přístupů · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

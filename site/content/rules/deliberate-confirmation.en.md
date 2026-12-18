@@ -19,9 +19,11 @@ lang = "en"
 og_alt = "A deliberate confirmation closes the cycle – A Grand Finale card illustrating the made-up people the page is for: A confirmation counts only when it answers a fresh challenge of this plan, cycle and…"
 og_image = "social/en/rule-deliberate-confirmation.png"
 path = "en/rules/deliberate-confirmation/"
+readers = ["living-alone", "family-business", "researchers", "human-rights-defenders"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "A deliberate confirmation closes the cycle · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

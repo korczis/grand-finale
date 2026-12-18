@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Sensitivity: critical sensitivity · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: A leak would be irreversible and could endanger people or whole…"
 og_image = "social/en/facet-detection-sensitivity-critical.png"
 path = "en/connectors/detection/sensitivity/critical/"
+readers = ["everyone"]
 title_tag = "Sensitivity: critical sensitivity · Detection connectors"
 value = "critical"
 value_label = "critical sensitivity"
 value_text = "A leak would be irreversible and could endanger people or whole systems. So: the strictest conditions, the narrowest circle."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

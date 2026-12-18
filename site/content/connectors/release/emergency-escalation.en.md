@@ -22,6 +22,7 @@ lead = "When you are silent on healthy channels, the plan asks your emergency co
 og_alt = "Alerting your emergency contact when you stop answering – A Grand Finale card illustrating the made-up people the page is for: Documented. When you are silent on healthy channels, the plan asks your…"
 og_image = "social/en/connector-emergency-escalation.png"
 path = "en/connectors/release/emergency-escalation/"
+readers = ["family-friends", "conflict-zones", "digital-legacy", "living-alone", "walking-home", "solo-travellers"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "notification"
@@ -32,6 +33,7 @@ sensitivity_label = "high sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "Alerting your emergency contact when you stop answering"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

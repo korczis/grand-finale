@@ -14,7 +14,9 @@ og_alt = "Simulace – Karta Grand Finale s ilustrací vymyšlených lidí, pro 
 og_image = "social/cs/page-simulate.png"
 path = "simulace/"
 plan = "sim/plan.json"
+readers = ["everyone"]
 title_tag = "Simulace · Grand Finale"
+view = "overview"
 wasm = "wasm/gf_wasm.wasm"
 
 [[extra.crumbs]]

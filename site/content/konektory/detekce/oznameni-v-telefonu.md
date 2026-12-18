@@ -21,6 +21,7 @@ lead = "Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčen
 og_alt = "Potvrzení přes oznámení v mobilu jedním dotykem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Výzva se ti ukáže jako oznámení v telefonu a potvrdíš ji odemčením a…"
 og_image = "social/cs/connector-mobile-push.png"
 path = "konektory/detekce/oznameni-v-telefonu/"
+readers = ["family-friends", "digital-legacy", "walking-home", "solo-travellers"]
 role = "transport"
 role_label = "přenos"
 role_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení přes oznámení v mobilu jedním dotykem · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."

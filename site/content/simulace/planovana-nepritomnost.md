@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Plánovaná nepřítomnost: odvolání předem nestačí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Plánovaná nepřítomnost: odvolání předem nestačí: počet kroků 23, výsledek…"
 og_image = "social/cs/simulation-planned-absence.png"
 path = "simulace/planovana-nepritomnost/"
+readers = ["solo-travellers"]
 timeline_alt = "Časová osa (odvozená ze simulace): Plánovaná nepřítomnost: odvolání předem nestačí"
 title_tag = "Simulace: Plánovaná nepřítomnost: odvolání předem nestačí"
+view = "flow"
 
 [[extra.counter]]
 path = "simulace/vypadek-kontaktu/"

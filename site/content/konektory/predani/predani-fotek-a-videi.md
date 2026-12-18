@@ -22,6 +22,7 @@ lead = "Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde vš
 og_alt = "Rodinné fotky a videa pro blízké, až nebudeš moct – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Vybraná alba a videa dostanou jmenovaní blízcí, až plán projde…"
 og_image = "social/cs/connector-photo-video-delivery.png"
 path = "konektory/predani/predani-fotek-a-videi/"
+readers = ["digital-legacy", "family-friends"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Rodinné fotky a videa pro blízké, až nebudeš moct · Grand Finale"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 

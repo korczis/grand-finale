@@ -19,12 +19,14 @@ og_alt = "Nedosažená shoda serverů vede na pauzu – Karta Grand Finale s ilu
 og_image = "social/cs/use-case-no-node-agreement.png"
 outcome = "Obě kola selžou po termínu; [plán](/grand-finale/slovnik/#plan) se pozastaví."
 path = "scenare/nedosazena-shoda-uzlu/"
+readers = ["conflict-zones", "self-hosters", "maintainers-founders"]
 recipients = "Příjemci nic nedostanou."
 sim_path = "simulace/nedosazena-shoda-uzlu/"
 situation = "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole."
 table = [["Běžný průběh", "Přátelé dosáhli shody, ale servery B a C neodpovídají v žádném kole.", "Obě kola selžou po termínu; plán se pozastaví.", ["Systém se zastaví a čeká na člověka"]], ["Výjimka", "Jeden server se vrátí v kole 1", "Shoda 2 ze 3, pokračuje se", ["Dojde k předání (simulace)"]]]
 timeline_alt = "Časová osa (odvozená ze simulace): Nedosažená shoda serverů vede na pauzu"
 title_tag = "Nedosažená shoda serverů vede na pauzu · Grand Finale"
+view = "story"
 views = ["story", "a4", "flow", "timeline", "decisions", "audit", "legal", "developer"]
 
 [[extra.academy_links]]

@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Neznámý stav není mlčení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Uplynulé okno se počítá jako ověřené mlčení jen tehdy, když jsou kanály po celé okno prokazatelně…"
 og_image = "social/cs/rule-unknown-is-not-silence.png"
 path = "pravidla/neznamy-stav/"
+readers = ["away-for-a-while", "journalists", "conflict-zones", "living-alone", "walking-home"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Neznámý stav není mlčení · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."

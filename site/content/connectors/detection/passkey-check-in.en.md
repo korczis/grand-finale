@@ -21,6 +21,7 @@ lead = "Check in on the plan's page with a passkey: your fingerprint, face or a 
 og_alt = "Checking in with a passkey, no password – A Grand Finale card illustrating the made-up people the page is for: Proposed. Check in on the plan's page with a passkey: your fingerprint, face or a…"
 og_image = "social/en/connector-passkey-webauthn.png"
 path = "en/connectors/detection/passkey-check-in/"
+readers = ["journalists", "human-rights-defenders"]
 role = "authenticator"
 role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Checking in with a passkey, no password · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

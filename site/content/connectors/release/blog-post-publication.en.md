@@ -22,6 +22,7 @@ lead = "The plan publishes a post you prepared and approved in advance on your b
 og_alt = "A prepared blog or CMS post, published by your plan – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan publishes a post you prepared and approved in advance on…"
 og_image = "social/en/connector-blog-post.png"
 path = "en/connectors/release/blog-post-publication/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A prepared blog or CMS post, published by your plan"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

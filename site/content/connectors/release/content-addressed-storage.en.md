@@ -22,6 +22,7 @@ lead = "The plan publishes prepared content to storage addressed by the content 
 og_alt = "Publishing to IPFS-like storage, where nothing can be deleted – A Grand Finale card illustrating the made-up people the page is for: Proposed. The plan publishes prepared content to storage addressed…"
 og_image = "social/en/connector-content-addressed-storage.png"
 path = "en/connectors/release/content-addressed-storage/"
+readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Publishing to IPFS-like storage, where nothing can be deleted"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

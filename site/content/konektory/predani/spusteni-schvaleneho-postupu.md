@@ -22,6 +22,7 @@ lead = "Plán spustí jeden předem schválený postup, třeba bezpečné vypnut
 og_alt = "Spuštění předem schváleného automatického postupu – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Plán spustí jeden předem schválený postup, třeba bezpečné vypnutí…"
 og_image = "social/cs/connector-authorized-workflow.png"
 path = "konektory/predani/spusteni-schvaleneho-postupu/"
+readers = ["self-hosters", "whistleblowers"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "state-change"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Spuštění předem schváleného automatického postupu · Grand Finale"
+view = "reference"
 visibility = "restricted"
 visibility_label = "omezený okruh"
 

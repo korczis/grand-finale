@@ -21,6 +21,7 @@ lead = "Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš. 
 og_alt = "Potvrzení přes SMS: odpověz kódem z výzvy – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Výzva ti přijde jako SMS a ty odpovíš kódem, který v ní najdeš…"
 og_image = "social/cs/connector-sms-check-in.png"
 path = "konektory/detekce/potvrzeni-sms/"
+readers = ["family-friends", "digital-legacy", "conflict-zones", "living-alone", "solo-travellers", "walking-home"]
 role = "transport"
 role_label = "přenos"
 role_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
@@ -29,6 +30,7 @@ sensitivity_label = "nízká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Potvrzení přes SMS: odpověz kódem z výzvy · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."

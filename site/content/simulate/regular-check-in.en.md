@@ -16,8 +16,10 @@ lang = "en"
 og_alt = "A regular check-in: you answer and nothing happens – A Grand Finale card illustrating the made-up people the page is for: A regular check-in: you answer and nothing happens: 10 steps, outcome…"
 og_image = "social/en/simulation-regular-check-in.png"
 path = "en/simulate/regular-check-in/"
+readers = ["living-alone"]
 timeline_alt = "Timeline (derived from the simulation): A regular check-in: you answer and nothing happens"
 title_tag = "Simulation: A regular check-in: you answer and nothing happens"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Learn why a valid response must answer a fresh challenge and why ordinary activity or scheduled posts cannot be trusted as proof."

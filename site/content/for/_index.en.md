@@ -14,7 +14,9 @@ notice = "The project is at the simulation stage: every channel and effect is si
 og_alt = "Who it is for – A Grand Finale card illustrating the made-up people the page is for: Stories of made-up people, from a family archive to a walk home at night. Each shows one decision of the plan and…"
 og_image = "social/en/page-audiences.png"
 path = "en/for/"
+readers = ["everyone"]
 title_tag = "Who it is for · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

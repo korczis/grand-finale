@@ -25,8 +25,10 @@ og_alt = "Cyklus uzavřen: jak skončil a co bude dál – Karta Grand Finale s 
 og_image = "social/cs/feedback-cycle-closed.png"
 path = "zpetna-vazba/cyklus-uzavren/"
 position = [3, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Cyklus uzavřen: jak skončil a co bude dál · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

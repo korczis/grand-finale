@@ -16,8 +16,10 @@ lang = "cs"
 og_alt = "Obnova po ztrátě spojení: neshoda serverů a nové kolo – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Obnova po ztrátě spojení: neshoda serverů a nové kolo: počet kroků 20…"
 og_image = "social/cs/simulation-recovery-after-outage.png"
 path = "simulace/obnova-po-ztrate-spojeni/"
+readers = ["conflict-zones"]
 timeline_alt = "Časová osa (odvozená ze simulace): Obnova po ztrátě spojení: neshoda serverů a nové kolo"
 title_tag = "Simulace: Obnova po ztrátě spojení: neshoda serverů a nové kolo"
+view = "flow"
 
 [[extra.academy_links]]
 description = "Rozliš uplynulou kontrolu se zdravými kanály od výpadku, ve kterém scházejí informace, a vyzkoušej bezpečné vyčkání."

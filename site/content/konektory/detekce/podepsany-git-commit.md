@@ -21,6 +21,7 @@ lead = "Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpov
 og_alt = "Potvrzení podepsaným Git commitem – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Ozveš se tak, jak stejně pracuješ: podepsaným commitem, který odpovídá na…"
 og_image = "social/cs/connector-git-signed-commit.png"
 path = "konektory/detekce/podepsany-git-commit/"
+readers = ["self-hosters", "journalists", "maintainers-founders"]
 role = "authenticator"
 role_label = "ověření identity"
 role_text = "Dokládá, že odpověď podepsal klíč, který patří tobě, a že odpovídá na tuto konkrétní výzvu."
@@ -29,6 +30,7 @@ sensitivity_label = "střední citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Potvrzení podepsaným Git commitem · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

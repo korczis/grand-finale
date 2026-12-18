@@ -21,8 +21,10 @@ og_alt = "Novinář v terénu: výpadek brány není mlčení – Karta Grand Fi
 og_image = "social/cs/audience-journalists.png"
 path = "pro-koho/novinari/"
 portrait = "img/persona-journalists.webp"
+readers = ["journalists"]
 steps = ["Výzva odejde všemi třemi kanály.", "SMS brána po dvou dnech padne, Git monitor mlčí.", "Okno vyprší bez odpovědi, ale ověřeně zdravý je jen e-mail.", "Stav je neznámý: plán se pozastaví, přátelé se neosloví a nic se nepředá."]
 title_tag = "Novinář v terénu: výpadek brány není mlčení · Grand Finale"
+view = "story"
 views = ["story", "a4"]
 
 [[extra.academy_links]]
@@ -522,6 +524,12 @@ title = "Pravidelné výzvy"
 path = "funkce/overeni-dukazu/"
 text = "Hlídání zdraví skutečných kanálů je zatím jen návrh."
 title = "Ověření důkazů"
+
+[extra.opens]
+label = "Průběh"
+path = "scenare/vypadek-kontaktu/?view=flow"
+title = "Výpadek kontaktu: neznámý stav místo eskalace"
+view = "flow"
 
 [[extra.related_audiences]]
 description = "Sdílí: Aktivita není potvrzení · Výpadek kontaktu: neznámý stav místo eskalace · Aktivita ani otevření odkazu nejsou potvrzení · Ověření důkazů · Pravidelné výzvy"

@@ -22,6 +22,7 @@ lead = "Připravená stránka nebo malý web, třeba vzpomínka, rozloučení ne
 og_alt = "Webová stránka, která vyjde, až to plán dovolí – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Připravená stránka nebo malý web, třeba vzpomínka, rozloučení nebo…"
 og_image = "social/cs/connector-static-website.png"
 path = "konektory/predani/zverejneni-webove-stranky/"
+readers = ["journalists"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Webová stránka, která vyjde, až to plán dovolí · Grand Finale"
+view = "reference"
 visibility = "public"
 visibility_label = "veřejné"
 

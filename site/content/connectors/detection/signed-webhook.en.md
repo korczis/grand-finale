@@ -21,6 +21,7 @@ lead = "Your own tool sends the answer to the challenge as a signed webhook when
 og_alt = "Checking in with a signed webhook from your own tool – A Grand Finale card illustrating the made-up people the page is for: Proposed. Your own tool sends the answer to the challenge as a signed…"
 og_image = "social/en/connector-signed-webhook.png"
 path = "en/connectors/detection/signed-webhook/"
+readers = ["self-hosters"]
 role = "authenticator"
 role_label = "authentication"
 role_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "Checking in with a signed webhook from your own tool"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."

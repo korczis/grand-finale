@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Co dělá: svědectví člověka · Konektory detekce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Člověk, kterému věříš, podepíše, co ví: že tě zastihl, nebo že ne. Je to…"
 og_image = "social/cs/facet-detection-role-attestation.png"
 path = "konektory/detekce/co-dela/svedectvi-cloveka/"
+readers = ["everyone"]
 title_tag = "Co dělá: svědectví člověka · Konektory detekce · Grand Finale"
 value = "attestation"
 value_label = "svědectví člověka"
 value_text = "Člověk, kterému věříš, podepíše, co ví: že tě zastihl, nebo že ne. Je to svědectví, ne rozhodnutí."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

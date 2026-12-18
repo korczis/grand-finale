@@ -14,7 +14,9 @@ lead = "U každé akce najdeš, kdo ji smí provést, do kdy, co způsobí a co 
 og_alt = "Akce – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Co může kdo v plánu udělat: potvrdit, že je v pořádku, podepsat svědectví, odvolat, zaregistrovat klíč nebo plán upravit."
 og_image = "social/cs/page-actions.png"
 path = "akce/"
+readers = ["everyone"]
 title_tag = "Akce · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

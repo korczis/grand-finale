@@ -25,8 +25,10 @@ og_alt = "Odvolání přijato: tvůj podpis cyklus zastaví – Karta Grand Fina
 og_image = "social/cs/activity-stand-down-received.png"
 path = "udalosti/odvolani-prijato/"
 position = [11, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Odvolání přijato: tvůj podpis cyklus zastaví · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"

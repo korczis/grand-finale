@@ -21,6 +21,7 @@ lead = "Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u z
 og_alt = "Potvrzení přes Telegram bota – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Navrženo. Bot ti v Telegramu pošle výzvu a ty odpovíš kódem z ní. Fajfky u zprávy ani tvůj stav…"
 og_image = "social/cs/connector-telegram-bot.png"
 path = "konektory/detekce/telegram-bot/"
+readers = ["family-friends", "conflict-zones", "journalists"]
 role = "transport"
 role_label = "přenos"
 role_text = "Doručí výzvu a přinese odpověď. Sám nic nedokazuje: jen přenáší."
@@ -30,6 +31,7 @@ simulated_by = []
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Potvrzení přes Telegram bota · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Janin plán požádá Anu o podpis, protože se Jana sedm dní neozvala."

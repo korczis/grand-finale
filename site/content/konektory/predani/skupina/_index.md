@@ -17,7 +17,9 @@ lang = "cs"
 og_alt = "Skupina · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Skupina říká, odkud signál přichází nebo co se předává. Konektory jedné skupiny řeší stejnou…"
 og_image = "social/cs/facet-release-group.png"
 path = "konektory/predani/skupina/"
+readers = ["everyone"]
 title_tag = "Skupina · Konektory předání · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Domů"

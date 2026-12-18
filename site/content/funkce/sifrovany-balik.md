@@ -31,9 +31,11 @@ og_alt = "Předání šifrovaného balíku – Karta Grand Finale s ilustrací v
 og_image = "social/cs/feature-encrypted-bundle.png"
 path = "funkce/sifrovany-balik/"
 questions = []
+readers = ["digital-legacy", "whistleblowers"]
 status = "proposed"
 status_label = "navrženo"
 title_tag = "Předání šifrovaného balíku · Grand Finale"
+view = "reference"
 
 [[extra.academy_links]]
 description = "Nauč se odlišit soukromé předání od zveřejnění a proč je třeba ochranná lhůta, přesná autorizace i prověření rizik."

@@ -22,6 +22,7 @@ lead = "Sensitive material encrypted for named recipients, whose key is released
 og_alt = "An encrypted evidence archive for an editor or a lawyer – A Grand Finale card illustrating the made-up people the page is for: Documented. Sensitive material encrypted for named recipients, whose key…"
 og_image = "social/en/connector-encrypted-archive.png"
 path = "en/connectors/release/encrypted-archive/"
+readers = ["journalists", "whistleblowers", "conflict-zones", "human-rights-defenders"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "critical sensitivity"
 status = "documented"
 status_label = "documented"
 title_tag = "An encrypted evidence archive for an editor or a lawyer"
+view = "reference"
 visibility = "recipients"
 visibility_label = "recipients only"
 

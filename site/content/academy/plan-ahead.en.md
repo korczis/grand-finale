@@ -17,7 +17,9 @@ og_alt = "Make your decisions before you make a plan – A Grand Finale card ill
 og_image = "social/en/lesson-plan-before-an-absence.png"
 path = "en/academy/plan-ahead/"
 prompt = "Your daughter should receive a letter and your brother the family archive. Should one decision govern both?"
+readers = ["digital-legacy", "family-friends"]
 title_tag = "Make your decisions before you make a plan · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Jana has been sorting the family archive for years and fears that one day it might be handed over by mistake."

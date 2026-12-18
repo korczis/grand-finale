@@ -18,10 +18,12 @@ lang = "cs"
 og_alt = "Skupina: Kód, repozitáře a infrastruktura · Konektory předání – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Repozitáře, vydání, webové stránky, domény a provozní příručky…"
 og_image = "social/cs/facet-release-group-code.png"
 path = "konektory/predani/skupina/kod-repozitare-a-infrastruktura/"
+readers = ["everyone"]
 title_tag = "Skupina: Kód, repozitáře a infrastruktura · Konektory předání"
 value = "code"
 value_label = "Kód, repozitáře a infrastruktura"
 value_text = "Repozitáře, vydání, webové stránky, domény a provozní příručky: kdo převezme projekt a co se smí zveřejnit."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

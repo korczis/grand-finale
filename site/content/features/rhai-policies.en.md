@@ -29,9 +29,11 @@ limits = "A rule has no way out, by design."
 og_alt = "Your own plan rules – A Grand Finale card illustrating the made-up people the page is for: When to escalate, how long to wait, how many friends must agree: you set it. The basic safeguards stay out…"
 og_image = "social/en/feature-rhai-policies.png"
 path = "en/features/rhai-policies/"
+readers = ["self-hosters"]
 status = "implemented"
 status_label = "implemented in the simulated core"
 title_tag = "Your own plan rules · Grand Finale"
+view = "reference"
 
 [[extra.audiences]]
 description = "Vít switches off two of three nodes in the simulation to see what the plan does before he trusts it with anything."

@@ -12,7 +12,9 @@ lang = "en"
 og_alt = "Use cases – A Grand Finale card illustrating the made-up people the page is for: Exactly how each scenario plays out: timeline, decision table, consequences for recipients and a way into the…"
 og_image = "social/en/page-use_cases.png"
 path = "en/use-cases/"
+readers = ["everyone"]
 title_tag = "Use cases · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

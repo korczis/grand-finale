@@ -24,8 +24,10 @@ og_alt = "Běží ochranná lhůta: poslední chvíle vše zastavit – Karta Gr
 og_image = "social/cs/activity-hold-running.png"
 path = "udalosti/ochranna-lhuta-bezi/"
 position = [10, 12]
+readers = ["everyone"]
 steps = []
 title_tag = "Běží ochranná lhůta: poslední chvíle vše zastavit · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "cancelled"

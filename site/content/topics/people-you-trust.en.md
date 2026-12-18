@@ -17,7 +17,9 @@ lead = "When you do not answer, the plan asks the people you named in advance. T
 og_alt = "People you trust – A Grand Finale card illustrating the made-up people the page is for: Whom the plan asks when you do not answer, how many signatures it needs, and why one voice is not enough."
 og_image = "social/en/topic-trusted-people.png"
 path = "en/topics/people-you-trust/"
+readers = ["everyone"]
 title_tag = "People you trust · Grand Finale"
+view = "overview"
 
 [[extra.cases]]
 end = "confirmed"

@@ -15,9 +15,11 @@ lang = "cs"
 og_alt = "Projdi si předání s vlastními klíči – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Prohlížeč ti vytvoří skutečné podpisové klíče. Podepíšeš potvrzení, odpovědi přátel i…"
 og_image = "social/cs/page-own-keys.png"
 path = "simulace/vlastni-klice/"
+readers = ["everyone"]
 run = "sim/maintainer-handover.json"
 silence = "Mlčet celých 7 dní"
 title_tag = "Projdi si předání s vlastními klíči · Grand Finale"
+view = "flow"
 
 [[extra.crumbs]]
 label = "Domů"

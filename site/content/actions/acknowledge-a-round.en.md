@@ -25,8 +25,10 @@ og_alt = "Acknowledge a round: a coordinator signs what it sees – A Grand Fina
 og_image = "social/en/actions-acknowledge-round.png"
 path = "en/actions/acknowledge-a-round/"
 position = [4, 10]
+readers = ["everyone"]
 steps = ["The coordinator reads the evidence log and notes its position.", 'It signs the plan, cycle, action, round, position and deadline with a "proceed" or "hold" vote.', "The plan verifies the acknowledgment and counts the matching votes against the threshold."]
 title_tag = "Acknowledge a round: a coordinator signs what it sees"
+view = "reference"
 
 [[extra.cases]]
 end = "paused"

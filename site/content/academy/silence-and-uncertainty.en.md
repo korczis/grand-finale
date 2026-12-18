@@ -17,7 +17,9 @@ og_alt = "Silence is not proof: what if contact fails? – A Grand Finale card i
 og_image = "social/en/lesson-unknown-is-a-state.png"
 path = "en/academy/silence-and-uncertainty/"
 prompt = "The SMS gateway was down and nobody replied. Is that grounds to start a delivery?"
+readers = ["journalists", "conflict-zones"]
 title_tag = "Silence is not proof: what if contact fails? · Grand Finale"
+view = "story"
 
 [[extra.audiences]]
 description = "Tomáš is on assignment when the gateway that carries his SMS fails in the middle of the week."

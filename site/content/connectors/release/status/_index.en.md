@@ -17,7 +17,9 @@ lang = "en"
 og_alt = "Status · Release connectors – A Grand Finale card illustrating the made-up people the page is for: How far the connector really is. Never estimated: derived from what the engine really has, and never…"
 og_image = "social/en/facet-release-status.png"
 path = "en/connectors/release/status/"
+readers = ["everyone"]
 title_tag = "Status · Release connectors · Grand Finale"
+view = "overview"
 
 [[extra.crumbs]]
 label = "Home"

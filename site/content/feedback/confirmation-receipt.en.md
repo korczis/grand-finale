@@ -24,8 +24,10 @@ og_alt = "Confirmation receipt: your answer counts – A Grand Finale card illus
 og_image = "social/en/feedback-confirmation-receipt.png"
 path = "en/feedback/confirmation-receipt/"
 position = [2, 10]
+readers = ["everyone"]
 steps = []
 title_tag = "Confirmation receipt: your answer counts · Grand Finale"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

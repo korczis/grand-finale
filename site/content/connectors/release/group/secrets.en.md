@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Group: Keys and credentials · Release connectors – A Grand Finale card illustrating the made-up people the page is for: Access that outlives you: passwords, keys, tokens and recovery codes. A secret…"
 og_image = "social/en/facet-release-group-secrets.png"
 path = "en/connectors/release/group/secrets/"
+readers = ["everyone"]
 title_tag = "Group: Keys and credentials · Release connectors · Grand Finale"
 value = "secrets"
 value_label = "Keys and credentials"
 value_text = "Access that outlives you: passwords, keys, tokens and recovery codes. A secret is never in the clear and never public."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "role"

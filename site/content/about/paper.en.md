@@ -15,7 +15,9 @@ lang = "en"
 og_alt = "Silence Is Not Evidence: The Design of Grand Finale – A Grand Finale card illustrating the made-up people the page is for: A detailed paper on Grand Finale: the plan model, evidence, friends' quorum…"
 og_image = "social/en/page-paper.png"
 path = "en/about/paper/"
+readers = ["everyone"]
 title_tag = "Silence Is Not Evidence: The Design of Grand Finale"
+view = "reference"
 
 [[extra.crumbs]]
 label = "Home"

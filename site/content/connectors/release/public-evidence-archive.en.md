@@ -22,6 +22,7 @@ lead = "A cleaned set of evidence with a fingerprint for every file, published o
 og_alt = "A public evidence archive with fingerprints, under strict rules – A Grand Finale card illustrating the made-up people the page is for: Proposed. A cleaned set of evidence with a fingerprint for every…"
 og_image = "social/en/connector-public-evidence-archive.png"
 path = "en/connectors/release/public-evidence-archive/"
+readers = ["whistleblowers", "journalists"]
 reversibility = "irreversible"
 reversibility_label = "irreversible"
 role = "public-disclosure"
@@ -33,6 +34,7 @@ simulated_by = []
 status = "proposed"
 status_label = "proposed"
 title_tag = "A public evidence archive with fingerprints, under strict rules"
+view = "reference"
 visibility = "public"
 visibility_label = "public"
 

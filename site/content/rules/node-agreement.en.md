@@ -19,9 +19,11 @@ lang = "en"
 og_alt = "Node agreement on the same state – A Grand Finale card illustrating the made-up people the page is for: Independent nodes acknowledge the same revision, cycle, action, round, evidence position and…"
 og_image = "social/en/rule-node-agreement.png"
 path = "en/rules/node-agreement/"
+readers = ["conflict-zones", "self-hosters", "walking-home"]
 status = "simulated"
 status_label = "simulated"
 title_tag = "Node agreement on the same state · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Distinguish a completed observation window with healthy channels from a loss of information, and rehearse a safe pause."

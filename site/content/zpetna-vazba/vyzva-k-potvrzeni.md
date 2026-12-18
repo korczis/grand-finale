@@ -24,8 +24,10 @@ og_alt = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku – Karta G
 og_image = "social/cs/feedback-challenge-notice.png"
 path = "zpetna-vazba/vyzva-k-potvrzeni/"
 position = [1, 10]
+readers = ["everyone"]
 steps = ["Přečti si termín a kanál, kterým výzva přišla.", "Podepiš výzvu svým klíčem, nebo opiš kód kanálu.", "Počkej na potvrzení přijetí: teprve to říká, že odpověď platí."]
 title_tag = "Výzva k potvrzení: plán se ptá, jestli jsi v pořádku"
+view = "reference"
 
 [[extra.cases]]
 end = "confirmed"

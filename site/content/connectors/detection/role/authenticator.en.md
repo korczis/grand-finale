@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "What it does: authentication · Detection connectors – A Grand Finale card illustrating the made-up people the page is for: Proves that a key that belongs to you signed the reply, and that it answers…"
 og_image = "social/en/facet-detection-role-authenticator.png"
 path = "en/connectors/detection/role/authenticator/"
+readers = ["everyone"]
 title_tag = "What it does: authentication · Detection connectors"
 value = "authenticator"
 value_label = "authentication"
 value_text = "Proves that a key that belongs to you signed the reply, and that it answers this very challenge."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

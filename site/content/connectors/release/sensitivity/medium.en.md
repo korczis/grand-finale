@@ -18,10 +18,12 @@ lang = "en"
 og_alt = "Sensitivity: medium sensitivity · Release connectors – A Grand Finale card illustrating the made-up people the page is for: A leak would reveal something about your habits or contacts, but not the…"
 og_image = "social/en/facet-release-sensitivity-medium.png"
 path = "en/connectors/release/sensitivity/medium/"
+readers = ["everyone"]
 title_tag = "Sensitivity: medium sensitivity · Release connectors"
 value = "medium"
 value_label = "medium sensitivity"
 value_text = "A leak would reveal something about your habits or contacts, but not the content you protect."
+view = "overview"
 
 [[extra.breakdown]]
 facet = "group"

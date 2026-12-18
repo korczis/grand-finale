@@ -19,9 +19,11 @@ lang = "cs"
 og_alt = "Aktivita ani otevření odkazu nejsou potvrzení – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Commit, naplánovaný příspěvek, hashtag, transakce ani skener e-mailu cyklus…"
 og_image = "social/cs/rule-activity-is-not-confirmation.png"
 path = "pravidla/aktivita-neni-potvrzeni/"
+readers = ["journalists", "researchers"]
 status = "implemented"
 status_label = "implementováno v simulovaném jádře"
 title_tag = "Aktivita ani otevření odkazu nejsou potvrzení · Grand Finale"
+view = "decisions"
 
 [[extra.academy_links]]
 description = "Zjisti, proč má potvrzení odpovídat čerstvé výzvě a proč se nedá spoléhat na prostou aktivitu nebo naplánované příspěvky."

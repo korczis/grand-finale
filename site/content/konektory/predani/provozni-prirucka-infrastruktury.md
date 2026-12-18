@@ -22,6 +22,7 @@ lead = "Sepsaný návod, co kde běží, jak to bezpečně vypnout, co prodlouž
 og_alt = "Provozní příručka k serverům pro toho, kdo je převezme – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Simulováno. Sepsaný návod, co kde běží, jak to bezpečně vypnout, co…"
 og_image = "social/cs/connector-infrastructure-runbook.png"
 path = "konektory/predani/provozni-prirucka-infrastruktury/"
+readers = ["self-hosters", "maintainers-founders"]
 reversibility = "irreversible"
 reversibility_label = "nevratné"
 role = "private-delivery"
@@ -32,6 +33,7 @@ sensitivity_label = "vysoká citlivost"
 status = "simulated"
 status_label = "simulováno"
 title_tag = "Provozní příručka k serverům pro toho, kdo je převezme"
+view = "reference"
 visibility = "recipients"
 visibility_label = "jen příjemci"
 
