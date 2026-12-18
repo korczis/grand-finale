@@ -7,6 +7,10 @@
 //!
 //! - [`alert`]: what a recipient is told: event, certainty, last observation, location in scope,
 //!   next step, and a delivery state that stands only on a receipt.
+//! - [`evaluate`]: `safety_evaluate`, the lifecycle, alerts and observation status from one
+//!   replay: deadlines, reminders, escalation, SOS, candidates, heartbeats, stop and expiry.
+//! - [`lifecycle`]: the session's phases and their legal moves, apart from observation and
+//!   delivery.
 //! - [`smooth`]: fixes smoothed with AlgoGlyph's One Euro filter before a decision.
 //! - [`track`]: geofence events from an observation log, and stale, unavailable, revoked or
 //!   implausible fixes that stay unknown.
@@ -23,9 +27,11 @@
 
 pub mod alert;
 pub mod contain;
+pub mod evaluate;
 pub mod fence;
 pub mod geojson;
 pub mod grant;
+pub mod lifecycle;
 pub mod observe;
 pub mod point;
 pub mod session;
