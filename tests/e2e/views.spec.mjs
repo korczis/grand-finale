@@ -205,6 +205,23 @@ test('a step keeps its place in every view, and keys move it only where a step i
   await expect(page.locator('#player')).toBeInViewport();
 });
 
+test('the flow of every scenario draws the path its own run took', async ({ page }) => {
+  for (const url of ALL) {
+    await open(page, `${url}?view=flow`);
+    const { path: run } = await page.evaluate(() => {
+      const el = document.querySelector('[data-scenario-views]').parentElement;
+      const [, , , , , p] = new Function('gfSim', `return ${el.getAttribute('x-data')}`)((...a) => a);
+      return { path: p };
+    });
+    const want = [...new Set(run.cycles.flatMap((c) => c.path.map((x) => x.node)))].sort();
+    await expect.poll(() => page.evaluate(() => {
+      const g = document.querySelector('[data-graph-canvas]').__gf;
+      return g && g.cy.nodes('.node.on').map((n) => n.id()).sort();
+    }), url).toEqual(want);
+    await expect(page.locator('[data-path-note]'), url).toBeVisible();
+  }
+});
+
 test('play opens the flow and runs the engine', async ({ page }) => {
   await open(page, ARCHIVE.en);
   const play = page.getByRole('button', { name: 'Play', exact: false }).first();

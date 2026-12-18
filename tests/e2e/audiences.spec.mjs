@@ -11,7 +11,8 @@ const listed = new Set(urls);
 const isAudience = (u) => /\/(pro-koho|en\/for)\/[^/]+\/$/.test(u.slice(BASE.length - 1));
 const audiences = urls.filter(isAudience);
 const isSimulation = (u) => /\/(simulace|en\/simulate)\/[^/]+\/$/.test(u.slice(BASE.length - 1));
-const bare = (href) => href.split('#')[0];
+/** The page a link opens: its address without the query (a template, a step) and the fragment. */
+const bare = (href) => href.split(/[?#]/)[0];
 
 test('both languages list the same number of audience pages', () => {
   const cs = audiences.filter((u) => !u.startsWith(`${BASE}en/`));

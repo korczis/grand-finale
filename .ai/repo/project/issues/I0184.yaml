@@ -1,0 +1,28 @@
+id: I0184
+milestone: M011
+title: "The editor shows the plan as a graph and says in words what is wrong and where"
+slug: editor-graph
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "The plan editor draws the plan being edited: the engine projects it (gf-wasm op project, the same gf_model::graph::project the site build uses), an edit changes the drawing and its text version at once, a simulation marks the path it took, and a validator finding is explained in the reader's language with a way to the field it is about. The maintainer page opens its plan there."
+why: "The golden path of the owner's product breakthrough mission of 2026-12-18: the editor showed form fields and raw English codes, so a reader could not see an edit change the plan nor tell what to repair. It is the first part of I0071, which keeps adding, connecting and undoing."
+scope:
+  - "crates/"
+  - "xtask/"
+  - "registry/"
+  - "site/"
+  - "tests/e2e/"
+depends_on: []
+acceptance_criteria:
+  - "The live drawing equals the one the site build writes for the same plan, in both languages; a test compares them"
+  - "Every code the validator can report and every field the editor offers has its words in Czech and English; a test refuses a missing one"
+  - "One browser test per language walks the whole golden path from the home page to the CLI digest, with no request to another origin"
+validation:
+  - "cargo test --workspace"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

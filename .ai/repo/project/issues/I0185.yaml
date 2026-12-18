@@ -1,0 +1,27 @@
+id: I0185
+milestone: M011
+title: "A reader rewires a plan's steps in the editor and takes any change back"
+slug: editor-wiring
+priority: p0
+profile: implementation
+parallel_safe: true
+objective: "Each step of the plan editor lists its outcomes in words with the step that follows, and the reader leads an outcome elsewhere or nowhere. The validator judges the plan that results and the editor leads to the connection or step it names. Every change to the plan can be undone and redone."
+why: "The golden path lets a reader change values but not the course of the plan, and a connection left behind by a removed route could not be removed at all. It is the second part of I0071, which keeps adding and removing steps and drawing on the canvas."
+scope:
+  - "registry/"
+  - "site/"
+  - "tests/e2e/"
+  - "xtask/"
+depends_on: [I0184]
+acceptance_criteria:
+  - "A connection that bypasses a safeguard is refused in words, at the effect it endangers, and the plan cannot be run"
+  - "Undo returns the same digest and the same valid signature the changed revision had"
+  - "Every outcome a kind of step declares has its words in Czech and English; a test refuses a missing one"
+validation:
+  - "cargo test --workspace"
+  - "node scripts/site-build.mjs"
+  - "npm run test:e2e"
+evidence_required:
+  - "the served commit and a real-browser check on production"
+created_at: 2026-12-18
+updated_at: 2026-12-18

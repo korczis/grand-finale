@@ -3,7 +3,9 @@
     fact comes from the engine's trace computed when the site was built. -#}
   <div role="status"><template x-if="adjusted"><p class="mt-3 text-base text-body" data-adjusted>{{ trans(key="how_adjusted", lang=lang) }}</p></template></div>
   <div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
-    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 560 %}{% set g_player = true %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}</div>
+    <div class="min-w-0">{% set g_src = ex.sim.graph %}{% set g_max = 560 %}{% set g_player = true %}{% set g_label = trans(key="graph_alt", lang=lang) %}{% include "gf/parts/graph.html" %}
+      <p class="mt-2 text-base text-body" x-cloak x-show="ready" data-path-note>{{ trans(key="graph_path", lang=lang) }}</p>
+    </div>
     <aside class="self-start rounded-base border border-default bg-neutral-primary p-4 lg:sticky lg:top-20" aria-live="polite" aria-label="{{ trans(key='story_now', lang=lang) }}" data-narration>
       {%- for s in ex.steps %}
       <div {% if not loop.first %}x-cloak {% endif %}x-show="step === {{ s.n }}" data-narrate="{{ s.n }}">

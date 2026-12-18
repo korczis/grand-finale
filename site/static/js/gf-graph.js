@@ -90,8 +90,16 @@
           ],
         };
       }),
-      edges: g.edges.map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
+      edges: drawable(g).map((e) => ({ id: e.id, sources: [`${e.from}>${e.outcome}`], targets: [`${e.to}>in`] })),
     };
+  }
+
+  /** The edges that have both ends. A plan being edited may wire an outcome or a step it no longer
+   * has, or one outcome twice: the validator names it, and the text version still lists it. */
+  function drawable(g) {
+    const steps = new Set(g.nodes.map((n) => n.id));
+    const ports = new Set(g.nodes.flatMap((n) => n.outcomes.map((o) => `${n.id}:${o}`)));
+    return g.edges.filter((e) => steps.has(e.to) && ports.delete(e.id));
   }
 
   /** A node's height: the kind's name and the plan's label, wrapped to the node's width. */
@@ -232,11 +240,14 @@
   }
 
   document.addEventListener('alpine:init', () => {
-    window.Alpine.data('gfGraph', (src, focus = '', max = 0) => ({
+    window.Alpine.data('gfGraph', (src, focus = '', max = 0, live = false) => ({
+      live,
       state: 'idle',
       error: '',
       dir: '',
       full: false,
+      // The newest projection could not be drawn, so the canvas shows an earlier one.
+      behind: false,
       hint: false,
       graph: null,
       selected: null,
@@ -262,7 +273,8 @@
           this.mount();
         }, { rootMargin: '400px' });
         io.observe(this.fig);
-        this.ro = new ResizeObserver(() => this.cy && this.layout());
+        // A graph the page hides has no width to lay out for; showing it fires this again.
+        this.ro = new ResizeObserver(() => this.cy && this.$refs.canvas.clientWidth && this.draw());
         window.addEventListener('gf:step', (ev) => {
           // The inspector explains the node the reader chose; a step elsewhere ends that choice.
           if (this.selected && this.selected.id !== ev.detail.node) this.select('', false);
@@ -270,6 +282,7 @@
         });
         // A trace or a step may arrive before the drawing exists; it is kept and applied after.
         window.addEventListener('gf:trace', (ev) => this.trace(ev.detail));
+        if (live) window.addEventListener('gf:graph', (ev) => this.show(ev.detail));
         new MutationObserver(() => this.cy && this.cy.style(style()))
           .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
       },
@@ -281,7 +294,8 @@
             if (!r.ok) throw new Error(`${src}: HTTP ${r.status}`);
             return r.json();
           })]);
-          this.graph = g;
+          // A projection of the plan being edited may have arrived while the libraries loaded.
+          this.graph = this.graph || g;
           const cy = cytoscape({
             container: this.$refs.canvas, style: style(), elements: [],
             userZoomingEnabled: false, userPanningEnabled: false, boxSelectionEnabled: false,
@@ -295,16 +309,40 @@
           this.cy.on('tap', 'node.node', chosen((ev) => this.pick(ev.target.id(), false)));
           this.cy.on('tap', chosen((ev) => ev.target === ev.cy && this.pick('', false)));
           this.$refs.canvas.__gf = this;
-          await this.layout();
-          this.ro.observe(this.$refs.canvas);
+          await this.draw();
           // The player shows its bar only once its situation is loaded, which can be later.
           const bar = this.bar();
           if (bar) this.ro.observe(bar);
           if (focus) this.select(focus, false);
-          this.state = 'ready';
         } catch (e) {
           this.state = 'error';
           this.error = String(e.message || e);
+        }
+      },
+      /** Draw another projection: the plan in the editor after an edit. The path an earlier
+       * simulation took belongs to the earlier plan, so it goes. */
+      async show(g) {
+        this.graph = g;
+        this.trace(null);
+        if (!this.cy) return;
+        await this.draw();
+        if (this.selected) this.select(this.selected.id, false);
+      },
+      /** Lay out and say how it went: the first drawing that succeeds makes the figure ready
+       * (also after a failure), a later failure leaves the previous one and marks it behind. */
+      async draw() {
+        const done = this.layout();
+        const run = this.seq;
+        try {
+          await done;
+          if (run !== this.seq) return;
+          this.behind = false;
+          if (this.state !== 'ready') this.ro.observe(this.$refs.canvas);
+          this.state = 'ready';
+        } catch (e) {
+          this.behind = this.state === 'ready';
+          this.error = String(e.message || e);
+          if (!this.behind) this.state = 'error';
         }
       },
       /** Lay out for the current width: left to right when that reads at full size, else top
@@ -331,9 +369,10 @@
         if (max && !this.full) h = Math.min(h, innerWidth < 1024 ? Math.max(220, Math.min(Math.round(innerHeight / 2), this.room())) : max);
         this.$refs.canvas.style.height = `${h}px`;
         const sel = this.selected && this.selected.id;
+        const els = elements(this.graph, laid, dir, size);
         this.cy.batch(() => {
           this.cy.elements().remove();
-          this.cy.add(elements(this.graph, laid, dir, size));
+          this.cy.add(els);
         });
         this.cy.resize();
         this.dir = dir;
@@ -458,10 +497,16 @@
         this.cy.userZoomingEnabled(this.full);
         this.cy.userPanningEnabled(this.full);
         this.$nextTick(() => {
-          this.layout();
+          this.draw();
           // The control that had the focus may be gone with the full screen.
           if (!this.full) this.fig.querySelector('[data-graph-full]').focus({ preventScroll: true });
         });
+      },
+      /** To the selected step's fields, which full screen would cover. */
+      editStep() {
+        if (this.full) this.toggleFull();
+        // After the full screen gave the focus back, so the field keeps it.
+        this.$nextTick(() => window.dispatchEvent(new CustomEvent('gf:edit', { detail: { node: this.selected.id } })));
       },
       /** Select a node (or none), show it in the inspector and, when asked, centre it. */
       select(id, center) {

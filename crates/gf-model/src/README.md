@@ -20,6 +20,7 @@ Grand Finale contracts.
 | [canonical.rs](canonical.rs) | GF-CJ1, the canonical JSON profile every digest and signature is computed over. |
 | [crypto.rs](crypto.rs) | Signed statements: what a principal, a friend or a coordinator signs, and how it is checked. |
 | [evidence.rs](evidence.rs) | Evidence log `grand-finale.evidence/v1` and the statements evidence carries. |
+| [graph.rs](graph.rs) | The graph projection `grand-finale.graph/v1`: a plan as the nodes and labelled edges the site's graph component draws. `cargo xtask gen` writes one file per fixture plan and language under `site/static/gen/graph/`, and the browser engine projects the plan being edited (gf-wasm, op `project`), so a drawing made ahead and one made live cannot differ. It is derived from the typed plan and gf-model's node-kind registry, never written by hand, and carries no layout: the browser lays it out with ELK, and the plan's `ui` positions (which the authorized digest excludes) are not read, so no visual field can reach authorization. |
 | [lib.rs](lib.rs) | Grand Finale contracts. |
 | [plan.rs](plan.rs) | The plan document `grand-finale.plan/v1`: declared intent as a typed, acyclic graph of one cycle. Recurrence lives in the schedule node, never in an edge. |
 | [time.rs](time.rs) | Virtual time: UTC instants as whole seconds and spans written as `<n>d`, `<n>h` or `<n>m`. |

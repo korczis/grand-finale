@@ -7,6 +7,7 @@ title = "Simulace"
 [extra]
 alt = "en/simulate/"
 alt_lang = "en"
+graph_src = "gen/graph/journalist.cs.json"
 kind = "list-simulate"
 lang = "cs"
 og_alt = "Simulace – Karta Grand Finale s ilustrací vymyšlených lidí, pro které stránka je: Projdi scénář krok po kroku a uvidíš, co by se stalo a proč. Počítá to přímo tvůj prohlížeč, nic se nikam neposílá."

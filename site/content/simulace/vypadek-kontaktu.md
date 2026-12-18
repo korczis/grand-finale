@@ -76,8 +76,27 @@ state_label = "Čeká"
 title = "Předání důvěrného balíku a odvolání v ochranné lhůtě"
 
 [extra.player]
+edges = ["", "schedule:due", "challenge:issued", "window:unknown"]
 nodes = ["schedule", "challenge", "window", "review"]
 offsets = ["+0m", "+0m", "+7d", "+7d"]
+
+[[extra.player.path.cycles]]
+
+[[extra.player.path.cycles.path]]
+node = "schedule"
+outcome = "due"
+
+[[extra.player.path.cycles.path]]
+node = "challenge"
+outcome = "issued"
+
+[[extra.player.path.cycles.path]]
+node = "window"
+outcome = "unknown"
+
+[[extra.player.path.cycles.path]]
+node = "review"
+outcome = "paused"
 
 [extra.prev]
 path = "simulace/potvrzeni-pritelem/"
